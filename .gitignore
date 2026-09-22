@@ -1,3 +1,4 @@
+# Unity generated folders
 Library
 library
 Temp
@@ -14,6 +15,10 @@ MemoryCaptures
 memorycaptures
 Logs
 logs
+ExportedObj
+.consulo
+
+# Unity and IDE generated files
 **/Assets/AssetStoreTools
 **/assets/assetstoretools
 /Assets/Plugins/PlasticSCM*
@@ -26,8 +31,6 @@ logs
 .vscode
 .idea
 .gradle
-ExportedObj
-.consulo
 *.csproj
 *.unityproj
 *.sln
@@ -59,3 +62,41 @@ crashlytics-build.properties
 .DS_Store*
 Thumbs.db
 Desktop.ini
+
+# Generic compiled/build artifacts from the remote repository template
+*.d
+*.slo
+*.lo
+*.o
+*.obj
+*.gch
+*.pch
+*.ilk
+*.so
+*.dylib
+*.dll
+*.so.*
+*.mod
+*.smod
+*.lai
+*.la
+*.a
+*.lib
+*.exe
+*.out
+build/
+build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.txt
+cmake_install.cmake
+Makefile
+install_manifest.txt
+compile_commands.json
+*.log
+*.bak
+*.swp
+vcpkg_installed/
+*.dwo
+Testing/
+.cache/
