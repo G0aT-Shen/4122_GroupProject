@@ -1,0 +1,47 @@
+# 第一周 Unity 原型交接
+
+## 工程与入口
+
+- Unity 版本：`6000.6.2f1`
+- 原型场景：`Assets/_Project/Scenes/Week1Prototype.unity`
+- 菜单重建入口：`Whisper > Build Week 1 Prototype`
+- 场景已加入 Build Settings；原有 `Assets/Scenes/SampleScene.unity` 未修改。
+
+打开原型场景后进入 Play Mode 即可试玩。
+
+## 操作
+
+- 移动：`WASD` 或方向键
+- 近战攻击：`J` 或鼠标左键
+- 胜利或失败后重启：`R`
+
+## 第一周完成范围
+
+- 俯视角八方向移动，对角输入归一化，最大速度保持一致。
+- 面向指示器与玩家跟随相机。
+- 短距离圆形范围攻击、攻击冷却与敌人层筛选。
+- 通用生命值、伤害、治疗和死亡事件。
+- 单个追击敌人、带间隔限制的接触伤害。
+- 一间带四面物理边界的固定测试房间。
+- 左上角生命值、操作与目标 HUD。
+- 胜利、失败、控制锁定及 `R` 键重启流程。
+- 幂等场景构建器，可重复覆盖生成原型场景。
+
+## 验收结果
+
+- Unity 脚本编译通过，无编译错误。
+- EditMode 测试共 `9` 项，覆盖生命值、移动归一化、攻击冷却、接触伤害间隔及墙体碰撞形状。
+- MCP Play Mode 已验证：移动速度、房间边界、三次近战攻击击败敌人、胜利状态、接触伤害和失败状态。
+- 最终截图：`Library/KitWrightMcp/Screenshots/week1-prototype.png`。
+- KitWright 的 `capture_game_view` 在 Unity 6.6 下会产生 RenderTexture 捕获异常；验收截图改为通过 MCP 调用 Unity 原生 `ScreenCapture`，不影响游戏运行。
+
+## 第二周交接
+
+第二周再进入以下系统，第一周原型未提前实现：
+
+- San 值及其 UI/失败规则。
+- Blessing 数据结构、候选生成与选择界面。
+- Boss 房间入口或阶段门槛。
+- 随机地图、肢体系统及正式美术资源。
+
+建议先把现有 `Health`、`PrototypeSession` 与 HUD 作为 San 系统的接入边界，再引入 ScriptableObject 驱动的 Blessing 数据，避免直接耦合到当前单房间场景。
