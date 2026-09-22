@@ -135,23 +135,23 @@ Commit the documentation set with `docs: freeze week one scope and decisions`.
 - Produces: clone-safe evidence and removes the tracked solution file with the template project name.
 - Consumes: the existing verified screenshot and the final fresh Unity test result.
 
-- [ ] **Step 1: Remove only the tracked template-named solution file**
+- [x] **Step 1: Remove only the tracked template-named solution file**
 
 Delete `My project.slnx`; do not add local `.slnx` files to Git and do not modify `.gitignore`.
 
-- [ ] **Step 2: Copy and inspect the Week 1 screenshot**
+- [x] **Step 2: Copy and inspect the Week 1 screenshot**
 
 Copy `Library/KitWrightMcp/Screenshots/week1-prototype.png` from the original checkout to `docs/evidence/week1/week1-prototype.png`, verify that it is nonblank, and record its dimensions and SHA-256 hash.
 
-- [ ] **Step 3: Run final Unity EditMode verification**
+- [x] **Step 3: Run final Unity EditMode verification**
 
 Run the complete EditMode suite in Unity 6000.6.2f1. Require zero failed tests and copy the resulting XML to `docs/evidence/week1/editmode-results.xml`.
 
-- [ ] **Step 4: Write the verification record and update the handoff**
+- [x] **Step 4: Write the verification record and update the handoff**
 
 Record the test count, Unity version, screenshot hash, scene path, known manual-input limitation, and the acceptance issues closed by this follow-up.
 
-- [ ] **Step 5: Check repository hygiene and commit evidence**
+- [x] **Step 5: Check repository hygiene and commit evidence**
 
 Require no `Library`, `Logs`, generated solution, user settings, or import-time setting churn in the staged diff. Commit with `chore: archive week one acceptance evidence`.
 
@@ -163,15 +163,15 @@ Require no `Library`, `Logs`, generated solution, user settings, or import-time 
 **Interfaces:**
 - Produces: a verified follow-up branch ready to merge into `main`.
 
-- [ ] **Step 1: Run the complete EditMode suite from a clean source state**
+- [x] **Step 1: Run the complete EditMode suite from a clean source state**
 
 Require all tests to pass with zero compilation errors.
 
-- [ ] **Step 2: Review the diff against the acceptance report**
+- [x] **Step 2: Review the diff against the acceptance report**
 
 Confirm each P0/P1/P2 item is either closed or explicitly scheduled with rationale; confirm no Week 2 gameplay feature was implemented.
 
-- [ ] **Step 3: Verify branch cleanliness and commit history**
+- [x] **Step 3: Verify branch cleanliness and commit history**
 
 Require an empty tracked working-tree diff and review the commits relative to `main`.
 
