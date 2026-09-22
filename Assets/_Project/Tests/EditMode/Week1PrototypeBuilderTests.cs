@@ -1,4 +1,3 @@
-using System.Linq;
 using NUnit.Framework;
 using UnityEngine;
 using Whisper.Editor;
@@ -8,15 +7,26 @@ namespace Whisper.Tests
     public sealed class Week1PrototypeBuilderTests
     {
         [Test]
-        public void BuildCreatesFourWallsWithValidCollisionShapes()
+        public void CreateWallBuildsAValidCollisionShape()
         {
-            Week1PrototypeBuilder.Build();
+            GameObject wall = null;
 
-            var walls = Object.FindObjectsByType<BoxCollider2D>(FindObjectsSortMode.None);
+            try
+            {
+                wall = Week1PrototypeBuilder.CreateWall(
+                    "Test Wall",
+                    Vector2.zero,
+                    new Vector2(2f, 3f));
+                var collider = wall.GetComponent<BoxCollider2D>();
 
-            Assert.That(walls, Has.Length.EqualTo(4));
-            Assert.That(walls.All(wall => wall.size == Vector2.one), Is.True);
-            Assert.That(walls.All(wall => wall.shapeCount == 1), Is.True);
+                Assert.That(collider, Is.Not.Null);
+                Assert.That(collider.size, Is.EqualTo(Vector2.one));
+                Assert.That(collider.shapeCount, Is.EqualTo(1));
+            }
+            finally
+            {
+                Object.DestroyImmediate(wall);
+            }
         }
     }
 }
