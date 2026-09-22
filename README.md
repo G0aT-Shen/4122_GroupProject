@@ -51,3 +51,10 @@ Assets/_Project/Tests/       EditMode tests
 Assets/_Project/Scenes/      Playable prototype scene
 docs/                        Team handoff and planning documents
 ```
+
+## Project Decisions And Workflow
+
+- [Core flow](docs/core-flow.md)
+- [Six-week scope freeze](docs/scope-freeze.md)
+- [Architecture decision records](docs/decisions/README.md)
+- [Contribution and Git workflow](CONTRIBUTING.md)

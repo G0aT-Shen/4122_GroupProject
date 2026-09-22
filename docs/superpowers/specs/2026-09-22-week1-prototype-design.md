@@ -52,7 +52,7 @@ This avoids fragile hand-authored Unity scene YAML while keeping all production 
 
 `Health` owns current/max health, damage application, death state and health-change events. It does not know whether its owner is the player or an enemy.
 
-`DamageDealer` represents a damage amount and resolves damage against a target `Health` component. Player attacks and enemy contact damage use the same health contract.
+`PlayerAttack` resolves short-range hits against enemy `Health` components. `ContactDamage` applies interval-limited damage to the player's `Health`; both paths share the same health contract.
 
 ### Player
 
@@ -62,7 +62,7 @@ This avoids fragile hand-authored Unity scene YAML while keeping all production 
 
 ### Enemy
 
-`EnemyChaser` finds the player by tag, moves toward the player until contact range and respects a configurable movement speed.
+`EnemyChaser` receives a serialized player reference from the scene builder, moves toward the player until contact range and respects a configurable movement speed.
 
 `ContactDamage` damages the player at a fixed interval while overlapping, preventing frame-rate-dependent damage.
 
@@ -70,7 +70,7 @@ This avoids fragile hand-authored Unity scene YAML while keeping all production 
 
 `CameraFollow2D` follows the player without affecting gameplay state.
 
-`PrototypeHud` displays player health, controls and win/defeat state using simple UGUI elements. It supports restarting the prototype scene after victory or defeat.
+`PrototypeHud` displays player health, controls and win/defeat state through a compact `OnGUI` overlay. `PrototypeSession` supports restarting the prototype scene after victory or defeat.
 
 ## Scene Design
 
