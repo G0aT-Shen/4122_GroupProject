@@ -2,7 +2,8 @@
   "name": "Whisper.EditModeTests",
   "rootNamespace": "Whisper.Tests",
   "references": [
-    "Whisper.Runtime"
+    "Whisper.Runtime",
+    "Whisper.Editor"
   ],
   "includePlatforms": [
     "Editor"

@@ -142,7 +142,7 @@ namespace Whisper.Editor
         private static void CreateWall(string name, Vector2 position, Vector2 scale)
         {
             var wall = CreateVisual(name, position, scale, new Color(0.18f, 0.23f, 0.31f), 1);
-            wall.AddComponent<BoxCollider2D>();
+            wall.AddComponent<BoxCollider2D>().size = Vector2.one;
         }
 
         private static GameObject CreateVisual(
