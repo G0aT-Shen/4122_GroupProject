@@ -30,9 +30,9 @@
 ## 验收结果
 
 - Unity 脚本编译通过，无编译错误。
-- EditMode 测试共 `9` 项，覆盖生命值、移动归一化、攻击冷却、接触伤害间隔及墙体碰撞形状。
+- EditMode 测试共 `14` 项，覆盖生命值事件、移动归一化、攻击冷却、接触伤害间隔、墙体碰撞形状及首个终局结果保护。
 - MCP Play Mode 已验证：移动速度、房间边界、三次近战攻击击败敌人、胜利状态、接触伤害和失败状态。
-- 最终截图：`Library/KitWrightMcp/Screenshots/week1-prototype.png`。
+- 最终截图与测试结果已归档到 `docs/evidence/week1/`。
 - KitWright 的 `capture_game_view` 在 Unity 6.6 下会产生 RenderTexture 捕获异常；验收截图改为通过 MCP 调用 Unity 原生 `ScreenCapture`，不影响游戏运行。
 
 ## 第二周交接
@@ -45,3 +45,5 @@
 - 随机地图、肢体系统及正式美术资源。
 
 建议先把现有 `Health`、`PrototypeSession` 与 HUD 作为 San 系统的接入边界，再引入 ScriptableObject 驱动的 Blessing 数据，避免直接耦合到当前单房间场景。
+
+第一周后的实现以 `docs/core-flow.md`、`docs/scope-freeze.md` 和 `docs/decisions/` 为范围与技术决策依据。

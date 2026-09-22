@@ -38,7 +38,7 @@ Deferred to later weeks: San, Blessing data and selection, random maps, limb sys
 ## Verification
 
 - Unity compilation: no errors or warnings
-- EditMode tests: `9/9` passed
+- EditMode tests: `14/14` passed
 - MCP Play Mode smoke test: movement, room boundaries, combat, victory, defeat and contact damage verified
 - Original `Assets/Scenes/SampleScene.unity` remains unchanged
 
@@ -58,3 +58,5 @@ docs/                        Team handoff and planning documents
 - [Six-week scope freeze](docs/scope-freeze.md)
 - [Architecture decision records](docs/decisions/README.md)
 - [Contribution and Git workflow](CONTRIBUTING.md)
+- [Week 1 acceptance evidence](docs/evidence/week1/verification.md)
+- [Week 1 progress report](docs/reports/week1.md)
