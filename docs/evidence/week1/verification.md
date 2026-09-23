@@ -69,3 +69,29 @@ KitWright MCP 的瞬时按键注入无法稳定驱动 Input System 的 `wasPress
 - 胜利画面：[c2-victory.png](c2-victory.png)，`2560x1440`，SHA-256 `3184AC77B64A70544C8CF0208AD7E467F53BD94CF18AA4323F1802F2704F1C83`。
 - P1-1 修复后失败画面：[c2-p1-1-fixed.png](c2-p1-1-fixed.png)，`2560x1440`，SHA-256 `ADC23317701C5A999A093F5D8654DD06A7BFA614BF1A6C594F157FAD4B8AE814`。
 - 两张图片均已人工检查，可见对应终局 HUD，非空白截图。
+
+## C3 · 伪 3D 技术样板与正式地图迁移
+
+- 验证时间：`2026-09-23 18:45:07 +08:00`
+- Unity：`6000.6.2f1`
+- 独立样板：`Assets/_Project/Scenes/Pseudo3DTechPrototype.unity`
+- 正式场景：`Assets/_Project/Scenes/Week1Prototype.unity`
+- EditMode：`21/21` 通过，0 失败，0 跳过；最终运行 ID `1416a1fb-241e-412c-8d88-9b5482bba3f7`。
+- 结果记录：[c3-editmode-results.json](c3-editmode-results.json)，SHA-256 `494227AB7DE8F004F7990EC7DFA3BA21E2DE5DCD6157410C0195469AAD000367`。
+
+### 独立样板验证
+
+- 房间层级共 29 个对象，包含菱形地面、斜角后墙、4 个拆分为碰撞底座/前景美术的高柱和 5 点 `EdgeCollider2D` 房间边界。
+- Y 排序运行值：后方角色 `840`、玩家 `1119`、前方角色 `1280`，满足后方 < 玩家 < 前方。
+- 遮挡验证：玩家移入左前柱遮挡区后，前景美术透明度为 `0.30`；碰撞底座仍为独立 `CircleCollider2D`。
+- 全景：[c3-pseudo3d-tech-prototype.png](c3-pseudo3d-tech-prototype.png)，`2560x1440`，SHA-256 `3B8E7B9455635CD6670A54192E3155435A7ADFEBDD933CEB9666E9EF6B668893`。
+- 遮挡：[c3-pseudo3d-occlusion.png](c3-pseudo3d-occlusion.png)，`1920x1080`，SHA-256 `732A15AB35667CC5006095FE3253147EC012A1D446874CD85FA2280FAE9DD1BA`。
+
+### 正式地图回归
+
+- 共享房间构建逻辑迁移到 `Week1PrototypeBuilder`，玩家与敌人继续使用二维刚体并增加脚底排序。
+- 初始化：`PrototypeSession.State == Playing`；玩家/敌人 `Rigidbody2D`、5 点边界、HUD 和排序组均存在。
+- 战斗：三次 `PlayerAttack.TryAttack` 后敌人 HP 为 0，状态为 `Victory`，敌人失活。
+- 边界：脚本模式模拟 100 个 0.02 秒物理步，玩家向东移动后停在 `x=7.31`、速度归零，未穿出斜角边界。
+- 正式场景：[c3-week1-pseudo3d.png](c3-week1-pseudo3d.png)，`1920x1080`，SHA-256 `31A03C2064C9723A8C9CA3A8FE266C0328280D853C8D9661EB8D80855E1E225A`。
+- `Assets/Scenes/SampleScene.unity` 未修改。

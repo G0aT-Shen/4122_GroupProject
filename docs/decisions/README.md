@@ -12,5 +12,9 @@
 | [ADR-0006](ADR-0006-enemy-roster.md) | 敌人数量与缩减规则 | 已采纳 |
 | [ADR-0007](ADR-0007-numeric-validation.md) | 首版数值验证时点 | 已采纳 |
 | [ADR-0008](ADR-0008-unity-version.md) | 继续使用 Unity 6000.6.2f1 | 已采纳 |
+| [ADR-0009](ADR-0009-input-actions.md) | 输入收敛到 Input Actions 资产 | 已采纳 |
+| [ADR-0010](ADR-0010-ui-toolkit.md) | 正式运行时 UI 采用 UI Toolkit | 已采纳 |
+| [ADR-0011](ADR-0011-san-events.md) | San 使用独立变更事件 | 已采纳 |
+| [ADR-0012](ADR-0012-pseudo-3d-map.md) | 二维物理的斜俯视伪 3D 地图 | 已采纳 |
 
 已采纳 ADR 是实现和验收的当前依据。需要修改时，不直接覆盖原文，而是提交新的 ADR，说明替代关系、排期影响、负责人和验收变化，并由项目主理/制作人确认。

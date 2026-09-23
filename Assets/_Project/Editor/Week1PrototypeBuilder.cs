@@ -41,18 +41,7 @@ namespace Whisper.Editor
 
         private static void CreateRoom()
         {
-            CreateVisual("Floor", Vector2.zero, new Vector2(18f, 10f),
-                new Color(0.11f, 0.15f, 0.22f), -10);
-
-            CreateWall("Wall North", new Vector2(0f, 5f), new Vector2(18f, 0.5f));
-            CreateWall("Wall South", new Vector2(0f, -5f), new Vector2(18f, 0.5f));
-            CreateWall("Wall West", new Vector2(-9f, 0f), new Vector2(0.5f, 10f));
-            CreateWall("Wall East", new Vector2(9f, 0f), new Vector2(0.5f, 10f));
-
-            CreateVisual("Mist Marker A", new Vector2(-6.3f, 3.5f), new Vector2(2.4f, 0.08f),
-                new Color(0.29f, 0.38f, 0.44f, 0.45f), -2);
-            CreateVisual("Mist Marker B", new Vector2(5.6f, -3.2f), new Vector2(3.1f, 0.08f),
-                new Color(0.29f, 0.38f, 0.44f, 0.35f), -2);
+            Pseudo3DRoomBuilder.Build("Week 1 Pseudo 3D Room");
         }
 
         private static Health CreatePlayer()
@@ -69,6 +58,7 @@ namespace Whisper.Editor
             SetInt(health, "maxHealth", 10);
             var controller = player.AddComponent<PlayerController>();
             var attack = player.AddComponent<PlayerAttack>();
+            Pseudo3DRoomBuilder.AddYSort(player, -0.36f);
 
             var indicator = CreateVisual("Facing Indicator", Vector2.zero, new Vector2(0.3f, 0.12f),
                 new Color(0.95f, 0.78f, 0.48f), 6);
@@ -97,6 +87,7 @@ namespace Whisper.Editor
             SetObject(chaser, "targetHealth", player);
             var contact = enemy.AddComponent<ContactDamage>();
             SetObject(contact, "targetHealth", player);
+            Pseudo3DRoomBuilder.AddYSort(enemy, -0.43f);
             return health;
         }
 
@@ -153,14 +144,8 @@ namespace Whisper.Editor
             Color color,
             int sortingOrder)
         {
-            var gameObject = new GameObject(name);
-            gameObject.transform.position = position;
-            gameObject.transform.localScale = new Vector3(scale.x, scale.y, 1f);
-            gameObject.AddComponent<SpriteRenderer>();
-            var visual = gameObject.AddComponent<PrototypeVisual>();
-            SetColor(visual, "color", color);
-            SetInt(visual, "sortingOrder", sortingOrder);
-            return gameObject;
+            return Pseudo3DRoomBuilder.CreateVisual(
+                null, name, position, scale, color, sortingOrder);
         }
 
         private static void ConfigureDynamicBody(Rigidbody2D body)
@@ -238,13 +223,6 @@ namespace Whisper.Editor
         {
             var serialized = new SerializedObject(target);
             serialized.FindProperty(propertyName).intValue = value;
-            serialized.ApplyModifiedPropertiesWithoutUndo();
-        }
-
-        private static void SetColor(UnityEngine.Object target, string propertyName, Color value)
-        {
-            var serialized = new SerializedObject(target);
-            serialized.FindProperty(propertyName).colorValue = value;
             serialized.ApplyModifiedPropertiesWithoutUndo();
         }
     }

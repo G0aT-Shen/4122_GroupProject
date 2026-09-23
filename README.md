@@ -7,7 +7,7 @@ Unity 2D prototype for the 4122 group project, developed with Unity `6000.6.2f1`
 The repository currently contains the Week 1 playable prototype:
 
 - Scene: `Assets/_Project/Scenes/Week1Prototype.unity`
-- Game type: top-down single-room combat prototype
+- Game type: pseudo-3D angled-view single-room combat prototype on a 2D physics plane
 - Rebuild menu: `Whisper > Build Week 1 Prototype`
 - Detailed handoff: [docs/week1-prototype.md](docs/week1-prototype.md)
 
@@ -25,11 +25,11 @@ Controls:
 
 ## Week 1 Scope
 
-- Top-down player movement with normalized diagonal input
+- 2D player movement with normalized diagonal input and character-foot Y sorting
 - Short-range attack with cooldown and enemy layer filtering
 - Health, damage, death and defeat handling
 - Pursuing enemy with interval-limited contact damage
-- Four physical room boundaries and camera follow
+- Angled room boundary, split foreground/collision props, occlusion fade and camera follow
 - Health HUD, objective text and victory/defeat states
 - Idempotent editor scene builder
 
@@ -38,7 +38,7 @@ Deferred to later weeks: San, Blessing data and selection, random maps, limb sys
 ## Verification
 
 - Unity compilation: no errors or warnings
-- EditMode tests: `14/14` passed
+- EditMode tests: `21/21` passed
 - MCP Play Mode smoke test: movement, room boundaries, combat, victory, defeat and contact damage verified
 - Original `Assets/Scenes/SampleScene.unity` remains unchanged
 
@@ -46,7 +46,7 @@ Deferred to later weeks: San, Blessing data and selection, random maps, limb sys
 
 ```text
 Assets/_Project/Runtime/     Runtime gameplay scripts
-Assets/_Project/Editor/      Week 1 scene builder
+Assets/_Project/Editor/      Week 1 and pseudo-3D technical scene builders
 Assets/_Project/Tests/       EditMode tests
 Assets/_Project/Scenes/      Playable prototype scene
 docs/                        Team handoff and planning documents

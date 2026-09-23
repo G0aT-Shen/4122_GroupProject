@@ -1,6 +1,6 @@
 # Development Record
 
-最后更新：`2026-09-23 18:11:51 +08:00`（Asia/Shanghai）
+最后更新：`2026-09-23 18:45:07 +08:00`（Asia/Shanghai）
 
 ## 当前基线
 
@@ -52,7 +52,19 @@
 - 墙体和高物件拆分碰撞底座与视觉前景。
 - 不在当前阶段引入 3D Rigidbody、CharacterController、多层寻路或真实跳跃。
 
+### C3 · 技术决策与伪 3D 样板
+
+- 完成时间：`2026-09-23 18:45:07 +08:00`。
+- 新增 ADR-0009~0012：正式输入采用 Input Actions；正式 UI 采用 UI Toolkit；San 使用独立 `SanChanged` 契约；地图采用二维物理的斜俯视伪 3D。
+- 新增独立场景 `Assets/_Project/Scenes/Pseudo3DTechPrototype.unity`，先验证菱形地面、斜角墙面、高物件碰撞底座/前景美术拆分、脚底 Y 排序和前景淡出。
+- 新增 `YSortRenderer`：运行证据为 `rear=840 < player=1119 < front=1280`。
+- 新增 `ForegroundOccluder2D`：遮挡时前景透明度降至 `0.30`，离开后恢复。
+- 技术样板验证通过后，共享 `Pseudo3DRoomBuilder` 已迁入 `Week1PrototypeBuilder`，正式场景继续使用 `Rigidbody2D`、`Collider2D` 和原有战斗逻辑。
+- 正式场景 Play Mode 冒烟：`Playing` 初始化正常；玩家/敌人二维刚体与 HUD 存在；斜角边界为 5 点闭合轮廓；三次攻击后敌人 HP 为 0、状态进入 `Victory`；脚本模拟 100 个物理步后玩家被东侧边界阻挡在 `x=7.31`。
+- EditMode 最终为 `21/21` 通过，0 失败，0 跳过；新增测试覆盖 Y 排序、遮挡透明度与房间结构。
+- `Assets/Scenes/SampleScene.unity` 未修改。
+
 ## 下一步
 
-1. 完成 C3：输入架构、UI 技术栈和 San 事件接入点决策。
-2. 在独立技术样板中验证伪 3D 房间、美术遮挡和 Y 排序，再迁移正式地图。
+1. 按 ADR-0009 把原型设备直读迁移到 `.inputactions` 资产。
+2. 按 ADR-0010/0011 实现 San 数据、独立事件与 UI Toolkit HUD，不再扩展 `PrototypeHud.OnGUI()`。
