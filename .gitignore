@@ -65,6 +65,19 @@ Desktop.ini
 
 # Generic compiled/build artifacts from the remote repository template
 *.d
+
+# Local AI/MCP configuration and generated guidance (do not commit)
+.codex/
+.kitwright/
+AGENTS.md
+
+# KitWright MCP local runtime state (do not commit)
+/UserSettings/KitWrightMcpSettings.json
+/Library/KitWrightMcp/
+
+# Unity-generated local project files (do not commit)
+*.slnx
+/ProjectSettings/SceneTemplateSettings.json
 *.slo
 *.lo
 *.o
