@@ -34,6 +34,19 @@ namespace Whisper.Enemy
                 : offset.normalized * moveSpeed;
         }
 
+        private void OnDisable()
+        {
+            if (_body == null)
+            {
+                _body = GetComponent<Rigidbody2D>();
+            }
+
+            if (_body != null)
+            {
+                _body.linearVelocity = Vector2.zero;
+            }
+        }
+
         private bool CanPursue()
         {
             return target != null && targetHealth != null && !_health.IsDead && !targetHealth.IsDead;

@@ -33,3 +33,38 @@
 ## 已知限制
 
 KitWright MCP 的瞬时按键注入无法稳定驱动 Input System 的 `wasPressedThisFrame`。移动、攻击逻辑、胜负状态和场景重载已有自动化或 MCP 证据，但 `J`/鼠标左键攻击和 `R` 重启仍建议在 Unity Game View 由一名非作者成员手动复验。
+
+## C2 · main 运行基线复验
+
+- 验证时间：`2026-09-23 18:01:46 +08:00`
+- 验证分支：`main`（开始时 HEAD `daf83f4`）
+- Unity：`6000.6.2f1`
+- 场景：`Assets/_Project/Scenes/Week1Prototype.unity`
+- 编译：通过；编辑器完成刷新并进入 `ready`，本轮代次最终为 5；Console 为 0 error / 0 warning。
+- EditMode：修复前 `14/14`；补 `P1-1` 回归用例后最终 `15/15`，0 失败，0 跳过。
+- 最终测试运行 ID：`48deebd2-9d46-4677-9c00-feab04acde01`（原生 XML 归档运行）。
+- 最终 XML：[editmode-results-rerun.xml](editmode-results-rerun.xml)
+- XML SHA-256：`30741BE0AE77A8E48C81E7417622C748840823D52B42840C4EDB3127DF2F9FE8`
+
+### Play Mode 结果
+
+- 初始状态：Player / Drowned 的 `Rigidbody2D` 均启用，`PrototypeSession.State == Playing`。
+- 移动与墙体：刚体从 `x=7.25` 向右运动后停在 `x=8.399`，未穿过东墙；对角归一化速度为 `5.000`，等于配置速度。
+- 胜利：三次 `PlayerAttack.TryAttack` 将 Drowned 从 6 HP 降为 0，状态进入 `Victory`；敌人失活，追击与接触伤害关闭，后续攻击被锁定。
+- 接触伤害：在上千个物理帧跨度内按 `0.75s` 门控扣血，未出现逐帧伤害。
+- 失败：公开 `Health.ApplyDamage(Max)` 触发 `Defeat`，玩家与敌人控制锁定。
+- 场景重载：直接调用项目相同的 `SceneManager.LoadScene` 路径后恢复 `Playing` 与满血。
+- 输入限制：自动输入无法稳定保持 `Keyboard.current`，因此真实 `WASD`、`J`/鼠标左键及 `R` 按键路径标记为 `flaky / L4`，不计入通过率，仍需非作者在 Game View 手动复验。
+
+### P1-1 复现与关闭
+
+- 修复前：追击速度 `2.250`；进入 `Defeat` 后 `EnemyChaser.enabled == false`，但速度仍为 `2.250`；5 个固定步后继续移动 `0.225`。结论：运行缺陷 L3，已复现。
+- 修复：`EnemyChaser.OnDisable()` 保证 `Rigidbody2D.linearVelocity = Vector2.zero`，并兼容 `_body` 尚未缓存的生命周期边界。
+- 回归测试：`EnemyChaserTests.OnDisableStopsResidualVelocity`。
+- 修复后：失败前速度 `2.250`；禁用后立即为 `0.000`；5 个固定步后速度与位移均为 `0.000`。
+
+### 本轮视觉证据
+
+- 胜利画面：[c2-victory.png](c2-victory.png)，`2560x1440`，SHA-256 `3184AC77B64A70544C8CF0208AD7E467F53BD94CF18AA4323F1802F2704F1C83`。
+- P1-1 修复后失败画面：[c2-p1-1-fixed.png](c2-p1-1-fixed.png)，`2560x1440`，SHA-256 `ADC23317701C5A999A093F5D8654DD06A7BFA614BF1A6C594F157FAD4B8AE814`。
+- 两张图片均已人工检查，可见对应终局 HUD，非空白截图。
