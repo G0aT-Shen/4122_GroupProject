@@ -32,7 +32,7 @@
 
 ## 已知限制
 
-KitWright MCP 的瞬时按键注入无法稳定驱动 Input System 的 `wasPressedThisFrame`。移动、攻击逻辑、胜负状态和场景重载已有自动化或 MCP 证据，但 `J`/鼠标左键攻击和 `R` 重启仍建议在 Unity Game View 由一名非作者成员手动复验。
+KitWright MCP 的瞬时按键注入无法稳定驱动 Input System 的 `wasPressedThisFrame`，因此自动输入证据仍标记为工具链限制。该限制不再阻塞验收：用户已于 `2026-09-23 18:11:51 +08:00` 在 Unity Game View 人工确认 `WASD` 移动正常、鼠标左键攻击有效、`R` 可以重开。
 
 ## C2 · main 运行基线复验
 
@@ -54,7 +54,8 @@ KitWright MCP 的瞬时按键注入无法稳定驱动 Input System 的 `wasPress
 - 接触伤害：在上千个物理帧跨度内按 `0.75s` 门控扣血，未出现逐帧伤害。
 - 失败：公开 `Health.ApplyDamage(Max)` 触发 `Defeat`，玩家与敌人控制锁定。
 - 场景重载：直接调用项目相同的 `SceneManager.LoadScene` 路径后恢复 `Playing` 与满血。
-- 输入限制：自动输入无法稳定保持 `Keyboard.current`，因此真实 `WASD`、`J`/鼠标左键及 `R` 按键路径标记为 `flaky / L4`，不计入通过率，仍需非作者在 Game View 手动复验。
+- 人工输入复验：用户在 Unity Game View 确认 `WASD` 移动正常、鼠标左键攻击有效、`R` 可重开。
+- Play Mode 最终结论：`7/7` 通过；自动输入工具仍不稳定，但已由真实人工输入证据补齐。
 
 ### P1-1 复现与关闭
 
