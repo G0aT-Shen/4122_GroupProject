@@ -1,16 +1,16 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 using Whisper.Core;
 
 namespace Whisper.Player
 {
-    [RequireComponent(typeof(Rigidbody2D), typeof(Health))]
+    [RequireComponent(typeof(Rigidbody2D), typeof(Health), typeof(PrototypeInput))]
     public sealed class PlayerController : MonoBehaviour
     {
         [SerializeField, Min(0f)] private float moveSpeed = 5f;
 
         private Rigidbody2D _body;
         private Health _health;
+        private PrototypeInput _input;
         private Vector2 _moveInput;
         private bool _controlsEnabled = true;
 
@@ -21,6 +21,7 @@ namespace Whisper.Player
         {
             _body = GetComponent<Rigidbody2D>();
             _health = GetComponent<Health>();
+            _input = GetComponent<PrototypeInput>();
         }
 
         private void Update()
@@ -61,25 +62,12 @@ namespace Whisper.Player
 
         private Vector2 ReadMovement()
         {
-            if (!CanMove() || Keyboard.current == null)
+            if (!CanMove())
             {
                 return Vector2.zero;
             }
 
-            var keyboard = Keyboard.current;
-            var horizontal = ReadAxis(
-                keyboard.aKey.isPressed || keyboard.leftArrowKey.isPressed,
-                keyboard.dKey.isPressed || keyboard.rightArrowKey.isPressed);
-            var vertical = ReadAxis(
-                keyboard.sKey.isPressed || keyboard.downArrowKey.isPressed,
-                keyboard.wKey.isPressed || keyboard.upArrowKey.isPressed);
-
-            return MovementMath.Normalize(new Vector2(horizontal, vertical));
-        }
-
-        private static float ReadAxis(bool negative, bool positive)
-        {
-            return (positive ? 1f : 0f) - (negative ? 1f : 0f);
+            return MovementMath.Normalize(_input.Move);
         }
     }
 }

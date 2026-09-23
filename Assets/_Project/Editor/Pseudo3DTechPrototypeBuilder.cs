@@ -43,6 +43,7 @@ namespace Whisper.Editor
             body.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
             body.interpolation = RigidbodyInterpolation2D.Interpolate;
             player.AddComponent<Health>();
+            PrototypeInputBuilder.Add(player);
             player.AddComponent<PlayerController>();
             Pseudo3DRoomBuilder.AddYSort(player, -0.54f);
             return player;

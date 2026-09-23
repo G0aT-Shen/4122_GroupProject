@@ -1,11 +1,10 @@
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.InputSystem;
 using Whisper.Core;
 
 namespace Whisper.Player
 {
-    [RequireComponent(typeof(Health), typeof(PlayerController))]
+    [RequireComponent(typeof(Health), typeof(PlayerController), typeof(PrototypeInput))]
     public sealed class PlayerAttack : MonoBehaviour
     {
         [SerializeField, Min(1)] private int damage = 2;
@@ -17,6 +16,7 @@ namespace Whisper.Player
         private readonly HashSet<Health> _hitTargets = new();
         private PlayerController _controller;
         private Health _health;
+        private PrototypeInput _input;
         private AttackCooldown _attackCooldown;
         private bool _controlsEnabled = true;
 
@@ -26,12 +26,13 @@ namespace Whisper.Player
         {
             _controller = GetComponent<PlayerController>();
             _health = GetComponent<Health>();
+            _input = GetComponent<PrototypeInput>();
             _attackCooldown = new AttackCooldown(cooldown);
         }
 
         private void Update()
         {
-            if (!CanAttack() || !AttackPressed())
+            if (!CanAttack() || !_input.AttackPressed)
             {
                 return;
             }
@@ -75,13 +76,6 @@ namespace Whisper.Player
         private bool CanAttack()
         {
             return _controlsEnabled && _health != null && !_health.IsDead;
-        }
-
-        private static bool AttackPressed()
-        {
-            var mousePressed = Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame;
-            var keyboardPressed = Keyboard.current != null && Keyboard.current.jKey.wasPressedThisFrame;
-            return mousePressed || keyboardPressed;
         }
 
         private void OnDrawGizmosSelected()

@@ -1,6 +1,6 @@
 # Development Record
 
-最后更新：`2026-09-23 18:45:07 +08:00`（Asia/Shanghai）
+最后更新：`2026-09-23 20:25:13 +08:00`（Asia/Shanghai）
 
 ## 当前基线
 
@@ -64,7 +64,16 @@
 - EditMode 最终为 `21/21` 通过，0 失败，0 跳过；新增测试覆盖 Y 排序、遮挡透明度与房间结构。
 - `Assets/Scenes/SampleScene.unity` 未修改。
 
+### 第二周 · 输入迁移
+
+- 完成时间：`2026-09-23 20:25:13 +08:00`。
+- 新建 `WhisperActions.inputactions`：`Gameplay/Move` 保留 WASD、方向键和左摇杆；`Gameplay/Attack` 保留 J 与鼠标左键；`UI/Restart` 绑定 R。
+- 新建 `PrototypeInput` 管理运行时动作实例。正式场景胜负确定后切换到 UI Action Map，使鼠标点击不再触发攻击；重开从 UI Action 读取。
+- `PlayerController`、`PlayerAttack`、`PrototypeSession` 已移除键盘/鼠标设备直读；正式地图和独立技术样板已重建并绑定输入资产。
+- Unity 编译通过，EditMode `23/23` 通过。Play Mode 注入验证：`W+D = (0.71, 0.71)`、左键攻击 Action 有效、终局 UI 关闭攻击且 R 动作有效。
+- 用户在本轮确认 WASD 移动和 R 重开正常；鼠标左键已做自动注入验证。
+- 证据：`docs/evidence/week2/input-actions-verification.md`。
+
 ## 下一步
 
-1. 按 ADR-0009 把原型设备直读迁移到 `.inputactions` 资产。
-2. 按 ADR-0010/0011 实现 San 数据、独立事件与 UI Toolkit HUD，不再扩展 `PrototypeHud.OnGUI()`。
+1. 按 ADR-0010/0011 实现 San 数据、独立事件与 UI Toolkit HUD，不再扩展 `PrototypeHud.OnGUI()`。

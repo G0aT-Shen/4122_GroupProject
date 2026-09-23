@@ -38,7 +38,7 @@ Deferred to later weeks: San, Blessing data and selection, random maps, limb sys
 ## Verification
 
 - Unity compilation: no errors or warnings
-- EditMode tests: `21/21` passed
+- EditMode tests: `23/23` passed
 - MCP Play Mode smoke test: movement, room boundaries, combat, victory, defeat and contact damage verified
 - Original `Assets/Scenes/SampleScene.unity` remains unchanged
 
@@ -60,3 +60,4 @@ docs/                        Team handoff and planning documents
 - [Contribution and Git workflow](CONTRIBUTING.md)
 - [Week 1 acceptance evidence](docs/evidence/week1/verification.md)
 - [Week 1 progress report](docs/reports/week1.md)
+- [Week 2 input migration evidence](docs/evidence/week2/input-actions-verification.md)

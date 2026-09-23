@@ -3,6 +3,7 @@
   "rootNamespace": "Whisper.Editor",
   "references": [
     "Whisper.Runtime",
+    "Unity.InputSystem",
     "Unity.RenderPipelines.Universal.Runtime",
     "Unity.RenderPipelines.Universal.2D.Runtime"
   ],

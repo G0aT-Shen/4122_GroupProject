@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using Whisper.Core;
 using Whisper.Enemy;
@@ -20,6 +19,7 @@ namespace Whisper.Prototype
         [SerializeField] private Health enemyHealth;
         [SerializeField] private PlayerController playerController;
         [SerializeField] private PlayerAttack playerAttack;
+        [SerializeField] private PrototypeInput playerInput;
         [SerializeField] private EnemyChaser enemyChaser;
         [SerializeField] private ContactDamage contactDamage;
 
@@ -28,9 +28,9 @@ namespace Whisper.Prototype
 
         private void OnEnable()
         {
-            if (playerHealth == null || enemyHealth == null)
+            if (playerHealth == null || enemyHealth == null || playerInput == null)
             {
-                Debug.LogError("PrototypeSession requires player and enemy health references.", this);
+                Debug.LogError("PrototypeSession requires player, enemy and input references.", this);
                 enabled = false;
                 return;
             }
@@ -54,12 +54,12 @@ namespace Whisper.Prototype
 
         private void Update()
         {
-            if (State == PrototypeState.Playing || Keyboard.current == null)
+            if (State == PrototypeState.Playing)
             {
                 return;
             }
 
-            if (Keyboard.current.rKey.wasPressedThisFrame)
+            if (playerInput.RestartPressed)
             {
                 SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
             }
@@ -87,6 +87,7 @@ namespace Whisper.Prototype
             State = nextState;
             playerController.SetControlsEnabled(false);
             playerAttack.SetControlsEnabled(false);
+            playerInput.SwitchToUi();
             enemyChaser.enabled = false;
             contactDamage.enabled = false;
         }

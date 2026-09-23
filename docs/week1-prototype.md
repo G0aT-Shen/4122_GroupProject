@@ -7,6 +7,7 @@
 - 伪 3D 技术样板：`Assets/_Project/Scenes/Pseudo3DTechPrototype.unity`
 - 菜单重建入口：`Whisper > Build Week 1 Prototype`
 - 技术样板重建入口：`Whisper > Build Pseudo 3D Tech Prototype`
+- 输入资产：`Assets/_Project/Input/WhisperActions.inputactions`
 - 场景已加入 Build Settings；原有 `Assets/Scenes/SampleScene.unity` 未修改。
 
 打开原型场景后进入 Play Mode 即可试玩。
@@ -32,7 +33,7 @@
 ## 验收结果
 
 - Unity 脚本编译通过，无编译错误。
-- EditMode 测试共 `21` 项，覆盖生命值事件、移动归一化、攻击冷却、接触伤害间隔、墙体碰撞形状、首个终局结果保护、Y 排序、遮挡透明度及伪 3D 房间结构。
+- 当前 EditMode 测试共 `23` 项；新增输入绑定与 Gameplay/UI Action Map 切换验证。
 - MCP Play Mode 已验证：移动速度、房间边界、三次近战攻击击败敌人、胜利状态、接触伤害和失败状态。
 - 最终截图与测试结果已归档到 `docs/evidence/week1/`。
 - KitWright 的 `capture_game_view` 在 Unity 6.6 下会产生 RenderTexture 捕获异常；验收截图改为通过 MCP 调用 Unity 原生 `ScreenCapture`，不影响游戏运行。

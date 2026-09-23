@@ -56,6 +56,7 @@ namespace Whisper.Editor
 
             var health = player.AddComponent<Health>();
             SetInt(health, "maxHealth", 10);
+            PrototypeInputBuilder.Add(player);
             var controller = player.AddComponent<PlayerController>();
             var attack = player.AddComponent<PlayerAttack>();
             Pseudo3DRoomBuilder.AddYSort(player, -0.36f);
@@ -123,6 +124,7 @@ namespace Whisper.Editor
             SetObject(session, "enemyHealth", enemy);
             SetObject(session, "playerController", player.GetComponent<PlayerController>());
             SetObject(session, "playerAttack", player.GetComponent<PlayerAttack>());
+            SetObject(session, "playerInput", player.GetComponent<PrototypeInput>());
             SetObject(session, "enemyChaser", enemy.GetComponent<EnemyChaser>());
             SetObject(session, "contactDamage", enemy.GetComponent<ContactDamage>());
 
