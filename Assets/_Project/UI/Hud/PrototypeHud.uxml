@@ -1,0 +1,25 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Style src="../Shared/Theme.uss" />
+    <ui:Style src="PrototypeHud.uss" />
+    <ui:VisualElement name="hudRoot" class="hud-root" picking-mode="Ignore">
+        <ui:VisualElement class="hud-panel" picking-mode="Ignore">
+            <ui:Label text="WHISPER OF THE DROWNED PORT" class="hud-title" picking-mode="Ignore" />
+            <ui:VisualElement class="hud-stat" picking-mode="Ignore">
+                <ui:ProgressBar name="healthBar" class="hud-bar" picking-mode="Ignore" />
+                <ui:Label name="healthValue" text="HP 10/10" class="hud-value" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement class="hud-stat" picking-mode="Ignore">
+                <ui:ProgressBar name="sanBar" class="hud-bar hud-bar--san" picking-mode="Ignore" />
+                <ui:Label name="sanValue" text="SAN 100/100" class="hud-value" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:Label text="Move: WASD / Arrows    Attack: J / Left Click" class="hud-hint" picking-mode="Ignore" />
+            <ui:Label text="Objective: silence the Drowned" class="hud-hint" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement name="endScreen" class="end-screen is-hidden" picking-mode="Ignore">
+            <ui:VisualElement class="end-card" picking-mode="Ignore">
+                <ui:Label name="endMessage" class="end-message" picking-mode="Ignore" />
+                <ui:Label text="PRESS R TO RESTART" class="restart-hint" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

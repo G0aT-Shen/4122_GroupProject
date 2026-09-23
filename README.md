@@ -23,23 +23,24 @@ Controls:
 - Attack: `J` or left mouse button
 - Restart after victory or defeat: `R`
 
-## Week 1 Scope
+## Implemented Prototype Scope
 
 - 2D player movement with normalized diagonal input and character-foot Y sorting
 - Short-range attack with cooldown and enemy layer filtering
 - Health, damage, death and defeat handling
 - Pursuing enemy with interval-limited contact damage
 - Angled room boundary, split foreground/collision props, occlusion fade and camera follow
-- Health HUD, objective text and victory/defeat states
+- UI Toolkit health/San HUD, objective text and victory/defeat states
 - Idempotent editor scene builder
 
-Deferred to later weeks: San, Blessing data and selection, random maps, limb systems, Boss gate and final art assets.
+San data and the `San >= 40` admission rule are available. Gameplay sources that change San, the Boss room entrance, Blessing selection, random maps, limb systems and final art remain for later work.
 
 ## Verification
 
 - Unity compilation: no errors or warnings
-- EditMode tests: `23/23` passed
+- EditMode tests: `30/30` passed
 - MCP Play Mode smoke test: movement, room boundaries, combat, victory, defeat and contact damage verified
+- Editor Play Mode: San/health HUD updates and both end-state overlays verified
 - Original `Assets/Scenes/SampleScene.unity` remains unchanged
 
 ## Project Structure
@@ -49,6 +50,7 @@ Assets/_Project/Runtime/     Runtime gameplay scripts
 Assets/_Project/Editor/      Week 1 and pseudo-3D technical scene builders
 Assets/_Project/Tests/       EditMode tests
 Assets/_Project/Scenes/      Playable prototype scene
+Assets/_Project/UI/          Shared theme, panel settings and HUD UXML/USS
 docs/                        Team handoff and planning documents
 ```
 
@@ -61,3 +63,4 @@ docs/                        Team handoff and planning documents
 - [Week 1 acceptance evidence](docs/evidence/week1/verification.md)
 - [Week 1 progress report](docs/reports/week1.md)
 - [Week 2 input migration evidence](docs/evidence/week2/input-actions-verification.md)
+- [Week 2 San and UI Toolkit HUD evidence](docs/evidence/week2/san-ui-verification.md)

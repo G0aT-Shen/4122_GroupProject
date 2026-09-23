@@ -1,6 +1,6 @@
 # Development Record
 
-最后更新：`2026-09-23 20:25:13 +08:00`（Asia/Shanghai）
+最后更新：`2026-09-23 21:18:11 +08:00`（Asia/Shanghai）
 
 ## 当前基线
 
@@ -74,6 +74,17 @@
 - 用户在本轮确认 WASD 移动和 R 重开正常；鼠标左键已做自动注入验证。
 - 证据：`docs/evidence/week2/input-actions-verification.md`。
 
+### 第二周 · San 与 UI Toolkit HUD
+
+- 完成时间：`2026-09-23 21:18:11 +08:00`。
+- 新增 `SanState`：独立于生命值，默认 `100/100`，变化按 `0..Maximum` 截断，并以 `SanChanged` 发布变化前后值、上限与原因。`SanDisplayModel` 专门订阅这一事件。
+- 新增 `BossSanGate`，以 `San >= 40` 判定准入；测试覆盖 39/40/41。当前只提供规则，Boss 房入口尚未接入。
+- 用 UXML、USS、项目级 `PanelSettings` 和 `UIDocument` 替换正式场景中的 `PrototypeHud.OnGUI()`；生命、San、目标、胜负与重开提示由显式控制器更新。
+- 根据实机画面加大状态面板与终局卡片，提高 HP/San 条对比度；San 低于 40 和低生命值突出显示。移除旧 `PrototypeHud` 脚本。
+- 正式场景已重建；EditMode `30/30` 通过。Play Mode 验证 `HP 8/10`、`SAN 39/100`、胜负遮罩与居中提示，并保存三张截图。
+- 运行时 San 变化目前通过 `ChangeBy(amount, reason)` 接入；正式关卡的 San 变化来源尚未实现。Unity Test Runner 的 PlayMode 自动运行卡在测试初始化，改以 Editor Play Mode 逐项核验，未将其计为自动通过。
+- 证据：`docs/evidence/week2/san-ui-verification.md`。
+
 ## 下一步
 
-1. 按 ADR-0010/0011 实现 San 数据、独立事件与 UI Toolkit HUD，不再扩展 `PrototypeHud.OnGUI()`。
+1. 为关卡事件和赐福接入 San 变化来源，再将 `BossSanGate` 接到实际 Boss 房入口。

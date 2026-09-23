@@ -1,0 +1,17 @@
+:root {
+    --hud-background: #243748;
+    --hud-track: #0c1620;
+    --hud-text: #f5f0e5;
+    --hud-accent: #ffd480;
+    --hud-health: #ec6969;
+    --hud-san: #6bd6e0;
+    --hud-critical: #ff9d72;
+}
+
+.unity-ui-document__root {
+    flex-grow: 1;
+}
+
+.unity-label {
+    min-height: 18px;
+}

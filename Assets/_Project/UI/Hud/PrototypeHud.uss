@@ -1,0 +1,132 @@
+.hud-root {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    color: var(--hud-text);
+}
+
+.hud-panel {
+    margin-left: 24px;
+    margin-top: 24px;
+    padding: 20px 22px;
+    width: 520px;
+    background-color: var(--hud-background);
+    border-top-width: 3px;
+    border-right-width: 3px;
+    border-bottom-width: 3px;
+    border-left-width: 3px;
+    border-top-color: var(--hud-accent);
+    border-right-color: var(--hud-accent);
+    border-bottom-color: var(--hud-accent);
+    border-left-color: var(--hud-accent);
+}
+
+.hud-title {
+    color: var(--hud-accent);
+    font-size: 22px;
+    -unity-font-style: bold;
+    margin-bottom: 16px;
+    min-height: 30px;
+}
+
+.hud-stat {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 10px;
+    min-height: 28px;
+}
+
+.hud-bar {
+    flex-grow: 1;
+    height: 22px;
+    margin-right: 14px;
+}
+
+.hud-bar .unity-progress-bar__container,
+.hud-bar .unity-progress-bar__background,
+.hud-bar .unity-progress-bar__progress {
+    height: 100%;
+}
+
+.hud-bar .unity-progress-bar__background {
+    background-color: var(--hud-track);
+    overflow: hidden;
+}
+
+.hud-bar .unity-progress-bar__progress {
+    background-color: var(--hud-health);
+}
+
+.hud-bar--san .unity-progress-bar__progress {
+    background-color: var(--hud-san);
+}
+
+.hud-bar .unity-progress-bar__title {
+    display: none;
+}
+
+.hud-value {
+    width: 132px;
+    font-size: 19px;
+    -unity-font-style: bold;
+    min-height: 26px;
+}
+
+.stat-critical {
+    color: var(--hud-critical);
+}
+
+.hud-hint {
+    font-size: 15px;
+    min-height: 22px;
+    margin-top: 6px;
+}
+
+.end-screen {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(2, 8, 14, 0.52);
+}
+
+.end-card {
+    width: 620px;
+    padding: 34px 28px;
+    background-color: var(--hud-background);
+    border-top-width: 4px;
+    border-right-width: 4px;
+    border-bottom-width: 4px;
+    border-left-width: 4px;
+    border-top-color: var(--hud-accent);
+    border-right-color: var(--hud-accent);
+    border-bottom-color: var(--hud-accent);
+    border-left-color: var(--hud-accent);
+}
+
+.end-message {
+    color: var(--hud-accent);
+    font-size: 32px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    white-space: normal;
+    min-height: 44px;
+}
+
+.restart-hint {
+    color: var(--hud-text);
+    font-size: 22px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    min-height: 30px;
+    margin-top: 16px;
+}
+
+.is-hidden {
+    display: none;
+}

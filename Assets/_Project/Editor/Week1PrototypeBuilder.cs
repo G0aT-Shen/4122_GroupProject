@@ -56,6 +56,7 @@ namespace Whisper.Editor
 
             var health = player.AddComponent<Health>();
             SetInt(health, "maxHealth", 10);
+            player.AddComponent<SanState>();
             PrototypeInputBuilder.Add(player);
             var controller = player.AddComponent<PlayerController>();
             var attack = player.AddComponent<PlayerAttack>();
@@ -128,8 +129,7 @@ namespace Whisper.Editor
             SetObject(session, "enemyChaser", enemy.GetComponent<EnemyChaser>());
             SetObject(session, "contactDamage", enemy.GetComponent<ContactDamage>());
 
-            var hud = sessionObject.AddComponent<PrototypeHud>();
-            SetObject(hud, "session", session);
+            PrototypeHudBuilder.Add(sessionObject, session, player.GetComponent<SanState>());
         }
 
         public static GameObject CreateWall(string name, Vector2 position, Vector2 scale)

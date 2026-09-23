@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using Whisper.Core;
@@ -25,6 +26,7 @@ namespace Whisper.Prototype
 
         public PrototypeState State { get; private set; } = PrototypeState.Playing;
         public Health PlayerHealth => playerHealth;
+        public event Action<PrototypeState> StateChanged;
 
         private void OnEnable()
         {
@@ -85,6 +87,7 @@ namespace Whisper.Prototype
             }
 
             State = nextState;
+            StateChanged?.Invoke(State);
             playerController.SetControlsEnabled(false);
             playerAttack.SetControlsEnabled(false);
             playerInput.SwitchToUi();
