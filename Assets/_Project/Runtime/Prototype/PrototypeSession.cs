@@ -78,7 +78,13 @@ namespace Whisper.Prototype
 
         private void Finish(PrototypeState state)
         {
-            State = state;
+            var nextState = PrototypeSessionRules.ResolveFinalState(State, state);
+            if (nextState == State)
+            {
+                return;
+            }
+
+            State = nextState;
             playerController.SetControlsEnabled(false);
             playerAttack.SetControlsEnabled(false);
             enemyChaser.enabled = false;

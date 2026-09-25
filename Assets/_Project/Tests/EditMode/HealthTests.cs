@@ -43,6 +43,24 @@ namespace Whisper.Tests.EditMode
         }
 
         [Test]
+        public void DamagePublishesCurrentAndMaximumHealth()
+        {
+            var health = CreateHealth(12);
+            var current = -1;
+            var maximum = -1;
+            health.Changed += (value, max) =>
+            {
+                current = value;
+                maximum = max;
+            };
+
+            health.ApplyDamage(3);
+
+            Assert.That(current, Is.EqualTo(9));
+            Assert.That(maximum, Is.EqualTo(12));
+        }
+
+        [Test]
         public void HealingClampsAtMaximumAndDeadTargetsIgnoreHealing()
         {
             var health = CreateHealth(10);
