@@ -19,6 +19,13 @@ For a new checkout, install Unity `6000.6.2f1` with Unity Hub and open the repos
 2. Open `Assets/_Project/Scenes/Week1Prototype.unity`.
 3. Press Play.
 
+### 中文：新电脑首次运行
+
+1. 从 GitHub 克隆本仓库，并通过 Unity Hub 安装 Unity `6000.6.2f1`。
+2. 在 Unity Hub 中打开仓库根目录作为 Unity 工程；首次打开时保持联网，让 Unity Package Manager 下载注册表依赖，并等待脚本编译完成。
+3. CSharp Console `2.4.1` 已包含在 `Vendor/com.zh1zh1.csharpconsole` 中，无需另行克隆相邻目录。
+4. 打开场景 `Assets/_Project/Scenes/Week1Prototype.unity`，点击 Play 运行。
+
 Controls:
 
 - Move: `WASD` or arrow keys
