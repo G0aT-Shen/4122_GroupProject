@@ -1,0 +1,25 @@
+{
+    "name": "Zh1Zh1.CSharpConsole.Runtime",
+    "rootNamespace": "Zh1Zh1.CSharpConsole",
+    "references": [
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "DEVELOPMENT_BUILD || UNITY_EDITOR"
+    ],
+    "versionDefines": [
+        {
+            "name": "com.unity.test-framework",
+            "expression": "1.0",
+            "define": "ZH1ZH1_CSC_TEST_FRAMEWORK"
+        }
+    ],
+    "noEngineReferences": false
+}

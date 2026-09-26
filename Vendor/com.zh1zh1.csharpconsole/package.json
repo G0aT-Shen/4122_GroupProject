@@ -1,0 +1,24 @@
+{
+  "name": "com.zh1zh1.csharpconsole",
+  "displayName": "CSharp Console",
+  "version": "2.4.1",
+  "unity": "2022.3",
+  "description": "Unity C# REPL and remote console package for editor and runtime execution",
+  "license": "Apache-2.0",
+  "author": {
+    "name": "nqb"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zh1zh1/com.zh1zh1.csharpconsole.git"
+  },
+  "keywords": [
+    "csharp",
+    "repl",
+    "console",
+    "roslyn"
+  ],
+  "bugs": {
+    "url": "https://github.com/zh1zh1/com.zh1zh1.csharpconsole/issues"
+  }
+}

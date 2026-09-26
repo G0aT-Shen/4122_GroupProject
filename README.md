@@ -13,6 +13,8 @@ The repository currently contains the Week 1 playable prototype:
 
 ## Run The Prototype
 
+For a new checkout, install Unity `6000.6.2f1` with Unity Hub and open the repository root as the Unity project. Wait for Unity Package Manager to resolve packages and for script compilation to finish. The CSharp Console `2.4.1` package is included at `Vendor/com.zh1zh1.csharpconsole`; no neighboring repository is required. Package Manager needs internet access to download packages from the Unity registry.
+
 1. Open the project with Unity `6000.6.2f1`.
 2. Open `Assets/_Project/Scenes/Week1Prototype.unity`.
 3. Press Play.
