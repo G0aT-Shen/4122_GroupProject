@@ -1,0 +1,164 @@
+{
+  "id": "elite",
+  "name": "无声钟庭",
+  "type": "elite",
+  "logicalSize": [
+    18,
+    18
+  ],
+  "canvasPx": [
+    704,
+    480
+  ],
+  "originPx": [
+    352,
+    96
+  ],
+  "projection": {
+    "kind": "2:1 dimetric",
+    "sourceTile": [
+      16,
+      16
+    ],
+    "screenDiamond": [
+      32,
+      16
+    ],
+    "tileStepPx": [
+      16,
+      8
+    ],
+    "platformDepthPx": 24,
+    "backWallHeightPx": 48,
+    "origin": "top center of each room",
+    "screenFormula": "x = centerX + 16 * (u - v), y = 96 + 8 * (u + v)"
+  },
+  "files": {
+    "native": "rooms/elite.ase",
+    "composite": "rooms/elite.png",
+    "ground": "rooms/elite_ground.png",
+    "architecture": "rooms/elite_architecture.png",
+    "props": "rooms/elite_props.png",
+    "foreground": "rooms/elite_foreground.png",
+    "collisionGuide": "rooms/elite_collision_REFERENCE.png",
+    "doorGuide": "rooms/elite_guides.png",
+    "logicalCollision": "rooms/elite_collision.csv"
+  },
+  "doors": [
+    {
+      "side": "front_sw",
+      "from": "blessing",
+      "logicalCell": [
+        17,
+        9
+      ],
+      "screenEdgePx": [
+        496,
+        312
+      ]
+    },
+    {
+      "side": "back_ne",
+      "to": "rest",
+      "reward": "rest",
+      "logicalCell": [
+        9,
+        0
+      ],
+      "screenEdgePx": [
+        496,
+        168
+      ]
+    }
+  ],
+  "markers": {
+    "arrival": {
+      "logicalCell": [
+        9,
+        14
+      ],
+      "screenFootPx": [
+        272,
+        288
+      ]
+    },
+    "elite": {
+      "logicalCell": [
+        9,
+        9
+      ],
+      "screenFootPx": [
+        352,
+        248
+      ]
+    },
+    "enemies": [
+      {
+        "logicalCell": [
+          5,
+          7
+        ],
+        "screenFootPx": [
+          320,
+          200
+        ]
+      },
+      {
+        "logicalCell": [
+          13,
+          7
+        ],
+        "screenFootPx": [
+          448,
+          264
+        ]
+      },
+      {
+        "logicalCell": [
+          6,
+          12
+        ],
+        "screenFootPx": [
+          256,
+          248
+        ]
+      },
+      {
+        "logicalCell": [
+          12,
+          12
+        ],
+        "screenFootPx": [
+          352,
+          296
+        ]
+      }
+    ]
+  },
+  "blockedCells": [
+    [
+      3,
+      3
+    ],
+    [
+      14,
+      3
+    ],
+    [
+      3,
+      14
+    ],
+    [
+      14,
+      14
+    ],
+    [
+      9,
+      5
+    ],
+    [
+      8,
+      5
+    ]
+  ]
+}

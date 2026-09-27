@@ -1,0 +1,32 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Style src="../Shared/Theme.uss" />
+    <ui:Style src="PrototypeHud.uss" />
+    <ui:Style src="Week2CombatHud.uss" />
+    <ui:VisualElement name="hudRoot" class="hud-root" picking-mode="Ignore">
+        <ui:VisualElement class="hud-panel" picking-mode="Ignore">
+            <ui:Label text="WHISPER OF THE DROWNED PORT" class="hud-title" picking-mode="Ignore" />
+            <ui:VisualElement class="hud-stat" picking-mode="Ignore">
+                <ui:ProgressBar name="healthBar" class="hud-bar" picking-mode="Ignore" />
+                <ui:Label name="healthValue" text="HP 10/10" class="hud-value" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement class="hud-stat" picking-mode="Ignore">
+                <ui:ProgressBar name="sanBar" class="hud-bar hud-bar--san" picking-mode="Ignore" />
+                <ui:Label name="sanValue" text="SAN 100/100" class="hud-value" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:Label name="roomStatus" text="ROOM 1   WAVE 1/2" class="hud-hint" picking-mode="Ignore" />
+            <ui:Label name="rewardStatus" text="ROOMS CLEARED 0   REWARDS CLAIMED 0" class="hud-hint" picking-mode="Ignore" />
+            <ui:Label text="MOVE  WASD / Arrows     AIM  Mouse / Right Stick" class="hud-hint" picking-mode="Ignore" />
+            <ui:Label text="COMBO  J / Left Click / RB     DODGE  Space / A     BREAKER  Q / LB" class="hud-hint" picking-mode="Ignore" />
+            <ui:Label name="combatStatus" text="COMBO  READY     DODGE  READY     BREAKER  READY" class="hud-hint combat-status" picking-mode="Ignore" />
+            <ui:Toggle name="reducedMotion" label="Reduce combat motion (no shake / afterimages)" class="combat-motion" />
+        </ui:VisualElement>
+        <ui:VisualElement name="choiceScreen" class="end-screen is-hidden">
+            <ui:VisualElement class="end-card">
+                <ui:Label name="choiceTitle" class="end-message" picking-mode="Ignore" />
+                <ui:Label name="choiceDetail" class="choice-detail" picking-mode="Ignore" />
+                <ui:Button name="choiceButton" class="choice-button" text="CONTINUE" />
+                <ui:Button name="bossChoiceButton" class="choice-button choice-button--boss is-hidden" text="ENTER BOSS ROOM" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

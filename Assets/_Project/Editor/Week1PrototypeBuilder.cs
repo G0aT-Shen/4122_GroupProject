@@ -20,28 +20,28 @@ namespace Whisper.Editor
         [MenuItem("Whisper/Build Week 1 Prototype")]
         public static void Build()
         {
+            BuildScene(ScenePath, "Week1Prototype", (_, player, enemy) => CreateSession(player, enemy));
+        }
+
+        internal static void BuildScene(string scenePath, string sceneName, Action<GameObject, Health, Health> configure)
+        {
             EnsureFolder("Assets/_Project/Scenes");
             var enemyLayer = EnsureLayer("Enemy");
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
-            scene.name = "Week1Prototype";
+            scene.name = sceneName;
 
-            CreateRoom();
+            var room = Pseudo3DRoomBuilder.Build($"{sceneName} Room");
             var player = CreatePlayer();
             var enemy = CreateEnemy(enemyLayer, player);
             CreateCamera(player.transform);
             CreateGlobalLight();
-            CreateSession(player, enemy);
+            configure(room, player, enemy);
 
-            EditorSceneManager.SaveScene(scene, ScenePath);
-            EnsureBuildSettings(ScenePath);
+            EditorSceneManager.SaveScene(scene, scenePath);
+            EnsureBuildSettings(scenePath);
             AssetDatabase.SaveAssets();
             Selection.activeGameObject = player.gameObject;
-            Debug.Log($"Built Week 1 prototype at {ScenePath}");
-        }
-
-        private static void CreateRoom()
-        {
-            Pseudo3DRoomBuilder.Build("Week 1 Pseudo 3D Room");
+            Debug.Log($"Built {sceneName} at {scenePath}");
         }
 
         private static Health CreatePlayer()

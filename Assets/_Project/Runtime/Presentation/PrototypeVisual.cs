@@ -21,6 +21,10 @@ namespace Whisper.Presentation
         private void Awake()
         {
             var renderer = GetComponent<SpriteRenderer>();
+            // A room can replace the prototype graphic before activation.
+            // Keep that authored sprite instead of restoring the placeholder.
+            if (renderer.sprite != null && renderer.sprite != _squareSprite && renderer.sprite != _diamondSprite)
+                return;
             renderer.sprite = shape == VisualShape.Diamond ? GetDiamondSprite() : GetSquareSprite();
             renderer.color = color;
             renderer.sortingOrder = sortingOrder;

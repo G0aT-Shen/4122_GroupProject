@@ -1,0 +1,167 @@
+{
+  "id": "rest",
+  "name": "煤灯避难所",
+  "type": "rest",
+  "logicalSize": [
+    16,
+    16
+  ],
+  "canvasPx": [
+    640,
+    448
+  ],
+  "originPx": [
+    320,
+    96
+  ],
+  "projection": {
+    "kind": "2:1 dimetric",
+    "sourceTile": [
+      16,
+      16
+    ],
+    "screenDiamond": [
+      32,
+      16
+    ],
+    "tileStepPx": [
+      16,
+      8
+    ],
+    "platformDepthPx": 24,
+    "backWallHeightPx": 48,
+    "origin": "top center of each room",
+    "screenFormula": "x = centerX + 16 * (u - v), y = 96 + 8 * (u + v)"
+  },
+  "files": {
+    "native": "rooms/rest.ase",
+    "composite": "rooms/rest.png",
+    "ground": "rooms/rest_ground.png",
+    "architecture": "rooms/rest_architecture.png",
+    "props": "rooms/rest_props.png",
+    "foreground": "rooms/rest_foreground.png",
+    "collisionGuide": "rooms/rest_collision_REFERENCE.png",
+    "doorGuide": "rooms/rest_guides.png",
+    "logicalCollision": "rooms/rest_collision.csv"
+  },
+  "doors": [
+    {
+      "side": "front_sw",
+      "from": "elite",
+      "logicalCell": [
+        15,
+        8
+      ],
+      "screenEdgePx": [
+        448,
+        288
+      ]
+    },
+    {
+      "side": "back_ne",
+      "to": "treasure",
+      "reward": "relic",
+      "logicalCell": [
+        8,
+        0
+      ],
+      "screenEdgePx": [
+        448,
+        160
+      ]
+    },
+    {
+      "side": "front_se",
+      "to": "shop",
+      "reward": "shop",
+      "logicalCell": [
+        8,
+        15
+      ],
+      "screenEdgePx": [
+        192,
+        288
+      ]
+    }
+  ],
+  "markers": {
+    "arrival": {
+      "logicalCell": [
+        8,
+        12
+      ],
+      "screenFootPx": [
+        256,
+        264
+      ]
+    },
+    "sanRestore": {
+      "logicalCell": [
+        8,
+        7
+      ],
+      "screenFootPx": [
+        336,
+        224
+      ],
+      "interactionCell": [
+        9,
+        7
+      ]
+    }
+  },
+  "blockedCells": [
+    [
+      3,
+      3
+    ],
+    [
+      12,
+      3
+    ],
+    [
+      3,
+      12
+    ],
+    [
+      12,
+      12
+    ],
+    [
+      4,
+      7
+    ],
+    [
+      5,
+      7
+    ],
+    [
+      4,
+      8
+    ],
+    [
+      5,
+      8
+    ],
+    [
+      11,
+      6
+    ],
+    [
+      11,
+      7
+    ],
+    [
+      8,
+      4
+    ],
+    [
+      7,
+      7
+    ],
+    [
+      8,
+      7
+    ]
+  ]
+}

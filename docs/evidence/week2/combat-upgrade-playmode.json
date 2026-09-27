@@ -1,0 +1,76 @@
+{
+  "status": "completed",
+  "duration": 6.25,
+  "summary": {
+    "total": 9,
+    "passed": 9,
+    "failed": 0,
+    "skipped": 0,
+    "inconclusive": 0
+  },
+  "results": [
+    {
+      "FullName": "Whisper.Tests.PlayMode.CombatPlayModeTests.AttackWaitsForImpactAndDeduplicatesMultipleColliders",
+      "Status": "Passed",
+      "Duration": 0.5573869,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CombatPlayModeTests.BufferedComboRunsThreeDistinctStrikesAndResets",
+      "Status": "Passed",
+      "Duration": 2.0037579,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CombatPlayModeTests.DashMovesStopsAtWallAndHasBoundedInvulnerability",
+      "Status": "Passed",
+      "Duration": 0.2821231,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CombatPlayModeTests.EffectsCanDisableAfterTheirPoolWasDestroyed",
+      "Status": "Passed",
+      "Duration": 0.0116342,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CombatPlayModeTests.HurtUiAndDeathCancelBufferedActions",
+      "Status": "Passed",
+      "Duration": 0.3101821,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CombatPlayModeTests.KeyboardSpaceActuallyStartsDashAndUiDisablesIt",
+      "Status": "Passed",
+      "Duration": 0.8708331,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CombatPlayModeTests.MeleeAndSkillCannotDamageThroughWalls",
+      "Status": "Passed",
+      "Duration": 1.1973628,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CombatPlayModeTests.RealCA01RigShowsStrikePoseAtDamageWindow",
+      "Status": "Passed",
+      "Duration": 0.2397886,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CombatPlayModeTests.SkillHasIndependentCooldownAndCannotOverlapDash",
+      "Status": "Passed",
+      "Duration": 0.752459,
+      "Message": null,
+      "StackTrace": null
+    }
+  ]
+}

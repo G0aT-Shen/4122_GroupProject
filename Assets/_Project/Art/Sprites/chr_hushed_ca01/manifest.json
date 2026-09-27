@@ -1,0 +1,576 @@
+{
+  "asset": "chr_hushed_ca01",
+  "version": "1.0.0",
+  "canvasWidth": 256,
+  "canvasHeight": 160,
+  "identityWidth": 96,
+  "identityHeight": 128,
+  "ppu": 48,
+  "pivotX": 0.5,
+  "pivotY": 0.175,
+  "directions": [
+    "f",
+    "b",
+    "s"
+  ],
+  "sideFacing": "right",
+  "mirrorForLeft": true,
+  "sourceReference": "gdd/design/art/concepts/pixel_art_character_sprite_she_2026-09-26T12-28-54.png",
+  "sourceSHA256": "0b39f6498ccc9250c35dc08f58606f1776974dcbfec6a75970463f16313ac502",
+  "method": "user-reference pixel cleanup; hand-masked layers; authored articulated key poses; nearest pixel resampling",
+  "externalAssets": [],
+  "clips": [
+    {
+      "name": "idle_f",
+      "action": "idle",
+      "direction": "f",
+      "row": 0,
+      "count": 1,
+      "fps": 8,
+      "loop": true,
+      "sheet": "chr_hushed_f.png",
+      "frames": [
+        "chr_hushed_idle_f_01"
+      ]
+    },
+    {
+      "name": "walk_f",
+      "action": "walk",
+      "direction": "f",
+      "row": 1,
+      "count": 8,
+      "fps": 12,
+      "loop": true,
+      "sheet": "chr_hushed_f.png",
+      "frames": [
+        "chr_hushed_walk_f_01",
+        "chr_hushed_walk_f_02",
+        "chr_hushed_walk_f_03",
+        "chr_hushed_walk_f_04",
+        "chr_hushed_walk_f_05",
+        "chr_hushed_walk_f_06",
+        "chr_hushed_walk_f_07",
+        "chr_hushed_walk_f_08"
+      ]
+    },
+    {
+      "name": "run_f",
+      "action": "run",
+      "direction": "f",
+      "row": 2,
+      "count": 8,
+      "fps": 12,
+      "loop": true,
+      "sheet": "chr_hushed_f.png",
+      "frames": [
+        "chr_hushed_run_f_01",
+        "chr_hushed_run_f_02",
+        "chr_hushed_run_f_03",
+        "chr_hushed_run_f_04",
+        "chr_hushed_run_f_05",
+        "chr_hushed_run_f_06",
+        "chr_hushed_run_f_07",
+        "chr_hushed_run_f_08"
+      ]
+    },
+    {
+      "name": "attack_f",
+      "action": "attack",
+      "direction": "f",
+      "row": 3,
+      "count": 8,
+      "fps": 16,
+      "loop": false,
+      "sheet": "chr_hushed_f.png",
+      "frames": [
+        "chr_hushed_attack_f_01",
+        "chr_hushed_attack_f_02",
+        "chr_hushed_attack_f_03",
+        "chr_hushed_attack_f_04",
+        "chr_hushed_attack_f_05",
+        "chr_hushed_attack_f_06",
+        "chr_hushed_attack_f_07",
+        "chr_hushed_attack_f_08"
+      ]
+    },
+    {
+      "name": "attack2_f",
+      "action": "attack2",
+      "direction": "f",
+      "row": 4,
+      "count": 8,
+      "fps": 16,
+      "loop": false,
+      "sheet": "chr_hushed_f.png",
+      "frames": [
+        "chr_hushed_attack2_f_01",
+        "chr_hushed_attack2_f_02",
+        "chr_hushed_attack2_f_03",
+        "chr_hushed_attack2_f_04",
+        "chr_hushed_attack2_f_05",
+        "chr_hushed_attack2_f_06",
+        "chr_hushed_attack2_f_07",
+        "chr_hushed_attack2_f_08"
+      ]
+    },
+    {
+      "name": "attack3_f",
+      "action": "attack3",
+      "direction": "f",
+      "row": 5,
+      "count": 8,
+      "fps": 14,
+      "loop": false,
+      "sheet": "chr_hushed_f.png",
+      "frames": [
+        "chr_hushed_attack3_f_01",
+        "chr_hushed_attack3_f_02",
+        "chr_hushed_attack3_f_03",
+        "chr_hushed_attack3_f_04",
+        "chr_hushed_attack3_f_05",
+        "chr_hushed_attack3_f_06",
+        "chr_hushed_attack3_f_07",
+        "chr_hushed_attack3_f_08"
+      ]
+    },
+    {
+      "name": "dash_f",
+      "action": "dash",
+      "direction": "f",
+      "row": 6,
+      "count": 6,
+      "fps": 20,
+      "loop": false,
+      "sheet": "chr_hushed_f.png",
+      "frames": [
+        "chr_hushed_dash_f_01",
+        "chr_hushed_dash_f_02",
+        "chr_hushed_dash_f_03",
+        "chr_hushed_dash_f_04",
+        "chr_hushed_dash_f_05",
+        "chr_hushed_dash_f_06"
+      ]
+    },
+    {
+      "name": "hit_f",
+      "action": "hit",
+      "direction": "f",
+      "row": 7,
+      "count": 3,
+      "fps": 12,
+      "loop": false,
+      "sheet": "chr_hushed_f.png",
+      "frames": [
+        "chr_hushed_hit_f_01",
+        "chr_hushed_hit_f_02",
+        "chr_hushed_hit_f_03"
+      ]
+    },
+    {
+      "name": "death_f",
+      "action": "death",
+      "direction": "f",
+      "row": 8,
+      "count": 8,
+      "fps": 8,
+      "loop": false,
+      "sheet": "chr_hushed_f.png",
+      "frames": [
+        "chr_hushed_death_f_01",
+        "chr_hushed_death_f_02",
+        "chr_hushed_death_f_03",
+        "chr_hushed_death_f_04",
+        "chr_hushed_death_f_05",
+        "chr_hushed_death_f_06",
+        "chr_hushed_death_f_07",
+        "chr_hushed_death_f_08"
+      ]
+    },
+    {
+      "name": "interact_f",
+      "action": "interact",
+      "direction": "f",
+      "row": 9,
+      "count": 6,
+      "fps": 10,
+      "loop": false,
+      "sheet": "chr_hushed_f.png",
+      "frames": [
+        "chr_hushed_interact_f_01",
+        "chr_hushed_interact_f_02",
+        "chr_hushed_interact_f_03",
+        "chr_hushed_interact_f_04",
+        "chr_hushed_interact_f_05",
+        "chr_hushed_interact_f_06"
+      ]
+    },
+    {
+      "name": "idle_b",
+      "action": "idle",
+      "direction": "b",
+      "row": 0,
+      "count": 1,
+      "fps": 8,
+      "loop": true,
+      "sheet": "chr_hushed_b.png",
+      "frames": [
+        "chr_hushed_idle_b_01"
+      ]
+    },
+    {
+      "name": "walk_b",
+      "action": "walk",
+      "direction": "b",
+      "row": 1,
+      "count": 8,
+      "fps": 12,
+      "loop": true,
+      "sheet": "chr_hushed_b.png",
+      "frames": [
+        "chr_hushed_walk_b_01",
+        "chr_hushed_walk_b_02",
+        "chr_hushed_walk_b_03",
+        "chr_hushed_walk_b_04",
+        "chr_hushed_walk_b_05",
+        "chr_hushed_walk_b_06",
+        "chr_hushed_walk_b_07",
+        "chr_hushed_walk_b_08"
+      ]
+    },
+    {
+      "name": "run_b",
+      "action": "run",
+      "direction": "b",
+      "row": 2,
+      "count": 8,
+      "fps": 12,
+      "loop": true,
+      "sheet": "chr_hushed_b.png",
+      "frames": [
+        "chr_hushed_run_b_01",
+        "chr_hushed_run_b_02",
+        "chr_hushed_run_b_03",
+        "chr_hushed_run_b_04",
+        "chr_hushed_run_b_05",
+        "chr_hushed_run_b_06",
+        "chr_hushed_run_b_07",
+        "chr_hushed_run_b_08"
+      ]
+    },
+    {
+      "name": "attack_b",
+      "action": "attack",
+      "direction": "b",
+      "row": 3,
+      "count": 8,
+      "fps": 16,
+      "loop": false,
+      "sheet": "chr_hushed_b.png",
+      "frames": [
+        "chr_hushed_attack_b_01",
+        "chr_hushed_attack_b_02",
+        "chr_hushed_attack_b_03",
+        "chr_hushed_attack_b_04",
+        "chr_hushed_attack_b_05",
+        "chr_hushed_attack_b_06",
+        "chr_hushed_attack_b_07",
+        "chr_hushed_attack_b_08"
+      ]
+    },
+    {
+      "name": "attack2_b",
+      "action": "attack2",
+      "direction": "b",
+      "row": 4,
+      "count": 8,
+      "fps": 16,
+      "loop": false,
+      "sheet": "chr_hushed_b.png",
+      "frames": [
+        "chr_hushed_attack2_b_01",
+        "chr_hushed_attack2_b_02",
+        "chr_hushed_attack2_b_03",
+        "chr_hushed_attack2_b_04",
+        "chr_hushed_attack2_b_05",
+        "chr_hushed_attack2_b_06",
+        "chr_hushed_attack2_b_07",
+        "chr_hushed_attack2_b_08"
+      ]
+    },
+    {
+      "name": "attack3_b",
+      "action": "attack3",
+      "direction": "b",
+      "row": 5,
+      "count": 8,
+      "fps": 14,
+      "loop": false,
+      "sheet": "chr_hushed_b.png",
+      "frames": [
+        "chr_hushed_attack3_b_01",
+        "chr_hushed_attack3_b_02",
+        "chr_hushed_attack3_b_03",
+        "chr_hushed_attack3_b_04",
+        "chr_hushed_attack3_b_05",
+        "chr_hushed_attack3_b_06",
+        "chr_hushed_attack3_b_07",
+        "chr_hushed_attack3_b_08"
+      ]
+    },
+    {
+      "name": "dash_b",
+      "action": "dash",
+      "direction": "b",
+      "row": 6,
+      "count": 6,
+      "fps": 20,
+      "loop": false,
+      "sheet": "chr_hushed_b.png",
+      "frames": [
+        "chr_hushed_dash_b_01",
+        "chr_hushed_dash_b_02",
+        "chr_hushed_dash_b_03",
+        "chr_hushed_dash_b_04",
+        "chr_hushed_dash_b_05",
+        "chr_hushed_dash_b_06"
+      ]
+    },
+    {
+      "name": "hit_b",
+      "action": "hit",
+      "direction": "b",
+      "row": 7,
+      "count": 3,
+      "fps": 12,
+      "loop": false,
+      "sheet": "chr_hushed_b.png",
+      "frames": [
+        "chr_hushed_hit_b_01",
+        "chr_hushed_hit_b_02",
+        "chr_hushed_hit_b_03"
+      ]
+    },
+    {
+      "name": "death_b",
+      "action": "death",
+      "direction": "b",
+      "row": 8,
+      "count": 8,
+      "fps": 8,
+      "loop": false,
+      "sheet": "chr_hushed_b.png",
+      "frames": [
+        "chr_hushed_death_b_01",
+        "chr_hushed_death_b_02",
+        "chr_hushed_death_b_03",
+        "chr_hushed_death_b_04",
+        "chr_hushed_death_b_05",
+        "chr_hushed_death_b_06",
+        "chr_hushed_death_b_07",
+        "chr_hushed_death_b_08"
+      ]
+    },
+    {
+      "name": "interact_b",
+      "action": "interact",
+      "direction": "b",
+      "row": 9,
+      "count": 6,
+      "fps": 10,
+      "loop": false,
+      "sheet": "chr_hushed_b.png",
+      "frames": [
+        "chr_hushed_interact_b_01",
+        "chr_hushed_interact_b_02",
+        "chr_hushed_interact_b_03",
+        "chr_hushed_interact_b_04",
+        "chr_hushed_interact_b_05",
+        "chr_hushed_interact_b_06"
+      ]
+    },
+    {
+      "name": "idle_s",
+      "action": "idle",
+      "direction": "s",
+      "row": 0,
+      "count": 1,
+      "fps": 8,
+      "loop": true,
+      "sheet": "chr_hushed_s.png",
+      "frames": [
+        "chr_hushed_idle_s_01"
+      ]
+    },
+    {
+      "name": "walk_s",
+      "action": "walk",
+      "direction": "s",
+      "row": 1,
+      "count": 8,
+      "fps": 12,
+      "loop": true,
+      "sheet": "chr_hushed_s.png",
+      "frames": [
+        "chr_hushed_walk_s_01",
+        "chr_hushed_walk_s_02",
+        "chr_hushed_walk_s_03",
+        "chr_hushed_walk_s_04",
+        "chr_hushed_walk_s_05",
+        "chr_hushed_walk_s_06",
+        "chr_hushed_walk_s_07",
+        "chr_hushed_walk_s_08"
+      ]
+    },
+    {
+      "name": "run_s",
+      "action": "run",
+      "direction": "s",
+      "row": 2,
+      "count": 8,
+      "fps": 12,
+      "loop": true,
+      "sheet": "chr_hushed_s.png",
+      "frames": [
+        "chr_hushed_run_s_01",
+        "chr_hushed_run_s_02",
+        "chr_hushed_run_s_03",
+        "chr_hushed_run_s_04",
+        "chr_hushed_run_s_05",
+        "chr_hushed_run_s_06",
+        "chr_hushed_run_s_07",
+        "chr_hushed_run_s_08"
+      ]
+    },
+    {
+      "name": "attack_s",
+      "action": "attack",
+      "direction": "s",
+      "row": 3,
+      "count": 8,
+      "fps": 16,
+      "loop": false,
+      "sheet": "chr_hushed_s.png",
+      "frames": [
+        "chr_hushed_attack_s_01",
+        "chr_hushed_attack_s_02",
+        "chr_hushed_attack_s_03",
+        "chr_hushed_attack_s_04",
+        "chr_hushed_attack_s_05",
+        "chr_hushed_attack_s_06",
+        "chr_hushed_attack_s_07",
+        "chr_hushed_attack_s_08"
+      ]
+    },
+    {
+      "name": "attack2_s",
+      "action": "attack2",
+      "direction": "s",
+      "row": 4,
+      "count": 8,
+      "fps": 16,
+      "loop": false,
+      "sheet": "chr_hushed_s.png",
+      "frames": [
+        "chr_hushed_attack2_s_01",
+        "chr_hushed_attack2_s_02",
+        "chr_hushed_attack2_s_03",
+        "chr_hushed_attack2_s_04",
+        "chr_hushed_attack2_s_05",
+        "chr_hushed_attack2_s_06",
+        "chr_hushed_attack2_s_07",
+        "chr_hushed_attack2_s_08"
+      ]
+    },
+    {
+      "name": "attack3_s",
+      "action": "attack3",
+      "direction": "s",
+      "row": 5,
+      "count": 8,
+      "fps": 14,
+      "loop": false,
+      "sheet": "chr_hushed_s.png",
+      "frames": [
+        "chr_hushed_attack3_s_01",
+        "chr_hushed_attack3_s_02",
+        "chr_hushed_attack3_s_03",
+        "chr_hushed_attack3_s_04",
+        "chr_hushed_attack3_s_05",
+        "chr_hushed_attack3_s_06",
+        "chr_hushed_attack3_s_07",
+        "chr_hushed_attack3_s_08"
+      ]
+    },
+    {
+      "name": "dash_s",
+      "action": "dash",
+      "direction": "s",
+      "row": 6,
+      "count": 6,
+      "fps": 20,
+      "loop": false,
+      "sheet": "chr_hushed_s.png",
+      "frames": [
+        "chr_hushed_dash_s_01",
+        "chr_hushed_dash_s_02",
+        "chr_hushed_dash_s_03",
+        "chr_hushed_dash_s_04",
+        "chr_hushed_dash_s_05",
+        "chr_hushed_dash_s_06"
+      ]
+    },
+    {
+      "name": "hit_s",
+      "action": "hit",
+      "direction": "s",
+      "row": 7,
+      "count": 3,
+      "fps": 12,
+      "loop": false,
+      "sheet": "chr_hushed_s.png",
+      "frames": [
+        "chr_hushed_hit_s_01",
+        "chr_hushed_hit_s_02",
+        "chr_hushed_hit_s_03"
+      ]
+    },
+    {
+      "name": "death_s",
+      "action": "death",
+      "direction": "s",
+      "row": 8,
+      "count": 8,
+      "fps": 8,
+      "loop": false,
+      "sheet": "chr_hushed_s.png",
+      "frames": [
+        "chr_hushed_death_s_01",
+        "chr_hushed_death_s_02",
+        "chr_hushed_death_s_03",
+        "chr_hushed_death_s_04",
+        "chr_hushed_death_s_05",
+        "chr_hushed_death_s_06",
+        "chr_hushed_death_s_07",
+        "chr_hushed_death_s_08"
+      ]
+    },
+    {
+      "name": "interact_s",
+      "action": "interact",
+      "direction": "s",
+      "row": 9,
+      "count": 6,
+      "fps": 10,
+      "loop": false,
+      "sheet": "chr_hushed_s.png",
+      "frames": [
+        "chr_hushed_interact_s_01",
+        "chr_hushed_interact_s_02",
+        "chr_hushed_interact_s_03",
+        "chr_hushed_interact_s_04",
+        "chr_hushed_interact_s_05",
+        "chr_hushed_interact_s_06"
+      ]
+    }
+  ]
+}

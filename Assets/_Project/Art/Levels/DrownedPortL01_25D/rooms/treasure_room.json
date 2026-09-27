@@ -1,0 +1,141 @@
+{
+  "id": "treasure",
+  "name": "封存遗物库",
+  "type": "treasure",
+  "logicalSize": [
+    14,
+    12
+  ],
+  "canvasPx": [
+    544,
+    400
+  ],
+  "originPx": [
+    272,
+    96
+  ],
+  "projection": {
+    "kind": "2:1 dimetric",
+    "sourceTile": [
+      16,
+      16
+    ],
+    "screenDiamond": [
+      32,
+      16
+    ],
+    "tileStepPx": [
+      16,
+      8
+    ],
+    "platformDepthPx": 24,
+    "backWallHeightPx": 48,
+    "origin": "top center of each room",
+    "screenFormula": "x = centerX + 16 * (u - v), y = 96 + 8 * (u + v)"
+  },
+  "files": {
+    "native": "rooms/treasure.ase",
+    "composite": "rooms/treasure.png",
+    "ground": "rooms/treasure_ground.png",
+    "architecture": "rooms/treasure_architecture.png",
+    "props": "rooms/treasure_props.png",
+    "foreground": "rooms/treasure_foreground.png",
+    "collisionGuide": "rooms/treasure_collision_REFERENCE.png",
+    "doorGuide": "rooms/treasure_guides.png",
+    "logicalCollision": "rooms/treasure_collision.csv"
+  },
+  "doors": [
+    {
+      "side": "front_sw",
+      "from": "shop",
+      "logicalCell": [
+        13,
+        6
+      ],
+      "screenEdgePx": [
+        400,
+        256
+      ]
+    },
+    {
+      "side": "front_se",
+      "from": "rest",
+      "logicalCell": [
+        7,
+        11
+      ],
+      "screenEdgePx": [
+        192,
+        248
+      ]
+    }
+  ],
+  "markers": {
+    "arrival": {
+      "logicalCell": [
+        7,
+        9
+      ],
+      "screenFootPx": [
+        240,
+        232
+      ]
+    },
+    "chest": {
+      "logicalCell": [
+        7,
+        5
+      ],
+      "screenFootPx": [
+        304,
+        200
+      ],
+      "interactionCell": [
+        7,
+        4
+      ]
+    }
+  },
+  "blockedCells": [
+    [
+      3,
+      3
+    ],
+    [
+      10,
+      3
+    ],
+    [
+      3,
+      8
+    ],
+    [
+      10,
+      8
+    ],
+    [
+      6,
+      5
+    ],
+    [
+      7,
+      5
+    ],
+    [
+      6,
+      6
+    ],
+    [
+      7,
+      6
+    ],
+    [
+      8,
+      5
+    ],
+    [
+      8,
+      6
+    ]
+  ]
+}

@@ -1,0 +1,75 @@
+using UnityEngine;
+using Whisper.Core;
+
+namespace Whisper.Levels
+{
+    [RequireComponent(typeof(Health))]
+    public sealed class DrownedPortBoss : MonoBehaviour
+    {
+        private Health _self, _target;
+        private LineRenderer _ring;
+        private Material _ringMaterial;
+        private float _nextAttack, _strikeAt;
+        private bool _telegraphing;
+
+        public int Phase => _self.Current > _self.Max * 2 / 3 ? 1 :
+            _self.Current > _self.Max / 3 ? 2 : 3;
+
+        public void Initialize(Health target) { _target = target; }
+
+        private void Awake()
+        {
+            _self = GetComponent<Health>();
+            var ringObject = new GameObject("Tide attack warning");
+            ringObject.transform.SetParent(transform, false);
+            _ring = ringObject.AddComponent<LineRenderer>();
+            _ring.useWorldSpace = false;
+            _ring.loop = true;
+            _ring.positionCount = 48;
+            _ring.startWidth = .035f;
+            _ring.endWidth = .035f;
+            _ring.sortingOrder = 1900;
+            _ringMaterial = new Material(Shader.Find("Sprites/Default"));
+            _ring.material = _ringMaterial;
+            _ring.enabled = false;
+            _nextAttack = Time.time + 2f;
+        }
+
+        private void Update()
+        {
+            if (_self.IsDead || _target == null || _target.IsDead) return;
+            if (_telegraphing)
+            {
+                if (Time.time >= _strikeAt) Strike();
+                return;
+            }
+            if (Time.time < _nextAttack) return;
+            _telegraphing = true;
+            _strikeAt = Time.time + .8f;
+            var radius = Phase == 1 ? 2.1f : Phase == 2 ? 2.5f : 2.9f;
+            for (var i = 0; i < _ring.positionCount; i++)
+            {
+                var angle = i * Mathf.PI * 2f / _ring.positionCount;
+                _ring.SetPosition(i, new Vector3(Mathf.Cos(angle) * radius / transform.localScale.x,
+                    Mathf.Sin(angle) * radius / transform.localScale.y, 0));
+            }
+            _ring.startColor = _ring.endColor = new Color(.93f, .42f, .28f, .9f);
+            _ring.enabled = true;
+        }
+
+        private void Strike()
+        {
+            _telegraphing = false;
+            _ring.enabled = false;
+            var radius = Phase == 1 ? 2.1f : Phase == 2 ? 2.5f : 2.9f;
+            if (Vector2.Distance(transform.position, _target.transform.position) <= radius)
+                _target.TryApplyDamage(Phase == 3 ? 3 : 2);
+            _nextAttack = Time.time + (Phase == 1 ? 3.2f : Phase == 2 ? 2.6f : 2f);
+        }
+
+        private void OnDestroy()
+        {
+            if (_ringMaterial != null) Destroy(_ringMaterial);
+        }
+    }
+}

@@ -1,0 +1,142 @@
+{
+  "id": "shop",
+  "name": "黄铜工坊",
+  "type": "shop",
+  "logicalSize": [
+    14,
+    12
+  ],
+  "canvasPx": [
+    544,
+    400
+  ],
+  "originPx": [
+    272,
+    96
+  ],
+  "projection": {
+    "kind": "2:1 dimetric",
+    "sourceTile": [
+      16,
+      16
+    ],
+    "screenDiamond": [
+      32,
+      16
+    ],
+    "tileStepPx": [
+      16,
+      8
+    ],
+    "platformDepthPx": 24,
+    "backWallHeightPx": 48,
+    "origin": "top center of each room",
+    "screenFormula": "x = centerX + 16 * (u - v), y = 96 + 8 * (u + v)"
+  },
+  "files": {
+    "native": "rooms/shop.ase",
+    "composite": "rooms/shop.png",
+    "ground": "rooms/shop_ground.png",
+    "architecture": "rooms/shop_architecture.png",
+    "props": "rooms/shop_props.png",
+    "foreground": "rooms/shop_foreground.png",
+    "collisionGuide": "rooms/shop_collision_REFERENCE.png",
+    "doorGuide": "rooms/shop_guides.png",
+    "logicalCollision": "rooms/shop_collision.csv"
+  },
+  "doors": [
+    {
+      "side": "front_sw",
+      "from": "rest",
+      "logicalCell": [
+        13,
+        6
+      ],
+      "screenEdgePx": [
+        400,
+        256
+      ]
+    },
+    {
+      "side": "back_ne",
+      "to": "treasure",
+      "reward": "relic",
+      "logicalCell": [
+        7,
+        0
+      ],
+      "screenEdgePx": [
+        384,
+        152
+      ]
+    }
+  ],
+  "markers": {
+    "arrival": {
+      "logicalCell": [
+        7,
+        9
+      ],
+      "screenFootPx": [
+        240,
+        232
+      ]
+    },
+    "vendor": {
+      "logicalCell": [
+        7,
+        4
+      ],
+      "screenFootPx": [
+        320,
+        192
+      ]
+    }
+  },
+  "blockedCells": [
+    [
+      3,
+      3
+    ],
+    [
+      10,
+      3
+    ],
+    [
+      3,
+      8
+    ],
+    [
+      10,
+      8
+    ],
+    [
+      5,
+      5
+    ],
+    [
+      6,
+      5
+    ],
+    [
+      7,
+      5
+    ],
+    [
+      8,
+      5
+    ],
+    [
+      3,
+      7
+    ],
+    [
+      10,
+      7
+    ],
+    [
+      4,
+      4
+    ]
+  ]
+}

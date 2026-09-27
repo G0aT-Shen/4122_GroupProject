@@ -1,0 +1,41 @@
+.choice-detail {
+    color: var(--hud-text);
+    font-size: 20px;
+    -unity-text-align: middle-center;
+    white-space: normal;
+    margin-top: 14px;
+    margin-bottom: 22px;
+}
+
+.choice-button {
+    align-self: center;
+    min-width: 290px;
+    height: 48px;
+    background-color: var(--hud-accent);
+    color: var(--hud-track);
+    font-size: 20px;
+    -unity-font-style: bold;
+}
+
+.choice-button--boss {
+    margin-top: 12px;
+    background-color: var(--hud-critical);
+}
+
+.combat-status { color: var(--hud-accent); margin-top: 8px; }
+.combat-motion { color: var(--hud-text); font-size: 14px; margin-top: 8px; }
+.combat-motion .unity-toggle__checkmark {
+    width: 16px;
+    height: 16px;
+    margin-left: 8px;
+    background-color: var(--hud-track);
+    border-top-width: 2px;
+    border-bottom-width: 2px;
+    border-left-width: 2px;
+    border-right-width: 2px;
+    border-top-color: var(--hud-accent);
+    border-bottom-color: var(--hud-accent);
+    border-left-color: var(--hud-accent);
+    border-right-color: var(--hud-accent);
+}
+.combat-motion:checked .unity-toggle__checkmark { background-color: var(--hud-accent); }

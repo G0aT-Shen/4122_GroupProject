@@ -1,0 +1,109 @@
+{
+  "id": "boss",
+  "name": "潮蚀主教座堂",
+  "type": "boss",
+  "logicalSize": [
+    24,
+    20
+  ],
+  "canvasPx": [
+    832,
+    544
+  ],
+  "originPx": [
+    416,
+    96
+  ],
+  "projection": {
+    "kind": "2:1 dimetric",
+    "sourceTile": [
+      16,
+      16
+    ],
+    "screenDiamond": [
+      32,
+      16
+    ],
+    "tileStepPx": [
+      16,
+      8
+    ],
+    "platformDepthPx": 24,
+    "backWallHeightPx": 48,
+    "origin": "top center of each room",
+    "screenFormula": "x = centerX + 16 * (u - v), y = 96 + 8 * (u + v)"
+  },
+  "files": {
+    "native": "rooms/boss.ase",
+    "composite": "rooms/boss.png",
+    "ground": "rooms/boss_ground.png",
+    "architecture": "rooms/boss_architecture.png",
+    "props": "rooms/boss_props.png",
+    "foreground": "rooms/boss_foreground.png",
+    "collisionGuide": "rooms/boss_collision_REFERENCE.png",
+    "doorGuide": "rooms/boss_guides.png",
+    "logicalCollision": "rooms/boss_collision.csv"
+  },
+  "doors": [
+    {
+      "side": "front_sw",
+      "from": "progression_menu",
+      "logicalCell": [
+        23,
+        10
+      ],
+      "screenEdgePx": [
+        640,
+        368
+      ]
+    }
+  ],
+  "markers": {
+    "arrival": {
+      "logicalCell": [
+        12,
+        17
+      ],
+      "screenFootPx": [
+        336,
+        336
+      ]
+    },
+    "bishop": {
+      "logicalCell": [
+        12,
+        10
+      ],
+      "screenFootPx": [
+        448,
+        280
+      ]
+    }
+  },
+  "blockedCells": [
+    [
+      3,
+      3
+    ],
+    [
+      20,
+      3
+    ],
+    [
+      3,
+      16
+    ],
+    [
+      20,
+      16
+    ],
+    [
+      11,
+      3
+    ],
+    [
+      12,
+      3
+    ]
+  ]
+}

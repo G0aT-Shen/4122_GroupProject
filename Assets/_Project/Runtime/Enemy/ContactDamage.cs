@@ -21,7 +21,7 @@ namespace Whisper.Enemy
 
         private void OnCollisionStay2D(Collision2D collision)
         {
-            if (_health.IsDead || targetHealth == null || targetHealth.IsDead)
+            if (!isActiveAndEnabled || _health.IsDead || targetHealth == null || targetHealth.IsDead || targetHealth.IsInvulnerable)
             {
                 return;
             }

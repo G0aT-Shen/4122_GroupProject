@@ -1,0 +1,694 @@
+{
+  "schemaVersion": 1,
+  "levelId": "drowned_port_l01_25d",
+  "projection": {
+    "kind": "2:1 dimetric",
+    "sourceTile": [
+      16,
+      16
+    ],
+    "screenDiamond": [
+      32,
+      16
+    ],
+    "tileStepPx": [
+      16,
+      8
+    ],
+    "platformDepthPx": 24,
+    "backWallHeightPx": 48,
+    "origin": "top center of each room",
+    "screenFormula": "x = centerX + 16 * (u - v), y = 96 + 8 * (u + v)"
+  },
+  "rooms": [
+    {
+      "id": "entrance",
+      "name": "雾港栈桥",
+      "type": "entry",
+      "size": [
+        10,
+        10
+      ],
+      "doors": [
+        {
+          "side": "back_ne",
+          "to": "combat",
+          "reward": "combat"
+        }
+      ],
+      "blocked": [
+        [
+          2,
+          2
+        ],
+        [
+          7,
+          3
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          7
+        ]
+      ],
+      "markers": {
+        "player": [
+          5,
+          7
+        ]
+      },
+      "canvasPx": [
+        448,
+        352
+      ],
+      "originPx": [
+        224,
+        96
+      ]
+    },
+    {
+      "id": "combat",
+      "name": "沉水广场",
+      "type": "combat",
+      "size": [
+        16,
+        16
+      ],
+      "doors": [
+        {
+          "side": "front_sw",
+          "from": "entrance"
+        },
+        {
+          "side": "back_ne",
+          "to": "blessing",
+          "reward": "blessing"
+        }
+      ],
+      "blocked": [
+        [
+          3,
+          3
+        ],
+        [
+          12,
+          3
+        ],
+        [
+          3,
+          12
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          13,
+          7
+        ]
+      ],
+      "markers": {
+        "arrival": [
+          8,
+          12
+        ],
+        "enemies": [
+          [
+            6,
+            5
+          ],
+          [
+            10,
+            5
+          ],
+          [
+            5,
+            9
+          ],
+          [
+            11,
+            10
+          ]
+        ]
+      },
+      "canvasPx": [
+        640,
+        448
+      ],
+      "originPx": [
+        320,
+        96
+      ]
+    },
+    {
+      "id": "blessing",
+      "name": "星誓礼拜堂",
+      "type": "blessing",
+      "size": [
+        16,
+        16
+      ],
+      "doors": [
+        {
+          "side": "front_sw",
+          "from": "combat"
+        },
+        {
+          "side": "back_ne",
+          "to": "elite",
+          "reward": "elite"
+        }
+      ],
+      "blocked": [
+        [
+          3,
+          3
+        ],
+        [
+          12,
+          3
+        ],
+        [
+          3,
+          12
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          11,
+          10
+        ]
+      ],
+      "markers": {
+        "arrival": [
+          8,
+          12
+        ],
+        "reward": [
+          8,
+          5
+        ]
+      },
+      "canvasPx": [
+        640,
+        448
+      ],
+      "originPx": [
+        320,
+        96
+      ]
+    },
+    {
+      "id": "elite",
+      "name": "无声钟庭",
+      "type": "elite",
+      "size": [
+        18,
+        18
+      ],
+      "doors": [
+        {
+          "side": "front_sw",
+          "from": "blessing"
+        },
+        {
+          "side": "back_ne",
+          "to": "rest",
+          "reward": "rest"
+        }
+      ],
+      "blocked": [
+        [
+          3,
+          3
+        ],
+        [
+          14,
+          3
+        ],
+        [
+          3,
+          14
+        ],
+        [
+          14,
+          14
+        ],
+        [
+          9,
+          5
+        ],
+        [
+          8,
+          5
+        ]
+      ],
+      "markers": {
+        "arrival": [
+          9,
+          14
+        ],
+        "elite": [
+          9,
+          9
+        ],
+        "enemies": [
+          [
+            5,
+            7
+          ],
+          [
+            13,
+            7
+          ],
+          [
+            6,
+            12
+          ],
+          [
+            12,
+            12
+          ]
+        ]
+      },
+      "canvasPx": [
+        704,
+        480
+      ],
+      "originPx": [
+        352,
+        96
+      ]
+    },
+    {
+      "id": "rest",
+      "name": "煤灯避难所",
+      "type": "rest",
+      "size": [
+        16,
+        16
+      ],
+      "doors": [
+        {
+          "side": "front_sw",
+          "from": "elite"
+        },
+        {
+          "side": "back_ne",
+          "to": "treasure",
+          "reward": "relic"
+        },
+        {
+          "side": "front_se",
+          "to": "shop",
+          "reward": "shop"
+        }
+      ],
+      "blocked": [
+        [
+          3,
+          3
+        ],
+        [
+          12,
+          3
+        ],
+        [
+          3,
+          12
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          11,
+          6
+        ],
+        [
+          11,
+          7
+        ],
+        [
+          8,
+          4
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          7
+        ]
+      ],
+      "markers": {
+        "arrival": [
+          8,
+          12
+        ],
+        "sanRestore": [
+          8,
+          7
+        ]
+      },
+      "canvasPx": [
+        640,
+        448
+      ],
+      "originPx": [
+        320,
+        96
+      ]
+    },
+    {
+      "id": "shop",
+      "name": "黄铜工坊",
+      "type": "shop",
+      "size": [
+        14,
+        12
+      ],
+      "doors": [
+        {
+          "side": "front_sw",
+          "from": "rest"
+        },
+        {
+          "side": "back_ne",
+          "to": "treasure",
+          "reward": "relic"
+        }
+      ],
+      "blocked": [
+        [
+          3,
+          3
+        ],
+        [
+          10,
+          3
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          10,
+          8
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          8,
+          5
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          10,
+          7
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "markers": {
+        "arrival": [
+          7,
+          9
+        ],
+        "vendor": [
+          7,
+          4
+        ]
+      },
+      "canvasPx": [
+        544,
+        400
+      ],
+      "originPx": [
+        272,
+        96
+      ]
+    },
+    {
+      "id": "treasure",
+      "name": "封存遗物库",
+      "type": "treasure",
+      "size": [
+        14,
+        12
+      ],
+      "doors": [
+        {
+          "side": "front_sw",
+          "from": "shop"
+        },
+        {
+          "side": "front_se",
+          "from": "rest"
+        }
+      ],
+      "blocked": [
+        [
+          3,
+          3
+        ],
+        [
+          10,
+          3
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          10,
+          8
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          5
+        ],
+        [
+          8,
+          6
+        ]
+      ],
+      "markers": {
+        "arrival": [
+          7,
+          9
+        ],
+        "chest": [
+          7,
+          5
+        ]
+      },
+      "canvasPx": [
+        544,
+        400
+      ],
+      "originPx": [
+        272,
+        96
+      ]
+    },
+    {
+      "id": "boss",
+      "name": "潮蚀主教座堂",
+      "type": "boss",
+      "size": [
+        24,
+        20
+      ],
+      "doors": [
+        {
+          "side": "front_sw",
+          "from": "progression_menu"
+        }
+      ],
+      "blocked": [
+        [
+          3,
+          3
+        ],
+        [
+          20,
+          3
+        ],
+        [
+          3,
+          16
+        ],
+        [
+          20,
+          16
+        ],
+        [
+          11,
+          3
+        ],
+        [
+          12,
+          3
+        ]
+      ],
+      "markers": {
+        "arrival": [
+          12,
+          17
+        ],
+        "bishop": [
+          12,
+          10
+        ]
+      },
+      "canvasPx": [
+        832,
+        544
+      ],
+      "originPx": [
+        416,
+        96
+      ]
+    }
+  ],
+  "progression": {
+    "tutorialOrder": [
+      "combat",
+      "blessing",
+      "elite",
+      "rest"
+    ],
+    "normalEdges": [
+      [
+        "entrance",
+        "combat"
+      ],
+      [
+        "combat",
+        "blessing"
+      ],
+      [
+        "blessing",
+        "elite"
+      ],
+      [
+        "elite",
+        "rest"
+      ],
+      [
+        "rest",
+        "shop"
+      ],
+      [
+        "rest",
+        "treasure"
+      ],
+      [
+        "shop",
+        "treasure"
+      ]
+    ],
+    "bossChoiceAfterDistinctNormalRooms": 3,
+    "bossChoiceSanAtLeast": 40,
+    "bossChoiceFrom": [
+      "elite",
+      "rest",
+      "shop",
+      "treasure"
+    ],
+    "tutorialSanSnapshots": [
+      {
+        "after": "elite",
+        "san": 39,
+        "bossVisible": false
+      },
+      {
+        "after": "rest",
+        "san": 69,
+        "bossVisible": true
+      }
+    ],
+    "bossChoiceMode": "On the room progression screen. Hide the option and edge entirely when the condition fails.",
+    "restSanGain": 30,
+    "backtracking": true,
+    "fallback": "If no unused reachable rest remains at a terminal state, one free stabilization sets San to 40."
+  }
+}

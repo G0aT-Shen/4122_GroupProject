@@ -1,0 +1,138 @@
+{
+  "id": "blessing",
+  "name": "星誓礼拜堂",
+  "type": "blessing",
+  "logicalSize": [
+    16,
+    16
+  ],
+  "canvasPx": [
+    640,
+    448
+  ],
+  "originPx": [
+    320,
+    96
+  ],
+  "projection": {
+    "kind": "2:1 dimetric",
+    "sourceTile": [
+      16,
+      16
+    ],
+    "screenDiamond": [
+      32,
+      16
+    ],
+    "tileStepPx": [
+      16,
+      8
+    ],
+    "platformDepthPx": 24,
+    "backWallHeightPx": 48,
+    "origin": "top center of each room",
+    "screenFormula": "x = centerX + 16 * (u - v), y = 96 + 8 * (u + v)"
+  },
+  "files": {
+    "native": "rooms/blessing.ase",
+    "composite": "rooms/blessing.png",
+    "ground": "rooms/blessing_ground.png",
+    "architecture": "rooms/blessing_architecture.png",
+    "props": "rooms/blessing_props.png",
+    "foreground": "rooms/blessing_foreground.png",
+    "collisionGuide": "rooms/blessing_collision_REFERENCE.png",
+    "doorGuide": "rooms/blessing_guides.png",
+    "logicalCollision": "rooms/blessing_collision.csv"
+  },
+  "doors": [
+    {
+      "side": "front_sw",
+      "from": "combat",
+      "logicalCell": [
+        15,
+        8
+      ],
+      "screenEdgePx": [
+        448,
+        288
+      ]
+    },
+    {
+      "side": "back_ne",
+      "to": "elite",
+      "reward": "elite",
+      "logicalCell": [
+        8,
+        0
+      ],
+      "screenEdgePx": [
+        448,
+        160
+      ]
+    }
+  ],
+  "markers": {
+    "arrival": {
+      "logicalCell": [
+        8,
+        12
+      ],
+      "screenFootPx": [
+        256,
+        264
+      ]
+    },
+    "reward": {
+      "logicalCell": [
+        8,
+        5
+      ],
+      "screenFootPx": [
+        368,
+        208
+      ]
+    }
+  },
+  "blockedCells": [
+    [
+      3,
+      3
+    ],
+    [
+      12,
+      3
+    ],
+    [
+      3,
+      12
+    ],
+    [
+      12,
+      12
+    ],
+    [
+      8,
+      6
+    ],
+    [
+      7,
+      6
+    ],
+    [
+      8,
+      7
+    ],
+    [
+      7,
+      7
+    ],
+    [
+      4,
+      10
+    ],
+    [
+      11,
+      10
+    ]
+  ]
+}

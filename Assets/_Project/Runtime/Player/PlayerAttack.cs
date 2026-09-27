@@ -1,87 +1,179 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
+using Whisper.Combat;
 using Whisper.Core;
+using Whisper.Enemy;
+using Whisper.Presentation;
 
 namespace Whisper.Player
 {
     [RequireComponent(typeof(Health), typeof(PlayerController), typeof(PrototypeInput))]
     public sealed class PlayerAttack : MonoBehaviour
     {
-        [SerializeField, Min(1)] private int damage = 2;
-        [SerializeField, Min(0f)] private float cooldown = 0.4f;
-        [SerializeField, Min(0f)] private float attackDistance = 0.85f;
-        [SerializeField, Min(0.05f)] private float attackRadius = 0.65f;
+        public event Action Attacked;
+        public event Action AttackEnded;
+        public event Action ActiveWindowOpened;
+        public event Action<Health, Vector2, int> HitConfirmed;
+        [SerializeField] private CombatProfile profile;
         [SerializeField] private LayerMask enemyLayers;
-
+        private CombatProfile _runtimeProfile;
         private readonly HashSet<Health> _hitTargets = new();
+        private readonly List<Collider2D> _overlaps = new(32);
+        private readonly List<RaycastHit2D> _obstructions = new(16);
         private PlayerController _controller;
         private Health _health;
         private PrototypeInput _input;
-        private AttackCooldown _attackCooldown;
-        private bool _controlsEnabled = true;
+        private float _elapsed, _bufferUntil = -1, _finishedAt = -100, _skillReadyAt, _pauseUntil;
+        private bool _controlsEnabled = true, _activeOpened;
+        private int _lastStep = -1;
 
+        public CombatProfile Profile => profile != null ? profile : _runtimeProfile;
+        public bool IsAttacking { get; private set; }
+        public bool IsSkill { get; private set; }
+        public int ComboIndex { get; private set; }
+        public CombatMove CurrentMove => IsSkill ? Profile.skill : Profile.combo[ComboIndex];
+        public Vector2 AttackDirection { get; private set; } = Vector2.right;
         public Vector2 LastAttackCenter { get; private set; }
+        public float SkillCooldownRemaining => Mathf.Max(0, _skillReadyAt - Time.time);
+        public bool CanDashCancel => !IsAttacking || _elapsed >= CurrentMove.windup + CurrentMove.active;
+        public string Phase => !IsAttacking ? "READY" : _elapsed < CurrentMove.windup ? "WINDUP" :
+            _elapsed < CurrentMove.windup + CurrentMove.active ? "STRIKE" : "RECOVERY";
+        public float MovementMultiplier => IsAttacking ? Profile.attackMoveMultiplier : 1f;
 
         private void Awake()
         {
             _controller = GetComponent<PlayerController>();
             _health = GetComponent<Health>();
             _input = GetComponent<PrototypeInput>();
-            _attackCooldown = new AttackCooldown(cooldown);
+            if (profile == null) _runtimeProfile = ScriptableObject.CreateInstance<CombatProfile>();
+            if (enemyLayers.value == 0) enemyLayers = LayerMask.GetMask("Enemy");
         }
+        private void OnEnable() { _health = GetComponent<Health>(); _health.Damaged += OnDamaged; }
+        private void OnDisable() { if (_health != null) _health.Damaged -= OnDamaged; CancelAttack(); }
+        private void OnDestroy() { if (_runtimeProfile != null) Destroy(_runtimeProfile); }
+        private void OnDamaged(int amount) { CancelAttack(); }
+
+        private bool CanAct() => isActiveAndEnabled && _controlsEnabled && _health != null && !_health.IsDead &&
+            _input.GameplayActive && !_controller.IsDashing && !_controller.IsStunned;
 
         private void Update()
         {
-            if (!CanAttack() || !_input.AttackPressed)
+            if (!CanAct()) { if (IsAttacking) CancelAttack(); return; }
+            if (_input.SkillPressed) TrySkill();
+            else if (_input.AttackPressed) TryAttack(Time.time);
+            if (!IsAttacking || Time.unscaledTime < _pauseUntil) return;
+            var move = CurrentMove;
+            var previous = _elapsed;
+            _elapsed += Time.deltaTime;
+            // A slow frame that crosses the entire active window still resolves one sample.
+            if (previous < move.windup + move.active && _elapsed >= move.windup)
             {
-                return;
+                if (!_activeOpened) { _activeOpened = true; ActiveWindowOpened?.Invoke(); }
+                ResolveHits(move);
             }
-
-            TryAttack(Time.time);
+            // A queued strike flows out of recovery a little early; the active
+            // window and its animation still finish before the next move starts.
+            bool queued = !IsSkill && ComboIndex < Profile.combo.Length - 1 && Time.time <= _bufferUntil;
+            float finishAt = move.Duration - (queued ? Mathf.Min(.07f, move.recovery * .35f) : 0f);
+            if (!IsAttacking || _elapsed < finishAt) return;
+            bool next = !IsSkill && ComboIndex < Profile.combo.Length - 1 && Time.time <= _bufferUntil;
+            int nextStep = ComboIndex + 1;
+            _lastStep = IsSkill ? -1 : ComboIndex;
+            _finishedAt = Time.time;
+            IsAttacking = false; IsSkill = false; _bufferUntil = -1;
+            AttackEnded?.Invoke();
+            if (next && CanAct()) StartAttack(nextStep, false);
         }
 
         public bool TryAttack(float now)
         {
-            if (!CanAttack() || !_attackCooldown.TryConsume(now))
+            if (!CanAct()) return false;
+            if (IsAttacking)
             {
-                return false;
+                if (IsSkill || ComboIndex >= Profile.combo.Length - 1 || _elapsed < .04f) return false;
+                // Keep an early press through the remaining animation instead
+                // of dropping it before recovery begins.
+                _bufferUntil = now + Mathf.Max(Profile.inputBuffer, CurrentMove.Duration - _elapsed + .08f);
+                return true;
             }
-
-            var facing = _controller.Facing.sqrMagnitude > 0.0001f
-                ? _controller.Facing.normalized
-                : Vector2.right;
-            LastAttackCenter = (Vector2)transform.position + facing * attackDistance;
-
-            _hitTargets.Clear();
-            var hits = Physics2D.OverlapCircleAll(LastAttackCenter, attackRadius, enemyLayers);
-            foreach (var hit in hits)
-            {
-                var target = hit.GetComponentInParent<Health>();
-                if (target == null || target == _health || !_hitTargets.Add(target))
-                {
-                    continue;
-                }
-
-                target.ApplyDamage(damage);
-            }
-
+            int next = now - _finishedAt <= Profile.comboGrace && _lastStep >= 0 &&
+                _lastStep < Profile.combo.Length - 1 ? _lastStep + 1 : 0;
+            StartAttack(next, false);
             return true;
         }
 
-        public void SetControlsEnabled(bool enabled)
+        public bool TrySkill()
         {
-            _controlsEnabled = enabled;
+            if (!CanAct() || IsAttacking || SkillCooldownRemaining > 0) return false;
+            _skillReadyAt = Time.time + Profile.skillCooldown;
+            StartAttack(2, true);
+            return true;
         }
 
-        private bool CanAttack()
+        private void StartAttack(int step, bool skill)
         {
-            return _controlsEnabled && _health != null && !_health.IsDead;
+            ComboIndex = step; IsSkill = skill; IsAttacking = true;
+            _elapsed = 0; _activeOpened = false; _bufferUntil = -1; _hitTargets.Clear();
+            AttackDirection = _input.AimDirection(transform.position, _controller.Facing).normalized;
+            if (AttackDirection.sqrMagnitude < .1f) AttackDirection = Vector2.right;
+            _controller.Face(AttackDirection);
+            Attacked?.Invoke();
         }
 
+        private void ResolveHits(CombatMove move)
+        {
+            LastAttackCenter = (Vector2)transform.position + AttackDirection * move.reach;
+            var filter = new ContactFilter2D { useLayerMask = true, layerMask = enemyLayers, useTriggers = false };
+            Physics2D.OverlapCircle(LastAttackCenter, move.radius, filter, _overlaps);
+            foreach (var collider in _overlaps)
+            {
+                var target = collider.GetComponentInParent<Health>();
+                if (target == null || target == _health || target.IsDead || _hitTargets.Contains(target)) continue;
+                var position = (Vector2)target.transform.position;
+                if (BlockedByWall(position)) continue;
+                if (!target.TryApplyDamage(move.damage)) continue;
+                _hitTargets.Add(target);
+                var chaser = target.GetComponent<EnemyChaser>();
+                if (chaser != null) chaser.ReceiveImpact(position - (Vector2)transform.position, move.knockback, move.stagger);
+                HitConfirmed?.Invoke(target, position, move.damage);
+                PauseForImpact(CombatEffects.ReducedMotion ? .015f : (IsSkill || ComboIndex == 2 ? .055f : .035f));
+            }
+        }
+
+        private bool BlockedByWall(Vector2 target)
+        {
+            var origin = (Vector2)transform.position;
+            var delta = target - origin;
+            var filter = new ContactFilter2D { useTriggers = false };
+            Physics2D.Raycast(origin, delta.normalized, filter, _obstructions, delta.magnitude);
+            foreach (var hit in _obstructions)
+                if (hit.collider != null && hit.collider.GetComponentInParent<Health>() == null) return true;
+            return false;
+        }
+
+        public void PauseForImpact(float duration)
+        {
+            _pauseUntil = Mathf.Max(_pauseUntil, Time.unscaledTime + duration);
+            _controller.PauseForImpact(duration);
+        }
+        public void CancelAttack()
+        {
+            bool wasActive = IsAttacking;
+            IsAttacking = false; IsSkill = false; _bufferUntil = -1; _lastStep = -1; _finishedAt = -100;
+            _pauseUntil = 0;
+            if (wasActive) AttackEnded?.Invoke();
+        }
+        public void SetControlsEnabled(bool value)
+        {
+            _controlsEnabled = value;
+            if (!value) CancelAttack();
+        }
         private void OnDrawGizmosSelected()
         {
-            Gizmos.color = new Color(0.949f, 0.784f, 0.475f, 0.8f);
-            Gizmos.DrawWireSphere(LastAttackCenter, attackRadius);
+            if (!Application.isPlaying || !IsAttacking) return;
+            Gizmos.color = new Color(.95f,.78f,.48f,.7f);
+            Gizmos.DrawWireSphere((Vector2)transform.position + AttackDirection * CurrentMove.reach, CurrentMove.radius);
         }
     }
 }

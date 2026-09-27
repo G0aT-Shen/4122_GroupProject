@@ -1,6 +1,6 @@
 # Development Record
 
-最后更新：`2026-09-23 21:18:11 +08:00`（Asia/Shanghai）
+最后更新：`2026-09-28 01:45:25 +08:00`（Asia/Shanghai）
 
 ## 当前基线
 
@@ -84,6 +84,17 @@
 - 正式场景已重建；EditMode `30/30` 通过。Play Mode 验证 `HP 8/10`、`SAN 39/100`、胜负遮罩与居中提示，并保存三张截图。
 - 运行时 San 变化目前通过 `ChangeBy(amount, reason)` 接入；正式关卡的 San 变化来源尚未实现。Unity Test Runner 的 PlayMode 自动运行卡在测试初始化，改以 Editor Play Mode 逐项核验，未将其计为自动通过。
 - 证据：`docs/evidence/week2/san-ui-verification.md`。
+
+### 今日 · 雾港可玩切片、地图精修与战斗手感
+
+- 完成时间：`2026-09-28`。
+- 将八个 2.5D 房间接入 `Assets/_Project/Scenes/DrownedPortL01_25D/Playable.unity`，支持入口、战斗、赐福、精英、休整、商店、宝箱和 Boss 路线推进。
+- 修正地图碰撞：障碍物从贴图格角点改为投影格中心，使用贴合可见占地的低矮菱形碰撞；补齐入口木箱、石台及其他实体道具的阻挡格，验证所有出口仍可达。
+- 精修雾港视觉：校正门框、栈桥和平台前沿的 2:1 斜俯视线，增加地面磨损、墙面砌缝、平台结构和栏杆细节；房间贴图统一使用 Point、PPU 16、无压缩、无 Mip Maps。
+- 制作并接入 `drowned`、`keeper`、`bishop` 三种敌人像素图，使用同一项目色板与脚底枢轴，替换战斗房中的粉色原型占位图。
+- 升级 CA-01 战斗：三段连击、前段输入缓存、技能独立冷却、冲刺实际位移与墙体停止、冲刺无敌、攻击移动加速/减速、击退和命中停顿反馈。
+- 新增战斗回归用例 `PressDuringWindupCarriesIntoNextComboStep`，最终 Combat PlayMode 为 `10/10` 通过；Unity 最终控制台 `0 error / 0 warning`，场景保持在 Playable 且已退出 Play Mode。
+- 验证证据：`docs/evidence/drowned-port-playable/`、`docs/evidence/week2/combat-upgrade-verification.md`、`docs/evidence/week2/boss-entry-verification.md`。
 
 ## 下一步
 

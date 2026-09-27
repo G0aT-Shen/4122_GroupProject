@@ -14,6 +14,15 @@ namespace Whisper.Core
         public int Max { get; private set; }
         public int Current { get; private set; }
         public bool IsDead { get; private set; }
+        private float _invulnerableUntil;
+        public bool IsInvulnerable => Time.time < _invulnerableUntil;
+
+        public void GrantInvulnerability(float seconds)
+        {
+            _invulnerableUntil = Mathf.Max(_invulnerableUntil, Time.time + Mathf.Max(0, seconds));
+        }
+
+        private void OnDisable() { _invulnerableUntil = 0; }
 
         private void Awake()
         {
@@ -26,27 +35,35 @@ namespace Whisper.Core
             Max = maxHealth;
             Current = Max;
             IsDead = false;
+            _invulnerableUntil = 0;
             Changed?.Invoke(Current, Max);
         }
 
         public void ApplyDamage(int amount)
         {
-            if (IsDead || amount <= 0)
+            TryApplyDamage(amount);
+        }
+
+        public bool TryApplyDamage(int amount)
+        {
+            if (IsDead || amount <= 0 || IsInvulnerable)
             {
-                return;
+                return false;
             }
 
             Current = Mathf.Max(0, Current - amount);
+            IsDead = Current == 0;
             Damaged?.Invoke(amount);
             Changed?.Invoke(Current, Max);
 
             if (Current != 0)
             {
-                return;
+                return true;
             }
 
             IsDead = true;
             Died?.Invoke();
+            return true;
         }
 
         public void Heal(int amount)

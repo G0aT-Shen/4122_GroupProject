@@ -1,0 +1,98 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: addb3939a2efc404f86bace07165eb88, type: 3}
+  m_Name: ca01_combat
+  m_EditorClassIdentifier: Whisper.Runtime::Whisper.Combat.CombatProfile
+  combo:
+  - label: Hook
+    damage: 2
+    windup: 0.12
+    active: 0.13
+    recovery: 0.16
+    reach: 1.05
+    radius: 0.85
+    knockback: 4
+    stagger: 0.2
+  - label: Backhand
+    damage: 2
+    windup: 0.13
+    active: 0.14
+    recovery: 0.16
+    reach: 1.1
+    radius: 0.95
+    knockback: 4
+    stagger: 0.2
+  - label: Breaker
+    damage: 4
+    windup: 0.19
+    active: 0.16
+    recovery: 0.21
+    reach: 1.2
+    radius: 1.05
+    knockback: 7
+    stagger: 0.38
+  skill:
+    label: Brass Breaker
+    damage: 6
+    windup: 0.21
+    active: 0.18
+    recovery: 0.25
+    reach: 0.65
+    radius: 2.1
+    knockback: 9
+    stagger: 0.5
+  inputBuffer: 0.34
+  comboGrace: 0.24
+  skillCooldown: 3
+  dashDuration: 0.22
+  dashDistance: 2.8
+  dashCooldown: 0.75
+  dashInvulnerability: 0.18
+  hurtInvulnerability: 0.45
+  hurtStun: 0.18
+  attackMoveMultiplier: 0.45
+  slashFrames:
+  - {fileID: 2744989364715536071, guid: 8b81c6fb791a2f146aa8b4fbc4de92d6, type: 3}
+  - {fileID: -1420619811987325918, guid: 8b81c6fb791a2f146aa8b4fbc4de92d6, type: 3}
+  - {fileID: 3822768557007080813, guid: 8b81c6fb791a2f146aa8b4fbc4de92d6, type: 3}
+  - {fileID: 6308727496937543981, guid: 8b81c6fb791a2f146aa8b4fbc4de92d6, type: 3}
+  - {fileID: -3156981310240745164, guid: 8b81c6fb791a2f146aa8b4fbc4de92d6, type: 3}
+  - {fileID: -3385898069087602936, guid: 8b81c6fb791a2f146aa8b4fbc4de92d6, type: 3}
+  - {fileID: -4196049184049137391, guid: 8b81c6fb791a2f146aa8b4fbc4de92d6, type: 3}
+  - {fileID: -4660357442684265349, guid: 8b81c6fb791a2f146aa8b4fbc4de92d6, type: 3}
+  impactFrames:
+  - {fileID: 8516494922289464806, guid: 4101a41ef30059c4f95faafba31014c8, type: 3}
+  - {fileID: -8819907347498457614, guid: 4101a41ef30059c4f95faafba31014c8, type: 3}
+  - {fileID: 677371697545403408, guid: 4101a41ef30059c4f95faafba31014c8, type: 3}
+  - {fileID: -8843642312016605326, guid: 4101a41ef30059c4f95faafba31014c8, type: 3}
+  - {fileID: -6675113587218170739, guid: 4101a41ef30059c4f95faafba31014c8, type: 3}
+  - {fileID: -5802763073022967298, guid: 4101a41ef30059c4f95faafba31014c8, type: 3}
+  skillFrames:
+  - {fileID: 5023284108227889263, guid: ac08ab954981e6e429b27160635c05b9, type: 3}
+  - {fileID: -4187288856713713182, guid: ac08ab954981e6e429b27160635c05b9, type: 3}
+  - {fileID: 7531262831828072738, guid: ac08ab954981e6e429b27160635c05b9, type: 3}
+  - {fileID: -596899486682745039, guid: ac08ab954981e6e429b27160635c05b9, type: 3}
+  - {fileID: 6891569468004196624, guid: ac08ab954981e6e429b27160635c05b9, type: 3}
+  - {fileID: 4910270021437314539, guid: ac08ab954981e6e429b27160635c05b9, type: 3}
+  - {fileID: 2143545000571368071, guid: ac08ab954981e6e429b27160635c05b9, type: 3}
+  - {fileID: -6460660777453517334, guid: ac08ab954981e6e429b27160635c05b9, type: 3}
+  dustFrames:
+  - {fileID: 6138599712730256994, guid: 385b1d3198ba8dd4b86db7b0cf5eb0c5, type: 3}
+  - {fileID: 7853926310478068845, guid: 385b1d3198ba8dd4b86db7b0cf5eb0c5, type: 3}
+  - {fileID: 4309269170370966191, guid: 385b1d3198ba8dd4b86db7b0cf5eb0c5, type: 3}
+  - {fileID: 8963290403925300993, guid: 385b1d3198ba8dd4b86db7b0cf5eb0c5, type: 3}
+  - {fileID: -246426134225795611, guid: 385b1d3198ba8dd4b86db7b0cf5eb0c5, type: 3}
+  - {fileID: 5427877642465075380, guid: 385b1d3198ba8dd4b86db7b0cf5eb0c5, type: 3}
+  swingSound: {fileID: 8300000, guid: 3c232dfc1338a2048b9e8be8a65fafb9, type: 3}
+  impactSound: {fileID: 8300000, guid: 3db8054d3d246cb459b75492acef9c8b, type: 3}
+  dashSound: {fileID: 8300000, guid: fc256e2735f44a44e95ae66a057c89db, type: 3}
+  skillSound: {fileID: 8300000, guid: eac40ea911df9d14ca7a1acc07135cda, type: 3}

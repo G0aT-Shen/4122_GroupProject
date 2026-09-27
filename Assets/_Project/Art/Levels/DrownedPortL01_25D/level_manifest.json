@@ -1,0 +1,200 @@
+{
+  "schemaVersion": 2,
+  "id": "drowned_port_l01_25d",
+  "name": "雾港低语 · 潮蚀教区 · 2.5D 房间版",
+  "visualReference": "Hades-style three-quarter room staging and branching rewards",
+  "sourceAuthority": [
+    "design/gdd/05_关卡与Boss设计.md",
+    "design/art/像素美术与UI风格圣经.md"
+  ],
+  "projection": {
+    "kind": "2:1 dimetric",
+    "sourceTile": [
+      16,
+      16
+    ],
+    "screenDiamond": [
+      32,
+      16
+    ],
+    "tileStepPx": [
+      16,
+      8
+    ],
+    "platformDepthPx": 24,
+    "backWallHeightPx": 48,
+    "origin": "top center of each room",
+    "screenFormula": "x = centerX + 16 * (u - v), y = 96 + 8 * (u + v)"
+  },
+  "unityImport": {
+    "environmentPixelsPerUnit": 16,
+    "filter": "Point",
+    "compression": "None",
+    "mipMaps": false,
+    "wrapMode": "Clamp",
+    "playerPixelsPerUnit": 48
+  },
+  "palette": [
+    "#0E1420",
+    "#1C2637",
+    "#2E3B4E",
+    "#4A6070",
+    "#3E6B5E",
+    "#D9D2C0",
+    "#C9A86A",
+    "#E8933C",
+    "#8C3B3B",
+    "#F2C879",
+    "#6B4A78",
+    "#C4306B"
+  ],
+  "overview": {
+    "art": "preview/level_overview_25d.png",
+    "artSource": "preview/level_overview_25d.ase",
+    "flow": "preview/room_flow_25d.png",
+    "flowSource": "preview/room_flow_25d.ase"
+  },
+  "rooms": [
+    "rooms/entrance_room.json",
+    "rooms/combat_room.json",
+    "rooms/blessing_room.json",
+    "rooms/elite_room.json",
+    "rooms/rest_room.json",
+    "rooms/shop_room.json",
+    "rooms/treasure_room.json",
+    "rooms/boss_room.json"
+  ],
+  "progression": {
+    "tutorialOrder": [
+      "combat",
+      "blessing",
+      "elite",
+      "rest"
+    ],
+    "normalEdges": [
+      [
+        "entrance",
+        "combat"
+      ],
+      [
+        "combat",
+        "blessing"
+      ],
+      [
+        "blessing",
+        "elite"
+      ],
+      [
+        "elite",
+        "rest"
+      ],
+      [
+        "rest",
+        "shop"
+      ],
+      [
+        "rest",
+        "treasure"
+      ],
+      [
+        "shop",
+        "treasure"
+      ]
+    ],
+    "bossChoiceAfterDistinctNormalRooms": 3,
+    "bossChoiceSanAtLeast": 40,
+    "bossChoiceFrom": [
+      "elite",
+      "rest",
+      "shop",
+      "treasure"
+    ],
+    "tutorialSanSnapshots": [
+      {
+        "after": "elite",
+        "san": 39,
+        "bossVisible": false
+      },
+      {
+        "after": "rest",
+        "san": 69,
+        "bossVisible": true
+      }
+    ],
+    "bossChoiceMode": "On the room progression screen. Hide the option and edge entirely when the condition fails.",
+    "restSanGain": 30,
+    "backtracking": true,
+    "fallback": "If no unused reachable rest remains at a terminal state, one free stabilization sets San to 40.",
+    "edges": [
+      {
+        "from": "entrance",
+        "to": "combat",
+        "kind": "normal"
+      },
+      {
+        "from": "combat",
+        "to": "blessing",
+        "kind": "normal"
+      },
+      {
+        "from": "blessing",
+        "to": "elite",
+        "kind": "normal"
+      },
+      {
+        "from": "elite",
+        "to": "rest",
+        "kind": "normal"
+      },
+      {
+        "from": "rest",
+        "to": "shop",
+        "kind": "normal"
+      },
+      {
+        "from": "rest",
+        "to": "treasure",
+        "kind": "normal"
+      },
+      {
+        "from": "shop",
+        "to": "treasure",
+        "kind": "normal"
+      },
+      {
+        "from": "elite",
+        "to": "boss",
+        "kind": "conditional",
+        "completedDistinctNormalRoomsAtLeast": 3,
+        "sanAtLeast": 40
+      },
+      {
+        "from": "rest",
+        "to": "boss",
+        "kind": "conditional",
+        "completedDistinctNormalRoomsAtLeast": 3,
+        "sanAtLeast": 40
+      },
+      {
+        "from": "shop",
+        "to": "boss",
+        "kind": "conditional",
+        "completedDistinctNormalRoomsAtLeast": 3,
+        "sanAtLeast": 40
+      },
+      {
+        "from": "treasure",
+        "to": "boss",
+        "kind": "conditional",
+        "completedDistinctNormalRoomsAtLeast": 3,
+        "sanAtLeast": 40
+      }
+    ]
+  },
+  "provenance": {
+    "tool": "LibreSprite native JavaScript drawing API",
+    "seed": 926027,
+    "externalImagesUsed": false
+  },
+  "status": "Separate editable room artwork and data; Unity prefabs/gameplay not constructed"
+}

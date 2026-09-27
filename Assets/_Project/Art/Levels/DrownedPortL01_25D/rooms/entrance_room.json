@@ -1,0 +1,92 @@
+{
+  "id": "entrance",
+  "name": "雾港栈桥",
+  "type": "entry",
+  "logicalSize": [
+    10,
+    10
+  ],
+  "canvasPx": [
+    448,
+    352
+  ],
+  "originPx": [
+    224,
+    96
+  ],
+  "projection": {
+    "kind": "2:1 dimetric",
+    "sourceTile": [
+      16,
+      16
+    ],
+    "screenDiamond": [
+      32,
+      16
+    ],
+    "tileStepPx": [
+      16,
+      8
+    ],
+    "platformDepthPx": 24,
+    "backWallHeightPx": 48,
+    "origin": "top center of each room",
+    "screenFormula": "x = centerX + 16 * (u - v), y = 96 + 8 * (u + v)"
+  },
+  "files": {
+    "native": "rooms/entrance.ase",
+    "composite": "rooms/entrance.png",
+    "ground": "rooms/entrance_ground.png",
+    "architecture": "rooms/entrance_architecture.png",
+    "props": "rooms/entrance_props.png",
+    "foreground": "rooms/entrance_foreground.png",
+    "collisionGuide": "rooms/entrance_collision_REFERENCE.png",
+    "doorGuide": "rooms/entrance_guides.png",
+    "logicalCollision": "rooms/entrance_collision.csv"
+  },
+  "doors": [
+    {
+      "side": "back_ne",
+      "to": "combat",
+      "reward": "combat",
+      "logicalCell": [
+        5,
+        0
+      ],
+      "screenEdgePx": [
+        304,
+        136
+      ]
+    }
+  ],
+  "markers": {
+    "player": {
+      "logicalCell": [
+        5,
+        7
+      ],
+      "screenFootPx": [
+        192,
+        200
+      ]
+    }
+  },
+  "blockedCells": [
+    [
+      2,
+      2
+    ],
+    [
+      7,
+      3
+    ],
+    [
+      1,
+      7
+    ],
+    [
+      2,
+      7
+    ]
+  ]
+}

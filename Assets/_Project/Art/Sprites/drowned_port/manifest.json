@@ -1,0 +1,16 @@
+{
+  "sprites": ["drowned.png", "keeper.png", "bishop.png"],
+  "source": "Original project pixel artwork",
+  "sizePx": [40, 56],
+  "pixelsPerUnit": 24,
+  "pivotNormalized": [0.5, 0.07],
+  "filter": "Point",
+  "compression": "None",
+  "mipMaps": false,
+  "palette": "Drowned Port environment palette",
+  "roles": {
+    "drowned": "普通敌人",
+    "keeper": "精英钟卫",
+    "bishop": "Boss 潮蚀主教"
+  }
+}

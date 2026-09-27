@@ -13,10 +13,14 @@ namespace Whisper.Player
         private InputAction _move;
         private InputAction _attack;
         private InputAction _restart;
+        private InputAction _dash, _skill, _aimPointer, _aimStick;
+        private Camera _camera;
 
         public Vector2 Move => _move != null && _move.enabled ? _move.ReadValue<Vector2>() : Vector2.zero;
         public bool AttackPressed => GameplayActive && _attack.WasPressedThisFrame();
         public bool RestartPressed => UiActive && _restart.WasPressedThisFrame();
+        public bool DashPressed => GameplayActive && _dash != null && _dash.WasPressedThisFrame();
+        public bool SkillPressed => GameplayActive && _skill != null && _skill.WasPressedThisFrame();
         public bool GameplayActive => _gameplay != null && _gameplay.enabled;
         public bool UiActive => _ui != null && _ui.enabled;
 
@@ -35,6 +39,11 @@ namespace Whisper.Player
             _move = _gameplay.FindAction("Move", true);
             _attack = _gameplay.FindAction("Attack", true);
             _restart = _ui.FindAction("Restart", true);
+            _dash = _gameplay.FindAction("Dash");
+            _skill = _gameplay.FindAction("Skill");
+            _aimPointer = _gameplay.FindAction("AimPointer");
+            _aimStick = _gameplay.FindAction("AimStick");
+            _camera = Camera.main;
         }
 
         private void OnEnable()
@@ -75,6 +84,26 @@ namespace Whisper.Player
         {
             _ui?.Disable();
             _gameplay?.Enable();
+        }
+
+        public Vector2 AimDirection(Vector2 origin, Vector2 fallback)
+        {
+            if (!GameplayActive) return fallback;
+            var stick = _aimStick != null ? _aimStick.ReadValue<Vector2>() : Vector2.zero;
+            if (stick.sqrMagnitude > .16f) return stick.normalized;
+            // Keyboard attacks follow movement; mouse attacks aim at the pointer.
+            if (_attack.activeControl?.device is Mouse && _aimPointer != null)
+            {
+                if (_camera == null) _camera = Camera.main;
+                if (_camera != null)
+                {
+                    var point = _aimPointer.ReadValue<Vector2>();
+                    var world = (Vector2)_camera.ScreenToWorldPoint(new Vector3(point.x,point.y,-_camera.transform.position.z));
+                    var direction = world - origin;
+                    if (direction.sqrMagnitude > .01f) return direction.normalized;
+                }
+            }
+            return fallback;
         }
     }
 }

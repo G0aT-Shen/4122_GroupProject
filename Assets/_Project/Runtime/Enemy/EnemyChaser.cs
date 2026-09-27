@@ -13,6 +13,15 @@ namespace Whisper.Enemy
 
         private Rigidbody2D _body;
         private Health _health;
+        private Vector2 _knockback;
+        private float _staggerUntil;
+
+        public void ReceiveImpact(Vector2 direction, float force, float stagger)
+        {
+            if (_health == null || _health.IsDead) return;
+            _knockback = direction.normalized * force;
+            _staggerUntil = Mathf.Max(_staggerUntil, Time.time + stagger);
+        }
 
         private void Awake()
         {
@@ -29,6 +38,12 @@ namespace Whisper.Enemy
             }
 
             var offset = (Vector2)(target.position - transform.position);
+            if (Time.time < _staggerUntil)
+            {
+                _body.linearVelocity = _knockback;
+                _knockback = Vector2.MoveTowards(_knockback, Vector2.zero, 35f * Time.fixedDeltaTime);
+                return;
+            }
             _body.linearVelocity = offset.magnitude <= stoppingDistance
                 ? Vector2.zero
                 : offset.normalized * moveSpeed;
@@ -36,6 +51,7 @@ namespace Whisper.Enemy
 
         private void OnDisable()
         {
+            _staggerUntil = 0; _knockback = Vector2.zero;
             if (_body == null)
             {
                 _body = GetComponent<Rigidbody2D>();

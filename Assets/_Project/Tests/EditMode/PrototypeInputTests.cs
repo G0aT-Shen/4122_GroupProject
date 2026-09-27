@@ -21,6 +21,9 @@ namespace Whisper.Tests.EditMode
                 "<Keyboard>/w", "<Keyboard>/a", "<Keyboard>/s", "<Keyboard>/d",
                 "<Keyboard>/upArrow", "<Keyboard>/leftArrow", "<Keyboard>/downArrow", "<Keyboard>/rightArrow");
             AssertBindings(asset.FindAction("Gameplay/Attack", true), "<Keyboard>/j", "<Mouse>/leftButton");
+            AssertBindings(asset.FindAction("Gameplay/Dash", true), "<Keyboard>/space", "<Gamepad>/buttonSouth");
+            AssertBindings(asset.FindAction("Gameplay/Skill", true), "<Keyboard>/q", "<Gamepad>/leftShoulder");
+            AssertBindings(asset.FindAction("Gameplay/Attack", true), "<Gamepad>/rightShoulder");
             AssertBindings(asset.FindAction("UI/Restart", true), "<Keyboard>/r");
         }
 

@@ -1,0 +1,300 @@
+{
+  "status": "completed",
+  "duration": 1.24,
+  "summary": {
+    "total": 41,
+    "passed": 41,
+    "failed": 0,
+    "skipped": 0,
+    "inconclusive": 0
+  },
+  "results": [
+    {
+      "FullName": "Whisper.Tests.EditMode.AttackCooldownTests.FirstAttackSucceedsEarlyRepeatFailsAndLaterAttackSucceeds",
+      "Status": "Passed",
+      "Duration": 0.0017487,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "Whisper.Tests.EditMode.BossEntryPolicyTests.DecisionStaysStableUntilNextCapture",
+      "Status": "Passed",
+      "Duration": 0.0008542,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "Whisper.Tests.EditMode.BossEntryPolicyTests.EarlyRoomsHideBossWithoutReadingSan(0)",
+      "Status": "Passed",
+      "Duration": 0.0005006,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "Whisper.Tests.EditMode.BossEntryPolicyTests.EarlyRoomsHideBossWithoutReadingSan(1)",
+      "Status": "Passed",
+      "Duration": 2.96E-05,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "Whisper.Tests.EditMode.BossEntryPolicyTests.EarlyRoomsHideBossWithoutReadingSan(2)",
+      "Status": "Passed",
+      "Duration": 2.01E-05,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "Whisper.Tests.EditMode.BossEntryPolicyTests.EligibleRoomsUseInclusiveSanThreshold(3,39,False)",
+      "Status": "Passed",
+      "Duration": 0.002362,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "Whisper.Tests.EditMode.BossEntryPolicyTests.EligibleRoomsUseInclusiveSanThreshold(3,40,True)",
+      "Status": "Passed",
+      "Duration": 0.0001239,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "Whisper.Tests.EditMode.BossEntryPolicyTests.EligibleRoomsUseInclusiveSanThreshold(3,41,True)",
+      "Status": "Passed",
+      "Duration": 7.14E-05,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "Whisper.Tests.EditMode.BossEntryPolicyTests.EligibleRoomsUseInclusiveSanThreshold(4,39,False)",
+      "Status": "Passed",
+      "Duration": 6.02E-05,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "Whisper.Tests.EditMode.CombatRoomProgressTests.BossRouteStartsOnlyFromAdvanceChoiceAndDoesNotCountAsOrdinaryRoom",
+      "Status": "Passed",
+      "Duration": 0.0012953,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "Whisper.Tests.EditMode.CombatRoomProgressTests.PlayerDefeatStopsWaveAndRewardProgress",
+      "Status": "Passed",
+      "Duration": 0.0002931,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "Whisper.Tests.EditMode.CombatRoomProgressTests.TwoWavesClearOnceAndRequireRewardBeforeAdvancing",
+      "Status": "Passed",
+      "Duration": 0.0005449,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "Whisper.Tests.EditMode.DamageIntervalGateTests.FirstHitSucceedsAndFurtherHitsWaitForInterval",
+      "Status": "Passed",
+      "Duration": 0.0008936,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "Whisper.Tests.EditMode.EnemyChaserTests.OnDisableStopsResidualVelocity",
+      "Status": "Passed",
+      "Duration": 0.0024002,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "Whisper.Tests.EditMode.ForegroundOccluder2DTests.ImmediateOcclusionAppliesConfiguredAlpha",
+      "Status": "Passed",
+      "Duration": 0.001913,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "Whisper.Tests.EditMode.ForegroundOccluder2DTests.LeavingOcclusionRestoresConfiguredAlpha",
+      "Status": "Passed",
+      "Duration": 0.0002978,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "Whisper.Tests.EditMode.HealthTests.DamageClampsAtZeroAndDeathFiresOnce",
+      "Status": "Passed",
+      "Duration": 0.0005371,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "Whisper.Tests.EditMode.HealthTests.DamagePublishesCurrentAndMaximumHealth",
+      "Status": "Passed",
+      "Duration": 0.0003409,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "Whisper.Tests.EditMode.HealthTests.HealingClampsAtMaximumAndDeadTargetsIgnoreHealing",
+      "Status": "Passed",
+      "Duration": 0.0003741,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "Whisper.Tests.EditMode.HealthTests.StartsAtMaximum",
+      "Status": "Passed",
+      "Duration": 0.0002221,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "Whisper.Tests.EditMode.MovementMathTests.NormalizeCapsOnlyInputsAboveUnitLength(1.0f,0.0f,1.0f)",
+      "Status": "Passed",
+      "Duration": 0.0003387,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "Whisper.Tests.EditMode.MovementMathTests.NormalizeCapsOnlyInputsAboveUnitLength(1.0f,1.0f,1.0f)",
+      "Status": "Passed",
+      "Duration": 4.53E-05,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "Whisper.Tests.EditMode.MovementMathTests.NormalizeCapsOnlyInputsAboveUnitLength(0.25f,0.25f,0.3535534f)",
+      "Status": "Passed",
+      "Duration": 3.11E-05,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "Whisper.Tests.EditMode.PrototypeHudAssetTests.ImportedHudContainsAllRuntimeBindingsAndProjectTheme",
+      "Status": "Passed",
+      "Duration": 0.0054331,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "Whisper.Tests.EditMode.PrototypeInputTests.AssetKeepsPrototypeControlsInSeparateMaps",
+      "Status": "Passed",
+      "Duration": 0.0035618,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "Whisper.Tests.EditMode.PrototypeInputTests.SwitchingToUiDisablesAttackAndKeepsRestartAvailable",
+      "Status": "Passed",
+      "Duration": 0.0013098,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "Whisper.Tests.EditMode.PrototypeSessionRulesTests.CompletedSessionKeepsFirstOutcome(Victory,Defeat)",
+      "Status": "Passed",
+      "Duration": 0.0005356,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "Whisper.Tests.EditMode.PrototypeSessionRulesTests.CompletedSessionKeepsFirstOutcome(Defeat,Victory)",
+      "Status": "Passed",
+      "Duration": 0.0001175,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "Whisper.Tests.EditMode.PrototypeSessionRulesTests.PlayingSessionAcceptsFirstTerminalOutcome(Victory)",
+      "Status": "Passed",
+      "Duration": 0.0005186,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "Whisper.Tests.EditMode.PrototypeSessionRulesTests.PlayingSessionAcceptsFirstTerminalOutcome(Defeat)",
+      "Status": "Passed",
+      "Duration": 0.0001935,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "Whisper.Tests.EditMode.Pseudo3DRoomBuilderTests.BuildSeparatesCollisionBaseFromForegroundArt",
+      "Status": "Passed",
+      "Duration": 0.0081478,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "Whisper.Tests.EditMode.SanStateTests.BossAdmissionUsesSanFortyBoundary(39,False)",
+      "Status": "Passed",
+      "Duration": 0.0008753,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "Whisper.Tests.EditMode.SanStateTests.BossAdmissionUsesSanFortyBoundary(40,True)",
+      "Status": "Passed",
+      "Duration": 0.0001574,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "Whisper.Tests.EditMode.SanStateTests.BossAdmissionUsesSanFortyBoundary(41,True)",
+      "Status": "Passed",
+      "Duration": 9.03E-05,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "Whisper.Tests.EditMode.SanStateTests.ChangesClampToBoundsAndPublishReasonAndValues",
+      "Status": "Passed",
+      "Duration": 0.0008441,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "Whisper.Tests.EditMode.SanStateTests.DisplayModelTracksSanWithoutHealthEvents",
+      "Status": "Passed",
+      "Duration": 0.0006526,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "Whisper.Tests.EditMode.SanStateTests.InvalidRangeAndExtremeDeltaStayWithinBounds",
+      "Status": "Passed",
+      "Duration": 0.0002357,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "Whisper.Tests.EditMode.YSortRendererTests.BaseOrderOffsetsCalculatedDepth",
+      "Status": "Passed",
+      "Duration": 0.0005537,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "Whisper.Tests.EditMode.YSortRendererTests.EqualFootPositionIsStable",
+      "Status": "Passed",
+      "Duration": 0.0002714,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "Whisper.Tests.EditMode.YSortRendererTests.LowerFootRendersInFront",
+      "Status": "Passed",
+      "Duration": 0.0006595,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "Whisper.Tests.Week1PrototypeBuilderTests.CreateWallBuildsAValidCollisionShape",
+      "Status": "Passed",
+      "Duration": 0.0010421,
+      "Message": null,
+      "StackTrace": null
+    }
+  ]
+}

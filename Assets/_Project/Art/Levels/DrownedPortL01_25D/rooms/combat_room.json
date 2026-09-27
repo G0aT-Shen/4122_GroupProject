@@ -1,0 +1,154 @@
+{
+  "id": "combat",
+  "name": "沉水广场",
+  "type": "combat",
+  "logicalSize": [
+    16,
+    16
+  ],
+  "canvasPx": [
+    640,
+    448
+  ],
+  "originPx": [
+    320,
+    96
+  ],
+  "projection": {
+    "kind": "2:1 dimetric",
+    "sourceTile": [
+      16,
+      16
+    ],
+    "screenDiamond": [
+      32,
+      16
+    ],
+    "tileStepPx": [
+      16,
+      8
+    ],
+    "platformDepthPx": 24,
+    "backWallHeightPx": 48,
+    "origin": "top center of each room",
+    "screenFormula": "x = centerX + 16 * (u - v), y = 96 + 8 * (u + v)"
+  },
+  "files": {
+    "native": "rooms/combat.ase",
+    "composite": "rooms/combat.png",
+    "ground": "rooms/combat_ground.png",
+    "architecture": "rooms/combat_architecture.png",
+    "props": "rooms/combat_props.png",
+    "foreground": "rooms/combat_foreground.png",
+    "collisionGuide": "rooms/combat_collision_REFERENCE.png",
+    "doorGuide": "rooms/combat_guides.png",
+    "logicalCollision": "rooms/combat_collision.csv"
+  },
+  "doors": [
+    {
+      "side": "front_sw",
+      "from": "entrance",
+      "logicalCell": [
+        15,
+        8
+      ],
+      "screenEdgePx": [
+        448,
+        288
+      ]
+    },
+    {
+      "side": "back_ne",
+      "to": "blessing",
+      "reward": "blessing",
+      "logicalCell": [
+        8,
+        0
+      ],
+      "screenEdgePx": [
+        448,
+        160
+      ]
+    }
+  ],
+  "markers": {
+    "arrival": {
+      "logicalCell": [
+        8,
+        12
+      ],
+      "screenFootPx": [
+        256,
+        264
+      ]
+    },
+    "enemies": [
+      {
+        "logicalCell": [
+          6,
+          5
+        ],
+        "screenFootPx": [
+          336,
+          192
+        ]
+      },
+      {
+        "logicalCell": [
+          10,
+          5
+        ],
+        "screenFootPx": [
+          400,
+          224
+        ]
+      },
+      {
+        "logicalCell": [
+          5,
+          9
+        ],
+        "screenFootPx": [
+          256,
+          216
+        ]
+      },
+      {
+        "logicalCell": [
+          11,
+          10
+        ],
+        "screenFootPx": [
+          336,
+          272
+        ]
+      }
+    ]
+  },
+  "blockedCells": [
+    [
+      3,
+      3
+    ],
+    [
+      12,
+      3
+    ],
+    [
+      3,
+      12
+    ],
+    [
+      12,
+      12
+    ],
+    [
+      2,
+      9
+    ],
+    [
+      13,
+      7
+    ]
+  ]
+}
