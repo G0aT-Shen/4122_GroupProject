@@ -8,6 +8,8 @@ Unity `6000.6.2f1` 的 2D 斜俯视房间战斗项目。当前实现是可试玩
 2. 等待 Package Manager 下载依赖并完成编译。CSharp Console `2.4.1` 已包含在 `Vendor/`。
 3. 打开 `Assets/_Project/Scenes/DrownedPortL01_25D/Playable.unity`，点击 Play。Game View 选择 Free Aspect，让画面适配窗口。
 
+Build Settings 现在仅启用该 Playable 场景。第二周战斗房保留为角色、敌人模板的构建依赖，团队试玩与打包都使用 Playable。当前 Must 状态和后续系统接口见 [任务板](gdd/production/Must任务板与接口收口.md)。
+
 | 操作 | 按键 |
 | --- | --- |
 | 移动 | WASD / 方向键 |
@@ -24,7 +26,7 @@ Unity `6000.6.2f1` 的 2D 斜俯视房间战斗项目。当前实现是可试玩
 - 入口使用 1280×820 无人工暗边的组合图；相机按实际贴图覆盖窗口，随宽高比裁切并限制跟随范围。
 - 入口墙沿、21 处实体底座、两处门位和出生点统一记录在 `entrance_room.json`；其余七房使用分层贴图与碰撞 CSV。
 - CA-01 三段连击、技能、冲刺与无敌、击退、命中停顿、特效，以及敌人波次。
-- 生命、San 及固定房间事件变化，Boss 选项按已清普通房数和绝对 `San >= 40` 判断。
+- 生命、San、实际受击、精英击杀、休整和末路回稳，Boss 选项按已清普通房数和绝对 `San >= 40` 判断。
 - 环境 PPU 16、CA-01 PPU 48、当前三种敌人 PPU 24；Point、无压缩、无 Mip Maps、Clamp。
 
 入口仍是单层试玩图，缺独立前景遮挡；其余七房仍是 ENV-PROTOTYPE。随机种子图、18 条赐福、义肢、完整五种小怪阵容、正式三阶段 Boss、局外存档和完整菜单结算流程尚未全部实现。正式环境质量以 [Art Bible](gdd/design/art/像素美术与UI风格圣经.md) ENV-01 至 ENV-06 为准。

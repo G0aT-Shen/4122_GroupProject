@@ -6,6 +6,7 @@ using UnityEngine.InputSystem.Controls;
 using UnityEngine.SceneManagement;
 using Whisper.Combat;
 using Whisper.Core;
+using Whisper.Enemy;
 using Whisper.Player;
 
 namespace Whisper.Levels
@@ -50,6 +51,7 @@ namespace Whisper.Levels
         private GameObject _roomInstance;
         private Health _health;
         private SanState _san;
+        private SanTransactions _sanTransactions;
         private PlayerController _controller;
         private PlayerAttack _attack;
         private PrototypeInput _input;
@@ -97,6 +99,7 @@ namespace Whisper.Levels
                 enabled = false;
                 return;
             }
+            _sanTransactions = new SanTransactions(_san);
             for (var i = 0; i < roomMetadata.Length; i++)
             {
                 if (roomMetadata[i] == null || roomPrefabs[i] == null) { enabled = false; return; }
@@ -332,6 +335,8 @@ namespace Whisper.Levels
                 var health = enemy.GetComponent<Health>();
                 health.Initialize(boss ? 36 : elite && _wave == 1 && i == 0 ? 18 : 6);
                 if (boss || elite && _wave == 1 && i == 0) enemy.transform.localScale *= boss ? 2f : 1.45f;
+                var contact = enemy.GetComponent<ContactDamage>();
+                if (contact != null) contact.SetElite(boss || elite && _wave == 1 && i == 0);
                 Action handler = () => OnEnemyDied(health);
                 _livingEnemies.Add(health, handler);
                 health.Died += handler;
@@ -385,10 +390,8 @@ namespace Whisper.Levels
             if (!_cleared.Add(_room.id)) return;
             switch (_room.id)
             {
-                case "combat": _san.ChangeBy(-10, SanChangeReason.Environment); break;
-                case "blessing": _san.ChangeBy(-10, SanChangeReason.Blessing); break;
-                case "elite": _san.ChangeBy(-41, SanChangeReason.Environment); break;
-                case "rest": _san.ChangeBy(30, SanChangeReason.Recovery); break;
+                case "elite": _sanTransactions.EliteKilled(); break;
+                case "rest": _sanTransactions.Rested(); break;
             }
             Say("房间已完成，靠近后门按 E", 3.5f);
         }
@@ -426,7 +429,7 @@ namespace Whisper.Levels
             if (choices.Count == 0 && !_bossVisible && !_fallbackUsed)
             {
                 _fallbackUsed = true;
-                _san.ChangeBy(40 - _san.Current, SanChangeReason.Recovery);
+                _sanTransactions.FallbackToBossThreshold();
                 _bossVisible = BossEntryPolicy.Capture(ClearedNormalRooms, () => _san.Current).CanEnter;
             }
             if (_bossVisible) choices.Add("boss");

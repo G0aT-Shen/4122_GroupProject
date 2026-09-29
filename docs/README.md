@@ -11,7 +11,9 @@
 | 系统细节 | 主企划书索引中的 01–08 文档 |
 | 美术质量与资产规格 | [Art Bible](../gdd/design/art/像素美术与UI风格圣经.md)及[CA-01 动画规格](../gdd/design/art/HUSHED_CA01_ANIMATION_SPEC.md) |
 | 六周范围 | [Demo 必做清单](../gdd/production/Demo必做清单.md) |
+| Must 实况、当前任务板与 San 接口 | [Must 任务板与接口收口](../gdd/production/Must任务板与接口收口.md) |
 | 六人分工和周计划 | [六周开发计划](../gdd/production/六周开发计划.md) |
+| 2026-10-05 至 2026-10-11 六人任务 | [六人下周分工](../gdd/production/六人+2026-10-05至2026-10-11+分工.md) |
 | 数值与流程核算 | [Demo 数值与流程核算](../gdd/production/Demo数值与流程核算.md) |
 | 开发契约、架构规划 | [开发规范](../gdd/开发文档_最终版.md)、[技术架构](../gdd/Unity技术架构与ADR.md) |
 | 质量门和课程交付 | [测试计划](../gdd/质量门与测试计划.md)、[发布清单](../gdd/production/发布清单与课程交付.md) |
