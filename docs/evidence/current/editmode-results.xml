@@ -1,0 +1,337 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="41" result="Passed" total="41" passed="41" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-09-29 13:30:46Z" end-time="2026-09-29 13:30:47Z" duration="0.0848854">
+  <test-suite type="TestSuite" id="1000" name="My project" fullname="My project" runstate="Runnable" testcasecount="41" result="Passed" start-time="2026-09-29 13:30:46Z" end-time="2026-09-29 13:30:47Z" duration="0.084885" total="41" passed="41" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1074" name="Whisper.EditModeTests.dll" fullname="E:/4122Game/4122_GroupProject/Library/ScriptAssemblies/Whisper.EditModeTests.dll" runstate="Runnable" testcasecount="41" result="Passed" start-time="2026-09-29 13:30:47Z" end-time="2026-09-29 13:30:47Z" duration="0.078838" total="41" passed="41" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="45220" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1075" name="Whisper" fullname="Whisper" runstate="Runnable" testcasecount="41" result="Passed" start-time="2026-09-29 13:30:47Z" end-time="2026-09-29 13:30:47Z" duration="0.078311" total="41" passed="41" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1076" name="Tests" fullname="Whisper.Tests" runstate="Runnable" testcasecount="41" result="Passed" start-time="2026-09-29 13:30:47Z" end-time="2026-09-29 13:30:47Z" duration="0.077917" total="41" passed="41" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1077" name="EditMode" fullname="Whisper.Tests.EditMode" runstate="Runnable" testcasecount="40" result="Passed" start-time="2026-09-29 13:30:47Z" end-time="2026-09-29 13:30:47Z" duration="0.076248" total="40" passed="40" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1014" name="AttackCooldownTests" fullname="Whisper.Tests.EditMode.AttackCooldownTests" classname="Whisper.Tests.EditMode.AttackCooldownTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-09-29 13:30:47Z" end-time="2026-09-29 13:30:47Z" duration="0.016211" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1015" name="FirstAttackSucceedsEarlyRepeatFailsAndLaterAttackSucceeds" fullname="Whisper.Tests.EditMode.AttackCooldownTests.FirstAttackSucceedsEarlyRepeatFailsAndLaterAttackSucceeds" methodname="FirstAttackSucceedsEarlyRepeatFailsAndLaterAttackSucceeds" classname="Whisper.Tests.EditMode.AttackCooldownTests" runstate="Runnable" seed="403934768" result="Passed" start-time="2026-09-29 13:30:47Z" end-time="2026-09-29 13:30:47Z" duration="0.005764" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1016" name="BossEntryPolicyTests" fullname="Whisper.Tests.EditMode.BossEntryPolicyTests" classname="Whisper.Tests.EditMode.BossEntryPolicyTests" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-09-29 13:30:47Z" end-time="2026-09-29 13:30:47Z" duration="0.006957" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1026" name="DecisionStaysStableUntilNextCapture" fullname="Whisper.Tests.EditMode.BossEntryPolicyTests.DecisionStaysStableUntilNextCapture" methodname="DecisionStaysStableUntilNextCapture" classname="Whisper.Tests.EditMode.BossEntryPolicyTests" runstate="Runnable" seed="51844834" result="Passed" start-time="2026-09-29 13:30:47Z" end-time="2026-09-29 13:30:47Z" duration="0.003177" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1020" name="EarlyRoomsHideBossWithoutReadingSan" fullname="Whisper.Tests.EditMode.BossEntryPolicyTests.EarlyRoomsHideBossWithoutReadingSan" classname="Whisper.Tests.EditMode.BossEntryPolicyTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-09-29 13:30:47Z" end-time="2026-09-29 13:30:47Z" duration="0.001052" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1017" name="EarlyRoomsHideBossWithoutReadingSan(0)" fullname="Whisper.Tests.EditMode.BossEntryPolicyTests.EarlyRoomsHideBossWithoutReadingSan(0)" methodname="EarlyRoomsHideBossWithoutReadingSan" classname="Whisper.Tests.EditMode.BossEntryPolicyTests" runstate="Runnable" seed="340781391" result="Passed" start-time="2026-09-29 13:30:47Z" end-time="2026-09-29 13:30:47Z" duration="0.000486" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1018" name="EarlyRoomsHideBossWithoutReadingSan(1)" fullname="Whisper.Tests.EditMode.BossEntryPolicyTests.EarlyRoomsHideBossWithoutReadingSan(1)" methodname="EarlyRoomsHideBossWithoutReadingSan" classname="Whisper.Tests.EditMode.BossEntryPolicyTests" runstate="Runnable" seed="1746628066" result="Passed" start-time="2026-09-29 13:30:47Z" end-time="2026-09-29 13:30:47Z" duration="0.000053" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1019" name="EarlyRoomsHideBossWithoutReadingSan(2)" fullname="Whisper.Tests.EditMode.BossEntryPolicyTests.EarlyRoomsHideBossWithoutReadingSan(2)" methodname="EarlyRoomsHideBossWithoutReadingSan" classname="Whisper.Tests.EditMode.BossEntryPolicyTests" runstate="Runnable" seed="2003826901" result="Passed" start-time="2026-09-29 13:30:47Z" end-time="2026-09-29 13:30:47Z" duration="0.000032" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="ParameterizedMethod" id="1025" name="EligibleRoomsUseInclusiveSanThreshold" fullname="Whisper.Tests.EditMode.BossEntryPolicyTests.EligibleRoomsUseInclusiveSanThreshold" classname="Whisper.Tests.EditMode.BossEntryPolicyTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-09-29 13:30:47Z" end-time="2026-09-29 13:30:47Z" duration="0.001784" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1021" name="EligibleRoomsUseInclusiveSanThreshold(3,39,False)" fullname="Whisper.Tests.EditMode.BossEntryPolicyTests.EligibleRoomsUseInclusiveSanThreshold(3,39,False)" methodname="EligibleRoomsUseInclusiveSanThreshold" classname="Whisper.Tests.EditMode.BossEntryPolicyTests" runstate="Runnable" seed="1325908396" result="Passed" start-time="2026-09-29 13:30:47Z" end-time="2026-09-29 13:30:47Z" duration="0.001215" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1022" name="EligibleRoomsUseInclusiveSanThreshold(3,40,True)" fullname="Whisper.Tests.EditMode.BossEntryPolicyTests.EligibleRoomsUseInclusiveSanThreshold(3,40,True)" methodname="EligibleRoomsUseInclusiveSanThreshold" classname="Whisper.Tests.EditMode.BossEntryPolicyTests" runstate="Runnable" seed="1613994903" result="Passed" start-time="2026-09-29 13:30:47Z" end-time="2026-09-29 13:30:47Z" duration="0.000057" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1023" name="EligibleRoomsUseInclusiveSanThreshold(3,41,True)" fullname="Whisper.Tests.EditMode.BossEntryPolicyTests.EligibleRoomsUseInclusiveSanThreshold(3,41,True)" methodname="EligibleRoomsUseInclusiveSanThreshold" classname="Whisper.Tests.EditMode.BossEntryPolicyTests" runstate="Runnable" seed="334224112" result="Passed" start-time="2026-09-29 13:30:47Z" end-time="2026-09-29 13:30:47Z" duration="0.000034" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1024" name="EligibleRoomsUseInclusiveSanThreshold(4,39,False)" fullname="Whisper.Tests.EditMode.BossEntryPolicyTests.EligibleRoomsUseInclusiveSanThreshold(4,39,False)" methodname="EligibleRoomsUseInclusiveSanThreshold" classname="Whisper.Tests.EditMode.BossEntryPolicyTests" runstate="Runnable" seed="1408411420" result="Passed" start-time="2026-09-29 13:30:47Z" end-time="2026-09-29 13:30:47Z" duration="0.000032" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+            </test-suite>
+            <test-suite type="TestFixture" id="1027" name="CombatRoomProgressTests" fullname="Whisper.Tests.EditMode.CombatRoomProgressTests" classname="Whisper.Tests.EditMode.CombatRoomProgressTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-09-29 13:30:47Z" end-time="2026-09-29 13:30:47Z" duration="0.002254" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1030" name="BossRouteStartsOnlyFromAdvanceChoiceAndDoesNotCountAsOrdinaryRoom" fullname="Whisper.Tests.EditMode.CombatRoomProgressTests.BossRouteStartsOnlyFromAdvanceChoiceAndDoesNotCountAsOrdinaryRoom" methodname="BossRouteStartsOnlyFromAdvanceChoiceAndDoesNotCountAsOrdinaryRoom" classname="Whisper.Tests.EditMode.CombatRoomProgressTests" runstate="Runnable" seed="1835913753" result="Passed" start-time="2026-09-29 13:30:47Z" end-time="2026-09-29 13:30:47Z" duration="0.000938" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1029" name="PlayerDefeatStopsWaveAndRewardProgress" fullname="Whisper.Tests.EditMode.CombatRoomProgressTests.PlayerDefeatStopsWaveAndRewardProgress" methodname="PlayerDefeatStopsWaveAndRewardProgress" classname="Whisper.Tests.EditMode.CombatRoomProgressTests" runstate="Runnable" seed="402521248" result="Passed" start-time="2026-09-29 13:30:47Z" end-time="2026-09-29 13:30:47Z" duration="0.000244" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1028" name="TwoWavesClearOnceAndRequireRewardBeforeAdvancing" fullname="Whisper.Tests.EditMode.CombatRoomProgressTests.TwoWavesClearOnceAndRequireRewardBeforeAdvancing" methodname="TwoWavesClearOnceAndRequireRewardBeforeAdvancing" classname="Whisper.Tests.EditMode.CombatRoomProgressTests" runstate="Runnable" seed="2068257642" result="Passed" start-time="2026-09-29 13:30:47Z" end-time="2026-09-29 13:30:47Z" duration="0.000510" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1031" name="DamageIntervalGateTests" fullname="Whisper.Tests.EditMode.DamageIntervalGateTests" classname="Whisper.Tests.EditMode.DamageIntervalGateTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-09-29 13:30:47Z" end-time="2026-09-29 13:30:47Z" duration="0.003855" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1032" name="FirstHitSucceedsAndFurtherHitsWaitForInterval" fullname="Whisper.Tests.EditMode.DamageIntervalGateTests.FirstHitSucceedsAndFurtherHitsWaitForInterval" methodname="FirstHitSucceedsAndFurtherHitsWaitForInterval" classname="Whisper.Tests.EditMode.DamageIntervalGateTests" runstate="Runnable" seed="713427351" result="Passed" start-time="2026-09-29 13:30:47Z" end-time="2026-09-29 13:30:47Z" duration="0.000250" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1033" name="EnemyChaserTests" fullname="Whisper.Tests.EditMode.EnemyChaserTests" classname="Whisper.Tests.EditMode.EnemyChaserTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-09-29 13:30:47Z" end-time="2026-09-29 13:30:47Z" duration="0.002898" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1034" name="OnDisableStopsResidualVelocity" fullname="Whisper.Tests.EditMode.EnemyChaserTests.OnDisableStopsResidualVelocity" methodname="OnDisableStopsResidualVelocity" classname="Whisper.Tests.EditMode.EnemyChaserTests" runstate="Runnable" seed="797108631" result="Passed" start-time="2026-09-29 13:30:47Z" end-time="2026-09-29 13:30:47Z" duration="0.002108" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1035" name="ForegroundOccluder2DTests" fullname="Whisper.Tests.EditMode.ForegroundOccluder2DTests" classname="Whisper.Tests.EditMode.ForegroundOccluder2DTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-09-29 13:30:47Z" end-time="2026-09-29 13:30:47Z" duration="0.007454" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1036" name="ImmediateOcclusionAppliesConfiguredAlpha" fullname="Whisper.Tests.EditMode.ForegroundOccluder2DTests.ImmediateOcclusionAppliesConfiguredAlpha" methodname="ImmediateOcclusionAppliesConfiguredAlpha" classname="Whisper.Tests.EditMode.ForegroundOccluder2DTests" runstate="Runnable" seed="1015240523" result="Passed" start-time="2026-09-29 13:30:47Z" end-time="2026-09-29 13:30:47Z" duration="0.001568" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1037" name="LeavingOcclusionRestoresConfiguredAlpha" fullname="Whisper.Tests.EditMode.ForegroundOccluder2DTests.LeavingOcclusionRestoresConfiguredAlpha" methodname="LeavingOcclusionRestoresConfiguredAlpha" classname="Whisper.Tests.EditMode.ForegroundOccluder2DTests" runstate="Runnable" seed="497173150" result="Passed" start-time="2026-09-29 13:30:47Z" end-time="2026-09-29 13:30:47Z" duration="0.000296" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1038" name="HealthTests" fullname="Whisper.Tests.EditMode.HealthTests" classname="Whisper.Tests.EditMode.HealthTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-09-29 13:30:47Z" end-time="2026-09-29 13:30:47Z" duration="0.002424" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1040" name="DamageClampsAtZeroAndDeathFiresOnce" fullname="Whisper.Tests.EditMode.HealthTests.DamageClampsAtZeroAndDeathFiresOnce" methodname="DamageClampsAtZeroAndDeathFiresOnce" classname="Whisper.Tests.EditMode.HealthTests" runstate="Runnable" seed="774818091" result="Passed" start-time="2026-09-29 13:30:47Z" end-time="2026-09-29 13:30:47Z" duration="0.000714" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1041" name="DamagePublishesCurrentAndMaximumHealth" fullname="Whisper.Tests.EditMode.HealthTests.DamagePublishesCurrentAndMaximumHealth" methodname="DamagePublishesCurrentAndMaximumHealth" classname="Whisper.Tests.EditMode.HealthTests" runstate="Runnable" seed="1654604486" result="Passed" start-time="2026-09-29 13:30:47Z" end-time="2026-09-29 13:30:47Z" duration="0.000340" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1042" name="HealingClampsAtMaximumAndDeadTargetsIgnoreHealing" fullname="Whisper.Tests.EditMode.HealthTests.HealingClampsAtMaximumAndDeadTargetsIgnoreHealing" methodname="HealingClampsAtMaximumAndDeadTargetsIgnoreHealing" classname="Whisper.Tests.EditMode.HealthTests" runstate="Runnable" seed="732899143" result="Passed" start-time="2026-09-29 13:30:47Z" end-time="2026-09-29 13:30:47Z" duration="0.000263" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1039" name="StartsAtMaximum" fullname="Whisper.Tests.EditMode.HealthTests.StartsAtMaximum" methodname="StartsAtMaximum" classname="Whisper.Tests.EditMode.HealthTests" runstate="Runnable" seed="50409353" result="Passed" start-time="2026-09-29 13:30:47Z" end-time="2026-09-29 13:30:47Z" duration="0.000211" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1043" name="MovementMathTests" fullname="Whisper.Tests.EditMode.MovementMathTests" classname="Whisper.Tests.EditMode.MovementMathTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-09-29 13:30:47Z" end-time="2026-09-29 13:30:47Z" duration="0.001236" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="ParameterizedMethod" id="1047" name="NormalizeCapsOnlyInputsAboveUnitLength" fullname="Whisper.Tests.EditMode.MovementMathTests.NormalizeCapsOnlyInputsAboveUnitLength" classname="Whisper.Tests.EditMode.MovementMathTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-09-29 13:30:47Z" end-time="2026-09-29 13:30:47Z" duration="0.000760" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1044" name="NormalizeCapsOnlyInputsAboveUnitLength(1.0f,0.0f,1.0f)" fullname="Whisper.Tests.EditMode.MovementMathTests.NormalizeCapsOnlyInputsAboveUnitLength(1.0f,0.0f,1.0f)" methodname="NormalizeCapsOnlyInputsAboveUnitLength" classname="Whisper.Tests.EditMode.MovementMathTests" runstate="Runnable" seed="2013023424" result="Passed" start-time="2026-09-29 13:30:47Z" end-time="2026-09-29 13:30:47Z" duration="0.000300" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1045" name="NormalizeCapsOnlyInputsAboveUnitLength(1.0f,1.0f,1.0f)" fullname="Whisper.Tests.EditMode.MovementMathTests.NormalizeCapsOnlyInputsAboveUnitLength(1.0f,1.0f,1.0f)" methodname="NormalizeCapsOnlyInputsAboveUnitLength" classname="Whisper.Tests.EditMode.MovementMathTests" runstate="Runnable" seed="1890090960" result="Passed" start-time="2026-09-29 13:30:47Z" end-time="2026-09-29 13:30:47Z" duration="0.000045" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1046" name="NormalizeCapsOnlyInputsAboveUnitLength(0.25f,0.25f,0.3535534f)" fullname="Whisper.Tests.EditMode.MovementMathTests.NormalizeCapsOnlyInputsAboveUnitLength(0.25f,0.25f,0.3535534f)" methodname="NormalizeCapsOnlyInputsAboveUnitLength" classname="Whisper.Tests.EditMode.MovementMathTests" runstate="Runnable" seed="24592944" result="Passed" start-time="2026-09-29 13:30:47Z" end-time="2026-09-29 13:30:47Z" duration="0.000027" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+            </test-suite>
+            <test-suite type="TestFixture" id="1048" name="PrototypeHudAssetTests" fullname="Whisper.Tests.EditMode.PrototypeHudAssetTests" classname="Whisper.Tests.EditMode.PrototypeHudAssetTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-09-29 13:30:47Z" end-time="2026-09-29 13:30:47Z" duration="0.005241" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1049" name="ImportedHudContainsAllRuntimeBindingsAndProjectTheme" fullname="Whisper.Tests.EditMode.PrototypeHudAssetTests.ImportedHudContainsAllRuntimeBindingsAndProjectTheme" methodname="ImportedHudContainsAllRuntimeBindingsAndProjectTheme" classname="Whisper.Tests.EditMode.PrototypeHudAssetTests" runstate="Runnable" seed="1812907477" result="Passed" start-time="2026-09-29 13:30:47Z" end-time="2026-09-29 13:30:47Z" duration="0.004906" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1050" name="PrototypeInputTests" fullname="Whisper.Tests.EditMode.PrototypeInputTests" classname="Whisper.Tests.EditMode.PrototypeInputTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-09-29 13:30:47Z" end-time="2026-09-29 13:30:47Z" duration="0.009826" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1051" name="AssetKeepsPrototypeControlsInSeparateMaps" fullname="Whisper.Tests.EditMode.PrototypeInputTests.AssetKeepsPrototypeControlsInSeparateMaps" methodname="AssetKeepsPrototypeControlsInSeparateMaps" classname="Whisper.Tests.EditMode.PrototypeInputTests" runstate="Runnable" seed="923306490" result="Passed" start-time="2026-09-29 13:30:47Z" end-time="2026-09-29 13:30:47Z" duration="0.004218" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1052" name="SwitchingToUiDisablesAttackAndKeepsRestartAvailable" fullname="Whisper.Tests.EditMode.PrototypeInputTests.SwitchingToUiDisablesAttackAndKeepsRestartAvailable" methodname="SwitchingToUiDisablesAttackAndKeepsRestartAvailable" classname="Whisper.Tests.EditMode.PrototypeInputTests" runstate="Runnable" seed="2096222209" result="Passed" start-time="2026-09-29 13:30:47Z" end-time="2026-09-29 13:30:47Z" duration="0.003644" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1053" name="PrototypeSessionRulesTests" fullname="Whisper.Tests.EditMode.PrototypeSessionRulesTests" classname="Whisper.Tests.EditMode.PrototypeSessionRulesTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-09-29 13:30:47Z" end-time="2026-09-29 13:30:47Z" duration="0.001915" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="ParameterizedMethod" id="1059" name="CompletedSessionKeepsFirstOutcome" fullname="Whisper.Tests.EditMode.PrototypeSessionRulesTests.CompletedSessionKeepsFirstOutcome" classname="Whisper.Tests.EditMode.PrototypeSessionRulesTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-09-29 13:30:47Z" end-time="2026-09-29 13:30:47Z" duration="0.000791" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1057" name="CompletedSessionKeepsFirstOutcome(Victory,Defeat)" fullname="Whisper.Tests.EditMode.PrototypeSessionRulesTests.CompletedSessionKeepsFirstOutcome(Victory,Defeat)" methodname="CompletedSessionKeepsFirstOutcome" classname="Whisper.Tests.EditMode.PrototypeSessionRulesTests" runstate="Runnable" seed="1583448618" result="Passed" start-time="2026-09-29 13:30:47Z" end-time="2026-09-29 13:30:47Z" duration="0.000328" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1058" name="CompletedSessionKeepsFirstOutcome(Defeat,Victory)" fullname="Whisper.Tests.EditMode.PrototypeSessionRulesTests.CompletedSessionKeepsFirstOutcome(Defeat,Victory)" methodname="CompletedSessionKeepsFirstOutcome" classname="Whisper.Tests.EditMode.PrototypeSessionRulesTests" runstate="Runnable" seed="1032583064" result="Passed" start-time="2026-09-29 13:30:47Z" end-time="2026-09-29 13:30:47Z" duration="0.000080" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="ParameterizedMethod" id="1056" name="PlayingSessionAcceptsFirstTerminalOutcome" fullname="Whisper.Tests.EditMode.PrototypeSessionRulesTests.PlayingSessionAcceptsFirstTerminalOutcome" classname="Whisper.Tests.EditMode.PrototypeSessionRulesTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-09-29 13:30:47Z" end-time="2026-09-29 13:30:47Z" duration="0.000487" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1054" name="PlayingSessionAcceptsFirstTerminalOutcome(Victory)" fullname="Whisper.Tests.EditMode.PrototypeSessionRulesTests.PlayingSessionAcceptsFirstTerminalOutcome(Victory)" methodname="PlayingSessionAcceptsFirstTerminalOutcome" classname="Whisper.Tests.EditMode.PrototypeSessionRulesTests" runstate="Runnable" seed="250206038" result="Passed" start-time="2026-09-29 13:30:47Z" end-time="2026-09-29 13:30:47Z" duration="0.000147" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1055" name="PlayingSessionAcceptsFirstTerminalOutcome(Defeat)" fullname="Whisper.Tests.EditMode.PrototypeSessionRulesTests.PlayingSessionAcceptsFirstTerminalOutcome(Defeat)" methodname="PlayingSessionAcceptsFirstTerminalOutcome" classname="Whisper.Tests.EditMode.PrototypeSessionRulesTests" runstate="Runnable" seed="653225421" result="Passed" start-time="2026-09-29 13:30:47Z" end-time="2026-09-29 13:30:47Z" duration="0.000054" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+            </test-suite>
+            <test-suite type="TestFixture" id="1060" name="Pseudo3DRoomBuilderTests" fullname="Whisper.Tests.EditMode.Pseudo3DRoomBuilderTests" classname="Whisper.Tests.EditMode.Pseudo3DRoomBuilderTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-09-29 13:30:47Z" end-time="2026-09-29 13:30:47Z" duration="0.007533" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1061" name="BuildSeparatesCollisionBaseFromForegroundArt" fullname="Whisper.Tests.EditMode.Pseudo3DRoomBuilderTests.BuildSeparatesCollisionBaseFromForegroundArt" methodname="BuildSeparatesCollisionBaseFromForegroundArt" classname="Whisper.Tests.EditMode.Pseudo3DRoomBuilderTests" runstate="Runnable" seed="1878091197" result="Passed" start-time="2026-09-29 13:30:47Z" end-time="2026-09-29 13:30:47Z" duration="0.007187" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1062" name="SanStateTests" fullname="Whisper.Tests.EditMode.SanStateTests" classname="Whisper.Tests.EditMode.SanStateTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-09-29 13:30:47Z" end-time="2026-09-29 13:30:47Z" duration="0.003687" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="ParameterizedMethod" id="1068" name="BossAdmissionUsesSanFortyBoundary" fullname="Whisper.Tests.EditMode.SanStateTests.BossAdmissionUsesSanFortyBoundary" classname="Whisper.Tests.EditMode.SanStateTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-09-29 13:30:47Z" end-time="2026-09-29 13:30:47Z" duration="0.001146" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1065" name="BossAdmissionUsesSanFortyBoundary(39,False)" fullname="Whisper.Tests.EditMode.SanStateTests.BossAdmissionUsesSanFortyBoundary(39,False)" methodname="BossAdmissionUsesSanFortyBoundary" classname="Whisper.Tests.EditMode.SanStateTests" runstate="Runnable" seed="1765237990" result="Passed" start-time="2026-09-29 13:30:47Z" end-time="2026-09-29 13:30:47Z" duration="0.000589" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1066" name="BossAdmissionUsesSanFortyBoundary(40,True)" fullname="Whisper.Tests.EditMode.SanStateTests.BossAdmissionUsesSanFortyBoundary(40,True)" methodname="BossAdmissionUsesSanFortyBoundary" classname="Whisper.Tests.EditMode.SanStateTests" runstate="Runnable" seed="166677736" result="Passed" start-time="2026-09-29 13:30:47Z" end-time="2026-09-29 13:30:47Z" duration="0.000115" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1067" name="BossAdmissionUsesSanFortyBoundary(41,True)" fullname="Whisper.Tests.EditMode.SanStateTests.BossAdmissionUsesSanFortyBoundary(41,True)" methodname="BossAdmissionUsesSanFortyBoundary" classname="Whisper.Tests.EditMode.SanStateTests" runstate="Runnable" seed="1935228132" result="Passed" start-time="2026-09-29 13:30:47Z" end-time="2026-09-29 13:30:47Z" duration="0.000082" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1063" name="ChangesClampToBoundsAndPublishReasonAndValues" fullname="Whisper.Tests.EditMode.SanStateTests.ChangesClampToBoundsAndPublishReasonAndValues" methodname="ChangesClampToBoundsAndPublishReasonAndValues" classname="Whisper.Tests.EditMode.SanStateTests" runstate="Runnable" seed="73129567" result="Passed" start-time="2026-09-29 13:30:47Z" end-time="2026-09-29 13:30:47Z" duration="0.000816" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1069" name="DisplayModelTracksSanWithoutHealthEvents" fullname="Whisper.Tests.EditMode.SanStateTests.DisplayModelTracksSanWithoutHealthEvents" methodname="DisplayModelTracksSanWithoutHealthEvents" classname="Whisper.Tests.EditMode.SanStateTests" runstate="Runnable" seed="2071566516" result="Passed" start-time="2026-09-29 13:30:47Z" end-time="2026-09-29 13:30:47Z" duration="0.000566" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1064" name="InvalidRangeAndExtremeDeltaStayWithinBounds" fullname="Whisper.Tests.EditMode.SanStateTests.InvalidRangeAndExtremeDeltaStayWithinBounds" methodname="InvalidRangeAndExtremeDeltaStayWithinBounds" classname="Whisper.Tests.EditMode.SanStateTests" runstate="Runnable" seed="1409928917" result="Passed" start-time="2026-09-29 13:30:47Z" end-time="2026-09-29 13:30:47Z" duration="0.000265" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1070" name="YSortRendererTests" fullname="Whisper.Tests.EditMode.YSortRendererTests" classname="Whisper.Tests.EditMode.YSortRendererTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-09-29 13:30:47Z" end-time="2026-09-29 13:30:47Z" duration="0.002848" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1073" name="BaseOrderOffsetsCalculatedDepth" fullname="Whisper.Tests.EditMode.YSortRendererTests.BaseOrderOffsetsCalculatedDepth" methodname="BaseOrderOffsetsCalculatedDepth" classname="Whisper.Tests.EditMode.YSortRendererTests" runstate="Runnable" seed="902786294" result="Passed" start-time="2026-09-29 13:30:47Z" end-time="2026-09-29 13:30:47Z" duration="0.000164" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1072" name="EqualFootPositionIsStable" fullname="Whisper.Tests.EditMode.YSortRendererTests.EqualFootPositionIsStable" methodname="EqualFootPositionIsStable" classname="Whisper.Tests.EditMode.YSortRendererTests" runstate="Runnable" seed="1651779533" result="Passed" start-time="2026-09-29 13:30:47Z" end-time="2026-09-29 13:30:47Z" duration="0.000090" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1071" name="LowerFootRendersInFront" fullname="Whisper.Tests.EditMode.YSortRendererTests.LowerFootRendersInFront" methodname="LowerFootRendersInFront" classname="Whisper.Tests.EditMode.YSortRendererTests" runstate="Runnable" seed="1664827967" result="Passed" start-time="2026-09-29 13:30:47Z" end-time="2026-09-29 13:30:47Z" duration="0.001927" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+          </test-suite>
+          <test-suite type="TestFixture" id="1012" name="Week1PrototypeBuilderTests" fullname="Whisper.Tests.Week1PrototypeBuilderTests" classname="Whisper.Tests.Week1PrototypeBuilderTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-09-29 13:30:47Z" end-time="2026-09-29 13:30:47Z" duration="0.001155" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1013" name="CreateWallBuildsAValidCollisionShape" fullname="Whisper.Tests.Week1PrototypeBuilderTests.CreateWallBuildsAValidCollisionShape" methodname="CreateWallBuildsAValidCollisionShape" classname="Whisper.Tests.Week1PrototypeBuilderTests" runstate="Runnable" seed="1111291443" result="Passed" start-time="2026-09-29 13:30:47Z" end-time="2026-09-29 13:30:47Z" duration="0.000819" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: C:/Users/Lenovo/AppData/LocalLow/DefaultCompany/My project\TestResults.xml
+Saving results to: C:/Users/Lenovo/AppData/LocalLow/DefaultCompany/My project\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

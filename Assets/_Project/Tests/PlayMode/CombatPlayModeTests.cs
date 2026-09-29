@@ -151,14 +151,33 @@ namespace Whisper.Tests.PlayMode
         [UnityTest]
         public IEnumerator KeyboardSpaceActuallyStartsDashAndUiDisablesIt()
         {
-            var starts=0;
-            _controller.DashStarted+=()=>starts++;
-            _keyboard=InputSystem.AddDevice<Keyboard>();
-            InputSystem.QueueStateEvent(_keyboard,new KeyboardState(Key.Space,Key.D));yield return null;yield return new WaitForFixedUpdate();
-            Assert.That(starts,Is.EqualTo(1));Assert.That(_controller.Facing.x,Is.GreaterThan(.9f));
-            InputSystem.QueueStateEvent(_keyboard,new KeyboardState());yield return new WaitForSeconds(.85f);
-            _input.SwitchToUi();InputSystem.QueueStateEvent(_keyboard,new KeyboardState(Key.Space));yield return null;
-            Assert.That(_controller.IsDashing,Is.False);Assert.That(starts,Is.EqualTo(1));
+            var previousBackground = InputSystem.settings.backgroundBehavior;
+#if UNITY_EDITOR
+            var previousEditorInput = InputSystem.settings.editorInputBehaviorInPlayMode;
+#endif
+            try
+            {
+                // Synthetic keyboard input must also reach gameplay in a headless test run.
+                InputSystem.settings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
+#if UNITY_EDITOR
+                InputSystem.settings.editorInputBehaviorInPlayMode = InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
+#endif
+                var starts=0;
+                _controller.DashStarted+=()=>starts++;
+                _keyboard=InputSystem.AddDevice<Keyboard>();
+                InputSystem.QueueStateEvent(_keyboard,new KeyboardState(Key.Space,Key.D));yield return null;yield return new WaitForFixedUpdate();
+                Assert.That(starts,Is.EqualTo(1));Assert.That(_controller.Facing.x,Is.GreaterThan(.9f));
+                InputSystem.QueueStateEvent(_keyboard,new KeyboardState());yield return new WaitForSeconds(.85f);
+                _input.SwitchToUi();InputSystem.QueueStateEvent(_keyboard,new KeyboardState(Key.Space));yield return null;
+                Assert.That(_controller.IsDashing,Is.False);Assert.That(starts,Is.EqualTo(1));
+            }
+            finally
+            {
+                InputSystem.settings.backgroundBehavior = previousBackground;
+#if UNITY_EDITOR
+                InputSystem.settings.editorInputBehaviorInPlayMode = previousEditorInput;
+#endif
+            }
         }
         [UnityTest]
         public IEnumerator EffectsCanDisableAfterTheirPoolWasDestroyed()

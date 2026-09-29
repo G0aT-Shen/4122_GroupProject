@@ -1,0 +1,24 @@
+# 现行文档索引
+
+核对日期：2026-09-29。表中每份文档负责不同内容，不再维护工作区副本或独立的旧版企划 PDF。
+
+| 要查的内容 | 当前入口 |
+| --- | --- |
+| 如何运行与操作 | [仓库 README](../README.md) |
+| 已实现功能和当前限制 | [当前项目基线](current-baseline.md) |
+| 开发接手、资源重建和下一步 | [开发交接](../DEVELOPMENT.md) |
+| 游戏企划总纲 | [主企划书](../gdd/design/gdd/00_游戏企划书_主文档.md) |
+| 系统细节 | 主企划书索引中的 01–08 文档 |
+| 美术质量与资产规格 | [Art Bible](../gdd/design/art/像素美术与UI风格圣经.md)及[CA-01 动画规格](../gdd/design/art/HUSHED_CA01_ANIMATION_SPEC.md) |
+| 六周范围 | [Demo 必做清单](../gdd/production/Demo必做清单.md) |
+| 六人分工和周计划 | [六周开发计划](../gdd/production/六周开发计划.md) |
+| 数值与流程核算 | [Demo 数值与流程核算](../gdd/production/Demo数值与流程核算.md) |
+| 开发契约、架构规划 | [开发规范](../gdd/开发文档_最终版.md)、[技术架构](../gdd/Unity技术架构与ADR.md) |
+| 质量门和课程交付 | [测试计划](../gdd/质量门与测试计划.md)、[发布清单](../gdd/production/发布清单与课程交付.md) |
+| 有效决策 | [ADR 索引](decisions/README.md) |
+| 最新自动测试 | [当前验证](evidence/current/README.md) |
+| 入口碰撞和窗口适配 | [专项验证](evidence/entrance-alignment-2026-09-29.md) |
+
+实现现状以代码、场景和运行证据为准；企划中的目标不代表已完成。范围冲突按现行 Must 清单及有效 ADR 收口，美术冲突按 Art Bible 收口。
+
+同主题文档直接更新原文件，不追加“最终版2”“最新交接”等副本。测试结果按固定路径覆盖；删除过期文件时修复引用。历史版本通过 Git 恢复，旧导出不再作为当前入口。

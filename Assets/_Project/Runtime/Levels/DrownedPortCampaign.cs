@@ -60,6 +60,8 @@ namespace Whisper.Levels
         private float _noticeUntil;
         private readonly bool[] _keyHeld = new bool[12];
         private GUIStyle _hudTitleStyle, _hudValueStyle, _hudMutedStyle, _hintStyle;
+        private Bounds _artBounds;
+        private bool _coverArtwork;
 
         public string CurrentRoom => _room?.id;
         public bool RoomCleared => _room != null && _cleared.Contains(_room.id);
@@ -172,10 +174,15 @@ namespace Whisper.Levels
             if (entry?.screenFootPx == null) entry = _room.markers?.arrival;
             player.transform.position = ToWorld(entry?.screenFootPx ?? new[] { _room.canvasPx[0] / 2, _room.canvasPx[1] / 2 });
             player.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
-            // The entrance composite fills the Game View while retaining its authored scale.
-            roomCamera.orthographicSize = id == "entrance"
-                ? _room.canvasPx[1] * _room.artScale / 32f * Mathf.Min(1f, (16f / 9f) / roomCamera.aspect)
-                : _room.canvasPx[1] / 32f + 1.25f;
+            _coverArtwork = id == "entrance";
+            roomCamera.rect = new Rect(0f, 0f, 1f, 1f);
+            roomCamera.transform.position = new Vector3(0f, 0f, roomCamera.transform.position.z);
+            if (_coverArtwork)
+            {
+                _artBounds = _roomInstance.transform.Find("ground").GetComponent<SpriteRenderer>().bounds;
+                FrameArtwork(true);
+            }
+            else roomCamera.orthographicSize = _room.canvasPx[1] / 32f + 1.25f;
             _wave = 0;
             _notice = "";
             _controller.SetControlsEnabled(true);
@@ -183,6 +190,33 @@ namespace Whisper.Levels
             _input.SwitchToGameplay();
             if (id == "entrance") ClearRoom();
             else if (!RoomCleared && IsCombatRoom(id)) SpawnWave();
+        }
+
+        private void LateUpdate()
+        {
+            if (_coverArtwork && _roomInstance != null) FrameArtwork(false);
+        }
+
+        private void FrameArtwork(bool snap)
+        {
+            // Cover the actual sprite, including after a window resize.
+            var aspect = Mathf.Max(.01f, roomCamera.aspect);
+            var halfHeight = Mathf.Min(_artBounds.extents.y, _artBounds.extents.x / aspect);
+            roomCamera.orthographicSize = halfHeight;
+            var halfWidth = halfHeight * aspect;
+            var focus = roomCamera.transform.position;
+            var foot = player.transform.position;
+            // Follow only when the character approaches the viewport edge.
+            var deadX = halfWidth * .55f;
+            var deadY = halfHeight * .45f;
+            var target = snap ? _artBounds.center : focus;
+            target.x += Mathf.Sign(foot.x - target.x) * Mathf.Max(0f, Mathf.Abs(foot.x - target.x) - deadX);
+            target.y += Mathf.Sign(foot.y - target.y) * Mathf.Max(0f, Mathf.Abs(foot.y - target.y) - deadY);
+            focus = snap ? target : Vector3.Lerp(focus, target, 1f - Mathf.Exp(-10f * Time.unscaledDeltaTime));
+            focus.x = Mathf.Clamp(focus.x, _artBounds.min.x + halfWidth, _artBounds.max.x - halfWidth);
+            focus.y = Mathf.Clamp(focus.y, _artBounds.min.y + halfHeight, _artBounds.max.y - halfHeight);
+            focus.z = roomCamera.transform.position.z;
+            roomCamera.transform.position = focus;
         }
 
         private Vector2 ToWorld(int[] pixel)
@@ -498,6 +532,7 @@ namespace Whisper.Levels
                 var hintWidth = Mathf.Min(290f, viewWidth - left - right);
                 var hintX = viewWidth / 2f - hintWidth / 2f;
                 var hintY = viewHeight - bottom - 48f;
+                if (hintX < left + controlsWidth + 12f) hintY = controlsY - 54f;
                 GUI.Box(new Rect(hintX, hintY, hintWidth, 42f), GUIContent.none);
                 GUI.Label(new Rect(hintX + 8f, hintY + 6f, hintWidth - 16f, 30f), hint, _hintStyle);
             }

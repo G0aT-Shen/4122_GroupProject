@@ -5,7 +5,6 @@
 | ADR | 决策 | 状态 |
 | --- | --- | --- |
 | [ADR-0001](ADR-0001-boss-san-gate.md) | Boss 房 San 准入阈值 | 已采纳 |
-| [ADR-0002](ADR-0002-pixel-density.md) | 像素资源统一采用 PPU 16（历史） | 已被 ADR-0013 替代 |
 | [ADR-0003](ADR-0003-six-week-scope.md) | 六周 Demo 核心范围 | 已采纳 |
 | [ADR-0004](ADR-0004-extension-features.md) | 扩展功能后置 | 已采纳 |
 | [ADR-0005](ADR-0005-run-structure.md) | 单层房间和路径规模 | 已采纳 |

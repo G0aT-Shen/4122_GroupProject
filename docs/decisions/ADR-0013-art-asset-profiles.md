@@ -26,7 +26,7 @@
 
 ## 后果与验收
 
-- Art Bible v1.5、当前基线、房间 manifest、敌人 manifest 和 Unity `.meta` 必须使用同一分类表。
+- 现行 Art Bible、当前基线、房间 manifest、敌人 manifest 和 Unity `.meta` 必须使用同一分类表。
 - 新角色、敌人、Boss、环境或 UI 资源进入工程前，必须在对应 manifest 或交付说明中登记画布、PPU、Pivot 和导入设置。
 - “全局统一 PPU 16”只能作为历史记录出现，不能再作为当前计划、验收或美术生成提示词。
 - 复核时检查实际 `.meta`：Filter=Point、Mip Maps=off、Compression=None、Wrap=Clamp，并通过运行截图确认像素颗粒和脚底落点。
