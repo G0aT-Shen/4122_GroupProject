@@ -19,13 +19,17 @@ namespace Whisper.Levels
             public Marker player, arrival, reward, sanRestore, vendor, chest, elite, bishop;
             public Marker[] enemies;
         }
-        [Serializable] private sealed class Door { public string to, from; public int[] screenEdgePx; }
+        [Serializable] private sealed class Door { public string to, from; public int[] screenEdgePx, triggerSizePx; }
+        [Serializable] private sealed class ObstaclePolygon { public string name; public Vector2[] points; }
         [Serializable] private sealed class RoomData
         {
             public string id, name, type;
             public int[] logicalSize, canvasPx, originPx;
             public Markers markers;
             public Door[] doors;
+            public float artScale;
+            public Vector2[] walkablePolygonPx;
+            public ObstaclePolygon[] obstaclePolygonsPx;
         }
 
         [SerializeField] private GameObject[] roomPrefabs;
@@ -41,6 +45,7 @@ namespace Whisper.Levels
         private readonly Dictionary<string, int> _roomIndices = new();
         private readonly HashSet<string> _cleared = new();
         private readonly Dictionary<Health, Action> _livingEnemies = new();
+        private readonly List<BoxCollider2D> _exitTriggers = new();
         private RoomData _room;
         private GameObject _roomInstance;
         private Health _health;
@@ -54,6 +59,7 @@ namespace Whisper.Levels
         private string _notice = "";
         private float _noticeUntil;
         private readonly bool[] _keyHeld = new bool[12];
+        private GUIStyle _hudTitleStyle, _hudValueStyle, _hudMutedStyle, _hintStyle;
 
         public string CurrentRoom => _room?.id;
         public bool RoomCleared => _room != null && _cleared.Contains(_room.id);
@@ -91,8 +97,14 @@ namespace Whisper.Levels
             }
             for (var i = 0; i < roomMetadata.Length; i++)
             {
-                if (roomMetadata[i] == null || roomPrefabs[i] == null || collisionCsv[i] == null) { enabled = false; return; }
-                var id = JsonUtility.FromJson<RoomData>(roomMetadata[i].text).id;
+                if (roomMetadata[i] == null || roomPrefabs[i] == null) { enabled = false; return; }
+                var data = JsonUtility.FromJson<RoomData>(roomMetadata[i].text);
+                if (collisionCsv[i] == null && (data.walkablePolygonPx == null || data.walkablePolygonPx.Length < 3))
+                {
+                    enabled = false;
+                    return;
+                }
+                var id = data.id;
                 _roomIndices.Add(id, i);
             }
             _health.Died += OnPlayerDied;
@@ -145,6 +157,7 @@ namespace Whisper.Levels
         {
             CloseChoice();
             UnsubscribeEnemies();
+            _exitTriggers.Clear();
             if (_roomInstance != null)
             {
                 _roomInstance.SetActive(false);
@@ -154,12 +167,15 @@ namespace Whisper.Levels
             _room = JsonUtility.FromJson<RoomData>(roomMetadata[index].text);
             _roomInstance = Instantiate(roomPrefabs[index]);
             _roomInstance.name = _room.name + " (playable)";
-            BuildCollisions(collisionCsv[index].text);
+            BuildCollisions(collisionCsv[index] != null ? collisionCsv[index].text : null);
             var entry = _room.markers?.player;
             if (entry?.screenFootPx == null) entry = _room.markers?.arrival;
             player.transform.position = ToWorld(entry?.screenFootPx ?? new[] { _room.canvasPx[0] / 2, _room.canvasPx[1] / 2 });
             player.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
-            roomCamera.orthographicSize = _room.canvasPx[1] / 32f + 1.25f;
+            // The entrance composite fills the Game View while retaining its authored scale.
+            roomCamera.orthographicSize = id == "entrance"
+                ? _room.canvasPx[1] * _room.artScale / 32f * Mathf.Min(1f, (16f / 9f) / roomCamera.aspect)
+                : _room.canvasPx[1] / 32f + 1.25f;
             _wave = 0;
             _notice = "";
             _controller.SetControlsEnabled(true);
@@ -171,14 +187,54 @@ namespace Whisper.Levels
 
         private Vector2 ToWorld(int[] pixel)
         {
-            return new Vector2((pixel[0] - _room.canvasPx[0] * .5f) / 16f,
-                (_room.canvasPx[1] * .5f - pixel[1]) / 16f);
+            return ToWorld(new Vector2(pixel[0], pixel[1]));
+        }
+
+        private Vector2 ToWorld(Vector2 pixel)
+        {
+            var scale = _room.artScale > 0f ? _room.artScale : 1f;
+            return new Vector2((pixel.x - _room.canvasPx[0] * .5f) * scale / 16f,
+                (_room.canvasPx[1] * .5f - pixel.y) * scale / 16f);
         }
 
         private void BuildCollisions(string csv)
         {
             var root = new GameObject("Walkable floor and obstacles");
             root.transform.SetParent(_roomInstance.transform, false);
+            if (_room.walkablePolygonPx != null && _room.walkablePolygonPx.Length >= 3)
+            {
+                var authoredBoundary = root.AddComponent<EdgeCollider2D>();
+                var points = new Vector2[_room.walkablePolygonPx.Length + 1];
+                for (var i = 0; i < _room.walkablePolygonPx.Length; i++)
+                    points[i] = ToWorld(_room.walkablePolygonPx[i]);
+                points[points.Length - 1] = points[0];
+                authoredBoundary.points = points;
+                if (_room.obstaclePolygonsPx != null)
+                    foreach (var data in _room.obstaclePolygonsPx)
+                    {
+                        if (data?.points == null || data.points.Length < 3) continue;
+                        var obstacle = new GameObject(data.name);
+                        obstacle.transform.SetParent(root.transform, false);
+                        var polygon = obstacle.AddComponent<PolygonCollider2D>();
+                        var footprint = new Vector2[data.points.Length];
+                        for (var i = 0; i < footprint.Length; i++) footprint[i] = ToWorld(data.points[i]);
+                        polygon.points = footprint;
+                    }
+                if (_room.doors != null)
+                    foreach (var door in _room.doors)
+                    {
+                        if (door?.screenEdgePx == null || door.triggerSizePx == null || door.triggerSizePx.Length != 2) continue;
+                        var gate = new GameObject(string.IsNullOrEmpty(door.to) ? "Front entry gate" : "Back exit to " + door.to);
+                        gate.transform.SetParent(root.transform, false);
+                        gate.transform.position = ToWorld(door.screenEdgePx);
+                        var trigger = gate.AddComponent<BoxCollider2D>();
+                        trigger.isTrigger = true;
+                        trigger.size = new Vector2(door.triggerSizePx[0], door.triggerSizePx[1]) * _room.artScale / 16f;
+                        if (!string.IsNullOrEmpty(door.to)) _exitTriggers.Add(trigger);
+                    }
+                return;
+            }
+            if (string.IsNullOrEmpty(csv)) throw new InvalidOperationException("Room collision data is missing: " + _room.id);
             var size = _room.logicalSize[0];
             var halfX = size - .35f;
             var halfY = size * .5f - .25f;
@@ -300,14 +356,21 @@ namespace Whisper.Levels
                 case "elite": _san.ChangeBy(-41, SanChangeReason.Environment); break;
                 case "rest": _san.ChangeBy(30, SanChangeReason.Recovery); break;
             }
-            Say("房间已完成，前往出口按 E", 3.5f);
+            Say("房间已完成，靠近后门按 E", 3.5f);
         }
 
         private bool IsNearExit()
         {
+            if (_exitTriggers.Count > 0)
+            {
+                foreach (var trigger in _exitTriggers)
+                    if (trigger != null && trigger.OverlapPoint(player.transform.position)) return true;
+                return false;
+            }
             if (_room.doors == null) return false;
             foreach (var door in _room.doors)
-                if (door.screenEdgePx != null && Vector2.Distance(player.transform.position, ToWorld(door.screenEdgePx)) <= 2.3f)
+                if (!string.IsNullOrEmpty(door.to) && door.screenEdgePx != null &&
+                    Vector2.Distance(player.transform.position, ToWorld(door.screenEdgePx)) <= 2.3f)
                     return true;
             return false;
         }
@@ -380,27 +443,42 @@ namespace Whisper.Levels
         private void OnGUI()
         {
             if (_room == null || _health == null) return;
-            var scale = Mathf.Max(1f, Screen.height / 720f);
+            if (_hudTitleStyle == null)
+            {
+                _hudTitleStyle = new GUIStyle(GUI.skin.label) { fontSize = 18, fontStyle = FontStyle.Bold };
+                _hudTitleStyle.normal.textColor = new Color(.94f, .79f, .49f);
+                _hudValueStyle = new GUIStyle(GUI.skin.label) { fontSize = 16 };
+                _hudValueStyle.normal.textColor = new Color(.94f, .92f, .85f);
+                _hudMutedStyle = new GUIStyle(GUI.skin.label) { fontSize = 13 };
+                _hudMutedStyle.normal.textColor = new Color(.8f, .84f, .82f);
+                _hintStyle = new GUIStyle(_hudValueStyle) { alignment = TextAnchor.MiddleCenter };
+            }
+            var scale = Mathf.Max(.85f, Screen.height / 900f);
             GUI.matrix = Matrix4x4.Scale(new Vector3(scale, scale, 1));
             var viewWidth = Screen.width / scale;
             var viewHeight = Screen.height / scale;
-            var style = new GUIStyle(GUI.skin.label) { fontSize = 18, normal = { textColor = new Color(.93f, .85f, .67f) } };
-            GUI.Box(new Rect(14, 12, 390, 116), "潮蚀教区 · " + _room.name);
-            GUI.Label(new Rect(30, 37, 365, 25), "HP " + _health.Current + "/" + _health.Max + "    San " + _san.Current + "/" + _san.Maximum, style);
-            GUI.Label(new Rect(30, 63, 365, 25), RoomCleared ? "出口已开放" : IsCombatRoom(_room.id) ?
-                "第 " + _wave + " 波 · 敌人 " + ActiveEnemyCount : "调查房间内的地点", style);
-            GUI.Label(new Rect(30, 91, 365, 25), "WASD 移动  J/左键 攻击  Space 冲刺  Q 技能", GUI.skin.label);
+            var safe = Screen.safeArea;
+            var left = safe.xMin / scale + 18f;
+            var top = (Screen.height - safe.yMax) / scale + 16f;
+            var right = (Screen.width - safe.xMax) / scale + 18f;
+            var bottom = safe.yMin / scale + 16f;
+            var hudWidth = Mathf.Min(310f, viewWidth - left - right);
+            GUI.Box(new Rect(left, top, hudWidth, 89f), GUIContent.none);
+            GUI.Label(new Rect(left + 14f, top + 7f, hudWidth - 28f, 23f), "潮蚀教区 · " + _room.name, _hudTitleStyle);
+            GUI.Label(new Rect(left + 14f, top + 34f, hudWidth - 28f, 23f),
+                "HP " + _health.Current + "/" + _health.Max + "    San " + _san.Current + "/" + _san.Maximum, _hudValueStyle);
+            GUI.Label(new Rect(left + 14f, top + 60f, hudWidth - 28f, 20f), RoomCleared ? "后门可交互" : IsCombatRoom(_room.id) ?
+                "第 " + _wave + " 波 · 敌人 " + ActiveEnemyCount : "调查房间内的地点", _hudMutedStyle);
 
             if (_health.IsDead || _victory)
             {
                 var title = _victory ? "潮蚀主教已被击败 · 通关" : "CA-01 倒下了";
                 GUI.Box(new Rect(viewWidth / 2f - 200, viewHeight / 2f - 55, 400, 110), title);
                 if (GUI.Button(new Rect(viewWidth / 2f - 85, viewHeight / 2f - 3, 170, 38), "R · 重新开始")) Restart();
-                return;
             }
-            if (_choiceOpen)
+            else if (_choiceOpen)
             {
-                var w = 380f;
+                var w = Mathf.Min(380f, viewWidth - left - right);
                 var h = 95f + _choices.Length * 48f;
                 var x = viewWidth / 2f - w / 2f;
                 var y = viewHeight / 2f - h / 2f;
@@ -410,12 +488,22 @@ namespace Whisper.Levels
             }
             else
             {
-                var hint = RoomCleared ? IsNearExit() ? "E · 选择下一间房" : "前往房间出口" :
+                var controlsWidth = Mathf.Min(460f, viewWidth - left - right);
+                var controlsY = viewHeight - bottom - 33f;
+                GUI.Box(new Rect(left, controlsY, controlsWidth, 33f), GUIContent.none);
+                GUI.Label(new Rect(left + 11f, controlsY + 6f, controlsWidth - 22f, 22f),
+                    "WASD 移动  ·  左键/J 攻击  ·  Space 冲刺  ·  Q 技能", _hudMutedStyle);
+                var hint = RoomCleared ? IsNearExit() ? "E · 选择下一间房" : "前往上方后门" :
                     IsCombatRoom(_room.id) ? "击败所有敌人" : "靠近发光地点并按 E";
-                GUI.Box(new Rect(viewWidth / 2f - 160, viewHeight - 61, 320, 42), hint);
+                var hintWidth = Mathf.Min(290f, viewWidth - left - right);
+                var hintX = viewWidth / 2f - hintWidth / 2f;
+                var hintY = viewHeight - bottom - 48f;
+                GUI.Box(new Rect(hintX, hintY, hintWidth, 42f), GUIContent.none);
+                GUI.Label(new Rect(hintX + 8f, hintY + 6f, hintWidth - 16f, 30f), hint, _hintStyle);
             }
             if (Time.unscaledTime < _noticeUntil)
-                GUI.Label(new Rect(viewWidth / 2f - 190, 26, 380, 30), _notice, style);
+                GUI.Label(new Rect(viewWidth / 2f - 210f, top + 14f, 420f, 30f), _notice, _hintStyle);
+            GUI.matrix = Matrix4x4.identity;
         }
 
         private string RoomName(string id) => _roomIndices.TryGetValue(id, out var index) ?

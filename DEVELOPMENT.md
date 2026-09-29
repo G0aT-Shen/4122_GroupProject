@@ -1,6 +1,6 @@
 # Development Record
 
-最后更新：`2026-09-28 01:45:25 +08:00`（Asia/Shanghai）
+最后更新：`2026-09-29`（Asia/Shanghai）
 
 ## 当前基线
 
@@ -9,6 +9,13 @@
 - 分支：`main`
 - C1 合并提交：`daf83f4`
 - C1 清理提交：`9a8a3e1`
+
+## 当前基线（2026-09-29）
+
+- 当前试玩入口是 `Assets/_Project/Scenes/DrownedPortL01_25D/Playable.unity`，不是早期周原型场景。
+- 当前可玩内容是八个固定雾港房间的 2.5D 切片；完整随机种子地图、18 条赐福、义肢成长、五种小怪阵容、正式三阶段 Boss 和局外存档仍是规划目标。
+- 美术规格已经按实际资源收口：环境 PPU 16；CA-01 为 96×128 造型基准 / 256×160 动作画布 / PPU 48；当前 `drowned`、`keeper`、`bishop` 为 40×56 / PPU 24；全部使用 Point、无压缩、关闭 Mip Maps、Clamp。
+- 当前美术基线唯一真源为 `gdd/design/art/像素美术与UI风格圣经.md`，实现与规划边界见 `docs/current-baseline.md`。
 
 ## 本次完成内容
 
@@ -78,11 +85,11 @@
 
 - 完成时间：`2026-09-23 21:18:11 +08:00`。
 - 新增 `SanState`：独立于生命值，默认 `100/100`，变化按 `0..Maximum` 截断，并以 `SanChanged` 发布变化前后值、上限与原因。`SanDisplayModel` 专门订阅这一事件。
-- 新增 `BossSanGate`，以 `San >= 40` 判定准入；测试覆盖 39/40/41。当前只提供规则，Boss 房入口尚未接入。
+- 新增 `BossSanGate`，以 `San >= 40` 判定准入；测试覆盖 39/40/41。当前雾港切片已接入固定房间出口的 Boss 选项规则。
 - 用 UXML、USS、项目级 `PanelSettings` 和 `UIDocument` 替换正式场景中的 `PrototypeHud.OnGUI()`；生命、San、目标、胜负与重开提示由显式控制器更新。
 - 根据实机画面加大状态面板与终局卡片，提高 HP/San 条对比度；San 低于 40 和低生命值突出显示。移除旧 `PrototypeHud` 脚本。
 - 正式场景已重建；EditMode `30/30` 通过。Play Mode 验证 `HP 8/10`、`SAN 39/100`、胜负遮罩与居中提示，并保存三张截图。
-- 运行时 San 变化目前通过 `ChangeBy(amount, reason)` 接入；正式关卡的 San 变化来源尚未实现。Unity Test Runner 的 PlayMode 自动运行卡在测试初始化，改以 Editor Play Mode 逐项核验，未将其计为自动通过。
+- 运行时 San 变化通过 `ChangeBy(amount, reason)` 接入当前雾港房间事件；完整赐福、受击、崩溃恢复和随机地图来源仍未实现。Unity Test Runner 的 PlayMode 自动运行卡在测试初始化，改以 Editor Play Mode 逐项核验，未将其计为自动通过。
 - 证据：`docs/evidence/week2/san-ui-verification.md`。
 
 ### 今日 · 雾港可玩切片、地图精修与战斗手感
@@ -96,6 +103,18 @@
 - 新增战斗回归用例 `PressDuringWindupCarriesIntoNextComboStep`，最终 Combat PlayMode 为 `10/10` 通过；Unity 最终控制台 `0 error / 0 warning`，场景保持在 Playable 且已退出 Play Mode。
 - 验证证据：`docs/evidence/drowned-port-playable/`、`docs/evidence/week2/combat-upgrade-verification.md`、`docs/evidence/week2/boss-entry-verification.md`。
 
-## 下一步
+### 2026-09-29 · 入口房全屏适配
 
-1. 为关卡事件和赐福接入 San 变化来源，再将 `BossSanGate` 接到实际 Boss 房入口。
+- 将入口房替换为裁切适配后的 `1600×900` 组合图 `rooms/entrance_harbor.png`，由 `Build Entrance Room` 重建入口 prefab；Playable 场景仍以八房路线作为试玩入口。
+- 入口房使用全屏正交相机显示组合图，并按画面比例和安全区定位 HUD；状态区、出口提示和操作说明在 `2560×1440` Game View 下完整可见。
+- 入口房不再读取旧分层 CSV：`entrance_room.json` 记录可走边界、两处货箱占地、前后门位置和玩家落点，运行时生成边界、障碍多边形及门触发框。
+- 后门触发可打开通往战斗房的出口选择；验证了玩家出生点和前门触发框不会误判为后门，角色位置在验证后恢复。
+- 清理已弃用的入口分层 PNG、碰撞参考图、门位引导图与入口碰撞 CSV。其余七房的分层贴图和 CSV 保留。
+- 当前入口图仍是单层画面，角色与墙体之间没有独立前景遮挡；其余七房仍为 `ENV-PROTOTYPE`，正式环境目标继续以 Art Bible 为准。
+- 实机截图：`outputs/entrance-fullscreen-gameview.png`；地图交付说明：`Assets/_Project/Art/Levels/DrownedPortL01_25D/README.md`。
+
+## 当前未完成
+
+1. 将固定八房切片继续扩展为规划中的可复现随机房间图，并补齐完整推进界面。
+2. 接入 18 条赐福、三类义肢分支、完整敌人阵容、三阶段 Boss 和局外 JSON 存档。
+3. 在完整流程接入后补齐正式 San 反馈、音频、设置和发布前回归证据。

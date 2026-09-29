@@ -56,8 +56,9 @@ namespace Whisper.Editor
             var campaign = root.AddComponent<DrownedPortCampaign>();
             var rooms = Rooms.Select(id => AssetDatabase.LoadAssetAtPath<GameObject>(ArtRoot + "/Prefabs/" + id + ".prefab")).ToArray();
             var metadata = Rooms.Select(id => AssetDatabase.LoadAssetAtPath<TextAsset>(ArtRoot + "/rooms/" + id + "_room.json")).ToArray();
-            var collision = Rooms.Select(id => AssetDatabase.LoadAssetAtPath<TextAsset>(ArtRoot + "/rooms/" + id + "_collision.csv")).ToArray();
-            if (rooms.Any(x => x == null) || metadata.Any(x => x == null) || collision.Any(x => x == null))
+            var collision = Rooms.Select(id => id == "entrance" ? null :
+                AssetDatabase.LoadAssetAtPath<TextAsset>(ArtRoot + "/rooms/" + id + "_collision.csv")).ToArray();
+            if (rooms.Any(x => x == null) || metadata.Any(x => x == null) || collision.Skip(1).Any(x => x == null))
                 throw new InvalidOperationException("Import the eight Drowned Port room prefabs and metadata first.");
             var serialized = new SerializedObject(campaign);
             SetArray(serialized, "roomPrefabs", rooms);

@@ -49,7 +49,7 @@ GIF 为便于审阅会循环并停留末帧；不据 GIF 循环次数决定 Unit
 - `CA01CharacterVisual` 提供 `SetLocomotion`、`PlayAttack`、`PlayDash`、`PlayHit`、`PlayDeath`、`PlayInteract`。作为现有 Player 的子对象时自动监听移动朝向、刚体速度、攻击和生命事件。
 - 菜单 `Whisper > CA01 > Attach Visual To Selected Player` 给所选 Player 挂载本素材并清理占位显示；支持 Undo，不修改伤害或碰撞逻辑。
 - 战斗房已实现 Space 冲刺位移、短暂无敌、碰墙停止与冷却；三段普攻和 Q 主动重击驱动当前动画。参数与操作见 ../gdd/08_战斗操作与手感实现.md。
-- 战斗房 `Week2CombatRoom.unity` 已接入当前角色；相机使用 PPU 48、960×540 参考分辨率，以保持原视野并保留角色细节。
+- 当前可玩切片 `DrownedPortL01_25D/Playable.unity` 已接入当前角色；`Week2CombatRoom.unity` 保留为独立战斗回归场景。相机使用 PPU 48、960×540 参考分辨率，以保持原视野并保留角色细节。
 - 预览场景：`Assets/_Project/Scenes/CA01AnimationPreview.unity`。WASD 切方向/行走，Shift 跑步，J/K/L 三段攻击，Space 冲刺，H 受击，X 死亡，E 交互，R 复位。
 - 本期采用 SpriteRenderer 逐帧动画，不需要 2D 骨骼/PSB 导入器。工程的 Unity Pipeline 仅用于编辑器验证，运行时不依赖该工具。
 

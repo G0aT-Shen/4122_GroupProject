@@ -5,7 +5,7 @@
 | ADR | 决策 | 状态 |
 | --- | --- | --- |
 | [ADR-0001](ADR-0001-boss-san-gate.md) | Boss 房 San 准入阈值 | 已采纳 |
-| [ADR-0002](ADR-0002-pixel-density.md) | 像素资源统一采用 PPU 16 | 已采纳 |
+| [ADR-0002](ADR-0002-pixel-density.md) | 像素资源统一采用 PPU 16（历史） | 已被 ADR-0013 替代 |
 | [ADR-0003](ADR-0003-six-week-scope.md) | 六周 Demo 核心范围 | 已采纳 |
 | [ADR-0004](ADR-0004-extension-features.md) | 扩展功能后置 | 已采纳 |
 | [ADR-0005](ADR-0005-run-structure.md) | 单层房间和路径规模 | 已采纳 |
@@ -16,5 +16,7 @@
 | [ADR-0010](ADR-0010-ui-toolkit.md) | 正式运行时 UI 采用 UI Toolkit | 已采纳 |
 | [ADR-0011](ADR-0011-san-events.md) | San 使用独立变更事件 | 已采纳 |
 | [ADR-0012](ADR-0012-pseudo-3d-map.md) | 二维物理的斜俯视伪 3D 地图 | 已采纳 |
+| [ADR-0013](ADR-0013-art-asset-profiles.md) | 按资产类别执行像素规格 | 已采纳 |
+| [ADR-0014](ADR-0014-environment-art-fidelity.md) | 环境资产提升到正式角色同等级的细节门槛 | 已采纳 |
 
 已采纳 ADR 是实现和验收的当前依据。需要修改时，不直接覆盖原文，而是提交新的 ADR，说明替代关系、排期影响、负责人和验收变化，并由项目主理/制作人确认。
