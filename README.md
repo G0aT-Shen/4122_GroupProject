@@ -1,6 +1,8 @@
 # 雾港低语 · 4122 小组项目
 
-Unity `6000.6.2f1` 的 2D 斜俯视房间战斗项目。当前实现是可试玩的八房固定切片；完整六周 Demo 仍在开发。阅读入口：[当前项目基线](docs/current-baseline.md) · [现行文档索引](docs/README.md) · [开发交接](DEVELOPMENT.md)。
+> 开发记录署名：Shen Hanyang
+
+Unity `6000.6.2f1` 的 2D 斜俯视房间战斗项目。当前用八种房间模板呈现种子房图首片，已接入入口与战后赐福选择；完整六周 Demo 仍在开发。阅读入口：[当前项目基线](docs/current-baseline.md) · [现行文档索引](docs/README.md) · [开发交接](docs/handoffs/DEVELOPMENT.md)。
 
 ## 运行
 
@@ -17,21 +19,23 @@ Build Settings 现在仅启用该 Playable 场景。第二周战斗房保留为�
 | 冲刺 | Space |
 | 技能 | Q |
 | 调查、出口 | E |
-| 选择下一房 / 关闭选择 | 1–9 / Esc |
-| 胜负后重开 | R |
+| 选择赐福 / 下一房；关闭选择 | 1–3 / 1–9；Esc |
+| 胜负后同 seed 重开 | R |
+| 联调面板（编辑器/开发构建） | F8 |
 
 ## 当前内容
 
-- 入口、战斗、赐福、精英、休整、商店、宝箱、Boss 八房路线；从潮蚀庭院开始。
+- 八种房间模板；从潮蚀庭院开始，主路径包含 5–6 个普通房、休整房和可汇合分支，已清普通房可回溯。
+- 入口第一次、每次普通/精英/Boss 战斗结束各领取一次赐福；先抽神明，再从该神明抽三个不同候选。18 条配置已录入，三神可共存，已持有神明权重乘 1.5（每神一次）。取消重开保持候选，回溯不重复领奖。
 - 入口使用 1280×820 无人工暗边的组合图；相机按实际贴图覆盖窗口，随宽高比裁切并限制跟随范围。
 - 入口墙沿、21 处实体底座、两处门位和出生点统一记录在 `entrance_room.json`；其余七房使用分层贴图与碰撞 CSV。
 - CA-01 三段连击、技能、冲刺与无敌、击退、命中停顿、特效，以及敌人波次。
 - 生命、San、实际受击、精英击杀、休整和末路回稳，Boss 选项按已清普通房数和绝对 `San >= 40` 判断。
 - 环境 PPU 16、CA-01 PPU 48、当前三种敌人 PPU 24；Point、无压缩、无 Mip Maps、Clamp。
 
-入口仍是单层试玩图，缺独立前景遮挡；其余七房仍是 ENV-PROTOTYPE。随机种子图、18 条赐福、义肢、完整五种小怪阵容、正式三阶段 Boss、局外存档和完整菜单结算流程尚未全部实现。正式环境质量以 [Art Bible](gdd/design/art/像素美术与UI风格圣经.md) ENV-01 至 ENV-06 为准。
+入口仍是单层试玩图，缺独立前景遮挡；其余七房仍是 ENV-PROTOTYPE。赐福当前实现数据、抽取、持有及成本结算接口，18 条具体战斗效果和叠加/互斥尚未接入；完整地图候选策略、义肢、五种小怪、正式三阶段 Boss、局外存档与菜单结算仍待完成。接口见 [房图与赐福接口](docs/development/房图与赐福接口.md)，其他成员工作见 [本周交接清单](docs/handoffs/2026-10-05至2026-10-11-协作交接清单.md)。正式环境质量以 [Art Bible](gdd/design/art/像素美术与UI风格圣经.md) ENV-01 至 ENV-06 为准。
 
-![入口当前画面](outputs/entrance-fullscreen-gameview.png)
+![入口当前画面](docs/evidence/screenshots/entrance-fullscreen-gameview.png)
 
 ## 验证与重建
 
@@ -41,6 +45,8 @@ Build Settings 现在仅启用该 Playable 场景。第二周战斗房保留为�
 
 ## 目录与文档维护
 
+现行开发说明、接口、交接、ADR与验收记录统一署名 **Shen Hanyang**。README与文档索引指向现行版本，历史原件仅供追溯；仓库目录与文档检查命令：`python tools/check_project_layout.py`。
+
 | 目录 | 用途 |
 | --- | --- |
 | `Assets/_Project/Runtime/` | 游戏代码 |
@@ -49,10 +55,10 @@ Build Settings 现在仅启用该 Playable 场景。第二周战斗房保留为�
 | `Assets/_Project/Scenes/` | 当前试玩及构建、测试依赖场景 |
 | `Assets/_Project/Art/` | 地图、角色、敌人和效果资源 |
 | `gdd/` | 当前企划、美术、开发规范、排期与质量计划 |
-| `docs/` | 当前基线、有效 ADR、最新验证 |
-| `outputs/` | 当前入口截图与碰撞对照 |
+| `docs/` | 文档总索引、开发接口、交接、验证、导出与历史原件 |
+| `tools/` | 本地工具参考与维护说明 |
 | `Vendor/` | 第三方 Unity 包 |
 
-只维护仓库内这一套现行文档。旧版企划 PDF、重复排期表、阶段交接、被替代 ADR 和过时截图不再放在当前目录；需要追溯时使用 Git 历史。仍被构建器或测试引用的技术场景和源资源保留。
+所有项目文件集中在 `E:\4122Game\4122_GroupProject`，外层仅保留该项目目录。材料分类和迁移记录见 [目录与归档规范](docs/目录与归档规范.md)。现行内容以 `gdd` 和 `docs` 索引为准；外部旧企划原件保存在 `docs/archive/original-planning/`，仅供追溯。仍被构建器或测试引用的技术场景和源资源保留。
 
 协作流程见 [CONTRIBUTING.md](CONTRIBUTING.md)。

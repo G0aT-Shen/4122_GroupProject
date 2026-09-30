@@ -169,6 +169,11 @@ namespace Whisper.Player
             _controlsEnabled = value;
             if (!value) CancelAttack();
         }
+        public void ResetForRun()
+        {
+            CancelAttack();
+            _skillReadyAt = 0;
+        }
         private void OnDrawGizmosSelected()
         {
             if (!Application.isPlaying || !IsAttacking) return;

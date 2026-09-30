@@ -1,14 +1,16 @@
 # Unity 技术架构与 ADR ——《雾港低语》垂直切片
 
+> 开发记录署名：Shen Hanyang
+
 > 文档编号：ENG-01 ｜ 阶段：六周 Demo 目标架构 ｜ 引擎：Unity 6000.6.2f1（URP 2D）｜ 美术规格：环境 PPU 16、当前敌人 40×56 / PPU 24、CA-01 PPU 48
 > 适用对象：学生团队 6 人（程序 2–3 人），先跑通垂直切片。
 > 修订：2026-09-29 —— 按 ADR-0013/0014 和 Art Bible v1.6 同步分类化美术及环境质量规格；原“全局 PPU 16”口径已废止。
 
 ## 当前实现与目标架构的边界
 
-当前代码位于 `Assets/_Project/Runtime/`，编辑器工具位于 `Assets/_Project/Editor/`；八房切片由 `DrownedPortCampaign` 实例化房间 prefab，入口使用单张图及 JSON 多边形，其他房间使用分层图及 CSV。当前相机是按贴图边界覆盖窗口的正交相机，切片 HUD 为 IMGUI，技术场景 HUD 使用 UI Toolkit。
+当前代码位于 `Assets/_Project/Runtime/`，编辑器工具位于 `Assets/_Project/Editor/`；`DrownedPortCampaign`用八种模板呈现seed房图首片，节点ID独立保存清房和奖励。RoomGraph与BlessingService已提供种子复现、分支回溯、入口/战后同神三选一、持有及成本接口；完整赐福效果和构筑仍待接入。入口用单张图及JSON多边形，其他房间用分层图及CSV；正交相机覆盖贴图边界，当前HUD与临时奖励界面为IMGUI，正式UI按ADR-0010接入。
 
-以下 ServiceLocator、EventBus、随机图、加法场景加载、Tilemap 和完整存档架构属于目标设计，尚未全部落地，不得当作现有工程结构。正式决策以仓库 `docs/decisions/` 为准。
+以下ServiceLocator、EventBus、完整地图候选策略、加法场景加载、Tilemap和完整存档属于目标设计，尚未全部落地。正式决策以 `docs/decisions/` 为准；现行代码接口见 [房图与赐福接口](../docs/development/房图与赐福接口.md)，材料入口见 [文档索引](../docs/README.md)。
 
 ## 1. 架构总览：三层 + 管理器
 

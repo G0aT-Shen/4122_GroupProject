@@ -123,6 +123,14 @@ namespace Whisper.Player
             _controlsEnabled=value;
             if(!value) { _moveInput=Vector2.zero; _dashQueuedUntil=0; EndDash(); if(_body!=null)_body.linearVelocity=Vector2.zero; }
         }
+        public void ResetForRun()
+        {
+            EndDash();
+            _dashReadyAt = 0; _dashQueuedUntil = 0; _stunUntil = 0; _pauseUntil = 0;
+            _moveInput = Vector2.zero;
+            Facing = Vector2.right;
+            if (_body != null) _body.linearVelocity = Vector2.zero;
+        }
         private bool CanMove() => _controlsEnabled && _health != null && !_health.IsDead && _input != null && _input.GameplayActive;
     }
 }
