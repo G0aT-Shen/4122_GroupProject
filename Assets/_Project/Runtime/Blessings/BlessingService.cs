@@ -1,0 +1,174 @@
+using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using Whisper.Core;
+
+namespace Whisper.Blessings
+{
+    public sealed class BlessingOffer
+    {
+        public string RewardId { get; }
+        public int Seed { get; }
+        public BlessingGod God { get; }
+        public int SanAtOpen { get; }
+        public int MaximumSanAtOpen { get; }
+        public IReadOnlyList<BlessingDefinition> Candidates { get; }
+        internal BlessingOffer(string rewardId, int seed, BlessingGod god, int san, int maximum,
+            List<BlessingDefinition> candidates)
+        {
+            RewardId = rewardId; Seed = seed; God = god; SanAtOpen = san; MaximumSanAtOpen = maximum;
+            Candidates = new ReadOnlyCollection<BlessingDefinition>(candidates.ToArray());
+        }
+    }
+
+    public readonly struct BlessingSelection
+    {
+        public string RewardId { get; }
+        public BlessingDefinition Definition { get; }
+        internal BlessingSelection(string rewardId, BlessingDefinition definition)
+        { RewardId = rewardId; Definition = definition; }
+    }
+
+    /// <summary>One immutable offer per room reward. Acquisition and activation are separate transactions.</summary>
+    public sealed class BlessingService
+    {
+        private readonly List<BlessingDefinition> _catalog;
+        private readonly Dictionary<string, BlessingOffer> _offers = new(StringComparer.Ordinal);
+        private readonly HashSet<string> _claimed = new(StringComparer.Ordinal);
+        private readonly Dictionary<string, int> _selectionCounts = new(StringComparer.Ordinal);
+        private readonly List<BlessingDefinition> _owned = new();
+        private readonly List<BlessingGod> _heldGods = new();
+        private readonly SanState _san;
+        private readonly SanTransactions _transactions;
+        private bool _processing;
+
+        public BlessingOffer PendingOffer { get; private set; }
+        public IReadOnlyList<BlessingDefinition> Owned { get; }
+        public IReadOnlyList<BlessingGod> HeldGods { get; }
+        public event Action<BlessingOffer> OfferChanged;
+        public event Action<BlessingSelection> SelectionConfirmed;
+        public event Action<BlessingDefinition> ActivationConfirmed;
+
+        public BlessingService(IEnumerable<BlessingDefinition> catalog, SanState san)
+        {
+            if (catalog == null) throw new ArgumentNullException(nameof(catalog));
+            _san = san != null ? san : throw new ArgumentNullException(nameof(san));
+            _transactions = new SanTransactions(_san);
+            _catalog = new List<BlessingDefinition>(catalog);
+            var ids = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var definition in _catalog)
+                if (definition == null || !ids.Add(definition.Id)) throw new ArgumentException("Null or duplicate blessing.", nameof(catalog));
+            foreach (BlessingGod god in Enum.GetValues(typeof(BlessingGod)))
+                if (_catalog.FindAll(entry => entry.God == god).Count < 3)
+                    throw new ArgumentException("Each god needs at least three cards.", nameof(catalog));
+            Owned = _owned.AsReadOnly(); HeldGods = _heldGods.AsReadOnly();
+        }
+
+        public bool IsClaimed(string rewardId) => rewardId != null && _claimed.Contains(rewardId);
+        public int SelectionCount(string blessingId) => blessingId != null && _selectionCounts.TryGetValue(blessingId, out var count) ? count : 0;
+
+        public BlessingOffer OpenOffer(string rewardId, int seed)
+        {
+            if (_processing) throw new InvalidOperationException("A blessing transaction is already in progress.");
+            if (string.IsNullOrWhiteSpace(rewardId)) throw new ArgumentException("Reward ID is required.", nameof(rewardId));
+            if (IsClaimed(rewardId)) throw new InvalidOperationException("This room reward was already claimed.");
+            if (PendingOffer != null && PendingOffer.RewardId != rewardId)
+                throw new InvalidOperationException("Cancel or confirm the pending offer first.");
+            if (_offers.TryGetValue(rewardId, out var offer))
+            {
+                if (offer.Seed != seed) throw new ArgumentException("A room reward cannot change seed.", nameof(seed));
+            }
+            if (offer == null)
+            {
+                var random = new Random(seed);
+                var gods = new[] { BlessingGod.KindledSun, BlessingGod.MutedNight, BlessingGod.DevouringMaw };
+                var godWeights = new int[gods.Length];
+                var godTotal = 0;
+                for (var i = 0; i < gods.Length; i++)
+                {
+                    godWeights[i] = _heldGods.Contains(gods[i]) ? 3 : 2; // Held god weight x1.5, once per god.
+                    godTotal += godWeights[i];
+                }
+                var godRoll = random.Next(godTotal);
+                var godIndex = 0;
+                for (; godIndex < gods.Length - 1 && godRoll >= godWeights[godIndex]; godIndex++)
+                    godRoll -= godWeights[godIndex];
+                var god = gods[godIndex];
+                var pool = _catalog.FindAll(entry => entry.God == god);
+                var candidates = new List<BlessingDefinition>();
+                var ratio = (double)_san.Current / _san.Maximum;
+                var weights = ratio >= .7 ? new[] { 57, 30, 13 } : ratio < .3 ? new[] { 55, 30, 15 } : new[] { 60, 30, 10 };
+                for (var pick = 0; pick < 3; pick++)
+                {
+                    var total = 0;
+                    for (var rarity = 0; rarity < weights.Length; rarity++)
+                        if (pool.Exists(entry => (int)entry.Rarity == rarity)) total += weights[rarity];
+                    var roll = random.Next(total);
+                    var chosenRarity = 0;
+                    for (; chosenRarity < weights.Length; chosenRarity++)
+                    {
+                        if (!pool.Exists(entry => (int)entry.Rarity == chosenRarity)) continue;
+                        if (roll < weights[chosenRarity]) break;
+                        roll -= weights[chosenRarity];
+                    }
+                    var sameRarity = pool.FindAll(entry => (int)entry.Rarity == chosenRarity);
+                    var definition = sameRarity[random.Next(sameRarity.Count)];
+                    candidates.Add(definition); pool.Remove(definition);
+                }
+                offer = new BlessingOffer(rewardId, seed, god, _san.Current, _san.Maximum, candidates);
+                _offers[rewardId] = offer;
+            }
+            if (ReferenceEquals(PendingOffer, offer)) return offer;
+            PendingOffer = offer;
+            OfferChanged?.Invoke(offer);
+            return offer;
+        }
+
+        public bool CancelPending()
+        {
+            if (_processing || PendingOffer == null) return false;
+            PendingOffer = null;
+            OfferChanged?.Invoke(null);
+            return true;
+        }
+
+        public bool TryConfirm(string rewardId, string blessingId)
+        {
+            if (_processing || PendingOffer == null || PendingOffer.RewardId != rewardId || IsClaimed(rewardId)) return false;
+            BlessingDefinition selected = null;
+            foreach (var candidate in PendingOffer.Candidates)
+                if (candidate.Id == blessingId) { selected = candidate; break; }
+            if (selected == null) return false;
+            _processing = true;
+            try
+            {
+                PendingOffer = null;
+                _claimed.Add(rewardId);
+                if (!_heldGods.Contains(selected.God)) _heldGods.Add(selected.God);
+                if (!_selectionCounts.ContainsKey(selected.Id)) _owned.Add(selected);
+                _selectionCounts[selected.Id] = SelectionCount(selected.Id) + 1;
+                _transactions.BlessingSelected(selected.SelectionSanCost);
+                OfferChanged?.Invoke(null);
+                SelectionConfirmed?.Invoke(new BlessingSelection(rewardId, selected));
+                return true;
+            }
+            finally { _processing = false; }
+        }
+
+        public bool TryActivate(string blessingId, Func<BlessingDefinition, bool> activateEffect)
+        {
+            if (_processing || activateEffect == null || SelectionCount(blessingId) == 0) return false;
+            var definition = _owned.Find(entry => entry.Id == blessingId);
+            if (definition == null || !definition.IsActive) return false;
+            _processing = true;
+            try
+            {
+                if (!activateEffect(definition)) return false;
+                _transactions.BlessingActivated(definition.ActiveSanCost);
+                ActivationConfirmed?.Invoke(definition);
+                return true;
+            }
+            finally { _processing = false; }
+        }
+    }
+}

@@ -1,5 +1,7 @@
 # 潮蚀庭院碰撞与窗口适配复核
 
+> 开发记录署名：Shen Hanyang
+
 日期：2026-09-29。Unity：6000.6.2f1。场景：`Assets/_Project/Scenes/DrownedPortL01_25D/Playable.unity`。
 
 ## 修正
@@ -21,6 +23,6 @@
 
 检查验证的是已采样路线和表面，不等同于所有姿态和所有像素的人工验收。单层图尚未拆出独立前景遮挡，角色身体与背景在投影上相交不一定代表脚底穿墙。
 
-![当前 Game View](../../outputs/entrance-fullscreen-gameview.png)
+![当前 Game View](screenshots/entrance-fullscreen-gameview.png)
 
-![碰撞对照：绿线墙沿，红色底座，蓝色门范围](../../outputs/entrance-collision-overlay.png)
+![碰撞对照：绿线墙沿，红色底座，蓝色门范围](screenshots/entrance-collision-overlay.png)

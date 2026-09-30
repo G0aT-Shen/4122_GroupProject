@@ -12,11 +12,17 @@ namespace Whisper.Enemy
 
         private Health _health;
         private DamageIntervalGate _gate;
+        private SanTransactions _sanTransactions;
+        private bool _elite;
+
+        public void SetElite(bool elite) => _elite = elite;
 
         private void Awake()
         {
             _health = GetComponent<Health>();
             _gate = new DamageIntervalGate(damageInterval);
+            if (targetHealth != null && targetHealth.TryGetComponent<SanState>(out var san))
+                _sanTransactions = new SanTransactions(san);
         }
 
         private void OnCollisionStay2D(Collision2D collision)
@@ -31,7 +37,7 @@ namespace Whisper.Enemy
                 return;
             }
 
-            targetHealth.ApplyDamage(damage);
+            if (targetHealth.TryApplyDamage(damage)) _sanTransactions?.EnemyHit(_elite);
         }
     }
 }

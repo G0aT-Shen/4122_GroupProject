@@ -7,6 +7,7 @@ namespace Whisper.Levels
     public sealed class DrownedPortBoss : MonoBehaviour
     {
         private Health _self, _target;
+        private SanTransactions _sanTransactions;
         private LineRenderer _ring;
         private Material _ringMaterial;
         private float _nextAttack, _strikeAt;
@@ -15,7 +16,12 @@ namespace Whisper.Levels
         public int Phase => _self.Current > _self.Max * 2 / 3 ? 1 :
             _self.Current > _self.Max / 3 ? 2 : 3;
 
-        public void Initialize(Health target) { _target = target; }
+        public void Initialize(Health target)
+        {
+            _target = target;
+            if (target != null && target.TryGetComponent<SanState>(out var san))
+                _sanTransactions = new SanTransactions(san);
+        }
 
         private void Awake()
         {
@@ -63,7 +69,7 @@ namespace Whisper.Levels
             _ring.enabled = false;
             var radius = Phase == 1 ? 2.1f : Phase == 2 ? 2.5f : 2.9f;
             if (Vector2.Distance(transform.position, _target.transform.position) <= radius)
-                _target.TryApplyDamage(Phase == 3 ? 3 : 2);
+                if (_target.TryApplyDamage(Phase == 3 ? 3 : 2)) _sanTransactions?.EnemyHit(true);
             _nextAttack = Time.time + (Phase == 1 ? 3.2f : Phase == 2 ? 2.6f : 2f);
         }
 

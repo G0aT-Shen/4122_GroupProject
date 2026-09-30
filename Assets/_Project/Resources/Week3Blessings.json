@@ -1,0 +1,22 @@
+{
+  "blessings": [
+    {"id":"sun_brand","name":"灼印","god":"KindledSun","rarity":"Common","selectionSanCost":0,"activeSanCost":0,"isActive":false,"effectType":"BurnOnAttack","description":"普攻附加点燃：每秒3点伤害，持续3秒。"},
+    {"id":"sun_embers","name":"净火余烬","god":"KindledSun","rarity":"Rare","selectionSanCost":10,"activeSanCost":0,"isActive":false,"effectType":"BurnKillSplash","description":"击杀点燃目标时，向四周溅射8点火焰伤害。"},
+    {"id":"sun_reverse_candle","name":"逆烛","god":"KindledSun","rarity":"Legendary","selectionSanCost":10,"activeSanCost":0,"isActive":false,"effectType":"LowHealthBurn","description":"生命低于30%时，攻击力+50%，攻击附带灼烧。"},
+    {"id":"sun_break_mist","name":"破雾之光","god":"KindledSun","rarity":"Common","selectionSanCost":0,"activeSanCost":0,"isActive":true,"effectType":"RevealAndRecover","description":"清除本房迷雾，暴露隐藏敌人，回复6 San。"},
+    {"id":"sun_ember_shield","name":"余烬护幕","god":"KindledSun","rarity":"Rare","selectionSanCost":10,"activeSanCost":0,"isActive":false,"effectType":"ShieldOnHurt","description":"受击后获得10点可恢复护盾，冷却8秒。"},
+    {"id":"sun_warmth","name":"焚心余温","god":"KindledSun","rarity":"Common","selectionSanCost":0,"activeSanCost":0,"isActive":false,"effectType":"HighSanAttack","description":"当前San达到上限的75%时，攻击力+10%。"},
+    {"id":"night_curtain","name":"幕落","god":"MutedNight","rarity":"Common","selectionSanCost":0,"activeSanCost":0,"isActive":false,"effectType":"CriticalChance","description":"暴击率+8%。"},
+    {"id":"night_shadow","name":"无名之影","god":"MutedNight","rarity":"Rare","selectionSanCost":10,"activeSanCost":0,"isActive":false,"effectType":"CriticalAfterDash","description":"闪避后下次攻击必定暴击，伤害×2。"},
+    {"id":"night_slumber","name":"长眠将至","god":"MutedNight","rarity":"Legendary","selectionSanCost":10,"activeSanCost":0,"isActive":false,"effectType":"PreventRoomDeath","description":"每房首次受致死伤害时免疫，并进入2秒无敌潜行。"},
+    {"id":"night_veil","name":"垂帘","god":"MutedNight","rarity":"Common","selectionSanCost":0,"activeSanCost":0,"isActive":false,"effectType":"OutOfCombatStealth","description":"脱离战斗3秒后进入隐身，移动速度+10%。"},
+    {"id":"night_shroud","name":"静夜帷幕","god":"MutedNight","rarity":"Rare","selectionSanCost":10,"activeSanCost":0,"isActive":false,"effectType":"DefenseAfterDash","description":"闪避后1.5秒内受到的伤害降低40%。"},
+    {"id":"night_hunter","name":"无声猎手","god":"MutedNight","rarity":"Common","selectionSanCost":0,"activeSanCost":0,"isActive":false,"effectType":"BackCriticalDamage","description":"从敌人背后命中时，暴击伤害+25%。"},
+    {"id":"maw_feast","name":"贪食","god":"DevouringMaw","rarity":"Common","selectionSanCost":0,"activeSanCost":0,"isActive":false,"effectType":"LifeSteal","description":"造成伤害的5%转化为生命。"},
+    {"id":"maw_sacrifice","name":"献祭","god":"DevouringMaw","rarity":"Rare","selectionSanCost":10,"activeSanCost":10,"isActive":true,"effectType":"RoomAttackSacrifice","description":"主动消耗10 San，本房攻击力+30%，可叠加3层。"},
+    {"id":"maw_echo","name":"深渊回响","god":"DevouringMaw","rarity":"Legendary","selectionSanCost":10,"activeSanCost":0,"isActive":false,"effectType":"LowSanAttack","description":"当前San低于上限的30%时，伤害+80%。"},
+    {"id":"maw_tide","name":"暗潮","god":"DevouringMaw","rarity":"Common","selectionSanCost":0,"activeSanCost":0,"isActive":false,"effectType":"RecoveryEveryFiveKills","description":"每击杀5个敌人，回复3 San。"},
+    {"id":"maw_shell","name":"吞潮甲壳","god":"DevouringMaw","rarity":"Rare","selectionSanCost":10,"activeSanCost":0,"isActive":false,"effectType":"LowHealthShield","description":"生命低于50%时获得15点可恢复护盾，每房最多触发1次。"},
+    {"id":"maw_hunger","name":"饥渴回声","god":"DevouringMaw","rarity":"Common","selectionSanCost":0,"activeSanCost":0,"isActive":false,"effectType":"RepeatedTargetAttack","description":"连续命中同一目标3次后，下一次攻击伤害+35%。"}
+  ]
+}

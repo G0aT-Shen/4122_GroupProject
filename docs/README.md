@@ -1,21 +1,30 @@
 # 现行文档索引
 
-核对日期：2026-09-29。表中每份文档负责不同内容，不再维护工作区副本或独立的旧版企划 PDF。
+> 开发记录署名：Shen Hanyang
+
+核对日期：2026-10-01。所有材料位于项目内部；下表为现行入口，历史原件和派生导出另行分类。
 
 | 要查的内容 | 当前入口 |
 | --- | --- |
+| 材料分类与目录规则 | [目录与归档规范](目录与归档规范.md) |
 | 如何运行与操作 | [仓库 README](../README.md) |
 | 已实现功能和当前限制 | [当前项目基线](current-baseline.md) |
-| 开发接手、资源重建和下一步 | [开发交接](../DEVELOPMENT.md) |
+| 开发接手、资源重建和下一步 | [开发交接](handoffs/DEVELOPMENT.md) |
 | 游戏企划总纲 | [主企划书](../gdd/design/gdd/00_游戏企划书_主文档.md) |
 | 系统细节 | 主企划书索引中的 01–08 文档 |
 | 美术质量与资产规格 | [Art Bible](../gdd/design/art/像素美术与UI风格圣经.md)及[CA-01 动画规格](../gdd/design/art/HUSHED_CA01_ANIMATION_SPEC.md) |
 | 六周范围 | [Demo 必做清单](../gdd/production/Demo必做清单.md) |
+| Must 实况、当前任务板与 San 接口 | [Must 任务板与接口收口](../gdd/production/Must任务板与接口收口.md) |
 | 六人分工和周计划 | [六周开发计划](../gdd/production/六周开发计划.md) |
+| 2026-10-05 至 2026-10-11 六人任务 | [六人下周分工](../gdd/production/六人+2026-10-05至2026-10-11+分工.md) |
+| 本周核心交付与其他成员待办 | [协作交接清单](handoffs/2026-10-05至2026-10-11-协作交接清单.md) |
+| seed 房图、奖励与 UI 接口 | [房图与赐福接口](development/房图与赐福接口.md) |
 | 数值与流程核算 | [Demo 数值与流程核算](../gdd/production/Demo数值与流程核算.md) |
 | 开发契约、架构规划 | [开发规范](../gdd/开发文档_最终版.md)、[技术架构](../gdd/Unity技术架构与ADR.md) |
 | 质量门和课程交付 | [测试计划](../gdd/质量门与测试计划.md)、[发布清单](../gdd/production/发布清单与课程交付.md) |
 | 有效决策 | [ADR 索引](decisions/README.md) |
+| 对外分享的 PDF / XLSX / PPT | [导出材料索引](exports/README.md) |
+| 旧企划原件（历史参考） | [原始材料说明](archive/original-planning/README.md) |
 | 最新自动测试 | [当前验证](evidence/current/README.md) |
 | 入口碰撞和窗口适配 | [专项验证](evidence/entrance-alignment-2026-09-29.md) |
 

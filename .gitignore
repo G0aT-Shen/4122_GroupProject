@@ -71,6 +71,9 @@ Desktop.ini
 .kitwright/
 AGENTS.md
 
+# Preserved local third-party source reference; active package is in Vendor.
+/tools/local-reference/
+
 # KitWright MCP local runtime state (do not commit)
 /UserSettings/KitWrightMcpSettings.json
 /Library/KitWrightMcp/

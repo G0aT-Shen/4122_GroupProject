@@ -92,6 +92,54 @@ namespace Whisper.Tests.EditMode
             }
         }
 
+        [Test]
+        public void BlessingCostsAreSeparateTransactionsAndLimbMaximumOnlyClampsCurrent()
+        {
+            var san = CreateSan();
+            san.Initialize(100, 60);
+            var transactions = new SanTransactions(san);
+            var changes = new System.Collections.Generic.List<SanChange>();
+            san.SanChanged += changes.Add;
+
+            transactions.BlessingSelected(10);
+            transactions.BlessingActivated(10);
+            transactions.SetLimbAdjustedMaximum(35);
+            Assert.That(san.Current, Is.EqualTo(35));
+            Assert.That(san.Maximum, Is.EqualTo(35));
+            Assert.That(changes[0].Source, Is.EqualTo(SanSource.BlessingSelection));
+            Assert.That(changes[1].Source, Is.EqualTo(SanSource.BlessingActivation));
+            Assert.That(changes[2].Source, Is.EqualTo(SanSource.LimbMaximum));
+            Assert.That(changes[2].Reason, Is.EqualTo(SanChangeReason.MaximumChange));
+            Assert.That(changes[2].Previous, Is.EqualTo(40));
+            transactions.SetLimbAdjustedMaximum(80);
+            Assert.That(san.Current, Is.EqualTo(35), "Increasing the cap must not heal the player.");
+        }
+
+        [Test]
+        public void SourcesUseFrozenValuesAndFallbackStopsAtForty()
+        {
+            var san = CreateSan();
+            san.Initialize(100, 50);
+            var transactions = new SanTransactions(san);
+            var changes = new System.Collections.Generic.List<SanChange>();
+            san.SanChanged += changes.Add;
+
+            transactions.EnemyHit(false);
+            transactions.EnemyHit(true);
+            transactions.Anomaly(5);
+            Assert.That(san.Current, Is.EqualTo(38));
+            transactions.FallbackToBossThreshold();
+            Assert.That(san.Current, Is.EqualTo(40));
+            Assert.That(changes[0].Source, Is.EqualTo(SanSource.EnemyHit));
+            Assert.That(changes[1].Source, Is.EqualTo(SanSource.EliteHit));
+            Assert.That(changes[2].Source, Is.EqualTo(SanSource.Anomaly));
+            Assert.That(changes[3].Source, Is.EqualTo(SanSource.FallbackRecovery));
+            transactions.FallbackToBossThreshold();
+            Assert.That(changes.Count, Is.EqualTo(4));
+            Assert.Throws<System.ArgumentOutOfRangeException>(() => transactions.Anomaly(7));
+            Assert.Throws<System.ArgumentOutOfRangeException>(() => transactions.BlessingSelected(-1));
+        }
+
         private SanState CreateSan()
         {
             _owner = new GameObject("San Test Owner");

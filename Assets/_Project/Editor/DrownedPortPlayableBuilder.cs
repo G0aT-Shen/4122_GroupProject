@@ -78,9 +78,8 @@ namespace Whisper.Editor
             serialized.ApplyModifiedPropertiesWithoutUndo();
 
             EditorSceneManager.SaveScene(scene, ScenePath);
-            if (!EditorBuildSettings.scenes.Any(item => item.path == ScenePath))
-                EditorBuildSettings.scenes = EditorBuildSettings.scenes
-                    .Concat(new[] { new EditorBuildSettingsScene(ScenePath, true) }).ToArray();
+            // The old scenes remain assets for tests and for this builder, but are not player entry points.
+            EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) };
             AssetDatabase.SaveAssets();
             Selection.activeGameObject = root;
             Debug.Log("[Drowned Port] Playable scene built: " + ScenePath);
