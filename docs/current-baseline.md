@@ -26,14 +26,16 @@
 
 ## 当前美术规格
 
-| 类别 | 当前规格 | Unity 导入 |
+| 类别 | 当前资源与导入 | 统一目标 |
 |---|---|---|
-| 房间与环境 | 入口房为高细节单层组合图试玩稿；其余七房为 `ENV-PROTOTYPE`。入口仍缺独立前景遮挡层；正式目标为高密度材质、组合建筑、房间地标、前中后景分层 | PPU 16、Point、无压缩、关闭 Mip Maps、Clamp |
-| CA-01 缄默者 | 96×128 造型基准；256×160 动作画布；3 个实画方向、左侧镜像；30 clips / 192 帧 | PPU 48、Pivot `(0.5, 0.175)`、Point、无压缩、关闭 Mip Maps、Clamp |
-| 当前雾港敌人 | `drowned`、`keeper`、`bishop` 均为 40×56；脚底统一 | PPU 24、Pivot `(0.5, 0.07)`、Point、无压缩、关闭 Mip Maps、Clamp |
+| 房间与环境 | 入口房为 1280×820 高细节单层试玩图；其余七房为 `ENV-PROTOTYPE`；当前 PPU 16。入口仍缺独立前景遮挡层 | 地图视觉资源 PPU 48；其他七房各视觉层按原逻辑画布 3× 出图，入口目标图 1648×1056；16×16 逻辑碰撞坐标不变 |
+| CA-01 缄默者 | 96×128 造型基准；256×160 动作画布；3 个实画方向、左侧镜像；30 clips / 192 帧；PPU 48、Pivot `(0.5, 0.175)` | 已符合 PPU 48 |
+| 当前雾港敌人 | `drowned`、`keeper`、`bishop` 占位图均为 40×56；PPU 24、Pivot `(0.5, 0.07)` | 全部玩法 Sprite 统一 PPU 48；溺者临时保尺寸重绘为 80×112，最终敲钟者为 128×160，正式 Boss 替换占位图并按 CA-05 分层规格制作 |
 | UI 与特效 | 24×24 图标；状态优先用色块和形状表达 | URP 不启用 Bloom；默认无周期性闪烁和循环发光 |
 
 当前敌人素材清单见 `Assets/_Project/Art/Sprites/drowned_port/manifest.json`；房间资源清单见 `Assets/_Project/Art/Levels/DrownedPortL01_25D/level_manifest.json`。入口单层构图和其余七房原型不代表正式美术完成。5 种小怪、完整三阶段 Boss、18 条赐福效果、义肢、完整地图候选策略和局外存档仍是六周 Demo 目标。已通过 EditMode 80 项和 PlayMode 14 项；房图与赐福仅为首片，不将整个 M-05/M-07 标完成。
+
+统一精度决策见 [ADR-0016](decisions/ADR-0016-unified-gameplay-pixel-density.md)。Art Bible 与 AI 起稿提示已更新到 PPU 48；仓库现有地图和敌人 PNG / `.meta` 尚未替换，Unity 当前构建仍使用旧精度。待美术交付高精度图并重建场景后，才能将资源迁移标记为完成。
 
 ## 文档与工程维护
 

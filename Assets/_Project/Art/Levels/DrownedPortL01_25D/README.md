@@ -17,6 +17,8 @@ Unity 导入约定：
 - 房间 JSON 中的 `native` 字段为 `null`，因为可编辑 `.ase` 源文件不在本仓库；入口组合图与 JSON，以及其余房间的分层 PNG、CSV 和 JSON 是当前 Unity 导入输入
 - 可玩场景：`Assets/_Project/Scenes/DrownedPortL01_25D/Playable.unity`
 
+精度迁移目标（ADR-0016）：地图视觉资源统一 PPU 48。其余七房的高精度层按房间 `canvasPx` 的 3 倍宽高出图；入口图目标为 1648×1056 / PPU 48，入口碰撞和门位继续使用 JSON 的 1280×820 逻辑坐标。当前仓库 PNG 与 `.meta` 尚未完成替换，仍按上面的 PPU 16 运行；美术提示词见 `gdd/design/art/概念图与视觉锚点.md` §0.7。不要只改 `.meta`，否则房间会缩小。
+
 地图构建和试玩入口：
 
 - `Whisper > Levels > Build Drowned Port Previews`

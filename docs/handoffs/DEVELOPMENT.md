@@ -14,11 +14,11 @@
 
 ## 当前地图与美术接入
 
-入口潮蚀庭院使用 1280×820 原图裁切，不再补黑边；环境 PPU 16、房间缩放 0.4292683。闭合墙沿、21 处实体底座、两个门位和出生点由 `entrance_room.json` 定义。相机按实际 Sprite Bounds 覆盖窗口，并在边界内跟随角色；HUD 避让操作栏。
+当前入口潮蚀庭院使用 1280×820 原图裁切，PPU 16、房间缩放 0.4292683。闭合墙沿、21 处实体底座、两个门位和出生点由 `entrance_room.json` 定义。统一精度目标为地图 PPU 48：入口图交付 1648×1056，入口 JSON 逻辑坐标继续维持 1280×820 和原换算；其他七房视觉层按各自逻辑画布 3× 出图。场景碰撞、门位和世界尺寸不得随源图放大。相机按实际 Sprite Bounds 覆盖窗口，并在边界内跟随角色；HUD 避让操作栏。
 
 修改入口贴图或元数据后，通过 `Whisper > Levels > Build Entrance Room` 重建入口 prefab 和预览场景，再打开 Playable 复核。只有需要重新生成可玩场景时才运行 `Build Playable Drowned Port`；它从 Week2CombatRoom 拷贝角色和敌人模板，不能删除依赖场景。
 
-CA-01 使用 256×160 动作画布、PPU 48；当前三种敌人使用 40×56、PPU 24。入口仍缺独立前景遮挡层，其余七房仍为 ENV-PROTOTYPE；正式环境按 Art Bible ENV-01 至 ENV-06 制作。
+CA-01 使用 256×160 动作画布、PPU 48；五种 Demo 小怪和精英按 Art Bible §4 使用差异画布，所有敌人目标 PPU 48。仓库敌人仍是 40×56 / PPU 24 旧图；当前入口及其余七房仍是 PPU 16 旧环境资源，统一迁移未接入。详细生成提示、尺寸和验收见 [Art Bible](../../gdd/design/art/像素美术与UI风格圣经.md)、[生图提示词](../../gdd/design/art/概念图与视觉锚点.md) §0.7 和 [ADR-0016](../decisions/ADR-0016-unified-gameplay-pixel-density.md)。
 
 ## 验证
 

@@ -2,9 +2,9 @@
 
 > 开发记录署名：Shen Hanyang
 
-> 文档编号：ENG-01 ｜ 阶段：六周 Demo 目标架构 ｜ 引擎：Unity 6000.6.2f1（URP 2D）｜ 美术规格：环境 PPU 16、当前敌人 40×56 / PPU 24、CA-01 PPU 48
+> 文档编号：ENG-01 ｜ 阶段：六周 Demo 目标架构 ｜ 引擎：Unity 6000.6.2f1（URP 2D）｜ 美术目标：主角、敌人、地图视觉资源统一 PPU 48；环境 16×16 为逻辑网格
 > 适用对象：学生团队 6 人（程序 2–3 人），先跑通垂直切片。
-> 修订：2026-09-29 —— 按 ADR-0013/0014 和 Art Bible v1.6 同步分类化美术及环境质量规格；原“全局 PPU 16”口径已废止。
+> 修订：2026-10-01 —— 按 ADR-0016 与 Art Bible v1.8 确立游戏内主角、敌人与地图视觉资源 PPU 48 的统一目标；现有敌人和环境贴图及 Unity 导入设置仍待高精度资源替换后迁移，环境 16×16 继续作为逻辑坐标网格。
 
 ## 当前实现与目标架构的边界
 
@@ -75,7 +75,7 @@ Assets/
 
 **设计取舍 1：URP 2D 渲染器 vs 内置管线**
 - 背景：需 2D 光照、像素完美、后处理（San 幻觉滤镜）。
-- 决策：采用 **URP + 2D Renderer**，配合以环境逻辑网格 PPU 16 为基准的 `Pixel Perfect Camera`；不同类别 Sprite 按各自 PPU 导入。
+- 决策：采用 **URP + 2D Renderer**，配合 PPU 48 的 `Pixel Perfect Camera`；主角、敌人与地图视觉 Sprite 统一 PPU 48。环境 16×16 只定义房间逻辑坐标，逻辑坐标换算仍按 16px 单元执行。
 - 后果：可用 2D Light、`Universal Render Pipeline Volume`；代价是需处理 URP 下 Sprite 排序与自定义 Shader 的 SRP Batcher 兼容。内置管线无法满足光照需求，弃用。
 
 **设计取舍 2：ScriptableObject 配置 + 局外 JSON 存档**
@@ -95,7 +95,7 @@ Assets/
 
 ## 6. Unity 具体技术选型
 
-- **渲染管线**：URP 2D Renderer + Pixel Perfect Camera（环境基准 PPU=16，开启 Upscale Render Texture）。
+- **渲染管线**：URP 2D Renderer + Pixel Perfect Camera（PPU=48，开启 Upscale Render Texture）。
 - **输入**：新 **Input System**，`InputActions` 资产区分 Gameplay/UI Action Map，玩家用 `PlayerInput` 组件回调模式。Gameplay Action 固定为 `Move`（WASD / 左摇杆）、`Aim`（鼠标 / 右摇杆）、`Attack`（鼠标左键 / RB）、`Dash`（Space / A）、`ActiveSkill`（Q / LB）、`Interact`（E / X）、`UseItem`（F / Y）、`OpenBlessings`（Tab / View）、`Pause`（Esc / Menu）；UI 使用 `Navigate`、`Submit`、`Cancel` 和 `RewardSelect`。所有 Action 支持设置页重绑定。
 - **2D 光照**：`Light2D`（Global + Point，Boss 房用 Shadow Caster 2D 营造压迫感）。
 - **动画**：`Animator` + Sprite `AnimatorController`；UI/数值补间用 DOTween。
@@ -104,7 +104,7 @@ Assets/
 
 ## 7. 美术资产规格与实现约束（美术 → 工程输入）
 
-> **来源**：`gdd/design/art/像素美术与UI风格圣经.md` v1.6 §7.1 / §9、`gdd/design/art/概念图与视觉锚点.md` v1.5 §0.3 / §C-2、ADR-0013（裁定日期 2026-09-29）。
+> **来源**：`gdd/design/art/像素美术与UI风格圣经.md` v1.8 §4 / §7.1 / §9、`gdd/design/art/概念图与视觉锚点.md` v1.7 §0.7、ADR-0016（裁定日期 2026-10-01）。
 > **用途**：本节是美术侧对工程线的**前置约束清单**。**工程启动时须逐条满足**，避免"美术完工后因导入 / 渲染设置不符而全批返工"。
 > **落地时机**：E1-S4「URP / 像素配置」时一次性核对完毕。
 
@@ -112,17 +112,17 @@ Assets/
 
 | 项 | 规格 |
 |---|---|
-| Pixels Per Unit | **按资产类别执行**：环境 16；当前及规划中的普通敌人 24；CA-01 48；正式 Boss 按资产档案登记 |
-| 资产画布 | 环境以 16×16 源瓦片；当前 `drowned` / `keeper` / `bishop` 为 40×56；CA-01 为 96×128 造型基准 / 256×160 动作画布 |
+| Pixels Per Unit | **玩法视觉资源统一 48**：环境、敌人、CA-01、正式 Boss；环境 16×16 仅作逻辑坐标 |
+| 资产画布 | 环境每个逻辑单位按 48×48 原图像素出图；敌种画布依 Art Bible §4 区分、所有敌人 PPU 48；CA-01 为 96×128 造型基准 / 256×160 动作画布 |
 | 脚底锚点 | 当前敌人 Pivot `(0.5,0.07)`；CA-01 Pivot `(0.5,0.175)`；碰撞体按脚底与可见占地设置 |
 | Filter Mode | **Point (no filter)** |
 | Compression | **None**（像素保真；仅大背景图可用 HQ） |
 | Mip Maps | **关闭** |
 | Wrap Mode | **Clamp** |
-| Max Size | **≥ 2048** |
+| Max Size | **≥ 4096** |
 | Sprite Atlas padding | **2px**（防渗色） |
 | 导出格式 | **PNG-8**（索引色，省体积） |
-| Pixel Perfect Camera | 环境逻辑基准 PPU = 16，开启 `Upscale Render Texture`；混用 Sprite PPU 时检查世界尺寸 |
+| Pixel Perfect Camera | Gameplay assets PPU = 48，开启 `Upscale Render Texture`；逻辑碰撞仍按 16px 单位换算 |
 
 ### 7.2 渲染与后处理约束（emissive 裁定 · 2026-09-25）
 
@@ -143,7 +143,7 @@ Assets/
 ### 7.4 已知一致性债（开工前须清）
 
 - `BossEntryPolicy` 判定阈值 **San ≥ 40**（本文件 §4 已对齐）；早期草稿的 30 已作废。
-- 旧稿的“全局统一 PPU = 16”已被 ADR-0013 替代；当前按环境 16、敌人 24、CA-01 48 分类执行。
+- PPU 混用旧口径已由 ADR-0016 替代；目标统一为 PPU 48。现有环境和敌人资源仍是旧导入设置，须完成高精度源图替换后再迁移 Unity Importer 与房间构建器。
 - 美术圣经 §5 旧稿"点光闪烁振幅 ≤ ±5%"**已作废**，以 7.3 为准。
 
 ## 8. Epic / Story 拆分（垂直切片）
