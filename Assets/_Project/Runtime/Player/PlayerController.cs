@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using Whisper.Core;
+using Whisper.Blessings;
 
 namespace Whisper.Player
 {
@@ -15,6 +16,8 @@ namespace Whisper.Player
         private Health _health;
         private PrototypeInput _input;
         private PlayerAttack _attack;
+        private BlessingCombatRuntime _blessings;
+        public void SetBlessingRuntime(BlessingCombatRuntime runtime) => _blessings=runtime;
         private Collider2D _collider;
         private readonly RaycastHit2D[] _castHits = new RaycastHit2D[16];
         private Vector2 _moveInput, _dashDirection;
@@ -91,7 +94,8 @@ namespace Whisper.Player
                 if(blocked || _dashLeft <= 0) { _dashLeft=0; DashEnded?.Invoke(); }
                 return;
             }
-            var target = _moveInput * moveSpeed * (_attack != null ? _attack.MovementMultiplier : 1f);
+            var target = _moveInput * moveSpeed * (_attack != null ? _attack.MovementMultiplier : 1f) *
+                (_blessings!=null?_blessings.MovementMultiplier:1f);
             _body.linearVelocity = Vector2.MoveTowards(_body.linearVelocity, target,
                 (target.sqrMagnitude > .01f ? acceleration : braking) * Time.fixedDeltaTime);
         }

@@ -33,7 +33,9 @@
     "compression": "None",
     "mipMaps": false,
     "wrapMode": "Clamp",
-    "playerPixelsPerUnit": 48
+    "playerPixelsPerUnit": 48,
+    "targetGameplayPixelsPerUnit": 48,
+    "resolutionMigration": "Pending high-resolution environment and enemy artwork; current Unity assets retain their existing import settings until replacement."
   },
   "palette": [
     "#0E1420",

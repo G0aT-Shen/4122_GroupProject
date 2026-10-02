@@ -2,17 +2,18 @@
 
 > 开发记录署名：Shen Hanyang
 
-核对日期：2026-10-01。所有材料位于项目内部；下表为现行入口，历史原件和派生导出另行分类。
+核对日期：2026-10-03。所有材料位于项目内部；下表为现行入口，历史原件和派生导出另行分类。
 
 | 要查的内容 | 当前入口 |
 | --- | --- |
 | 材料分类与目录规则 | [目录与归档规范](目录与归档规范.md) |
 | 如何运行与操作 | [仓库 README](../README.md) |
 | 已实现功能和当前限制 | [当前项目基线](current-baseline.md) |
+| 原主角撬棍动作、免费战斗特效与三神赐福表现 | [免费素材接入](development/免费角色与赐福特效.md) |
 | 开发接手、资源重建和下一步 | [开发交接](handoffs/DEVELOPMENT.md) |
 | 游戏企划总纲 | [主企划书](../gdd/design/gdd/00_游戏企划书_主文档.md) |
 | 系统细节 | 主企划书索引中的 01–08 文档 |
-| 美术质量与资产规格 | [Art Bible](../gdd/design/art/像素美术与UI风格圣经.md)及[CA-01 动画规格](../gdd/design/art/HUSHED_CA01_ANIMATION_SPEC.md) |
+| 美术质量与资产规格、生图提示 | [Art Bible](../gdd/design/art/像素美术与UI风格圣经.md)、[CA-01 动画规格](../gdd/design/art/HUSHED_CA01_ANIMATION_SPEC.md)、[高精度 AI 起稿提示词](../gdd/design/art/概念图与视觉锚点.md) §0.7 |
 | 六周范围 | [Demo 必做清单](../gdd/production/Demo必做清单.md) |
 | Must 实况、当前任务板与 San 接口 | [Must 任务板与接口收口](../gdd/production/Must任务板与接口收口.md) |
 | 六人分工和周计划 | [六周开发计划](../gdd/production/六周开发计划.md) |

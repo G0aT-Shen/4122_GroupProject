@@ -3,6 +3,10 @@
   "source": "Original project pixel artwork",
   "sizePx": [40, 56],
   "pixelsPerUnit": 24,
+  "targetSizePx": [80, 112],
+  "targetSizeScope": "Temporary compatibility redraw for the current 40x56 placeholders only; preserves their old world footprint. Final role dimensions are listed under productionProfiles.",
+  "targetPixelsPerUnit": 48,
+  "resolutionMigration": "Pending native-resolution redraw; do not change current importer PPU before replacing these files. The common targetSizePx is a temporary footprint-preserving placeholder conversion, not the final art size for every role.",
   "pivotNormalized": [0.5, 0.07],
   "filter": "Point",
   "compression": "None",
@@ -12,5 +16,27 @@
     "drowned": "普通敌人",
     "keeper": "精英钟卫",
     "bishop": "Boss 潮蚀主教"
+  },
+  "productionProfiles": {
+    "drowned": {
+      "targetSizePx": [80, 112],
+      "pixelsPerUnit": 48,
+      "pivotNormalized": [0.5, 0.07],
+      "status": "普通敌人正式规格；保留现有世界尺寸"
+    },
+    "keeper": {
+      "targetSizePx": [128, 160],
+      "pixelsPerUnit": 48,
+      "pivotNormalized": [0.5, 0.06],
+      "status": "最终敲钟者精英规格；替换临时兼容图"
+    },
+    "bishop": {
+      "targetLayerCanvasPx": [256, 256],
+      "bodySilhouettePx": [192, 224],
+      "pixelsPerUnit": 48,
+      "pivotNormalized": [0.5, 0.08],
+      "layers": ["torso_base", "limb", "tentacle", "heart_core_overlay"],
+      "status": "当前 bishop.png 是占位图；正式 Boss 由 CA-05 分层资产替换"
+    }
   }
 }

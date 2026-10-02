@@ -13,15 +13,25 @@ namespace Whisper.Presentation
         private PlayerAttack _attack;
         private Health _health;
         private Rigidbody2D _body;
+        private Whisper.Blessings.BlessingCombatRuntime _blessings;
+        public void SetBlessingRuntime(Whisper.Blessings.BlessingCombatRuntime runtime) => _blessings=runtime;
         private bool _dead;
         private float _playbackSpeed=1;
         private float _sourceDuration;
         private string _attackState;
+        private Vector3 _restPosition;
+        private Vector2 _strikeOffset;
+        private float _hurtTintUntil;
         private static readonly int FacingId=Animator.StringToHash("Facing");
         private static readonly int SpeedId=Animator.StringToHash("Speed");
         private static readonly int DeadId=Animator.StringToHash("Dead");
         private static readonly string[] Actions={"Attack","Attack2","Attack3","Dash","Hit","Death","Interact"};
-        private void Awake() { _animator=GetComponent<Animator>(); _renderer=GetComponent<SpriteRenderer>(); }
+        private void Awake()
+        {
+            _animator=GetComponent<Animator>(); _renderer=GetComponent<SpriteRenderer>(); _restPosition=transform.localPosition;
+            var adapted=Resources.Load<AnimatorOverrideController>("FreeVisuals/CA01Motion/ca01_motion");
+            if(adapted!=null) _animator.runtimeAnimatorController=adapted;
+        }
         private void OnEnable()
         {
             _player=GetComponentInParent<PlayerController>();
@@ -37,14 +47,25 @@ namespace Whisper.Presentation
             if(_attack!=null) { _attack.Attacked-=OnAttack; _attack.AttackEnded-=Recover; _attack.ActiveWindowOpened-=OnStrike; }
             if(_player!=null) { _player.DashStarted-=OnDash; _player.DashEnded-=Recover; }
             if(_health!=null) { _health.Damaged-=OnDamaged; _health.Died-=PlayDeath; }
+            transform.localPosition=_restPosition; _renderer.color=Color.white; _strikeOffset=Vector2.zero;
         }
         private void LateUpdate()
         {
             if(_player!=null && !_dead)
             {
-                SetLocomotion(_player.Facing,_body!=null ? _body.linearVelocity.magnitude : 0);
+                var speed=_body!=null ? _body.linearVelocity.magnitude : 0;
+                // The authored controller switches to run at six; gameplay top speed is five.
+                SetLocomotion(_player.Facing,speed>=_player.MoveSpeed*.72f ? speed*1.45f : speed);
                 _animator.speed=_player.IsImpactPaused ? 0 : _playbackSpeed;
             }
+            if(_player==null || !_player.IsImpactPaused)
+                _strikeOffset=Vector2.MoveTowards(_strikeOffset,Vector2.zero,Time.deltaTime*1.5f);
+            var offset=CombatEffects.ReducedMotion ? Vector2.zero : _strikeOffset;
+            transform.localPosition=_restPosition+new Vector3(Mathf.Round(offset.x*48)/48,Mathf.Round(offset.y*48)/48,0);
+            var color=Time.time<_hurtTintUntil ? new Color(1,.62f,.48f) : Color.white;
+            if(_blessings!=null && _blessings.IsHidden)
+            { color.r*=.65f; color.g*=.88f; color.a=.42f; }
+            _renderer.color=color;
             if(_health!=null && _health.IsDead && !_dead) PlayDeath();
         }
         public void SetLocomotion(Vector2 facing,float speed)
@@ -62,14 +83,17 @@ namespace Whisper.Presentation
             int step=_attack.IsSkill?2:_attack.ComboIndex;
             string action=step==0?"attack":step==1?"attack2":"attack3";
             _sourceDuration=step==2?8f/14f:.5f;
-            // Frame five is the authored strike pose in all three source clips.
+            // Adapted crowbar frame seven (index six) lands halfway through each clip.
             _playbackSpeed=(_sourceDuration*.5f)/Mathf.Max(.01f,_attack.CurrentMove.windup);
             _attackState=action+"_"+DirectionSuffix();
+            _strikeOffset=-_attack.AttackDirection*.10f;
             ClearTriggers(); _animator.speed=_playbackSpeed;
             _animator.Play(_attackState,0,0);
         }
         private void OnStrike()
         {
+            if(string.IsNullOrEmpty(_attackState))return;
+            _strikeOffset=_attack.AttackDirection*(_attack.IsSkill || _attack.ComboIndex==2 ? .26f : .18f);
             _playbackSpeed=(_sourceDuration*.5f)/Mathf.Max(.01f,_attack.CurrentMove.active+_attack.CurrentMove.recovery);
             _animator.speed=_playbackSpeed;
             _animator.Play(_attackState,0,.5f);
@@ -85,10 +109,12 @@ namespace Whisper.Presentation
         {
             if(_dead || (_health!=null && _health.IsDead)) return;
             _playbackSpeed=1; _animator.speed=1; ClearTriggers();
+            _strikeOffset=Vector2.zero;
             _animator.Play("idle_"+DirectionSuffix(),0,0);
         }
         private void OnDamaged(int amount)
         {
+            _hurtTintUntil=Time.time+.16f;
             if(_health!=null && !_health.IsDead && _health.Current>0)
             { _playbackSpeed=1; _animator.speed=1; ClearTriggers(); _animator.Play("hit_"+DirectionSuffix(),0,0); }
         }
@@ -105,6 +131,7 @@ namespace Whisper.Presentation
         public void ResetPreview()
         {
             _dead=false; _playbackSpeed=1; _animator.speed=1;
+            _strikeOffset=Vector2.zero; _hurtTintUntil=0; transform.localPosition=_restPosition; _renderer.color=Color.white;
             _animator.Rebind(); _animator.Update(0); _renderer.flipX=false;
         }
     }

@@ -1,5 +1,6 @@
 using UnityEngine;
 using Whisper.Core;
+using Whisper.Blessings;
 
 namespace Whisper.Levels
 {
@@ -12,6 +13,7 @@ namespace Whisper.Levels
         private Material _ringMaterial;
         private float _nextAttack, _strikeAt;
         private bool _telegraphing;
+        private BlessingCombatRuntime _targetBlessings;
 
         public int Phase => _self.Current > _self.Max * 2 / 3 ? 1 :
             _self.Current > _self.Max / 3 ? 2 : 3;
@@ -19,6 +21,7 @@ namespace Whisper.Levels
         public void Initialize(Health target)
         {
             _target = target;
+            _targetBlessings=target!=null?target.GetComponent<BlessingCombatRuntime>():null;
             if (target != null && target.TryGetComponent<SanState>(out var san))
                 _sanTransactions = new SanTransactions(san);
         }
@@ -44,6 +47,8 @@ namespace Whisper.Levels
         private void Update()
         {
             if (_self.IsDead || _target == null || _target.IsDead) return;
+            if(_targetBlessings!=null && _targetBlessings.IsHidden)
+            { _telegraphing=false; _ring.enabled=false; _nextAttack=Time.time+1; return; }
             if (_telegraphing)
             {
                 if (Time.time >= _strikeAt) Strike();
@@ -69,7 +74,10 @@ namespace Whisper.Levels
             _ring.enabled = false;
             var radius = Phase == 1 ? 2.1f : Phase == 2 ? 2.5f : 2.9f;
             if (Vector2.Distance(transform.position, _target.transform.position) <= radius)
-                if (_target.TryApplyDamage(Phase == 3 ? 3 : 2)) _sanTransactions?.EnemyHit(true);
+            {
+                var before=_target.ExactCurrent;
+                if (_target.TryApplyDamage(Phase == 3 ? 3 : 2) && _target.ExactCurrent<before) _sanTransactions?.EnemyHit(true);
+            }
             _nextAttack = Time.time + (Phase == 1 ? 3.2f : Phase == 2 ? 2.6f : 2f);
         }
 

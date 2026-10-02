@@ -86,7 +86,8 @@ namespace Whisper.Editor
                 child.transform.SetParent(root.transform, false);
                 child.transform.localScale = new Vector3(data.artScale, data.artScale, 1f);
                 var renderer = child.AddComponent<SpriteRenderer>();
-                renderer.sprite = LoadSprite(ArtRoot + "/rooms/entrance_harbor.png");
+                renderer.sprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Project/Resources/Courtyard/ground.png")
+                    ?? LoadSprite(ArtRoot + "/rooms/entrance_harbor.png");
                 renderer.sortingOrder = Orders[0];
             }
             else
