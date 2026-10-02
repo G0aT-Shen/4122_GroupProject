@@ -5,6 +5,7 @@ using Whisper.Combat;
 using Whisper.Core;
 using Whisper.Enemy;
 using Whisper.Presentation;
+using Whisper.Blessings;
 
 namespace Whisper.Player
 {
@@ -15,6 +16,7 @@ namespace Whisper.Player
         public event Action AttackEnded;
         public event Action ActiveWindowOpened;
         public event Action<Health, Vector2, int> HitConfirmed;
+        public event Action<Health, Vector2, float> DamageConfirmed;
         [SerializeField] private CombatProfile profile;
         [SerializeField] private LayerMask enemyLayers;
         private CombatProfile _runtimeProfile;
@@ -24,6 +26,8 @@ namespace Whisper.Player
         private PlayerController _controller;
         private Health _health;
         private PrototypeInput _input;
+        private BlessingCombatRuntime _blessings;
+        public void SetBlessingRuntime(BlessingCombatRuntime runtime) => _blessings=runtime;
         private float _elapsed, _bufferUntil = -1, _finishedAt = -100, _skillReadyAt, _pauseUntil;
         private bool _controlsEnabled = true, _activeOpened;
         private int _lastStep = -1;
@@ -118,6 +122,7 @@ namespace Whisper.Player
             AttackDirection = _input.AimDirection(transform.position, _controller.Facing).normalized;
             if (AttackDirection.sqrMagnitude < .1f) AttackDirection = Vector2.right;
             _controller.Face(AttackDirection);
+            _blessings?.BeginAttack();
             Attacked?.Invoke();
         }
 
@@ -132,11 +137,15 @@ namespace Whisper.Player
                 if (target == null || target == _health || target.IsDead || _hitTargets.Contains(target)) continue;
                 var position = (Vector2)target.transform.position;
                 if (BlockedByWall(position)) continue;
-                if (!target.TryApplyDamage(move.damage)) continue;
+                var blessed = _blessings!=null ? _blessings.ResolveHit(target,move.damage,IsSkill) : default;
+                var damage = _blessings!=null ? blessed.Damage : move.damage;
+                if (!target.TryApplyDamage(damage,_health,DamageKind.Direct)) continue;
                 _hitTargets.Add(target);
+                _blessings?.ConfirmHit(target,position,blessed);
                 var chaser = target.GetComponent<EnemyChaser>();
                 if (chaser != null) chaser.ReceiveImpact(position - (Vector2)transform.position, move.knockback, move.stagger);
-                HitConfirmed?.Invoke(target, position, move.damage);
+                HitConfirmed?.Invoke(target, position, Mathf.CeilToInt(damage));
+                DamageConfirmed?.Invoke(target,position,damage);
                 PauseForImpact(CombatEffects.ReducedMotion ? .015f : (IsSkill || ComboIndex == 2 ? .055f : .035f));
             }
         }

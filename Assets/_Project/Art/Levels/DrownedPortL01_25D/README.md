@@ -6,7 +6,11 @@
 
 入口图直接截取原图 `(0,15)-(1280,835)`，不加模糊背景、暗边或横向拉伸。JSON 使用这张裁切图的像素坐标；世界坐标为 `(x-640,410-y) × 0.4292683 / 16`。相机按实际 Sprite Bounds 覆盖窗口，宽高比变化时裁切上下或左右，并在贴图边界内跟随角色。碰撞对照图见 `docs/evidence/screenshots/entrance-collision-overlay.png`（仓库根目录）。Unity Game View 试玩使用 Free Aspect 和 Fit/1×，避免固定 QHD 预览产生编辑器留边。
 
-入口组合图是高细节试玩参考，但仍是单层画面，未拆出可遮挡角色的前景层；其余七房 PNG 属于 `ENV-PROTOTYPE`。正式环境需按 Art Bible 的 ENV-01 至 ENV-06 补齐材质变化、结构细节、房间专属地标、道具簇、破损 / 潮湿叙事和前景遮挡层。
+2026-10-03 补上庭院视觉层：`Assets/_Project/Resources/Courtyard/` 包含由原图生成的锐化底图、7 个独立墙体 / 高道具遮挡切片、灯焰、水波、静态光池、互动标记及加粗战斗特效。`CourtyardPresentation` 在可玩场景按原 JSON 坐标创建这些层；人物受遮挡时切片降至 42% 透明度。其余七房 PNG 仍属于 `ENV-PROTOTYPE`。本次增强没有增加原图分辨率或补画新材质细节，不代表正式高精度环境交付完成。
+
+庭院 E 交互：中央祭印、货箱、灯芯、港口入口与后门。首次赐福自动显示；取消后走近中央祭印重新打开。调查货箱提供叙事，调灯芯稳定局部暖光，后门提示随领取赐福的状态变化。水波缓慢轮换，灯焰只改变轮廓，未开启 Bloom 或周期性亮度闪烁。
+
+重建增强资源：安装了 Pillow 的 Python 运行 `python tools/polish_courtyard_art.py`，再执行 `Whisper > Levels > Import Courtyard Polish`。源文件 `entrance_harbor.png` 保留不覆盖，裁切和碰撞使用同一原图坐标。Game View 的宽高比模式关闭 Low Resolution Aspect Ratios；桌面 DPI 下预览倍率下限 1.25 不等于资源被额外放大生成细节。
 
 Unity 导入约定：
 

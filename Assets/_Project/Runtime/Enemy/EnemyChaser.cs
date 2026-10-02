@@ -1,5 +1,6 @@
 using UnityEngine;
 using Whisper.Core;
+using Whisper.Blessings;
 
 namespace Whisper.Enemy
 {
@@ -13,6 +14,8 @@ namespace Whisper.Enemy
 
         private Rigidbody2D _body;
         private Health _health;
+        private BlessingCombatRuntime _targetBlessings;
+        public Vector2 Facing { get; private set; } = Vector2.down;
         private Vector2 _knockback;
         private float _staggerUntil;
 
@@ -27,6 +30,7 @@ namespace Whisper.Enemy
         {
             _body = GetComponent<Rigidbody2D>();
             _health = GetComponent<Health>();
+            _targetBlessings=targetHealth!=null?targetHealth.GetComponent<BlessingCombatRuntime>():null;
         }
 
         private void FixedUpdate()
@@ -38,6 +42,7 @@ namespace Whisper.Enemy
             }
 
             var offset = (Vector2)(target.position - transform.position);
+            if(offset.sqrMagnitude>.01f) Facing=offset.normalized;
             if (Time.time < _staggerUntil)
             {
                 _body.linearVelocity = _knockback;
@@ -65,7 +70,8 @@ namespace Whisper.Enemy
 
         private bool CanPursue()
         {
-            return target != null && targetHealth != null && !_health.IsDead && !targetHealth.IsDead;
+            return target != null && targetHealth != null && !_health.IsDead && !targetHealth.IsDead &&
+                (_targetBlessings==null || !_targetBlessings.IsHidden);
         }
     }
 }

@@ -66,9 +66,13 @@ namespace Whisper.Levels
         private string _notice = "";
         private float _noticeUntil;
         private readonly bool[] _keyHeld = new bool[13];
-        private GUIStyle _hudTitleStyle, _hudValueStyle, _hudMutedStyle, _hintStyle, _cardDescriptionStyle;
+        private GUIStyle _hudTitleStyle, _hudValueStyle, _hudMutedStyle, _hintStyle, _cardDescriptionStyle, _noticeStyle;
         private Bounds _artBounds;
         private bool _coverArtwork;
+        private CourtyardPresentation _courtyard;
+        private FreeBlessingEffects _blessingEffects;
+        private BlessingCombatRuntime _blessingRuntime;
+        public BlessingCombatRuntime BlessingRuntime => _blessingRuntime;
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
         private bool _debugOpen;
         private string _debugSeedText = "20261005";
@@ -132,7 +136,15 @@ namespace Whisper.Levels
             _health.Died += OnPlayerDied;
         }
 
-        private void Start() { if (enabled) StartSeededRun(runSeed); }
+        private void Start()
+        {
+            if (!enabled) return;
+            _blessingRuntime=player.GetComponent<BlessingCombatRuntime>();
+            if(_blessingRuntime==null) _blessingRuntime=player.AddComponent<BlessingCombatRuntime>();
+            _blessingEffects = player.GetComponent<FreeBlessingEffects>();
+            if (_blessingEffects == null) _blessingEffects = player.AddComponent<FreeBlessingEffects>();
+            StartSeededRun(runSeed);
+        }
 
         public void StartSeededRun(int seed)
         {
@@ -141,6 +153,8 @@ namespace Whisper.Levels
             _blessings = new BlessingService(BlessingCatalog.LoadDefault(), _san);
             _blessings.OfferChanged += OnBlessingOfferChanged;
             _blessings.SelectionConfirmed += OnBlessingSelected;
+            _blessingRuntime?.Bind(_blessings,seed);
+            _blessingEffects?.Bind(_blessings);
             _graph = RoomGraphGenerator.Generate(seed);
             runSeed = seed;
             _cleared.Clear();
@@ -159,6 +173,8 @@ namespace Whisper.Levels
 
         private void UnbindBlessings()
         {
+            _blessingEffects?.Unbind();
+            _blessingRuntime?.Unbind();
             if (_blessings == null) return;
             _blessings.OfferChanged -= OnBlessingOfferChanged;
             _blessings.SelectionConfirmed -= OnBlessingSelected;
@@ -204,7 +220,10 @@ namespace Whisper.Levels
                 else if (numberPressed >= 0 && numberPressed < _choices.Length) Choose(numberPressed);
                 return;
             }
+            if(keyboard.zKey.wasPressedThisFrame) TryActivateBlessing("sun_break_mist");
+            if(keyboard.xKey.wasPressedThisFrame) TryActivateBlessing("maw_sacrifice");
             if (!interact) return;
+            if (_courtyard != null && _courtyard.TryInteract()) return;
             if (!RoomCleared && TryRewardInteraction()) return;
             if (RoomCleared && IsNearExit()) TryOpenRoomChoice();
         }
@@ -236,10 +255,17 @@ namespace Whisper.Levels
             _roomInstance = Instantiate(roomPrefabs[index]);
             _roomInstance.name = _room.name + " (playable)";
             BuildCollisions(collisionCsv[index] != null ? collisionCsv[index].text : null);
+            _courtyard = null;
+            if (templateId == "entrance")
+            {
+                _courtyard = _roomInstance.AddComponent<CourtyardPresentation>();
+                _courtyard.Initialize(this, player, _room.artScale);
+            }
             var entry = _room.markers?.player;
             if (entry?.screenFootPx == null) entry = _room.markers?.arrival;
             player.transform.position = ToWorld(entry?.screenFootPx ?? new[] { _room.canvasPx[0] / 2, _room.canvasPx[1] / 2 });
             player.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
+            _blessingRuntime?.BeginRoom(id,_roomInstance.transform);
             _coverArtwork = node.Kind == RoomKind.Entrance;
             roomCamera.rect = new Rect(0f, 0f, 1f, 1f);
             roomCamera.transform.position = new Vector3(0f, 0f, roomCamera.transform.position.z);
@@ -401,6 +427,7 @@ namespace Whisper.Levels
                 Action handler = () => OnEnemyDied(health);
                 _livingEnemies.Add(health, handler);
                 health.Died += handler;
+                _blessingRuntime?.RegisterEnemy(health);
                 if (boss) enemy.AddComponent<DrownedPortBoss>().Initialize(_health);
             }
             Say(boss ? "潮蚀主教苏醒了" : "第 " + _wave + " 波敌人来袭", 2.2f);
@@ -426,6 +453,7 @@ namespace Whisper.Levels
 
         private bool TryRewardInteraction()
         {
+            if (_room.id == "entrance" && _courtyard != null) return false;
             if (_room.id == "entrance" || (IsCombatRoom(_room.id) && ActiveEnemyCount == 0)) return OpenBlessingReward();
             Marker marker = _room.id switch
             {
@@ -470,7 +498,7 @@ namespace Whisper.Levels
             if (_exitTriggers.Count > 0)
             {
                 foreach (var trigger in _exitTriggers)
-                    if (trigger != null && trigger.OverlapPoint(player.transform.position)) return true;
+                    if (trigger != null && Vector2.Distance(trigger.ClosestPoint(player.transform.position), player.transform.position) <= .3f) return true;
                 return false;
             }
             if (_room.doors == null) return false;
@@ -487,7 +515,11 @@ namespace Whisper.Levels
             var eligible = _room.id == "entrance" || _room.id == "blessing" ||
                 (IsCombatRoom(_room.id) && ActiveEnemyCount == 0 && _wave >= (_room.id == "boss" ? 1 : 2));
             if (!eligible) return false;
-            _blessings.OpenOffer(_currentNodeId, _graph.GetNode(_currentNodeId).RewardSeed);
+            if (_blessings.OpenOffer(_currentNodeId, _graph.GetNode(_currentNodeId).RewardSeed) == null)
+            {
+                ClearRoom();
+                if (!_victory) Say("本轮赐福已全部获得，后门已开启", 3.5f);
+            }
             return true;
         }
 
@@ -496,6 +528,18 @@ namespace Whisper.Levels
             var offer = _blessings?.PendingOffer;
             return offer != null && index >= 0 && index < offer.Candidates.Count &&
                 _blessings.TryConfirm(offer.RewardId, offer.Candidates[index].Id);
+        }
+
+        public bool TryActivateBlessing(string id)
+        {
+            if(_blessingRuntime==null || ! _blessingRuntime.Has(id) || BlessingChoiceOpen || _choiceOpen) return false;
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            if(_debugOpen) return false;
+#endif
+            if(!_blessingRuntime.TryActivate(id))
+            { Say(id=="maw_sacrifice"?"献祭需要10 San，且每房最多3层":"破雾之光本房已使用",2f); return false; }
+            Say(id=="maw_sacrifice"?"献祭 · 本房 "+_blessingRuntime.SacrificeStacks+"/3 层":"破雾之光 · 本房显形，回复6 San",2.5f);
+            return true;
         }
 
         private void OnBlessingOfferChanged(BlessingOffer offer)
@@ -591,22 +635,24 @@ namespace Whisper.Levels
             _noticeUntil = Time.unscaledTime + seconds;
         }
 
+        public void ShowNotice(string message, float seconds = 3f) => Say(message, seconds);
+
         private void OnGUI()
         {
             if (_room == null || _health == null) return;
             if (_hudTitleStyle == null)
             {
-                _hudTitleStyle = new GUIStyle(GUI.skin.label) { fontSize = 18, fontStyle = FontStyle.Bold };
+                _hudTitleStyle = new GUIStyle(GUI.skin.label) { fontSize = 22, fontStyle = FontStyle.Bold };
                 _hudTitleStyle.normal.textColor = new Color(.94f, .79f, .49f);
-                _hudValueStyle = new GUIStyle(GUI.skin.label) { fontSize = 16 };
+                _hudValueStyle = new GUIStyle(GUI.skin.label) { fontSize = 20 };
                 _hudValueStyle.normal.textColor = new Color(.94f, .92f, .85f);
-                _hudMutedStyle = new GUIStyle(GUI.skin.label) { fontSize = 13 };
+                _hudMutedStyle = new GUIStyle(GUI.skin.label) { fontSize = 16 };
                 _hudMutedStyle.normal.textColor = new Color(.8f, .84f, .82f);
                 _hintStyle = new GUIStyle(_hudValueStyle) { alignment = TextAnchor.MiddleCenter };
                 _cardDescriptionStyle = new GUIStyle(_hudMutedStyle) { wordWrap = true };
+                _noticeStyle = new GUIStyle(_cardDescriptionStyle) { alignment = TextAnchor.MiddleCenter };
             }
-            var scale = Mathf.Max(.85f, Screen.height / 900f);
-            GUI.matrix = Matrix4x4.Scale(new Vector3(scale, scale, 1));
+            var scale = CrispHud.Begin();
             var viewWidth = Screen.width / scale;
             var viewHeight = Screen.height / scale;
             var safe = Screen.safeArea;
@@ -614,19 +660,21 @@ namespace Whisper.Levels
             var top = (Screen.height - safe.yMax) / scale + 16f;
             var right = (Screen.width - safe.xMax) / scale + 18f;
             var bottom = safe.yMin / scale + 16f;
-            var hudWidth = Mathf.Min(310f, viewWidth - left - right);
-            GUI.Box(new Rect(left, top, hudWidth, 89f), GUIContent.none);
-            GUI.Label(new Rect(left + 14f, top + 7f, hudWidth - 28f, 23f), "潮蚀教区 · " + _room.name, _hudTitleStyle);
-            GUI.Label(new Rect(left + 14f, top + 34f, hudWidth - 28f, 23f),
+            var hudWidth = Mathf.Min(340f, viewWidth - left - right);
+            CrispHud.Box(new Rect(left, top, hudWidth, 110f), GUIContent.none);
+            CrispHud.Label(new Rect(left + 14f, top + 7f, hudWidth - 28f, 23f), "潮蚀教区 · " + _room.name, _hudTitleStyle);
+            CrispHud.Label(new Rect(left + 14f, top + 34f, hudWidth - 28f, 23f),
                 "HP " + _health.Current + "/" + _health.Max + "    San " + _san.Current + "/" + _san.Maximum, _hudValueStyle);
-            GUI.Label(new Rect(left + 14f, top + 60f, hudWidth - 28f, 20f), RoomCleared ? "后门可交互" : IsCombatRoom(_room.id) ?
+            CrispHud.Bar(new Rect(left + 14f, top + 63f, (hudWidth - 36f) * .5f, 5f), _health.ExactCurrent / _health.Max, new Color(.7f, .32f, .28f));
+            CrispHud.Bar(new Rect(left + 22f + (hudWidth - 36f) * .5f, top + 63f, (hudWidth - 36f) * .5f, 5f), (float)_san.Current / _san.Maximum, new Color(.35f, .64f, .56f));
+            CrispHud.Label(new Rect(left + 14f, top + 78f, hudWidth - 28f, 24f), RoomCleared ? "后门已开启 · 靠近按 E" : IsCombatRoom(_room.id) ?
                 "第 " + _wave + " 波 · 敌人 " + ActiveEnemyCount : "调查房间内的地点", _hudMutedStyle);
 
             if (_health.IsDead || _victory)
             {
                 var title = _victory ? "潮蚀主教已被击败 · 通关" : "CA-01 倒下了";
-                GUI.Box(new Rect(viewWidth / 2f - 200, viewHeight / 2f - 55, 400, 110), title);
-                if (GUI.Button(new Rect(viewWidth / 2f - 85, viewHeight / 2f - 3, 170, 38), "R · 重新开始")) Restart();
+                CrispHud.Box(new Rect(viewWidth / 2f - 200, viewHeight / 2f - 55, 400, 110), title);
+                if (CrispHud.Button(new Rect(viewWidth / 2f - 85, viewHeight / 2f - 3, 170, 38), "R · 重新开始")) Restart();
             }
             else if (BlessingChoiceOpen)
             {
@@ -635,17 +683,17 @@ namespace Whisper.Levels
                 var h = 330f;
                 var x = viewWidth / 2f - w / 2f;
                 var y = viewHeight / 2f - h / 2f;
-                GUI.Box(new Rect(x, y, w, h), BlessingCatalog.GodName(offer.God) + " · 选择一项赐福");
+                CrispHud.Box(new Rect(x, y, w, h), BlessingCatalog.GodName(offer.God) + " · 选择一项赐福");
                 for (var i = 0; i < offer.Candidates.Count; i++)
                 {
                     var card = offer.Candidates[i];
                     var rarity = card.Rarity == BlessingRarity.Common ? "普通" : card.Rarity == BlessingRarity.Rare ? "稀有" : "传说";
-                    if (GUI.Button(new Rect(x + 20, y + 36 + 84 * i, w - 40, 36),
+                    if (CrispHud.Button(new Rect(x + 20, y + 36 + 84 * i, w - 40, 36),
                         (i + 1) + " · " + card.Name + " · " + rarity + " · 选择消耗 " + card.SelectionSanCost + " San"))
                         TryChooseBlessing(i);
-                    GUI.Label(new Rect(x + 24, y + 74 + 84 * i, w - 48, 38), card.Description, _cardDescriptionStyle);
+                    CrispHud.Label(new Rect(x + 24, y + 74 + 84 * i, w - 48, 38), card.Description, _cardDescriptionStyle);
                 }
-                if (GUI.Button(new Rect(x + 20, y + h - 32, w - 40, 24), "Esc · 暂不领取")) _blessings.CancelPending();
+                if (CrispHud.Button(new Rect(x + 20, y + h - 32, w - 40, 24), "Esc · 暂不领取")) _blessings.CancelPending();
             }
             else if (_choiceOpen)
             {
@@ -653,40 +701,74 @@ namespace Whisper.Levels
                 var h = 95f + _choices.Length * 48f;
                 var x = viewWidth / 2f - w / 2f;
                 var y = viewHeight / 2f - h / 2f;
-                GUI.Box(new Rect(x, y, w, h), "选择下一间房 · Esc 返回");
+                CrispHud.Box(new Rect(x, y, w, h), "选择下一间房 · Esc 返回");
                 for (var i = 0; i < _choices.Length; i++)
-                    if (GUI.Button(new Rect(x + 26, y + 44 + 48 * i, w - 52, 38), (i + 1) + " · " + RoomName(_choices[i]))) Choose(i);
+                    if (CrispHud.Button(new Rect(x + 26, y + 44 + 48 * i, w - 52, 38), (i + 1) + " · " + RoomName(_choices[i]))) Choose(i);
             }
             else
             {
-                var controlsWidth = Mathf.Min(460f, viewWidth - left - right);
+                var controlsWidth = Mathf.Min(520f, viewWidth - left - right);
                 var controlsY = viewHeight - bottom - 33f;
-                GUI.Box(new Rect(left, controlsY, controlsWidth, 33f), GUIContent.none);
-                GUI.Label(new Rect(left + 11f, controlsY + 6f, controlsWidth - 22f, 22f),
+                CrispHud.Box(new Rect(left, controlsY, controlsWidth, 33f), GUIContent.none);
+                CrispHud.Label(new Rect(left + 11f, controlsY + 6f, controlsWidth - 22f, 22f),
                     "WASD 移动  ·  左键/J 攻击  ·  Space 冲刺  ·  Q 技能", _hudMutedStyle);
                 var hint = RoomCleared ? IsNearExit() ? "E · 选择下一间房" : "前往上方后门" :
-                    _room.id == "entrance" || (IsCombatRoom(_room.id) && ActiveEnemyCount == 0) ? "E · 领取赐福" :
+                    _room.id == "entrance" ? "靠近中央祭印 · E 调查" :
+                    (IsCombatRoom(_room.id) && ActiveEnemyCount == 0) ? "E · 领取赐福" :
                     IsCombatRoom(_room.id) ? "击败所有敌人" : "靠近发光地点并按 E";
-                var hintWidth = Mathf.Min(290f, viewWidth - left - right);
+                if (_courtyard != null && !string.IsNullOrEmpty(_courtyard.InteractionHint)) hint = _courtyard.InteractionHint;
+                var hintWidth = Mathf.Min(340f, viewWidth - left - right);
                 var hintX = viewWidth / 2f - hintWidth / 2f;
                 var hintY = viewHeight - bottom - 48f;
                 if (hintX < left + controlsWidth + 12f) hintY = controlsY - 54f;
-                GUI.Box(new Rect(hintX, hintY, hintWidth, 42f), GUIContent.none);
-                GUI.Label(new Rect(hintX + 8f, hintY + 6f, hintWidth - 16f, 30f), hint, _hintStyle);
+                CrispHud.Box(new Rect(hintX, hintY, hintWidth, 42f), GUIContent.none);
+                CrispHud.Label(new Rect(hintX + 8f, hintY + 6f, hintWidth - 16f, 30f), hint, _hintStyle);
             }
             if (Time.unscaledTime < _noticeUntil)
-                GUI.Label(new Rect(viewWidth / 2f - 210f, top + 14f, 420f, 30f), _notice, _hintStyle);
+            {
+                var noticeWidth = Mathf.Min(660f, viewWidth - left - right);
+                var noticeY=top+(_blessings.Owned.Count>0?266f:146f);
+                CrispHud.Box(new Rect((viewWidth - noticeWidth) * .5f, noticeY, noticeWidth, 66f), GUIContent.none);
+                CrispHud.Label(new Rect((viewWidth - noticeWidth) * .5f + 12f, noticeY+7f, noticeWidth - 24f, 52f), _notice, _noticeStyle);
+            }
             if (_blessings.Owned.Count > 0)
             {
-                var held = "已持有：";
+                var held = "赐福 " + _blessings.Owned.Count + " 项 · ";
                 for (var i = 0; i < _blessings.HeldGods.Count; i++)
                     held += (i == 0 ? "" : " / ") + BlessingCatalog.GodName(_blessings.HeldGods[i]);
-                GUI.Label(new Rect(left + 14f, top + 94f, 430f, 22f), held, _hudMutedStyle);
+                CrispHud.Label(new Rect(left + 14f, top + 115f, Mathf.Min(430f, viewWidth - left - right), 24f), held, _hudMutedStyle);
+                DrawBlessingActions(left,top+141f,Mathf.Min(360f,viewWidth-left-right));
             }
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             if (_debugOpen) DrawDebugPanel(viewWidth, top, right);
 #endif
-            GUI.matrix = Matrix4x4.identity;
+            CrispHud.End();
+        }
+
+        private void DrawBlessingActions(float left,float y,float width)
+        {
+            if(_blessingRuntime==null) return;
+            var status="";
+            if(_blessingRuntime.Shield>0) status="护盾 "+_blessingRuntime.Shield.ToString("0.#");
+            if(_blessingRuntime.IsHidden) status+=" · 潜行";
+            if(_blessingRuntime.DashDefenseActive) status+=" · 闪避减伤";
+            if(_blessingRuntime.NextCriticalReady) status+=" · 下击必暴击";
+            if(status.Length>0)
+            { CrispHud.Label(new Rect(left+14,y,width-28,38),status.Trim(' ','·'),_cardDescriptionStyle); y+=39; }
+            if(_blessingRuntime.Has("sun_break_mist"))
+            {
+                var enabled=GUI.enabled;
+                GUI.enabled=enabled && !BlessingChoiceOpen && !_choiceOpen && _controller.ControlsEnabled && !_blessingRuntime.RoomRevealed;
+                bool pressed=CrispHud.Button(new Rect(left,y,width,29),_blessingRuntime.RoomRevealed?"Z · 破雾之光 · 本房已用":"Z · 破雾之光 · 显形并回复6 San");
+                GUI.enabled=enabled; if(pressed) TryActivateBlessing("sun_break_mist"); y+=34;
+            }
+            if(_blessingRuntime.Has("maw_sacrifice"))
+            {
+                var enabled=GUI.enabled;
+                GUI.enabled=enabled && !BlessingChoiceOpen && !_choiceOpen && _controller.ControlsEnabled && _san.Current>=10 && _blessingRuntime.SacrificeStacks<3;
+                bool pressed=CrispHud.Button(new Rect(left,y,width,29),"X · 献祭 · 10 San · 本房 "+_blessingRuntime.SacrificeStacks+"/3 层");
+                GUI.enabled=enabled; if(pressed) TryActivateBlessing("maw_sacrifice");
+            }
         }
 
         private string RoomName(string id)
@@ -719,14 +801,17 @@ namespace Whisper.Levels
         private void DrawDebugPanel(float viewWidth, float top, float right)
         {
             var x = viewWidth - right - 280f;
-            GUI.Box(new Rect(x, top, 280f, 240f), "联调工具 · F8关闭");
-            GUI.Label(new Rect(x + 12, top + 28, 256, 22), "地图 seed（同值可复现）");
-            _debugSeedText = GUI.TextField(new Rect(x + 12, top + 54, 160, 26), _debugSeedText);
-            if (GUI.Button(new Rect(x + 180, top + 54, 86, 26), "重开") && int.TryParse(_debugSeedText, out var seed)) StartSeededRun(seed);
-            if (GUI.Button(new Rect(x + 12, top + 90, 254, 28), "第三房结算 · San=39")) DebugPrepareBossBoundary(39);
-            if (GUI.Button(new Rect(x + 12, top + 126, 254, 28), "第三房结算 · San=40")) DebugPrepareBossBoundary(40);
-            if (GUI.Button(new Rect(x + 12, top + 162, 254, 28), "击败当前遭遇（测试用）")) DebugDefeatEncounter();
-            GUI.Label(new Rect(x + 12, top + 202, 254, 22), "节点：" + _currentNodeId + " / 已清 " + ClearedNormalRooms);
+            CrispHud.Box(new Rect(x, top, 280f, 280f), "联调工具 · F8关闭");
+            CrispHud.Label(new Rect(x + 12, top + 28, 256, 22), "地图 seed（同值可复现）");
+            _debugSeedText = CrispHud.TextField(new Rect(x + 12, top + 54, 160, 26), _debugSeedText);
+            if (CrispHud.Button(new Rect(x + 180, top + 54, 86, 26), "重开") && int.TryParse(_debugSeedText, out var seed)) StartSeededRun(seed);
+            if (CrispHud.Button(new Rect(x + 12, top + 90, 254, 28), "第三房结算 · San=39")) DebugPrepareBossBoundary(39);
+            if (CrispHud.Button(new Rect(x + 12, top + 126, 254, 28), "第三房结算 · San=40")) DebugPrepareBossBoundary(40);
+            if (CrispHud.Button(new Rect(x + 12, top + 162, 254, 28), "击败当前遭遇（测试用）")) DebugDefeatEncounter();
+            if (CrispHud.Button(new Rect(x + 12, top + 198, 78, 28), "燧日演示")) _blessingEffects?.PreviewGod(BlessingGod.KindledSun);
+            if (CrispHud.Button(new Rect(x + 100, top + 198, 78, 28), "缄夜演示")) _blessingEffects?.PreviewGod(BlessingGod.MutedNight);
+            if (CrispHud.Button(new Rect(x + 188, top + 198, 78, 28), "噬渊演示")) _blessingEffects?.PreviewGod(BlessingGod.DevouringMaw);
+            CrispHud.Label(new Rect(x + 12, top + 242, 254, 22), "节点：" + _currentNodeId + " / 已清 " + ClearedNormalRooms);
         }
 #endif
     }

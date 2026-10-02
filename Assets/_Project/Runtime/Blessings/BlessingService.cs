@@ -29,7 +29,7 @@ namespace Whisper.Blessings
         { RewardId = rewardId; Definition = definition; }
     }
 
-    /// <summary>One immutable offer per room reward. Acquisition and activation are separate transactions.</summary>
+    /// <summary>One offer per room reward. Each blessing can be acquired once per run.</summary>
     public sealed class BlessingService
     {
         private readonly List<BlessingDefinition> _catalog;
@@ -77,6 +77,17 @@ namespace Whisper.Blessings
             if (_offers.TryGetValue(rewardId, out var offer))
             {
                 if (offer.Seed != seed) throw new ArgumentException("A room reward cannot change seed.", nameof(seed));
+                // A canceled offer can outlive another acquisition through the service API.
+                // Keep its unowned choices without rerolling the surviving cards.
+                var remaining = new List<BlessingDefinition>();
+                foreach (var card in offer.Candidates)
+                    if (SelectionCount(card.Id) == 0) remaining.Add(card);
+                if (remaining.Count != offer.Candidates.Count)
+                {
+                    offer = remaining.Count == 0 ? null : new BlessingOffer(rewardId, seed, offer.God,
+                        offer.SanAtOpen, offer.MaximumSanAtOpen, remaining);
+                    if (offer != null) _offers[rewardId] = offer;
+                }
             }
             if (offer == null)
             {
@@ -86,19 +97,22 @@ namespace Whisper.Blessings
                 var godTotal = 0;
                 for (var i = 0; i < gods.Length; i++)
                 {
-                    godWeights[i] = _heldGods.Contains(gods[i]) ? 3 : 2; // Held god weight x1.5, once per god.
+                    godWeights[i] = _catalog.Exists(entry => entry.God == gods[i] && SelectionCount(entry.Id) == 0)
+                        ? (_heldGods.Contains(gods[i]) ? 3 : 2) : 0; // Held god weight x1.5, once per god.
                     godTotal += godWeights[i];
                 }
+                // No duplicate filler cards and no modal that prevents leaving an exhausted room.
+                if (godTotal == 0) return null;
                 var godRoll = random.Next(godTotal);
                 var godIndex = 0;
                 for (; godIndex < gods.Length - 1 && godRoll >= godWeights[godIndex]; godIndex++)
                     godRoll -= godWeights[godIndex];
                 var god = gods[godIndex];
-                var pool = _catalog.FindAll(entry => entry.God == god);
+                var pool = _catalog.FindAll(entry => entry.God == god && SelectionCount(entry.Id) == 0);
                 var candidates = new List<BlessingDefinition>();
                 var ratio = (double)_san.Current / _san.Maximum;
                 var weights = ratio >= .7 ? new[] { 57, 30, 13 } : ratio < .3 ? new[] { 55, 30, 15 } : new[] { 60, 30, 10 };
-                for (var pick = 0; pick < 3; pick++)
+                for (var pick = 0; pick < 3 && pool.Count > 0; pick++)
                 {
                     var total = 0;
                     for (var rarity = 0; rarity < weights.Length; rarity++)
@@ -134,7 +148,8 @@ namespace Whisper.Blessings
 
         public bool TryConfirm(string rewardId, string blessingId)
         {
-            if (_processing || PendingOffer == null || PendingOffer.RewardId != rewardId || IsClaimed(rewardId)) return false;
+            if (_processing || PendingOffer == null || PendingOffer.RewardId != rewardId || IsClaimed(rewardId) ||
+                SelectionCount(blessingId) != 0) return false;
             BlessingDefinition selected = null;
             foreach (var candidate in PendingOffer.Candidates)
                 if (candidate.Id == blessingId) { selected = candidate; break; }
@@ -145,8 +160,8 @@ namespace Whisper.Blessings
                 PendingOffer = null;
                 _claimed.Add(rewardId);
                 if (!_heldGods.Contains(selected.God)) _heldGods.Add(selected.God);
-                if (!_selectionCounts.ContainsKey(selected.Id)) _owned.Add(selected);
-                _selectionCounts[selected.Id] = SelectionCount(selected.Id) + 1;
+                _owned.Add(selected);
+                _selectionCounts[selected.Id] = 1;
                 _transactions.BlessingSelected(selected.SelectionSanCost);
                 OfferChanged?.Invoke(null);
                 SelectionConfirmed?.Invoke(new BlessingSelection(rewardId, selected));
@@ -159,7 +174,7 @@ namespace Whisper.Blessings
         {
             if (_processing || activateEffect == null || SelectionCount(blessingId) == 0) return false;
             var definition = _owned.Find(entry => entry.Id == blessingId);
-            if (definition == null || !definition.IsActive) return false;
+            if (definition == null || !definition.IsActive || _san.Current < definition.ActiveSanCost) return false;
             _processing = true;
             try
             {

@@ -8,4 +8,8 @@ Unity实际依赖仍为 `Vendor/com.zh1zh1.csharpconsole/`，由 `Packages/manif
 
 项目材料分类见 [目录与归档规范](../docs/目录与归档规范.md)。
 
+`python tools/polish_courtyard_art.py`（依赖 Pillow）从保留的庭院原图生成锐化底图、前景遮挡切片、水波、灯焰、光池、交互标记与增强特效。输出位于 `Assets/_Project/Resources/Courtyard/`；随后在 Unity 执行 `Whisper > Levels > Import Courtyard Polish`。脚本不下载字体；已随工程交付的 Noto Sans CJK SC 与 OFL 位于 `Resources/UI`。
+
+`python tools/prepare_free_visuals.py`（Pillow、numpy）从 `Vendor/FreeVisuals` 两份 CC0 原件生成原 CA-01 撬棍动作、战斗特效与 18 条赐福表现映射。其中 `retarget_ca01_motion.py` 测量免费动作并变换原主角部件，输出三方向 30 clips / 339 帧，不覆盖原 ASE 或部件源图。随后执行 `Whisper > Art > Import CC0 Visual Library`，生成原 Animator 的动作覆盖资源。见[来源与许可](../Vendor/FreeVisuals/README.md)及[接入说明](../docs/development/免费角色与赐福特效.md)。
+
 `python tools/check_project_layout.py` 检查工作区；提交前暂存后用 `--tracked-only` 检查实际进入仓库的文件。检查包括材料目录、相对链接、Unity资产与meta配对、开发文档署名、现行规则入口，以及旧企划原件SHA-256。GitHub的 `Project layout and document authority` 工作流在push和PR时运行同样检查；归档原件由.gitattributes禁用文本换行转换，避免不同系统误改字节。
