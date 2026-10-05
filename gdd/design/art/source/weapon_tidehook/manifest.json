@@ -1,0 +1,115 @@
+{
+  "weapon": "brass_mechanical_tide_hook",
+  "source": "generated/weapon_sheet.png",
+  "alphaCleanup": "LibreSprite native alpha >=180; resulting alpha 0/255",
+  "views": {
+    "folded_f": {
+      "nativeBBox": [
+        325,
+        12,
+        410,
+        501
+      ],
+      "canvas": [
+        64,
+        96
+      ],
+      "shaftX": 32,
+      "grip": [
+        32,
+        64
+      ],
+      "height": 80
+    },
+    "folded_b": {
+      "nativeBBox": [
+        230,
+        12,
+        314,
+        501
+      ],
+      "canvas": [
+        64,
+        96
+      ],
+      "shaftX": 32,
+      "grip": [
+        32,
+        64
+      ],
+      "height": 80
+    },
+    "folded_s": {
+      "nativeBBox": [
+        120,
+        12,
+        168,
+        501
+      ],
+      "canvas": [
+        64,
+        96
+      ],
+      "shaftX": 32,
+      "grip": [
+        32,
+        64
+      ],
+      "height": 80
+    },
+    "deployed_f": {
+      "nativeBBox": [
+        285,
+        4,
+        414,
+        497
+      ],
+      "canvas": [
+        64,
+        96
+      ],
+      "shaftX": 32,
+      "grip": [
+        32,
+        64
+      ],
+      "height": 80
+    },
+    "deployed_b": {
+      "nativeBBox": [
+        223,
+        6,
+        354,
+        497
+      ],
+      "canvas": [
+        64,
+        96
+      ],
+      "shaftX": 32,
+      "grip": [
+        32,
+        64
+      ],
+      "height": 80
+    },
+    "deployed_s": {
+      "nativeBBox": [
+        102,
+        4,
+        174,
+        498
+      ],
+      "canvas": [
+        64,
+        96
+      ],
+      "shaftX": 32,
+      "grip": [
+        32,
+        64
+      ],
+      "height": 80
+    }
+  }
+}

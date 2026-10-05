@@ -82,13 +82,24 @@ namespace Whisper.Editor
             var root = new GameObject("Drowned Port - " + id);
             if (id == "entrance")
             {
-                var child = new GameObject("ground");
-                child.transform.SetParent(root.transform, false);
-                child.transform.localScale = new Vector3(data.artScale, data.artScale, 1f);
-                var renderer = child.AddComponent<SpriteRenderer>();
-                renderer.sprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Project/Resources/Courtyard/ground.png")
-                    ?? LoadSprite(ArtRoot + "/rooms/entrance_harbor.png");
-                renderer.sortingOrder = Orders[0];
+                if (EntranceTilemapBuilder.HasArtwork)
+                {
+                    EntranceTilemapBuilder.PopulateRoom(root);
+                }
+                else
+                {
+                    var child = new GameObject("ground");
+                    child.transform.SetParent(root.transform, false);
+                    child.transform.localScale = new Vector3(data.artScale, data.artScale, 1f);
+                    var renderer = child.AddComponent<SpriteRenderer>();
+                    renderer.sprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Project/Resources/Courtyard/ground.png")
+                        ?? LoadSprite(ArtRoot + "/rooms/entrance_harbor.png");
+                    renderer.sortingOrder = Orders[0];
+                }
+            }
+            else if (id == "combat" && CombatTilemapBuilder.HasArtwork)
+            {
+                CombatTilemapBuilder.PopulateRoom(root);
             }
             else
             {

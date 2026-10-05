@@ -1,5 +1,9 @@
 # CA-01 高精度角色包
 
+> 开发记录署名：Shen Hanyang
+
+2026-10-05 当前运行时使用潮钩杖：`ca01_tidehook_f.ase`、`ca01_tidehook_b.ase`、`ca01_tidehook_s.ase` 各113帧、8图层、10标签，合计339帧。透明重新依据原参考剪影抠出，原精度288/312/291×458的透明源图在 `alpha_repair_2026-10-05/`；旧稿已归档。当前动作编辑后运行 `../../tools/export_tidehook_from_ase.py`，Unity执行 `Whisper > Art > Import Tide Hook Character Motion`。下述192帧手杖包保留为修复透明后的历史源包，不是当前武器。
+
 这是按所选 CA-01 三视图制作的 **3 方向 / 10 动作 / 192 帧**角色包，不含 32×32 版。
 
 - 在 LibreSprite 打开 `chr_hushed_f.ase`（正面）、`chr_hushed_b.ase`（背面）、`chr_hushed_s.ase`（右侧）。每份 8 层、64 帧、10 个动作标签。

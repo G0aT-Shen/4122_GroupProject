@@ -1,0 +1,66 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"result\":{\"count\":2,\"tilemaps\":[{\"gameObjectRef\":{\"instanceID\":\"1099511664631\",\"path\":\"Drowned Port - entrance/EntranceRoomGrid/material_edits\",\"name\":\"material_edits\"},\"tilemapRef\":{\"instanceID\":\"1099511664633\",\"index\":1,\"typeName\":\"Tilemap\"},\"name\":\"material_edits\",\"tileCount\":0,\"boundsMin\":{\"x\":0,\"y\":0,\"z\":0},\"boundsMax\":{\"x\":0,\"y\":0,\"z\":1},\"orientation\":\"XY\"},{\"gameObjectRef\":{\"instanceID\":\"3298534919374\",\"path\":\"Drowned Port - entrance/EntranceRoomGrid/ground\",\"name\":\"ground\"},\"tilemapRef\":{\"instanceID\":\"1099511663824\",\"index\":1,\"typeName\":\"Tilemap\"},\"name\":\"ground\",\"tileCount\":770,\"boundsMin\":{\"x\":0,\"y\":0,\"z\":0},\"boundsMax\":{\"x\":35,\"y\":22,\"z\":1},\"orientation\":\"XY\"}]}}"
+    }
+  ],
+  "structuredContent": {
+    "result": {
+      "count": 2,
+      "tilemaps": [
+        {
+          "gameObjectRef": {
+            "instanceID": "1099511664631",
+            "path": "Drowned Port - entrance/EntranceRoomGrid/material_edits",
+            "name": "material_edits"
+          },
+          "tilemapRef": {
+            "instanceID": "1099511664633",
+            "index": 1,
+            "typeName": "Tilemap"
+          },
+          "name": "material_edits",
+          "tileCount": 0,
+          "boundsMin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "boundsMax": {
+            "x": 0,
+            "y": 0,
+            "z": 1
+          },
+          "orientation": "XY"
+        },
+        {
+          "gameObjectRef": {
+            "instanceID": "3298534919374",
+            "path": "Drowned Port - entrance/EntranceRoomGrid/ground",
+            "name": "ground"
+          },
+          "tilemapRef": {
+            "instanceID": "1099511663824",
+            "index": 1,
+            "typeName": "Tilemap"
+          },
+          "name": "ground",
+          "tileCount": 770,
+          "boundsMin": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "boundsMax": {
+            "x": 35,
+            "y": 22,
+            "z": 1
+          },
+          "orientation": "XY"
+        }
+      ]
+    }
+  },
+  "isError": false
+}

@@ -16,7 +16,7 @@
             <ui:Label name="roomStatus" text="ROOM 1   WAVE 1/2" class="hud-hint" picking-mode="Ignore" />
             <ui:Label name="rewardStatus" text="ROOMS CLEARED 0   REWARDS CLAIMED 0" class="hud-hint" picking-mode="Ignore" />
             <ui:Label text="MOVE  WASD / Arrows     AIM  Mouse / Right Stick" class="hud-hint" picking-mode="Ignore" />
-            <ui:Label text="COMBO  J / Left Click / RB     DODGE  Space / A     BREAKER  Q / LB" class="hud-hint" picking-mode="Ignore" />
+            <ui:Label text="COMBO  J / Left Click / RB     DODGE  Space / A     HOLD Q / LB  Tide Anchor" class="hud-hint" picking-mode="Ignore" />
             <ui:Label name="combatStatus" text="COMBO  READY     DODGE  READY     BREAKER  READY" class="hud-hint combat-status" picking-mode="Ignore" />
             <ui:Toggle name="reducedMotion" label="Reduce combat motion (no shake / afterimages)" class="combat-motion" />
         </ui:VisualElement>

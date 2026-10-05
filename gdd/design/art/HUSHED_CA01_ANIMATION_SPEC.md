@@ -4,6 +4,8 @@
 
 ## 视觉与来源
 
+2026-10-05 用户确认改用**黄铜机械潮钩杖**。当前运行时三段为横扫 / 回钩 / 展钩重砸，Q 增加蓄力。已通过 LibreSprite MCP 依据原画对应剪影重抠，恢复帽檐和衣料透明孔；保留原始高精度三视透明源图，游戏尺寸、PPU、脚底锚点保持不变。当前30 clips / 339帧八图层时间轴为 `source/chr_hushed_ca01/ca01_tidehook_{f,b,s}.ase`，武器原稿、提示词与六个状态方向图另存。见[武器规格](WEAPON_TIDEHOOK_SPEC.md)与[完整流程](../gdd/09_潮钩杖战斗流程.md)。下方2026-10-03撬棍及2026-09-27手杖说明为历史源包。
+
 2026-10-03 用户指定主角使用撬棍。当前运行时保留原 CA-01 外观，使用三方向 30 clips / 339 帧的撬棍动作覆盖；原分层 ASE、部件 PNG 及下述 192 帧源包保留。免费 CC0 Hormelz 动作仅作为运动测量参考，武器持握及挥击 / 反挥 / 重砸按撬棍重新制作。画布、脚底锚点、PPU 和原状态名不变，详见[当前适配记录](../../../docs/development/免费角色与赐福特效.md)。下面的手杖和原帧数描述记录 2026-09-27 源包，不代表当前运行时武器。
 
 - 造型以 `concepts/pixel_art_character_sprite_she_2026-09-26T12-28-54.png` 为基准：破宽檐帽、青灰高领/围巾、分段黄铜左臂、破损长衣、手杖、黄铜靴尖。
@@ -56,6 +58,8 @@ GIF 为便于审阅会循环并停留末帧；不据 GIF 循环次数决定 Unit
 - 本期采用 SpriteRenderer 逐帧动画，不需要 2D 骨骼/PSB 导入器。工程的 Unity Pipeline 仅用于编辑器验证，运行时不依赖该工具。
 
 ## 修改与重建
+
+当前潮钩杖：编辑 `ca01_tidehook_{f,b,s}.ase`，运行 `tools/export_tidehook_from_ase.py` 导出当前运行图集，再执行 `Whisper > Art > Import Tide Hook Character Motion`。`--verify-only` 可验证原生回导不覆盖图集。下面步骤对应旧手杖192帧包。
 
 1. 直接修改 `source/chr_hushed_ca01/chr_hushed_f.ase`、`chr_hushed_b.ase`、`chr_hushed_s.ase`。标签与帧顺序保持不变。
 2. 用 `tools/export_ca01_from_ase.py` 从编辑后的 ASE 导出图集、单帧与 GIF，防止源文件与 Unity PNG 不一致。

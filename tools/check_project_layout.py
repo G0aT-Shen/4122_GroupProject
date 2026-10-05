@@ -20,7 +20,7 @@ AUTHORITIES = {
     'gdd/production/Demo必做清单.md': ['M-07', '18条', '先神明后同神三选一'],
     'gdd/design/art/像素美术与UI风格圣经.md': [],
     'docs/current-baseline.md': ['6000.6.2f1', '种子房图首片'],
-    'docs/handoffs/DEVELOPMENT.md': ['2026-10-01'],
+    'docs/handoffs/DEVELOPMENT.md': ['2026-10-05'],
     'docs/handoffs/2026-10-05至2026-10-11-协作交接清单.md': [],
     'docs/development/房图与赐福接口.md': ['三位神明', '1.5'],
     'docs/decisions/ADR-0015-blessing-reward-selection.md': [],

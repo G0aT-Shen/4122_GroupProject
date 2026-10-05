@@ -1,0 +1,67 @@
+{
+  "checkedDate": "2026-10-04",
+  "timezone": "Asia/Shanghai",
+  "serverName": "gamedev-mcp-server",
+  "serverVersion": "9.2.9.0",
+  "endpoint": "http://127.0.0.1:24971/mcp",
+  "toolCount": 187,
+  "scene": {
+    "name": "Playable",
+    "path": "Assets/_Project/Scenes/DrownedPortL01_25D/Playable.unity",
+    "loaded": true,
+    "dirty": false,
+    "buildIndex": 0,
+    "rootCount": 4
+  },
+  "editorState": {
+    "playing": false,
+    "paused": false,
+    "compiling": false,
+    "updating": false
+  },
+  "consoleCache": {
+    "logCount": 31,
+    "errorExceptionAssertCount": 0,
+    "limitation": "MCP log cache only; does not override test failure"
+  },
+  "cli": {
+    "service": "OK",
+    "port": 14501,
+    "packageVersion": "2.4.0",
+    "protocol": "v1"
+  },
+  "blessings": {
+    "total": 18,
+    "uniqueIds": 18,
+    "KindledSun": 6,
+    "MutedNight": 6,
+    "DevouringMaw": 6
+  },
+  "missingWeeklyDeliverables": [
+    "docs/evidence/current/week3-map-manual.md",
+    "docs/evidence/current/week3-blessing-data-review.md",
+    "docs/evidence/current/week3-integration-review.md",
+    "gdd/design/art/source/entrance_ppu48_sample"
+  ],
+  "trackedLayoutCheck": {
+    "ok": true,
+    "files": 1452,
+    "links": 164,
+    "archives": 2
+  },
+  "workingTreeLayoutCheck": {
+    "ok": false,
+    "files": 1471,
+    "errorCount": 10,
+    "reason": "Untracked tmp/pdfs paths violate layout rules"
+  },
+  "initialGitDiffCheck": {
+    "ok": false,
+    "trailingWhitespaceLines": [
+      186,
+      251,
+      329,
+      330
+    ]
+  }
+}

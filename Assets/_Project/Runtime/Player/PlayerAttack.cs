@@ -15,6 +15,7 @@ namespace Whisper.Player
         public event Action Attacked;
         public event Action AttackEnded;
         public event Action ActiveWindowOpened;
+        public event Action ChargeStarted;
         public event Action<Health, Vector2, int> HitConfirmed;
         public event Action<Health, Vector2, float> DamageConfirmed;
         [SerializeField] private CombatProfile profile;
@@ -31,19 +32,24 @@ namespace Whisper.Player
         private float _elapsed, _bufferUntil = -1, _finishedAt = -100, _skillReadyAt, _pauseUntil;
         private bool _controlsEnabled = true, _activeOpened;
         private int _lastStep = -1;
+        private float _chargeElapsed;
+        private CombatMove _chargedMove;
 
         public CombatProfile Profile => profile != null ? profile : _runtimeProfile;
         public bool IsAttacking { get; private set; }
         public bool IsSkill { get; private set; }
+        public bool IsCharging { get; private set; }
+        public float ChargeProgress => IsCharging ? Mathf.Clamp01(_chargeElapsed / Mathf.Max(.1f, Profile.chargeDuration)) : ReleasedCharge;
+        public float ReleasedCharge { get; private set; }
         public int ComboIndex { get; private set; }
-        public CombatMove CurrentMove => IsSkill ? Profile.skill : Profile.combo[ComboIndex];
+        public CombatMove CurrentMove => IsSkill ? _chargedMove ?? Profile.skill : Profile.combo[ComboIndex];
         public Vector2 AttackDirection { get; private set; } = Vector2.right;
         public Vector2 LastAttackCenter { get; private set; }
         public float SkillCooldownRemaining => Mathf.Max(0, _skillReadyAt - Time.time);
-        public bool CanDashCancel => !IsAttacking || _elapsed >= CurrentMove.windup + CurrentMove.active;
-        public string Phase => !IsAttacking ? "READY" : _elapsed < CurrentMove.windup ? "WINDUP" :
+        public bool CanDashCancel => !IsAttacking || IsCharging || _elapsed >= CurrentMove.windup + CurrentMove.active;
+        public string Phase => !IsAttacking ? "READY" : IsCharging ? "CHARGE" : _elapsed < CurrentMove.windup ? "WINDUP" :
             _elapsed < CurrentMove.windup + CurrentMove.active ? "STRIKE" : "RECOVERY";
-        public float MovementMultiplier => IsAttacking ? Profile.attackMoveMultiplier : 1f;
+        public float MovementMultiplier => IsCharging ? Profile.chargeMoveMultiplier : IsAttacking ? Profile.attackMoveMultiplier : 1f;
 
         private void Awake()
         {
@@ -64,8 +70,14 @@ namespace Whisper.Player
         private void Update()
         {
             if (!CanAct()) { if (IsAttacking) CancelAttack(); return; }
-            if (_input.SkillPressed) TrySkill();
+            if (_input.SkillPressed) BeginSkillCharge();
             else if (_input.AttackPressed) TryAttack(Time.time);
+            if (IsCharging)
+            {
+                _chargeElapsed += Time.deltaTime;
+                if (_input.SkillReleased || _chargeElapsed >= Profile.chargeDuration) ReleaseSkillCharge();
+                return;
+            }
             if (!IsAttacking || Time.unscaledTime < _pauseUntil) return;
             var move = CurrentMove;
             var previous = _elapsed;
@@ -110,20 +122,60 @@ namespace Whisper.Player
         public bool TrySkill()
         {
             if (!CanAct() || IsAttacking || SkillCooldownRemaining > 0) return false;
-            _skillReadyAt = Time.time + Profile.skillCooldown;
-            StartAttack(2, true);
+            StartSkill(0, false);
             return true;
         }
 
-        private void StartAttack(int step, bool skill)
+        public bool BeginSkillCharge()
+        {
+            if (!CanAct() || IsAttacking || SkillCooldownRemaining > 0) return false;
+            IsAttacking = true; IsSkill = true; IsCharging = true; ComboIndex = 2;
+            _chargedMove = null; _chargeElapsed = 0; ReleasedCharge = 0;
+            _bufferUntil = -1; _hitTargets.Clear();
+            LockDirection();
+            ChargeStarted?.Invoke();
+            return true;
+        }
+
+        public bool ReleaseSkillCharge()
+        {
+            if (!IsCharging) return false;
+            if (!CanAct()) { CancelAttack(); return false; }
+            StartSkill(ChargeProgress, true);
+            return true;
+        }
+
+        private void StartSkill(float charge, bool keepDirection)
+        {
+            ReleasedCharge = Mathf.Clamp01(charge);
+            var baseMove = Profile.skill;
+            _chargedMove = new CombatMove {
+                label=baseMove.label, damage=Mathf.RoundToInt(Mathf.Lerp(baseMove.damage, Profile.chargedSkillDamage, ReleasedCharge)),
+                windup=baseMove.windup, active=baseMove.active, recovery=baseMove.recovery,
+                reach=baseMove.reach, radius=baseMove.radius*Mathf.Lerp(1,Profile.chargedRadiusMultiplier,ReleasedCharge),
+                knockback=baseMove.knockback*Mathf.Lerp(1,1.2f,ReleasedCharge), stagger=baseMove.stagger,
+                shape=baseMove.shape, arcDegrees=baseMove.arcDegrees, pull=baseMove.pull
+            };
+            IsCharging = false;
+            _skillReadyAt = Time.time + Profile.skillCooldown;
+            StartAttack(2, true, keepDirection);
+        }
+
+        private void StartAttack(int step, bool skill, bool keepDirection = false)
         {
             ComboIndex = step; IsSkill = skill; IsAttacking = true;
             _elapsed = 0; _activeOpened = false; _bufferUntil = -1; _hitTargets.Clear();
+            if (!skill) { ReleasedCharge = 0; _chargedMove = null; }
+            if (!keepDirection) LockDirection();
+            _blessings?.BeginAttack();
+            Attacked?.Invoke();
+        }
+
+        private void LockDirection()
+        {
             AttackDirection = _input.AimDirection(transform.position, _controller.Facing).normalized;
             if (AttackDirection.sqrMagnitude < .1f) AttackDirection = Vector2.right;
             _controller.Face(AttackDirection);
-            _blessings?.BeginAttack();
-            Attacked?.Invoke();
         }
 
         private void ResolveHits(CombatMove move)
@@ -136,6 +188,9 @@ namespace Whisper.Player
                 var target = collider.GetComponentInParent<Health>();
                 if (target == null || target == _health || target.IsDead || _hitTargets.Contains(target)) continue;
                 var position = (Vector2)target.transform.position;
+                var offset = position - (Vector2)transform.position;
+                if (move.shape == MeleeShape.Arc && offset.sqrMagnitude > .04f &&
+                    Vector2.Angle(AttackDirection, offset) > move.arcDegrees * .5f) continue;
                 if (BlockedByWall(position)) continue;
                 var blessed = _blessings!=null ? _blessings.ResolveHit(target,move.damage,IsSkill) : default;
                 var damage = _blessings!=null ? blessed.Damage : move.damage;
@@ -143,7 +198,7 @@ namespace Whisper.Player
                 _hitTargets.Add(target);
                 _blessings?.ConfirmHit(target,position,blessed);
                 var chaser = target.GetComponent<EnemyChaser>();
-                if (chaser != null) chaser.ReceiveImpact(position - (Vector2)transform.position, move.knockback, move.stagger);
+                if (chaser != null) chaser.ReceiveImpact(move.pull ? -offset : offset, move.knockback, move.stagger);
                 HitConfirmed?.Invoke(target, position, Mathf.CeilToInt(damage));
                 DamageConfirmed?.Invoke(target,position,damage);
                 PauseForImpact(CombatEffects.ReducedMotion ? .015f : (IsSkill || ComboIndex == 2 ? .055f : .035f));
@@ -169,7 +224,8 @@ namespace Whisper.Player
         public void CancelAttack()
         {
             bool wasActive = IsAttacking;
-            IsAttacking = false; IsSkill = false; _bufferUntil = -1; _lastStep = -1; _finishedAt = -100;
+            IsAttacking = false; IsSkill = false; IsCharging = false; _chargeElapsed = 0; ReleasedCharge = 0;
+            _chargedMove = null; _bufferUntil = -1; _lastStep = -1; _finishedAt = -100;
             _pauseUntil = 0;
             if (wasActive) AttackEnded?.Invoke();
         }

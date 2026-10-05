@@ -5,6 +5,7 @@ import io
 import json
 import math
 import zipfile
+import importlib.util
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -32,28 +33,27 @@ def about(x, y, angle=0, sx=1, sy=1):
     c, s = math.cos(a), math.sin(a)
     return T(x,y) @ np.array([[c*sx,-s*sy,0], [s*sx,c*sy,0], [0,0,1.]]) @ T(-x,-y)
 
-def crowbar(layer, direction):
+def tidehook(layer, direction, state='folded', wrist=0):
     arm = layer.copy()
     d = ImageDraw.Draw(arm)
     if direction == 'f':
         d.rectangle((12,54,25,78), fill=(0,0,0,0))
         d.rectangle((12,89,25,127), fill=(0,0,0,0))
-        path = [(20,121), (20,59), (23,54), (29,52), (32,55), (31,59), (28,61)]
+        grip, angle = (20,84), 0
     elif direction == 'b':
         d.rectangle((65,91,95,127), fill=(0,0,0,0))
-        path = [(85,122), (70,72), (65,63), (60,61), (57,64), (59,69), (62,69)]
+        grip, angle = (74,86), -19
     else:
         d.rectangle((0,49,30,83), fill=(0,0,0,0))
         d.rectangle((35,105,48,127), fill=(0,0,0,0))
-        path = [(49,124), (41,99), (20,63), (16,56), (11,54), (7,57), (8,62), (12,65)]
-    tool = Image.new('RGBA', (96,128))
-    pen = ImageDraw.Draw(tool)
-    pen.line(path, fill=(17,23,28,255), width=5, joint='curve')
-    pen.line(path, fill=(81,98,107,255), width=3, joint='curve')
-    pen.line([(x-1,y) for x,y in path], fill=(147,157,157,255), width=1)
-    x,y = path[0]
-    pen.polygon([(x-3,y), (x+2,y-2), (x+2,y+1), (x-2,y+2)], fill=(125,139,142,255))
-    tool.alpha_composite(arm)
+        grip, angle = (41,99), -36
+    art=Image.open(ROOT/f'gdd/design/art/source/weapon_tidehook/{state}_{direction}.png').convert('RGBA')
+    # A padded source plane permits wrist rotation without cropping the long shaft.
+    # The grip remains fixed; the arm and rod then share the shoulder transformation.
+    matrix=T(grip[0]+80-32,grip[1]+64-64) @ about(32,64,angle+wrist)
+    inverse=np.linalg.inv(matrix)
+    tool=art.transform((256,256),Image.Transform.AFFINE,tuple(inverse[:2].flatten()),resample=Image.Resampling.NEAREST)
+    tool.alpha_composite(arm,(80,64))
     return tool
 
 def metrics(image):
@@ -113,7 +113,7 @@ def interpolate(t, keys):
 
 def pose(action, i, count, current, baseline, series):
     t = i/max(1,count-1)
-    p = dict(tilt=0., dy=0., dx=0., head=0., weapon=0., brass=0., tail=0., stride=0., step=0., fall=0., collapse=0.)
+    p = dict(tilt=0., dy=0., dx=0., head=0., weapon=0., wrist=0., brass=0., tail=0., stride=0., step=0., fall=0., collapse=0.)
     # Pixels are reprojected to CA01's proportions; no source costume pixels enter the output.
     tilt = (current['headX']-current['bodyX'] - baseline['headX']+baseline['bodyX']) * .65
     p['tilt'] = float(np.clip(tilt,-12,12))
@@ -132,15 +132,24 @@ def pose(action, i, count, current, baseline, series):
             p['tilt'] = float(np.clip(p['tilt']-5,-14,8))
             p['dy'] -= abs(stride)*.4
     elif action.startswith('attack'):
-        reverse = -1 if action == 'attack2' else 1
         heavy = action == 'attack3'
-        anticipation = 85 if heavy else 60
-        strike_angle = -100 if heavy else -82
-        angle = interpolate(t, [(0,0),(.32,anticipation),(.44,anticipation+18),(.54,strike_angle),(.72,-25),(1,0)])
+        # Distinct authored strokes: outward sweep, inward hook, raised anchor fall.
+        keys={
+            'attack': [(0,0),(.27,40),(.44,62),(.545,-62),(.70,-88),(.84,-25),(1,0)],
+            'attack2': [(0,0),(.27,-60),(.44,-72),(.545,-18),(.70,10),(.84,8),(1,0)],
+            'attack3': [(0,0),(.27,-70),(.36,-100),(.44,-108),(.545,-42),(.66,-58),(.80,-22),(1,0)]
+        }
+        angle=interpolate(t,keys[action])
+        wrist_keys={
+            'attack': [(0,0),(.44,0),(.545,-80),(.7,-45),(1,0)],
+            'attack2': [(0,0),(.36,-115),(.545,-72),(.7,-30),(1,0)],
+            'attack3': [(0,0),(.44,0),(.545,-125),(.66,-100),(.8,-35),(1,0)]
+        }
+        p['wrist']=interpolate(t,wrist_keys[action])
         # Extension extracted from the free motion modulates the crowbar's lunge and recoil.
         reach_range = max(1, max(v['reach'] for v in series)-min(v['reach'] for v in series))
         extension = np.clip((current['reach']-min(v['reach'] for v in series))/reach_range,0,1)
-        p.update(weapon=reverse*angle, brass=-reverse*angle*.22,
+        p.update(weapon=angle, brass=-angle*.22,
                  dx=interpolate(t,[(0,0),(.38,-3),(.54,9 if heavy else 6),(.75,3),(1,0)])+float(extension)*1.5,
                  tilt=interpolate(t,[(0,0),(.4,7),(.54,-15 if heavy else -11),(.8,-4),(1,0)]),
                  dy=interpolate(t,[(0,0),(.38,-5 if heavy else 1),(.54,3),(.8,1),(1,0)]),
@@ -160,7 +169,7 @@ def pose(action, i, count, current, baseline, series):
         p.update(brass=-35*math.sin(t*math.pi),head=5*math.sin(t*math.pi),weapon=5*math.sin(t*math.pi))
     return p
 
-def render(parts, anchors, direction, action, p):
+def render(parts, anchors, direction, action, p, return_layers=False):
     sign = -1 if direction == 'b' else 1
     torso = T(p['dx'],p['dy']) @ about(48,89,p['tilt']*sign)
     base = T(80,8)
@@ -169,6 +178,7 @@ def render(parts, anchors, direction, action, p):
     if direction == 'b':
         order = ['underpaint','boot_far','boot_near','weapon_arm','brass_arm','coat_tails','torso','head']
     out = Image.new('RGBA',(W,H))
+    layers={}
     for name in order:
         if name == 'underpaint' and action == 'idle':
             continue
@@ -177,7 +187,7 @@ def render(parts, anchors, direction, action, p):
         if name == 'head': m = torso @ about(x,y,p['head']*sign)
         # In side view the brass arm is the visible gripping arm. Both layers
         # use its shoulder and rotation so the rod stays inside the palm.
-        elif name == 'weapon_arm': m = torso @ about(x,y,-p['weapon'] if direction=='s' else p['weapon']*sign)
+        elif name == 'weapon_arm': m = torso @ about(x,y,-p['weapon'] if direction=='s' else p['weapon']*sign) @ T(-80,-64)
         elif name == 'brass_arm': m = torso @ about(x,y,-p['weapon'] if direction=='s' else p['brass']*sign)
         elif name == 'coat_tails': m = T(p['dx'],p['dy']/2) @ about(x,y,p['tail']*sign+p['tilt']*sign*.3)
         elif name.startswith('boot'):
@@ -186,19 +196,28 @@ def render(parts, anchors, direction, action, p):
         inverse = np.linalg.inv(root @ base @ m)
         layer = parts[name].transform((W,H),Image.Transform.AFFINE,tuple(inverse[:2].flatten()),resample=Image.Resampling.NEAREST)
         out.alpha_composite(layer)
+        layers[name]=layer
     if action == 'death' and out.getbbox():
         shift = 132-out.getbbox()[3]
         out = out.transform((W,H),Image.Transform.AFFINE,(1,0,0,0,1,-shift),resample=Image.Resampling.NEAREST)
+        layers={k:v.transform((W,H),Image.Transform.AFFINE,(1,0,0,0,1,-shift),resample=Image.Resampling.NEAREST) for k,v in layers.items()}
     if direction == 's':
         out = out.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
-    return out
+        layers={k:v.transpose(Image.Transpose.FLIP_LEFT_RIGHT) for k,v in layers.items()}
+    return (out,layers) if return_layers else out
 
 def build():
-    clips, transfer, preview_frames = [], [], {}
+    clips, transfer, preview_frames, qa = [], [], {}, []
+    native_spec=importlib.util.spec_from_file_location('ca01_native',ROOT/'gdd/design/art/tools/build_ca01_libresprite.py')
+    native=importlib.util.module_from_spec(native_spec);native_spec.loader.exec_module(native)
     source = zipfile.ZipFile(ROOT / 'Vendor/FreeVisuals/hormelz_melee-character.zip')
     for direction, source_dir in [('f',8),('b',4),('s',2)]:
         parts = {f.stem[len(direction)+1:]:Image.open(f).convert('RGBA') for f in PARTS.glob(direction+'_*.png')}
-        parts['weapon_arm'] = crowbar(parts['weapon_arm'],direction)
+        arm=parts['weapon_arm'].copy()
+        folded=tidehook(arm,direction,'folded')
+        deployed=tidehook(arm,direction,'deployed')
+        parts['weapon_arm']=folded
+        native_frames,tags=[],[]
         anchors = dict(ANCHORS[direction],head=(48,55),torso=(48,88),coat_tails=(48,89),underpaint=(48,88))
         for action, (folder,count,fps,loop) in CLIPS.items():
             entry, values = read_motion(source,folder,source_dir)
@@ -208,7 +227,20 @@ def build():
                 strike = lo+int(np.argmax([v['reach'] for v in values[lo:hi]]))
             sampled = sample_series(values,count,strike)
             baseline = {k:float(np.mean([v[k] for v in values])) for k in values[0]}
-            frames = [render(parts,anchors,direction,action,pose(action,i,count,current,baseline,sampled)) for i,current in enumerate(sampled)]
+            frames=[];start=len(native_frames)
+            for i,current in enumerate(sampled):
+                t=i/max(1,count-1)
+                p=pose(action,i,count,current,baseline,sampled)
+                # Front/back shoulders use the opposite orientation to the visible side grip.
+                if direction!='s':p['weapon']*=-1;p['brass']*=-1
+                state='deployed' if action in ('attack2','attack3') and .27<=t<=.81 else 'folded'
+                parts['weapon_arm']=tidehook(arm,direction,state,p['wrist'] if direction=='s' else -p['wrist'])
+                frame,layers=render(parts,anchors,direction,action,p,True)
+                bbox=frame.getbbox();assert bbox and 0<bbox[0] and 0<bbox[1] and bbox[2]<W and bbox[3]<H,(direction,action,i,bbox)
+                assert set(np.unique(np.array(frame)[:,:,3]))<={0,255}
+                frames.append(frame);native_frames.append((layers,round(1000/fps)))
+            tags.append((action+'_'+direction,start,len(native_frames)-1))
+            qa.append(dict(clip=action+'_'+direction,count=count,alphaBinary=True,unclipped=True,uniqueFrames=len({f.tobytes() for f in frames})))
             name = action+'_'+direction
             atlas = Image.new('RGBA',(W*min(8,count),H*math.ceil(count/8)))
             for i,frame in enumerate(frames):
@@ -220,24 +252,28 @@ def build():
                               width=W,height=H,pivotX=.5,pivotY=.175,fps=fps,loop=loop))
             transfer.append(dict(clip=name,source=entry,sourceFrames=len(values),sourceContact=strike,
                                  targetContactFrame=6 if action.startswith('attack') else None,
-                                 sourceMetrics=sampled,weapon='crowbar',art='original CA01 parts only'))
+                                 sourceMetrics=sampled,weapon='brass_mechanical_tide_hook',art='repaired original CA01 parts + generated tide-hook views'))
             preview_frames[name] = frames
+        names=['underpaint','boot_far','boot_near','coat_tails','torso','head','weapon_arm','brass_arm']
+        if direction=='b':names=['underpaint','boot_far','boot_near','weapon_arm','brass_arm','coat_tails','torso','head']
+        native.write_ase(ROOT/f'gdd/design/art/source/chr_hushed_ca01/ca01_tidehook_{direction}.ase',native_frames,tags,names)
     source.close()
     manifest = dict(ppu=48,clips=clips,motionSource='https://hormelz.itch.io/8-directional-melee-character',
-                    artSource='gdd/design/art/source/chr_hushed_ca01/layers',weapon='crowbar',
-                    method='source silhouette/head/torso/wrist/boot measurements; authored crowbar key poses; original CA01 affine layers')
+                    artSource='gdd/design/art/source/chr_hushed_ca01/layers',weapon='brass_mechanical_tide_hook',
+                    strikeFrame=6,alphaRepair='registered original reference silhouettes via LibreSprite MCP',
+                    method='CC0 motion measurements; authored sweep / return hook / anchor fall; repaired CA01 affine layers and generated weapon art')
     (OUT/'ca01-motion.json').write_text(json.dumps(manifest,indent=2),encoding='utf-8')
     (OUT/'motion-transfer.json').write_text(json.dumps(dict(clips=transfer),indent=2),encoding='utf-8')
     sheet = Image.new('RGB',(1024,880),(24,32,43))
     draw = ImageDraw.Draw(sheet)
     for row,name in enumerate(('idle_f','walk_f','attack_f','attack2_s','attack3_s')):
-        draw.text((8,row*176+4),name+' / original CA01 + crowbar',fill=(216,203,171))
+        draw.text((8,row*176+4),name+' / repaired CA01 + tide hook',fill=(216,203,171))
         frames = preview_frames[name]
         indices = [0] if len(frames)==1 else [0,len(frames)//3,len(frames)//2,len(frames)-2]
         for col,index in enumerate(indices):
             frame = frames[index]
             sheet.paste(frame,(col*256,row*176+16),frame)
-    preview = ROOT/'docs/evidence/screenshots/ca01-crowbar-motion-transfer.png'
+    preview = ROOT/'docs/evidence/screenshots/ca01-tidehook-motion-transfer.png'
     sheet.save(preview)
     contact_sheet = Image.new('RGB',(1536,1008),(24,32,43))
     contact_draw = ImageDraw.Draw(contact_sheet)
@@ -246,9 +282,15 @@ def build():
             x,y = (i%6)*256,(attack_index*2+i//6)*168
             contact_draw.text((x+8,y+4),f'{name} / frame {i+1:02d}',fill=(216,203,171))
             contact_sheet.paste(frame,(x,y+8),frame)
-    contact_sheet.save(ROOT/'docs/evidence/screenshots/ca01-crowbar-grip-frames.png')
+    contact_sheet.save(ROOT/'docs/evidence/screenshots/ca01-tidehook-grip-frames.png')
+    (ROOT/'gdd/design/art/source/chr_hushed_ca01/tidehook-qa.json').write_text(json.dumps(qa,indent=2),encoding='utf8')
+    gif=[]
+    for name in ('attack_s','attack2_s','attack3_s'):
+        for frame in preview_frames[name]:
+            bg=Image.new('RGB',(W,H),(222,221,210));bg.paste(frame,(0,0),frame);gif.append(bg.resize((W*3,H*3),Image.Resampling.NEAREST))
+    gif[0].save(ROOT/'docs/evidence/screenshots/ca01-tidehook-combo.gif',save_all=True,append_images=gif[1:],duration=65,loop=0,disposal=2)
     preview_frames['attack_s'][0].save(ROOT/'Logs/ca01-motion-idle.png')
-    print(json.dumps(dict(ca01Clips=len(clips),ca01Frames=sum(c['count'] for c in clips),originalArt=True,weapon='crowbar')))
+    print(json.dumps(dict(ca01Clips=len(clips),ca01Frames=sum(c['count'] for c in clips),originalCharacter=True,weapon='brass_mechanical_tide_hook')))
     return clips
 
 if __name__ == '__main__':

@@ -62,6 +62,16 @@ namespace Whisper.Editor
             }
         }
 
+        [MenuItem("Whisper/Art/Import Tide Hook Character Motion")]
+        public static void BuildCharacterMotion()
+        {
+            AssetDatabase.Refresh();
+            Import("ca01-motion");
+            BuildMotionOverride();
+            AssetDatabase.SaveAssets();
+            Debug.Log("[CA01] Imported tide-hook motion and repaired character alpha.");
+        }
+
         private static void BuildMotionOverride()
         {
             var manifest = JsonUtility.FromJson<Manifest>(File.ReadAllText(Root + "/ca01-motion.json"));

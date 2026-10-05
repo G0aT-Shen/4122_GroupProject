@@ -21,6 +21,8 @@ namespace Whisper.Player
         public bool RestartPressed => UiActive && _restart.WasPressedThisFrame();
         public bool DashPressed => GameplayActive && _dash != null && _dash.WasPressedThisFrame();
         public bool SkillPressed => GameplayActive && _skill != null && _skill.WasPressedThisFrame();
+        public bool SkillHeld => GameplayActive && _skill != null && _skill.IsPressed();
+        public bool SkillReleased => GameplayActive && _skill != null && _skill.WasReleasedThisFrame();
         public bool GameplayActive => _gameplay != null && _gameplay.enabled;
         public bool UiActive => _ui != null && _ui.enabled;
 

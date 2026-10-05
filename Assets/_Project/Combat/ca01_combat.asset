@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: ca01_combat
   m_EditorClassIdentifier: Whisper.Runtime::Whisper.Combat.CombatProfile
   combo:
-  - label: Hook
+  - label: Tide Sweep
     damage: 2
     windup: 0.12
     active: 0.13
@@ -22,16 +22,22 @@ MonoBehaviour:
     radius: 0.85
     knockback: 4
     stagger: 0.2
-  - label: Backhand
+    shape: 1
+    arcDegrees: 140
+    pull: 0
+  - label: Hook Return
     damage: 2
     windup: 0.13
     active: 0.14
     recovery: 0.16
     reach: 1.1
     radius: 0.95
-    knockback: 4
-    stagger: 0.2
-  - label: Breaker
+    knockback: 3
+    stagger: 0.3
+    shape: 1
+    arcDegrees: 110
+    pull: 1
+  - label: Anchor Fall
     damage: 4
     windup: 0.19
     active: 0.16
@@ -40,8 +46,11 @@ MonoBehaviour:
     radius: 1.05
     knockback: 7
     stagger: 0.38
+    shape: 1
+    arcDegrees: 85
+    pull: 0
   skill:
-    label: Brass Breaker
+    label: Tide Anchor
     damage: 6
     windup: 0.21
     active: 0.18
@@ -50,6 +59,13 @@ MonoBehaviour:
     radius: 2.1
     knockback: 9
     stagger: 0.5
+    shape: 0
+    arcDegrees: 140
+    pull: 0
+  chargeDuration: 0.65
+  chargedSkillDamage: 9
+  chargedRadiusMultiplier: 1.25
+  chargeMoveMultiplier: 0.25
   inputBuffer: 0.34
   comboGrace: 0.24
   skillCooldown: 3

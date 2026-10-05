@@ -1,0 +1,437 @@
+{
+  "canvasPx": [
+    1648,
+    1056
+  ],
+  "pixelsPerUnit": 48,
+  "logicalCanvasPx": [
+    1280,
+    820
+  ],
+  "logicalArtScale": 0.4292683,
+  "palette": [
+    "#0E1420",
+    "#1C2637",
+    "#2E3B4E",
+    "#4A6070",
+    "#3E6B5E",
+    "#D9D2C0",
+    "#C9A86A",
+    "#E8933C",
+    "#8C3B3B",
+    "#F2C879",
+    "#6B4A78",
+    "#C4306B",
+    "#16232D",
+    "#253747",
+    "#394E58",
+    "#62717B",
+    "#899093",
+    "#A9A899",
+    "#6B6849",
+    "#8D754F",
+    "#AB875A",
+    "#735F47",
+    "#284C4B",
+    "#4A5140"
+  ],
+  "source": "built-in image_gen; original layers retained under gdd/design/art/source/entrance_tilemap48",
+  "normalization": "measured affine registration, nearest sampling, 12 Art Bible anchors plus 12 material ramp colors (24 total), binary alpha",
+  "layers": {
+    "ground": {
+      "sourceSize": [
+        1591,
+        989
+      ],
+      "rgbaColors": 32
+    },
+    "architecture": {
+      "sourceSize": [
+        1591,
+        989
+      ],
+      "rgbaColors": 47
+    },
+    "props": {
+      "sourceSize": [
+        1591,
+        989
+      ],
+      "rgbaColors": 46
+    },
+    "foreground": {
+      "sourceSize": [
+        1590,
+        989
+      ],
+      "rgbaColors": 47
+    }
+  },
+  "occluders": [
+    {
+      "asset": "front_west",
+      "logicalRect": [
+        0,
+        397,
+        640,
+        820
+      ],
+      "pixelRect": [
+        0,
+        511,
+        824,
+        1056
+      ],
+      "pixel": [
+        320.0,
+        608.5
+      ],
+      "footY": 757,
+      "fixed": true,
+      "sourceLayer": "foreground"
+    },
+    {
+      "asset": "front_gate",
+      "logicalRect": [
+        640,
+        490,
+        925,
+        820
+      ],
+      "pixelRect": [
+        824,
+        631,
+        1191,
+        1056
+      ],
+      "pixel": [
+        782.5,
+        655.0
+      ],
+      "footY": 750,
+      "fixed": true,
+      "sourceLayer": "foreground"
+    },
+    {
+      "asset": "front_east",
+      "logicalRect": [
+        925,
+        400,
+        1280,
+        820
+      ],
+      "pixelRect": [
+        1191,
+        515,
+        1648,
+        1056
+      ],
+      "pixel": [
+        1102.5,
+        610.0
+      ],
+      "footY": 610,
+      "fixed": true,
+      "sourceLayer": "foreground"
+    },
+    {
+      "asset": "rear_gate_pier",
+      "logicalRect": [
+        928,
+        235,
+        991,
+        435
+      ],
+      "pixelRect": [
+        1195,
+        303,
+        1276,
+        560
+      ],
+      "pixel": [
+        959.5,
+        335.0
+      ],
+      "footY": 417,
+      "fixed": false,
+      "sourceLayer": "architecture"
+    },
+    {
+      "asset": "west_statue",
+      "logicalRect": [
+        500,
+        205,
+        563,
+        311
+      ],
+      "pixelRect": [
+        644,
+        264,
+        725,
+        401
+      ],
+      "pixel": [
+        531.5,
+        258.0
+      ],
+      "footY": 293,
+      "fixed": false,
+      "sourceLayer": "architecture"
+    },
+    {
+      "asset": "west_cargo",
+      "logicalRect": [
+        190,
+        400,
+        305,
+        505
+      ],
+      "pixelRect": [
+        245,
+        515,
+        393,
+        650
+      ],
+      "pixel": [
+        247.5,
+        452.5
+      ],
+      "footY": 480,
+      "fixed": false,
+      "sourceLayer": "props"
+    },
+    {
+      "asset": "east_cargo",
+      "logicalRect": [
+        1020,
+        449,
+        1110,
+        532
+      ],
+      "pixelRect": [
+        1313,
+        578,
+        1429,
+        685
+      ],
+      "pixel": [
+        1065.0,
+        490.5
+      ],
+      "footY": 505,
+      "fixed": false,
+      "sourceLayer": "props"
+    }
+  ],
+  "terrain": {
+    "stone": {
+      "blobMasks": [
+        0,
+        1,
+        4,
+        5,
+        7,
+        16,
+        17,
+        20,
+        21,
+        23,
+        28,
+        29,
+        31,
+        64,
+        65,
+        68,
+        69,
+        71,
+        80,
+        81,
+        84,
+        85,
+        87,
+        92,
+        93,
+        95,
+        112,
+        113,
+        116,
+        117,
+        119,
+        124,
+        125,
+        127,
+        193,
+        197,
+        199,
+        209,
+        213,
+        215,
+        221,
+        223,
+        241,
+        245,
+        247,
+        253,
+        255
+      ],
+      "surfaceVariants": 4,
+      "surfaceVariation": "Four deterministic phase offsets of the wet material",
+      "damageStates": [
+        "wet",
+        "broken"
+      ],
+      "stateStatus": "Distinct generated wet and broken artwork; human art acceptance pending",
+      "sourceSheet": "generated/material_states.png",
+      "sourceColumn": 0,
+      "sourceTilePixels": [
+        512,
+        512
+      ]
+    },
+    "water": {
+      "blobMasks": [
+        0,
+        1,
+        4,
+        5,
+        7,
+        16,
+        17,
+        20,
+        21,
+        23,
+        28,
+        29,
+        31,
+        64,
+        65,
+        68,
+        69,
+        71,
+        80,
+        81,
+        84,
+        85,
+        87,
+        92,
+        93,
+        95,
+        112,
+        113,
+        116,
+        117,
+        119,
+        124,
+        125,
+        127,
+        193,
+        197,
+        199,
+        209,
+        213,
+        215,
+        221,
+        223,
+        241,
+        245,
+        247,
+        253,
+        255
+      ],
+      "surfaceVariants": 4,
+      "surfaceVariation": "Four deterministic phase offsets of the wet material",
+      "damageStates": [
+        "wet",
+        "broken"
+      ],
+      "stateStatus": "Distinct generated wet and broken artwork; human art acceptance pending",
+      "sourceSheet": "generated/material_states.png",
+      "sourceColumn": 1,
+      "sourceTilePixels": [
+        512,
+        512
+      ]
+    },
+    "timber": {
+      "blobMasks": [
+        0,
+        1,
+        4,
+        5,
+        7,
+        16,
+        17,
+        20,
+        21,
+        23,
+        28,
+        29,
+        31,
+        64,
+        65,
+        68,
+        69,
+        71,
+        80,
+        81,
+        84,
+        85,
+        87,
+        92,
+        93,
+        95,
+        112,
+        113,
+        116,
+        117,
+        119,
+        124,
+        125,
+        127,
+        193,
+        197,
+        199,
+        209,
+        213,
+        215,
+        221,
+        223,
+        241,
+        245,
+        247,
+        253,
+        255
+      ],
+      "surfaceVariants": 4,
+      "surfaceVariation": "Four deterministic phase offsets of the wet material",
+      "damageStates": [
+        "wet",
+        "broken"
+      ],
+      "stateStatus": "Distinct generated wet and broken artwork; human art acceptance pending",
+      "sourceSheet": "generated/material_states.png",
+      "sourceColumn": 2,
+      "sourceTilePixels": [
+        512,
+        512
+      ]
+    }
+  },
+  "status": "Entrance reconstruction; not a completion claim for the other seven rooms",
+  "groundGrid": {
+    "columns": 35,
+    "rows": 22,
+    "tileSizePx": 48,
+    "cellSizeWorld": 1,
+    "paddingRightPx": 32
+  },
+  "sample192": {
+    "pixelRect": [
+      1230,
+      575,
+      1422,
+      767
+    ],
+    "sourceFolder": "gdd/design/art/source/entrance_ppu48_sample"
+  }
+}
