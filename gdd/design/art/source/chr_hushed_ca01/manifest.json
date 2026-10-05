@@ -1,6 +1,6 @@
 {
   "asset": "chr_hushed_ca01",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "canvasWidth": 256,
   "canvasHeight": 160,
   "identityWidth": 96,
@@ -17,7 +17,7 @@
   "mirrorForLeft": true,
   "sourceReference": "gdd/design/art/concepts/pixel_art_character_sprite_she_2026-09-26T12-28-54.png",
   "sourceSHA256": "0b39f6498ccc9250c35dc08f58606f1776974dcbfec6a75970463f16313ac502",
-  "method": "user-reference pixel cleanup; hand-masked layers; authored articulated key poses; nearest pixel resampling",
+  "method": "LibreSprite registered reference silhouettes; original RGB native cutouts; nearest resampling; hand-masked articulated layers",
   "externalAssets": [],
   "clips": [
     {
@@ -572,5 +572,6 @@
         "chr_hushed_interact_s_06"
       ]
     }
-  ]
+  ],
+  "alphaRepair": "alpha_repair_2026-10-05"
 }

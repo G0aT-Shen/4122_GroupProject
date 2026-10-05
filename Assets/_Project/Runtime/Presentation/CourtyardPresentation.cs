@@ -30,14 +30,20 @@ namespace Whisper.Presentation
         {
             _campaign = campaign; _player = player.transform; _controller = player.GetComponent<PlayerController>();
             _artScale = artScale;
-            var ground = transform.Find("ground").GetComponent<SpriteRenderer>();
-            var crisp = Resources.Load<Sprite>("Courtyard/ground");
-            if (crisp != null) ground.sprite = crisp;
+            var layered = GetComponent<EntranceRoomArtwork>();
+            if (layered != null) layered.BindPlayer(_player);
+            else
+            {
+                var ground = transform.Find("ground").GetComponent<SpriteRenderer>();
+                var crisp = Resources.Load<Sprite>("Courtyard/ground");
+                if (crisp != null) ground.sprite = crisp;
+            }
             var asset = Resources.Load<TextAsset>("Courtyard/layout");
             if (asset == null) return;
             var layout = JsonUtility.FromJson<Layout>(asset.text);
             foreach (var cut in layout.occluders)
             {
+                if (layered != null) break;
                 var renderer = Create(cut.asset, ToWorld(new Vector2(cut.pixel[0], cut.pixel[1])), Vector3.one * artScale, Color.white, 3000);
                 var foot = ToWorld(new Vector2(0, cut.footY)).y;
                 renderer.sortingOrder = cut.@fixed ? 3000 : YSortRenderer.CalculateSortingOrder(foot, 1000, 100) + 1;

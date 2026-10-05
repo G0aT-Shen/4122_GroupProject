@@ -364,6 +364,8 @@
   ],
   "motionSource": "https://hormelz.itch.io/8-directional-melee-character",
   "artSource": "gdd/design/art/source/chr_hushed_ca01/layers",
-  "weapon": "crowbar",
-  "method": "source silhouette/head/torso/wrist/boot measurements; authored crowbar key poses; original CA01 affine layers"
+  "weapon": "brass_mechanical_tide_hook",
+  "strikeFrame": 6,
+  "alphaRepair": "registered original reference silhouettes via LibreSprite MCP",
+  "method": "CC0 motion measurements; authored sweep / return hook / anchor fall; repaired CA01 affine layers and generated weapon art"
 }

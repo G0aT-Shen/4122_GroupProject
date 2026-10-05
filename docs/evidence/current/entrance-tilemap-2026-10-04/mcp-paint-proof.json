@@ -1,0 +1,36 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"result\":{\"gameObjectRef\":{\"instanceID\":\"1099511664631\",\"path\":\"Drowned Port - entrance/EntranceRoomGrid/material_edits\",\"name\":\"material_edits\"},\"tilemapRef\":{\"instanceID\":\"1099511664633\",\"index\":1,\"typeName\":\"Tilemap\"},\"cellX\":17,\"cellY\":11,\"cellZ\":0,\"hasTile\":true,\"tileName\":\"stone\",\"tileAssetPath\":\"Assets/_Project/Art/Environment/EntranceTilemap48/Tiles/stone.asset\",\"color\":{\"r\":1,\"g\":1,\"b\":1,\"a\":1},\"colliderType\":\"None\"}}"
+    }
+  ],
+  "structuredContent": {
+    "result": {
+      "gameObjectRef": {
+        "instanceID": "1099511664631",
+        "path": "Drowned Port - entrance/EntranceRoomGrid/material_edits",
+        "name": "material_edits"
+      },
+      "tilemapRef": {
+        "instanceID": "1099511664633",
+        "index": 1,
+        "typeName": "Tilemap"
+      },
+      "cellX": 17,
+      "cellY": 11,
+      "cellZ": 0,
+      "hasTile": true,
+      "tileName": "stone",
+      "tileAssetPath": "Assets/_Project/Art/Environment/EntranceTilemap48/Tiles/stone.asset",
+      "color": {
+        "r": 1,
+        "g": 1,
+        "b": 1,
+        "a": 1
+      },
+      "colliderType": "None"
+    }
+  },
+  "isError": false
+}

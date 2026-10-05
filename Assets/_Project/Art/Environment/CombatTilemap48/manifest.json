@@ -1,0 +1,572 @@
+{
+  "canvasPx": [
+    1920,
+    1344
+  ],
+  "logicalCanvasPx": [
+    640,
+    448
+  ],
+  "pixelsPerUnit": 48,
+  "palette": [
+    "#0E1420",
+    "#1C2637",
+    "#2E3B4E",
+    "#4A6070",
+    "#3E6B5E",
+    "#D9D2C0",
+    "#C9A86A",
+    "#E8933C",
+    "#8C3B3B",
+    "#F2C879",
+    "#6B4A78",
+    "#C4306B",
+    "#16232D",
+    "#253747",
+    "#394E58",
+    "#62717B",
+    "#899093",
+    "#A9A899",
+    "#6B6849",
+    "#8D754F",
+    "#AB875A",
+    "#735F47",
+    "#284C4B",
+    "#4A5140"
+  ],
+  "groundGrid": {
+    "columns": 40,
+    "rows": 28,
+    "tileSizePx": 48,
+    "cellSizeWorld": 1
+  },
+  "source": "built-in image_gen; low-noise redesign requested by user; original drafts and prompts retained",
+  "normalization": "measured affine registration and per-component foot alignment; nearest sampling,24 shared colors,no dither,binary alpha",
+  "terrainLibrary": "Assets/_Project/Art/Environment/EntranceTilemap48/Tiles; stone/water/timber47-rules and6states shared",
+  "occluders": [
+    {
+      "asset": "pillar_north",
+      "pixelRect": [
+        897,
+        267,
+        1023,
+        483
+      ],
+      "footY": 152,
+      "fixed": false,
+      "sourceLayer": "architecture"
+    },
+    {
+      "asset": "pillar_east",
+      "pixelRect": [
+        1329,
+        483,
+        1455,
+        699
+      ],
+      "footY": 224,
+      "fixed": false,
+      "sourceLayer": "architecture"
+    },
+    {
+      "asset": "pillar_west",
+      "pixelRect": [
+        465,
+        483,
+        591,
+        699
+      ],
+      "footY": 224,
+      "fixed": false,
+      "sourceLayer": "architecture"
+    },
+    {
+      "asset": "pillar_south",
+      "pixelRect": [
+        897,
+        699,
+        1023,
+        915
+      ],
+      "footY": 296,
+      "fixed": false,
+      "sourceLayer": "architecture"
+    },
+    {
+      "asset": "cargo_west",
+      "pixelRect": [
+        573,
+        494,
+        672,
+        590
+      ],
+      "footY": 192,
+      "fixed": false,
+      "sourceLayer": "props"
+    },
+    {
+      "asset": "salvage_east",
+      "pixelRect": [
+        1185,
+        715,
+        1317,
+        811
+      ],
+      "footY": 264,
+      "fixed": false,
+      "sourceLayer": "props"
+    },
+    {
+      "asset": "lamp_west",
+      "pixelRect": [
+        748,
+        452,
+        788,
+        584
+      ],
+      "footY": 192,
+      "fixed": false,
+      "sourceLayer": "props"
+    },
+    {
+      "asset": "lamp_east",
+      "pixelRect": [
+        1082,
+        692,
+        1125,
+        824
+      ],
+      "footY": 272,
+      "fixed": false,
+      "sourceLayer": "props"
+    },
+    {
+      "asset": "front_0",
+      "pixelRect": [
+        0,
+        0,
+        720,
+        1344
+      ],
+      "footY": 352,
+      "fixed": true,
+      "sourceLayer": "foreground"
+    },
+    {
+      "asset": "front_1",
+      "pixelRect": [
+        720,
+        0,
+        1200,
+        1344
+      ],
+      "footY": 352,
+      "fixed": true,
+      "sourceLayer": "foreground"
+    },
+    {
+      "asset": "front_2",
+      "pixelRect": [
+        1200,
+        0,
+        1920,
+        1344
+      ],
+      "footY": 352,
+      "fixed": true,
+      "sourceLayer": "foreground"
+    }
+  ],
+  "gate": {
+    "doorLogicalPixel": [
+      448,
+      160
+    ],
+    "states": [
+      "gate_closed",
+      "gate_open"
+    ],
+    "opens": "after combat reward confirmed"
+  },
+  "layoutAuthority": {
+    "combat_room.json": "999f1d7dd7eaec41239bb0a15cddb74cd32a2096be50869eb853477a102b4fbc",
+    "combat_collision.csv": "4000efdd7db02d6454148a630fa85ba7b1ff143bbe23d01725b5017851d30add"
+  },
+  "status": "Playable combat artwork rebuild; formal ENV acceptance pending",
+  "nativePixelCleanup": {
+    "stoneFaceIslands": 167,
+    "recoloredPixels": 51431,
+    "alphaUnchanged": true,
+    "method": "LibreSprite native flood-fill of bounded slab-face color islands; mortar, pool and alpha preserved"
+  },
+  "surfaceStamps": [
+    {
+      "asset": "stone_crack",
+      "cell": [
+        13,
+        16
+      ],
+      "centerPx": [
+        648,
+        552
+      ]
+    },
+    {
+      "asset": "stone_crack",
+      "cell": [
+        25,
+        16
+      ],
+      "centerPx": [
+        1224,
+        552
+      ]
+    },
+    {
+      "asset": "stone_crack",
+      "cell": [
+        14,
+        10
+      ],
+      "centerPx": [
+        696,
+        840
+      ]
+    },
+    {
+      "asset": "stone_crack",
+      "cell": [
+        29,
+        13
+      ],
+      "centerPx": [
+        1416,
+        696
+      ]
+    },
+    {
+      "asset": "stone_crack",
+      "cell": [
+        23,
+        9
+      ],
+      "centerPx": [
+        1128,
+        888
+      ]
+    },
+    {
+      "asset": "salt_trail",
+      "cell": [
+        17,
+        18
+      ],
+      "centerPx": [
+        840,
+        456
+      ]
+    },
+    {
+      "asset": "salt_trail",
+      "cell": [
+        10,
+        14
+      ],
+      "centerPx": [
+        504,
+        648
+      ]
+    },
+    {
+      "asset": "salt_trail",
+      "cell": [
+        29,
+        14
+      ],
+      "centerPx": [
+        1416,
+        648
+      ]
+    },
+    {
+      "asset": "wet_patch",
+      "cell": [
+        12,
+        14
+      ],
+      "centerPx": [
+        600,
+        648
+      ]
+    },
+    {
+      "asset": "wet_patch",
+      "cell": [
+        24,
+        10
+      ],
+      "centerPx": [
+        1176,
+        840
+      ]
+    },
+    {
+      "asset": "wet_patch",
+      "cell": [
+        24,
+        17
+      ],
+      "centerPx": [
+        1176,
+        504
+      ]
+    },
+    {
+      "asset": "tide_dial",
+      "cell": [
+        19,
+        14
+      ],
+      "centerPx": [
+        936,
+        648
+      ]
+    },
+    {
+      "asset": "soaked_ledger",
+      "cell": [
+        12,
+        15
+      ],
+      "centerPx": [
+        600,
+        600
+      ]
+    },
+    {
+      "asset": "rotten_boards",
+      "cell": [
+        26,
+        11
+      ],
+      "centerPx": [
+        1272,
+        792
+      ]
+    },
+    {
+      "asset": "rust_grate",
+      "cell": [
+        22,
+        14
+      ],
+      "centerPx": [
+        1080,
+        648
+      ]
+    },
+    {
+      "asset": "rust_grate",
+      "cell": [
+        27,
+        16
+      ],
+      "centerPx": [
+        1320,
+        552
+      ]
+    },
+    {
+      "asset": "pool_kelp",
+      "cell": [
+        16,
+        14
+      ],
+      "centerPx": [
+        792,
+        648
+      ]
+    },
+    {
+      "asset": "pool_kelp",
+      "cell": [
+        21,
+        13
+      ],
+      "centerPx": [
+        1032,
+        696
+      ]
+    }
+  ],
+  "surfaceDetails": {
+    "source": "built-in image_gen transparent atlas",
+    "families": [
+      {
+        "asset": "stone_crack",
+        "sourceRect": [
+          0,
+          0,
+          444,
+          444
+        ],
+        "alphaCrop": [
+          58,
+          146,
+          404,
+          409
+        ],
+        "sizePx": [
+          144,
+          72
+        ],
+        "collider": "None"
+      },
+      {
+        "asset": "salt_trail",
+        "sourceRect": [
+          444,
+          0,
+          887,
+          444
+        ],
+        "alphaCrop": [
+          20,
+          168,
+          421,
+          404
+        ],
+        "sizePx": [
+          168,
+          84
+        ],
+        "collider": "None"
+      },
+      {
+        "asset": "wet_patch",
+        "sourceRect": [
+          887,
+          0,
+          1330,
+          444
+        ],
+        "alphaCrop": [
+          22,
+          160,
+          425,
+          402
+        ],
+        "sizePx": [
+          176,
+          88
+        ],
+        "collider": "None"
+      },
+      {
+        "asset": "tide_dial",
+        "sourceRect": [
+          1330,
+          0,
+          1774,
+          444
+        ],
+        "alphaCrop": [
+          46,
+          187,
+          377,
+          404
+        ],
+        "sizePx": [
+          216,
+          108
+        ],
+        "collider": "None"
+      },
+      {
+        "asset": "soaked_ledger",
+        "sourceRect": [
+          0,
+          444,
+          444,
+          887
+        ],
+        "alphaCrop": [
+          49,
+          72,
+          413,
+          324
+        ],
+        "sizePx": [
+          84,
+          42
+        ],
+        "collider": "None"
+      },
+      {
+        "asset": "rotten_boards",
+        "sourceRect": [
+          444,
+          444,
+          887,
+          887
+        ],
+        "alphaCrop": [
+          31,
+          56,
+          412,
+          315
+        ],
+        "sizePx": [
+          144,
+          72
+        ],
+        "collider": "None"
+      },
+      {
+        "asset": "rust_grate",
+        "sourceRect": [
+          887,
+          444,
+          1330,
+          887
+        ],
+        "alphaCrop": [
+          32,
+          72,
+          406,
+          307
+        ],
+        "sizePx": [
+          132,
+          66
+        ],
+        "collider": "None"
+      },
+      {
+        "asset": "pool_kelp",
+        "sourceRect": [
+          1330,
+          444,
+          1774,
+          887
+        ],
+        "alphaCrop": [
+          25,
+          95,
+          397,
+          304
+        ],
+        "sizePx": [
+          132,
+          66
+        ],
+        "collider": "None"
+      }
+    ],
+    "sortOrder": -80,
+    "pixelsPerUnit": 48,
+    "collision": "None",
+    "userCorrection": "有点太素了",
+    "direction": "grouped wear and submerged tide gauge; quiet movement lanes; no random scatter"
+  }
+}

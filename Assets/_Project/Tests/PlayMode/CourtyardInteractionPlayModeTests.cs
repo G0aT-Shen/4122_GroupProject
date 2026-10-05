@@ -1,0 +1,100 @@
+using System.Collections;
+using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
+using UnityEngine.SceneManagement;
+using UnityEngine.TestTools;
+using Whisper.Levels;
+using Whisper.Presentation;
+
+namespace Whisper.Tests.PlayMode
+{
+    public sealed class CourtyardInteractionPlayModeTests
+    {
+        private DrownedPortCampaign _campaign;
+        private GameObject _player;
+        private Keyboard _keyboard;
+        private Scene _scene;
+        private InputSettings.BackgroundBehavior _background;
+#if UNITY_EDITOR
+        private InputSettings.EditorInputBehaviorInPlayMode _editorInput;
+#endif
+        [UnitySetUp]
+        public IEnumerator Setup()
+        {
+            Time.timeScale = 1;
+            _background = InputSystem.settings.backgroundBehavior;
+            InputSystem.settings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
+#if UNITY_EDITOR
+            _editorInput = InputSystem.settings.editorInputBehaviorInPlayMode;
+            InputSystem.settings.editorInputBehaviorInPlayMode = InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
+#endif
+            _keyboard = InputSystem.AddDevice<Keyboard>();
+            yield return SceneManager.LoadSceneAsync("Assets/_Project/Scenes/DrownedPortL01_25D/Playable.unity");
+            yield return null;
+            _scene = SceneManager.GetActiveScene();
+            _campaign = Object.FindAnyObjectByType<DrownedPortCampaign>();
+            _player = GameObject.Find("Player");
+        }
+        [UnityTearDown]
+        public IEnumerator Teardown()
+        {
+            Time.timeScale = 1;
+            if (_scene.IsValid() && _scene.isLoaded)
+            {
+                SceneManager.SetActiveScene(SceneManager.CreateScene("Courtyard Test Cleanup"));
+                yield return SceneManager.UnloadSceneAsync(_scene);
+            }
+            if (_keyboard != null) InputSystem.RemoveDevice(_keyboard);
+            InputSystem.settings.backgroundBehavior = _background;
+#if UNITY_EDITOR
+            InputSystem.settings.editorInputBehaviorInPlayMode = _editorInput;
+#endif
+        }
+        private IEnumerator Press(Key key)
+        {
+            InputSystem.QueueStateEvent(_keyboard, new KeyboardState(key));
+            yield return null; yield return null;
+            InputSystem.QueueStateEvent(_keyboard, new KeyboardState());
+            yield return null; yield return null;
+        }
+        private void AtPixel(float x, float y)
+        {
+            _player.transform.position = new Vector2(x - 640, 410 - y) * (.4292683f / 16f);
+            _player.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
+            Physics2D.SyncTransforms();
+        }
+        [UnityTest]
+        public IEnumerator CanceledRewardRequiresAltarAndLockedGateCannotTravel()
+        {
+            _campaign.Blessings.CancelPending();
+            yield return Press(Key.E);
+            Assert.That(_campaign.BlessingChoiceOpen, Is.False, "E in empty space must not claim a distant altar.");
+            AtPixel(873, 385);
+            yield return Press(Key.E);
+            Assert.That(_campaign.BlessingChoiceOpen, Is.False);
+            Assert.That(_campaign.RoomChoices.Count, Is.Zero, "The locked door cannot skip the entrance reward.");
+            AtPixel(644, 485);
+            yield return Press(Key.E);
+            Assert.That(_campaign.BlessingChoiceOpen, Is.True, "The nearby world altar must reopen the canceled offer.");
+            yield return Press(Key.Digit1);
+            Assert.That(_campaign.RoomCleared, Is.True);
+            Assert.That(_campaign.BlessingChoiceOpen, Is.False);
+        }
+        [UnityTest]
+        public IEnumerator ClearedGateTravelsAndDisposesCourtyardPresentation()
+        {
+            yield return Press(Key.Digit1);
+            var node = _campaign.CurrentNodeId;
+            AtPixel(873, 385);
+            yield return Press(Key.E);
+            Assert.That(_campaign.RoomChoices.Count, Is.GreaterThan(0));
+            yield return Press(Key.Digit1);
+            Assert.That(_campaign.CurrentNodeId, Is.Not.EqualTo(node));
+            Assert.That(Object.FindAnyObjectByType<CourtyardPresentation>(), Is.Null,
+                "Water, lamps and occluders must leave with the courtyard rather than leaking across rooms.");
+            Assert.That(Time.timeScale, Is.EqualTo(1));
+        }
+    }
+}

@@ -124,16 +124,20 @@ namespace Whisper.Presentation
             float angle=Mathf.Atan2(direction.y,direction.x)*Mathf.Rad2Deg;
             if(_attack.IsSkill)
             {
-                Spawn(_skill??Profile.skillFrames,(Vector2)transform.position+direction*Profile.skill.reach+Vector2.up*.25f,0,Vector3.one*1.55f,.44f,Color.white,order:18);
-                Shake(.07f);
-                Play(Profile.skillSound,.9f);
+                var scale=Mathf.Lerp(1.35f,1.8f,_attack.ReleasedCharge);
+                Spawn(_skill??Profile.skillFrames,(Vector2)transform.position+direction*_attack.CurrentMove.reach+Vector2.up*.25f,0,Vector3.one*scale,.44f,new Color(1,.84f,.6f),order:18);
+                Spawn(FreeVfxLibrary.Load("dust")??Profile.dustFrames,(Vector2)transform.position+direction*_attack.CurrentMove.reach,0,Vector3.one*scale,.3f,new Color(.63f,.75f,.74f),order:2);
+                Play(Profile.skillSound,Mathf.Lerp(.95f,.75f,_attack.ReleasedCharge));
             }
             else
             {
                 var center=(Vector2)transform.position+Vector2.up*.8f+direction*.55f;
-                float size=_attack.ComboIndex==2?1.65f:1.4f;
-                Spawn(_slash??Profile.slashFrames,center,angle,new Vector3(size,_attack.ComboIndex==1?-size:size,1),.28f,Color.white,order:18);
-                Play(Profile.swingSound,1f+_attack.ComboIndex*.08f);
+                var returning=_attack.ComboIndex==1;
+                var heavy=_attack.ComboIndex==2;
+                float size=heavy?1.65f:returning?1.25f:1.4f;
+                Spawn(_slash??Profile.slashFrames,center,angle+(heavy?65:0),new Vector3(size,returning?-size:size,1),heavy?.32f:.24f,returning?new Color(.7f,.88f,.86f):new Color(1,.88f,.67f),order:18);
+                if(heavy)Spawn(FreeVfxLibrary.Load("dust")??Profile.dustFrames,(Vector2)transform.position+direction*_attack.CurrentMove.reach,0,Vector3.one*1.2f,.28f,new Color(.7f,.75f,.72f),order:2);
+                Play(Profile.swingSound,heavy?.8f:returning?1.15f:1f);
             }
         }
         private void OnHit(Health target,Vector2 point,float amount)
@@ -197,6 +201,18 @@ namespace Whisper.Presentation
             if(_viewCamera==null)return;
             if(_numberStyle==null)_numberStyle=new GUIStyle(GUI.skin.label){font=CrispHud.Font,fontStyle=FontStyle.Bold,alignment=TextAnchor.MiddleCenter};
             var oldMatrix=GUI.matrix;GUI.matrix=Matrix4x4.identity;
+            if(_attack.IsCharging)
+            {
+                var p=_viewCamera.WorldToScreenPoint(transform.position+Vector3.up*2.5f);
+                if(p.z>0)
+                {
+                    var bar=new Rect(Mathf.Round(p.x)-32,Mathf.Round(Screen.height-p.y),64,6);
+                    var old=GUI.color;
+                    GUI.color=new Color(.07f,.09f,.11f);GUI.DrawTexture(bar,Texture2D.whiteTexture);
+                    GUI.color=new Color(.94f,.73f,.35f);GUI.DrawTexture(new Rect(bar.x+1,bar.y+1,62*_attack.ChargeProgress,4),Texture2D.whiteTexture);
+                    GUI.color=old;
+                }
+            }
             foreach(var number in _numbers)
             {
                 if(!number.live)continue;

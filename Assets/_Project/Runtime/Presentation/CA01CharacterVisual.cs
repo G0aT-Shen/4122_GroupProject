@@ -25,6 +25,7 @@ namespace Whisper.Presentation
         private static readonly int FacingId=Animator.StringToHash("Facing");
         private static readonly int SpeedId=Animator.StringToHash("Speed");
         private static readonly int DeadId=Animator.StringToHash("Dead");
+        private const float ChargePoseTime=.375f;
         private static readonly string[] Actions={"Attack","Attack2","Attack3","Dash","Hit","Death","Interact"};
         private void Awake()
         {
@@ -38,13 +39,13 @@ namespace Whisper.Presentation
             _attack=GetComponentInParent<PlayerAttack>();
             _health=GetComponentInParent<Health>();
             _body=GetComponentInParent<Rigidbody2D>();
-            if(_attack!=null) { _attack.Attacked+=OnAttack; _attack.AttackEnded+=Recover; _attack.ActiveWindowOpened+=OnStrike; }
+            if(_attack!=null) { _attack.Attacked+=OnAttack; _attack.AttackEnded+=Recover; _attack.ActiveWindowOpened+=OnStrike; _attack.ChargeStarted+=OnCharge; }
             if(_player!=null) { _player.DashStarted+=OnDash; _player.DashEnded+=Recover; }
             if(_health!=null) { _health.Damaged+=OnDamaged; _health.Died+=PlayDeath; }
         }
         private void OnDisable()
         {
-            if(_attack!=null) { _attack.Attacked-=OnAttack; _attack.AttackEnded-=Recover; _attack.ActiveWindowOpened-=OnStrike; }
+            if(_attack!=null) { _attack.Attacked-=OnAttack; _attack.AttackEnded-=Recover; _attack.ActiveWindowOpened-=OnStrike; _attack.ChargeStarted-=OnCharge; }
             if(_player!=null) { _player.DashStarted-=OnDash; _player.DashEnded-=Recover; }
             if(_health!=null) { _health.Damaged-=OnDamaged; _health.Died-=PlayDeath; }
             transform.localPosition=_restPosition; _renderer.color=Color.white; _strikeOffset=Vector2.zero;
@@ -56,7 +57,7 @@ namespace Whisper.Presentation
                 var speed=_body!=null ? _body.linearVelocity.magnitude : 0;
                 // The authored controller switches to run at six; gameplay top speed is five.
                 SetLocomotion(_player.Facing,speed>=_player.MoveSpeed*.72f ? speed*1.45f : speed);
-                _animator.speed=_player.IsImpactPaused ? 0 : _playbackSpeed;
+                _animator.speed=_player.IsImpactPaused || (_attack!=null && _attack.IsCharging) ? 0 : _playbackSpeed;
             }
             if(_player==null || !_player.IsImpactPaused)
                 _strikeOffset=Vector2.MoveTowards(_strikeOffset,Vector2.zero,Time.deltaTime*1.5f);
@@ -77,18 +78,26 @@ namespace Whisper.Presentation
         }
         private string DirectionSuffix() => _animator.GetInteger(FacingId)==2 ? "s" : _animator.GetInteger(FacingId)==1 ? "b" : "f";
         private void ClearTriggers() { foreach(var action in Actions)_animator.ResetTrigger(action); }
+        private void OnCharge()
+        {
+            SetLocomotion(_attack.AttackDirection,0);
+            ClearTriggers(); _playbackSpeed=0; _animator.speed=0;
+            _animator.Play("attack3_"+DirectionSuffix(),0,ChargePoseTime);
+            _animator.Update(0);
+        }
         private void OnAttack()
         {
             SetLocomotion(_attack.AttackDirection,0);
             int step=_attack.IsSkill?2:_attack.ComboIndex;
             string action=step==0?"attack":step==1?"attack2":"attack3";
             _sourceDuration=step==2?8f/14f:.5f;
-            // Adapted crowbar frame seven (index six) lands halfway through each clip.
-            _playbackSpeed=(_sourceDuration*.5f)/Mathf.Max(.01f,_attack.CurrentMove.windup);
+            // Tide-hook frame seven (index six) lands halfway through each clip.
+            var start=_attack.IsSkill && _attack.ReleasedCharge>0 ? ChargePoseTime : 0;
+            _playbackSpeed=(_sourceDuration*(.5f-start))/Mathf.Max(.01f,_attack.CurrentMove.windup);
             _attackState=action+"_"+DirectionSuffix();
             _strikeOffset=-_attack.AttackDirection*.10f;
             ClearTriggers(); _animator.speed=_playbackSpeed;
-            _animator.Play(_attackState,0,0);
+            _animator.Play(_attackState,0,start);
         }
         private void OnStrike()
         {

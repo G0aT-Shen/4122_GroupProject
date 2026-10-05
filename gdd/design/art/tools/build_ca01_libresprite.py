@@ -19,27 +19,15 @@ NEAR=Image.Resampling.NEAREST
 for p in [SRC/'layers',SRC/'previews',SRC/'gifs',SRC/'frames',DST]: p.mkdir(parents=True,exist_ok=True)
 
 def extract():
-    ref=Image.open(REF).convert('RGB')
     seeds={}
-    # Camera and costume are retained from the three user-approved orthographic drawings.
-    for direction,rect in {'f':(32,30,320,488),'b':(363,30,675,488),'s':(704,30,995,488)}.items():
-        crop=ref.crop(rect)
-        a=np.array(crop,dtype=np.int16)
-        r,g,b=a[:,:,0],a[:,:,1],a[:,:,2]
-        candidate=(r>=26)&(r<=68)&(g-r>=0)&(g-r<=16)&(b-g>=0)&(b-g<=17)&(b<=87)
-        seen=np.zeros(candidate.shape,dtype=bool)
-        hh,ww=candidate.shape
-        q=deque([(x,0) for x in range(ww)]+[(x,hh-1) for x in range(ww)]+[(0,y) for y in range(hh)]+[(ww-1,y) for y in range(hh)])
-        while q:
-            x,y=q.popleft()
-            if x<0 or y<0 or x>=ww or y>=hh or seen[y,x] or not candidate[y,x]:continue
-            seen[y,x]=True
-            q.extend(((x-1,y),(x+1,y),(x,y-1),(x,y+1)))
-        rgba=np.array(crop.convert('RGBA'));rgba[seen]=0
-        # Clean isolated exterior JPEG-like flecks; retain the continuous black character outline.
-        mask=Image.fromarray((~seen).astype('uint8')*255).filter(ImageFilter.MedianFilter(3))
-        rgba[:,:,3]=np.array(mask)
-        clean=Image.fromarray(rgba)
+    # Use the registered silhouette cutouts from LibreSprite. A color flood
+    # mistakes edge-connected dark cloth for the blue-gray background.
+    for direction in ('f','b','s'):
+        native=SRC/'alpha_repair_2026-10-05'/f'native_{direction}.png'
+        if not native.exists():
+            raise FileNotFoundError(f'Run recut_ca01_reference.js and crop native views first: {native}')
+        clean=Image.open(native).convert('RGBA')
+        assert set(np.unique(np.array(clean)[:,:,3]))=={0,255}, 'Native cutout must retain binary alpha'
         clean=clean.crop(clean.getbbox())
         # Same character height and foot baseline in all views; no per-frame autosizing.
         sz=(round(clean.width*116/clean.height),116)
@@ -195,7 +183,7 @@ def write_ase(path,frames,tags,layer_names):
 
 def build():
     seeds,colors=extract()
-    manifest={'asset':'chr_hushed_ca01','version':'1.0.0','canvasWidth':W,'canvasHeight':H,'identityWidth':96,'identityHeight':128,'ppu':PPU,'pivotX':.5,'pivotY':(H-PY)/H,'directions':['f','b','s'],'sideFacing':'right','mirrorForLeft':True,'sourceReference':str(REF.relative_to(ROOT)).replace('\\','/'),'sourceSHA256':hashlib.sha256(REF.read_bytes()).hexdigest(),'method':'user-reference pixel cleanup; hand-masked layers; authored articulated key poses; nearest pixel resampling','externalAssets':[],'clips':[]}
+    manifest={'asset':'chr_hushed_ca01','version':'1.1.0','canvasWidth':W,'canvasHeight':H,'identityWidth':96,'identityHeight':128,'ppu':PPU,'pivotX':.5,'pivotY':(H-PY)/H,'directions':['f','b','s'],'sideFacing':'right','mirrorForLeft':True,'sourceReference':str(REF.relative_to(ROOT)).replace('\\','/'),'sourceSHA256':hashlib.sha256(REF.read_bytes()).hexdigest(),'method':'LibreSprite registered reference silhouettes; original RGB native cutouts; nearest resampling; hand-masked articulated layers','alphaRepair':'alpha_repair_2026-10-05','externalAssets':[],'clips':[]}
     contacts=[];qa=[]
     names=['underpaint','boot_far','boot_near','coat_tails','torso','head','weapon_arm','brass_arm']
     for d,seed in seeds.items():

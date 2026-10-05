@@ -14,6 +14,7 @@ using Object = UnityEngine.Object;
 
 namespace Whisper.Tests.PlayMode
 {
+    // Covers the real tide-hook rig together with input, timing, charge and collision behavior.
     public sealed class CombatPlayModeTests
     {
         private GameObject _player;
@@ -136,6 +137,111 @@ namespace Whisper.Tests.PlayMode
             Assert.That(target.Current,Is.EqualTo(94));Assert.That(_attack.TrySkill(),Is.False);
             Assert.That(_attack.TryAttack(Time.time),Is.True,"Skill cooldown does not block normal attacks");
         }
+
+        [UnityTest]
+        public IEnumerator ChargeDoesNoEarlyDamageAndFullChargeAutoReleases()
+        {
+            var target=Target(new Vector2(3f,0),true);
+            Assert.That(_attack.BeginSkillCharge(),Is.True);
+            Assert.That(_attack.Phase,Is.EqualTo("CHARGE"));
+            yield return new WaitForSeconds(.25f);
+            Assert.That(target.Current,Is.EqualTo(100));
+            Assert.That(_attack.SkillCooldownRemaining,Is.Zero,"Holding cannot consume cooldown");
+            Assert.That(_attack.TryAttack(Time.time),Is.False);
+            yield return Until(()=>!_attack.IsCharging);
+            Assert.That(_attack.ReleasedCharge,Is.EqualTo(1).Within(.001f));
+            Assert.That(_attack.CurrentMove.damage,Is.EqualTo(9));
+            Assert.That(_controller.TryDash(Vector2.right),Is.False,"Released windup cannot be canceled");
+            yield return Until(()=>!_attack.IsAttacking);
+            Assert.That(target.Current,Is.EqualTo(91),"Full charge extends range and still hits once");
+        }
+
+        [UnityTest]
+        public IEnumerator PartialChargeReleaseScalesDamageAndLocksDirection()
+        {
+            var target=Target(new Vector2(1.3f,0));
+            Assert.That(_attack.BeginSkillCharge(),Is.True);
+            yield return new WaitForSeconds(.3f);
+            var progress=_attack.ChargeProgress;
+            _controller.Face(Vector2.left);
+            Assert.That(_attack.ReleaseSkillCharge(),Is.True);
+            Assert.That(_attack.AttackDirection.x,Is.GreaterThan(.9f));
+            var damage=Mathf.RoundToInt(Mathf.Lerp(6,9,progress));
+            Assert.That(_attack.CurrentMove.damage,Is.EqualTo(damage));
+            Assert.That(_attack.SkillCooldownRemaining,Is.GreaterThan(2.8f));
+            yield return Until(()=>!_attack.IsAttacking);
+            Assert.That(target.Current,Is.EqualTo(100-damage));
+        }
+
+        [UnityTest]
+        public IEnumerator ChargeDashAndUiCancellationNeverReleaseOrSpendCooldown()
+        {
+            var target=Target(new Vector2(1.3f,0));
+            Assert.That(_attack.BeginSkillCharge(),Is.True);
+            yield return new WaitForSeconds(.1f);
+            Assert.That(_controller.TryDash(Vector2.up),Is.True);
+            Assert.That(_attack.ReleaseSkillCharge(),Is.False);
+            Assert.That(_attack.SkillCooldownRemaining,Is.Zero);
+            yield return Until(()=>!_controller.IsDashing);
+            Assert.That(_attack.BeginSkillCharge(),Is.True);
+            _input.SwitchToUi();yield return null;
+            Assert.That(_attack.IsCharging,Is.False);
+            Assert.That(_attack.ReleaseSkillCharge(),Is.False);
+            Assert.That(_attack.SkillCooldownRemaining,Is.Zero);
+            yield return new WaitForSeconds(.8f);
+            Assert.That(target.Current,Is.EqualTo(100));
+        }
+
+        [UnityTest]
+        public IEnumerator ArcDoesNotHitBehindAndReturnHookPullsEnemy()
+        {
+            _profile.combo[0].radius=2.1f;
+            var behind=Target(new Vector2(-.8f,0));
+            _attack.TryAttack(Time.time);yield return Until(()=>!_attack.IsAttacking);
+            Assert.That(behind.Current,Is.EqualTo(100),"Broad overlap must be filtered by facing arc");
+            var target=Target(new Vector2(1.3f,0),true);
+            var body=target.gameObject.AddComponent<Rigidbody2D>();body.gravityScale=0;
+            var chaser=target.gameObject.AddComponent<Whisper.Enemy.EnemyChaser>();
+            Set(chaser,"target",_player.transform);Set(chaser,"targetHealth",_health);Set(chaser,"moveSpeed",0f);
+            Assert.That(_attack.TryAttack(Time.time),Is.True);
+            Assert.That(_attack.ComboIndex,Is.EqualTo(1));
+            yield return Until(()=>target.Current<100);
+            yield return new WaitForFixedUpdate();yield return new WaitForFixedUpdate();
+            Assert.That(target.Current,Is.EqualTo(98));
+            Assert.That(body.linearVelocity.x,Is.LessThan(0),"Return hook must pull toward the player");
+        }
+
+        [UnityTest]
+        public IEnumerator KeyboardQPressAndReleaseActuallyDrivesCharge()
+        {
+            var previousBackground=InputSystem.settings.backgroundBehavior;
+#if UNITY_EDITOR
+            var previousEditorInput=InputSystem.settings.editorInputBehaviorInPlayMode;
+#endif
+            try
+            {
+                InputSystem.settings.backgroundBehavior=InputSettings.BackgroundBehavior.IgnoreFocus;
+#if UNITY_EDITOR
+                InputSystem.settings.editorInputBehaviorInPlayMode=InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
+#endif
+                _keyboard=InputSystem.AddDevice<Keyboard>();
+                InputSystem.QueueStateEvent(_keyboard,new KeyboardState(Key.Q));
+                yield return Until(()=>_attack.IsCharging);
+                yield return new WaitForSeconds(.1f);
+                InputSystem.QueueStateEvent(_keyboard,new KeyboardState());
+                yield return Until(()=>!_attack.IsCharging);
+                Assert.That(_attack.IsSkill,Is.True);
+                Assert.That(_attack.ReleasedCharge,Is.GreaterThan(0).And.LessThan(1));
+                yield return Until(()=>!_attack.IsAttacking);
+            }
+            finally
+            {
+                InputSystem.settings.backgroundBehavior=previousBackground;
+#if UNITY_EDITOR
+                InputSystem.settings.editorInputBehaviorInPlayMode=previousEditorInput;
+#endif
+            }
+        }
         [UnityTest]
         public IEnumerator HurtUiAndDeathCancelBufferedActions()
         {
@@ -193,6 +299,26 @@ namespace Whisper.Tests.PlayMode
         }
 #if UNITY_EDITOR
         [UnityTest]
+        public IEnumerator RealCA01RigHoldsRaisedChargePoseAndReleasesWithoutRewind()
+        {
+            var prefab=UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Project/Art/Sprites/chr_hushed_ca01/ca01_character.prefab");
+            var rig=Object.Instantiate(prefab,_player.transform,false);
+            var animator=rig.GetComponent<Animator>();var renderer=rig.GetComponent<SpriteRenderer>();
+            Assert.That(_attack.BeginSkillCharge(),Is.True);
+            yield return new WaitForSeconds(.15f);
+            Assert.That(renderer.sprite.name,Is.EqualTo("attack3_s_004"));
+            Assert.That(renderer.color.a,Is.EqualTo(1));
+            Assert.That(animator.speed,Is.Zero);
+            Assert.That(_attack.ReleaseSkillCharge(),Is.True);
+            animator.Update(0);
+            Assert.That(renderer.sprite.name,Is.EqualTo("attack3_s_004"),"Release must continue the held pose, not rewind it");
+            yield return Until(()=>!_attack.IsAttacking);
+            yield return null;
+            Assert.That(renderer.sprite.name,Is.EqualTo("idle_s_000"));
+            Assert.That(animator.speed,Is.EqualTo(1));
+        }
+
+        [UnityTest]
         public IEnumerator RealCA01RigShowsStrikePoseAtDamageWindow()
         {
             var prefab=UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Project/Art/Sprites/chr_hushed_ca01/ca01_character.prefab");
@@ -204,7 +330,7 @@ namespace Whisper.Tests.PlayMode
             Assert.That(_attack.TrySkill(),Is.True);
             yield return Until(()=>_attack.Phase=="STRIKE");yield return null;
             Assert.That(animator.GetCurrentAnimatorStateInfo(0).IsName("attack3_s"),Is.True);
-            Assert.That(renderer.sprite.name,Is.EqualTo("chr_hushed_attack3_s_05"),"Damage must align with the authored strike frame");
+            Assert.That(renderer.sprite.name,Is.EqualTo("attack3_s_006"),"Tide-hook contact is authored at frame index six");
         }
 #endif
     }

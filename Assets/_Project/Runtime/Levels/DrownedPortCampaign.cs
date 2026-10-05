@@ -266,12 +266,17 @@ namespace Whisper.Levels
             player.transform.position = ToWorld(entry?.screenFootPx ?? new[] { _room.canvasPx[0] / 2, _room.canvasPx[1] / 2 });
             player.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
             _blessingRuntime?.BeginRoom(id,_roomInstance.transform);
-            _coverArtwork = node.Kind == RoomKind.Entrance;
+            var combatArtwork = _roomInstance.GetComponent<CombatRoomArtwork>();
+            combatArtwork?.BindPlayer(player.transform, this);
+            _coverArtwork = node.Kind == RoomKind.Entrance || combatArtwork != null;
             roomCamera.rect = new Rect(0f, 0f, 1f, 1f);
             roomCamera.transform.position = new Vector3(0f, 0f, roomCamera.transform.position.z);
             if (_coverArtwork)
             {
-                _artBounds = _roomInstance.transform.Find("ground").GetComponent<SpriteRenderer>().bounds;
+                _artBounds = combatArtwork != null ? combatArtwork.ArtworkBounds :
+                    _roomInstance.TryGetComponent<EntranceRoomArtwork>(out var artwork)
+                    ? artwork.ArtworkBounds
+                    : _roomInstance.transform.Find("ground").GetComponent<SpriteRenderer>().bounds;
                 FrameArtwork(true);
             }
             else roomCamera.orthographicSize = _room.canvasPx[1] / 32f + 1.25f;
@@ -711,7 +716,7 @@ namespace Whisper.Levels
                 var controlsY = viewHeight - bottom - 33f;
                 CrispHud.Box(new Rect(left, controlsY, controlsWidth, 33f), GUIContent.none);
                 CrispHud.Label(new Rect(left + 11f, controlsY + 6f, controlsWidth - 22f, 22f),
-                    "WASD 移动  ·  左键/J 攻击  ·  Space 冲刺  ·  Q 技能", _hudMutedStyle);
+                    "WASD走 · J/左键连击 · 空格闪避 · Q蓄力/松开砸", _hudMutedStyle);
                 var hint = RoomCleared ? IsNearExit() ? "E · 选择下一间房" : "前往上方后门" :
                     _room.id == "entrance" ? "靠近中央祭印 · E 调查" :
                     (IsCombatRoom(_room.id) && ActiveEnemyCount == 0) ? "E · 领取赐福" :
