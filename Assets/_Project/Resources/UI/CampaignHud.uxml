@@ -1,0 +1,46 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+  <ui:VisualElement name="campaignHud" picking-mode="Ignore">
+    <ui:VisualElement name="sanTint" picking-mode="Ignore">
+      <ui:VisualElement class="san-edge edge-top" picking-mode="Ignore" />
+      <ui:VisualElement class="san-edge edge-bottom" picking-mode="Ignore" />
+      <ui:VisualElement class="san-edge edge-left" picking-mode="Ignore" />
+      <ui:VisualElement class="san-edge edge-right" picking-mode="Ignore" />
+    </ui:VisualElement>
+    <ui:VisualElement name="safeHud" picking-mode="Ignore">
+      <ui:VisualElement name="statsPanel" class="panel">
+        <ui:Label name="roomName" class="title" />
+        <ui:Label name="healthValue" />
+        <ui:ProgressBar name="healthBar" low-value="0" high-value="100" />
+        <ui:Label name="sanValue" />
+        <ui:ProgressBar name="sanBar" low-value="0" high-value="100" />
+        <ui:Label name="heldGods" class="muted" />
+        <ui:Label name="combatStatus" class="muted" />
+        <ui:Button name="mistAction" focusable="false" />
+        <ui:Button name="sacrificeAction" focusable="false" />
+      </ui:VisualElement>
+      <ui:VisualElement name="toolbar" class="panel">
+        <ui:Button name="openOwned" text="赐福" focusable="false" />
+        <ui:Button name="openSettings" text="暂停 / 设置" focusable="false" />
+      </ui:VisualElement>
+      <ui:VisualElement name="bottomPanel" class="panel" picking-mode="Ignore">
+        <ui:Label name="interactionHint" class="title" picking-mode="Ignore" />
+        <ui:Label text="WASD 移动 · J/左键连击 · 空格闪避 · Q 蓄力 · Esc 设置" class="muted" picking-mode="Ignore" />
+        <ui:Label name="notice" picking-mode="Ignore" />
+      </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:VisualElement name="modalShade">
+      <ui:VisualElement name="modalPanel" class="panel">
+        <ui:Label name="modalTitle" class="title" />
+        <ui:ScrollView name="modalBody" mode="Vertical" />
+        <ui:ScrollView name="settingsBody" mode="Vertical">
+          <ui:Slider name="masterVolume" label="总音量" low-value="0" high-value="1" />
+          <ui:Slider name="effectsVolume" label="音效音量" low-value="0" high-value="1" />
+          <ui:Toggle name="screenShake" label="屏幕震动" />
+          <ui:Toggle name="reducedMotion" label="减少战斗动态反馈" />
+          <ui:DropdownField name="sanIntensity" label="理智画面扰动" />
+        </ui:ScrollView>
+        <ui:Button name="modalCancel" text="Esc · 返回" />
+      </ui:VisualElement>
+    </ui:VisualElement>
+  </ui:VisualElement>
+</ui:UXML>

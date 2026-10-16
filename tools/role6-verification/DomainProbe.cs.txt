@@ -1,0 +1,60 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
+using System.Web.Script.Serialization;
+using NUnit.Framework;
+
+public static class DomainProbe
+{
+    public static int Main()
+    {
+        // A controlled fixture, not a substitute for Resources import/catalog verification in Unity.
+        string[][] ids = {
+            new[] { "sun_brand", "sun_embers", "sun_reverse_candle", "sun_ember_shield", "sun_warmth", "sun_break_mist" },
+            new[] { "night_curtain", "night_shadow", "night_slumber", "night_veil", "night_hunter", "night_shroud" },
+            new[] { "maw_feast", "maw_sacrifice", "maw_echo", "maw_hunger", "maw_tide", "maw_shell" }
+        };
+        string[] gods = { "KindledSun", "MutedNight", "DevouringMaw" };
+        var entries = new List<object>();
+        for (var god = 0; god < ids.Length; god++)
+            for (var i = 0; i < ids[god].Length; i++)
+            {
+                var id = ids[god][i]; var rarity = i % 3;
+                entries.Add(new { id, name = id, god = gods[god], rarity = new[] { "Common", "Rare", "Legendary" }[rarity],
+                    selectionSanCost = rarity == 0 ? 0 : 10, activeSanCost = id == "maw_sacrifice" ? 10 : 0,
+                    isActive = id == "maw_sacrifice" || id == "sun_break_mist", effectType = "Fixture", description = id });
+            }
+        UnityEngine.Resources.CatalogFixture = new JavaScriptSerializer().Serialize(new { blessings = entries });
+        Console.WriteLine("Standalone domain checks: actual production/test sources, engine shims, synthetic 18-card fixture. NOT Unity Test Runner.");
+        var passed = 0; var failed = 0;
+        foreach (var type in Assembly.GetExecutingAssembly().GetTypes().Where(t => t.Namespace == "Whisper.Tests.EditMode").OrderBy(t => t.Name))
+        {
+            foreach (var method in type.GetMethods().OrderBy(m => m.Name))
+            {
+                var cases = method.GetCustomAttributes(typeof(TestCaseAttribute), false).Cast<TestCaseAttribute>().Select(c => c.Arguments).ToList();
+                if (cases.Count == 0 && method.IsDefined(typeof(TestAttribute), false)) cases.Add(Array.Empty<object>());
+                foreach (var arguments in cases)
+                {
+                    var fixture = Activator.CreateInstance(type);
+                    try
+                    {
+                        foreach (var setup in type.GetMethods().Where(m => m.IsDefined(typeof(SetUpAttribute), false))) setup.Invoke(fixture, null);
+                        method.Invoke(fixture, arguments); passed++;
+                        Console.WriteLine("PASS " + type.Name + "." + method.Name + "(" + string.Join(",", arguments) + ")");
+                    }
+                    catch (Exception error)
+                    {
+                        failed++; Console.WriteLine("FAIL " + type.Name + "." + method.Name + ": " + (error.InnerException ?? error));
+                    }
+                    finally
+                    {
+                        foreach (var teardown in type.GetMethods().Where(m => m.IsDefined(typeof(TearDownAttribute), false))) teardown.Invoke(fixture, null);
+                    }
+                }
+            }
+        }
+        Console.WriteLine($"DOMAIN_RESULT passed={passed} failed={failed}");
+        return failed == 0 ? 0 : 1;
+    }
+}
