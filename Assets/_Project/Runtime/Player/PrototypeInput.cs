@@ -16,13 +16,19 @@ namespace Whisper.Player
         private InputAction _dash, _skill, _aimPointer, _aimStick;
         private Camera _camera;
 
-        public Vector2 Move => _move != null && _move.enabled ? _move.ReadValue<Vector2>() : Vector2.zero;
-        public bool AttackPressed => GameplayActive && _attack.WasPressedThisFrame();
+        private int _suppressedFrame = -1;
+        private bool AcceptGameplay => GameplayActive && _suppressedFrame != Time.frameCount;
+        public void SuppressGameplayThisFrame() => _suppressedFrame = Time.frameCount;
+        public Vector2 Move => AcceptGameplay && _move != null && _move.enabled ? _move.ReadValue<Vector2>() : Vector2.zero;
+        // UI Toolkit pointer events do not consume InputAction presses automatically.
+        public bool PointerBlocked { get; set; }
+        public bool AttackPressed => AcceptGameplay && _attack.WasPressedThisFrame() &&
+            !(_attack.activeControl?.device is Mouse && PointerBlocked);
         public bool RestartPressed => UiActive && _restart.WasPressedThisFrame();
-        public bool DashPressed => GameplayActive && _dash != null && _dash.WasPressedThisFrame();
-        public bool SkillPressed => GameplayActive && _skill != null && _skill.WasPressedThisFrame();
-        public bool SkillHeld => GameplayActive && _skill != null && _skill.IsPressed();
-        public bool SkillReleased => GameplayActive && _skill != null && _skill.WasReleasedThisFrame();
+        public bool DashPressed => AcceptGameplay && _dash != null && _dash.WasPressedThisFrame();
+        public bool SkillPressed => AcceptGameplay && _skill != null && _skill.WasPressedThisFrame();
+        public bool SkillHeld => AcceptGameplay && _skill != null && _skill.IsPressed();
+        public bool SkillReleased => AcceptGameplay && _skill != null && _skill.WasReleasedThisFrame();
         public bool GameplayActive => _gameplay != null && _gameplay.enabled;
         public bool UiActive => _ui != null && _ui.enabled;
 

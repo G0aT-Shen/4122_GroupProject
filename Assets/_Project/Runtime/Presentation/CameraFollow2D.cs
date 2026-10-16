@@ -21,7 +21,8 @@ namespace Whisper.Presentation
             var desired = new Vector3(target.position.x, target.position.y, current.z);
             _impact = Mathf.MoveTowards(_impact,0,Time.unscaledDeltaTime*.7f);
             float phase=Time.unscaledTime*70f;
-            _lastOffset = CombatEffects.ReducedMotion ? Vector3.zero : new Vector3(Mathf.Sin(phase),Mathf.Sin(phase*1.3f),0)*_impact;
+            _lastOffset = CombatEffects.ReducedMotion || !PresentationSettings.ScreenShake || Time.timeScale == 0
+                ? Vector3.zero : new Vector3(Mathf.Sin(phase),Mathf.Sin(phase*1.3f),0)*_impact;
             transform.position = Vector3.Lerp(current, desired, 1f - Mathf.Pow(smoothing, Time.deltaTime * 60f)) + _lastOffset;
         }
 
