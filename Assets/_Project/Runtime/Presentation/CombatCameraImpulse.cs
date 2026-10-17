@@ -13,7 +13,7 @@ namespace Whisper.Presentation
         private void LateUpdate()
         {
             _strength = Mathf.MoveTowards(_strength, 0, Time.deltaTime * .85f);
-            if (CombatEffects.ReducedMotion || Time.timeScale == 0) return;
+            if (CombatEffects.ReducedMotion || !PresentationSettings.ScreenShake || Time.timeScale == 0) return;
             var phase = Time.time * 65f;
             _offset = new Vector3(Mathf.Sin(phase), Mathf.Sin(phase * 1.27f), 0) * _strength;
             transform.position += _offset;

@@ -158,7 +158,7 @@ namespace Whisper.Blessings
         {
             bool lowHealth=Has("sun_reverse_candle") && _health.ExactCurrent<_health.Max*.3f;
             bool highSan=Has("sun_warmth") && _san.Current>=_san.Maximum*.75f;
-            bool lowSan=Has("maw_echo") && _san.Current<_san.Maximum*.3f;
+            bool lowSan=Has("maw_echo") && (long)_san.Current*10<(long)_san.Maximum*3;
             bool behind=false;
             if(_criticalStrike && Has("night_hunter") && target.TryGetComponent<EnemyChaser>(out var chaser))
             {

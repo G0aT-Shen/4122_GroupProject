@@ -1,0 +1,66 @@
+{
+  "checked_utc": "2026-10-15T15:46:18.168897+00:00",
+  "base_commit": "80c2a331760a6e84b05740bac99ab72d9c23f7ef",
+  "static_assets": {
+    "ok": true,
+    "new_assets": 15,
+    "unique_new_guids": 15,
+    "uxml_bindings": 26,
+    "scope": "Source/assets only. Not Unity compilation, import, play mode or visual QA.",
+    "errors": []
+  },
+  "domain_probe": {
+    "passed": 30,
+    "failed": 0,
+    "actual_output": [
+      "Standalone domain checks: actual production/test sources, engine shims, synthetic 18-card fixture. NOT Unity Test Runner.",
+      "PASS BlessingPoolExhaustionTests.AllEighteenCanBeAcquiredExactlyOnceAndPoolEndsWithoutModalOrCharge()",
+      "PASS BlessingPoolExhaustionTests.CachedOfferDropsCardsAcquiredElsewhereWithoutRerollingSurvivors()",
+      "PASS BlessingPoolExhaustionTests.ShortPoolsReturnOnlyUnownedCardsAndExhaustedGodIsNotDrawn()",
+      "PASS BlessingServiceTests.AllThreeGodsCoexistAndAClaimedRoomCannotOverwritePreviousBlessings()",
+      "PASS BlessingServiceTests.CancelReopensTheSameOfferAndWrongStaleOrRepeatedConfirmDoesNotCharge()",
+      "PASS BlessingServiceTests.CatalogHasSixCardsPerGodAndSeparateSelectionAndActivationCosts()",
+      "PASS BlessingServiceTests.HeldGodGetsOneAndAHalfWeightWhileOtherGodsRemainAvailable()",
+      "PASS BlessingServiceTests.ReentrantOrThrowingEffectsCannotDoubleChargeOrLeaveServiceLocked()",
+      "PASS BlessingServiceTests.SameContextAndSeedReproduceOneGodWithThreeDifferentCards(100,100)",
+      "PASS BlessingServiceTests.SameContextAndSeedReproduceOneGodWithThreeDifferentCards(100,70)",
+      "PASS BlessingServiceTests.SameContextAndSeedReproduceOneGodWithThreeDifferentCards(100,30)",
+      "PASS BlessingServiceTests.SameContextAndSeedReproduceOneGodWithThreeDifferentCards(100,29)",
+      "PASS BlessingServiceTests.SameContextAndSeedReproduceOneGodWithThreeDifferentCards(80,56)",
+      "PASS BlessingServiceTests.SelectionAndOnlySuccessfulActivationProduceSeparateLedgerSources()",
+      "PASS BlessingUiBindingTests.ConfirmChargesOnceAndUpdatesOwnershipCancelNeverCharges()",
+      "PASS BlessingUiBindingTests.DisposeUnsubscribesAndCanBeBoundAgainAfterReenable()",
+      "PASS BlessingUiBindingTests.LateBindingReadsAlreadyOpenedEntranceAndPublishesSnapshot()",
+      "PASS BlessingUiBindingTests.QueuedClicksFromOldRunOrCanceledOfferCannotConfirmCurrentReward()",
+      "PASS BlessingUiBindingTests.RebindingTwiceDoesNotAccumulateSubscriptionsOrListenToOldRun()",
+      "PASS SanFeedbackTests.AbsoluteSanBoundaries(100,Clear)",
+      "PASS SanFeedbackTests.AbsoluteSanBoundaries(75,Clear)",
+      "PASS SanFeedbackTests.AbsoluteSanBoundaries(74,Anxious)",
+      "PASS SanFeedbackTests.AbsoluteSanBoundaries(50,Anxious)",
+      "PASS SanFeedbackTests.AbsoluteSanBoundaries(49,Hallucinating)",
+      "PASS SanFeedbackTests.AbsoluteSanBoundaries(25,Hallucinating)",
+      "PASS SanFeedbackTests.AbsoluteSanBoundaries(24,Mad)",
+      "PASS SanFeedbackTests.AbsoluteSanBoundaries(1,Mad)",
+      "PASS SanFeedbackTests.AbsoluteSanBoundaries(0,Collapsed)",
+      "PASS SanFeedbackTests.OffRemovesOverlayAndLowIsStrictlyWeaker()",
+      "PASS SanFeedbackTests.SettingsClampAndKeepPresentationPreferencesSeparate()",
+      "DOMAIN_RESULT passed=30 failed=0"
+    ],
+    "scope": "Production domain code and NUnit tests executed with synthetic 18-card fixture and engine/storage shims; not Unity Test Runner"
+  },
+  "compatibility_compilation": {
+    "test_output": [],
+    "runtime_output": [],
+    "runtime_exit": 0,
+    "scope": "Compatibility compilation against Unity 2022.3 references with InputSystem/TestTools shims and temporary Unity6 API substitutions, not target Unity compilation",
+    "tests_and_audit_exit": 0
+  },
+  "new_unity_test_cases": {
+    "editmode": 20,
+    "playmode": 20
+  },
+  "target_unity_6000_6_2f1_executed": false,
+  "unity_import_visual_qa_executed": false,
+  "windows_build_executed": false,
+  "git_stage_commit_push_performed": false
+}

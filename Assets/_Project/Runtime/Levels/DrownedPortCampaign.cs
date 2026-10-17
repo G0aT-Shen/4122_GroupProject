@@ -82,6 +82,31 @@ namespace Whisper.Levels
         public string CurrentNodeId => _currentNodeId;
         public RoomGraph Graph => _graph;
         public BlessingService Blessings => _blessings;
+        public Health PlayerHealth => _health;
+        public SanState PlayerSan => _san;
+        public PrototypeInput PlayerInput => _input;
+        public bool RoomChoiceOpen => _choiceOpen;
+        public string RoomTitle => _room?.name ?? "";
+        public int Wave => _wave;
+        public string Notice => Time.unscaledTime < _noticeUntil ? _notice : "";
+        public string InteractionHint => _courtyard != null && !string.IsNullOrEmpty(_courtyard.InteractionHint)
+            ? _courtyard.InteractionHint : RoomCleared ? "靠近后门按 E 选择下一间房" :
+                IsCombatRoom(_room?.id) ? "击败所有敌人，领取战后赐福" : "靠近房间地点按 E 调查";
+        private CampaignHudController _runtimeHud;
+        private bool _presentationMenu;
+        private int _presentationInputFrame = -1;
+        public bool PresentationMenuOpen => _presentationMenu;
+        public bool DebugPanelOpen
+        {
+            get
+            {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+                return _debugOpen;
+#else
+                return false;
+#endif
+            }
+        }
         public event Action RunStarted;
         public IReadOnlyList<string> RoomChoices => Array.AsReadOnly(_choices);
         public bool BlessingChoiceOpen => _blessings?.PendingOffer != null;
@@ -144,6 +169,7 @@ namespace Whisper.Levels
             _blessingEffects = player.GetComponent<FreeBlessingEffects>();
             if (_blessingEffects == null) _blessingEffects = player.AddComponent<FreeBlessingEffects>();
             StartSeededRun(runSeed);
+            _runtimeHud = CampaignHudController.Install(this);
         }
 
         public void StartSeededRun(int seed)
@@ -159,6 +185,7 @@ namespace Whisper.Levels
             runSeed = seed;
             _cleared.Clear();
             _victory = false; _fallbackUsed = false;
+            _presentationMenu = false;
             _health.Initialize(_health.Max);
             _san.Initialize(100, 100);
             _controller.ResetForRun();
@@ -203,6 +230,7 @@ namespace Whisper.Levels
             var numberPressed = -1;
             for (var i = 0; i < 9; i++)
                 if (Pressed(keyboard[(Key)((int)Key.Digit1 + i)], 3 + i)) numberPressed = i;
+            if (_presentationMenu || _presentationInputFrame == Time.frameCount) return;
             if (_health.IsDead || _victory)
             {
                 if (restart) Restart();
@@ -210,14 +238,19 @@ namespace Whisper.Levels
             }
             if (BlessingChoiceOpen)
             {
-                if (cancel) _blessings.CancelPending();
+                if (cancel) { _blessings.CancelPending(); _input.SuppressGameplayThisFrame(); }
                 else if (numberPressed >= 0 && numberPressed < 3) TryChooseBlessing(numberPressed);
                 return;
             }
             if (_choiceOpen)
             {
-                if (cancel) CloseChoice();
+                if (cancel) { CloseChoice(); _input.SuppressGameplayThisFrame(); }
                 else if (numberPressed >= 0 && numberPressed < _choices.Length) Choose(numberPressed);
+                return;
+            }
+            if (cancel && _runtimeHud != null && _runtimeHud.Ready)
+            {
+                _runtimeHud.OpenSettings();
                 return;
             }
             if(keyboard.zKey.wasPressedThisFrame) TryActivateBlessing("sun_break_mist");
@@ -531,13 +564,15 @@ namespace Whisper.Levels
         public bool TryChooseBlessing(int index)
         {
             var offer = _blessings?.PendingOffer;
-            return offer != null && index >= 0 && index < offer.Candidates.Count &&
+            var confirmed = !_presentationMenu && offer != null && index >= 0 && index < offer.Candidates.Count &&
                 _blessings.TryConfirm(offer.RewardId, offer.Candidates[index].Id);
+            if (confirmed) _input.SuppressGameplayThisFrame();
+            return confirmed;
         }
 
         public bool TryActivateBlessing(string id)
         {
-            if(_blessingRuntime==null || ! _blessingRuntime.Has(id) || BlessingChoiceOpen || _choiceOpen) return false;
+            if(_presentationMenu || _blessingRuntime==null || ! _blessingRuntime.Has(id) || BlessingChoiceOpen || _choiceOpen) return false;
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             if(_debugOpen) return false;
 #endif
@@ -561,7 +596,7 @@ namespace Whisper.Levels
 
         public bool TryOpenRoomChoice()
         {
-            if (_room == null || !RoomCleared || _health.IsDead || _victory || BlessingChoiceOpen) return false;
+            if (_presentationMenu || _room == null || !RoomCleared || _health.IsDead || _victory || BlessingChoiceOpen) return false;
             if (_choiceOpen) return true;
             if (ClearedNormalRooms >= BossEntryPolicy.MinimumClearedRooms && _san.Current < 40 &&
                 !_fallbackUsed && !_graph.HasReachableUnusedRest(_currentNodeId, _cleared))
@@ -593,9 +628,23 @@ namespace Whisper.Levels
             RefreshControls();
         }
 
+        public void CancelRoomChoice() => CloseChoice();
+        public string ChoiceName(string nodeId) => RoomName(nodeId);
+        public void RestartRun() => StartSeededRun(runSeed);
+        public void ConsumePresentationInput()
+        {
+            _presentationInputFrame = Time.frameCount;
+            _input.SuppressGameplayThisFrame();
+        }
+        public void SetPresentationMenu(bool open)
+        {
+            _presentationMenu = open;
+            RefreshControls();
+        }
+
         private void RefreshControls()
         {
-            var paused = _choiceOpen || BlessingChoiceOpen;
+            var paused = _presentationMenu || _choiceOpen || BlessingChoiceOpen;
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             paused |= _debugOpen;
 #endif
@@ -615,8 +664,9 @@ namespace Whisper.Levels
 
         public bool TryTravelTo(string nodeId)
         {
-            if (!_choiceOpen || _health.IsDead || Array.IndexOf(_choices, nodeId) < 0) return false;
+            if (_presentationMenu || !_choiceOpen || _health.IsDead || Array.IndexOf(_choices, nodeId) < 0) return false;
             EnterRoom(nodeId);
+            _input.SuppressGameplayThisFrame();
             return true;
         }
 
@@ -645,6 +695,18 @@ namespace Whisper.Levels
         private void OnGUI()
         {
             if (_room == null || _health == null) return;
+            if (_runtimeHud != null && _runtimeHud.Ready && _runtimeHud.isActiveAndEnabled)
+            {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+                if (_debugOpen)
+                {
+                    var debugScale = CrispHud.Begin();
+                    DrawDebugPanel(Screen.width / debugScale, 16, 18);
+                    CrispHud.End();
+                }
+#endif
+                return;
+            }
             if (_hudTitleStyle == null)
             {
                 _hudTitleStyle = new GUIStyle(GUI.skin.label) { fontSize = 22, fontStyle = FontStyle.Bold };

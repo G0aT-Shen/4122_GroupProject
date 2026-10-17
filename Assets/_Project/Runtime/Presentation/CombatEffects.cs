@@ -163,7 +163,7 @@ namespace Whisper.Presentation
         private void Play(AudioClip clip,float pitch)
         {
             if(clip==null || _audio==null)return;
-            _audio.pitch=pitch;_audio.PlayOneShot(clip);
+            _audio.pitch=pitch;_audio.PlayOneShot(clip, PresentationSettings.EffectsVolume);
         }
         private static Sprite[] LoadFrames(string name,int count)
         {
