@@ -129,6 +129,8 @@ namespace Whisper.Tests.PlayMode
             _san.Initialize(80, 59); Assert.That(_runtime.ResolveHit(target, 10, false).Damage, Is.EqualTo(10));
             _san.Initialize(80, 24); Assert.That(_runtime.ResolveHit(target, 10, false).Damage, Is.EqualTo(10));
             _san.Initialize(80, 23); Assert.That(_runtime.ResolveHit(target, 10, false).Damage, Is.EqualTo(18).Within(.001));
+            _san.Initialize(100, 30); Assert.That(_runtime.ResolveHit(target, 10, false).Damage, Is.EqualTo(10));
+            _san.Initialize(100, 29); Assert.That(_runtime.ResolveHit(target, 10, false).Damage, Is.EqualTo(18).Within(.001));
             yield return null;
         }
         [UnityTest] public IEnumerator LifestealUsesCreditedDamageAndFiveKillsRecoverExactlyOnce()

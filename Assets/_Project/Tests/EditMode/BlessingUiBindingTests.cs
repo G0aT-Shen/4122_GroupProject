@@ -16,6 +16,7 @@ namespace Whisper.Tests.EditMode
         [SetUp] public void Setup()
         {
             _owner = new GameObject("UI binding test"); _san = _owner.AddComponent<SanState>();
+            _san.Initialize(100, 100);
             _service = new BlessingService(BlessingCatalog.LoadDefault(), _san);
             _binding = new BlessingUiBinding();
         }

@@ -15,6 +15,7 @@ namespace Whisper.Tests.EditMode
         [SetUp] public void Setup()
         {
             _owner = new GameObject("Pool exhaustion"); _san = _owner.AddComponent<SanState>();
+            _san.Initialize(100, 100);
             _service = new BlessingService(BlessingCatalog.LoadDefault(), _san);
         }
         [TearDown] public void Cleanup() => UnityEngine.Object.DestroyImmediate(_owner);

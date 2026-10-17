@@ -198,6 +198,9 @@ namespace Whisper.Presentation
             var runtime = _campaign.BlessingRuntime;
             _status.text = runtime == null ? "" : $"护盾 {runtime.Shield:0.#}" + (runtime.IsHidden ? " · 潜行" : "") +
                 (runtime.NextCriticalReady ? " · 下击必暴击" : "") + (runtime.DashDefenseActive ? " · 闪避减伤" : "");
+            if (_campaign.Wave > 0 && !_campaign.RoomCleared)
+                _status.text = $"第 {_campaign.Wave} 波 · 敌人 {_campaign.ActiveEnemyCount}" +
+                    (string.IsNullOrEmpty(_status.text) ? "" : " · " + _status.text);
             var active = !_campaign.PresentationMenuOpen && !_campaign.BlessingChoiceOpen && !_campaign.RoomChoiceOpen &&
                 !_campaign.DebugPanelOpen && !health.IsDead && !_campaign.Victory;
             Show(_mist, runtime != null && runtime.Has("sun_break_mist"));
