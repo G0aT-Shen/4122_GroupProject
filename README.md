@@ -4,7 +4,7 @@
 
 Unity `6000.6.2f1` 的 2D 斜俯视房间战斗项目。当前 Playable 串联八种房间模板、三段潮钩杖战斗、三神赐福、UI Toolkit HUD、海港声景及探索／战斗／Boss 配乐。入口与普通战斗房使用 PPU48 分层环境，主角已采用当前视频整理动作和原生像素特效。完整六周 Demo 仍在开发。
 
-更新：**2026-10-18**。阅读入口：[当前项目基线](docs/current-baseline.md) · [文档索引](docs/README.md) · [开发记录与交接](docs/handoffs/DEVELOPMENT.md) · [验证记录](docs/evidence/current/README.md)。
+更新：**2026-10-18**。阅读入口：[当前项目基线](docs/current-baseline.md) · [文档索引](docs/README.md) · [完整开发记录（09-13至10-18）](docs/handoffs/DEVELOPMENT.md) · [全部提交与历史证据索引](docs/handoffs/development-history-index.md) · [验证记录](docs/evidence/current/README.md)。
 
 ## 运行
 

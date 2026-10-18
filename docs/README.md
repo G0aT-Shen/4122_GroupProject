@@ -16,7 +16,8 @@
 | UI Toolkit HUD 与设置 | [UI / QA 实现](development/role6-local-implementation.md)、[样式表修复](evidence/current/campaign-ui-stylesheet-fix-2026-10-18.md) |
 | 敌人美术到位后的战斗修改 | [后续建议与验收](development/enemy-combat-followup-2026-10-16.md) |
 | 原主角撬棍动作、免费战斗特效与三神赐福表现 | [免费素材接入](development/免费角色与赐福特效.md) |
-| 开发记录、资源重建和下一步 | [开发记录与交接](handoffs/DEVELOPMENT.md) |
+| 从建库至今的完整过程、反馈返工、验证和报告引用 | [完整开发记录与交接](handoffs/DEVELOPMENT.md) |
+| 52个正式提交、原始作者及已删除早期资料 | [提交与历史证据索引](handoffs/development-history-index.md) |
 | 游戏企划总纲 | [主企划书](../gdd/design/gdd/00_游戏企划书_主文档.md) |
 | 系统细节 | 主企划书索引中的 01–08 文档 |
 | 美术质量与资产规格、生图提示 | [Art Bible](../gdd/design/art/像素美术与UI风格圣经.md)、[CA-01 动画规格](../gdd/design/art/HUSHED_CA01_ANIMATION_SPEC.md)、[高精度 AI 起稿提示词](../gdd/design/art/概念图与视觉锚点.md) §0.7 |
