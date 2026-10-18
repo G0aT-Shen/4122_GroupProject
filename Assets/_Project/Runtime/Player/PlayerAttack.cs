@@ -4,7 +4,6 @@ using UnityEngine;
 using Whisper.Combat;
 using Whisper.Core;
 using Whisper.Enemy;
-using Whisper.Presentation;
 using Whisper.Blessings;
 
 namespace Whisper.Player
@@ -16,6 +15,8 @@ namespace Whisper.Player
         public event Action AttackEnded;
         public event Action ActiveWindowOpened;
         public event Action ChargeStarted;
+        // One camera/audio impulse per swing, regardless of the number of targets.
+        public event Action<float> ImpactConfirmed;
         public event Action<Health, Vector2, int> HitConfirmed;
         public event Action<Health, Vector2, float> DamageConfirmed;
         [SerializeField] private CombatProfile profile;
@@ -29,27 +30,30 @@ namespace Whisper.Player
         private PrototypeInput _input;
         private BlessingCombatRuntime _blessings;
         public void SetBlessingRuntime(BlessingCombatRuntime runtime) => _blessings=runtime;
-        private float _elapsed, _bufferUntil = -1, _finishedAt = -100, _skillReadyAt, _pauseUntil;
-        private bool _controlsEnabled = true, _activeOpened;
+        private float _elapsed, _finishedAt = -100, _skillReadyAt, _pauseUntil, _lungeUsed;
+        private bool _controlsEnabled = true, _activeOpened, _queuedAttack, _impactConfirmed;
         private int _lastStep = -1;
+        private int _startedFrame = -1;
         private float _chargeElapsed;
         private CombatMove _chargedMove;
 
         public CombatProfile Profile => profile != null ? profile : _runtimeProfile;
         public bool IsAttacking { get; private set; }
         public bool IsSkill { get; private set; }
+        public bool IsDashAttack { get; private set; }
         public bool IsCharging { get; private set; }
         public float ChargeProgress => IsCharging ? Mathf.Clamp01(_chargeElapsed / Mathf.Max(.1f, Profile.chargeDuration)) : ReleasedCharge;
         public float ReleasedCharge { get; private set; }
         public int ComboIndex { get; private set; }
-        public CombatMove CurrentMove => IsSkill ? _chargedMove ?? Profile.skill : Profile.combo[ComboIndex];
+        public CombatMove CurrentMove => IsSkill ? _chargedMove ?? Profile.skill : IsDashAttack ? Profile.dashAttack : Profile.combo[ComboIndex];
+        public float Elapsed => _elapsed;
         public Vector2 AttackDirection { get; private set; } = Vector2.right;
         public Vector2 LastAttackCenter { get; private set; }
         public float SkillCooldownRemaining => Mathf.Max(0, _skillReadyAt - Time.time);
-        public bool CanDashCancel => !IsAttacking || IsCharging || _elapsed >= CurrentMove.windup + CurrentMove.active;
+        public bool CanDashCancel => !IsAttacking || IsCharging || _elapsed >= CurrentMove.dashCancelAfter;
         public string Phase => !IsAttacking ? "READY" : IsCharging ? "CHARGE" : _elapsed < CurrentMove.windup ? "WINDUP" :
             _elapsed < CurrentMove.windup + CurrentMove.active ? "STRIKE" : "RECOVERY";
-        public float MovementMultiplier => IsCharging ? Profile.chargeMoveMultiplier : IsAttacking ? Profile.attackMoveMultiplier : 1f;
+        public float MovementMultiplier => IsCharging ? Profile.chargeMoveMultiplier : IsAttacking ? CurrentMove.moveMultiplier : 1f;
 
         private void Awake()
         {
@@ -65,20 +69,21 @@ namespace Whisper.Player
         private void OnDamaged(int amount) { CancelAttack(); }
 
         private bool CanAct() => isActiveAndEnabled && _controlsEnabled && _health != null && !_health.IsDead &&
-            _input.GameplayActive && !_controller.IsDashing && !_controller.IsStunned;
+            _input.GameplayActive && !_controller.IsStunned;
 
         private void Update()
         {
             if (!CanAct()) { if (IsAttacking) CancelAttack(); return; }
             if (_input.SkillPressed) BeginSkillCharge();
-            else if (_input.AttackPressed) TryAttack(Time.time);
+            else if (_input.AttackPressed || (_input.AttackHeld && !IsAttacking)) TryAttack(Time.time);
             if (IsCharging)
             {
+                if (_startedFrame == Time.frameCount) return;
                 _chargeElapsed += Time.deltaTime;
                 if (_input.SkillReleased || _chargeElapsed >= Profile.chargeDuration) ReleaseSkillCharge();
                 return;
             }
-            if (!IsAttacking || Time.unscaledTime < _pauseUntil) return;
+            if (!IsAttacking || _startedFrame == Time.frameCount || Time.unscaledTime < _pauseUntil) return;
             var move = CurrentMove;
             var previous = _elapsed;
             _elapsed += Time.deltaTime;
@@ -88,16 +93,15 @@ namespace Whisper.Player
                 if (!_activeOpened) { _activeOpened = true; ActiveWindowOpened?.Invoke(); }
                 ResolveHits(move);
             }
-            // A queued strike flows out of recovery a little early; the active
-            // window and its animation still finish before the next move starts.
-            bool queued = !IsSkill && ComboIndex < Profile.combo.Length - 1 && Time.time <= _bufferUntil;
-            float finishAt = move.Duration - (queued ? Mathf.Min(.07f, move.recovery * .35f) : 0f);
+            // Finish the active window before an accepted input skips late recovery.
+            bool queued = !IsSkill && (IsDashAttack || ComboIndex < Profile.combo.Length - 1) && (_queuedAttack || _input.AttackHeld);
+            float finishAt = queued ? Mathf.Clamp(move.chainAfter, move.windup + move.active, move.Duration) : move.Duration;
             if (!IsAttacking || _elapsed < finishAt) return;
-            bool next = !IsSkill && ComboIndex < Profile.combo.Length - 1 && Time.time <= _bufferUntil;
-            int nextStep = ComboIndex + 1;
-            _lastStep = IsSkill ? -1 : ComboIndex;
+            bool next = queued;
+            int nextStep = IsDashAttack ? 0 : ComboIndex + 1;
+            _lastStep = IsSkill || IsDashAttack ? -1 : ComboIndex;
             _finishedAt = Time.time;
-            IsAttacking = false; IsSkill = false; _bufferUntil = -1;
+            IsAttacking = false; IsSkill = false; IsDashAttack = false; _queuedAttack = false;
             AttackEnded?.Invoke();
             if (next && CanAct()) StartAttack(nextStep, false);
         }
@@ -107,31 +111,31 @@ namespace Whisper.Player
             if (!CanAct()) return false;
             if (IsAttacking)
             {
-                if (IsSkill || ComboIndex >= Profile.combo.Length - 1 || _elapsed < .04f) return false;
-                // Keep an early press through the remaining animation instead
-                // of dropping it before recovery begins.
-                _bufferUntil = now + Mathf.Max(Profile.inputBuffer, CurrentMove.Duration - _elapsed + .08f);
+                if (IsSkill || (!IsDashAttack && ComboIndex >= Profile.combo.Length - 1)) return false;
+                // At most one next strike; hit stop never expires an accepted input.
+                _queuedAttack = true;
                 return true;
             }
             int next = now - _finishedAt <= Profile.comboGrace && _lastStep >= 0 &&
                 _lastStep < Profile.combo.Length - 1 ? _lastStep + 1 : 0;
-            StartAttack(next, false);
+            StartAttack(_controller.IsDashing ? 0 : next, false, dashAttack: _controller.IsDashing);
             return true;
         }
 
         public bool TrySkill()
         {
-            if (!CanAct() || IsAttacking || SkillCooldownRemaining > 0) return false;
+            if (!CanAct() || _controller.IsDashing || IsAttacking || SkillCooldownRemaining > 0) return false;
             StartSkill(0, false);
             return true;
         }
 
         public bool BeginSkillCharge()
         {
-            if (!CanAct() || IsAttacking || SkillCooldownRemaining > 0) return false;
+            if (!CanAct() || _controller.IsDashing || IsAttacking || SkillCooldownRemaining > 0) return false;
             IsAttacking = true; IsSkill = true; IsCharging = true; ComboIndex = 2;
+            _startedFrame = Time.frameCount;
             _chargedMove = null; _chargeElapsed = 0; ReleasedCharge = 0;
-            _bufferUntil = -1; _hitTargets.Clear();
+            _queuedAttack = false; _elapsed = 0; _hitTargets.Clear();
             LockDirection();
             ChargeStarted?.Invoke();
             return true;
@@ -154,26 +158,31 @@ namespace Whisper.Player
                 windup=baseMove.windup, active=baseMove.active, recovery=baseMove.recovery,
                 reach=baseMove.reach, radius=baseMove.radius*Mathf.Lerp(1,Profile.chargedRadiusMultiplier,ReleasedCharge),
                 knockback=baseMove.knockback*Mathf.Lerp(1,1.2f,ReleasedCharge), stagger=baseMove.stagger,
-                shape=baseMove.shape, arcDegrees=baseMove.arcDegrees, pull=baseMove.pull
+                shape=baseMove.shape, arcDegrees=baseMove.arcDegrees, pull=baseMove.pull,
+                dashCancelAfter=baseMove.dashCancelAfter, chainAfter=baseMove.chainAfter,
+                moveMultiplier=baseMove.moveMultiplier, lungeDistance=baseMove.lungeDistance, hitStop=baseMove.hitStop
             };
             IsCharging = false;
             _skillReadyAt = Time.time + Profile.skillCooldown;
             StartAttack(2, true, keepDirection);
         }
 
-        private void StartAttack(int step, bool skill, bool keepDirection = false)
+        private void StartAttack(int step, bool skill, bool keepDirection = false, bool dashAttack = false)
         {
-            ComboIndex = step; IsSkill = skill; IsAttacking = true;
-            _elapsed = 0; _activeOpened = false; _bufferUntil = -1; _hitTargets.Clear();
+            ComboIndex = step; IsSkill = skill; IsDashAttack = dashAttack; IsAttacking = true;
+            _startedFrame = Time.frameCount;
+            _elapsed = 0; _lungeUsed = 0; _activeOpened = false; _queuedAttack = false; _impactConfirmed = false; _hitTargets.Clear();
             if (!skill) { ReleasedCharge = 0; _chargedMove = null; }
             if (!keepDirection) LockDirection();
+            if (dashAttack) _health.EndDashInvulnerability();
             _blessings?.BeginAttack();
             Attacked?.Invoke();
         }
 
         private void LockDirection()
         {
-            AttackDirection = _input.AimDirection(transform.position, _controller.Facing).normalized;
+            var fallback = _input.Move.sqrMagnitude > .01f ? _input.Move : _controller.Facing;
+            AttackDirection = _input.AimDirection(transform.position, fallback).normalized;
             if (AttackDirection.sqrMagnitude < .1f) AttackDirection = Vector2.right;
             _controller.Face(AttackDirection);
         }
@@ -201,7 +210,12 @@ namespace Whisper.Player
                 if (chaser != null) chaser.ReceiveImpact(move.pull ? -offset : offset, move.knockback, move.stagger);
                 HitConfirmed?.Invoke(target, position, Mathf.CeilToInt(damage));
                 DamageConfirmed?.Invoke(target,position,damage);
-                PauseForImpact(CombatEffects.ReducedMotion ? .015f : (IsSkill || ComboIndex == 2 ? .055f : .035f));
+                if (!_impactConfirmed)
+                {
+                    _impactConfirmed = true;
+                    PauseForImpact(move.hitStop);
+                    ImpactConfirmed?.Invoke(IsSkill || (!IsDashAttack && ComboIndex == 2) ? 1f : .5f);
+                }
             }
         }
 
@@ -221,12 +235,22 @@ namespace Whisper.Player
             _pauseUntil = Mathf.Max(_pauseUntil, Time.unscaledTime + duration);
             _controller.PauseForImpact(duration);
         }
+        public Vector2 ConsumeLunge(float deltaTime)
+        {
+            if (!IsAttacking || IsCharging || !_activeOpened || _controller.IsDashing) return Vector2.zero;
+            var move = CurrentMove;
+            if (_elapsed > move.windup + move.active) return Vector2.zero;
+            var distance = Mathf.Min(Mathf.Max(0, move.lungeDistance - _lungeUsed), move.lungeDistance * deltaTime / Mathf.Max(.01f, move.active));
+            _lungeUsed += distance;
+            return AttackDirection * distance;
+        }
         public void CancelAttack()
         {
             bool wasActive = IsAttacking;
-            IsAttacking = false; IsSkill = false; IsCharging = false; _chargeElapsed = 0; ReleasedCharge = 0;
-            _chargedMove = null; _bufferUntil = -1; _lastStep = -1; _finishedAt = -100;
+            IsAttacking = false; IsSkill = false; IsCharging = false; IsDashAttack = false; _chargeElapsed = 0; ReleasedCharge = 0;
+            _chargedMove = null; _queuedAttack = false; _lastStep = -1; _finishedAt = -100;
             _pauseUntil = 0;
+            if (_controller != null) _controller.ClearImpactPause();
             if (wasActive) AttackEnded?.Invoke();
         }
         public void SetControlsEnabled(bool value)

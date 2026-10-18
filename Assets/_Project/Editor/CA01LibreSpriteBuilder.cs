@@ -16,51 +16,34 @@ namespace Whisper.Editor
         public const string Root = "Assets/_Project/Art/Sprites/chr_hushed_ca01";
         public const string PrefabPath = Root + "/ca01_character.prefab";
         public const string ScenePath = "Assets/_Project/Scenes/CA01AnimationPreview.unity";
-        [Serializable] public class ClipSpec { public string name, action, direction, sheet; public int row, count; public float fps; public bool loop; public string[] frames; }
-        [Serializable] public class Manifest { public int canvasWidth, canvasHeight; public float ppu, pivotX, pivotY; public ClipSpec[] clips; }
+        [Serializable] public class ClipSpec { public string name, action, direction; public int count; public float fps; public bool loop; }
+        [Serializable] public class Manifest { public ClipSpec[] clips; }
 
         [MenuItem("Whisper/CA01/Rebuild Animation Assets")]
         public static void Build()
         {
-            AssetDatabase.Refresh();
-            var spec = JsonUtility.FromJson<Manifest>(File.ReadAllText(Root + "/manifest.json"));
+            CA01VideoTrialBuilder.Build();
+            var current = JsonUtility.FromJson<CA01VideoMotionTrial.Manifest>(File.ReadAllText(CA01VideoTrialBuilder.ManifestPath));
+            var spec = new Manifest { clips = current.clips.Select(c => new ClipSpec {
+                name = c.name, action = c.name.Substring(0, c.name.LastIndexOf('_')),
+                direction = c.name.Substring(c.name.LastIndexOf('_') + 1), count = c.count, fps = c.fps, loop = c.loop
+            }).ToArray() };
             Directory.CreateDirectory(Root + "/Clips");
             AssetDatabase.Refresh();
-            var sprites = new Dictionary<string, Sprite>();
-            foreach (var sheet in spec.clips.Select(c => c.sheet).Distinct())
-            {
-                string path = Root + "/" + sheet;
-                var imp = (TextureImporter)AssetImporter.GetAtPath(path);
-                imp.textureType = TextureImporterType.Sprite; imp.spriteImportMode = SpriteImportMode.Multiple;
-                imp.spritePixelsPerUnit = spec.ppu; imp.filterMode = FilterMode.Point;
-                imp.textureCompression = TextureImporterCompression.Uncompressed;
-                imp.mipmapEnabled = false; imp.wrapMode = TextureWrapMode.Clamp;
-                imp.alphaIsTransparency = true; imp.maxTextureSize = 2048; imp.npotScale = TextureImporterNPOTScale.None;
-                var settings = new TextureImporterSettings(); imp.ReadTextureSettings(settings);
-                settings.spriteMeshType = SpriteMeshType.FullRect; settings.spriteExtrude = 0; imp.SetTextureSettings(settings);
-                imp.GetSourceTextureWidthAndHeight(out int width, out int height);
-                var slices = new List<SpriteMetaData>();
-                foreach (var clip in spec.clips.Where(c => c.sheet == sheet))
-                    for (int i = 0; i < clip.count; i++) slices.Add(new SpriteMetaData {
-                        name = clip.frames[i], alignment = (int)SpriteAlignment.Custom,
-                        pivot = new Vector2(spec.pivotX, spec.pivotY),
-                        rect = new Rect(i * spec.canvasWidth, height - (clip.row + 1) * spec.canvasHeight, spec.canvasWidth, spec.canvasHeight) });
-#pragma warning disable CS0618
-                imp.spritesheet = slices.ToArray();
-#pragma warning restore CS0618
-                imp.SaveAndReimport();
-                foreach (var sprite in AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>()) sprites[sprite.name] = sprite;
-            }
             var clips = new Dictionary<string, AnimationClip>();
-            foreach (var c in spec.clips)
+            Sprite initialSprite = null;
+            foreach (var c in current.clips)
             {
+                var sprites = AssetDatabase.LoadAllAssetsAtPath("Assets/_Project/Resources/" + c.resource + ".png")
+                    .OfType<Sprite>().OrderBy(sprite => sprite.name, StringComparer.Ordinal).ToArray();
+                if (sprites.Length != c.count) throw new InvalidOperationException("Incomplete CA01 clip: " + c.name);
+                if (c.name == "idle_f") initialSprite = sprites[0];
                 string path = Root + "/Clips/" + c.name + ".anim";
                 var clip = AssetDatabase.LoadAssetAtPath<AnimationClip>(path);
                 if (clip == null) { clip = new AnimationClip(); AssetDatabase.CreateAsset(clip, path); }
                 clip.frameRate = c.fps;
                 var keys = new ObjectReferenceKeyframe[c.count];
-                for (int i = 0; i < c.count; i++) keys[i] = new ObjectReferenceKeyframe { time = i / c.fps, value = sprites[c.frames[i]] };
-                // Unity's object-reference curve holds the last key for one sample automatically.
+                for (int i = 0; i < c.count; i++) keys[i] = new ObjectReferenceKeyframe { time = i / c.fps, value = sprites[i] };
                 AnimationUtility.SetObjectReferenceCurve(clip, new EditorCurveBinding { path = "", type = typeof(SpriteRenderer), propertyName = "m_Sprite" }, keys);
                 var cs = AnimationUtility.GetAnimationClipSettings(clip); cs.loopTime = c.loop;
                 cs.startTime = 0f; cs.stopTime = c.count / c.fps; AnimationUtility.SetAnimationClipSettings(clip, cs);
@@ -68,13 +51,13 @@ namespace Whisper.Editor
             }
             var controller = BuildController(spec, clips);
             var go = new GameObject("CA01_Character");
-            go.AddComponent<SpriteRenderer>().sprite = sprites["chr_hushed_idle_f_01"];
+            go.AddComponent<SpriteRenderer>().sprite = initialSprite;
             go.AddComponent<Animator>().runtimeAnimatorController = controller;
             go.AddComponent<CA01CharacterVisual>(); go.AddComponent<YSortRenderer>();
             var prefab = PrefabUtility.SaveAsPrefabAsset(go, PrefabPath); UnityEngine.Object.DestroyImmediate(go);
             BuildPreview(prefab);
             AssetDatabase.SaveAssets();
-            Debug.Log($"[CA01] imported {sprites.Count} sprites, {clips.Count} clips, controller, prefab and preview scene.");
+            Debug.Log($"[CA01] rebuilt {clips.Count} current clips, controller and prefab.");
         }
         private static AnimatorController BuildController(Manifest spec, Dictionary<string, AnimationClip> clips)
         {
@@ -124,7 +107,7 @@ namespace Whisper.Editor
         {
             // Rebuilding sprite assets must not replace an open, possibly edited preview scene.
             var existing = SceneManager.GetSceneByPath(ScenePath);
-            if (existing.IsValid() && existing.isLoaded) return;
+            if ((existing.IsValid() && existing.isLoaded) || File.Exists(ScenePath)) return;
             var previous = SceneManager.GetActiveScene();
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Additive);
             SceneManager.SetActiveScene(scene);
@@ -161,7 +144,14 @@ namespace Whisper.Editor
             var sr = player.GetComponent<SpriteRenderer>();
             if (sr != null) { Undo.RecordObject(sr,"Replace player visual"); sr.sprite = null; sr.enabled = false; }
             var sorter = player.GetComponent<YSortRenderer>();
-            if (sorter != null) { Undo.RecordObject(sorter,"Use CA01 child sorting"); sorter.enabled = false; }
+            if (sorter != null)
+            {
+                Undo.RecordObject(sorter,"Use player foot sorting");
+                sorter.enabled = true;
+                var serializedSorter = new SerializedObject(sorter);
+                serializedSorter.FindProperty("footOffsetY").floatValue = 0;
+                serializedSorter.ApplyModifiedProperties();
+            }
             if (player.GetComponentInChildren<CA01CharacterVisual>(true) == null)
             {
                 var visual = (GameObject)PrefabUtility.InstantiatePrefab(prefab, player.scene);

@@ -16,5 +16,5 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Check layout, links, document credit and historical originals
+      - name: Check layout, links, document credit and retired material
         run: python tools/check_project_layout.py --tracked-only

@@ -1,5 +1,6 @@
 using System.Linq;
 using NUnit.Framework;
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
 using Whisper.Presentation;
@@ -12,9 +13,12 @@ namespace Whisper.Tests.EditMode
         {
             var tree = Resources.Load<VisualTreeAsset>(CampaignHudController.ResourcePath);
             Assert.That(tree, Is.Not.Null);
-            Assert.That(Resources.Load<StyleSheet>(CampaignHudController.ResourcePath), Is.Not.Null);
             Assert.That(Resources.Load<ThemeStyleSheet>("UI/CampaignTheme"), Is.Not.Null);
             var root = tree.CloneTree();
+            var style = AssetDatabase.LoadAssetAtPath<StyleSheet>("Assets/_Project/Resources/UI/CampaignHud.uss");
+            Assert.That(style, Is.Not.Null);
+            Assert.That(root.styleSheets.Contains(style), Is.True,
+                "Cloning the UXML must attach CampaignHud.uss, not the UXML's empty inline stylesheet.");
             foreach (var name in new[] { "roomName", "healthValue", "sanValue", "healthBar", "sanBar", "heldGods",
                 "combatStatus", "mistAction", "sacrificeAction", "openSettings", "openOwned", "modalShade", "modalTitle",
                 "modalBody", "modalCancel", "settingsBody", "masterVolume", "effectsVolume", "screenShake", "reducedMotion", "sanIntensity", "sanTint" })

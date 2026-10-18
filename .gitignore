@@ -69,7 +69,17 @@ Desktop.ini
 # Local AI/MCP configuration and generated guidance (do not commit)
 .codex/
 .kitwright/
+.agents/
 AGENTS.md
+
+# Local trials, recovery scenes and derived bundles; keep sources and evidence.
+/tmp/
+/ProfilerCaptures/
+/Assets/_Recovery/
+/Assets/_Recovery.meta
+/gdd.zip
+__pycache__/
+*.pyc
 
 # Preserved local third-party source reference; active package is in Vendor.
 /tools/local-reference/

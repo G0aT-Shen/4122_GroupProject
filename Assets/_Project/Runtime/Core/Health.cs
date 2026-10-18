@@ -38,14 +38,18 @@ namespace Whisper.Core
         public float ExactCurrent { get; private set; }
         public bool IsDead { get; private set; }
         private float _invulnerableUntil;
-        public bool IsInvulnerable => Time.time < _invulnerableUntil;
+        private float _dashInvulnerableUntil;
+        public bool IsInvulnerable => Time.time < _invulnerableUntil || Time.time < _dashInvulnerableUntil;
+
+        public void GrantDashInvulnerability(float seconds) => _dashInvulnerableUntil = Time.time + Mathf.Max(0, seconds);
+        public void EndDashInvulnerability() => _dashInvulnerableUntil = 0;
 
         public void GrantInvulnerability(float seconds)
         {
             _invulnerableUntil = Mathf.Max(_invulnerableUntil, Time.time + Mathf.Max(0, seconds));
         }
 
-        private void OnDisable() { _invulnerableUntil = 0; }
+        private void OnDisable() { _invulnerableUntil = 0; _dashInvulnerableUntil = 0; }
 
         private void Awake()
         {
@@ -59,6 +63,7 @@ namespace Whisper.Core
             ExactCurrent = Max;
             IsDead = false;
             _invulnerableUntil = 0;
+            _dashInvulnerableUntil = 0;
             Changed?.Invoke(Current, Max);
         }
 

@@ -20,17 +20,23 @@ namespace Whisper.Player
         public void SetBlessingRuntime(BlessingCombatRuntime runtime) => _blessings=runtime;
         private Collider2D _collider;
         private readonly RaycastHit2D[] _castHits = new RaycastHit2D[16];
-        private Vector2 _moveInput, _dashDirection;
+        private Vector2 _moveInput, _dashDirection, _locomotionVelocity;
         private bool _controlsEnabled = true;
-        private float _dashLeft, _dashReadyAt, _dashQueuedUntil, _stunUntil, _pauseUntil;
+        private float _dashLeft, _dashReadyAt, _dashBufferLeft, _stunUntil, _pauseUntil;
+        private int _dashSpent;
+        private bool _dashCollisionOverride, _dashEnding;
+        private LayerMask _originalExcludeLayers;
         public event Action DashStarted;
         public event Action DashEnded;
         public Vector2 Facing { get; private set; } = Vector2.right;
         public float MoveSpeed => moveSpeed;
-        public bool IsDashing => _dashLeft > 0;
+        public bool IsDashing => _dashLeft > 0 || _dashEnding;
         public bool IsStunned => Time.time < _stunUntil;
         public bool IsImpactPaused => Time.unscaledTime < _pauseUntil;
-        public float DashCooldownRemaining => Mathf.Max(0, _dashReadyAt - Time.time);
+        public int MaxDashCharges => _attack != null ? Mathf.Max(1, _attack.Profile.dashCharges) : 2;
+        public int DashCharges { get { RefillDash(); return Mathf.Max(0, MaxDashCharges - _dashSpent); } }
+        public float DashRechargeRemaining => _dashSpent > 0 ? Mathf.Max(0, _dashReadyAt - Time.time) : 0;
+        public float DashCooldownRemaining => DashCharges > 0 ? 0 : DashRechargeRemaining;
         public bool ControlsEnabled => _controlsEnabled;
 
         private void Awake()
@@ -43,10 +49,12 @@ namespace Whisper.Player
         private void Start() { if (_attack == null) _attack = GetComponent<PlayerAttack>(); }
         private void Update()
         {
-            if (!CanMove()) { _moveInput = Vector2.zero; _dashQueuedUntil = 0; EndDash(); return; }
+            RefillDash();
+            if (!CanMove()) { _moveInput = Vector2.zero; _dashBufferLeft = 0; EndDash(); _health.EndDashInvulnerability(); return; }
             _moveInput = MovementMath.Normalize(_input.Move);
-            if (_input.DashPressed) _dashQueuedUntil = Time.time + .28f;
-            if (_dashQueuedUntil > Time.time && TryDash(_moveInput)) _dashQueuedUntil = 0;
+            if (_input.DashPressed) _dashBufferLeft = _attack != null ? _attack.Profile.inputBuffer : .22f;
+            if (_dashBufferLeft > 0 && TryDash(_moveInput)) _dashBufferLeft = 0;
+            if (!IsImpactPaused) _dashBufferLeft = Mathf.Max(0, _dashBufferLeft - Time.deltaTime);
             if (!IsDashing && !IsStunned && (_attack == null || !_attack.IsAttacking))
             {
                 var direction = _input.AimDirection(transform.position, _moveInput.sqrMagnitude > .01f ? _moveInput : Facing);
@@ -57,29 +65,39 @@ namespace Whisper.Player
         public bool TryDash(Vector2 direction)
         {
             if (!isActiveAndEnabled || !CanMove() || IsDashing || IsStunned || _attack == null ||
-                DashCooldownRemaining > 0 || !_attack.CanDashCancel) return false;
+                DashCharges <= 0 || !_attack.CanDashCancel) return false;
             _attack.CancelAttack();
+            _locomotionVelocity = Vector2.zero;
             _dashDirection = direction.sqrMagnitude > .01f ? direction.normalized : Facing;
             Face(_dashDirection);
             _dashLeft = _attack.Profile.dashDuration;
-            _dashReadyAt = Time.time + _attack.Profile.dashCooldown;
-            _health.GrantInvulnerability(Mathf.Min(_attack.Profile.dashInvulnerability, _dashLeft));
+            if (_dashSpent == 0) _dashReadyAt = Time.time + _attack.Profile.dashCooldown;
+            _dashSpent++;
+            _health.GrantDashInvulnerability(_attack.Profile.dashInvulnerability);
+            _originalExcludeLayers = _body.excludeLayers;
+            _body.excludeLayers = _originalExcludeLayers.value | LayerMask.GetMask("Enemy");
+            _dashCollisionOverride = true;
             DashStarted?.Invoke();
             return true;
         }
         private void FixedUpdate()
         {
-            if (!CanMove() || IsStunned || IsImpactPaused) { _body.linearVelocity = Vector2.zero; return; }
+            // Restore collisions only after the final dash displacement has integrated.
+            if (_dashEnding) EndDash();
+            if (!CanMove() || IsStunned || IsImpactPaused) { _locomotionVelocity = Vector2.zero; _body.linearVelocity = Vector2.zero; return; }
             if (IsDashing)
             {
                 var p = _attack.Profile;
                 float step = Mathf.Min(Time.fixedDeltaTime, _dashLeft);
-                float distance = p.dashDistance / Mathf.Max(.01f,p.dashDuration) * step;
+                float before = 1f - _dashLeft / p.dashDuration;
+                float after = Mathf.Min(1, before + step / p.dashDuration);
+                // Integrate the speed curve: fast launch, softer landing, exact total distance.
+                float distance = p.dashDistance * ((1.5f * after - .5f * after * after) - (1.5f * before - .5f * before * before));
                 bool blocked = false;
                 if (_collider != null)
                 {
                     var filter = new ContactFilter2D { useTriggers=false, useLayerMask=true,
-                        layerMask=Physics2D.GetLayerCollisionMask(gameObject.layer) };
+                        layerMask=Physics2D.GetLayerCollisionMask(gameObject.layer) & ~LayerMask.GetMask("Enemy") };
                     int count = _collider.Cast(_dashDirection, filter, _castHits, distance + .025f);
                     for(int i=0;i<count;i++)
                     {
@@ -91,13 +109,15 @@ namespace Whisper.Player
                 _body.linearVelocity = _dashDirection * (distance / Time.fixedDeltaTime);
                 _dashLeft = Mathf.Max(0,_dashLeft-step);
                 // End on the following physics tick so the final displacement is integrated.
-                if(blocked || _dashLeft <= 0) { _dashLeft=0; DashEnded?.Invoke(); }
+                if(blocked || _dashLeft <= 0) { _dashLeft=0; _dashEnding=true; }
                 return;
             }
             var target = _moveInput * moveSpeed * (_attack != null ? _attack.MovementMultiplier : 1f) *
                 (_blessings!=null?_blessings.MovementMultiplier:1f);
-            _body.linearVelocity = Vector2.MoveTowards(_body.linearVelocity, target,
+            _locomotionVelocity = Vector2.MoveTowards(_locomotionVelocity, target,
                 (target.sqrMagnitude > .01f ? acceleration : braking) * Time.fixedDeltaTime);
+            _body.linearVelocity = _locomotionVelocity;
+            if (_attack != null) _body.linearVelocity += _attack.ConsumeLunge(Time.fixedDeltaTime) / Time.fixedDeltaTime;
         }
         private void OnDamaged(int amount)
         {
@@ -109,29 +129,48 @@ namespace Whisper.Player
                 _health.GrantInvulnerability(_attack != null ? _attack.Profile.hurtInvulnerability : .45f);
             }
             if (_body != null) _body.linearVelocity = Vector2.zero;
+            _locomotionVelocity = Vector2.zero;
         }
         private void EndDash()
         {
-            if (!IsDashing) return;
-            _dashLeft=0; DashEnded?.Invoke();
+            bool wasDashing = IsDashing;
+            _dashLeft=0; _dashEnding=false;
+            if (_dashCollisionOverride && _body != null) _body.excludeLayers = _originalExcludeLayers;
+            _dashCollisionOverride=false;
+            if (wasDashing) DashEnded?.Invoke();
+        }
+        private void RefillDash()
+        {
+            if (_attack == null) return;
+            while (_dashSpent > 0 && Time.time >= _dashReadyAt)
+            {
+                _dashSpent--;
+                _dashReadyAt += Mathf.Max(.01f, _attack.Profile.dashCooldown);
+            }
         }
         public void PauseForImpact(float seconds) { _pauseUntil=Mathf.Max(_pauseUntil,Time.unscaledTime+seconds); }
+        public void ClearImpactPause() => _pauseUntil=0;
         private void OnDisable()
         {
             if (_health != null) _health.Damaged -= OnDamaged;
-            EndDash(); _dashQueuedUntil=0; _stunUntil=0; _pauseUntil=0;
+            EndDash(); _dashBufferLeft=0; _stunUntil=0; _pauseUntil=0;
+            _locomotionVelocity=Vector2.zero;
+            if (_health != null) _health.EndDashInvulnerability();
             if (_body != null) _body.linearVelocity=Vector2.zero;
         }
         public void SetControlsEnabled(bool value)
         {
             _controlsEnabled=value;
-            if(!value) { _moveInput=Vector2.zero; _dashQueuedUntil=0; EndDash(); if(_body!=null)_body.linearVelocity=Vector2.zero; }
+            if (!value) _locomotionVelocity=Vector2.zero;
+            if(!value) { _moveInput=Vector2.zero; _dashBufferLeft=0; _pauseUntil=0; EndDash(); _health.EndDashInvulnerability(); if(_body!=null)_body.linearVelocity=Vector2.zero; }
         }
         public void ResetForRun()
         {
             EndDash();
-            _dashReadyAt = 0; _dashQueuedUntil = 0; _stunUntil = 0; _pauseUntil = 0;
+            _dashReadyAt = 0; _dashSpent = 0; _dashBufferLeft = 0; _stunUntil = 0; _pauseUntil = 0;
+            _health.EndDashInvulnerability();
             _moveInput = Vector2.zero;
+            _locomotionVelocity = Vector2.zero;
             Facing = Vector2.right;
             if (_body != null) _body.linearVelocity = Vector2.zero;
         }

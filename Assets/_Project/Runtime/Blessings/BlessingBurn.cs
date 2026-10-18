@@ -20,10 +20,10 @@ namespace Whisper.Blessings
             _health=GetComponent<Health>(); _body=GetComponent<SpriteRenderer>();
             var visual=new GameObject("Blessing burn (3 seconds)"); visual.transform.SetParent(transform,false);
             visual.transform.localPosition=Vector3.up*.65f;
-            // Keep the fire at a consistent world size, including enlarged elites and boss.
-            visual.transform.localScale=new Vector3(.65f/transform.lossyScale.x,.65f/transform.lossyScale.y,1);
-            _flame=visual.AddComponent<SpriteRenderer>(); _flame.color=new Color(1,1,1,.8f); _flame.enabled=false;
-            _frames=FreeVfxLibrary.Load("burn");
+            // Preserve the current effect's native pixel size on enlarged elites and bosses.
+            visual.transform.localScale=new Vector3(1f/transform.lossyScale.x,1f/transform.lossyScale.y,1);
+            _flame=visual.AddComponent<SpriteRenderer>(); _flame.color=Color.white; _flame.enabled=false;
+            _frames=PixelVfxLibrary.Load("burn");
         }
         public void Ignite(Health source, string id)
         {
@@ -41,6 +41,9 @@ namespace Whisper.Blessings
             if(_frames!=null)
             {
                 _flame.sprite=_frames[Mathf.Min(_frames.Length-1,2+(int)((Time.time-_started)*8)%5)];
+                var point=transform.position+Vector3.up*.65f;
+                point.x=Mathf.Round(point.x*48)/48; point.y=Mathf.Round(point.y*48)/48;
+                _flame.transform.position=point;
                 _flame.sortingOrder=(_body!=null?_body.sortingOrder:1000)+3;
             }
             while(_burning && Time.time>=_nextTick && _nextTick<=_expires+.0001f)

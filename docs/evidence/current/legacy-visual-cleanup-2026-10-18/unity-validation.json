@@ -1,0 +1,26 @@
+{
+  "unityVersion": "6000.6.2f1",
+  "compile": {
+    "status": "passed",
+    "operationId": "90788375868d47aa89b19024e6c3f2ab",
+    "generation": 3,
+    "phase": "ready",
+    "assemblyReloadObserved": true
+  },
+  "importValidation": {
+    "motion": "36 current clips / 387 frames ready.",
+    "weaponTrails": "12 clips / 144 frame traces registered to source sprites at 48 PPU.",
+    "effects": "55 clips / 385 frames ready at 48 PPU."
+  },
+  "rebuiltAssets": {
+    "controllerGuidPreserved": true,
+    "prefabGuidPreserved": true,
+    "existingClipGuidsPreserved": 30,
+    "currentClipCount": 36
+  },
+  "removal": {
+    "method": "Unity AssetDatabase.DeleteAsset on individually verified assets",
+    "finalBatchAssets": 73,
+    "explicitFilesRemaining": 0
+  }
+}

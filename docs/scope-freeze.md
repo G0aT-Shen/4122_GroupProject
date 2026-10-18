@@ -16,4 +16,4 @@ Windows x64 可运行的一层垂直切片；走满普通房深度 5–6 房，�
 
 ## 变更与实施
 
-现有工程为Unity6000.6.2f1，已实现seed房图及入口/战后赐福选择首片，完整Must范围仍未全部完成。现状见 [当前项目基线](current-baseline.md)，最新赐福规则见 [ADR-0015](decisions/ADR-0015-blessing-reward-selection.md)。制作人需估算增量工时、分配责任并跟踪证据；第5周结束后冻结新增功能，第6周只修缺陷与必要数值。历史归档原件不覆盖当前Must和已采纳ADR。
+现有工程为Unity6000.6.2f1，已实现seed房图及入口/战后赐福选择首片，完整Must范围仍未全部完成。现状见 [当前项目基线](current-baseline.md)，最新赐福规则见 [ADR-0015](decisions/ADR-0015-blessing-reward-selection.md)。制作人需估算增量工时、分配责任并跟踪证据；第5周结束后冻结新增功能，第6周只修缺陷与必要数值。历史方案通过 Git 追溯，不覆盖当前 Must 和已采纳 ADR。

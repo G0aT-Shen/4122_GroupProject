@@ -44,6 +44,10 @@ namespace Whisper.Levels
         [SerializeField] private Sprite bishopSprite;
         [SerializeField] private Camera roomCamera;
         [SerializeField] private int runSeed = 20261005;
+        [Header("Encounter durability")]
+        [SerializeField, Min(1)] private int normalEnemyHealth = 24;
+        [SerializeField, Min(1)] private int eliteEnemyHealth = 96;
+        [SerializeField, Min(1)] private int bossHealth = 720;
 
         private readonly Dictionary<string, int> _roomIndices = new();
         private readonly HashSet<string> _cleared = new();
@@ -73,6 +77,9 @@ namespace Whisper.Levels
         private FreeBlessingEffects _blessingEffects;
         private BlessingCombatRuntime _blessingRuntime;
         public BlessingCombatRuntime BlessingRuntime => _blessingRuntime;
+        public HarborSoundscape Soundscape { get; private set; }
+        public CampaignMusic Music { get; private set; }
+        public DrownedPortBoss ActiveBoss { get; private set; }
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
         private bool _debugOpen;
         private string _debugSeedText = "20261005";
@@ -169,6 +176,8 @@ namespace Whisper.Levels
             _blessingEffects = player.GetComponent<FreeBlessingEffects>();
             if (_blessingEffects == null) _blessingEffects = player.AddComponent<FreeBlessingEffects>();
             StartSeededRun(runSeed);
+            Soundscape = HarborSoundscape.Install(this);
+            Music = CampaignMusic.Install(this);
             _runtimeHud = CampaignHudController.Install(this);
         }
 
@@ -458,7 +467,7 @@ namespace Whisper.Levels
                 }
                 enemy.SetActive(true);
                 var health = enemy.GetComponent<Health>();
-                health.Initialize(boss ? 36 : elite && _wave == 1 && i == 0 ? 18 : 6);
+                health.Initialize(boss ? bossHealth : elite && _wave == 1 && i == 0 ? eliteEnemyHealth : normalEnemyHealth);
                 if (boss || elite && _wave == 1 && i == 0) enemy.transform.localScale *= boss ? 2f : 1.45f;
                 var contact = enemy.GetComponent<ContactDamage>();
                 if (contact != null) contact.SetElite(boss || elite && _wave == 1 && i == 0);
@@ -466,7 +475,11 @@ namespace Whisper.Levels
                 _livingEnemies.Add(health, handler);
                 health.Died += handler;
                 _blessingRuntime?.RegisterEnemy(health);
-                if (boss) enemy.AddComponent<DrownedPortBoss>().Initialize(_health);
+                if (boss)
+                {
+                    ActiveBoss = enemy.AddComponent<DrownedPortBoss>();
+                    ActiveBoss.Initialize(_health);
+                }
             }
             Say(boss ? "潮蚀主教苏醒了" : "第 " + _wave + " 波敌人来袭", 2.2f);
         }
@@ -485,6 +498,7 @@ namespace Whisper.Levels
 
         private void UnsubscribeEnemies()
         {
+            ActiveBoss = null;
             foreach (var pair in _livingEnemies) if (pair.Key != null) pair.Key.Died -= pair.Value;
             _livingEnemies.Clear();
         }
@@ -728,7 +742,7 @@ namespace Whisper.Levels
             var right = (Screen.width - safe.xMax) / scale + 18f;
             var bottom = safe.yMin / scale + 16f;
             var hudWidth = Mathf.Min(340f, viewWidth - left - right);
-            CrispHud.Box(new Rect(left, top, hudWidth, 110f), GUIContent.none);
+            CrispHud.Box(new Rect(left, top, hudWidth, 142f), GUIContent.none);
             CrispHud.Label(new Rect(left + 14f, top + 7f, hudWidth - 28f, 23f), "潮蚀教区 · " + _room.name, _hudTitleStyle);
             CrispHud.Label(new Rect(left + 14f, top + 34f, hudWidth - 28f, 23f),
                 "HP " + _health.Current + "/" + _health.Max + "    San " + _san.Current + "/" + _san.Maximum, _hudValueStyle);
@@ -736,6 +750,10 @@ namespace Whisper.Levels
             CrispHud.Bar(new Rect(left + 22f + (hudWidth - 36f) * .5f, top + 63f, (hudWidth - 36f) * .5f, 5f), (float)_san.Current / _san.Maximum, new Color(.35f, .64f, .56f));
             CrispHud.Label(new Rect(left + 14f, top + 78f, hudWidth - 28f, 24f), RoomCleared ? "后门已开启 · 靠近按 E" : IsCombatRoom(_room.id) ?
                 "第 " + _wave + " 波 · 敌人 " + ActiveEnemyCount : "调查房间内的地点", _hudMutedStyle);
+            var dashStatus=$"冲刺 {_controller.DashCharges}/{_controller.MaxDashCharges}";
+            if (_controller.DashRechargeRemaining>0) dashStatus+=$" · {_controller.DashRechargeRemaining:0.0}s";
+            var skillStatus=_attack.IsCharging?$"蓄力 {_attack.ChargeProgress:P0}":_attack.SkillCooldownRemaining>0?$"Q {_attack.SkillCooldownRemaining:0.0}s":"Q 就绪";
+            CrispHud.Label(new Rect(left+14f,top+108f,hudWidth-28f,24f),dashStatus+"    "+skillStatus,_hudMutedStyle);
 
             if (_health.IsDead || _victory)
             {
@@ -778,7 +796,7 @@ namespace Whisper.Levels
                 var controlsY = viewHeight - bottom - 33f;
                 CrispHud.Box(new Rect(left, controlsY, controlsWidth, 33f), GUIContent.none);
                 CrispHud.Label(new Rect(left + 11f, controlsY + 6f, controlsWidth - 22f, 22f),
-                    "WASD走 · J/左键连击 · 空格闪避 · Q蓄力/松开砸", _hudMutedStyle);
+                    "WASD移动 · 按住J/左键连击 · 空格冲刺 · Q蓄力", _hudMutedStyle);
                 var hint = RoomCleared ? IsNearExit() ? "E · 选择下一间房" : "前往上方后门" :
                     _room.id == "entrance" ? "靠近中央祭印 · E 调查" :
                     (IsCombatRoom(_room.id) && ActiveEnemyCount == 0) ? "E · 领取赐福" :
@@ -794,7 +812,7 @@ namespace Whisper.Levels
             if (Time.unscaledTime < _noticeUntil)
             {
                 var noticeWidth = Mathf.Min(660f, viewWidth - left - right);
-                var noticeY=top+(_blessings.Owned.Count>0?266f:146f);
+                var noticeY=_controller.ControlsEnabled ? Mathf.Max(top+146f,viewHeight-bottom-176f) : top+(_blessings.Owned.Count>0?266f:146f);
                 CrispHud.Box(new Rect((viewWidth - noticeWidth) * .5f, noticeY, noticeWidth, 66f), GUIContent.none);
                 CrispHud.Label(new Rect((viewWidth - noticeWidth) * .5f + 12f, noticeY+7f, noticeWidth - 24f, 52f), _notice, _noticeStyle);
             }
@@ -803,8 +821,8 @@ namespace Whisper.Levels
                 var held = "赐福 " + _blessings.Owned.Count + " 项 · ";
                 for (var i = 0; i < _blessings.HeldGods.Count; i++)
                     held += (i == 0 ? "" : " / ") + BlessingCatalog.GodName(_blessings.HeldGods[i]);
-                CrispHud.Label(new Rect(left + 14f, top + 115f, Mathf.Min(430f, viewWidth - left - right), 24f), held, _hudMutedStyle);
-                DrawBlessingActions(left,top+141f,Mathf.Min(360f,viewWidth-left-right));
+                CrispHud.Label(new Rect(left + 14f, top + 147f, Mathf.Min(430f, viewWidth - left - right), 24f), held, _hudMutedStyle);
+                DrawBlessingActions(left,top+173f,Mathf.Min(360f,viewWidth-left-right));
             }
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             if (_debugOpen) DrawDebugPanel(viewWidth, top, right);

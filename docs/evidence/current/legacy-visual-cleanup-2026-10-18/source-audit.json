@@ -1,0 +1,19 @@
+{
+  "pythonSyntaxOk": true,
+  "parsedScripts": [
+    "gdd/design/art/source/ca01_video_generation/prepare_video_inputs.py",
+    "gdd/design/art/tools/build_ca01_libresprite.py",
+    "gdd/design/art/tools/generate_combat_feedback.py",
+    "tools/polish_courtyard_art.py",
+    "tools/prepare_ca01_video_trial.py",
+    "tools/prepare_ca01_weapon_trails.py",
+    "tools/prepare_pixel_vfx.py"
+  ],
+  "missingDocumentLinks": [
+    {
+      "document": "docs/README.md",
+      "target": "archive/original-planning/README.md"
+    }
+  ],
+  "note": "Existing archive/original-planning deletion and untracked tmp materials predate this cleanup; no commit or staging performed."
+}

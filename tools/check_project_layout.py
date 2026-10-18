@@ -1,6 +1,5 @@
-"""Read-only checks for document authority, links, archive integrity and Unity assets."""
+"""Read-only checks for document authority, links, retired material and Unity assets."""
 import argparse
-import hashlib
 import json
 from pathlib import Path
 import re
@@ -10,10 +9,19 @@ from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[1]
 CREDIT = '开发记录署名：Shen Hanyang'
-ARCHIVES = {
-    'docs/archive/original-planning/企划书.pdf': '0afa1d329d9333c09c8b50e83ae4308da68680474e1a4446d2151945d44cdab4',
-    'docs/archive/original-planning/企划书六周规划总结.md': '0aae8e6688092582329403ec8557791f0bac948a2409e978ce14891df898f5d4',
-}
+# User requested retiring abandoned work from both the checkout and GitHub.
+# History remains available in Git; do not reintroduce these as active inputs.
+RETIRED_PATHS = (
+    'docs/archive/original-planning/',
+    'gdd/design/art/source/chr_hushed_ca01/',
+    'gdd/design/art/tools/build_ca01_libresprite.py',
+    'gdd/design/art/tools/recut_ca01_reference.js',
+    'Vendor/FreeVisuals/hormelz_melee-character.zip',
+    'Vendor/FreeVisuals/kenney_particle-pack.zip',
+    'Assets/_Project/Resources/FreeVisuals/',
+    'Assets/_Project/Runtime/Presentation/FreeVfxLibrary.cs',
+)
+RETIRED_DOCUMENT_NAMES = {'企划书.pdf', '企划书六周规划总结.md'}
 AUTHORITIES = {
     'gdd/design/gdd/00_游戏企划书_主文档.md': ['ADR-0015', '三神可共存'],
     'gdd/design/gdd/02_神明赐福系统.md': ['先随机一位神明', '三位神明赐福可同时持有', '1.5'],
@@ -24,12 +32,11 @@ AUTHORITIES = {
     'docs/handoffs/2026-10-05至2026-10-11-协作交接清单.md': [],
     'docs/development/房图与赐福接口.md': ['三位神明', '1.5'],
     'docs/decisions/ADR-0015-blessing-reward-selection.md': [],
-    'docs/archive/original-planning/README.md': ['历史', '不是现行'],
-    'docs/README.md': ['archive/original-planning/README.md', 'handoffs/DEVELOPMENT.md'],
+    'docs/README.md': ['current-baseline.md', 'handoffs/DEVELOPMENT.md'],
     'gdd/开发文档_最终版.md': ['2026-10-01', '种子房图首片'],
 }
 GENERATED = {'library', 'temp', 'logs', 'usersettings', 'obj', 'build', 'builds',
-             'profilercaptures', '.codex', '.kitwright'}
+             'profilercaptures', '.codex', '.kitwright', '.agents'}
 DEVELOPMENT_FILES = {
     'README.md', 'CONTRIBUTING.md', 'tools/README.md',
     'gdd/开发文档_最终版.md', 'gdd/Unity技术架构与ADR.md',
@@ -54,6 +61,11 @@ def check(tracked_only):
     lowered = {}
     for path in sorted(candidates):
         parts = path.split('/')
+        if any(path.startswith(retired) if retired.endswith('/') else path == retired
+               for retired in RETIRED_PATHS):
+            errors.append(f'Retired material restored: {path}')
+        if Path(path).name in RETIRED_DOCUMENT_NAMES:
+            errors.append(f'Retired planning document restored: {path}')
         if parts[0].lower() in GENERATED or path.startswith('tools/local-reference/'):
             errors.append(f'Local/generated material is tracked: {path}')
         if parts[0] in {'output', 'outputs', 'tmp'} or path == 'DEVELOPMENT.md':
@@ -87,9 +99,6 @@ def check(tracked_only):
             if CREDIT not in content:
                 errors.append(f'Development credit missing: {path}')
             credits += 1
-        for archive in ARCHIVES:
-            if full.name == Path(archive).name and path != archive:
-                errors.append(f'Archived document copied outside archive: {path}')
         body = re.sub(r'```[^\n]*\n.*?```', '', content, flags=re.S)
         for match in re.finditer(r'!?\[[^\]\n]*\]\(([^\n)]+)\)', body):
             target = match.group(1).strip()
@@ -109,17 +118,6 @@ def check(tracked_only):
             tracked_target = relative in candidates or any(item.startswith(relative + '/') for item in candidates)
             if not resolved.exists() or not tracked_target:
                 errors.append(f'Link target missing or not included in repository: {path} -> {target}')
-            if relative in ARCHIVES and not path.startswith('docs/archive/'):
-                errors.append(f'Current document points to historical original: {path} -> {target}')
-    for path, digest in ARCHIVES.items():
-        full = ROOT / path
-        if path not in candidates or not full.is_file():
-            errors.append(f'Historical original missing: {path}')
-        else:
-            original_bytes = (subprocess.check_output(['git', '-C', str(ROOT), 'show', ':' + path])
-                              if tracked_only else full.read_bytes())
-            if hashlib.sha256(original_bytes).hexdigest() != digest:
-                errors.append(f'Historical original overwritten: {path}')
     for path, required in AUTHORITIES.items():
         full = ROOT / path
         if path not in candidates or not full.is_file():
@@ -137,7 +135,7 @@ def check(tracked_only):
         errors.append('Active Vendor package is missing from repository.')
     return {'ok': not errors, 'files_checked': len(candidates), 'markdown_documents': documents,
             'development_documents_credited': credits, 'local_links_checked': links,
-            'archive_originals_verified': len(ARCHIVES), 'errors': errors}
+            'retired_paths_checked': len(RETIRED_PATHS), 'errors': errors}
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

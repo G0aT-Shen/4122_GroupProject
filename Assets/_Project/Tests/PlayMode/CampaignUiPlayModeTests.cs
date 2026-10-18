@@ -72,6 +72,46 @@ namespace Whisper.Tests.PlayMode
             Assert.That(_hud.Binding.Owned.Count, Is.EqualTo(1));
             LogAssert.NoUnexpectedReceived();
         }
+        [UnityTest] public IEnumerator RealUxmlStylesPositionHudAndKeepRewardModalInsideViewport()
+        {
+            var root = _hud.Root;
+            var stats = root.Q("statsPanel");
+            var toolbar = root.Q("toolbar");
+            var modal = root.Q("modalPanel");
+            for (var frame = 0; frame < 10; frame++)
+            {
+                yield return null;
+                if (root.panel != null && root.worldBound.width > 0 && modal.worldBound.width > 0) break;
+            }
+            yield return null;
+
+            Assert.That(root.panel, Is.Not.Null);
+            Assert.That(stats.resolvedStyle.position, Is.EqualTo(Position.Absolute));
+            Assert.That(toolbar.resolvedStyle.flexDirection, Is.EqualTo(FlexDirection.Row));
+            Assert.That(stats.resolvedStyle.backgroundColor.a, Is.GreaterThan(.9f));
+            Assert.That(modal.resolvedStyle.backgroundColor.a, Is.GreaterThan(.9f));
+            Assert.That(root.Q("modalShade").resolvedStyle.display, Is.EqualTo(DisplayStyle.Flex));
+
+            var viewport = root.worldBound;
+            var bounds = modal.worldBound;
+            foreach (var value in new[] { viewport.x, viewport.y, viewport.width, viewport.height,
+                bounds.x, bounds.y, bounds.width, bounds.height, stats.layout.width })
+                Assert.That(float.IsNaN(value) || float.IsInfinity(value), Is.False, "UI layout must be finite after real frames.");
+            Assert.That(viewport.width, Is.GreaterThan(0));
+            Assert.That(viewport.height, Is.GreaterThan(0));
+            Assert.That(bounds.width, Is.GreaterThan(0));
+            Assert.That(bounds.height, Is.GreaterThan(0));
+            Assert.That(stats.layout.width, Is.GreaterThan(0));
+            Assert.That(stats.layout.width, Is.LessThanOrEqualTo(381f));
+            Assert.That(bounds.width, Is.LessThanOrEqualTo(761f));
+            Assert.That(bounds.xMin, Is.GreaterThanOrEqualTo(viewport.xMin - 1f));
+            Assert.That(bounds.yMin, Is.GreaterThanOrEqualTo(viewport.yMin - 1f));
+            Assert.That(bounds.xMax, Is.LessThanOrEqualTo(viewport.xMax + 1f));
+            Assert.That(bounds.yMax, Is.LessThanOrEqualTo(viewport.yMax + 1f));
+            Assert.That(bounds.center.x, Is.EqualTo(viewport.center.x).Within(2f));
+            Assert.That(bounds.center.y, Is.EqualTo(viewport.center.y).Within(2f));
+            LogAssert.NoUnexpectedReceived();
+        }
         [UnityTest] public IEnumerator ReenableAndTwoRestartsBindCurrentServiceAndIgnoreOldButtons()
         {
             var oldButton = _hud.Root.Q<ScrollView>("modalBody").Query<Button>().First();

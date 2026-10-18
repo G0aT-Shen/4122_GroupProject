@@ -1,0 +1,448 @@
+fileFormatVersion: 2
+guid: 4143a47bc17a86247b792dfab01c467b
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7123017666264362218
+    second: lifesteal_0
+  - first:
+      213: -5089554023153799472
+    second: lifesteal_1
+  - first:
+      213: 7616013506411812005
+    second: lifesteal_2
+  - first:
+      213: -905071203733448043
+    second: lifesteal_3
+  - first:
+      213: -1787427720708905793
+    second: lifesteal_4
+  - first:
+      213: 2821395986801432473
+    second: lifesteal_5
+  - first:
+      213: 7792369516394726279
+    second: lifesteal_6
+  - first:
+      213: -8223560464052622372
+    second: lifesteal_7
+  - first:
+      213: -6375326925015879450
+    second: lifesteal_8
+  - first:
+      213: 6845495957614302850
+    second: lifesteal_9
+  - first:
+      213: 4211775906792511542
+    second: lifesteal_10
+  - first:
+      213: 1832063671535342995
+    second: lifesteal_11
+  - first:
+      213: -3493695370269055482
+    second: lifesteal_12
+  - first:
+      213: -6782739577958181931
+    second: lifesteal_13
+  - first:
+      213: -3443774303542802908
+    second: lifesteal_14
+  - first:
+      213: 5737239281007480001
+    second: lifesteal_15
+  - first:
+      213: 8000058852896933957
+    second: lifesteal_16
+  - first:
+      213: 5198873244976902592
+    second: lifesteal_17
+  - first:
+      213: -829304009104081119
+    second: lifesteal_18
+  - first:
+      213: 7957090621211278266
+    second: lifesteal_19
+  - first:
+      213: 1434436952825602982
+    second: lifesteal_20
+  - first:
+      213: -5249458269489339253
+    second: lifesteal_21
+  - first:
+      213: 6175514513529167132
+    second: lifesteal_22
+  - first:
+      213: 107533664125682710
+    second: lifesteal_23
+  - first:
+      213: 745183290521845150
+    second: lifesteal_24
+  - first:
+      213: 7143712026081768260
+    second: lifesteal_25
+  - first:
+      213: -5513402481792718838
+    second: lifesteal_26
+  - first:
+      213: -9213710800822419921
+    second: lifesteal_000
+  - first:
+      213: -5211326601674882911
+    second: lifesteal_001
+  - first:
+      213: -1888820859515826871
+    second: lifesteal_002
+  - first:
+      213: 2761520757965039251
+    second: lifesteal_003
+  - first:
+      213: 6635812986430561426
+    second: lifesteal_004
+  - first:
+      213: -9146164024362828997
+    second: lifesteal_005
+  - first:
+      213: 7905891026327443350
+    second: lifesteal_006
+  - first:
+      213: -750028316984162303
+    second: lifesteal_007
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 0
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 48
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: lifesteal_000
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 112
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2ebccdc7d2522080800000000000000
+      internalID: -9213710800822419921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lifesteal_001
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 112
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a000aa0116ada7b0800000000000000
+      internalID: -5211326601674882911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lifesteal_002
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 112
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94d06388f6f89c5e0800000000000000
+      internalID: -1888820859515826871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lifesteal_003
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 112
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 396af5a8f74e25620800000000000000
+      internalID: 2761520757965039251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lifesteal_004
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29c1e1cc0c4271c50800000000000000
+      internalID: 6635812986430561426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lifesteal_005
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 0
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3b756e374c421180800000000000000
+      internalID: -9146164024362828997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lifesteal_006
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 0
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6971231500e57bd60800000000000000
+      internalID: 7905891026327443350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lifesteal_007
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 0
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 108cca2383d5795f0800000000000000
+      internalID: -750028316984162303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      lifesteal_0: 7123017666264362218
+      lifesteal_000: -9213710800822419921
+      lifesteal_001: -5211326601674882911
+      lifesteal_002: -1888820859515826871
+      lifesteal_003: 2761520757965039251
+      lifesteal_004: 6635812986430561426
+      lifesteal_005: -9146164024362828997
+      lifesteal_006: 7905891026327443350
+      lifesteal_007: -750028316984162303
+      lifesteal_1: -5089554023153799472
+      lifesteal_10: 4211775906792511542
+      lifesteal_11: 1832063671535342995
+      lifesteal_12: -3493695370269055482
+      lifesteal_13: -6782739577958181931
+      lifesteal_14: -3443774303542802908
+      lifesteal_15: 5737239281007480001
+      lifesteal_16: 8000058852896933957
+      lifesteal_17: 5198873244976902592
+      lifesteal_18: -829304009104081119
+      lifesteal_19: 7957090621211278266
+      lifesteal_2: 7616013506411812005
+      lifesteal_20: 1434436952825602982
+      lifesteal_21: -5249458269489339253
+      lifesteal_22: 6175514513529167132
+      lifesteal_23: 107533664125682710
+      lifesteal_24: 745183290521845150
+      lifesteal_25: 7143712026081768260
+      lifesteal_26: -5513402481792718838
+      lifesteal_3: -905071203733448043
+      lifesteal_4: -1787427720708905793
+      lifesteal_5: 2821395986801432473
+      lifesteal_6: 7792369516394726279
+      lifesteal_7: -8223560464052622372
+      lifesteal_8: -6375326925015879450
+      lifesteal_9: 6845495957614302850
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

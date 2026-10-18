@@ -13,10 +13,10 @@ namespace Whisper.Levels
         private Material _ringMaterial;
         private float _nextAttack, _strikeAt;
         private bool _telegraphing;
+        private bool _trueForm;
         private BlessingCombatRuntime _targetBlessings;
 
-        public int Phase => _self.Current > _self.Max * 2 / 3 ? 1 :
-            _self.Current > _self.Max / 3 ? 2 : 3;
+        public int Phase => _trueForm ? 3 : _self.Current > _self.Max * 2 / 3 ? 1 : 2;
 
         public void Initialize(Health target)
         {
@@ -42,6 +42,36 @@ namespace Whisper.Levels
             _ring.material = _ringMaterial;
             _ring.enabled = false;
             _nextAttack = Time.time + 2f;
+        }
+
+        private void OnEnable()
+        {
+            _self.DamageResolving += PreserveTrueFormThreshold;
+            _self.Damaged += RevealTrueForm;
+        }
+
+        private void OnDisable()
+        {
+            _self.DamageResolving -= PreserveTrueFormThreshold;
+            _self.Damaged -= RevealTrueForm;
+        }
+
+        private void PreserveTrueFormThreshold(DamageRequest request)
+        {
+            if (_trueForm || request.Prevented) return;
+            // Even a lethal burst must reach the one-time transformation before the final fight.
+            request.Amount = Mathf.Min(request.Amount, Mathf.Max(0, _self.ExactCurrent - _self.Max / 3f));
+        }
+
+        private void RevealTrueForm(int damage)
+        {
+            if (_trueForm || _self.IsDead || _self.ExactCurrent > _self.Max / 3f + .0001f) return;
+            // Latch before healing: health/UI events can re-enter, and phase must never fall back to P2.
+            _trueForm = true;
+            _telegraphing = false;
+            _ring.enabled = false;
+            _nextAttack = Time.time + 1.2f;
+            _self.HealExact(_self.Max * 2f / 3f - _self.ExactCurrent);
         }
 
         private void Update()

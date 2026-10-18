@@ -1,0 +1,8 @@
+{
+  "status":"complete",
+  "method":"Controlled output floor: invulnerable player, stationary real Boss, empty blessings, continuous basic combo, no skill/dash/movement; real PlayerAttack and Health callbacks, no injected damage. This is not player combat experience.",
+  "currentCase":0,
+  "currentHp":0.0000,
+  "cases":[{"bossHp":720,"killSeconds":125.2885,"killWallSeconds":125.2868,"confirmedHits":360,"attackStarts":360,"actualDamage":960.0000,"phase3FirstHp":480.0000,"healingEvents":1,"laterHealingEvents":0,"phaseThreeLockedChecks":37279,"expectedActualDamage":960,"netHpRestored":240.0000,"phase3StartSeconds":62.4711,"phase3UntilDeathSeconds":62.8174,"veilSelectedSeconds":62.4711,"veilUntilDeathSeconds":62.8174,"veilSameSourceAndNoRewindChecks":37278,"veilAudioObservedPlaying":true,"veilFirstSample":0,"veilLastSample":3014656,"initialMusicSecondsAtFirstAttack":1.4933,"observedMeanFrameSeconds":0.0017,"observedMaxFrameSeconds":0.0216,"basicDamage":[2,2,4],"noBlessings":true}],
+  "errors":[]
+}

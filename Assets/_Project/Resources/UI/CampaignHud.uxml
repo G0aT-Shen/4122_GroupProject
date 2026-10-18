@@ -1,4 +1,5 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
+  <ui:Style src="CampaignHud.uss" />
   <ui:VisualElement name="campaignHud" picking-mode="Ignore">
     <ui:VisualElement name="sanTint" picking-mode="Ignore">
       <ui:VisualElement class="san-edge edge-top" picking-mode="Ignore" />
@@ -26,6 +27,7 @@
         <ui:Label name="interactionHint" class="title" picking-mode="Ignore" />
         <ui:Label text="WASD 移动 · J/左键连击 · 空格闪避 · Q 蓄力 · Esc 设置" class="muted" picking-mode="Ignore" />
         <ui:Label name="notice" picking-mode="Ignore" />
+        <ui:Label name="godWhisper" class="muted" picking-mode="Ignore" style="display: none;" />
       </ui:VisualElement>
     </ui:VisualElement>
     <ui:VisualElement name="modalShade">
@@ -34,7 +36,10 @@
         <ui:ScrollView name="modalBody" mode="Vertical" />
         <ui:ScrollView name="settingsBody" mode="Vertical">
           <ui:Slider name="masterVolume" label="总音量" low-value="0" high-value="1" />
+          <ui:Slider name="musicVolume" label="音乐音量" low-value="0" high-value="1" />
           <ui:Slider name="effectsVolume" label="音效音量" low-value="0" high-value="1" />
+          <ui:Slider name="ambienceVolume" label="海港环境音量" low-value="0" high-value="1" />
+          <ui:Slider name="voiceVolume" label="神明低语音量" low-value="0" high-value="1" />
           <ui:Toggle name="screenShake" label="屏幕震动" />
           <ui:Toggle name="reducedMotion" label="减少战斗动态反馈" />
           <ui:DropdownField name="sanIntensity" label="理智画面扰动" />

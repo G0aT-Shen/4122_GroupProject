@@ -1,0 +1,384 @@
+fileFormatVersion: 2
+guid: 3039b808d6ce07d4cb166bfe4ee84792
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2404432137523694228
+    second: dash_4_0
+  - first:
+      213: -8138103201133946846
+    second: dash_4_1
+  - first:
+      213: -2639916117047371707
+    second: dash_4_2
+  - first:
+      213: 6193139720110401853
+    second: dash_4_3
+  - first:
+      213: -8603609318218794312
+    second: dash_4_4
+  - first:
+      213: 9134579565293551914
+    second: dash_4_5
+  - first:
+      213: 3638539389484107800
+    second: dash_4_6
+  - first:
+      213: -3168951651600409835
+    second: dash_4_7
+  - first:
+      213: 2846238137189137682
+    second: dash_4_8
+  - first:
+      213: -4400544777747856390
+    second: dash_4_9
+  - first:
+      213: 1962099918876663059
+    second: dash_4_10
+  - first:
+      213: -505777671164806643
+    second: dash_4_11
+  - first:
+      213: -4042236225397423212
+    second: dash_4_12
+  - first:
+      213: -4537647216663375452
+    second: dash_4_13
+  - first:
+      213: 6822904667115614012
+    second: dash_4_14
+  - first:
+      213: -5117898203387630597
+    second: dash_4_15
+  - first:
+      213: 3937268763989586958
+    second: dash_4_16
+  - first:
+      213: 7472385894545407519
+    second: dash_4_17
+  - first:
+      213: 6088597946841051818
+    second: dash_4_18
+  - first:
+      213: 6913648901162325103
+    second: dash_4_19
+  - first:
+      213: -9200312081994818578
+    second: dash_4_20
+  - first:
+      213: 3485428679197617529
+    second: dash_4_21
+  - first:
+      213: -7105073514101263660
+    second: dash_4_22
+  - first:
+      213: -9169817091060561250
+    second: dash_4_23
+  - first:
+      213: 6905880423297038615
+    second: dash_4_000
+  - first:
+      213: 8771865465414265592
+    second: dash_4_001
+  - first:
+      213: -1515107217808078604
+    second: dash_4_002
+  - first:
+      213: 6626051223090779162
+    second: dash_4_003
+  - first:
+      213: -3266199383744797800
+    second: dash_4_004
+  - first:
+      213: 8972087555380753176
+    second: dash_4_005
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 0
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 48
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: dash_4_000
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 719b1f3f7ad96df50800000000000000
+      internalID: 6905880423297038615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dash_4_001
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 128
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8faa88b5a2debb970800000000000000
+      internalID: 8771865465414265592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dash_4_002
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 128
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f84be5430249fae0800000000000000
+      internalID: -1515107217808078604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dash_4_003
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 128
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a145ed72b7674fb50800000000000000
+      internalID: 6626051223090779162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dash_4_004
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 893aa4e27f02ca2d0800000000000000
+      internalID: -3266199383744797800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dash_4_005
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8133c207812438c70800000000000000
+      internalID: 8972087555380753176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      dash_4_0: -2404432137523694228
+      dash_4_000: 6905880423297038615
+      dash_4_001: 8771865465414265592
+      dash_4_002: -1515107217808078604
+      dash_4_003: 6626051223090779162
+      dash_4_004: -3266199383744797800
+      dash_4_005: 8972087555380753176
+      dash_4_1: -8138103201133946846
+      dash_4_10: 1962099918876663059
+      dash_4_11: -505777671164806643
+      dash_4_12: -4042236225397423212
+      dash_4_13: -4537647216663375452
+      dash_4_14: 6822904667115614012
+      dash_4_15: -5117898203387630597
+      dash_4_16: 3937268763989586958
+      dash_4_17: 7472385894545407519
+      dash_4_18: 6088597946841051818
+      dash_4_19: 6913648901162325103
+      dash_4_2: -2639916117047371707
+      dash_4_20: -9200312081994818578
+      dash_4_21: 3485428679197617529
+      dash_4_22: -7105073514101263660
+      dash_4_23: -9169817091060561250
+      dash_4_3: 6193139720110401853
+      dash_4_4: -8603609318218794312
+      dash_4_5: 9134579565293551914
+      dash_4_6: 3638539389484107800
+      dash_4_7: -3168951651600409835
+      dash_4_8: 2846238137189137682
+      dash_4_9: -4400544777747856390
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -111,8 +111,8 @@ namespace Whisper.Presentation
         private void Update()
         {
             if(_combatStatus==null || _attack==null || _controller==null)return;
-            var combo=_attack.IsAttacking ? (_attack.IsSkill?"BREAKER":$"{_attack.ComboIndex+1}/3")+" "+_attack.Phase : "READY";
-            var dash=_controller.IsDashing?"DODGING":_controller.DashCooldownRemaining>0?$"{_controller.DashCooldownRemaining:0.0}s":"READY";
+            var combo=_attack.IsAttacking ? (_attack.IsSkill?"BREAKER":_attack.IsDashAttack?"RUSH":$"{_attack.ComboIndex+1}/3")+" "+_attack.Phase : "READY";
+            var dash=$"{_controller.DashCharges}/{_controller.MaxDashCharges}"+(_controller.DashRechargeRemaining>0?$"  {_controller.DashRechargeRemaining:0.0}s":" READY");
             var skill=_attack.IsCharging?$"CHARGE {_attack.ChargeProgress:P0}":_attack.SkillCooldownRemaining>0?$"{_attack.SkillCooldownRemaining:0.0}s":"READY";
             _combatStatus.text=$"COMBO  {combo}     DODGE  {dash}     TIDE ANCHOR  {skill}";
         }

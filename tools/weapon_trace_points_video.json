@@ -1,0 +1,77 @@
+{
+  "attack_f": {
+    "points": [[95,87,98,41],[87,72,104,23],[110,77,150,22],[112,78,159,39],[112,78,164,43],[112,78,163,44],[164,87,207,87],[164,87,207,87],[164,87,207,87],[151,91,188,76],[110,88,135,49],[95,87,98,41]],
+    "trailStartFrame": 6,
+    "endFrame": 8,
+    "notes": "Manual top-left pixel coordinates on the actual 256x160 video sprites; typical accuracy 2px. Last pair is the visible hook blade endpoint, not a polar radius or collision tip. Source 5-to-6 jumps from shoulder wind-up to extended weapon; do not bridge those poses across the hero. Frames 6-to-8 are nearly held; prefer a short head-anchored ribbon and taper by 9."
+  },
+  "attack_b": {
+    "points": [[159,91,165,107],[151,86,109,95],[151,86,109,95],[106,83,83,99],[105,82,82,97],[106,82,82,97],[182,59,244,58],[182,59,244,58],[182,66,244,69],[170,80,221,76],[164,90,186,101],[159,91,165,107]],
+    "trailStartFrame": 6,
+    "endFrame": 8,
+    "occludedTipFrames": [1,2],
+    "notes": "Measured from the actual source-facing sprite rather than gameplay aim. Hook is left/behind the torso during 1-to-5, then extends to screen right at 6. Frames 1/2 tip entries are the visible left-side weapon exit proxy because the head is occluded; never emit a trail there. No broad sweep from that proxy to frame 6. Contact 6/7 curved tip is down/left of the shaft end."
+  },
+  "attack_s": {
+    "points": [[146,104,174,59],[139,109,179,74],[119,98,173,101],[94,72,76,41],[95,72,80,33],[96,73,72,39],[174,70,231,43],[175,70,232,43],[178,71,222,28],[166,81,191,24],[146,98,180,50],[146,103,174,59]],
+    "trailStartFrame": 6,
+    "endFrame": 8,
+    "notes": "Measured hook endpoint is the upper point of the upturned blade; the rod bend is farther right and lower. Source 5-to-6 is a large discontinuity after omitted malformed blade poses. Use current-frame grip/tip and at most 24-to-36px of historical trail; do not draw through the hat or body. Recovery 9 raises the weapon sharply, so stop the main trail at 8."
+  },
+  "attack2_f": {
+    "points": [[96,87,96,40],[96,87,96,40],[96,87,96,40],[108,80,67,113],[108,80,67,113],[108,80,74,116],[108,80,74,116],[109,81,84,105],[109,81,79,104],[98,88,87,41],[96,87,97,42],[96,87,97,42]],
+    "trailStartFrame": 6,
+    "endFrame": 8,
+    "notes": "The source hook becomes an oversized C/clamp. Tip selects its lower inward-facing cutting endpoint, not the lower-left arc center. 3-to-6 are held extension, 7/8 retract toward the hand. Keep the effect on that short retracting tip path; the video does not contain a valid large sweeping return arc."
+  },
+  "attack2_b": {
+    "points": [[159,91,165,107],[159,91,165,107],[171,94,190,110],[176,70,216,77],[176,70,217,77],[176,70,217,77],[176,69,208,84],[149,115,201,93],[124,94,93,108],[123,96,88,101],[122,97,100,100],[159,91,165,107]],
+    "trailStartFrame": 6,
+    "endFrame": 8,
+    "skipTrailFrames": [7],
+    "notes": "C-grade source has a large baked curved blade in frame 7; skip added trail there. At 6 the hook is right of the body, at 8 the weapon has crossed to the left. Each visible point is measured independently; do not join 6 through 8 into one path across the torso. Current-tip patches at 6 and 8 are safer than an inferred return arc."
+  },
+  "attack2_s": {
+    "points": [[141,102,187,64],[141,102,187,64],[138,93,207,70],[192,73,239,69],[196,74,250,75],[196,74,249,76],[198,75,250,76],[198,75,250,76],[199,74,249,75],[172,77,204,73],[165,77,190,75],[145,104,178,64]],
+    "trailStartFrame": 6,
+    "endFrame": 9,
+    "notes": "Small hook/clamp at the far-right source edge; tip accuracy about 2px. The source mostly holds the extended rod through 8, then retracts at 9. A short straight inward tail fits this source; no rotation around the player or broad circular arc is present. Fade at 9 rather than carrying into standing recovery 10/11."
+  },
+  "attack3_f": {
+    "points": [[96,87,96,40],[96,85,99,40],[111,67,120,23],[139,22,176,19],[145,20,180,23],[149,23,179,25],[112,101,85,120],[112,101,85,120],[112,101,85,120],[111,101,85,120],[110,101,85,120],[96,87,96,40]],
+    "trailStartFrame": 6,
+    "endFrame": 8,
+    "notes": "Hook points down/left at contact. The sharp blade endpoint is upper-left of the curved head; the pale horizontal pixels below the head are baked ground marks and are not the tip. Source 5-to-6 drops from above the hat to the floor with missing in-betweens. Attach only a short falling/contact stroke; never fill the entire overhead-to-ground gap over the torso."
+  },
+  "attack3_b": {
+    "points": [[162,90,171,107],[170,82,181,93],[170,60,125,18],[150,45,115,9],[151,39,113,8],[152,38,111,8],[157,98,97,124],[157,98,97,124],[157,98,97,124],[157,98,97,124],[169,88,184,96],[160,91,167,108]],
+    "trailStartFrame": 6,
+    "endFrame": 8,
+    "occludedTipFrames": [10],
+    "notes": "Actual source heavy falls to the screen-left/behind-foot area, despite the gameplay back/up direction. Contact tip is the hooked lower-right endpoint at 97,124. The shaft is partly occluded by the torso; do not overlay through the body to connect hand and tip. Frame 10 uses the visible shaft exit proxy while the hook is hidden; no trail then."
+  },
+  "attack3_s": {
+    "points": [[154,95,182,46],[167,81,180,22],[137,34,80,30],[123,24,73,55],[121,24,75,60],[123,24,73,57],[164,103,207,96],[165,103,207,96],[166,104,207,96],[154,105,199,90],[148,101,196,86],[145,103,178,64]],
+    "trailStartFrame": 6,
+    "endFrame": 8,
+    "notes": "Hook is left of the raised hands in 2-to-5; at contact the upper sharp point of the downturned head is 207,96. The rod end/bottom hook bend is lower and farther right. 5-to-6 is a discontinuity after rejected oversized-blade frames; keep the impact stroke local to the visible current head. Stop before recovery 9/10 changes the hook shape."
+  },
+  "charge_release_f": {
+    "points": [[146,22,166,12],[146,22,166,12],[86,45,104,5],[83,44,105,5],[97,106,94,132],[97,106,94,132],[97,106,92,129],[98,106,92,130],[98,106,92,130],[95,105,85,135],[95,89,76,39],[96,87,97,42]],
+    "trailStartFrame": 4,
+    "endFrame": 8,
+    "notes": "The selected source release visibly lands at frame 4, before the game contact marker at 6; 4-to-8 are low held poses. A frame-locked head effect may begin at 4 and emphasize 6, with no whole-screen overhead arc. The head is a distorted C; tip is the rightward endpoint of the lower hook curve, excluding pale ground scratches."
+  },
+  "charge_release_b": {
+    "points": [[110,21,198,11],[110,21,198,11],[110,21,198,11],[156,49,193,46],[164,105,183,124],[164,105,183,124],[167,106,178,124],[168,106,180,124],[168,105,181,124],[167,105,180,124],[167,105,180,124],[172,99,181,119]],
+    "trailStartFrame": 4,
+    "endFrame": 8,
+    "notes": "Actual blade releases to screen right/down and lands by frame 4; gameplay back/up aim must not be used to rotate this overlay. Grip at 0-to-2 is the left holding hand on the horizontal shaft (the second hand is around155,24). At contact the open hook's bottom-left cutting endpoint is used. Maintain source-facing alignment and short local ground contact shape only."
+  },
+  "charge_release_s": {
+    "points": [[105,35,65,40],[105,35,65,40],[105,35,65,40],[105,35,65,40],[105,35,65,40],[105,35,65,40],[165,109,212,124],[166,109,219,124],[166,109,222,123],[152,109,199,83],[146,103,180,74],[145,103,179,65]],
+    "trailStartFrame": 6,
+    "endFrame": 8,
+    "notes": "Source holds the raised weapon through 5 and drops at 6; the lower inward cutting endpoint is used at contact, not the ground scratch. Upper hook point before release is left of the hero's head, then moves to the lower right. Do not bridge 5-to-6 across the torso; 6-to-8 support a short floor-level ribbon and local contact accents."
+  }
+}

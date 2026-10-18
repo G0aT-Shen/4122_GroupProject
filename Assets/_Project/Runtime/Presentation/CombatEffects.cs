@@ -12,7 +12,7 @@ namespace Whisper.Presentation
         {
             public SpriteRenderer renderer;
             public Sprite[] frames;
-            public float age, duration, alpha;
+            public float age, duration;
             public bool live;
             public bool moving;
             public Vector3 start, end;
@@ -26,17 +26,18 @@ namespace Whisper.Presentation
         private PlayerController _controller;
         private Health _health;
         private SpriteRenderer _hero;
+        private CA01WeaponTrail _weaponTrail;
         private CameraFollow2D _camera;
         private CombatCameraImpulse _cameraImpulse;
         private Camera _viewCamera;
-        private Sprite[] _slash, _impact, _skill;
         private SpriteRenderer _shadow;
         private sealed class Number { public Vector3 position; public float age, amount; public bool live; }
         private readonly Number[] _numbers = new Number[12];
         private int _nextNumber;
         private GUIStyle _numberStyle;
         private AudioSource _audio;
-        private float _ghostAt, _lastHitSound=-1;
+        private TidehookAudio _tidehookAudio;
+        private float _ghostAt;
         public static bool ReducedMotion { get; private set; }
         public static void SetReducedMotion(bool value)
         {
@@ -48,6 +49,11 @@ namespace Whisper.Presentation
             ReducedMotion=PlayerPrefs.GetInt("Whisper.ReducedCombatMotion",0)!=0;
             _attack=GetComponent<PlayerAttack>(); _controller=GetComponent<PlayerController>(); _health=GetComponent<Health>();
             var visual=GetComponentInChildren<CA01CharacterVisual>(); if(visual!=null)_hero=visual.GetComponent<SpriteRenderer>();
+            if(_hero!=null)
+            {
+                _weaponTrail=_hero.GetComponent<CA01WeaponTrail>();
+                if(_weaponTrail==null)_weaponTrail=_hero.gameObject.AddComponent<CA01WeaponTrail>();
+            }
             if(Camera.main!=null)_camera=Camera.main.GetComponent<CameraFollow2D>();
             _viewCamera=Camera.main;
             if(_viewCamera!=null && _camera==null)
@@ -55,10 +61,9 @@ namespace Whisper.Presentation
                 _cameraImpulse=_viewCamera.GetComponent<CombatCameraImpulse>();
                 if(_cameraImpulse==null)_cameraImpulse=_viewCamera.gameObject.AddComponent<CombatCameraImpulse>();
             }
-            _slash=FreeVfxLibrary.Load("slash")??LoadFrames("slash",8);
-            _impact=FreeVfxLibrary.Load("impact")??LoadFrames("impact",6);
-            _skill=FreeVfxLibrary.Load("skill")??LoadFrames("skill",8);
             _audio=gameObject.AddComponent<AudioSource>(); _audio.playOnAwake=false; _audio.spatialBlend=0; _audio.volume=.48f;
+            _tidehookAudio=GetComponent<TidehookAudio>();
+            if(_tidehookAudio==null)_tidehookAudio=gameObject.AddComponent<TidehookAudio>();
             _root=new GameObject("Combat Effects Pool");
             UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(_root,gameObject.scene);
             for(int i=0;i<_pool.Length;i++)
@@ -76,11 +81,14 @@ namespace Whisper.Presentation
         {
             _attack=GetComponent<PlayerAttack>();_controller=GetComponent<PlayerController>();_health=GetComponent<Health>();
             _attack.ActiveWindowOpened+=OnSwing;_attack.DamageConfirmed+=OnHit;
+            _attack.ImpactConfirmed+=OnImpact;
             _controller.DashStarted+=OnDash;_health.Damaged+=OnHurt;
         }
         private void OnDisable()
         {
-            if(_attack!=null){_attack.ActiveWindowOpened-=OnSwing;_attack.DamageConfirmed-=OnHit;}
+            _tidehookAudio?.StopAll();
+            _weaponTrail?.Clear();
+            if(_attack!=null){_attack.ActiveWindowOpened-=OnSwing;_attack.DamageConfirmed-=OnHit;_attack.ImpactConfirmed-=OnImpact;}
             if(_controller!=null)_controller.DashStarted-=OnDash;
             if(_health!=null)_health.Damaged-=OnHurt;
             // Scene unloading can destroy the separate pool before this component.
@@ -97,8 +105,8 @@ namespace Whisper.Presentation
         {
             if(_controller.IsDashing && !ReducedMotion && Time.time>=_ghostAt && _hero!=null)
             {
-                _ghostAt=Time.time+.045f;
-                Spawn(null,_hero.transform.position,0,_hero.transform.lossyScale,.24f,new Color(.58f,.73f,.74f,.6f),_hero.sprite,_hero.flipX,-2);
+                _ghostAt=Time.time+.075f;
+                SpawnPixel("dust",transform.position,.18f,-2);
             }
             foreach(var v in _pool)
             {
@@ -113,50 +121,30 @@ namespace Whisper.Presentation
                     p.x=Mathf.Round(p.x*48)/48; p.y=Mathf.Round(p.y*48)/48; v.renderer.transform.position=p;
                 }
                 if(v.frames!=null && v.frames.Length>0)v.renderer.sprite=v.frames[Mathf.Min(v.frames.Length-1,(int)(progress*v.frames.Length))];
-                var color=v.renderer.color;color.a=v.alpha*(1f-Mathf.SmoothStep(0,1,Mathf.InverseLerp(.55f,1f,progress)));v.renderer.color=color;
             }
             foreach(var number in _numbers)if(number.live){number.age+=Time.deltaTime;if(number.age>=.7f)number.live=false;}
             if(_shadow!=null && _hero!=null)_shadow.sortingOrder=_hero.sortingOrder-4;
         }
-        private void OnSwing()
-        {
-            var direction=_attack.AttackDirection;
-            float angle=Mathf.Atan2(direction.y,direction.x)*Mathf.Rad2Deg;
-            if(_attack.IsSkill)
-            {
-                var scale=Mathf.Lerp(1.35f,1.8f,_attack.ReleasedCharge);
-                Spawn(_skill??Profile.skillFrames,(Vector2)transform.position+direction*_attack.CurrentMove.reach+Vector2.up*.25f,0,Vector3.one*scale,.44f,new Color(1,.84f,.6f),order:18);
-                Spawn(FreeVfxLibrary.Load("dust")??Profile.dustFrames,(Vector2)transform.position+direction*_attack.CurrentMove.reach,0,Vector3.one*scale,.3f,new Color(.63f,.75f,.74f),order:2);
-                Play(Profile.skillSound,Mathf.Lerp(.95f,.75f,_attack.ReleasedCharge));
-            }
-            else
-            {
-                var center=(Vector2)transform.position+Vector2.up*.8f+direction*.55f;
-                var returning=_attack.ComboIndex==1;
-                var heavy=_attack.ComboIndex==2;
-                float size=heavy?1.65f:returning?1.25f:1.4f;
-                Spawn(_slash??Profile.slashFrames,center,angle+(heavy?65:0),new Vector3(size,returning?-size:size,1),heavy?.32f:.24f,returning?new Color(.7f,.88f,.86f):new Color(1,.88f,.67f),order:18);
-                if(heavy)Spawn(FreeVfxLibrary.Load("dust")??Profile.dustFrames,(Vector2)transform.position+direction*_attack.CurrentMove.reach,0,Vector3.one*1.2f,.28f,new Color(.7f,.75f,.72f),order:2);
-                Play(Profile.swingSound,heavy?.8f:returning?1.15f:1f);
-            }
-        }
         private void OnHit(Health target,Vector2 point,float amount)
         {
-            Spawn(_impact??Profile.impactFrames,point+Vector2.up*.65f,0,Vector3.one*(amount>=4?1.65f:1.35f),.27f,Color.white,
-                order:20+(_hero!=null?Mathf.RoundToInt((_hero.transform.position.y-point.y)*100):0));
+            int order=20+(_hero!=null?Mathf.RoundToInt((_hero.transform.position.y-point.y)*100):0);
+            SpawnPixel("impact",point+Vector2.up*.65f,.22f,order);
             ShowDamageNumber(point,amount);
-            Shake(amount>=4?.09f:.045f);
-            if(Time.time-_lastHitSound>.035f){Play(Profile.impactSound,amount>=4?.8f:1.1f);_lastHitSound=Time.time;}
+        }
+        private void OnImpact(float weight)
+        {
+            Shake(Mathf.Lerp(.025f,.075f,weight));
+            Play(Profile.impactSound,Mathf.Lerp(1.15f,.82f,weight));
         }
         private void OnDash()
         {
             _ghostAt=Time.time;
-            Spawn(FreeVfxLibrary.Load("dust")??Profile.dustFrames,transform.position,Mathf.Atan2(_controller.Facing.y,_controller.Facing.x)*Mathf.Rad2Deg,Vector3.one,.25f,Color.white);
+            Spawn(PixelVfxLibrary.Directional("dash",_controller.Facing),transform.position+Vector3.up*.35f,.21f);
             Play(Profile.dashSound,1);
         }
         private void OnHurt(int amount)
         {
-            Spawn(_impact??Profile.impactFrames,(Vector2)transform.position+Vector2.up,0,Vector3.one*1.25f,.24f,new Color(.9f,.55f,.38f));
+            SpawnPixel("hurt",transform.position+Vector3.up,.22f);
             Shake(.065f);
             Play(Profile.impactSound,.65f);
         }
@@ -165,17 +153,11 @@ namespace Whisper.Presentation
             if(clip==null || _audio==null)return;
             _audio.pitch=pitch;_audio.PlayOneShot(clip, PresentationSettings.EffectsVolume);
         }
-        private static Sprite[] LoadFrames(string name,int count)
+        public bool PlayLibraryEffect(string name, Vector2 position, float duration = .65f)
         {
-            var frames=new Sprite[count];
-            for(int i=0;i<count;i++){frames[i]=Resources.Load<Sprite>("Courtyard/"+name+"_"+i);if(frames[i]==null)return null;}
-            return frames;
-        }
-        public bool PlayLibraryEffect(string name, Vector2 position, float scale = 1.35f, float duration = .65f)
-        {
-            var frames = FreeVfxLibrary.Load(name);
+            var frames = PixelVfxLibrary.Load(name);
             if (frames == null) return false;
-            Spawn(frames, position, 0, Vector3.one * scale, duration, new Color(1, 1, 1, .85f), order:24);
+            Spawn(frames, position, duration, 24);
             return true;
         }
         public void ShowDamageNumber(Vector2 point,float amount)
@@ -183,10 +165,10 @@ namespace Whisper.Presentation
             var number=_numbers[_nextNumber++%_numbers.Length]; number.position=point+Vector2.up*1.55f;
             number.amount=amount; number.age=0; number.live=true;
         }
-        public bool PlayLibraryEffectTrail(string name,Vector2 from,Vector2 to,float scale,float duration,Transform destination=null)
+        public bool PlayLibraryEffectTrail(string name,Vector2 from,Vector2 to,float duration,Transform destination=null)
         {
-            var frames=FreeVfxLibrary.Load(name); if(frames==null)return false;
-            var visual=Spawn(frames,from,0,Vector3.one*scale,duration,new Color(1,1,1,.85f),order:24);
+            var frames=PixelVfxLibrary.Load(name); if(frames==null)return false;
+            var visual=Spawn(frames,from,duration,24);
             visual.moving=true; visual.start=from; visual.end=to; visual.destination=destination;
             visual.destinationOffset=destination!=null?(Vector3)to-destination.position:Vector3.zero; return true;
         }
@@ -228,15 +210,48 @@ namespace Whisper.Presentation
             }
             GUI.matrix=oldMatrix;
         }
-        private Visual Spawn(Sprite[] frames,Vector3 position,float angle,Vector3 scale,float duration,Color color,Sprite sprite=null,bool flip=false,int order=2)
+        private void OnSwing()
         {
-            if(sprite==null && (frames==null || frames.Length==0))return null;
+            _tidehookAudio?.PlayAttack(_attack.ComboIndex,_attack.IsSkill,_attack.ReleasedCharge);
+            var direction=_attack.AttackDirection;
+            bool tracked=_weaponTrail!=null && _weaponTrail.isActiveAndEnabled && _weaponTrail.Available;
+            if (_attack.IsSkill)
+            {
+                if(tracked)_weaponTrail.QueueGroundImpact(SpawnTrackedSkillImpact);
+                else SpawnTrackedSkillImpact((Vector2)transform.position+direction*_attack.CurrentMove.reach);
+                Play(Profile.skillSound,Mathf.Lerp(.95f,.75f,_attack.ReleasedCharge));
+                return;
+            }
+            int combo=_attack.ComboIndex;
+            bool heavy=combo==2;
+            if(!tracked)
+            {
+                var center=(Vector2)transform.position+Vector2.up*.8f+direction*.55f;
+                Spawn(PixelVfxLibrary.Directional("slash_"+(combo+1),direction),center,heavy?.29f:.23f,18);
+            }
+            if(heavy)
+            {
+                if(tracked)_weaponTrail.QueueGroundImpact(point=>SpawnPixel("dust",point+Vector3.up*.25f,.26f,2));
+                else SpawnPixel("dust",(Vector2)transform.position+direction*_attack.CurrentMove.reach,.26f,2);
+            }
+            Play(Profile.swingSound,heavy?.8f:combo==1?1.15f:1f);
+        }
+        private void SpawnTrackedSkillImpact(Vector3 point)
+        {
+            SpawnPixel("skill",point+Vector3.up*(13f/48),.4f,18);
+            SpawnPixel("dust",point+Vector3.up*.25f,.28f,2);
+        }
+        private Visual SpawnPixel(string name,Vector3 position,float duration,int order=2)
+            => Spawn(PixelVfxLibrary.Load(name),position,duration,order);
+        private Visual Spawn(Sprite[] frames,Vector3 position,float duration,int order=2)
+        {
+            if(frames==null || frames.Length==0)return null;
             var v=_pool[_next++%_pool.Length];
-            v.frames=frames;v.age=0;v.duration=duration;v.alpha=color.a;v.live=true;v.moving=false;v.destination=null;
+            v.frames=frames;v.age=0;v.duration=duration;v.live=true;v.moving=false;v.destination=null;
             var t=v.renderer.transform;
             position.x=Mathf.Round(position.x*48)/48;position.y=Mathf.Round(position.y*48)/48;
-            t.position=position;t.rotation=Quaternion.Euler(0,0,angle);t.localScale=scale;
-            v.renderer.sprite=sprite!=null?sprite:frames[0];v.renderer.flipX=flip;v.renderer.color=color;
+            t.position=position;t.rotation=Quaternion.identity;t.localScale=Vector3.one;
+            v.renderer.sprite=frames[0];v.renderer.flipX=false;v.renderer.color=Color.white;
             v.renderer.sortingOrder=(_hero!=null?_hero.sortingOrder:1000)+order;v.renderer.enabled=true;
             return v;
         }

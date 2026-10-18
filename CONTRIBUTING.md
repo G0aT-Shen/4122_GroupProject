@@ -33,9 +33,9 @@
 - 企划与排期放 `gdd/`，开发接口放 `docs/development/`，交接放 `docs/handoffs/`。
 - PDF、xlsx和演示导出按格式放 `docs/exports/`；证据和截图放 `docs/evidence/`。
 - 项目材料统一收在项目目录内，不散放到 `E:\4122Game` 外层；搬移文档同时修复相对链接。
-- 详细分类与历史原件说明见 [目录与归档规范](docs/目录与归档规范.md)。
-- 现行开发文档统一标注 `开发记录署名：Shen Hanyang`；历史企划原件不补写署名或回写现行内容。
-- 暂存后运行 `python tools/check_project_layout.py --tracked-only`，通过目录、链接、署名、meta和原件哈希检查再提交。GitHub工作流自动复查；不要把archive原件恢复成根目录或现行企划。
+- 详细分类与废案清理规则见 [目录与归档规范](docs/目录与归档规范.md)。
+- 现行开发文档统一标注 `开发记录署名：Shen Hanyang`；废弃方案移出当前版本，历史通过 Git 追溯。
+- 暂存后运行 `python tools/check_project_layout.py --tracked-only`，通过目录、链接、署名、meta和废案检查再提交。GitHub工作流自动复查；不重新引入已移除的旧企划、角色源包与免费素材压缩包。
 
 ## Unity 资源协作
 

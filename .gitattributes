@@ -1,2 +1,4 @@
-# Historical originals must retain their exact bytes on Windows and Linux.
-docs/archive/original-planning/** -text
+# Preserve exact cross-platform text for repository checks and tooling.
+*.py text eol=lf
+*.md text eol=lf
+*.yml text eol=lf

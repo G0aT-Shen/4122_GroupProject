@@ -1,0 +1,95 @@
+{
+  "date": "2026-10-18",
+  "import_settings": {
+    "load_type": "Streaming",
+    "compression_format": "Vorbis",
+    "quality": 1.0,
+    "sample_rate_setting": "PreserveSampleRate",
+    "source_sample_rate": 48000,
+    "force_to_mono": false,
+    "normalize": false,
+    "preload_audio_data": true,
+    "load_in_background": true
+  },
+  "tracks": [
+    {
+      "asset": "exploration.wav",
+      "resource_key": "Audio/Music/exploration",
+      "title": "微光与齿轮",
+      "role": "探索",
+      "source": "E:\\4122Game\\XSXB-Band\\exports\\whisper-harbor-explore-20261018-final\\whisper_harbor_explore_96_Dm_loop.wav",
+      "sha256": "cf45c23d48fd7881028844213f42ee08238e2d62b76c36e940942724c30bbb85",
+      "copy_hash_matches": true,
+      "guid": "b06abd80f4ea4743a02cbae4df35f0c1",
+      "audio": {
+        "sample_rate": 48000,
+        "channels": 2,
+        "sample_width_bytes": 3,
+        "frames": 3840000,
+        "duration_seconds": 80.0
+      },
+      "authored_seamless_loop": true
+    },
+    {
+      "asset": "combat.wav",
+      "resource_key": "Audio/Music/combat",
+      "title": "逆潮破阵",
+      "role": "普通／精英战斗",
+      "source": "E:\\4122Game\\XSXB-Band\\exports\\whisper-harbor-combat-recast-20261018-final\\whisper_harbor_combat_recast_144_Em_loop.wav",
+      "sha256": "d0e4ce40ed2d180a247fdf899694df8a9e39db3c4a9a2df1b99cee50f6d9b4d9",
+      "copy_hash_matches": true,
+      "guid": "8c699a5d337740faa345914cea54b9a0",
+      "audio": {
+        "sample_rate": 48000,
+        "channels": 2,
+        "sample_width_bytes": 3,
+        "frames": 3840000,
+        "duration_seconds": 80.0
+      },
+      "authored_seamless_loop": true
+    },
+    {
+      "asset": "boss_initial.wav",
+      "resource_key": "Audio/Music/boss_initial",
+      "title": "潮蚀主教 · 沉没圣座（初相）",
+      "role": "Boss 变身前持续战斗",
+      "source": "E:\\4122Game\\XSXB-Band\\exports\\whisper-harbor-boss-20261018-final\\whisper_harbor_boss_initial_96_D_loop.wav",
+      "sha256": "038939de8a21ee86fb966d430772a878fe940a5b273041f7dadfdfd1bc34e055",
+      "copy_hash_matches": true,
+      "guid": "5971fce115034e5c8c961c3a045199c0",
+      "audio": {
+        "sample_rate": 48000,
+        "channels": 2,
+        "sample_width_bytes": 3,
+        "frames": 5760000,
+        "duration_seconds": 120.0
+      },
+      "authored_seamless_loop": true
+    },
+    {
+      "asset": "boss_transformed.wav",
+      "resource_key": "Audio/Music/boss_transformed",
+      "title": "C.U+ - Veil",
+      "role": "Boss 变身后持续战斗",
+      "source": "E:\\4122Game\\XSXB-Band\\exports\\whisper-harbor-battle-pair-20261018\\reference\\veil_transformed_levelmatched.wav",
+      "sha256": "6b84ed44bef21318759513c664dd66c3b2b243f285002bb52412d0d2b921cc7e",
+      "copy_hash_matches": true,
+      "guid": "fb024b4b6f8540ab968694709fdd9917",
+      "audio": {
+        "sample_rate": 48000,
+        "channels": 2,
+        "sample_width_bytes": 3,
+        "frames": 8411429,
+        "duration_seconds": 175.23810416666666
+      },
+      "authored_seamless_loop": false
+    }
+  ],
+  "notes": [
+    "仅复制最终总混，不包含原始乐器采样、分轨或编曲源工程。",
+    "前三首为 XSXB-Band 创作的循环配乐；原始渲染 44.1kHz/16-bit，交付 WAV 为 48kHz/24-bit，不代表恢复原始分辨率。",
+    "Veil 来自用户指定文件 C:\\Users\\Lenovo\\Desktop\\C.U+-+Veil.mp3，用户授权用于本机游戏试听；不是原创曲。副本整体降低8.95dB，保留完整曲目。",
+    "Veil 采用完整曲目循环重播，未做音乐接缝编辑。MP3 转 WAV 不能恢复有损编码细节。",
+    "此记录确认磁盘副本和 importer 元数据；运行时触发和 Unity 导入结果由集成验证负责。"
+  ]
+}

@@ -77,17 +77,4 @@ layout=dict(occluders=occluders,
 layout['lamps']=[dict(x=x,y=y) for x,y in layout['lamps']]
 layout['water']=[dict(x=x,y=y) for x,y in layout['water']]
 (OUT/'layout.json').write_text(json.dumps(layout,indent=2),encoding='utf-8')
-for name, filename, size, count in [('slash','fx_cane_slash.png',128,8),('impact','fx_impact.png',64,6),('skill','fx_brass_breaker.png',160,8)]:
-    sheet=Image.open(ROOT/'Assets/_Project/Art/CombatEffects'/filename).convert('RGBA')
-    # Strengthen thin authored strokes; keep the original poses and frame timing.
-    for index in range(count):
-        cell=sheet.crop((index*size,0,(index+1)*size,size))
-        alpha=cell.getchannel('A')
-        outline=alpha.filter(ImageFilter.MaxFilter(5))
-        brass=alpha.filter(ImageFilter.MaxFilter(3))
-        strong=Image.new('RGBA',cell.size,(14,20,32,255));strong.putalpha(outline)
-        fill=Image.new('RGBA',cell.size,(242,200,121,255));fill.putalpha(brass)
-        strong=Image.alpha_composite(strong,fill)
-        strong=Image.alpha_composite(strong,cell)
-        strong.save(OUT/f'{name}_{index}.png')
 print(f'Generated courtyard overlays: {len(occluders)} occluders, 9 lamps, 9 water patches.')

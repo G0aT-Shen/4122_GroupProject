@@ -1,0 +1,164 @@
+{
+  "version": 1,
+  "ppu": 48,
+  "pixelsPerUnit": 48,
+  "frameWidth": 256,
+  "frameHeight": 160,
+  "pivotX": 0.5,
+  "pivotY": 0.175,
+  "source": "User-provided ca01_output.zip, reviewed 2026-10-15",
+  "status": "reversible_visual_trial",
+  "sampling": "Real decoded source pixels; no synthetic body motion. One source-standing affine transform per video.",
+  "sheetOrder": "row-major from TOP LEFT; 4 columns except one-frame idle",
+  "clips": [
+    {
+      "name": "dash_b",
+      "resource": "CA01VideoTrial/dash_b",
+      "width": 256,
+      "height": 160,
+      "columns": 4,
+      "count": 10,
+      "pivotX": 0.5,
+      "pivotY": 0.175,
+      "fps": 47.61904761904762,
+      "loop": false,
+      "source": "tmp/ca01-video-review/batch_input/dash_b.mp4",
+      "sourceSha256": "55e2945134ac8a014168697ca2779e64770e34fb6b8a347c751deb21938633cd",
+      "sourceTimes": [
+        1.041667,
+        1.125,
+        1.25,
+        1.416667,
+        1.666667,
+        2.25,
+        2.75,
+        2.916667,
+        3.125,
+        3.333333
+      ],
+      "sourceFrames": [
+        25,
+        27,
+        30,
+        34,
+        40,
+        54,
+        66,
+        70,
+        75,
+        80
+      ],
+      "registration": {
+        "sourceStandingBBox": [
+          477,
+          96,
+          791,
+          577
+        ],
+        "footX": 625.0,
+        "footY": 576,
+        "scale": 0.24166666666666667,
+        "targetStandingHeight": 116,
+        "registration": "One fixed affine transform from source frame 0; no per-frame recrop, scale, or foot-lock."
+      },
+      "notes": "Source body poses retained; static padding removed; trial rather than final painted animation."
+    },
+    {
+      "name": "idle_b",
+      "resource": "CA01VideoTrial/idle_b",
+      "width": 256,
+      "height": 160,
+      "columns": 1,
+      "count": 1,
+      "pivotX": 0.5,
+      "pivotY": 0.175,
+      "fps": 8,
+      "loop": true,
+      "source": "tmp/ca01-video-review/batch_input/walk_b.mp4",
+      "sourceSha256": "f121c2e6edff99839bb48822e90c9405ddcce135dc076351ab6d5d01418f7765",
+      "sourceTimes": [
+        0.0
+      ],
+      "sourceFrames": [
+        0
+      ],
+      "registration": {
+        "sourceStandingBBox": [
+          477,
+          98,
+          790,
+          574
+        ],
+        "footX": 626.0,
+        "footY": 574,
+        "scale": 0.24369747899159663,
+        "targetStandingHeight": 116,
+        "registration": "One fixed affine transform from source frame 0; no per-frame recrop, scale, or foot-lock."
+      },
+      "notes": "Source body poses retained; static padding removed; trial rather than final painted animation."
+    },
+    {
+      "name": "walk_b",
+      "resource": "CA01VideoTrial/walk_b",
+      "width": 256,
+      "height": 160,
+      "columns": 4,
+      "count": 12,
+      "pivotX": 0.5,
+      "pivotY": 0.175,
+      "fps": 18,
+      "loop": true,
+      "source": "tmp/ca01-video-review/batch_input/walk_b.mp4",
+      "sourceSha256": "f121c2e6edff99839bb48822e90c9405ddcce135dc076351ab6d5d01418f7765",
+      "sourceTimes": [
+        2.208333,
+        2.291667,
+        2.416667,
+        2.5,
+        2.583333,
+        2.666667,
+        2.75,
+        2.875,
+        2.958333,
+        3.041667,
+        3.166667,
+        3.25
+      ],
+      "sourceFrames": [
+        53,
+        55,
+        58,
+        60,
+        62,
+        64,
+        66,
+        69,
+        71,
+        73,
+        76,
+        78
+      ],
+      "registration": {
+        "sourceStandingBBox": [
+          477,
+          98,
+          790,
+          574
+        ],
+        "footX": 626.0,
+        "footY": 574,
+        "scale": 0.24369747899159663,
+        "targetStandingHeight": 116,
+        "registration": "One fixed affine transform from source frame 0; no per-frame recrop, scale, or foot-lock."
+      },
+      "notes": "Source body poses retained; static padding removed; trial rather than final painted animation.",
+      "sourceCycleFrames": [
+        53,
+        80
+      ],
+      "seamMeanRGBDifference": 1.7803,
+      "oppositePhaseMeanRGBDifference": 24.7712,
+      "loopSelection": "Matched lower-body phase, exclusive end; source gait imperfections remain."
+    }
+  ]
+}

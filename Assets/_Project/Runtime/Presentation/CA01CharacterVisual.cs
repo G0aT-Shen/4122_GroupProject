@@ -17,7 +17,7 @@ namespace Whisper.Presentation
         public void SetBlessingRuntime(Whisper.Blessings.BlessingCombatRuntime runtime) => _blessings=runtime;
         private bool _dead;
         private float _playbackSpeed=1;
-        private float _sourceDuration;
+        private float _attackStart;
         private string _attackState;
         private Vector3 _restPosition;
         private Vector2 _strikeOffset;
@@ -30,8 +30,7 @@ namespace Whisper.Presentation
         private void Awake()
         {
             _animator=GetComponent<Animator>(); _renderer=GetComponent<SpriteRenderer>(); _restPosition=transform.localPosition;
-            var adapted=Resources.Load<AnimatorOverrideController>("FreeVisuals/CA01Motion/ca01_motion");
-            if(adapted!=null) _animator.runtimeAnimatorController=adapted;
+            if(GetComponent<CA01VideoMotionTrial>()==null) gameObject.AddComponent<CA01VideoMotionTrial>();
         }
         private void OnEnable()
         {
@@ -57,7 +56,12 @@ namespace Whisper.Presentation
                 var speed=_body!=null ? _body.linearVelocity.magnitude : 0;
                 // The authored controller switches to run at six; gameplay top speed is five.
                 SetLocomotion(_player.Facing,speed>=_player.MoveSpeed*.72f ? speed*1.45f : speed);
-                _animator.speed=_player.IsImpactPaused || (_attack!=null && _attack.IsCharging) ? 0 : _playbackSpeed;
+                if (_attack != null && _attack.IsAttacking)
+                {
+                    _animator.speed=0;
+                    if (!_attack.IsCharging && !_player.IsImpactPaused) SampleAttack();
+                }
+                else _animator.speed=_player.IsImpactPaused ? 0 : _playbackSpeed;
             }
             if(_player==null || !_player.IsImpactPaused)
                 _strikeOffset=Vector2.MoveTowards(_strikeOffset,Vector2.zero,Time.deltaTime*1.5f);
@@ -90,22 +94,31 @@ namespace Whisper.Presentation
             SetLocomotion(_attack.AttackDirection,0);
             int step=_attack.IsSkill?2:_attack.ComboIndex;
             string action=step==0?"attack":step==1?"attack2":"attack3";
-            _sourceDuration=step==2?8f/14f:.5f;
             // Tide-hook frame seven (index six) lands halfway through each clip.
-            var start=_attack.IsSkill && _attack.ReleasedCharge>0 ? ChargePoseTime : 0;
-            _playbackSpeed=(_sourceDuration*(.5f-start))/Mathf.Max(.01f,_attack.CurrentMove.windup);
+            _attackStart=_attack.IsSkill && _attack.ReleasedCharge>0 ? ChargePoseTime : 0;
             _attackState=action+"_"+DirectionSuffix();
             _strikeOffset=-_attack.AttackDirection*.10f;
-            ClearTriggers(); _animator.speed=_playbackSpeed;
-            _animator.Play(_attackState,0,start);
+            ClearTriggers(); _animator.speed=0;
+            _animator.Play(_attackState,0,_attackStart);
+            _animator.Update(0);
         }
         private void OnStrike()
         {
             if(string.IsNullOrEmpty(_attackState))return;
             _strikeOffset=_attack.AttackDirection*(_attack.IsSkill || _attack.ComboIndex==2 ? .26f : .18f);
-            _playbackSpeed=(_sourceDuration*.5f)/Mathf.Max(.01f,_attack.CurrentMove.active+_attack.CurrentMove.recovery);
-            _animator.speed=_playbackSpeed;
+            _animator.speed=0;
             _animator.Play(_attackState,0,.5f);
+            _animator.Update(0);
+        }
+        private void SampleAttack()
+        {
+            var move=_attack.CurrentMove;
+            var t=_attack.Elapsed;
+            var normalized=t<move.windup ? Mathf.Lerp(_attackStart,.5f,t/move.windup) :
+                t<move.windup+move.active ? Mathf.Lerp(.5f,.67f,(t-move.windup)/move.active) :
+                Mathf.Lerp(.67f,.99f,(t-move.windup-move.active)/move.recovery);
+            _animator.Play(_attackState,0,normalized);
+            _animator.Update(0);
         }
         private void OnDash()
         {
@@ -116,7 +129,7 @@ namespace Whisper.Presentation
         }
         private void Recover()
         {
-            if(_dead || (_health!=null && _health.IsDead)) return;
+            if(_dead || (_health!=null && _health.IsDead) || (_attack!=null && _attack.IsAttacking) || (_player!=null && _player.IsDashing)) return;
             _playbackSpeed=1; _animator.speed=1; ClearTriggers();
             _strikeOffset=Vector2.zero;
             _animator.Play("idle_"+DirectionSuffix(),0,0);
@@ -130,7 +143,7 @@ namespace Whisper.Presentation
         public void PlayAttack(int comboIndex=0) { Trigger(comboIndex==1?"Attack2":comboIndex==2?"Attack3":"Attack"); }
         public void PlayDash() { Trigger("Dash"); }
         public void PlayHit() { Trigger("Hit"); }
-        public void PlayInteract() { Trigger("Interact"); }
+        public void PlayInteract() { Trigger("Interact"); GetComponent<CA01VideoMotionTrial>()?.PlayInteract(); }
         public void PlayDeath()
         {
             if(_dead)return; _dead=true; _playbackSpeed=1; _animator.speed=1;
@@ -139,6 +152,7 @@ namespace Whisper.Presentation
         private void Trigger(string name) { if(!_dead)_animator.SetTrigger(name); }
         public void ResetPreview()
         {
+            GetComponent<CA01VideoMotionTrial>()?.ResetPreview();
             _dead=false; _playbackSpeed=1; _animator.speed=1;
             _strikeOffset=Vector2.zero; _hurtTintUntil=0; transform.localPosition=_restPosition; _renderer.color=Color.white;
             _animator.Rebind(); _animator.Update(0); _renderer.flipX=false;

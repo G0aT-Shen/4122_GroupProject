@@ -1,0 +1,61 @@
+{
+  "duration_seconds": 35,
+  "note": "Demonstration mix; runtime mixing varies with game state.",
+  "cues": [
+    {
+      "time_seconds": 3.0,
+      "clip": "distant_bell"
+    },
+    {
+      "time_seconds": 8.4,
+      "clip": "harbor_creak"
+    },
+    {
+      "time_seconds": 12.5,
+      "clip": "hook_pull_01"
+    },
+    {
+      "time_seconds": 13.25,
+      "clip": "hook_pull_02"
+    },
+    {
+      "time_seconds": 14.0,
+      "clip": "hook_pull_03"
+    },
+    {
+      "time_seconds": 15.2,
+      "clip": "hook_release_01"
+    },
+    {
+      "time_seconds": 16.1,
+      "clip": "hook_release_02"
+    },
+    {
+      "time_seconds": 17.0,
+      "clip": "hook_release_03"
+    },
+    {
+      "time_seconds": 19.0,
+      "clip": "whisper_sun"
+    },
+    {
+      "time_seconds": 24.0,
+      "clip": "whisper_night"
+    },
+    {
+      "time_seconds": 28.5,
+      "clip": "whisper_maw"
+    }
+  ],
+  "qa": {
+    "duration_seconds": 35.0,
+    "sample_rate": 48000,
+    "channels": 2,
+    "encoding": "PCM signed 16-bit",
+    "peak_dbfs": -7.511,
+    "rms_dbfs": -26.202,
+    "max_abs_dc": 5.886077880859375e-07,
+    "clipped_samples": 0,
+    "sha256": "bc7e9bd65d794647883a2762053f5a453aabcc1f0ac3b1a8795311169e791d6e"
+  }
+}

@@ -11,7 +11,10 @@ namespace Whisper.Presentation
         public const string Prefix = "Whisper.Presentation.";
         public static event Action Changed;
         public static float MasterVolume => ReadVolume("Master", 1f);
+        public static float MusicVolume => ReadVolume("Music", .85f);
         public static float EffectsVolume => ReadVolume("Effects", .8f);
+        public static float AmbienceVolume => ReadVolume("Ambience", .7f);
+        public static float VoiceVolume => ReadVolume("Voice", .8f);
         public static bool ScreenShake => PlayerPrefs.GetInt(Prefix + "Shake", 1) != 0;
         public static SanEffectIntensity SanIntensity => (SanEffectIntensity)Mathf.Clamp(PlayerPrefs.GetInt(Prefix + "San", 2), 0, 2);
 
@@ -21,7 +24,10 @@ namespace Whisper.Presentation
             return float.IsNaN(value) || float.IsInfinity(value) ? fallback : Mathf.Clamp01(value);
         }
         public static void SetMasterVolume(float value) => SetVolume("Master", value);
+        public static void SetMusicVolume(float value) => SetVolume("Music", value);
         public static void SetEffectsVolume(float value) => SetVolume("Effects", value);
+        public static void SetAmbienceVolume(float value) => SetVolume("Ambience", value);
+        public static void SetVoiceVolume(float value) => SetVolume("Voice", value);
         private static void SetVolume(string key, float value)
         {
             if (float.IsNaN(value) || float.IsInfinity(value)) return;

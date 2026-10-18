@@ -1,0 +1,136 @@
+{
+  "seed": 20261005,
+  "node": "room-01",
+  "room": "combat",
+  "position": [
+    -0.8211109,
+    -5.05976248
+  ],
+  "facing": [
+    0.0,
+    1.0
+  ],
+  "hp": 16.0,
+  "maxHp": 20,
+  "san": 82,
+  "maxSan": 100,
+  "cleared": [
+    "entrance",
+    "room-01"
+  ],
+  "wave": 2,
+  "owned": [
+    "sun_brand",
+    "sun_ember_shield"
+  ],
+  "claimed": [
+    "entrance",
+    "room-01"
+  ],
+  "offers": {
+    "entrance": {
+      "RewardId": "entrance",
+      "Seed": 1922879727,
+      "God": 0,
+      "SanAtOpen": 100,
+      "MaximumSanAtOpen": 100,
+      "Candidates": [
+        {
+          "Id": "sun_brand",
+          "Name": "灼印",
+          "God": 0,
+          "Rarity": 0,
+          "SelectionSanCost": 0,
+          "ActiveSanCost": 0,
+          "IsActive": false,
+          "EffectType": "BurnOnAttack",
+          "Description": "普攻附加点燃：每秒3点伤害，持续3秒。"
+        },
+        {
+          "Id": "sun_embers",
+          "Name": "净火余烬",
+          "God": 0,
+          "Rarity": 1,
+          "SelectionSanCost": 10,
+          "ActiveSanCost": 0,
+          "IsActive": false,
+          "EffectType": "BurnKillSplash",
+          "Description": "击杀点燃目标时，向四周溅射8点火焰伤害。"
+        },
+        {
+          "Id": "sun_break_mist",
+          "Name": "破雾之光",
+          "God": 0,
+          "Rarity": 0,
+          "SelectionSanCost": 0,
+          "ActiveSanCost": 0,
+          "IsActive": true,
+          "EffectType": "RevealAndRecover",
+          "Description": "清除本房迷雾，暴露隐藏敌人，回复6 San。"
+        }
+      ]
+    },
+    "room-01": {
+      "RewardId": "room-01",
+      "Seed": 2014401808,
+      "God": 0,
+      "SanAtOpen": 92,
+      "MaximumSanAtOpen": 100,
+      "Candidates": [
+        {
+          "Id": "sun_ember_shield",
+          "Name": "余烬护幕",
+          "God": 0,
+          "Rarity": 1,
+          "SelectionSanCost": 10,
+          "ActiveSanCost": 0,
+          "IsActive": false,
+          "EffectType": "ShieldOnHurt",
+          "Description": "受击后获得10点可恢复护盾，冷却8秒。"
+        },
+        {
+          "Id": "sun_embers",
+          "Name": "净火余烬",
+          "God": 0,
+          "Rarity": 1,
+          "SelectionSanCost": 10,
+          "ActiveSanCost": 0,
+          "IsActive": false,
+          "EffectType": "BurnKillSplash",
+          "Description": "击杀点燃目标时，向四周溅射8点火焰伤害。"
+        },
+        {
+          "Id": "sun_warmth",
+          "Name": "焚心余温",
+          "God": 0,
+          "Rarity": 0,
+          "SelectionSanCost": 0,
+          "ActiveSanCost": 0,
+          "IsActive": false,
+          "EffectType": "HighSanAttack",
+          "Description": "当前San达到上限的75%时，攻击力+10%。"
+        }
+      ]
+    }
+  },
+  "runtimeRooms": {
+    "entrance": {
+      "DeathPrevented": false,
+      "ShellUsed": false,
+      "Revealed": false,
+      "SacrificeStacks": 0
+    },
+    "room-01": {
+      "DeathPrevented": false,
+      "ShellUsed": false,
+      "Revealed": false,
+      "SacrificeStacks": 0
+    }
+  },
+  "sunShield": 0.0,
+  "mawShield": 0.0,
+  "video": true,
+  "pixel": true,
+  "rootSort": 1000,
+  "rootSortEnabled": false
+}

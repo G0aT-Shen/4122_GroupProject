@@ -19,6 +19,7 @@ namespace Whisper.Presentation
         private UIDocument _document;
         private VisualElement _root, _shade, _modalBody, _settings, _tint;
         private Label _room, _health, _san, _held, _hint, _notice, _status, _modalTitle;
+        private Label _godWhisper;
         private ProgressBar _healthBar, _sanBar;
         private Button _cancel, _mist, _sacrifice;
         private readonly BlessingUiBinding _binding = new();
@@ -39,9 +40,8 @@ namespace Whisper.Presentation
             var existing = campaign.GetComponentInChildren<CampaignHudController>(true);
             if (existing != null) return existing;
             var tree = Resources.Load<VisualTreeAsset>(ResourcePath);
-            var style = Resources.Load<StyleSheet>(ResourcePath);
             var theme = Resources.Load<ThemeStyleSheet>("UI/CampaignTheme");
-            if (tree == null || style == null || theme == null)
+            if (tree == null || theme == null)
             {
                 Debug.LogWarning("Campaign HUD assets unavailable; keeping the existing fallback HUD.", campaign);
                 return null;
@@ -74,8 +74,6 @@ namespace Whisper.Presentation
             // UIDocument may recreate its tree later in the same activation sequence.
             if (_root == null || _root.Q("campaignHud") == null) return;
             _root.style.display = DisplayStyle.Flex;
-            var style = Resources.Load<StyleSheet>(ResourcePath);
-            if (!_root.styleSheets.Contains(style)) _root.styleSheets.Add(style);
             _root.pickingMode = PickingMode.Ignore;
             if (CrispHud.Font != null) _root.style.unityFont = CrispHud.Font;
             _shade = _root.Q("modalShade"); _modalBody = _root.Q<ScrollView>("modalBody");
@@ -83,6 +81,7 @@ namespace Whisper.Presentation
             _room = _root.Q<Label>("roomName"); _health = _root.Q<Label>("healthValue");
             _san = _root.Q<Label>("sanValue"); _held = _root.Q<Label>("heldGods");
             _hint = _root.Q<Label>("interactionHint"); _notice = _root.Q<Label>("notice");
+            _godWhisper = _root.Q<Label>("godWhisper");
             _status = _root.Q<Label>("combatStatus"); _modalTitle = _root.Q<Label>("modalTitle");
             _healthBar = _root.Q<ProgressBar>("healthBar"); _sanBar = _root.Q<ProgressBar>("sanBar");
             _cancel = _root.Q<Button>("modalCancel");
@@ -194,6 +193,11 @@ namespace Whisper.Presentation
             }
             _hint.text = _campaign.InteractionHint;
             _notice.text = _campaign.Notice;
+            if (_godWhisper != null)
+            {
+                _godWhisper.text = _campaign.Soundscape != null ? _campaign.Soundscape.Subtitle : "";
+                Show(_godWhisper, !string.IsNullOrEmpty(_godWhisper.text));
+            }
             _held.text = $"赐福 {_binding.Owned.Count} · " + string.Join(" / ", _binding.HeldGods.Select(BlessingCatalog.GodName));
             var runtime = _campaign.BlessingRuntime;
             _status.text = runtime == null ? "" : $"护盾 {runtime.Shield:0.#}" + (runtime.IsHidden ? " · 潜行" : "") +
@@ -325,13 +329,19 @@ namespace Whisper.Presentation
         private void SetupSettings()
         {
             _root.Q<Slider>("masterVolume").SetValueWithoutNotify(PresentationSettings.MasterVolume);
+            _root.Q<Slider>("musicVolume").SetValueWithoutNotify(PresentationSettings.MusicVolume);
             _root.Q<Slider>("effectsVolume").SetValueWithoutNotify(PresentationSettings.EffectsVolume);
+            _root.Q<Slider>("ambienceVolume").SetValueWithoutNotify(PresentationSettings.AmbienceVolume);
+            _root.Q<Slider>("voiceVolume").SetValueWithoutNotify(PresentationSettings.VoiceVolume);
             _root.Q<Toggle>("screenShake").SetValueWithoutNotify(PresentationSettings.ScreenShake);
             _root.Q<Toggle>("reducedMotion").SetValueWithoutNotify(CombatEffects.ReducedMotion);
             _root.Q<DropdownField>("sanIntensity").choices = new System.Collections.Generic.List<string> { "关闭", "低", "中" };
             _root.Q<DropdownField>("sanIntensity").index = (int)PresentationSettings.SanIntensity;
             _root.Q<Slider>("masterVolume").RegisterValueChangedCallback(MasterChanged);
+            _root.Q<Slider>("musicVolume").RegisterValueChangedCallback(MusicChanged);
             _root.Q<Slider>("effectsVolume").RegisterValueChangedCallback(EffectsChanged);
+            _root.Q<Slider>("ambienceVolume").RegisterValueChangedCallback(AmbienceChanged);
+            _root.Q<Slider>("voiceVolume").RegisterValueChangedCallback(VoiceChanged);
             _root.Q<Toggle>("screenShake").RegisterValueChangedCallback(ShakeChanged);
             _root.Q<Toggle>("reducedMotion").RegisterValueChangedCallback(MotionChanged);
             _root.Q<DropdownField>("sanIntensity").RegisterValueChangedCallback(SanChanged);
@@ -340,13 +350,19 @@ namespace Whisper.Presentation
         {
             if (_root == null) return;
             _root.Q<Slider>("masterVolume").UnregisterValueChangedCallback(MasterChanged);
+            _root.Q<Slider>("musicVolume").UnregisterValueChangedCallback(MusicChanged);
             _root.Q<Slider>("effectsVolume").UnregisterValueChangedCallback(EffectsChanged);
+            _root.Q<Slider>("ambienceVolume").UnregisterValueChangedCallback(AmbienceChanged);
+            _root.Q<Slider>("voiceVolume").UnregisterValueChangedCallback(VoiceChanged);
             _root.Q<Toggle>("screenShake").UnregisterValueChangedCallback(ShakeChanged);
             _root.Q<Toggle>("reducedMotion").UnregisterValueChangedCallback(MotionChanged);
             _root.Q<DropdownField>("sanIntensity").UnregisterValueChangedCallback(SanChanged);
         }
         private void MasterChanged(ChangeEvent<float> e) => PresentationSettings.SetMasterVolume(e.newValue);
+        private void MusicChanged(ChangeEvent<float> e) => PresentationSettings.SetMusicVolume(e.newValue);
         private void EffectsChanged(ChangeEvent<float> e) => PresentationSettings.SetEffectsVolume(e.newValue);
+        private void AmbienceChanged(ChangeEvent<float> e) => PresentationSettings.SetAmbienceVolume(e.newValue);
+        private void VoiceChanged(ChangeEvent<float> e) => PresentationSettings.SetVoiceVolume(e.newValue);
         private void ShakeChanged(ChangeEvent<bool> e) => PresentationSettings.SetScreenShake(e.newValue);
         private void MotionChanged(ChangeEvent<bool> e) => CombatEffects.SetReducedMotion(e.newValue);
         private void SanChanged(ChangeEvent<string> e) => PresentationSettings.SetSanIntensity((SanEffectIntensity)_root.Q<DropdownField>("sanIntensity").index);

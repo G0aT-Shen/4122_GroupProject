@@ -9,9 +9,9 @@ namespace Whisper.Combat
     {
         public string label;
         [Min(1)] public int damage = 2;
-        [Min(.01f)] public float windup = .16f;
-        [Min(.01f)] public float active = .12f;
-        [Min(.01f)] public float recovery = .22f;
+        [Min(.01f)] public float windup = .085f;
+        [Min(.01f)] public float active = .085f;
+        [Min(.01f)] public float recovery = .15f;
         [Min(.1f)] public float reach = 1.05f;
         [Min(.1f)] public float radius = .85f;
         [Min(0)] public float knockback = 4f;
@@ -19,6 +19,11 @@ namespace Whisper.Combat
         public MeleeShape shape = MeleeShape.Arc;
         [Range(20, 180)] public float arcDegrees = 140;
         public bool pull;
+        [Min(0)] public float dashCancelAfter = .045f;
+        [Min(0)] public float chainAfter = .225f;
+        [Range(0, 1)] public float moveMultiplier = .65f;
+        [Min(0)] public float lungeDistance = .16f;
+        [Range(0, .1f)] public float hitStop = .025f;
         public float Duration => windup + active + recovery;
     }
 
@@ -27,28 +32,25 @@ namespace Whisper.Combat
     {
         public CombatMove[] combo = {
             new CombatMove { label="Tide Sweep", damage=2 },
-            new CombatMove { label="Hook Return", damage=2, windup=.17f, active=.13f, recovery=.2f, reach=1.1f, radius=.95f, pull=true, knockback=3f, stagger=.3f, arcDegrees=110 },
-            new CombatMove { label="Anchor Fall", damage=4, windup=.24f, active=.14f, recovery=.24f, reach=1.2f, radius=1.05f, knockback=7f, stagger=.38f, arcDegrees=85 }
+            new CombatMove { label="Hook Return", damage=2, windup=.10f, active=.095f, recovery=.155f, reach=1.1f, radius=.95f, pull=true, knockback=3f, stagger=.3f, arcDegrees=110, dashCancelAfter=.055f, chainAfter=.245f, lungeDistance=.10f, hitStop=.032f },
+            new CombatMove { label="Anchor Fall", damage=4, windup=.16f, active=.11f, recovery=.20f, reach=1.2f, radius=1.05f, knockback=7f, stagger=.38f, arcDegrees=85, dashCancelAfter=.11f, chainAfter=.47f, moveMultiplier=.35f, lungeDistance=.24f, hitStop=.05f }
         };
-        public CombatMove skill = new CombatMove { label="Tide Anchor", damage=6, windup=.23f, active=.16f, recovery=.3f, reach=.65f, radius=2.1f, knockback=9f, stagger=.5f, shape=MeleeShape.Circle };
+        public CombatMove dashAttack = new CombatMove { label="Rushing Hook", damage=2, windup=.055f, active=.095f, recovery=.13f, reach=1.1f, radius=.9f, arcDegrees=110, dashCancelAfter=.045f, chainAfter=.22f, lungeDistance=0, hitStop=.025f };
+        public CombatMove skill = new CombatMove { label="Tide Anchor", damage=6, windup=.16f, active=.12f, recovery=.24f, reach=.65f, radius=2.1f, knockback=9f, stagger=.5f, shape=MeleeShape.Circle, dashCancelAfter=.10f, moveMultiplier=.25f, lungeDistance=.12f, hitStop=.055f };
         [Min(.1f)] public float chargeDuration = .65f;
         [Min(1)] public int chargedSkillDamage = 9;
         [Min(1)] public float chargedRadiusMultiplier = 1.25f;
         [Range(0,1)] public float chargeMoveMultiplier = .25f;
-        [Min(.05f)] public float inputBuffer = .3f;
-        [Min(0)] public float comboGrace = .18f;
+        [Min(.05f)] public float inputBuffer = .22f;
+        [Min(0)] public float comboGrace = .20f;
         [Min(0)] public float skillCooldown = 3f;
-        [Min(.05f)] public float dashDuration = .22f;
+        [Min(1)] public int dashCharges = 2;
+        [Min(.05f)] public float dashDuration = .21f;
         [Min(0)] public float dashDistance = 2.8f;
-        [Min(0)] public float dashCooldown = .75f;
-        [Min(0)] public float dashInvulnerability = .18f;
+        [Min(0)] public float dashCooldown = .74f;
+        [Min(0)] public float dashInvulnerability = .24f;
         [Min(0)] public float hurtInvulnerability = .45f;
         [Min(0)] public float hurtStun = .18f;
-        [Range(0,1)] public float attackMoveMultiplier = .2f;
-        public Sprite[] slashFrames;
-        public Sprite[] impactFrames;
-        public Sprite[] skillFrames;
-        public Sprite[] dustFrames;
         public AudioClip swingSound, impactSound, dashSound, skillSound;
     }
 }

@@ -1,0 +1,60 @@
+{
+  "date": "2026-10-18",
+  "verification": "retired-source-ase-writer-extraction",
+  "byte_identical": true,
+  "structure_and_pixels_identical": true,
+  "files": [
+    "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\4122-retired-source-verification-20261018\\env_combat_sunken_square.ase",
+    "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\4122-retired-source-verification-20261018\\combat-with-standalone-writer.ase",
+    "E:\\4122Game\\4122_GroupProject\\gdd\\design\\art\\source\\combat_tilemap48\\env_combat_sunken_square.ase"
+  ],
+  "result": {
+    "sha256": "2c4f82e9dfe428786874d691d4ee4fea8bd0ac5abaa933e10fdfd49dd135ede9",
+    "frames": 2,
+    "width": 1920,
+    "height": 1344,
+    "depth": 32,
+    "layers": [
+      "ground",
+      "surface_details",
+      "architecture_base",
+      "props_base",
+      "exit_gate",
+      "pillar_north",
+      "cargo_west",
+      "lamp_west",
+      "pillar_east",
+      "pillar_west",
+      "salvage_east",
+      "lamp_east",
+      "pillar_south",
+      "front_0",
+      "front_1",
+      "front_2"
+    ],
+    "tags": [
+      [
+        "locked",
+        0,
+        0,
+        0
+      ],
+      [
+        "cleared",
+        1,
+        1,
+        0
+      ]
+    ],
+    "frame_milliseconds": [
+      100,
+      100
+    ],
+    "cel_count": 30,
+    "pixel_fingerprint": "1fc9131ead4c30ac38fcb041af7203ff8f1e94ddc3a1bc2b443476a898ec0e4e"
+  },
+  "checked_after_retirement": true,
+  "retired_source_recreated": false,
+  "python_syntax": "Passed",
+  "post_retirement_sha256": "2c4f82e9dfe428786874d691d4ee4fea8bd0ac5abaa933e10fdfd49dd135ede9"
+}

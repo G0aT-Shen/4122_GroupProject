@@ -1,0 +1,27 @@
+{
+  "unityVersion": "6000.6.2f1",
+  "testSuite": "Whisper.Tests.PlayMode.CombatPlayModeTests",
+  "runId": "48db905b-255f-4b03-a7e6-aaef38873bec",
+  "passed": 24,
+  "failed": 0,
+  "skipped": 0,
+  "clips": 36,
+  "frames": 387,
+  "fixedCanvas": [256,160],
+  "ppu": 48,
+  "pivot": [0.5,0.175],
+  "inputProbe": {
+    "comparisonButtonBlocksMouseAttack": true,
+    "movementHeldPreserved": true,
+    "chargeHeldPreserved": true,
+    "chargeReleasePreserved": true
+  },
+  "rollbackProbe": {
+    "immediateOriginalSprite": "Assets/_Project/Resources/FreeVisuals/CA01Motion/death_f.png",
+    "immediateVideoSprite": "Assets/_Project/Resources/CA01VideoTrial/death_f.png",
+    "manifestDisabledAndPlayModeRestarted": true,
+    "fallbackSprite": "Assets/_Project/Resources/FreeVisuals/CA01Motion/idle_s.png",
+    "manifestRestoredAndValidated": true
+  },
+  "artAcceptance": "pending user comparison; source weapon and back-facing strike limitations remain"
+}

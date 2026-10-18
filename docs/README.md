@@ -2,15 +2,21 @@
 
 > 开发记录署名：Shen Hanyang
 
-核对日期：2026-10-03。所有材料位于项目内部；下表为现行入口，历史原件和派生导出另行分类。
+核对日期：2026-10-18。下表指向当前实现、制作标准和开发记录；已废弃方案从当前版本移除，历史通过 Git 追溯。
 
 | 要查的内容 | 当前入口 |
 | --- | --- |
 | 材料分类与目录规则 | [目录与归档规范](目录与归档规范.md) |
 | 如何运行与操作 | [仓库 README](../README.md) |
 | 已实现功能和当前限制 | [当前项目基线](current-baseline.md) |
+| 主角战斗操作与调参 | [潮钩杖战斗流程](../gdd/design/gdd/09_潮钩杖战斗流程.md) |
+| 当前动作、像素特效、拖尾与遮挡 | [动作接入](evidence/current/ca01-video-trial-2026-10-18.md)、[特效接入](evidence/current/pixel-vfx-trial-2026-10-18.md)、[轨迹修复](evidence/current/weapon-trace-fix-2026-10-18.md)、[遮挡修复](evidence/current/foreground-occlusion-fix-2026-10-18.md) |
+| 声景、神明语音与音乐 | [声景实现](evidence/current/harbor-audio-2026-10-18.md)、[音乐接入与试听](evidence/current/game-music-2026-10-18/README.md) |
+| 试玩战斗时长、Boss 真身回血 | [当前节奏标准](development/encounter-pacing-2026-10-18.md)、[计时与回归](evidence/current/encounter-pacing-2026-10-18/README.md) |
+| UI Toolkit HUD 与设置 | [UI / QA 实现](development/role6-local-implementation.md)、[样式表修复](evidence/current/campaign-ui-stylesheet-fix-2026-10-18.md) |
+| 敌人美术到位后的战斗修改 | [后续建议与验收](development/enemy-combat-followup-2026-10-16.md) |
 | 原主角撬棍动作、免费战斗特效与三神赐福表现 | [免费素材接入](development/免费角色与赐福特效.md) |
-| 开发接手、资源重建和下一步 | [开发交接](handoffs/DEVELOPMENT.md) |
+| 开发记录、资源重建和下一步 | [开发记录与交接](handoffs/DEVELOPMENT.md) |
 | 游戏企划总纲 | [主企划书](../gdd/design/gdd/00_游戏企划书_主文档.md) |
 | 系统细节 | 主企划书索引中的 01–08 文档 |
 | 美术质量与资产规格、生图提示 | [Art Bible](../gdd/design/art/像素美术与UI风格圣经.md)、[CA-01 动画规格](../gdd/design/art/HUSHED_CA01_ANIMATION_SPEC.md)、[高精度 AI 起稿提示词](../gdd/design/art/概念图与视觉锚点.md) §0.7 |
@@ -25,7 +31,7 @@
 | 质量门和课程交付 | [测试计划](../gdd/质量门与测试计划.md)、[发布清单](../gdd/production/发布清单与课程交付.md) |
 | 有效决策 | [ADR 索引](decisions/README.md) |
 | 对外分享的 PDF / XLSX / PPT | [导出材料索引](exports/README.md) |
-| 旧企划原件（历史参考） | [原始材料说明](archive/original-planning/README.md) |
+| 本轮同步、废案清理与完整测试 | [同步验证](evidence/current/repository-sync-2026-10-18/README.md) |
 | 最新自动测试 | [当前验证](evidence/current/README.md) |
 | 入口碰撞和窗口适配 | [专项验证](evidence/entrance-alignment-2026-09-29.md) |
 

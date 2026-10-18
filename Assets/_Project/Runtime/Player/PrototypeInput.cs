@@ -24,6 +24,8 @@ namespace Whisper.Player
         public bool PointerBlocked { get; set; }
         public bool AttackPressed => AcceptGameplay && _attack.WasPressedThisFrame() &&
             !(_attack.activeControl?.device is Mouse && PointerBlocked);
+        public bool AttackHeld => AcceptGameplay && _attack.IsPressed() &&
+            !(_attack.activeControl?.device is Mouse && PointerBlocked);
         public bool RestartPressed => UiActive && _restart.WasPressedThisFrame();
         public bool DashPressed => AcceptGameplay && _dash != null && _dash.WasPressedThisFrame();
         public bool SkillPressed => AcceptGameplay && _skill != null && _skill.WasPressedThisFrame();
