@@ -1,0 +1,89 @@
+{
+  "base": "193958acad7a0959d1a775c9b9e7b48442bf37fa",
+  "checkpoint": "Local validation before later user-authorized branch and draft PR publication",
+  "unchanged_existing_asset_and_runtime_files": 184,
+  "rooms": [
+    {
+      "id": "blessing",
+      "source": [
+        640,
+        448
+      ],
+      "target": [
+        1920,
+        1344
+      ],
+      "status": "legacy_PPU16"
+    },
+    {
+      "id": "elite",
+      "source": [
+        704,
+        480
+      ],
+      "target": [
+        2112,
+        1440
+      ],
+      "status": "legacy_PPU16"
+    },
+    {
+      "id": "rest",
+      "source": [
+        640,
+        448
+      ],
+      "target": [
+        1920,
+        1344
+      ],
+      "status": "legacy_PPU16"
+    },
+    {
+      "id": "shop",
+      "source": [
+        544,
+        400
+      ],
+      "target": [
+        1632,
+        1200
+      ],
+      "status": "legacy_PPU16"
+    },
+    {
+      "id": "treasure",
+      "source": [
+        544,
+        400
+      ],
+      "target": [
+        1632,
+        1200
+      ],
+      "status": "legacy_PPU16"
+    },
+    {
+      "id": "boss",
+      "source": [
+        832,
+        544
+      ],
+      "target": [
+        2496,
+        1632
+      ],
+      "status": "legacy_PPU16"
+    }
+  ],
+  "compile": "Passed with Unity 2022 managed references and temporary Tilemap compilation adapters",
+  "standalone_policy_tests": {
+    "passed": 14,
+    "failed": 0
+  },
+  "unity_test_runner": "Not run: no valid installed Editor license; target Unity6000 not installed",
+  "pending_asset_database_cases": 5,
+  "staged": false,
+  "committed": false,
+  "pushed": false
+}

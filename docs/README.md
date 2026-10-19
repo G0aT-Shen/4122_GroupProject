@@ -2,7 +2,7 @@
 
 > 开发记录署名：Shen Hanyang
 
-核对日期：2026-10-18。下表指向当前实现、制作标准和开发记录；已废弃方案从当前版本移除，历史通过 Git 追溯。
+核对日期：2026-10-19。下表指向当前实现、制作标准和开发记录；已废弃方案从当前版本移除，历史通过 Git 追溯。
 
 | 要查的内容 | 当前入口 |
 | --- | --- |
@@ -14,6 +14,7 @@
 | 声景、神明语音与音乐 | [声景实现](evidence/current/harbor-audio-2026-10-18.md)、[音乐接入与试听](evidence/current/game-music-2026-10-18/README.md) |
 | 试玩战斗时长、Boss 真身回血 | [当前节奏标准](development/encounter-pacing-2026-10-18.md)、[计时与回归](evidence/current/encounter-pacing-2026-10-18/README.md) |
 | UI Toolkit HUD 与设置 | [UI / QA 实现](development/role6-local-implementation.md)、[样式表修复](evidence/current/campaign-ui-stylesheet-fix-2026-10-18.md) |
+| 六房PPU48图层替换与blessing预检 | [接入说明](development/room-art-ppu48-import.md)、[验证范围](evidence/current/room-art-import-validation-2026-10-19.md) |
 | 敌人美术到位后的战斗修改 | [后续建议与验收](development/enemy-combat-followup-2026-10-16.md) |
 | 原主角撬棍动作、免费战斗特效与三神赐福表现 | [免费素材接入](development/免费角色与赐福特效.md) |
 | 从建库至今的完整过程、反馈返工、验证和报告引用 | [完整开发记录与交接](handoffs/DEVELOPMENT.md) |

@@ -29,10 +29,12 @@ namespace Whisper.Editor
         [MenuItem("Whisper/Levels/Build Entrance Room")]
         public static void BuildEntrance()
         {
+            if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
             Directory.CreateDirectory(SceneRoot);
             Directory.CreateDirectory(ArtRoot + "/Prefabs");
             AssetDatabase.Refresh();
-            ImportTexture(ArtRoot + "/rooms/entrance_harbor.png");
+            if (!EntranceTilemapBuilder.HasArtwork)
+                ImportLegacyTexture(ArtRoot + "/rooms/entrance_harbor.png");
             BuildRoomPrefab("entrance");
             AssetDatabase.SaveAssets();
             Debug.Log("[Drowned Port] Entrance artwork, prefab and preview scene rebuilt.");
@@ -41,14 +43,23 @@ namespace Whisper.Editor
         [MenuItem("Whisper/Levels/Build Drowned Port Previews")]
         public static void Build()
         {
+            AssetDatabase.Refresh();
+            // Check every layered room before changing importers, prefabs or scenes.
+            foreach (var id in Rooms)
+                if (UsesLayerArtwork(id)) ValidateLayerArtwork(id);
+            if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
             Directory.CreateDirectory(SceneRoot);
             Directory.CreateDirectory(ArtRoot + "/Prefabs");
-            AssetDatabase.Refresh();
 
-            foreach (var path in Directory.GetFiles(ArtRoot, "*.png", SearchOption.AllDirectories))
+            foreach (var id in Rooms)
             {
-                ImportTexture(path.Replace('\\', '/'));
+                if (UsesLayerArtwork(id)) ImportLayerArtwork(id);
             }
+            if (!EntranceTilemapBuilder.HasArtwork)
+                ImportLegacyTexture(ArtRoot + "/rooms/entrance_harbor.png");
+            // Posters use their existing 16px camera scale; guides/samples are not runtime layers.
+            ImportLegacyTexture(ArtRoot + "/preview/level_overview_25d.png");
+            ImportLegacyTexture(ArtRoot + "/preview/room_flow_25d.png");
 
             foreach (var id in Rooms) BuildRoomPrefab(id);
 
@@ -58,7 +69,55 @@ namespace Whisper.Editor
             Debug.Log("[Drowned Port] Imported 8 rooms, 8 room preview scenes, overview and flow scenes.");
         }
 
-        private static void ImportTexture(string assetPath)
+        [MenuItem("Whisper/Levels/Validate Blessing PPU48 Sources")]
+        public static void ValidateBlessingPpu48()
+        {
+            AssetDatabase.Refresh();
+            ValidateLayerArtwork("blessing", true);
+            Debug.Log("[Drowned Port] Blessing sources match PPU48 dimensions. Pixel quality and gameplay alignment still require review.");
+        }
+
+        [MenuItem("Whisper/Levels/Build Blessing PPU48 Room")]
+        public static void BuildBlessingPpu48()
+        {
+            AssetDatabase.Refresh();
+            ValidateLayerArtwork("blessing", true);
+            if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+            Directory.CreateDirectory(SceneRoot);
+            Directory.CreateDirectory(ArtRoot + "/Prefabs");
+            ImportLayerArtwork("blessing", true);
+            BuildRoomPrefab("blessing");
+            AssetDatabase.SaveAssets();
+            Debug.Log("[Drowned Port] Blessing PPU48 prefab and preview rebuilt. Verify doors, collision and rewards in Playable.");
+        }
+
+        private static bool UsesLayerArtwork(string id)
+            => id != "entrance" && !(id == "combat" && CombatTilemapBuilder.HasArtwork);
+
+        private static RoomData ReadRoomData(string id)
+        {
+            var data = JsonUtility.FromJson<RoomData>(File.ReadAllText(ArtRoot + "/rooms/" + id + "_room.json"));
+            if (data?.canvasPx == null || data.canvasPx.Length != 2 || data.canvasPx[0] <= 0 || data.canvasPx[1] <= 0)
+                throw new InvalidOperationException("Invalid logical room dimensions: " + id);
+            return data;
+        }
+
+        private static void ValidateLayerArtwork(string id, bool requirePpu48 = false)
+        {
+            var data = ReadRoomData(id);
+            DrownedPortRoomArtImporter.Validate(ArtRoot + "/rooms", id,
+                new Vector2Int(data.canvasPx[0], data.canvasPx[1]), requirePpu48);
+        }
+
+        private static void ImportLayerArtwork(string id, bool requirePpu48 = false)
+        {
+            var data = ReadRoomData(id);
+            var ppu = DrownedPortRoomArtImporter.Import(ArtRoot + "/rooms", id,
+                new Vector2Int(data.canvasPx[0], data.canvasPx[1]), requirePpu48);
+            Debug.Log($"[Drowned Port] {id}: PPU{ppu}" + (ppu == 16 ? " (legacy artwork; not migrated)." : " (3x source canvas)."));
+        }
+
+        private static void ImportLegacyTexture(string assetPath)
         {
             var importer = AssetImporter.GetAtPath(assetPath) as TextureImporter;
             if (importer == null) throw new InvalidOperationException("Missing texture importer: " + assetPath);
@@ -77,8 +136,7 @@ namespace Whisper.Editor
 
         private static void BuildRoomPrefab(string id)
         {
-            var data = JsonUtility.FromJson<RoomData>(File.ReadAllText(ArtRoot + "/rooms/" + id + "_room.json"));
-            if (data.canvasPx == null || data.canvasPx.Length != 2) throw new InvalidOperationException("Invalid room dimensions: " + id);
+            var data = ReadRoomData(id);
             var root = new GameObject("Drowned Port - " + id);
             if (id == "entrance")
             {
