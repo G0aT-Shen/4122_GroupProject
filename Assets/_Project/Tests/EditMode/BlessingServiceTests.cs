@@ -145,6 +145,95 @@ namespace Whisper.Tests.EditMode
             Assert.That(_san.Current, Is.EqualTo(70));
         }
 
+        [TestCase(BlessingRarity.Common, 0)]
+        [TestCase(BlessingRarity.Common, 1)]
+        [TestCase(BlessingRarity.Rare, 0)]
+        [TestCase(BlessingRarity.Rare, 9)]
+        [TestCase(BlessingRarity.Rare, 10)]
+        [TestCase(BlessingRarity.Rare, 11)]
+        [TestCase(BlessingRarity.Legendary, 0)]
+        [TestCase(BlessingRarity.Legendary, 9)]
+        [TestCase(BlessingRarity.Legendary, 10)]
+        [TestCase(BlessingRarity.Legendary, 11)]
+        public void TryConfirm_AtSanCostBoundary_ConfirmsOnceAndClampsSelectionCharge(BlessingRarity rarity, int current)
+        {
+            _san.Initialize(100, current);
+            var changes = new List<SanChange>();
+            var confirmations = new List<BlessingSelection>();
+            _san.SanChanged += changes.Add;
+            _service.SelectionConfirmed += confirmations.Add;
+
+            var selected = Claim(card => card.Rarity == rarity, "selection-boundary-");
+            var expected = Math.Max(0, current - selected.SelectionSanCost);
+            Assert.That(_san.Current, Is.EqualTo(expected));
+            Assert.That(_service.Owned.Single(), Is.SameAs(selected));
+            Assert.That(_service.SelectionCount(selected.Id), Is.EqualTo(1));
+            Assert.That(confirmations.Count, Is.EqualTo(1));
+            Assert.That(_service.TryConfirm(confirmations[0].RewardId, selected.Id), Is.False);
+            Assert.That(confirmations.Count, Is.EqualTo(1));
+            Assert.That(changes.Count, Is.EqualTo(expected == current ? 0 : 1),
+                "SanChanged records actual changes; a zero-cost or already-zero selection creates no charge event.");
+            if (changes.Count == 1)
+            {
+                Assert.That(changes[0].Previous, Is.EqualTo(current));
+                Assert.That(changes[0].Current, Is.EqualTo(expected));
+                Assert.That(changes[0].Reason, Is.EqualTo(SanChangeReason.Blessing));
+                Assert.That(changes[0].Source, Is.EqualTo(SanSource.BlessingSelection));
+            }
+        }
+
+        [TestCase(0, false)]
+        [TestCase(9, false)]
+        [TestCase(10, true)]
+        [TestCase(11, true)]
+        public void TryActivate_SacrificeAtSanCostBoundary_RequiresFullCostBeforeEffect(int current, bool expectedSuccess)
+        {
+            Claim(card => card.Id == "maw_sacrifice", "paid-active-boundary-");
+            _san.Initialize(100, current);
+            var changes = new List<SanChange>();
+            var effects = 0;
+            var confirmations = 0;
+            _san.SanChanged += changes.Add;
+            _service.ActivationConfirmed += _ => confirmations++;
+
+            var success = _service.TryActivate("maw_sacrifice", card => { effects++; return true; });
+
+            Assert.That(success, Is.EqualTo(expectedSuccess));
+            Assert.That(effects, Is.EqualTo(expectedSuccess ? 1 : 0), "Insufficient San must reject before the effect callback.");
+            Assert.That(confirmations, Is.EqualTo(expectedSuccess ? 1 : 0));
+            Assert.That(_san.Current, Is.EqualTo(expectedSuccess ? current - 10 : current));
+            Assert.That(changes.Count, Is.EqualTo(expectedSuccess ? 1 : 0));
+            if (expectedSuccess)
+            {
+                Assert.That(changes[0].Previous, Is.EqualTo(current));
+                Assert.That(changes[0].Current, Is.EqualTo(current - 10));
+                Assert.That(changes[0].Source, Is.EqualTo(SanSource.BlessingActivation));
+            }
+            Assert.That(_service.SelectionCount("maw_sacrifice"), Is.EqualTo(1));
+        }
+
+        [TestCase(0)]
+        [TestCase(9)]
+        public void TryActivate_ZeroCostRevealBelowPaidSkillCost_ConfirmsWithoutSanCharge(int current)
+        {
+            var reveal = Claim(card => card.Id == "sun_break_mist", "free-active-boundary-");
+            Assert.That(reveal.SelectionSanCost, Is.Zero);
+            Assert.That(reveal.ActiveSanCost, Is.Zero);
+            _san.Initialize(100, current);
+            var changes = new List<SanChange>();
+            var effects = 0;
+            var confirmations = 0;
+            _san.SanChanged += changes.Add;
+            _service.ActivationConfirmed += _ => confirmations++;
+
+            Assert.That(_service.TryActivate(reveal.Id, card => { effects++; return true; }), Is.True);
+
+            Assert.That(effects, Is.EqualTo(1));
+            Assert.That(confirmations, Is.EqualTo(1));
+            Assert.That(_san.Current, Is.EqualTo(current));
+            Assert.That(changes, Is.Empty, "The service charges zero; the real reveal effect owns its separate +6 recovery.");
+        }
+
         [Test]
         public void ReentrantOrThrowingEffectsCannotDoubleChargeOrLeaveServiceLocked()
         {

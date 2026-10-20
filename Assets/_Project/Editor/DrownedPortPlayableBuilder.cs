@@ -77,6 +77,8 @@ namespace Whisper.Editor
             serialized.FindProperty("roomCamera").objectReferenceValue = camera;
             serialized.ApplyModifiedPropertiesWithoutUndo();
 
+            RoomExpansionGameplayBuilder.ConfigureCampaign(campaign);
+
             EditorSceneManager.SaveScene(scene, ScenePath);
             // The old scenes remain assets for tests and for this builder, but are not player entry points.
             EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) };

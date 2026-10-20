@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "developmentCredit": "Shen Hanyang",
+  "integratedDate": "2026-10-20",
+  "deliveryArchive": {
+    "filename": "Member5_delivery.zip",
+    "sha256": "8abd3df0d0ece7d54db9cc4bd1cc3181ca2ace56e9939335f1ef6f62c74b672a"
+  },
+  "deliverySampleDirectory": "member5_local_delivery/entrance_ppu48_sample_final",
+  "registeredPlateDirectory": "Assets/_Project/Art/Environment/EntranceTilemap48",
+  "registeredPlateCanvasPixels": [
+    1648,
+    1056
+  ],
+  "originalLogicalCanvasPixels": [
+    1280,
+    820
+  ],
+  "originalLogicalArtScale": 0.4292683,
+  "originalLogicalGridPixels": 16,
+  "cropPixelRect": [
+    1230,
+    575,
+    1422,
+    767
+  ],
+  "sampleCanvasPixels": [
+    192,
+    192
+  ],
+  "pixelsPerUnit": 48,
+  "visualCells": [
+    4,
+    4
+  ],
+  "visualCellPixels": [
+    48,
+    48
+  ],
+  "originalLogicalCoveragePixels": [
+    149.126213592233,
+    149.0909090909091
+  ],
+  "originalLogicalGridAcceptance": "Not claimed: four visual units are not four original entrance logical cells; the upstream generic and entrance-specific standards differ.",
+  "provenance": "Existing registered image_gen entrance layers cropped without additional resizing or painting. Five delivered layer/composite PNGs are byte-identical to the previously checked-in sample; retained unchanged. This integration adds the delivered ORA, palette, documentation and review previews.",
+  "editableSource": "entrance_ppu48_sample.ora",
+  "layerOrderBottomToTop": [
+    "ground",
+    "architecture",
+    "props",
+    "foreground"
+  ],
+  "largePreviewsSourceOnly": [
+    "entrance_sample_selection.png",
+    "material_density_preview.png"
+  ],
+  "unityPreviewDirectory": "Assets/_Project/Art/Levels/DrownedPortL01_25D/preview/entrance_ppu48_sample",
+  "unityPreviewNames": [
+    "ground.png",
+    "architecture.png",
+    "props.png",
+    "foreground.png",
+    "composite.png",
+    "palette.png"
+  ],
+  "unityImportSettings": {
+    "spriteMode": "Single",
+    "pixelsPerUnit": 48,
+    "filter": "Point",
+    "compression": "Uncompressed",
+    "mipmaps": false,
+    "wrap": "Clamp",
+    "maxTextureSize": 4096
+  },
+  "scope": "Editable art workflow sample and isolated Unity import previews; no runtime room, scene, collision or door changes.",
+  "acceptance": {
+    "offlineConsistency": "Re-run tools/validate_entrance_sample.py",
+    "unityActualImport": "Requires editor verification in the integration record",
+    "artReview": "Requires human review; whole-room and eight-room completion not claimed"
+  },
+  "sha256": {
+    "ground.png": "b99a8de02c34ae5269d7f7f2c21710997371be7ad4f8942e2744cadc15a817bb",
+    "architecture.png": "6acc9016eea46cf189d30c3cd37111b47d4f42ef2a27535160ad9bf6995ba895",
+    "props.png": "87638f57b896aedc96a46a2cb761c62de3f225999e1d7677607d35ca4137c057",
+    "foreground.png": "28b7d44ee55746361813c183313bc0db3d3b15a03beafea2c8aa0b23420bca93",
+    "composite.png": "3e79c48ea9be4551574e24bc25d51445b3aec18ef9a953020334e36e0502d49f",
+    "palette.png": "a93b08ab411be17b6ae3e564da0d4a7b10770f49470f3453f5f266be4f6d97be",
+    "entrance_ppu48_sample.ora": "7cc0b1c34bea2c9b75064ba2508f8d5a4518325a45d422c1340d166fd1cc3880",
+    "PALETTE.md": "6302600fa2bd6281917d8037f87879d102c814ede4107e9062837d99d8eee552",
+    "entrance_sample_selection.png": "1988453b6564375a5a0c455a292303082ae7c225887c8024e6713c05deb69452",
+    "material_density_preview.png": "73e0e1dc3ff7a10ce1c528dfa6a0b28bcbd65ed5e9b5adbf15b049ca117f019e",
+    "delivery_notes/DELIVERY.md": "37a66683d9f8e46b770d5194dc31e1091c38e50684c2011837a170e8f28a1dde",
+    "delivery_notes/README.md": "da882f8a8eafcb20f84aa84f2b7cc58ac3a543fd57dd0c7efc4dc4ce0fb6fbe8"
+  }
+}

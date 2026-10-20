@@ -1,0 +1,98 @@
+{
+  "id": "blessing_01_sealed_sanctuary",
+  "canvasPx": [
+    1920,
+    1344
+  ],
+  "pieces": [
+    {
+      "file": "object_00.png",
+      "name": "north_column",
+      "rect": [
+        879,
+        177,
+        1041,
+        471
+      ],
+      "footYPx": 450
+    },
+    {
+      "file": "object_01.png",
+      "name": "west_column",
+      "rect": [
+        438,
+        402,
+        612,
+        723
+      ],
+      "footYPx": 702
+    },
+    {
+      "file": "object_02.png",
+      "name": "east_column",
+      "rect": [
+        1356,
+        453,
+        1530,
+        755
+      ],
+      "footYPx": 750
+    },
+    {
+      "file": "object_03.png",
+      "name": "south_column",
+      "rect": [
+        888,
+        678,
+        1074,
+        984
+      ],
+      "footYPx": 966
+    },
+    {
+      "file": "object_04.png",
+      "name": "sealed_altar",
+      "rect": [
+        812,
+        471,
+        1179,
+        777
+      ],
+      "footYPx": 744
+    },
+    {
+      "file": "object_05.png",
+      "name": "left_anchor_cargo",
+      "rect": [
+        300,
+        628,
+        538,
+        771
+      ],
+      "footYPx": 747
+    },
+    {
+      "file": "object_06.png",
+      "name": "right_candle_bowls",
+      "rect": [
+        1605,
+        555,
+        1800,
+        738
+      ],
+      "footYPx": 714
+    },
+    {
+      "file": "object_07.png",
+      "name": "left_wall_cabinet",
+      "rect": [
+        144,
+        537,
+        258,
+        672
+      ],
+      "footYPx": 639
+    }
+  ],
+  "exactOverlayReconstruction": true
+}

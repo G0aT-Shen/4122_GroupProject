@@ -13,7 +13,7 @@ namespace Whisper.Player
         private InputAction _move;
         private InputAction _attack;
         private InputAction _restart;
-        private InputAction _dash, _skill, _aimPointer, _aimStick;
+        private InputAction _dash, _skill, _prosthetic, _aimPointer, _aimStick;
         private Camera _camera;
 
         private int _suppressedFrame = -1;
@@ -31,6 +31,7 @@ namespace Whisper.Player
         public bool SkillPressed => AcceptGameplay && _skill != null && _skill.WasPressedThisFrame();
         public bool SkillHeld => AcceptGameplay && _skill != null && _skill.IsPressed();
         public bool SkillReleased => AcceptGameplay && _skill != null && _skill.WasReleasedThisFrame();
+        public bool ProstheticPressed => AcceptGameplay && _prosthetic != null && _prosthetic.WasPressedThisFrame();
         public bool GameplayActive => _gameplay != null && _gameplay.enabled;
         public bool UiActive => _ui != null && _ui.enabled;
 
@@ -51,6 +52,17 @@ namespace Whisper.Player
             _restart = _ui.FindAction("Restart", true);
             _dash = _gameplay.FindAction("Dash");
             _skill = _gameplay.FindAction("Skill");
+            // Q remains the approved charge. Free LB for the separately unlocked prosthetic action.
+            if (_skill != null)
+                for (var i = 0; i < _skill.bindings.Count; i++)
+                    if (string.Equals(_skill.bindings[i].effectivePath, "<Gamepad>/leftShoulder", System.StringComparison.OrdinalIgnoreCase))
+                        _skill.ApplyBindingOverride(i, "<Gamepad>/leftTrigger");
+            _prosthetic = _gameplay.FindAction("Prosthetic");
+            if (_prosthetic == null)
+            {
+                _prosthetic = _gameplay.AddAction("Prosthetic", InputActionType.Button, "<Keyboard>/c");
+                _prosthetic.AddBinding("<Gamepad>/leftShoulder");
+            }
             _aimPointer = _gameplay.FindAction("AimPointer");
             _aimStick = _gameplay.FindAction("AimStick");
             _camera = Camera.main;

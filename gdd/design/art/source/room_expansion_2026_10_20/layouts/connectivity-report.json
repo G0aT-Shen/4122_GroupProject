@@ -1,0 +1,1544 @@
+{
+  "author": "Shen Hanyang",
+  "date": "2026-10-20",
+  "method": "Hand-registered ground silhouettes and prop feet; one-pixel flood fill on radius-8 disk-eroded walkable masks. Annotation only; original art unchanged.",
+  "status": "PASS",
+  "runtimePlaytest": false,
+  "rooms": [
+    {
+      "id": "combat_01_drydock",
+      "status": "PASS",
+      "logicalCanvasPx": [
+        640,
+        448
+      ],
+      "visualCanvasPx": [
+        1920,
+        1344
+      ],
+      "coordinateScale": 3,
+      "playerClearanceRadiusPx": 8,
+      "gridStepPx": 1,
+      "reachableSafePixelCount": 41399,
+      "totalSafePixelCount": 41402,
+      "obstacleCount": 7,
+      "targets": {
+        "arrival": {
+          "point": [
+            499,
+            254
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        },
+        "player": {
+          "point": [
+            499,
+            254
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        },
+        "reward": {
+          "point": [
+            430,
+            247
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        },
+        "enemy_1": {
+          "point": [
+            431,
+            203
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        },
+        "enemy_2": {
+          "point": [
+            522,
+            218
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        },
+        "enemy_3": {
+          "point": [
+            367,
+            285
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        },
+        "enemy_4": {
+          "point": [
+            304,
+            110
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        },
+        "probe_upper_bridge_west": {
+          "point": [
+            214,
+            138
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        },
+        "probe_upper_bridge_middle": {
+          "point": [
+            267,
+            159
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        },
+        "probe_upper_bridge_east": {
+          "point": [
+            319,
+            178
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        },
+        "probe_lower_bridge_west": {
+          "point": [
+            220,
+            253
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        },
+        "probe_lower_bridge_middle": {
+          "point": [
+            255,
+            237
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        },
+        "probe_lower_bridge_east": {
+          "point": [
+            293,
+            219
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        },
+        "entry_sill": {
+          "point": [
+            535,
+            279
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        },
+        "exit_trigger": {
+          "point": [
+            440,
+            145
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        }
+      },
+      "simplePolygonChecks": {
+        "floor": true,
+        "water_back_of_upper_bridge": true,
+        "water_between_two_bridges": true,
+        "water_front_of_lower_bridge": true,
+        "ship_ribs_and_cradle_base": true,
+        "left_capstan_base": true,
+        "back_right_crates_barrel_base": true,
+        "front_anchor_crate_base": true
+      },
+      "enemyBodyChecks": {
+        "enemy_1": {
+          "point": [
+            431,
+            203
+          ],
+          "radiusPx": 7.2,
+          "hasBodyClearance": true,
+          "reachableToPlayer": true
+        },
+        "enemy_2": {
+          "point": [
+            522,
+            218
+          ],
+          "radiusPx": 7.2,
+          "hasBodyClearance": true,
+          "reachableToPlayer": true
+        },
+        "enemy_3": {
+          "point": [
+            367,
+            285
+          ],
+          "radiusPx": 7.2,
+          "hasBodyClearance": true,
+          "reachableToPlayer": true
+        },
+        "enemy_4": {
+          "point": [
+            304,
+            110
+          ],
+          "radiusPx": 7.2,
+          "hasBodyClearance": true,
+          "reachableToPlayer": true
+        },
+        "probe_upper_bridge_west": {
+          "point": [
+            214,
+            138
+          ],
+          "radiusPx": 7.2,
+          "hasBodyClearance": true,
+          "reachableToPlayer": true
+        },
+        "probe_upper_bridge_middle": {
+          "point": [
+            267,
+            159
+          ],
+          "radiusPx": 7.2,
+          "hasBodyClearance": true,
+          "reachableToPlayer": true
+        },
+        "probe_upper_bridge_east": {
+          "point": [
+            319,
+            178
+          ],
+          "radiusPx": 7.2,
+          "hasBodyClearance": true,
+          "reachableToPlayer": true
+        },
+        "probe_lower_bridge_west": {
+          "point": [
+            220,
+            253
+          ],
+          "radiusPx": 7.2,
+          "hasBodyClearance": true,
+          "reachableToPlayer": true
+        },
+        "probe_lower_bridge_middle": {
+          "point": [
+            255,
+            237
+          ],
+          "radiusPx": 7.2,
+          "hasBodyClearance": true,
+          "reachableToPlayer": true
+        },
+        "probe_lower_bridge_east": {
+          "point": [
+            293,
+            219
+          ],
+          "radiusPx": 7.2,
+          "hasBodyClearance": true,
+          "reachableToPlayer": true
+        }
+      },
+      "hazardChecks": {
+        "upper_water": {
+          "point": [
+            277,
+            134
+          ],
+          "blocked": true
+        },
+        "middle_water": {
+          "point": [
+            240,
+            207
+          ],
+          "blocked": true
+        },
+        "lower_water": {
+          "point": [
+            268,
+            267
+          ],
+          "blocked": true
+        }
+      },
+      "localRouteChecks": {
+        "upper_bridge": {
+          "start": [
+            180,
+            139
+          ],
+          "end": [
+            360,
+            181
+          ],
+          "boundsPx": [
+            165,
+            118,
+            375,
+            198
+          ],
+          "radiusPx": 8,
+          "reachableWithinCorridor": true
+        },
+        "lower_bridge": {
+          "start": [
+            200,
+            255
+          ],
+          "end": [
+            340,
+            220
+          ],
+          "boundsPx": [
+            185,
+            213,
+            350,
+            276
+          ],
+          "radiusPx": 8,
+          "reachableWithinCorridor": true
+        }
+      },
+      "failures": [],
+      "artSha256": "a607fe622fa09f49d77f296472364e09b97a4adaf7d0575e4003662512a2e970"
+    },
+    {
+      "id": "combat_02_chain_foundry",
+      "status": "PASS",
+      "logicalCanvasPx": [
+        640,
+        448
+      ],
+      "visualCanvasPx": [
+        1920,
+        1344
+      ],
+      "coordinateScale": 3,
+      "playerClearanceRadiusPx": 8,
+      "gridStepPx": 1,
+      "reachableSafePixelCount": 75326,
+      "totalSafePixelCount": 75399,
+      "obstacleCount": 8,
+      "targets": {
+        "arrival": {
+          "point": [
+            319,
+            304
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        },
+        "player": {
+          "point": [
+            319,
+            304
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        },
+        "reward": {
+          "point": [
+            320,
+            207
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        },
+        "enemy_1": {
+          "point": [
+            239,
+            183
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        },
+        "enemy_2": {
+          "point": [
+            403,
+            180
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        },
+        "enemy_3": {
+          "point": [
+            256,
+            274
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        },
+        "enemy_4": {
+          "point": [
+            389,
+            272
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        },
+        "entry_sill": {
+          "point": [
+            319,
+            334
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        },
+        "exit_trigger": {
+          "point": [
+            479,
+            138
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        }
+      },
+      "simplePolygonChecks": {
+        "floor": true,
+        "left_furnace_floor_base": true,
+        "left_coal_cart": true,
+        "left_barrel_and_crank": true,
+        "right_furnace_floor_base": true,
+        "right_coal_cart": true,
+        "back_coal_cart": true,
+        "crane_left_pier": true,
+        "crane_right_pier": true
+      },
+      "enemyBodyChecks": {
+        "enemy_1": {
+          "point": [
+            239,
+            183
+          ],
+          "radiusPx": 7.2,
+          "hasBodyClearance": true,
+          "reachableToPlayer": true
+        },
+        "enemy_2": {
+          "point": [
+            403,
+            180
+          ],
+          "radiusPx": 7.2,
+          "hasBodyClearance": true,
+          "reachableToPlayer": true
+        },
+        "enemy_3": {
+          "point": [
+            256,
+            274
+          ],
+          "radiusPx": 7.2,
+          "hasBodyClearance": true,
+          "reachableToPlayer": true
+        },
+        "enemy_4": {
+          "point": [
+            389,
+            272
+          ],
+          "radiusPx": 7.2,
+          "hasBodyClearance": true,
+          "reachableToPlayer": true
+        }
+      },
+      "hazardChecks": {},
+      "localRouteChecks": {},
+      "failures": [],
+      "artSha256": "1bf0d78e4b9e95313f78b80a1456e1bbaff4416e6bd0a3256a895dffefdd9ec2"
+    },
+    {
+      "id": "combat_03_quarantine_market",
+      "status": "PASS",
+      "logicalCanvasPx": [
+        640,
+        448
+      ],
+      "visualCanvasPx": [
+        1920,
+        1344
+      ],
+      "coordinateScale": 3,
+      "playerClearanceRadiusPx": 8,
+      "gridStepPx": 1,
+      "reachableSafePixelCount": 52293,
+      "totalSafePixelCount": 52502,
+      "obstacleCount": 9,
+      "targets": {
+        "arrival": {
+          "point": [
+            294,
+            314
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        },
+        "player": {
+          "point": [
+            294,
+            314
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        },
+        "reward": {
+          "point": [
+            463,
+            241
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        },
+        "enemy_1": {
+          "point": [
+            472,
+            189
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        },
+        "enemy_2": {
+          "point": [
+            461,
+            276
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        },
+        "enemy_3": {
+          "point": [
+            343,
+            159
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        },
+        "enemy_4": {
+          "point": [
+            385,
+            279
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        },
+        "probe_wood_quay_north": {
+          "point": [
+            349,
+            235
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        },
+        "probe_wood_quay_south": {
+          "point": [
+            289,
+            273
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        },
+        "probe_left_aisle": {
+          "point": [
+            170,
+            189
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        },
+        "entry_sill": {
+          "point": [
+            253,
+            338
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        },
+        "exit_trigger": {
+          "point": [
+            579,
+            213
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        }
+      },
+      "simplePolygonChecks": {
+        "floor": true,
+        "open_central_water": true,
+        "rear_fish_stalls_footprint": true,
+        "rear_right_fish_stalls_footprint": true,
+        "middle_fish_counter_feet": true,
+        "left_net_winch_base": true,
+        "left_basket_stack": true,
+        "front_fish_counter_feet": true,
+        "front_right_anchor_and_nets": true,
+        "exit_crate_and_basket": true
+      },
+      "enemyBodyChecks": {
+        "enemy_1": {
+          "point": [
+            472,
+            189
+          ],
+          "radiusPx": 7.2,
+          "hasBodyClearance": true,
+          "reachableToPlayer": true
+        },
+        "enemy_2": {
+          "point": [
+            461,
+            276
+          ],
+          "radiusPx": 7.2,
+          "hasBodyClearance": true,
+          "reachableToPlayer": true
+        },
+        "enemy_3": {
+          "point": [
+            343,
+            159
+          ],
+          "radiusPx": 7.2,
+          "hasBodyClearance": true,
+          "reachableToPlayer": true
+        },
+        "enemy_4": {
+          "point": [
+            385,
+            279
+          ],
+          "radiusPx": 7.2,
+          "hasBodyClearance": true,
+          "reachableToPlayer": true
+        },
+        "probe_wood_quay_north": {
+          "point": [
+            349,
+            235
+          ],
+          "radiusPx": 7.2,
+          "hasBodyClearance": true,
+          "reachableToPlayer": true
+        },
+        "probe_wood_quay_south": {
+          "point": [
+            289,
+            273
+          ],
+          "radiusPx": 7.2,
+          "hasBodyClearance": true,
+          "reachableToPlayer": true
+        }
+      },
+      "hazardChecks": {
+        "central_open_water": {
+          "point": [
+            255,
+            220
+          ],
+          "blocked": true
+        }
+      },
+      "localRouteChecks": {},
+      "failures": [],
+      "artSha256": "4730ead29e720d28828106a7eb41a65ed90fddfcfe319d196edba65d0357e945"
+    },
+    {
+      "id": "combat_04_tide_archive",
+      "status": "PASS",
+      "logicalCanvasPx": [
+        640,
+        448
+      ],
+      "visualCanvasPx": [
+        1920,
+        1344
+      ],
+      "coordinateScale": 3,
+      "playerClearanceRadiusPx": 8,
+      "gridStepPx": 1,
+      "reachableSafePixelCount": 49482,
+      "totalSafePixelCount": 49490,
+      "obstacleCount": 8,
+      "targets": {
+        "arrival": {
+          "point": [
+            510,
+            279
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        },
+        "player": {
+          "point": [
+            510,
+            279
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        },
+        "reward": {
+          "point": [
+            305,
+            269
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        },
+        "enemy_1": {
+          "point": [
+            287,
+            146
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        },
+        "enemy_2": {
+          "point": [
+            410,
+            188
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        },
+        "enemy_3": {
+          "point": [
+            233,
+            274
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        },
+        "enemy_4": {
+          "point": [
+            472,
+            267
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        },
+        "entry_sill": {
+          "point": [
+            551,
+            293
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        },
+        "exit_trigger": {
+          "point": [
+            451,
+            175
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        }
+      },
+      "simplePolygonChecks": {
+        "floor": true,
+        "rear_long_map_cabinet_base": true,
+        "left_scroll_cabinet_base": true,
+        "rear_scroll_cabinet_base": true,
+        "rear_short_cabinet_base": true,
+        "north_map_table_base": true,
+        "south_map_table_base": true,
+        "right_wall_cargo_base": true,
+        "front_anchor_cargo_base": true
+      },
+      "enemyBodyChecks": {
+        "enemy_1": {
+          "point": [
+            287,
+            146
+          ],
+          "radiusPx": 7.2,
+          "hasBodyClearance": true,
+          "reachableToPlayer": true
+        },
+        "enemy_2": {
+          "point": [
+            410,
+            188
+          ],
+          "radiusPx": 7.2,
+          "hasBodyClearance": true,
+          "reachableToPlayer": true
+        },
+        "enemy_3": {
+          "point": [
+            233,
+            274
+          ],
+          "radiusPx": 7.2,
+          "hasBodyClearance": true,
+          "reachableToPlayer": true
+        },
+        "enemy_4": {
+          "point": [
+            472,
+            267
+          ],
+          "radiusPx": 7.2,
+          "hasBodyClearance": true,
+          "reachableToPlayer": true
+        }
+      },
+      "hazardChecks": {},
+      "localRouteChecks": {},
+      "failures": [],
+      "artSha256": "3c642fe95053be7f873770bf1bd73325cb3053dc58c2126bee756a70208fa76d"
+    },
+    {
+      "id": "combat_05_broken_observatory",
+      "status": "PASS",
+      "logicalCanvasPx": [
+        640,
+        448
+      ],
+      "visualCanvasPx": [
+        1920,
+        1344
+      ],
+      "coordinateScale": 3,
+      "playerClearanceRadiusPx": 8,
+      "gridStepPx": 1,
+      "reachableSafePixelCount": 45049,
+      "totalSafePixelCount": 45072,
+      "obstacleCount": 3,
+      "targets": {
+        "arrival": {
+          "point": [
+            494,
+            280
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        },
+        "player": {
+          "point": [
+            494,
+            280
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        },
+        "reward": {
+          "point": [
+            393,
+            245
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        },
+        "enemy_1": {
+          "point": [
+            447,
+            204
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        },
+        "enemy_2": {
+          "point": [
+            510,
+            243
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        },
+        "enemy_3": {
+          "point": [
+            364,
+            279
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        },
+        "enemy_4": {
+          "point": [
+            285,
+            128
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        },
+        "probe_crescent_north_path": {
+          "point": [
+            249,
+            140
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        },
+        "probe_crescent_east_path": {
+          "point": [
+            309,
+            211
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        },
+        "probe_crescent_south_path": {
+          "point": [
+            309,
+            276
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        },
+        "entry_sill": {
+          "point": [
+            531,
+            295
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        },
+        "exit_trigger": {
+          "point": [
+            463,
+            160
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        }
+      },
+      "simplePolygonChecks": {
+        "floor": true,
+        "armillary_stone_base": true,
+        "telescope_and_cargo_base": true,
+        "front_rope_coil_base": true
+      },
+      "enemyBodyChecks": {
+        "enemy_1": {
+          "point": [
+            447,
+            204
+          ],
+          "radiusPx": 7.2,
+          "hasBodyClearance": true,
+          "reachableToPlayer": true
+        },
+        "enemy_2": {
+          "point": [
+            510,
+            243
+          ],
+          "radiusPx": 7.2,
+          "hasBodyClearance": true,
+          "reachableToPlayer": true
+        },
+        "enemy_3": {
+          "point": [
+            364,
+            279
+          ],
+          "radiusPx": 7.2,
+          "hasBodyClearance": true,
+          "reachableToPlayer": true
+        },
+        "enemy_4": {
+          "point": [
+            285,
+            128
+          ],
+          "radiusPx": 7.2,
+          "hasBodyClearance": true,
+          "reachableToPlayer": true
+        },
+        "probe_crescent_north_path": {
+          "point": [
+            249,
+            140
+          ],
+          "radiusPx": 7.2,
+          "hasBodyClearance": true,
+          "reachableToPlayer": true
+        },
+        "probe_crescent_east_path": {
+          "point": [
+            309,
+            211
+          ],
+          "radiusPx": 7.2,
+          "hasBodyClearance": true,
+          "reachableToPlayer": true
+        },
+        "probe_crescent_south_path": {
+          "point": [
+            309,
+            276
+          ],
+          "radiusPx": 7.2,
+          "hasBodyClearance": true,
+          "reachableToPlayer": true
+        }
+      },
+      "hazardChecks": {
+        "open_crescent": {
+          "point": [
+            221,
+            213
+          ],
+          "blocked": true
+        }
+      },
+      "localRouteChecks": {},
+      "failures": [],
+      "artSha256": "8592e1095e361f1a14e76999990bfeaa90b1ffda3291ee6d6292ed063967fb02"
+    },
+    {
+      "id": "elite_01_bell_chapel",
+      "status": "PASS",
+      "logicalCanvasPx": [
+        704,
+        480
+      ],
+      "visualCanvasPx": [
+        2112,
+        1440
+      ],
+      "coordinateScale": 3,
+      "playerClearanceRadiusPx": 8,
+      "gridStepPx": 1,
+      "reachableSafePixelCount": 68952,
+      "totalSafePixelCount": 68952,
+      "obstacleCount": 8,
+      "targets": {
+        "arrival": {
+          "point": [
+            513,
+            314
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        },
+        "player": {
+          "point": [
+            513,
+            314
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        },
+        "reward": {
+          "point": [
+            351,
+            277
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        },
+        "elite": {
+          "point": [
+            351,
+            217
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        },
+        "enemy_1": {
+          "point": [
+            351,
+            217
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        },
+        "enemy_2": {
+          "point": [
+            293,
+            218
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        },
+        "enemy_3": {
+          "point": [
+            411,
+            216
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        },
+        "enemy_4": {
+          "point": [
+            352,
+            278
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        },
+        "exit_trigger": {
+          "point": [
+            504,
+            346
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        }
+      },
+      "simplePolygonChecks": {
+        "floor": true,
+        "bell_frame_feet": true,
+        "fallen_bell_clapper": true,
+        "north_west_column": true,
+        "north_east_column": true,
+        "south_west_column": true,
+        "south_east_column": true,
+        "rear_pew": true,
+        "right_wall_barrel_and_crates": true
+      },
+      "enemyBodyChecks": {
+        "enemy_1": {
+          "point": [
+            351,
+            217
+          ],
+          "radiusPx": 10.2,
+          "hasBodyClearance": true,
+          "reachableToPlayer": true
+        },
+        "enemy_2": {
+          "point": [
+            293,
+            218
+          ],
+          "radiusPx": 10.2,
+          "hasBodyClearance": true,
+          "reachableToPlayer": true
+        },
+        "enemy_3": {
+          "point": [
+            411,
+            216
+          ],
+          "radiusPx": 10.2,
+          "hasBodyClearance": true,
+          "reachableToPlayer": true
+        },
+        "enemy_4": {
+          "point": [
+            352,
+            278
+          ],
+          "radiusPx": 10.2,
+          "hasBodyClearance": true,
+          "reachableToPlayer": true
+        }
+      },
+      "hazardChecks": {},
+      "localRouteChecks": {},
+      "failures": [],
+      "artSha256": "224da41b9b5fe1171046b3c3f6d834f6e2b0df106500d28ecfd6f8add76162b8"
+    },
+    {
+      "id": "boss_01_drowned_cathedral",
+      "status": "PASS",
+      "logicalCanvasPx": [
+        832,
+        544
+      ],
+      "visualCanvasPx": [
+        2496,
+        1632
+      ],
+      "coordinateScale": 3,
+      "playerClearanceRadiusPx": 8,
+      "gridStepPx": 1,
+      "reachableSafePixelCount": 92249,
+      "totalSafePixelCount": 92252,
+      "obstacleCount": 12,
+      "targets": {
+        "arrival": {
+          "point": [
+            659,
+            334
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        },
+        "player": {
+          "point": [
+            659,
+            334
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        },
+        "reward": {
+          "point": [
+            430,
+            294
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        },
+        "bishop": {
+          "point": [
+            425,
+            253
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        },
+        "enemy_1": {
+          "point": [
+            425,
+            253
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        },
+        "entry_sill": {
+          "point": [
+            716,
+            356
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        }
+      },
+      "simplePolygonChecks": {
+        "floor": true,
+        "altar_step_and_rear_rubble": true,
+        "left_fallen_column_rubble": true,
+        "north_column": true,
+        "west_column": true,
+        "south_west_column": true,
+        "south_column": true,
+        "east_column": true,
+        "left_pews_and_organ_base": true,
+        "left_candle_stand": true,
+        "right_candle_stand": true,
+        "right_pews_base": true,
+        "front_cargo_rope_base": true
+      },
+      "enemyBodyChecks": {
+        "enemy_1": {
+          "point": [
+            425,
+            253
+          ],
+          "radiusPx": 13.8,
+          "hasBodyClearance": true,
+          "reachableToPlayer": true
+        }
+      },
+      "hazardChecks": {},
+      "localRouteChecks": {},
+      "failures": [],
+      "artSha256": "5303d212a2ce685fe247159d709279cb4db08d28ca11f80df7e9cc09b443c349"
+    },
+    {
+      "id": "blessing_01_sealed_sanctuary",
+      "status": "PASS",
+      "logicalCanvasPx": [
+        640,
+        448
+      ],
+      "visualCanvasPx": [
+        1920,
+        1344
+      ],
+      "coordinateScale": 3,
+      "playerClearanceRadiusPx": 8,
+      "gridStepPx": 1,
+      "reachableSafePixelCount": 52489,
+      "totalSafePixelCount": 52489,
+      "obstacleCount": 8,
+      "targets": {
+        "arrival": {
+          "point": [
+            463,
+            288
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        },
+        "player": {
+          "point": [
+            463,
+            288
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        },
+        "reward": {
+          "point": [
+            355,
+            271
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        },
+        "entry_sill": {
+          "point": [
+            492,
+            311
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        },
+        "exit_trigger": {
+          "point": [
+            473,
+            181
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        }
+      },
+      "simplePolygonChecks": {
+        "floor": true,
+        "north_column": true,
+        "west_column": true,
+        "east_column": true,
+        "south_column": true,
+        "sealed_altar_base": true,
+        "left_anchor_cargo": true,
+        "right_candle_bowls": true,
+        "back_left_cabinet": true
+      },
+      "enemyBodyChecks": {},
+      "hazardChecks": {},
+      "localRouteChecks": {},
+      "failures": [],
+      "artSha256": "1d8f82dae36ac52423b0a431bc9258bc2fca5e6e1b131ff9bda5e9c80cb340d7"
+    },
+    {
+      "id": "rest_01_lamplit_basin",
+      "status": "PASS",
+      "logicalCanvasPx": [
+        640,
+        448
+      ],
+      "visualCanvasPx": [
+        1920,
+        1344
+      ],
+      "coordinateScale": 3,
+      "playerClearanceRadiusPx": 8,
+      "gridStepPx": 1,
+      "reachableSafePixelCount": 53811,
+      "totalSafePixelCount": 53811,
+      "obstacleCount": 8,
+      "targets": {
+        "arrival": {
+          "point": [
+            196,
+            260
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        },
+        "player": {
+          "point": [
+            196,
+            260
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        },
+        "sanRestore": {
+          "point": [
+            369,
+            259
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        },
+        "entry_sill": {
+          "point": [
+            173,
+            282
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        },
+        "exit_trigger": {
+          "point": [
+            460,
+            177
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        }
+      },
+      "simplePolygonChecks": {
+        "floor": true,
+        "north_column": true,
+        "west_column": true,
+        "east_column": true,
+        "south_column": true,
+        "rest_basin_stone_rim": true,
+        "rest_table_base": true,
+        "back_left_supplies": true,
+        "back_right_supplies": true
+      },
+      "enemyBodyChecks": {},
+      "hazardChecks": {},
+      "localRouteChecks": {},
+      "failures": [],
+      "artSha256": "a6503223adadbd040b0d4626cd109ea341e027cf2310ea8e86243e7def89eecf"
+    },
+    {
+      "id": "shop_01_manifest_exchange",
+      "status": "PASS",
+      "logicalCanvasPx": [
+        544,
+        400
+      ],
+      "visualCanvasPx": [
+        1632,
+        1200
+      ],
+      "coordinateScale": 3,
+      "playerClearanceRadiusPx": 8,
+      "gridStepPx": 1,
+      "reachableSafePixelCount": 25353,
+      "totalSafePixelCount": 25435,
+      "obstacleCount": 8,
+      "targets": {
+        "arrival": {
+          "point": [
+            393,
+            242
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        },
+        "player": {
+          "point": [
+            393,
+            242
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        },
+        "vendor": {
+          "point": [
+            267,
+            235
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        },
+        "entry_sill": {
+          "point": [
+            421,
+            259
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        },
+        "exit_trigger": {
+          "point": [
+            394,
+            174
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        }
+      },
+      "simplePolygonChecks": {
+        "floor": true,
+        "central_trade_counter_base": true,
+        "north_west_scale_column": true,
+        "north_east_scale_column": true,
+        "south_west_column": true,
+        "south_east_column": true,
+        "left_wall_cargo": true,
+        "back_shelf_base": true,
+        "right_wall_goods": true
+      },
+      "enemyBodyChecks": {},
+      "hazardChecks": {},
+      "localRouteChecks": {},
+      "failures": [],
+      "artSha256": "c64262a1a7232a8c418fb3dabc2681a7ea50e63d98c04f6bfeb8213af23acbca"
+    },
+    {
+      "id": "treasure_01_sealed_reliquary",
+      "status": "PASS",
+      "logicalCanvasPx": [
+        544,
+        400
+      ],
+      "visualCanvasPx": [
+        1632,
+        1200
+      ],
+      "coordinateScale": 3,
+      "playerClearanceRadiusPx": 8,
+      "gridStepPx": 1,
+      "reachableSafePixelCount": 24493,
+      "totalSafePixelCount": 24495,
+      "obstacleCount": 6,
+      "targets": {
+        "arrival": {
+          "point": [
+            175,
+            233
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        },
+        "player": {
+          "point": [
+            175,
+            233
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        },
+        "chest": {
+          "point": [
+            284,
+            256
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        },
+        "reward": {
+          "point": [
+            284,
+            256
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        },
+        "exit_trigger": {
+          "point": [
+            148,
+            265
+          ],
+          "hasPlayerClearance": true,
+          "reachableFromArrival": true
+        }
+      },
+      "simplePolygonChecks": {
+        "floor": true,
+        "north_column": true,
+        "west_column": true,
+        "east_column": true,
+        "reliquary_plinth": true,
+        "left_wall_cargo": true,
+        "right_wall_supplies": true
+      },
+      "enemyBodyChecks": {},
+      "hazardChecks": {},
+      "localRouteChecks": {},
+      "failures": [],
+      "artSha256": "8f8a950b4ee361e0717a9c421556168eeb544b02b81c503cd63a0c5f9d2f779d"
+    }
+  ]
+}

@@ -1,0 +1,338 @@
+{
+  "id": "combat_05_broken_observatory",
+  "name": "残月观测台",
+  "type": "combat",
+  "logicalSize": [
+    20,
+    14
+  ],
+  "canvasPx": [
+    640,
+    448
+  ],
+  "originPx": [
+    320,
+    0
+  ],
+  "artScale": 1.0,
+  "visualPixelsPerLogicalPixel": 3,
+  "visualOccluderCoordinateSpace": "logicalPixels",
+  "visualOccluders": [
+    {
+      "name": "armillary",
+      "rectPx": [
+        70,
+        28,
+        140,
+        153
+      ],
+      "footYPx": 171,
+      "layer": "all"
+    },
+    {
+      "name": "telescope_cargo",
+      "rectPx": [
+        514,
+        131,
+        88,
+        96
+      ],
+      "footYPx": 219,
+      "layer": "all"
+    },
+    {
+      "name": "front_rope_coil",
+      "rectPx": [
+        371,
+        293,
+        75,
+        45
+      ],
+      "footYPx": 328,
+      "layer": "all"
+    }
+  ],
+  "walkablePolygonPx": [
+    {
+      "x": 221,
+      "y": 102
+    },
+    {
+      "x": 464,
+      "y": 144
+    },
+    {
+      "x": 608,
+      "y": 213
+    },
+    {
+      "x": 605,
+      "y": 231
+    },
+    {
+      "x": 557,
+      "y": 260
+    },
+    {
+      "x": 548,
+      "y": 291
+    },
+    {
+      "x": 536,
+      "y": 307
+    },
+    {
+      "x": 518,
+      "y": 312
+    },
+    {
+      "x": 505,
+      "y": 300
+    },
+    {
+      "x": 349,
+      "y": 336
+    },
+    {
+      "x": 298,
+      "y": 309
+    },
+    {
+      "x": 302,
+      "y": 295
+    },
+    {
+      "x": 282,
+      "y": 278
+    },
+    {
+      "x": 261,
+      "y": 265
+    },
+    {
+      "x": 276,
+      "y": 246
+    },
+    {
+      "x": 284,
+      "y": 223
+    },
+    {
+      "x": 282,
+      "y": 201
+    },
+    {
+      "x": 269,
+      "y": 186
+    },
+    {
+      "x": 247,
+      "y": 176
+    },
+    {
+      "x": 212,
+      "y": 166
+    },
+    {
+      "x": 196,
+      "y": 159
+    },
+    {
+      "x": 169,
+      "y": 177
+    },
+    {
+      "x": 132,
+      "y": 187
+    },
+    {
+      "x": 86,
+      "y": 165
+    },
+    {
+      "x": 87,
+      "y": 155
+    },
+    {
+      "x": 120,
+      "y": 145
+    },
+    {
+      "x": 169,
+      "y": 139
+    },
+    {
+      "x": 204,
+      "y": 112
+    }
+  ],
+  "obstaclePolygonsPx": [
+    {
+      "name": "armillary_stone_base",
+      "points": [
+        {
+          "x": 88,
+          "y": 150
+        },
+        {
+          "x": 125,
+          "y": 131
+        },
+        {
+          "x": 175,
+          "y": 135
+        },
+        {
+          "x": 202,
+          "y": 151
+        },
+        {
+          "x": 191,
+          "y": 164
+        },
+        {
+          "x": 150,
+          "y": 180
+        },
+        {
+          "x": 114,
+          "y": 169
+        }
+      ]
+    },
+    {
+      "name": "telescope_and_cargo_base",
+      "points": [
+        {
+          "x": 519,
+          "y": 195
+        },
+        {
+          "x": 538,
+          "y": 187
+        },
+        {
+          "x": 577,
+          "y": 202
+        },
+        {
+          "x": 593,
+          "y": 216
+        },
+        {
+          "x": 585,
+          "y": 224
+        },
+        {
+          "x": 557,
+          "y": 222
+        }
+      ]
+    },
+    {
+      "name": "front_rope_coil_base",
+      "points": [
+        {
+          "x": 378,
+          "y": 322
+        },
+        {
+          "x": 396,
+          "y": 310
+        },
+        {
+          "x": 436,
+          "y": 315
+        },
+        {
+          "x": 443,
+          "y": 324
+        },
+        {
+          "x": 420,
+          "y": 334
+        }
+      ]
+    }
+  ],
+  "doors": [
+    {
+      "from": "entry",
+      "screenEdgePx": [
+        531,
+        295
+      ],
+      "triggerSizePx": [
+        28,
+        22
+      ]
+    },
+    {
+      "to": "next",
+      "screenEdgePx": [
+        463,
+        160
+      ],
+      "triggerSizePx": [
+        28,
+        22
+      ]
+    }
+  ],
+  "markers": {
+    "arrival": {
+      "screenFootPx": [
+        494,
+        280
+      ]
+    },
+    "player": {
+      "screenFootPx": [
+        494,
+        280
+      ]
+    },
+    "reward": {
+      "screenFootPx": [
+        393,
+        245
+      ]
+    },
+    "enemies": [
+      {
+        "screenFootPx": [
+          447,
+          204
+        ]
+      },
+      {
+        "screenFootPx": [
+          510,
+          243
+        ]
+      },
+      {
+        "screenFootPx": [
+          364,
+          279
+        ]
+      },
+      {
+        "screenFootPx": [
+          285,
+          128
+        ]
+      }
+    ]
+  },
+  "layoutAuthoring": {
+    "author": "Shen Hanyang",
+    "date": "2026-10-20",
+    "coordinateSpace": "logical image pixels; visual pixels / 3; y down",
+    "navigation": "forward only; entry never returns to a visited node",
+    "playerClearanceRadiusPx": 8,
+    "requiredLocalRoutes": {},
+    "notes": "C-shaped terrace. The large open crescent is excluded by the concave outer floor contour, never invisible floor. Broken front bridge ends at the entry sill.",
+    "reviewScope": "Authored art registration plus deterministic clearance/connectivity QA. Runtime playthrough is a separate check."
+  }
+}

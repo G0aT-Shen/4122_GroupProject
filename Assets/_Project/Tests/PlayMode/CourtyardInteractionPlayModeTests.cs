@@ -65,6 +65,21 @@ namespace Whisper.Tests.PlayMode
             _player.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
             Physics2D.SyncTransforms();
         }
+        private IEnumerator AcceptFirstReward()
+        {
+            var offer = _campaign.Blessings.PendingOffer;
+            Assert.That(offer, Is.Not.Null);
+            var san = _campaign.PlayerSan.Current;
+            var owned = _campaign.Blessings.Owned.Count;
+            yield return Press(Key.Digit1);
+            Assert.That(_campaign.Blessings.PendingOffer, Is.SameAs(offer), "Numeric keys browse without accepting a reward.");
+            Assert.That(_campaign.BlessingChoiceOpen, Is.True);
+            Assert.That(_campaign.Blessings.Owned.Count, Is.EqualTo(owned));
+            Assert.That(_campaign.PlayerSan.Current, Is.EqualTo(san));
+            yield return Press(Key.Enter);
+            Assert.That(_campaign.BlessingChoiceOpen, Is.False);
+            Assert.That(_campaign.RoomCleared, Is.True);
+        }
         [UnityTest]
         public IEnumerator CanceledRewardRequiresAltarAndLockedGateCannotTravel()
         {
@@ -78,14 +93,14 @@ namespace Whisper.Tests.PlayMode
             AtPixel(644, 485);
             yield return Press(Key.E);
             Assert.That(_campaign.BlessingChoiceOpen, Is.True, "The nearby world altar must reopen the canceled offer.");
-            yield return Press(Key.Digit1);
+            yield return AcceptFirstReward();
             Assert.That(_campaign.RoomCleared, Is.True);
             Assert.That(_campaign.BlessingChoiceOpen, Is.False);
         }
         [UnityTest]
         public IEnumerator ClearedGateTravelsAndDisposesCourtyardPresentation()
         {
-            yield return Press(Key.Digit1);
+            yield return AcceptFirstReward();
             var node = _campaign.CurrentNodeId;
             AtPixel(873, 385);
             yield return Press(Key.E);

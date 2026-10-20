@@ -1,0 +1,51 @@
+[
+  {
+    "deity": "燧日",
+    "original": "sun-portrait-v1.png",
+    "dimensions": [
+      1024,
+      1536
+    ],
+    "mode": "RGBA",
+    "alpha_range": [
+      0,
+      254
+    ],
+    "prompt": "sun-prompt.txt",
+    "generation": "built-in image_gen",
+    "status": "art review candidate"
+  },
+  {
+    "deity": "缄夜",
+    "original": "night-portrait-v2.png",
+    "dimensions": [
+      1024,
+      1536
+    ],
+    "mode": "RGBA",
+    "alpha_range": [
+      0,
+      254
+    ],
+    "prompt": "night-prompt.txt",
+    "generation": "built-in image_gen",
+    "status": "user approved 2026-10-20",
+    "revision_prompt": "night-feminine-edit-prompt.txt"
+  },
+  {
+    "deity": "噬渊",
+    "original": "maw-portrait-v2.png",
+    "dimensions": [
+      1024,
+      1536
+    ],
+    "mode": "RGBA",
+    "alpha_range": [
+      0,
+      254
+    ],
+    "prompt": "maw-prompt.txt",
+    "generation": "built-in image_gen",
+    "status": "art review candidate"
+  }
+]

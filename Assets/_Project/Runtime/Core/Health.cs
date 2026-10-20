@@ -34,11 +34,13 @@ namespace Whisper.Core
         public event Action<DamageReport> DamageDealt;
 
         public int Max { get; private set; }
+        public int BaseMaximum => maxHealth;
         public int Current => Mathf.CeilToInt(Mathf.Max(0, ExactCurrent - .0001f));
         public float ExactCurrent { get; private set; }
         public bool IsDead { get; private set; }
         private float _invulnerableUntil;
         private float _dashInvulnerableUntil;
+        private float _maximumMultiplier = 1f;
         public bool IsInvulnerable => Time.time < _invulnerableUntil || Time.time < _dashInvulnerableUntil;
 
         public void GrantDashInvulnerability(float seconds) => _dashInvulnerableUntil = Time.time + Mathf.Max(0, seconds);
@@ -59,11 +61,25 @@ namespace Whisper.Core
         public void Initialize(int maximum)
         {
             maxHealth = Mathf.Max(1, maximum);
-            Max = maxHealth;
+            Max = Mathf.Max(1, Mathf.RoundToInt(maxHealth * _maximumMultiplier));
             ExactCurrent = Max;
             IsDead = false;
             _invulnerableUntil = 0;
             _dashInvulnerableUntil = 0;
+            Changed?.Invoke(Current, Max);
+        }
+
+        /// <summary>Keep the health fraction when equipment changes; never revive a dead owner.</summary>
+        public void SetMaximumMultiplier(float multiplier)
+        {
+            if (float.IsNaN(multiplier) || float.IsInfinity(multiplier) || multiplier <= 0)
+                throw new ArgumentOutOfRangeException(nameof(multiplier));
+            _maximumMultiplier = multiplier;
+            var next = Mathf.Max(1, Mathf.RoundToInt(maxHealth * multiplier));
+            if (Max == next) return;
+            var fraction = Max > 0 ? ExactCurrent / Max : 1f;
+            Max = next;
+            ExactCurrent = IsDead ? 0 : Mathf.Clamp(fraction * Max, 0, Max);
             Changed?.Invoke(Current, Max);
         }
 

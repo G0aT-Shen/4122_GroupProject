@@ -1,0 +1,23 @@
+{
+  "file": "night-qwen-b-dry-listen.wav",
+  "source_file": "night-qwen-b-dry.wav",
+  "source_sha256": "a2610ffc16e757aeb9670bf4e95bf3d83c90106b2026adff2567fe6f069b923a",
+  "gain_db": -7.990169644665865,
+  "frames": 71040,
+  "duration_seconds": 2.96,
+  "sample_rate": 24000,
+  "channels": 1,
+  "peak_linear": 0.282157301902771,
+  "peak_dbfs": -10.990174124249714,
+  "whole_file_rms_dbfs": -27.849247675400242,
+  "samples_at_or_above_full_scale": 0,
+  "all_samples_finite": true,
+  "active_rms_dbfs_on_dry_mask": -23.999999790684118,
+  "sha256": "aef720eb5acaa016ff8fa3b4891893e1dc4b523fca7516351143d7d7d474b195",
+  "method": "Uniform input-selected active-block RMS matching; not LUFS or subjective equal loudness",
+  "uniform_gain_only": true,
+  "compression_or_limiting": false,
+  "listened_to_by_agent": false,
+  "user_approved": false,
+  "integrated_into_game": false
+}

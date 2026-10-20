@@ -1,0 +1,43 @@
+{
+  "id": "combat_05_broken_observatory",
+  "canvasPx": [
+    1920,
+    1344
+  ],
+  "pieces": [
+    {
+      "file": "object_00.png",
+      "name": "armillary",
+      "rect": [
+        210,
+        96,
+        630,
+        543
+      ],
+      "footYPx": 513
+    },
+    {
+      "file": "object_01.png",
+      "name": "telescope_cargo",
+      "rect": [
+        1542,
+        393,
+        1806,
+        681
+      ],
+      "footYPx": 657
+    },
+    {
+      "file": "object_02.png",
+      "name": "front_rope_coil",
+      "rect": [
+        1113,
+        884,
+        1338,
+        1014
+      ],
+      "footYPx": 984
+    }
+  ],
+  "exactOverlayReconstruction": true
+}

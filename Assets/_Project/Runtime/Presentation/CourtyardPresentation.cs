@@ -149,7 +149,8 @@ namespace Whisper.Presentation
                     else _campaign.ShowNotice("祭印已回应。后门通往潮蚀教区。", 3);
                     break;
                 case "cargo":
-                    _campaign.ShowNotice(_nearest.used ? "货箱已调查。潮湿的封蜡上刻着同一枚祭印。" : "货箱里只剩浸透的航海日志：『听到钟声后，别回头。』", 4.5f);
+                    if (_campaign.Narrative != null) _campaign.Narrative.ExamineEvidence("evidence_catch_ledger");
+                    else _campaign.ShowNotice(_nearest.used ? "货箱已调查。潮湿的封蜡上刻着同一枚祭印。" : "货箱里只剩浸透的航海日志：『听到钟声后，别回头。』", 4.5f);
                     _nearest.used = true;
                     break;
                 case "lamp":

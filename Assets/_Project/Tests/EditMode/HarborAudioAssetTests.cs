@@ -18,10 +18,10 @@ namespace Whisper.Tests
             {
                 var clip = Resources.Load<AudioClip>(HarborSoundscape.ResourceRoot + name);
                 Assert.That(clip, Is.Not.Null, name + " must resolve through the player's Resources path.");
-                // Preserve the approved Qwen performance at its native rate and channel count.
-                var approvedMaw = name == "whisper_maw";
-                Assert.That(clip.frequency, Is.EqualTo(approvedMaw ? 24000 : 48000), name);
-                Assert.That(clip.channels, Is.EqualTo(name.StartsWith("hook_") || approvedMaw ? 1 : 2), name);
+                // Preserve approved Qwen performances at their native rate and channel count.
+                var approvedVoice = name.StartsWith("whisper_");
+                Assert.That(clip.frequency, Is.EqualTo(approvedVoice ? 24000 : 48000), name);
+                Assert.That(clip.channels, Is.EqualTo(name.StartsWith("hook_") || approvedVoice ? 1 : 2), name);
                 Assert.That(clip.length, Is.GreaterThan(.25f), name);
                 var importer = AssetImporter.GetAtPath(AssetDatabase.GetAssetPath(clip)) as AudioImporter;
                 Assert.That(importer, Is.Not.Null, name);

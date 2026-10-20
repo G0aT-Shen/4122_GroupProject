@@ -1,0 +1,54 @@
+{
+  "id": "combat_01_drydock",
+  "canvasPx": [
+    1920,
+    1344
+  ],
+  "pieces": [
+    {
+      "file": "object_00.png",
+      "name": "left_capstan",
+      "rect": [
+        198,
+        315,
+        438,
+        492
+      ],
+      "footYPx": 471
+    },
+    {
+      "file": "object_01.png",
+      "name": "back_cargo",
+      "rect": [
+        1437,
+        426,
+        1713,
+        597
+      ],
+      "footYPx": 582
+    },
+    {
+      "file": "object_02.png",
+      "name": "front_anchor_cargo",
+      "rect": [
+        1140,
+        819,
+        1413,
+        1017
+      ],
+      "footYPx": 993
+    },
+    {
+      "file": "object_03.png",
+      "name": "ship_cradle",
+      "rect": [
+        213,
+        50,
+        810,
+        429
+      ],
+      "footYPx": 411
+    }
+  ],
+  "exactOverlayReconstruction": true
+}

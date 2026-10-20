@@ -63,7 +63,11 @@ namespace Whisper.Levels
                 if (node.Kind == RoomKind.Boss) continue;
                 if (node.Kind == RoomKind.Rest && !cleared.Contains(node.Id)) return true;
                 foreach (var neighbor in node.Neighbors)
-                    if (GetNode(neighbor).Kind != RoomKind.Boss && visited.Add(neighbor)) queue.Enqueue(neighbor);
+                {
+                    var next = GetNode(neighbor);
+                    if (next.Kind != RoomKind.Boss && next.Depth > node.Depth &&
+                        !cleared.Contains(neighbor) && visited.Add(neighbor)) queue.Enqueue(neighbor);
+                }
             }
             return false;
         }

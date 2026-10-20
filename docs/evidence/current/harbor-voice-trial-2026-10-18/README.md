@@ -1,5 +1,7 @@
 # 噬渊已认可声线与接入记录 · 2026-10-18
 
+> 历史记录说明（2026-10-20 更新）：本页保留 B 在 2026-10-18 的认可、接入与验证经过，以下“当前结论”和 B 身份参考均属于当时状态。用户已于 2026-10-20 试听 B+C+D 等权叠加空间版并反馈“你别说这样效果还真行”，最新认可基准更新为深渊嘶哑、兽性与多层神性。请以[本轮制作记录](../harbor-voice-trial-2026-10-20/README.md)和[BCD 认可版](../harbor-voice-trial-2026-10-20/bcd-overlay/README.md)为当前索引；本轮接入结果见 [bcd-overlay/approved-integration.json](../harbor-voice-trial-2026-10-20/bcd-overlay/approved-integration.json)。B 的历史认可不取消，C、D 单独版本未获独立认可，游戏内听感仍待实际验证。
+
 > 开发记录署名：Shen Hanyang
 
 台词：**献出理智，换取力量。**

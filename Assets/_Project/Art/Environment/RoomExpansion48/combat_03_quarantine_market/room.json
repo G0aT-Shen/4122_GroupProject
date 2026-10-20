@@ -1,0 +1,535 @@
+{
+  "id": "combat_03_quarantine_market",
+  "name": "封疫鱼市",
+  "type": "combat",
+  "logicalSize": [
+    20,
+    14
+  ],
+  "canvasPx": [
+    640,
+    448
+  ],
+  "originPx": [
+    320,
+    0
+  ],
+  "artScale": 1.0,
+  "visualPixelsPerLogicalPixel": 3,
+  "visualOccluderCoordinateSpace": "logicalPixels",
+  "visualOccluders": [
+    {
+      "name": "middle_fish_counter",
+      "rectPx": [
+        152,
+        131,
+        147,
+        68
+      ],
+      "footYPx": 192,
+      "layer": "all"
+    },
+    {
+      "name": "front_fish_counter",
+      "rectPx": [
+        116,
+        199,
+        119,
+        60
+      ],
+      "footYPx": 251,
+      "layer": "all"
+    },
+    {
+      "name": "left_baskets",
+      "rectPx": [
+        105,
+        175,
+        59,
+        44
+      ],
+      "footYPx": 214,
+      "layer": "all"
+    },
+    {
+      "name": "left_net_winch",
+      "rectPx": [
+        74,
+        117,
+        70,
+        69
+      ],
+      "footYPx": 177,
+      "layer": "all"
+    },
+    {
+      "name": "rear_fish_stalls",
+      "rectPx": [
+        113,
+        24,
+        163,
+        124
+      ],
+      "footYPx": 141,
+      "layer": "all"
+    },
+    {
+      "name": "rear_right_stalls",
+      "rectPx": [
+        266,
+        68,
+        122,
+        77
+      ],
+      "footYPx": 139,
+      "layer": "all"
+    },
+    {
+      "name": "front_anchor_nets",
+      "rectPx": [
+        424,
+        271,
+        54,
+        44
+      ],
+      "footYPx": 309,
+      "layer": "all"
+    },
+    {
+      "name": "exit_cargo",
+      "rectPx": [
+        530,
+        184,
+        40,
+        26
+      ],
+      "footYPx": 204,
+      "layer": "all"
+    }
+  ],
+  "walkablePolygonPx": [
+    {
+      "x": 250,
+      "y": 97
+    },
+    {
+      "x": 610,
+      "y": 209
+    },
+    {
+      "x": 574,
+      "y": 234
+    },
+    {
+      "x": 558,
+      "y": 252
+    },
+    {
+      "x": 556,
+      "y": 281
+    },
+    {
+      "x": 530,
+      "y": 298
+    },
+    {
+      "x": 519,
+      "y": 283
+    },
+    {
+      "x": 328,
+      "y": 351
+    },
+    {
+      "x": 282,
+      "y": 334
+    },
+    {
+      "x": 280,
+      "y": 356
+    },
+    {
+      "x": 219,
+      "y": 338
+    },
+    {
+      "x": 218,
+      "y": 313
+    },
+    {
+      "x": 160,
+      "y": 291
+    },
+    {
+      "x": 116,
+      "y": 295
+    },
+    {
+      "x": 98,
+      "y": 271
+    },
+    {
+      "x": 35,
+      "y": 240
+    },
+    {
+      "x": 34,
+      "y": 226
+    },
+    {
+      "x": 59,
+      "y": 211
+    },
+    {
+      "x": 59,
+      "y": 178
+    }
+  ],
+  "obstaclePolygonsPx": [
+    {
+      "name": "open_central_water",
+      "points": [
+        {
+          "x": 187,
+          "y": 193
+        },
+        {
+          "x": 251,
+          "y": 177
+        },
+        {
+          "x": 289,
+          "y": 193
+        },
+        {
+          "x": 312,
+          "y": 186
+        },
+        {
+          "x": 352,
+          "y": 202
+        },
+        {
+          "x": 267,
+          "y": 244
+        },
+        {
+          "x": 207,
+          "y": 279
+        },
+        {
+          "x": 204,
+          "y": 263
+        },
+        {
+          "x": 219,
+          "y": 245
+        },
+        {
+          "x": 201,
+          "y": 232
+        },
+        {
+          "x": 169,
+          "y": 216
+        }
+      ]
+    },
+    {
+      "name": "rear_fish_stalls_footprint",
+      "points": [
+        {
+          "x": 145,
+          "y": 125
+        },
+        {
+          "x": 253,
+          "y": 94
+        },
+        {
+          "x": 271,
+          "y": 103
+        },
+        {
+          "x": 250,
+          "y": 115
+        },
+        {
+          "x": 204,
+          "y": 139
+        },
+        {
+          "x": 176,
+          "y": 148
+        }
+      ]
+    },
+    {
+      "name": "rear_right_fish_stalls_footprint",
+      "points": [
+        {
+          "x": 275,
+          "y": 109
+        },
+        {
+          "x": 286,
+          "y": 103
+        },
+        {
+          "x": 376,
+          "y": 132
+        },
+        {
+          "x": 375,
+          "y": 140
+        },
+        {
+          "x": 361,
+          "y": 143
+        }
+      ]
+    },
+    {
+      "name": "middle_fish_counter_feet",
+      "points": [
+        {
+          "x": 153,
+          "y": 161
+        },
+        {
+          "x": 174,
+          "y": 151
+        },
+        {
+          "x": 260,
+          "y": 180
+        },
+        {
+          "x": 277,
+          "y": 176
+        },
+        {
+          "x": 288,
+          "y": 182
+        },
+        {
+          "x": 258,
+          "y": 197
+        },
+        {
+          "x": 179,
+          "y": 174
+        }
+      ]
+    },
+    {
+      "name": "left_net_winch_base",
+      "points": [
+        {
+          "x": 79,
+          "y": 165
+        },
+        {
+          "x": 96,
+          "y": 158
+        },
+        {
+          "x": 138,
+          "y": 168
+        },
+        {
+          "x": 135,
+          "y": 177
+        },
+        {
+          "x": 102,
+          "y": 185
+        },
+        {
+          "x": 78,
+          "y": 176
+        }
+      ]
+    },
+    {
+      "name": "left_basket_stack",
+      "points": [
+        {
+          "x": 129,
+          "y": 196
+        },
+        {
+          "x": 152,
+          "y": 206
+        },
+        {
+          "x": 129,
+          "y": 216
+        },
+        {
+          "x": 106,
+          "y": 206
+        }
+      ]
+    },
+    {
+      "name": "front_fish_counter_feet",
+      "points": [
+        {
+          "x": 118,
+          "y": 218
+        },
+        {
+          "x": 133,
+          "y": 211
+        },
+        {
+          "x": 224,
+          "y": 240
+        },
+        {
+          "x": 228,
+          "y": 250
+        },
+        {
+          "x": 211,
+          "y": 256
+        },
+        {
+          "x": 128,
+          "y": 230
+        }
+      ]
+    },
+    {
+      "name": "front_right_anchor_and_nets",
+      "points": [
+        {
+          "x": 427,
+          "y": 306
+        },
+        {
+          "x": 443,
+          "y": 294
+        },
+        {
+          "x": 463,
+          "y": 291
+        },
+        {
+          "x": 477,
+          "y": 296
+        },
+        {
+          "x": 464,
+          "y": 310
+        },
+        {
+          "x": 442,
+          "y": 315
+        }
+      ]
+    },
+    {
+      "name": "exit_crate_and_basket",
+      "points": [
+        {
+          "x": 548,
+          "y": 191
+        },
+        {
+          "x": 570,
+          "y": 201
+        },
+        {
+          "x": 548,
+          "y": 211
+        },
+        {
+          "x": 526,
+          "y": 201
+        }
+      ]
+    }
+  ],
+  "doors": [
+    {
+      "from": "entry",
+      "screenEdgePx": [
+        253,
+        338
+      ],
+      "triggerSizePx": [
+        28,
+        22
+      ]
+    },
+    {
+      "to": "next",
+      "screenEdgePx": [
+        579,
+        213
+      ],
+      "triggerSizePx": [
+        28,
+        22
+      ]
+    }
+  ],
+  "markers": {
+    "arrival": {
+      "screenFootPx": [
+        294,
+        314
+      ]
+    },
+    "player": {
+      "screenFootPx": [
+        294,
+        314
+      ]
+    },
+    "reward": {
+      "screenFootPx": [
+        463,
+        241
+      ]
+    },
+    "enemies": [
+      {
+        "screenFootPx": [
+          472,
+          189
+        ]
+      },
+      {
+        "screenFootPx": [
+          461,
+          276
+        ]
+      },
+      {
+        "screenFootPx": [
+          343,
+          159
+        ]
+      },
+      {
+        "screenFootPx": [
+          385,
+          279
+        ]
+      }
+    ]
+  },
+  "layoutAuthoring": {
+    "author": "Shen Hanyang",
+    "date": "2026-10-20",
+    "coordinateSpace": "logical image pixels; visual pixels / 3; y down",
+    "navigation": "forward only; entry never returns to a visited node",
+    "playerClearanceRadiusPx": 8,
+    "requiredLocalRoutes": {},
+    "notes": "Asymmetric market with a true central water opening. Boarded right quay remains the combat route. The narrow left browsing aisle admits the full player body but receives no enemy spawn; fish counters and basket stacks block only their lower floor bases.",
+    "reviewScope": "Authored art registration plus deterministic clearance/connectivity QA. Runtime playthrough is a separate check."
+  }
+}

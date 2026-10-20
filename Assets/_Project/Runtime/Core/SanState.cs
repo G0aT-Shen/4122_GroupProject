@@ -58,6 +58,8 @@ namespace Whisper.Core
 
         public int Current { get; private set; }
         public int Maximum { get; private set; }
+        public float EnvironmentLossMultiplier { get; private set; } = 1f;
+        private double _environmentLossRemainder;
 
         private void Awake()
         {
@@ -69,7 +71,32 @@ namespace Whisper.Core
             var previous = Current;
             Maximum = Mathf.Max(1, maximumValue);
             Current = Mathf.Clamp(initialValue, 0, Maximum);
+            _environmentLossRemainder = 0;
             SanChanged?.Invoke(new SanChange(previous, Current, Maximum, SanChangeReason.Initialization, SanSource.Initialization));
+        }
+
+        public void SetEnvironmentLossMultiplier(float multiplier)
+        {
+            if (float.IsNaN(multiplier) || float.IsInfinity(multiplier) || multiplier < 0 || multiplier > 1)
+                throw new ArgumentOutOfRangeException(nameof(multiplier));
+            if (Mathf.Approximately(EnvironmentLossMultiplier, multiplier)) return;
+            EnvironmentLossMultiplier = multiplier;
+            _environmentLossRemainder = 0;
+        }
+
+        /// <summary>Conserve fractional reductions across attackers; explicit blessing prices bypass this path.</summary>
+        public void ApplyEnvironmentLoss(int loss, SanSource source)
+        {
+            if (loss < 0) throw new ArgumentOutOfRangeException(nameof(loss));
+            if (source != SanSource.EnemyHit && source != SanSource.EliteHit &&
+                source != SanSource.Anomaly && source != SanSource.Domain)
+                throw new ArgumentOutOfRangeException(nameof(source));
+            if (Current == 0) { _environmentLossRemainder = 0; return; }
+            var exact = loss * (double)EnvironmentLossMultiplier + _environmentLossRemainder;
+            var applied = (int)Math.Floor(exact + .000001);
+            _environmentLossRemainder = Math.Max(0, exact - applied);
+            ChangeBy(-applied, SanChangeReason.Environment, source);
+            if (Current == 0) _environmentLossRemainder = 0;
         }
 
         public void ChangeBy(int amount, SanChangeReason reason, SanSource source = SanSource.Unspecified)
@@ -109,14 +136,14 @@ namespace Whisper.Core
 
         public SanTransactions(SanState state) { _state = state ?? throw new ArgumentNullException(nameof(state)); }
 
-        public void EnemyHit(bool elite) => _state.ChangeBy(elite ? -5 : -2, SanChangeReason.Environment,
+        public void EnemyHit(bool elite) => _state.ApplyEnvironmentLoss(elite ? 5 : 2,
             elite ? SanSource.EliteHit : SanSource.EnemyHit);
         public void Anomaly(int loss)
         {
             if (loss != 5 && loss != 10 && loss != 15) throw new ArgumentOutOfRangeException(nameof(loss));
-            _state.ChangeBy(-loss, SanChangeReason.Environment, SanSource.Anomaly);
+            _state.ApplyEnvironmentLoss(loss, SanSource.Anomaly);
         }
-        public void DomainTick() => _state.ChangeBy(-1, SanChangeReason.Environment, SanSource.Domain);
+        public void DomainTick() => _state.ApplyEnvironmentLoss(1, SanSource.Domain);
         public void BlessingSelected(int cost)
         {
             if (cost < 0) throw new ArgumentOutOfRangeException(nameof(cost));

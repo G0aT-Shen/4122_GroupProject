@@ -47,7 +47,11 @@ namespace Whisper.Editor
 
             foreach (var path in Directory.GetFiles(ArtRoot, "*.png", SearchOption.AllDirectories))
             {
-                ImportTexture(path.Replace('\\', '/'));
+                var assetPath = path.Replace('\\', '/');
+                // PPU48 workflow samples retain their own import settings during room rebuilds.
+                if (assetPath.StartsWith(ArtRoot + "/preview/entrance_ppu48_sample/", StringComparison.OrdinalIgnoreCase))
+                    continue;
+                ImportTexture(assetPath);
             }
 
             foreach (var id in Rooms) BuildRoomPrefab(id);

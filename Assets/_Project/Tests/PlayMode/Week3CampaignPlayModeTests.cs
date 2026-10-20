@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.Linq;
 using NUnit.Framework;
 using UnityEngine;
@@ -27,7 +28,8 @@ namespace Whisper.Tests.PlayMode
 #endif
         [Serializable] private sealed class Marker { public int[] screenFootPx; }
         [Serializable] private sealed class Markers { public Marker reward, sanRestore, vendor, chest; }
-        [Serializable] private sealed class Room { public int[] canvasPx; public float artScale; public Markers markers; }
+        [Serializable] private sealed class Door { public string to, from; public int[] screenEdgePx; }
+        [Serializable] private sealed class Room { public int[] canvasPx; public float artScale; public Markers markers; public Door[] doors; }
 
         [UnitySetUp]
         public IEnumerator Setup()
@@ -84,7 +86,13 @@ namespace Whisper.Tests.PlayMode
             var offer = _campaign.Blessings.PendingOffer;
             Assert.That(offer, Is.Not.Null);
             var san = _san.Current;
+            var claims = TotalClaims();
             yield return Press(Key.Digit1);
+            Assert.That(_campaign.Blessings.PendingOffer, Is.SameAs(offer), "Numeric keys browse without accepting a reward.");
+            Assert.That(_campaign.BlessingChoiceOpen, Is.True);
+            Assert.That(TotalClaims(), Is.EqualTo(claims));
+            Assert.That(_san.Current, Is.EqualTo(san));
+            yield return Press(Key.Enter);
             Assert.That(_campaign.BlessingChoiceOpen, Is.False);
             Assert.That(_campaign.RoomCleared, Is.True);
             var recovery = _campaign.CurrentRoom == "elite" ? 5 : 0;
@@ -95,8 +103,7 @@ namespace Whisper.Tests.PlayMode
         private IEnumerator InteractAtReward()
         {
 #if UNITY_EDITOR
-            var asset = UnityEditor.AssetDatabase.LoadAssetAtPath<TextAsset>(
-                "Assets/_Project/Art/Levels/DrownedPortL01_25D/rooms/" + _campaign.CurrentRoom + "_room.json");
+            var asset = _campaign.CurrentRoomMetadata;
             var room = JsonUtility.FromJson<Room>(asset.text);
             var marker = _campaign.CurrentRoom switch
             {
@@ -112,8 +119,72 @@ namespace Whisper.Tests.PlayMode
             yield return Press(Key.E);
         }
 
+        private IEnumerator InteractAtExit()
+        {
+#if UNITY_EDITOR
+            var asset = _campaign.CurrentRoomMetadata;
+            var room = JsonUtility.FromJson<Room>(asset.text);
+            var door = room.doors.FirstOrDefault(entry => !string.IsNullOrEmpty(entry.to)) ??
+                room.doors.First(entry => !string.IsNullOrEmpty(entry.from));
+            var scale = room.artScale > 0 ? room.artScale : 1f;
+            _player.transform.position = new Vector2((door.screenEdgePx[0] - room.canvasPx[0] * .5f) * scale / 16f,
+                (room.canvasPx[1] * .5f - door.screenEdgePx[1]) * scale / 16f);
+            _player.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
+            Physics2D.SyncTransforms();
+#endif
+            yield return Press(Key.E);
+            Assert.That(_campaign.RoomChoiceOpen, Is.True,
+                $"Seed {_campaign.Graph.Seed}, {_campaign.CurrentNodeId}: a cleared room must expose navigation at its door.");
+        }
+
         [UnityTest]
-        public IEnumerator EntranceAndCombatAwardExactlyOnceAndRevisitingDoesNotRespawnOrPay()
+        public IEnumerator TreasureDoorOnlyAdvancesAndRepeatedInteractionCannotRepeatReward()
+        {
+            foreach (var seed in new[] { -1, 5, 10, 19 })
+            {
+                _campaign.StartSeededRun(seed);
+                yield return ClaimPending();
+                yield return InteractAtExit();
+                var combatId = _campaign.Graph.MainPath[0];
+                var treasureId = _campaign.Graph.MainPath[1];
+                Assert.That(_campaign.Graph.GetNode(treasureId).Kind, Is.EqualTo(RoomKind.Treasure));
+                Assert.That(_campaign.TryTravelTo(combatId), Is.True);
+                _campaign.DebugDefeatEncounter();
+                yield return null;
+                yield return ClaimPending();
+                yield return InteractAtExit();
+                Assert.That(_campaign.TryTravelTo(treasureId), Is.True);
+                yield return null;
+
+                _campaign.PlayerHealth.Initialize(100);
+                _campaign.PlayerHealth.ApplyDamage(40);
+                var before = _campaign.PlayerHealth.Current;
+                yield return InteractAtReward();
+                Assert.That(_campaign.PlayerHealth.Current, Is.EqualTo(before + 6));
+                Assert.That(_campaign.RoomCleared, Is.True);
+                Assert.That(_campaign.ClearedNormalRooms, Is.EqualTo(2));
+                var after = _campaign.PlayerHealth.Current;
+                var claims = TotalClaims();
+                var san = _san.Current;
+                yield return InteractAtReward();
+                Assert.That(_campaign.PlayerHealth.Current, Is.EqualTo(after), "A completed chest cannot heal again.");
+                Assert.That(TotalClaims(), Is.EqualTo(claims));
+                Assert.That(_san.Current, Is.EqualTo(san));
+                Assert.That(_campaign.ClearedNormalRooms, Is.EqualTo(2));
+                yield return InteractAtExit();
+                Assert.That(_campaign.RoomChoices, Does.Contain(_campaign.Graph.MainPath[2]));
+                Assert.That(_campaign.RoomChoices, Does.Not.Contain(combatId));
+                Assert.That(_campaign.TryTravelTo(combatId), Is.False);
+                Assert.That(_campaign.TryTravelTo(RoomGraph.EntranceId), Is.False);
+                Assert.That(_campaign.CurrentNodeId, Is.EqualTo(treasureId));
+                yield return Press(Key.Digit1);
+                Assert.That(_campaign.CurrentNodeId, Is.EqualTo(_campaign.Graph.MainPath[2]));
+            }
+            LogAssert.NoUnexpectedReceived();
+        }
+
+        [UnityTest]
+        public IEnumerator EntranceAndCombatAwardOnceAndPreviousRoomsCannotBeSelected()
         {
             Assert.That(_campaign.CurrentNodeId, Is.EqualTo(RoomGraph.EntranceId));
             Assert.That(_campaign.BlessingChoiceOpen, Is.True);
@@ -141,10 +212,11 @@ namespace Whisper.Tests.PlayMode
             Assert.That(TotalClaims(), Is.EqualTo(2));
             var after = _san.Current;
             Assert.That(_campaign.TryOpenRoomChoice(), Is.True);
-            Assert.That(_campaign.TryTravelTo(RoomGraph.EntranceId), Is.True);
+            Assert.That(_campaign.RoomChoices, Does.Not.Contain(RoomGraph.EntranceId));
+            Assert.That(_campaign.TryTravelTo(RoomGraph.EntranceId), Is.False);
+            Assert.That(_campaign.TryTravelTo(combatId), Is.False);
             Assert.That(_campaign.BlessingChoiceOpen, Is.False);
-            Assert.That(_campaign.TryOpenRoomChoice(), Is.True);
-            Assert.That(_campaign.TryTravelTo(combatId), Is.True);
+            Assert.That(_campaign.CurrentNodeId, Is.EqualTo(combatId));
             Assert.That(_campaign.ActiveEnemyCount, Is.Zero);
             Assert.That(_campaign.RoomCleared, Is.True);
             Assert.That(_campaign.OpenBlessingReward(), Is.False);
@@ -159,10 +231,19 @@ namespace Whisper.Tests.PlayMode
             _campaign.StartSeededRun(20261005);
             yield return ClaimPending();
             var rewards = 1;
+            var visited = new HashSet<string> { RoomGraph.EntranceId };
             foreach (var nodeId in _campaign.Graph.MainPath)
             {
                 Assert.That(_campaign.TryOpenRoomChoice(), Is.True);
+                var depth = _campaign.Graph.GetNode(_campaign.CurrentNodeId).Depth;
+                Assert.That(_campaign.RoomChoices.All(id => _campaign.Graph.GetNode(id).Depth > depth), Is.True);
+                foreach (var old in visited)
+                {
+                    Assert.That(_campaign.RoomChoices, Does.Not.Contain(old));
+                    Assert.That(_campaign.TryTravelTo(old), Is.False);
+                }
                 Assert.That(_campaign.TryTravelTo(nodeId), Is.True);
+                Assert.That(visited.Add(nodeId), Is.True);
                 yield return null;
                 var kind = _campaign.Graph.GetNode(nodeId).Kind;
                 if (kind == RoomKind.Combat || kind == RoomKind.Elite)
@@ -196,6 +277,48 @@ namespace Whisper.Tests.PlayMode
             yield return ClaimPending();
             Assert.That(_campaign.Victory, Is.True);
             Assert.That(TotalClaims(), Is.EqualTo(rewards + 1));
+            LogAssert.NoUnexpectedReceived();
+        }
+
+        [UnityTest]
+        public IEnumerator ForwardBranchRejoinsWithoutOfferingTheSkippedSibling()
+        {
+            _campaign.StartSeededRun(20261005);
+            yield return ClaimPending();
+            var branch = _campaign.Graph.Nodes.Single(node => node.Id.StartsWith("branch-", StringComparison.Ordinal));
+            var skipped = _campaign.Graph.MainPath[branch.Depth - 1];
+            var route = _campaign.Graph.MainPath.Take(branch.Depth - 1).Concat(new[] { branch.Id })
+                .Concat(_campaign.Graph.MainPath.Skip(branch.Depth)).ToArray();
+            var visited = new HashSet<string> { RoomGraph.EntranceId };
+            foreach (var id in route)
+            {
+                Assert.That(_campaign.TryOpenRoomChoice(), Is.True);
+                var depth = _campaign.Graph.GetNode(_campaign.CurrentNodeId).Depth;
+                Assert.That(_campaign.RoomChoices.All(next => _campaign.Graph.GetNode(next).Depth > depth), Is.True);
+                foreach (var old in visited) Assert.That(_campaign.TryTravelTo(old), Is.False);
+                if (_campaign.CurrentNodeId == branch.Id || depth > branch.Depth)
+                    Assert.That(_campaign.RoomChoices, Does.Not.Contain(skipped));
+                Assert.That(_campaign.TryTravelTo(id), Is.True);
+                Assert.That(visited.Add(id), Is.True);
+                yield return null;
+                var kind = _campaign.Graph.GetNode(id).Kind;
+                if (kind == RoomKind.Combat || kind == RoomKind.Elite)
+                {
+                    _campaign.DebugDefeatEncounter();
+                    yield return null;
+                    yield return ClaimPending();
+                }
+                else
+                {
+                    yield return InteractAtReward();
+                    if (kind == RoomKind.Blessing) yield return ClaimPending();
+                }
+                Assert.That(_campaign.RoomCleared, Is.True);
+            }
+            Assert.That(visited, Does.Contain(branch.Id));
+            Assert.That(visited, Does.Not.Contain(skipped));
+            Assert.That(_campaign.TryOpenRoomChoice(), Is.True);
+            Assert.That(_campaign.RoomChoices, Is.EqualTo(new[] { RoomGraph.BossId }));
             LogAssert.NoUnexpectedReceived();
         }
 

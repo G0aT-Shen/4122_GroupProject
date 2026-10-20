@@ -1,7 +1,9 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using Whisper.Core;
 using Whisper.Blessings;
+using Whisper.Prosthetics;
 
 namespace Whisper.Player
 {
@@ -18,12 +20,15 @@ namespace Whisper.Player
         private PlayerAttack _attack;
         private BlessingCombatRuntime _blessings;
         public void SetBlessingRuntime(BlessingCombatRuntime runtime) => _blessings=runtime;
+        private ProstheticCombatRuntime _prosthetics;
+        public void SetProstheticRuntime(ProstheticCombatRuntime runtime) => _prosthetics = runtime;
         private Collider2D _collider;
         private readonly RaycastHit2D[] _castHits = new RaycastHit2D[16];
         private Vector2 _moveInput, _dashDirection, _locomotionVelocity;
         private bool _controlsEnabled = true;
         private float _dashLeft, _dashReadyAt, _dashBufferLeft, _stunUntil, _pauseUntil;
         private int _dashSpent;
+        private readonly Queue<float> _dashRechargeIntervals = new();
         private bool _dashCollisionOverride, _dashEnding;
         private LayerMask _originalExcludeLayers;
         public event Action DashStarted;
@@ -38,6 +43,8 @@ namespace Whisper.Player
         public float DashRechargeRemaining => _dashSpent > 0 ? Mathf.Max(0, _dashReadyAt - Time.time) : 0;
         public float DashCooldownRemaining => DashCharges > 0 ? 0 : DashRechargeRemaining;
         public bool ControlsEnabled => _controlsEnabled;
+        public float EffectiveDashCooldown => (_attack != null ? _attack.Profile.dashCooldown : .74f) *
+            (_prosthetics != null ? _prosthetics.DashCooldownMultiplier : 1f);
 
         private void Awake()
         {
@@ -71,9 +78,15 @@ namespace Whisper.Player
             _dashDirection = direction.sqrMagnitude > .01f ? direction.normalized : Facing;
             Face(_dashDirection);
             _dashLeft = _attack.Profile.dashDuration;
-            if (_dashSpent == 0) _dashReadyAt = Time.time + _attack.Profile.dashCooldown;
+            var recharge = EffectiveDashCooldown;
+            // Baseline already has two charges. The upgrade discounts the second queued recovery,
+            // without taking either charge away from an unequipped player.
+            if (_dashSpent > 0 && _prosthetics != null && _prosthetics.FasterSecondDash) recharge *= .5f;
+            if (_dashSpent == 0) _dashReadyAt = Time.time + recharge;
+            _dashRechargeIntervals.Enqueue(Mathf.Max(.01f, recharge));
             _dashSpent++;
-            _health.GrantDashInvulnerability(_attack.Profile.dashInvulnerability);
+            _health.GrantDashInvulnerability(_attack.Profile.dashInvulnerability +
+                (_prosthetics != null ? _prosthetics.AdditionalDashInvulnerability : 0));
             _originalExcludeLayers = _body.excludeLayers;
             _body.excludeLayers = _originalExcludeLayers.value | LayerMask.GetMask("Enemy");
             _dashCollisionOverride = true;
@@ -145,7 +158,10 @@ namespace Whisper.Player
             while (_dashSpent > 0 && Time.time >= _dashReadyAt)
             {
                 _dashSpent--;
-                _dashReadyAt += Mathf.Max(.01f, _attack.Profile.dashCooldown);
+                if (_dashRechargeIntervals.Count > 0) _dashRechargeIntervals.Dequeue();
+                if (_dashSpent > 0)
+                    _dashReadyAt += _dashRechargeIntervals.Count > 0 ? _dashRechargeIntervals.Peek() : Mathf.Max(.01f, EffectiveDashCooldown);
+                else _dashReadyAt = 0;
             }
         }
         public void PauseForImpact(float seconds) { _pauseUntil=Mathf.Max(_pauseUntil,Time.unscaledTime+seconds); }
@@ -168,6 +184,7 @@ namespace Whisper.Player
         {
             EndDash();
             _dashReadyAt = 0; _dashSpent = 0; _dashBufferLeft = 0; _stunUntil = 0; _pauseUntil = 0;
+            _dashRechargeIntervals.Clear();
             _health.EndDashInvulnerability();
             _moveInput = Vector2.zero;
             _locomotionVelocity = Vector2.zero;

@@ -1,0 +1,98 @@
+{
+  "id": "combat_03_quarantine_market",
+  "canvasPx": [
+    1920,
+    1344
+  ],
+  "pieces": [
+    {
+      "file": "object_00.png",
+      "name": "middle_fish_counter",
+      "rect": [
+        456,
+        393,
+        897,
+        597
+      ],
+      "footYPx": 576
+    },
+    {
+      "file": "object_01.png",
+      "name": "front_fish_counter",
+      "rect": [
+        348,
+        597,
+        705,
+        777
+      ],
+      "footYPx": 753
+    },
+    {
+      "file": "object_02.png",
+      "name": "left_baskets",
+      "rect": [
+        315,
+        525,
+        456,
+        657
+      ],
+      "footYPx": 642
+    },
+    {
+      "file": "object_03.png",
+      "name": "left_net_winch",
+      "rect": [
+        222,
+        351,
+        432,
+        558
+      ],
+      "footYPx": 531
+    },
+    {
+      "file": "object_04.png",
+      "name": "rear_fish_stalls",
+      "rect": [
+        339,
+        72,
+        828,
+        444
+      ],
+      "footYPx": 423
+    },
+    {
+      "file": "object_05.png",
+      "name": "rear_right_stalls",
+      "rect": [
+        828,
+        204,
+        1164,
+        424
+      ],
+      "footYPx": 417
+    },
+    {
+      "file": "object_06.png",
+      "name": "front_anchor_nets",
+      "rect": [
+        1272,
+        819,
+        1434,
+        945
+      ],
+      "footYPx": 927
+    },
+    {
+      "file": "object_07.png",
+      "name": "exit_cargo",
+      "rect": [
+        1590,
+        552,
+        1710,
+        630
+      ],
+      "footYPx": 612
+    }
+  ],
+  "exactOverlayReconstruction": true
+}

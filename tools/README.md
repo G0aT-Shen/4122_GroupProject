@@ -16,6 +16,16 @@ Unity实际依赖仍为 `Vendor/com.zh1zh1.csharpconsole/`，由 `Packages/manif
 
 普通战斗房使用 `prepare_combat_tilemap.py`、LibreSprite MCP原生 `gdd/design/art/tools/clean_combat_stone_faces.js`、`prepare_combat_tilemap.py --finalize`、`prepare_combat_surface_details.py` 与 `validate_combat_art.py`，依次配准、清理石板碎色、打包、放置8类18处独立地表细节及检查。`gdd/design/art/tools/build_combat_ase.py` 封装16层2帧原生源；最后执行Unity `Whisper > Levels > Rebuild Combat Tilemap 48`。1920×1344 / PPU48、1120格、11处独立遮挡，原逻辑布局及碰撞不变。`surface_details` Tilemap及Palette的8种笔刷可编辑，覆盖地表14.56%；先保存手工编辑，重建脚本会重写资源。详见[源稿和编辑流程](../gdd/design/art/source/combat_tilemap48/README.md)及[实机与测试](../docs/evidence/current/combat-tilemap-rebuild-2026-10-05.md)。
 
+2026-10-20新增11套环境使用独立制作与玩法流程，原入口及沉水广场素材/碰撞保留。`prepare_room_expansion48.py`整理生图原稿、四层PNG、ORA、色板与来源记录；`--verify`核对美术资源并更新`validation.json`。Unity `Build New Room Art Previews 48`只建纯美术预览，不承担正式房间注册。历史646文件散列报告属于当时美术阶段，不代表后续授权的Playable引用不能更新。
+
+2026-10-20正式家图由`prepare_home_art.py`保留生成源图及独立医生、摆渡人；`prepare_home_runtime.py`切出运行用地图层、家具、渡船、NPC、海面和布局，并可重建/检查导航。Unity执行`Whisper > Art > Import Home Layers`导入PPU48 Sprite与碰撞资源。运行素材布局、脚底锚点和当前人物尺度记录在`Assets/_Project/Resources/Home/README.md`与[美术源稿](../gdd/design/art/source/home_2026_10_20/README.md)。原合成图不包含家具遮挡后的隐藏地板，当前不可把这些层视作任意重排的完整手绘源稿。
+
+家具 Canvas 和永久进度位于`HomeFacilityController` / `HomeCanvasPanel`及Narrative运行时代码。需要修改局外交易时先阅读[家具功能与永久进度](../docs/development/home-facilities-2026-10-20.md)和[义肢战斗接入](../docs/development/义肢战斗接入.md)；不要通过测试档案或演示场景改写玩家默认存档。中文字体与角色大立绘使用`Whisper > UI > Build Canvas Typography and Portraits`由`CanvasTypographyBuilder`导入，生成字体资源覆盖929个指定字符，字形报告位于`Assets/_Project/Resources/UI/Fonts/BuildReport.txt`。
+
+正式玩法先执行`python tools/author_room_expansion_layouts.py`生成独立`room.json`、布局注释及连通证据（Pillow）；`--verify`核对布局，`--room <id>`可限制到单房。随后执行`python tools/prepare_room_expansion_gameplay.py`派生独立高物件遮挡切片并核对上层逐像素重组，再在Unity执行`Whisper > Levels > Integrate Expansion Rooms Into Playable`。该入口重建11个玩法Prefab并更新现有Playable房间引用；完整`Build Playable Drowned Port`也会调用新房注册，但会重建整个场景。布局和派生目录有手工改动时先保存，再运行相应重建工具。
+
+`CampaignRoomCatalog`负责确定性美术选择，`RoomNavigation2D`用新房碰撞数据进行按体型绕障寻路；现有场景共19项兼容/新增引用，入口后正常路线6–8房，保留提前Boss和单向推进。工具结果与运行体验分别记录，见[11房源稿与重建](../gdd/design/art/source/room_expansion_2026_10_20/README.md)和[玩法验证](../docs/evidence/current/room-expansion-gameplay-2026-10-20/README.md)。
+
 `python tools/polish_courtyard_art.py`（依赖 Pillow）从保留的庭院原图生成锐化底图、前景遮挡切片、水波、灯焰、光池和交互标记。输出位于 `Assets/_Project/Resources/Courtyard/`；随后在 Unity 执行 `Whisper > Levels > Import Courtyard Polish`。战斗特效由当前像素工具生成；`gdd/design/art/tools/generate_combat_feedback.py` 只保留命中、挥击、冲刺及技能音效合成。脚本不下载字体；已随工程交付的 Noto Sans CJK SC 与 OFL 位于 `Resources/UI`。
 
 早期免费素材的[来源与许可](../Vendor/FreeVisuals/README.md)及[接入记录](../docs/development/免费角色与赐福特效.md)继续保存供追溯，旧运行图集和生成入口已停用。

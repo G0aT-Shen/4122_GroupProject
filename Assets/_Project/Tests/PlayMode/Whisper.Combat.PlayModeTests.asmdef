@@ -1,6 +1,6 @@
 {
   "name": "Whisper.Combat.PlayModeTests",
-  "references": ["Whisper.Runtime", "Unity.InputSystem"],
+  "references": ["Whisper.Runtime", "Unity.InputSystem", "UnityEngine.UI", "Unity.TextMeshPro"],
   "optionalUnityReferences": ["TestAssemblies"],
   "defineConstraints": ["UNITY_INCLUDE_TESTS"],
   "autoReferenced": false

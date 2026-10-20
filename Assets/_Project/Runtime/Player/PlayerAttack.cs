@@ -5,6 +5,7 @@ using Whisper.Combat;
 using Whisper.Core;
 using Whisper.Enemy;
 using Whisper.Blessings;
+using Whisper.Prosthetics;
 
 namespace Whisper.Player
 {
@@ -30,26 +31,34 @@ namespace Whisper.Player
         private PrototypeInput _input;
         private BlessingCombatRuntime _blessings;
         public void SetBlessingRuntime(BlessingCombatRuntime runtime) => _blessings=runtime;
+        private ProstheticCombatRuntime _prosthetics;
+        public void SetProstheticRuntime(ProstheticCombatRuntime runtime) => _prosthetics = runtime;
         private float _elapsed, _finishedAt = -100, _skillReadyAt, _pauseUntil, _lungeUsed;
         private bool _controlsEnabled = true, _activeOpened, _queuedAttack, _impactConfirmed;
         private int _lastStep = -1;
         private int _startedFrame = -1;
         private float _chargeElapsed;
         private CombatMove _chargedMove;
+        private CombatMove _prostheticMove;
+        private float _prostheticReadyAt;
 
         public CombatProfile Profile => profile != null ? profile : _runtimeProfile;
         public bool IsAttacking { get; private set; }
         public bool IsSkill { get; private set; }
+        public bool IsProstheticSkill { get; private set; }
         public bool IsDashAttack { get; private set; }
         public bool IsCharging { get; private set; }
         public float ChargeProgress => IsCharging ? Mathf.Clamp01(_chargeElapsed / Mathf.Max(.1f, Profile.chargeDuration)) : ReleasedCharge;
         public float ReleasedCharge { get; private set; }
         public int ComboIndex { get; private set; }
-        public CombatMove CurrentMove => IsSkill ? _chargedMove ?? Profile.skill : IsDashAttack ? Profile.dashAttack : Profile.combo[ComboIndex];
+        public CombatMove CurrentMove => IsProstheticSkill ? _prostheticMove : IsSkill ? _chargedMove ?? Profile.skill : IsDashAttack ? Profile.dashAttack : Profile.combo[ComboIndex];
         public float Elapsed => _elapsed;
         public Vector2 AttackDirection { get; private set; } = Vector2.right;
         public Vector2 LastAttackCenter { get; private set; }
         public float SkillCooldownRemaining => Mathf.Max(0, _skillReadyAt - Time.time);
+        public float ProstheticCooldownRemaining => Mathf.Max(0, _prostheticReadyAt - Time.time);
+        public float AttackSpeedMultiplier => IsSkill ? 1f : _prosthetics != null ? _prosthetics.NormalAttackSpeedMultiplier : 1f;
+        public bool IsWhirlFinisher => !IsSkill && !IsDashAttack && ComboIndex == 2 && _prosthetics != null && _prosthetics.HasWhirlFinisher;
         public bool CanDashCancel => !IsAttacking || IsCharging || _elapsed >= CurrentMove.dashCancelAfter;
         public string Phase => !IsAttacking ? "READY" : IsCharging ? "CHARGE" : _elapsed < CurrentMove.windup ? "WINDUP" :
             _elapsed < CurrentMove.windup + CurrentMove.active ? "STRIKE" : "RECOVERY";
@@ -74,7 +83,8 @@ namespace Whisper.Player
         private void Update()
         {
             if (!CanAct()) { if (IsAttacking) CancelAttack(); return; }
-            if (_input.SkillPressed) BeginSkillCharge();
+            if (_input.ProstheticPressed) TryProstheticSkill();
+            else if (_input.SkillPressed) BeginSkillCharge();
             else if (_input.AttackPressed || (_input.AttackHeld && !IsAttacking)) TryAttack(Time.time);
             if (IsCharging)
             {
@@ -86,7 +96,7 @@ namespace Whisper.Player
             if (!IsAttacking || _startedFrame == Time.frameCount || Time.unscaledTime < _pauseUntil) return;
             var move = CurrentMove;
             var previous = _elapsed;
-            _elapsed += Time.deltaTime;
+            _elapsed += Time.deltaTime * AttackSpeedMultiplier;
             // A slow frame that crosses the entire active window still resolves one sample.
             if (previous < move.windup + move.active && _elapsed >= move.windup)
             {
@@ -101,7 +111,7 @@ namespace Whisper.Player
             int nextStep = IsDashAttack ? 0 : ComboIndex + 1;
             _lastStep = IsSkill || IsDashAttack ? -1 : ComboIndex;
             _finishedAt = Time.time;
-            IsAttacking = false; IsSkill = false; IsDashAttack = false; _queuedAttack = false;
+            IsAttacking = false; IsSkill = false; IsProstheticSkill = false; IsDashAttack = false; _queuedAttack = false;
             AttackEnded?.Invoke();
             if (next && CanAct()) StartAttack(nextStep, false);
         }
@@ -129,10 +139,21 @@ namespace Whisper.Player
             return true;
         }
 
+        public bool TryProstheticSkill()
+        {
+            if (_prosthetics == null || !_prosthetics.HasRend || !CanAct() || _controller.IsDashing ||
+                IsAttacking || ProstheticCooldownRemaining > 0) return false;
+            _prostheticMove = _prosthetics.CreateRendMove(Profile);
+            _prostheticReadyAt = Time.time + ProstheticCombatRuntime.RendCooldown;
+            ReleasedCharge = 0; _chargedMove = null;
+            StartAttack(2, true, prostheticSkill: true);
+            return true;
+        }
+
         public bool BeginSkillCharge()
         {
             if (!CanAct() || _controller.IsDashing || IsAttacking || SkillCooldownRemaining > 0) return false;
-            IsAttacking = true; IsSkill = true; IsCharging = true; ComboIndex = 2;
+            IsAttacking = true; IsSkill = true; IsProstheticSkill = false; IsCharging = true; ComboIndex = 2;
             _startedFrame = Time.frameCount;
             _chargedMove = null; _chargeElapsed = 0; ReleasedCharge = 0;
             _queuedAttack = false; _elapsed = 0; _hitTargets.Clear();
@@ -167,9 +188,9 @@ namespace Whisper.Player
             StartAttack(2, true, keepDirection);
         }
 
-        private void StartAttack(int step, bool skill, bool keepDirection = false, bool dashAttack = false)
+        private void StartAttack(int step, bool skill, bool keepDirection = false, bool dashAttack = false, bool prostheticSkill = false)
         {
-            ComboIndex = step; IsSkill = skill; IsDashAttack = dashAttack; IsAttacking = true;
+            ComboIndex = step; IsSkill = skill; IsProstheticSkill = prostheticSkill; IsDashAttack = dashAttack; IsAttacking = true;
             _startedFrame = Time.frameCount;
             _elapsed = 0; _lungeUsed = 0; _activeOpened = false; _queuedAttack = false; _impactConfirmed = false; _hitTargets.Clear();
             if (!skill) { ReleasedCharge = 0; _chargedMove = null; }
@@ -189,20 +210,25 @@ namespace Whisper.Player
 
         private void ResolveHits(CombatMove move)
         {
-            LastAttackCenter = (Vector2)transform.position + AttackDirection * move.reach;
+            // A level-three finisher keeps the existing swing timing and animation, but covers a full circle.
+            // Its outer reach matches the old forward strike rather than quietly shortening the upgrade.
+            var whirl = IsWhirlFinisher;
+            LastAttackCenter = (Vector2)transform.position + (whirl ? Vector2.zero : AttackDirection * move.reach);
+            var radius = whirl ? move.reach + move.radius : move.radius;
             var filter = new ContactFilter2D { useLayerMask = true, layerMask = enemyLayers, useTriggers = false };
-            Physics2D.OverlapCircle(LastAttackCenter, move.radius, filter, _overlaps);
+            Physics2D.OverlapCircle(LastAttackCenter, radius, filter, _overlaps);
             foreach (var collider in _overlaps)
             {
                 var target = collider.GetComponentInParent<Health>();
                 if (target == null || target == _health || target.IsDead || _hitTargets.Contains(target)) continue;
                 var position = (Vector2)target.transform.position;
                 var offset = position - (Vector2)transform.position;
-                if (move.shape == MeleeShape.Arc && offset.sqrMagnitude > .04f &&
+                if (!whirl && move.shape == MeleeShape.Arc && offset.sqrMagnitude > .04f &&
                     Vector2.Angle(AttackDirection, offset) > move.arcDegrees * .5f) continue;
                 if (BlockedByWall(position)) continue;
                 var blessed = _blessings!=null ? _blessings.ResolveHit(target,move.damage,IsSkill) : default;
                 var damage = _blessings!=null ? blessed.Damage : move.damage;
+                if (!IsSkill && _prosthetics != null) damage *= _prosthetics.NormalDamageMultiplier;
                 if (!target.TryApplyDamage(damage,_health,DamageKind.Direct)) continue;
                 _hitTargets.Add(target);
                 _blessings?.ConfirmHit(target,position,blessed);
@@ -240,14 +266,14 @@ namespace Whisper.Player
             if (!IsAttacking || IsCharging || !_activeOpened || _controller.IsDashing) return Vector2.zero;
             var move = CurrentMove;
             if (_elapsed > move.windup + move.active) return Vector2.zero;
-            var distance = Mathf.Min(Mathf.Max(0, move.lungeDistance - _lungeUsed), move.lungeDistance * deltaTime / Mathf.Max(.01f, move.active));
+            var distance = Mathf.Min(Mathf.Max(0, move.lungeDistance - _lungeUsed), move.lungeDistance * deltaTime * AttackSpeedMultiplier / Mathf.Max(.01f, move.active));
             _lungeUsed += distance;
             return AttackDirection * distance;
         }
         public void CancelAttack()
         {
             bool wasActive = IsAttacking;
-            IsAttacking = false; IsSkill = false; IsCharging = false; IsDashAttack = false; _chargeElapsed = 0; ReleasedCharge = 0;
+            IsAttacking = false; IsSkill = false; IsProstheticSkill = false; IsCharging = false; IsDashAttack = false; _chargeElapsed = 0; ReleasedCharge = 0;
             _chargedMove = null; _queuedAttack = false; _lastStep = -1; _finishedAt = -100;
             _pauseUntil = 0;
             if (_controller != null) _controller.ClearImpactPause();
@@ -262,12 +288,14 @@ namespace Whisper.Player
         {
             CancelAttack();
             _skillReadyAt = 0;
+            _prostheticReadyAt = 0;
         }
         private void OnDrawGizmosSelected()
         {
             if (!Application.isPlaying || !IsAttacking) return;
             Gizmos.color = new Color(.95f,.78f,.48f,.7f);
-            Gizmos.DrawWireSphere((Vector2)transform.position + AttackDirection * CurrentMove.reach, CurrentMove.radius);
+            Gizmos.DrawWireSphere((Vector2)transform.position + (IsWhirlFinisher ? Vector2.zero : AttackDirection * CurrentMove.reach),
+                IsWhirlFinisher ? CurrentMove.reach + CurrentMove.radius : CurrentMove.radius);
         }
     }
 }

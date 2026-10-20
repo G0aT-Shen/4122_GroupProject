@@ -1,0 +1,62 @@
+{
+  "input_path": "E:\\4122Game\\4122_GroupProject\\docs\\evidence\\current\\harbor-voice-trial-2026-10-20\\qwen-v2\\maw-qwen-c-dry.wav",
+  "output_path": "E:\\4122Game\\4122_GroupProject\\docs\\evidence\\current\\harbor-voice-trial-2026-10-20\\qwen-v2\\maw-qwen-c-space.wav",
+  "input": {
+    "frames": 74880,
+    "duration_seconds": 3.12,
+    "sample_rate": 24000,
+    "channels": 1,
+    "peak_linear": 0.494140625,
+    "peak_dbfs": -6.122988796000257,
+    "whole_file_rms_dbfs": -21.982342966472803,
+    "samples_at_or_above_full_scale": 0,
+    "all_samples_finite": true
+  },
+  "output": {
+    "frames": 100799,
+    "duration_seconds": 4.199958,
+    "sample_rate": 24000,
+    "channels": 1,
+    "peak_linear": 0.46991610527038574,
+    "peak_dbfs": -6.559593405980721,
+    "whole_file_rms_dbfs": -23.27138365831231,
+    "samples_at_or_above_full_scale": 0,
+    "all_samples_finite": true
+  },
+  "parameters": {
+    "wet_share": 0.15,
+    "nominal_rt60_seconds": 1.0,
+    "ir_length_seconds": 1.08,
+    "early_reflections_ms": [
+      24,
+      37,
+      53,
+      71
+    ],
+    "diffuse_onset_ms": 50,
+    "room_band_hz": [
+      180,
+      3200.0
+    ],
+    "seed": 4122,
+    "output_subtype": "PCM_24",
+    "pitch_shift_semitones": 0,
+    "dry_equalization": false,
+    "peak_ceiling_dbfs": -1.0,
+    "room_active_rms_gain_db": 3.8291461467021453,
+    "final_gain_db": 1.1874016450095901,
+    "peak_headroom_reduced_rms_match": false
+  },
+  "level_comparison": {
+    "method": "RMS on the same input-selected active 20 ms blocks; not LUFS",
+    "input_active_rms_dbfs": -21.38652452833996,
+    "output_active_rms_dbfs": -21.38652453991009,
+    "active_rms_difference_db": -1.1570131135620382e-08
+  },
+  "verification": {
+    "technical_only": true,
+    "listened_to": false,
+    "requires_listening": "Assess diction, acting, room amount and deity character; metrics cannot establish these.",
+    "nominal_decay_note": "RT60 describes the designed diffuse envelope, not a measured room decay of the speech file."
+  }
+}

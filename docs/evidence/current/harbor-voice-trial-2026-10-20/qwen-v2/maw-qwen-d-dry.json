@@ -1,0 +1,28 @@
+{
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+  "model_directory": "E:\\4122Game\\tmp\\qwen-voice-trial\\models\\Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+  "package_versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "model_load_seconds": 4.485,
+  "text": "献出理智，换取力量。",
+  "language": "Chinese",
+  "review_status": "Technical checks only; human listening approval is pending.",
+  "label": "兽喉深渊·强兽性",
+  "seed": 412221,
+  "instruct": "A sentient abyssal beast god speaking clear Mandarin Chinese. An immense, inhuman masculine bass with pronounced harsh rasp, coarse cracked vocal texture and a powerful resonant bestial throat growl woven continuously through the spoken words. A huge hungry predator with intelligence and ancient authority, speaking from the depths of a bottomless cavern. Heavy chest and throat vibration, dark guttural resonance, rough breath and restrained menace, more creature than an elderly human man. Speak rather than shout. Deliberately offer the first clause as the price, pause, then speak the reward with a stronger growling undertone. Keep every Mandarin syllable and consonant intelligible, with organic phrasing. One centered dry voice, no music, no added animal sound effects, no electronic distortion, no extra words, no announcer delivery.",
+  "output": "E:\\4122Game\\4122_GroupProject\\docs\\evidence\\current\\harbor-voice-trial-2026-10-20\\qwen-v2\\maw-qwen-d-dry.wav",
+  "sample_rate": 24000,
+  "duration_seconds": 4.08,
+  "generation_seconds": 8.0,
+  "raw_peak_dbfs": -6.123,
+  "raw_rms_dbfs": -26.092,
+  "output_gain_db": 0.0,
+  "max_new_tokens": 180,
+  "peak_cuda_allocated_mib": 4078.9
+}

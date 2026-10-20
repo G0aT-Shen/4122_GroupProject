@@ -1,0 +1,396 @@
+{
+  "id": "rest_01_lamplit_basin",
+  "name": "灯守休整池",
+  "type": "rest",
+  "logicalSize": [
+    20,
+    14
+  ],
+  "canvasPx": [
+    640,
+    448
+  ],
+  "originPx": [
+    320,
+    0
+  ],
+  "artScale": 1.0,
+  "visualPixelsPerLogicalPixel": 3,
+  "visualOccluderCoordinateSpace": "logicalPixels",
+  "visualOccluders": [
+    {
+      "name": "north_column",
+      "rectPx": [
+        293,
+        66,
+        53,
+        88
+      ],
+      "footYPx": 146,
+      "layer": "all"
+    },
+    {
+      "name": "west_column",
+      "rectPx": [
+        152,
+        156,
+        54,
+        88
+      ],
+      "footYPx": 235,
+      "layer": "all"
+    },
+    {
+      "name": "east_column",
+      "rectPx": [
+        450,
+        150,
+        52,
+        94
+      ],
+      "footYPx": 235,
+      "layer": "all"
+    },
+    {
+      "name": "south_column",
+      "rectPx": [
+        291,
+        240,
+        57,
+        97
+      ],
+      "footYPx": 327,
+      "layer": "all"
+    },
+    {
+      "name": "stone_basin",
+      "rectPx": [
+        249,
+        170,
+        105,
+        66
+      ],
+      "footYPx": 226,
+      "layer": "all"
+    },
+    {
+      "name": "lamp_table",
+      "rectPx": [
+        319,
+        175,
+        72,
+        75
+      ],
+      "footYPx": 241,
+      "layer": "all"
+    },
+    {
+      "name": "back_left_supplies",
+      "rectPx": [
+        138,
+        107,
+        94,
+        66
+      ],
+      "footYPx": 162,
+      "layer": "all"
+    },
+    {
+      "name": "back_right_supplies",
+      "rectPx": [
+        354,
+        64,
+        71,
+        89
+      ],
+      "footYPx": 146,
+      "layer": "all"
+    }
+  ],
+  "walkablePolygonPx": [
+    {
+      "x": 320,
+      "y": 92
+    },
+    {
+      "x": 603,
+      "y": 233
+    },
+    {
+      "x": 338,
+      "y": 378
+    },
+    {
+      "x": 204,
+      "y": 296
+    },
+    {
+      "x": 185,
+      "y": 307
+    },
+    {
+      "x": 136,
+      "y": 278
+    },
+    {
+      "x": 139,
+      "y": 266
+    },
+    {
+      "x": 34,
+      "y": 213
+    }
+  ],
+  "obstaclePolygonsPx": [
+    {
+      "name": "north_column",
+      "points": [
+        {
+          "x": 320,
+          "y": 127
+        },
+        {
+          "x": 344,
+          "y": 139
+        },
+        {
+          "x": 320,
+          "y": 151
+        },
+        {
+          "x": 296,
+          "y": 139
+        }
+      ]
+    },
+    {
+      "name": "west_column",
+      "points": [
+        {
+          "x": 177,
+          "y": 215
+        },
+        {
+          "x": 202,
+          "y": 228
+        },
+        {
+          "x": 177,
+          "y": 241
+        },
+        {
+          "x": 152,
+          "y": 228
+        }
+      ]
+    },
+    {
+      "name": "east_column",
+      "points": [
+        {
+          "x": 475,
+          "y": 215
+        },
+        {
+          "x": 499,
+          "y": 228
+        },
+        {
+          "x": 475,
+          "y": 241
+        },
+        {
+          "x": 451,
+          "y": 228
+        }
+      ]
+    },
+    {
+      "name": "south_column",
+      "points": [
+        {
+          "x": 318,
+          "y": 304
+        },
+        {
+          "x": 345,
+          "y": 319
+        },
+        {
+          "x": 318,
+          "y": 334
+        },
+        {
+          "x": 291,
+          "y": 319
+        }
+      ]
+    },
+    {
+      "name": "rest_basin_stone_rim",
+      "points": [
+        {
+          "x": 253,
+          "y": 194
+        },
+        {
+          "x": 302,
+          "y": 169
+        },
+        {
+          "x": 350,
+          "y": 190
+        },
+        {
+          "x": 350,
+          "y": 210
+        },
+        {
+          "x": 302,
+          "y": 235
+        },
+        {
+          "x": 254,
+          "y": 212
+        }
+      ]
+    },
+    {
+      "name": "rest_table_base",
+      "points": [
+        {
+          "x": 320,
+          "y": 233
+        },
+        {
+          "x": 359,
+          "y": 214
+        },
+        {
+          "x": 376,
+          "y": 220
+        },
+        {
+          "x": 377,
+          "y": 229
+        },
+        {
+          "x": 334,
+          "y": 248
+        },
+        {
+          "x": 320,
+          "y": 244
+        }
+      ]
+    },
+    {
+      "name": "back_left_supplies",
+      "points": [
+        {
+          "x": 145,
+          "y": 157
+        },
+        {
+          "x": 161,
+          "y": 148
+        },
+        {
+          "x": 213,
+          "y": 137
+        },
+        {
+          "x": 230,
+          "y": 146
+        },
+        {
+          "x": 213,
+          "y": 157
+        },
+        {
+          "x": 171,
+          "y": 170
+        }
+      ]
+    },
+    {
+      "name": "back_right_supplies",
+      "points": [
+        {
+          "x": 356,
+          "y": 128
+        },
+        {
+          "x": 368,
+          "y": 120
+        },
+        {
+          "x": 421,
+          "y": 141
+        },
+        {
+          "x": 421,
+          "y": 149
+        },
+        {
+          "x": 407,
+          "y": 153
+        }
+      ]
+    }
+  ],
+  "doors": [
+    {
+      "from": "entry",
+      "screenEdgePx": [
+        173,
+        282
+      ],
+      "triggerSizePx": [
+        28,
+        22
+      ]
+    },
+    {
+      "to": "next",
+      "screenEdgePx": [
+        460,
+        177
+      ],
+      "triggerSizePx": [
+        28,
+        22
+      ]
+    }
+  ],
+  "markers": {
+    "arrival": {
+      "screenFootPx": [
+        196,
+        260
+      ]
+    },
+    "player": {
+      "screenFootPx": [
+        196,
+        260
+      ]
+    },
+    "sanRestore": {
+      "screenFootPx": [
+        369,
+        259
+      ]
+    }
+  },
+  "layoutAuthoring": {
+    "author": "Shen Hanyang",
+    "date": "2026-10-20",
+    "coordinateSpace": "logical image pixels; visual pixels / 3; y down",
+    "navigation": "forward only; entry never returns to a visited node",
+    "playerClearanceRadiusPx": 8,
+    "requiredLocalRoutes": {},
+    "notes": "The central recovery basin is a solid stone rim; recovery interaction stands beside the lamp table. Left stair entry and back arch exit are separated.",
+    "reviewScope": "Authored art registration plus deterministic clearance/connectivity QA. Runtime playthrough is a separate check."
+  }
+}

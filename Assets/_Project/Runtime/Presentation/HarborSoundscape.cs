@@ -116,7 +116,9 @@ namespace Whisper.Presentation
 
         private void PlayWhisper(BlessingGod god)
         {
-            if (!isActiveAndEnabled || _campaign.PlayerHealth.IsDead || _campaign.Victory) return;
+            if (!isActiveAndEnabled || _campaign.InHome || _campaign.PlayerHealth.IsDead || _campaign.Victory ||
+                (_campaign.Narrative?.StoryOccupiesVoice ?? false)) return;
+            if (_campaign.Narrative != null && !_campaign.Narrative.Progress.IsGodKnown(god)) return;
             var index = (int)god;
             if (index < 0 || index >= _whispers.Length) return;
             var clip = _whispers[index];
@@ -127,7 +129,9 @@ namespace Whisper.Presentation
             _voice.panStereo = 0;
             _lastWhisper = index;
             _subtitleRemaining = clip != null ? Mathf.Max(3.5f, clip.length + .35f) : 4f;
-            Subtitle = WhisperText(god);
+            var text = WhisperText(god);
+            var separator = text.IndexOf('：');
+            Subtitle = separator >= 0 ? _campaign.DisplayGodName(god) + text.Substring(separator) : text;
             _whisperIn = Between(42f, 58f);
             ApplyVolumes();
             if (clip != null && PresentationSettings.VoiceVolume > 0) _voice.Play();
@@ -145,8 +149,9 @@ namespace Whisper.Presentation
         {
             if (_campaign == null || !_bound) return;
             var delta = Time.unscaledDeltaTime;
-            var ended = _campaign.PlayerHealth.IsDead || _campaign.Victory;
-            var menu = _campaign.PresentationMenuOpen || _campaign.DebugPanelOpen;
+            var ended = !_campaign.InHome && (_campaign.PlayerHealth.IsDead || _campaign.Victory);
+            var story = _campaign.Narrative?.StoryOccupiesVoice ?? false;
+            var menu = _campaign.PresentationMenuOpen || _campaign.DebugPanelOpen || (_campaign.Narrative?.Presenter?.MenuOpen ?? false);
             var choice = _campaign.BlessingChoiceOpen || _campaign.RoomChoiceOpen;
             var fighting = _campaign.ActiveEnemyCount > 0 && !_campaign.RoomCleared;
 
@@ -159,11 +164,11 @@ namespace Whisper.Presentation
                 _bellIn = Between(8f, 15f);
                 _creakIn = Between(4f, 9f);
             }
-            if (ended)
+            if (ended || story)
             {
                 if (_subtitleRemaining > 0 || _voice.isPlaying || _voicePaused) ClearVoice();
-                _bell.Stop();
-                _creak.Stop();
+                if (ended) { _bell.Stop(); _creak.Stop(); }
+                if (story) _whisperIn = Mathf.Max(8f, _whisperIn);
             }
             else
             {
@@ -180,7 +185,7 @@ namespace Whisper.Presentation
             var roomDb = _campaign.CurrentRoom == "entrance" ? -10f :
                 _campaign.CurrentRoom == "rest" ? -15f : _campaign.CurrentRoom == "boss" ? -20f : -13f;
             var targetDb = ended ? -42f : roomDb - (fighting ? 4f : 0f) - (menu || choice ? 7f : 0f);
-            if (_voice.isPlaying || _voicePaused) targetDb -= 6f;
+            if (_voice.isPlaying || _voicePaused || (story && !_campaign.InHome)) targetDb -= 6f;
             if (_impactDuck > 0) targetDb -= 5f;
             _ambienceDb = Mathf.MoveTowards(_ambienceDb, targetDb, delta * (targetDb < _ambienceDb ? 42f : 12f));
             ApplyVolumes();
@@ -190,7 +195,7 @@ namespace Whisper.Presentation
             if (ended || menu || choice || Time.timeScale <= 0) return;
             _bellIn -= delta;
             _creakIn -= delta;
-            _whisperIn -= delta;
+            if (!story) _whisperIn -= delta;
             if (_bellIn <= 0)
             {
                 _bellIn = Between(22f, 36f);
@@ -211,7 +216,7 @@ namespace Whisper.Presentation
                     _creak.Play();
                 }
             }
-            if (_whisperIn <= 0 && _campaign.PlayerSan.Current < 50 && !fighting &&
+            if (!story && _whisperIn <= 0 && _campaign.PlayerSan.Current < 50 && !fighting &&
                 _service != null && _service.HeldGods.Count > 0 && !_voice.isPlaying)
             {
                 var index = _random.Next(_service.HeldGods.Count);

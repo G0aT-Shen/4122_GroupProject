@@ -1,0 +1,98 @@
+{
+  "id": "rest_01_lamplit_basin",
+  "canvasPx": [
+    1920,
+    1344
+  ],
+  "pieces": [
+    {
+      "file": "object_00.png",
+      "name": "north_column",
+      "rect": [
+        879,
+        198,
+        1038,
+        436
+      ],
+      "footYPx": 438
+    },
+    {
+      "file": "object_01.png",
+      "name": "west_column",
+      "rect": [
+        456,
+        468,
+        600,
+        705
+      ],
+      "footYPx": 705
+    },
+    {
+      "file": "object_02.png",
+      "name": "east_column",
+      "rect": [
+        1350,
+        450,
+        1506,
+        711
+      ],
+      "footYPx": 705
+    },
+    {
+      "file": "object_03.png",
+      "name": "south_column",
+      "rect": [
+        877,
+        720,
+        1029,
+        979
+      ],
+      "footYPx": 981
+    },
+    {
+      "file": "object_04.png",
+      "name": "stone_basin",
+      "rect": [
+        754,
+        510,
+        1062,
+        708
+      ],
+      "footYPx": 678
+    },
+    {
+      "file": "object_05.png",
+      "name": "lamp_table",
+      "rect": [
+        957,
+        525,
+        1173,
+        720
+      ],
+      "footYPx": 723
+    },
+    {
+      "file": "object_06.png",
+      "name": "back_left_supplies",
+      "rect": [
+        414,
+        321,
+        696,
+        515
+      ],
+      "footYPx": 486
+    },
+    {
+      "file": "object_07.png",
+      "name": "back_right_supplies",
+      "rect": [
+        1062,
+        192,
+        1275,
+        436
+      ],
+      "footYPx": 438
+    }
+  ],
+  "exactOverlayReconstruction": true
+}

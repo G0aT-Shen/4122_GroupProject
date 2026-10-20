@@ -22,5 +22,6 @@
 | [ADR-0015](ADR-0015-blessing-reward-selection.md) | 入口/战后领奖、同神三选一、三神共存与持有加权 | 已采纳 |
 | [ADR-0016](ADR-0016-unified-gameplay-pixel-density.md) | 主角、敌人与地图统一为 PPU 48 | 已采纳；资源迁移待完成 |
 | [ADR-0017](ADR-0017-responsive-player-combat.md) | 主角连击、提前取消、双冲刺和反馈预算；敌人后置 | 已实施 |
+| [ADR-0018](ADR-0018-forward-only-rooms.md) | 删除房间回溯，所有导航只向前推进 | 已采纳 |
 
 已采纳 ADR 是实现和验收的当前依据。需要修改时，不直接覆盖原文，而是提交新的 ADR，说明替代关系、排期影响、负责人和验收变化，并由项目主理/制作人确认。

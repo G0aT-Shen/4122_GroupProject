@@ -1,0 +1,431 @@
+{
+  "id": "combat_02_chain_foundry",
+  "name": "锚链铸造场",
+  "type": "combat",
+  "logicalSize": [
+    20,
+    14
+  ],
+  "canvasPx": [
+    640,
+    448
+  ],
+  "originPx": [
+    320,
+    0
+  ],
+  "artScale": 1.0,
+  "visualPixelsPerLogicalPixel": 3,
+  "visualOccluderCoordinateSpace": "logicalPixels",
+  "visualOccluders": [
+    {
+      "name": "left_coal_cart",
+      "rectPx": [
+        42,
+        166,
+        70,
+        47
+      ],
+      "footYPx": 210,
+      "layer": "all"
+    },
+    {
+      "name": "left_barrel_crank",
+      "rectPx": [
+        117,
+        110,
+        57,
+        71
+      ],
+      "footYPx": 175,
+      "layer": "all"
+    },
+    {
+      "name": "right_coal_cart",
+      "rectPx": [
+        534,
+        187,
+        66,
+        54
+      ],
+      "footYPx": 235,
+      "layer": "all"
+    },
+    {
+      "name": "back_coal_cart",
+      "rectPx": [
+        359,
+        95,
+        44,
+        29
+      ],
+      "footYPx": 121,
+      "layer": "all"
+    },
+    {
+      "name": "left_furnace",
+      "rectPx": [
+        9,
+        45,
+        116,
+        151
+      ],
+      "footYPx": 183,
+      "layer": "all"
+    },
+    {
+      "name": "right_furnace",
+      "rectPx": [
+        509,
+        8,
+        124,
+        197
+      ],
+      "footYPx": 199,
+      "layer": "all"
+    },
+    {
+      "name": "back_crane",
+      "rectPx": [
+        247,
+        18,
+        136,
+        98
+      ],
+      "footYPx": 111,
+      "layer": "all"
+    }
+  ],
+  "walkablePolygonPx": [
+    {
+      "x": 320,
+      "y": 103
+    },
+    {
+      "x": 479,
+      "y": 128
+    },
+    {
+      "x": 601,
+      "y": 204
+    },
+    {
+      "x": 614,
+      "y": 231
+    },
+    {
+      "x": 431,
+      "y": 325
+    },
+    {
+      "x": 367,
+      "y": 307
+    },
+    {
+      "x": 367,
+      "y": 349
+    },
+    {
+      "x": 271,
+      "y": 349
+    },
+    {
+      "x": 271,
+      "y": 307
+    },
+    {
+      "x": 199,
+      "y": 325
+    },
+    {
+      "x": 36,
+      "y": 246
+    },
+    {
+      "x": 42,
+      "y": 206
+    },
+    {
+      "x": 137,
+      "y": 150
+    },
+    {
+      "x": 242,
+      "y": 108
+    }
+  ],
+  "obstaclePolygonsPx": [
+    {
+      "name": "left_furnace_floor_base",
+      "points": [
+        {
+          "x": 35,
+          "y": 167
+        },
+        {
+          "x": 90,
+          "y": 156
+        },
+        {
+          "x": 125,
+          "y": 165
+        },
+        {
+          "x": 124,
+          "y": 180
+        },
+        {
+          "x": 81,
+          "y": 194
+        },
+        {
+          "x": 35,
+          "y": 181
+        }
+      ]
+    },
+    {
+      "name": "left_coal_cart",
+      "points": [
+        {
+          "x": 75,
+          "y": 187
+        },
+        {
+          "x": 104,
+          "y": 200
+        },
+        {
+          "x": 75,
+          "y": 213
+        },
+        {
+          "x": 46,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "name": "left_barrel_and_crank",
+      "points": [
+        {
+          "x": 122,
+          "y": 164
+        },
+        {
+          "x": 135,
+          "y": 153
+        },
+        {
+          "x": 159,
+          "y": 161
+        },
+        {
+          "x": 171,
+          "y": 171
+        },
+        {
+          "x": 161,
+          "y": 178
+        },
+        {
+          "x": 133,
+          "y": 179
+        }
+      ]
+    },
+    {
+      "name": "right_furnace_floor_base",
+      "points": [
+        {
+          "x": 521,
+          "y": 165
+        },
+        {
+          "x": 558,
+          "y": 155
+        },
+        {
+          "x": 616,
+          "y": 177
+        },
+        {
+          "x": 616,
+          "y": 194
+        },
+        {
+          "x": 581,
+          "y": 204
+        },
+        {
+          "x": 544,
+          "y": 190
+        }
+      ]
+    },
+    {
+      "name": "right_coal_cart",
+      "points": [
+        {
+          "x": 566,
+          "y": 213
+        },
+        {
+          "x": 597,
+          "y": 226
+        },
+        {
+          "x": 566,
+          "y": 239
+        },
+        {
+          "x": 535,
+          "y": 226
+        }
+      ]
+    },
+    {
+      "name": "back_coal_cart",
+      "points": [
+        {
+          "x": 380,
+          "y": 106
+        },
+        {
+          "x": 401,
+          "y": 115
+        },
+        {
+          "x": 380,
+          "y": 124
+        },
+        {
+          "x": 359,
+          "y": 115
+        }
+      ]
+    },
+    {
+      "name": "crane_left_pier",
+      "points": [
+        {
+          "x": 259,
+          "y": 100
+        },
+        {
+          "x": 272,
+          "y": 107
+        },
+        {
+          "x": 259,
+          "y": 114
+        },
+        {
+          "x": 246,
+          "y": 107
+        }
+      ]
+    },
+    {
+      "name": "crane_right_pier",
+      "points": [
+        {
+          "x": 351,
+          "y": 102
+        },
+        {
+          "x": 363,
+          "y": 108
+        },
+        {
+          "x": 351,
+          "y": 114
+        },
+        {
+          "x": 339,
+          "y": 108
+        }
+      ]
+    }
+  ],
+  "doors": [
+    {
+      "from": "entry",
+      "screenEdgePx": [
+        319,
+        334
+      ],
+      "triggerSizePx": [
+        28,
+        22
+      ]
+    },
+    {
+      "to": "next",
+      "screenEdgePx": [
+        479,
+        138
+      ],
+      "triggerSizePx": [
+        28,
+        22
+      ]
+    }
+  ],
+  "markers": {
+    "arrival": {
+      "screenFootPx": [
+        319,
+        304
+      ]
+    },
+    "player": {
+      "screenFootPx": [
+        319,
+        304
+      ]
+    },
+    "reward": {
+      "screenFootPx": [
+        320,
+        207
+      ]
+    },
+    "enemies": [
+      {
+        "screenFootPx": [
+          239,
+          183
+        ]
+      },
+      {
+        "screenFootPx": [
+          403,
+          180
+        ]
+      },
+      {
+        "screenFootPx": [
+          256,
+          274
+        ]
+      },
+      {
+        "screenFootPx": [
+          389,
+          272
+        ]
+      }
+    ]
+  },
+  "layoutAuthoring": {
+    "author": "Shen Hanyang",
+    "date": "2026-10-20",
+    "coordinateSpace": "logical image pixels; visual pixels / 3; y down",
+    "navigation": "forward only; entry never returns to a visited node",
+    "playerClearanceRadiusPx": 8,
+    "requiredLocalRoutes": {},
+    "notes": "Broad radial arena. Flush turntable and chain grates remain walkable; only furnaces, coal carts and crane pier feet block. Exit trigger is just inside the arch threshold so the full player body can reach its centre.",
+    "reviewScope": "Authored art registration plus deterministic clearance/connectivity QA. Runtime playthrough is a separate check."
+  }
+}

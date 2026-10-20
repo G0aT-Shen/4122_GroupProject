@@ -1,0 +1,332 @@
+{
+  "id": "treasure_01_sealed_reliquary",
+  "name": "封缄圣遗库",
+  "type": "treasure",
+  "logicalSize": [
+    17,
+    12
+  ],
+  "canvasPx": [
+    544,
+    400
+  ],
+  "originPx": [
+    272,
+    0
+  ],
+  "artScale": 1.0,
+  "visualPixelsPerLogicalPixel": 3,
+  "visualOccluderCoordinateSpace": "logicalPixels",
+  "visualOccluders": [
+    {
+      "name": "north_column",
+      "rectPx": [
+        249,
+        61,
+        55,
+        95
+      ],
+      "footYPx": 147,
+      "layer": "all"
+    },
+    {
+      "name": "west_column",
+      "rectPx": [
+        156,
+        104,
+        56,
+        104
+      ],
+      "footYPx": 201,
+      "layer": "all"
+    },
+    {
+      "name": "east_column",
+      "rectPx": [
+        369,
+        141,
+        59,
+        103
+      ],
+      "footYPx": 235,
+      "layer": "all"
+    },
+    {
+      "name": "reliquary",
+      "rectPx": [
+        225,
+        149,
+        126,
+        93
+      ],
+      "footYPx": 234,
+      "layer": "all"
+    },
+    {
+      "name": "left_wall_cargo",
+      "rectPx": [
+        74,
+        121,
+        84,
+        71
+      ],
+      "footYPx": 182,
+      "layer": "all"
+    },
+    {
+      "name": "right_wall_supplies",
+      "rectPx": [
+        435,
+        162,
+        65,
+        64
+      ],
+      "footYPx": 221,
+      "layer": "all"
+    }
+  ],
+  "walkablePolygonPx": [
+    {
+      "x": 276,
+      "y": 113
+    },
+    {
+      "x": 519,
+      "y": 220
+    },
+    {
+      "x": 319,
+      "y": 307
+    },
+    {
+      "x": 188,
+      "y": 254
+    },
+    {
+      "x": 166,
+      "y": 277
+    },
+    {
+      "x": 145,
+      "y": 291
+    },
+    {
+      "x": 104,
+      "y": 276
+    },
+    {
+      "x": 119,
+      "y": 255
+    },
+    {
+      "x": 137,
+      "y": 234
+    },
+    {
+      "x": 36,
+      "y": 191
+    }
+  ],
+  "obstaclePolygonsPx": [
+    {
+      "name": "north_column",
+      "points": [
+        {
+          "x": 277,
+          "y": 126
+        },
+        {
+          "x": 303,
+          "y": 139
+        },
+        {
+          "x": 277,
+          "y": 152
+        },
+        {
+          "x": 251,
+          "y": 139
+        }
+      ]
+    },
+    {
+      "name": "west_column",
+      "points": [
+        {
+          "x": 183,
+          "y": 181
+        },
+        {
+          "x": 211,
+          "y": 195
+        },
+        {
+          "x": 183,
+          "y": 209
+        },
+        {
+          "x": 155,
+          "y": 195
+        }
+      ]
+    },
+    {
+      "name": "east_column",
+      "points": [
+        {
+          "x": 397,
+          "y": 215
+        },
+        {
+          "x": 426,
+          "y": 229
+        },
+        {
+          "x": 397,
+          "y": 243
+        },
+        {
+          "x": 368,
+          "y": 229
+        }
+      ]
+    },
+    {
+      "name": "reliquary_plinth",
+      "points": [
+        {
+          "x": 229,
+          "y": 192
+        },
+        {
+          "x": 283,
+          "y": 169
+        },
+        {
+          "x": 347,
+          "y": 200
+        },
+        {
+          "x": 347,
+          "y": 217
+        },
+        {
+          "x": 300,
+          "y": 240
+        },
+        {
+          "x": 229,
+          "y": 211
+        }
+      ]
+    },
+    {
+      "name": "left_wall_cargo",
+      "points": [
+        {
+          "x": 76,
+          "y": 175
+        },
+        {
+          "x": 95,
+          "y": 164
+        },
+        {
+          "x": 151,
+          "y": 156
+        },
+        {
+          "x": 160,
+          "y": 168
+        },
+        {
+          "x": 139,
+          "y": 181
+        },
+        {
+          "x": 97,
+          "y": 190
+        }
+      ]
+    },
+    {
+      "name": "right_wall_supplies",
+      "points": [
+        {
+          "x": 439,
+          "y": 208
+        },
+        {
+          "x": 450,
+          "y": 198
+        },
+        {
+          "x": 490,
+          "y": 209
+        },
+        {
+          "x": 495,
+          "y": 219
+        },
+        {
+          "x": 482,
+          "y": 225
+        },
+        {
+          "x": 452,
+          "y": 220
+        }
+      ]
+    }
+  ],
+  "doors": [
+    {
+      "from": "entry",
+      "screenEdgePx": [
+        148,
+        265
+      ],
+      "triggerSizePx": [
+        28,
+        22
+      ],
+      "to": "next"
+    }
+  ],
+  "markers": {
+    "arrival": {
+      "screenFootPx": [
+        175,
+        233
+      ]
+    },
+    "player": {
+      "screenFootPx": [
+        175,
+        233
+      ]
+    },
+    "chest": {
+      "screenFootPx": [
+        284,
+        256
+      ]
+    },
+    "reward": {
+      "screenFootPx": [
+        284,
+        256
+      ]
+    }
+  },
+  "layoutAuthoring": {
+    "author": "Shen Hanyang",
+    "date": "2026-10-20",
+    "coordinateSpace": "logical image pixels; visual pixels / 3; y down",
+    "navigation": "forward only; entry never returns to a visited node",
+    "playerClearanceRadiusPx": 8,
+    "requiredLocalRoutes": {},
+    "notes": "Single stair opening is both entry and forward exit after the chest. Chest interaction is in front of the solid reliquary plinth; it cannot return to an earlier graph node.",
+    "reviewScope": "Authored art registration plus deterministic clearance/connectivity QA. Runtime playthrough is a separate check."
+  }
+}

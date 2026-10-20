@@ -1,0 +1,552 @@
+{
+    "authorRecord": "Shen Hanyang",
+    "pipeline": "UnityEngine.Rendering.Universal.UniversalRenderPipelineAsset",
+    "roomCount": 11,
+    "textureCount": 66,
+    "allImportsValid": true,
+    "runtimeIntegrated": false,
+    "gameplayVerified": false,
+    "imports": [
+        {
+            "path": "Assets/_Project/Art/Environment/RoomExpansion48/combat_01_drydock/ground.png",
+            "sha256": "9fb2aacfbcb20dc162e2c7b2123f4ef0819ecb250d612e2272b076572dbbb7a8",
+            "width": 1920,
+            "height": 1344,
+            "ppu": 48.0,
+            "correctSettings": true
+        },
+        {
+            "path": "Assets/_Project/Art/Environment/RoomExpansion48/combat_01_drydock/architecture.png",
+            "sha256": "3f05ae0009f15dc5b8c7d3477de971d69ff5be955c6dc578f6f0f62cb54aab68",
+            "width": 1920,
+            "height": 1344,
+            "ppu": 48.0,
+            "correctSettings": true
+        },
+        {
+            "path": "Assets/_Project/Art/Environment/RoomExpansion48/combat_01_drydock/props.png",
+            "sha256": "1c202f6d1b9e34beaaa80cb88fc49338944c23e973f177add34c3dc6a02ff61d",
+            "width": 1920,
+            "height": 1344,
+            "ppu": 48.0,
+            "correctSettings": true
+        },
+        {
+            "path": "Assets/_Project/Art/Environment/RoomExpansion48/combat_01_drydock/foreground.png",
+            "sha256": "4011d7b68f4ec3674fa39a4ef642cff839afdeaeae4f3302ef69296053b61391",
+            "width": 1920,
+            "height": 1344,
+            "ppu": 48.0,
+            "correctSettings": true
+        },
+        {
+            "path": "Assets/_Project/Art/Environment/RoomExpansion48/combat_01_drydock/composite.png",
+            "sha256": "a607fe622fa09f49d77f296472364e09b97a4adaf7d0575e4003662512a2e970",
+            "width": 1920,
+            "height": 1344,
+            "ppu": 48.0,
+            "correctSettings": true
+        },
+        {
+            "path": "Assets/_Project/Art/Environment/RoomExpansion48/combat_01_drydock/plate_reference.png",
+            "sha256": "9d87a57f79a5b0437500d5eab801146fe1e92f2b6ef7029065b136b084e0744b",
+            "width": 1920,
+            "height": 1344,
+            "ppu": 48.0,
+            "correctSettings": true
+        },
+        {
+            "path": "Assets/_Project/Art/Environment/RoomExpansion48/combat_02_chain_foundry/ground.png",
+            "sha256": "a77dfcb9879c7aacffc154fb4539d12c5c50c264b8b9e257f6a918d7d444371d",
+            "width": 1920,
+            "height": 1344,
+            "ppu": 48.0,
+            "correctSettings": true
+        },
+        {
+            "path": "Assets/_Project/Art/Environment/RoomExpansion48/combat_02_chain_foundry/architecture.png",
+            "sha256": "90c86cce145b087185719cd3c3573a998b9aed46e34cdb07555d3c470881aacc",
+            "width": 1920,
+            "height": 1344,
+            "ppu": 48.0,
+            "correctSettings": true
+        },
+        {
+            "path": "Assets/_Project/Art/Environment/RoomExpansion48/combat_02_chain_foundry/props.png",
+            "sha256": "80744f69431957e9cd9db89a4f435d7a2d3368d0af0ce2a989dbd427cfe99338",
+            "width": 1920,
+            "height": 1344,
+            "ppu": 48.0,
+            "correctSettings": true
+        },
+        {
+            "path": "Assets/_Project/Art/Environment/RoomExpansion48/combat_02_chain_foundry/foreground.png",
+            "sha256": "26b91621a417ad8f8fee31089b35459ef264dacc534a028f59d1775873506bc6",
+            "width": 1920,
+            "height": 1344,
+            "ppu": 48.0,
+            "correctSettings": true
+        },
+        {
+            "path": "Assets/_Project/Art/Environment/RoomExpansion48/combat_02_chain_foundry/composite.png",
+            "sha256": "1bf0d78e4b9e95313f78b80a1456e1bbaff4416e6bd0a3256a895dffefdd9ec2",
+            "width": 1920,
+            "height": 1344,
+            "ppu": 48.0,
+            "correctSettings": true
+        },
+        {
+            "path": "Assets/_Project/Art/Environment/RoomExpansion48/combat_02_chain_foundry/plate_reference.png",
+            "sha256": "e3159736b49232f57f3143ed449b8e6ec9bd870e53eed90ea4571f294f43cd73",
+            "width": 1920,
+            "height": 1344,
+            "ppu": 48.0,
+            "correctSettings": true
+        },
+        {
+            "path": "Assets/_Project/Art/Environment/RoomExpansion48/combat_03_quarantine_market/ground.png",
+            "sha256": "8f1fefe4f58a9763f0aed3d4f27ecb1df58859efe56471d005afc7939956d2c4",
+            "width": 1920,
+            "height": 1344,
+            "ppu": 48.0,
+            "correctSettings": true
+        },
+        {
+            "path": "Assets/_Project/Art/Environment/RoomExpansion48/combat_03_quarantine_market/architecture.png",
+            "sha256": "fb0c0fd344cc3ddcfd55f55ed11052d66640429ebf562cb66247b7012cb8aa2f",
+            "width": 1920,
+            "height": 1344,
+            "ppu": 48.0,
+            "correctSettings": true
+        },
+        {
+            "path": "Assets/_Project/Art/Environment/RoomExpansion48/combat_03_quarantine_market/props.png",
+            "sha256": "4c8cce1e3d450553d05611b9695e0b6819d37a8eb034c7649035844c61702a22",
+            "width": 1920,
+            "height": 1344,
+            "ppu": 48.0,
+            "correctSettings": true
+        },
+        {
+            "path": "Assets/_Project/Art/Environment/RoomExpansion48/combat_03_quarantine_market/foreground.png",
+            "sha256": "ea96e7ee316b7699e8a19142826bd63a03329eb67792d29cb0fed7761019f212",
+            "width": 1920,
+            "height": 1344,
+            "ppu": 48.0,
+            "correctSettings": true
+        },
+        {
+            "path": "Assets/_Project/Art/Environment/RoomExpansion48/combat_03_quarantine_market/composite.png",
+            "sha256": "4730ead29e720d28828106a7eb41a65ed90fddfcfe319d196edba65d0357e945",
+            "width": 1920,
+            "height": 1344,
+            "ppu": 48.0,
+            "correctSettings": true
+        },
+        {
+            "path": "Assets/_Project/Art/Environment/RoomExpansion48/combat_03_quarantine_market/plate_reference.png",
+            "sha256": "f79ee162c639a53246506fb3986b0f91f3cf76b039a180e7d9a21e89e52bce90",
+            "width": 1920,
+            "height": 1344,
+            "ppu": 48.0,
+            "correctSettings": true
+        },
+        {
+            "path": "Assets/_Project/Art/Environment/RoomExpansion48/combat_04_tide_archive/ground.png",
+            "sha256": "1469c309791831786683d2762a40cf680191a84ec914b12ee21d5efe27bfe174",
+            "width": 1920,
+            "height": 1344,
+            "ppu": 48.0,
+            "correctSettings": true
+        },
+        {
+            "path": "Assets/_Project/Art/Environment/RoomExpansion48/combat_04_tide_archive/architecture.png",
+            "sha256": "1217bc0496ffdd8690cf8a9c2a6a33dd09a5d0600d102c09ca7c90b8fc495fb0",
+            "width": 1920,
+            "height": 1344,
+            "ppu": 48.0,
+            "correctSettings": true
+        },
+        {
+            "path": "Assets/_Project/Art/Environment/RoomExpansion48/combat_04_tide_archive/props.png",
+            "sha256": "2e1a9e59f1e86f47fedb0c6e8de1f266d888990b697571b236cddd08fdcad59e",
+            "width": 1920,
+            "height": 1344,
+            "ppu": 48.0,
+            "correctSettings": true
+        },
+        {
+            "path": "Assets/_Project/Art/Environment/RoomExpansion48/combat_04_tide_archive/foreground.png",
+            "sha256": "6a5a2ae98f017840446f24453c601782799da94adc0c540cbeb69d75b8b75f9d",
+            "width": 1920,
+            "height": 1344,
+            "ppu": 48.0,
+            "correctSettings": true
+        },
+        {
+            "path": "Assets/_Project/Art/Environment/RoomExpansion48/combat_04_tide_archive/composite.png",
+            "sha256": "3c642fe95053be7f873770bf1bd73325cb3053dc58c2126bee756a70208fa76d",
+            "width": 1920,
+            "height": 1344,
+            "ppu": 48.0,
+            "correctSettings": true
+        },
+        {
+            "path": "Assets/_Project/Art/Environment/RoomExpansion48/combat_04_tide_archive/plate_reference.png",
+            "sha256": "7917ec2c959a6ebe95a4ea8667573417f74e54df9637c1ed78868314158b2d4a",
+            "width": 1920,
+            "height": 1344,
+            "ppu": 48.0,
+            "correctSettings": true
+        },
+        {
+            "path": "Assets/_Project/Art/Environment/RoomExpansion48/combat_05_broken_observatory/ground.png",
+            "sha256": "ead93f8f940ca4c27bd76da6fc58237db329d7729cf6bfe83916da3b119b8ae7",
+            "width": 1920,
+            "height": 1344,
+            "ppu": 48.0,
+            "correctSettings": true
+        },
+        {
+            "path": "Assets/_Project/Art/Environment/RoomExpansion48/combat_05_broken_observatory/architecture.png",
+            "sha256": "549a5f6617505b9737cd7a8e90bd19cc5c0c03985a92d485597d5666a286c5e7",
+            "width": 1920,
+            "height": 1344,
+            "ppu": 48.0,
+            "correctSettings": true
+        },
+        {
+            "path": "Assets/_Project/Art/Environment/RoomExpansion48/combat_05_broken_observatory/props.png",
+            "sha256": "04e11edf7895e6f9a056e61416563eabd0f5f27b4051a074dd474579e365d4f5",
+            "width": 1920,
+            "height": 1344,
+            "ppu": 48.0,
+            "correctSettings": true
+        },
+        {
+            "path": "Assets/_Project/Art/Environment/RoomExpansion48/combat_05_broken_observatory/foreground.png",
+            "sha256": "3a83946b173652674631ce08765c385b79f774977852c186619f00c5052caafd",
+            "width": 1920,
+            "height": 1344,
+            "ppu": 48.0,
+            "correctSettings": true
+        },
+        {
+            "path": "Assets/_Project/Art/Environment/RoomExpansion48/combat_05_broken_observatory/composite.png",
+            "sha256": "8592e1095e361f1a14e76999990bfeaa90b1ffda3291ee6d6292ed063967fb02",
+            "width": 1920,
+            "height": 1344,
+            "ppu": 48.0,
+            "correctSettings": true
+        },
+        {
+            "path": "Assets/_Project/Art/Environment/RoomExpansion48/combat_05_broken_observatory/plate_reference.png",
+            "sha256": "950119646c0e690349255abfcd6b717c2f8362d7ab18f9a25ba9c84a9c3c25a5",
+            "width": 1920,
+            "height": 1344,
+            "ppu": 48.0,
+            "correctSettings": true
+        },
+        {
+            "path": "Assets/_Project/Art/Environment/RoomExpansion48/blessing_01_sealed_sanctuary/ground.png",
+            "sha256": "94b2833eb3ce8fbeceae57967cde598a74b926367302282bc4c0f5a53eeffd04",
+            "width": 1920,
+            "height": 1344,
+            "ppu": 48.0,
+            "correctSettings": true
+        },
+        {
+            "path": "Assets/_Project/Art/Environment/RoomExpansion48/blessing_01_sealed_sanctuary/architecture.png",
+            "sha256": "4ba23050231e2306ee38b618c86f92850729c32387684f03fe60fcbf82c61db4",
+            "width": 1920,
+            "height": 1344,
+            "ppu": 48.0,
+            "correctSettings": true
+        },
+        {
+            "path": "Assets/_Project/Art/Environment/RoomExpansion48/blessing_01_sealed_sanctuary/props.png",
+            "sha256": "382724637ed52167a883d8d4ebb83f3cd76c7c0ba5bc5447b56468a7e27a519f",
+            "width": 1920,
+            "height": 1344,
+            "ppu": 48.0,
+            "correctSettings": true
+        },
+        {
+            "path": "Assets/_Project/Art/Environment/RoomExpansion48/blessing_01_sealed_sanctuary/foreground.png",
+            "sha256": "87206ef6e74cb5d7c7682dcb91353281eb35bd24d560442bb7ce4f5b64ca60ee",
+            "width": 1920,
+            "height": 1344,
+            "ppu": 48.0,
+            "correctSettings": true
+        },
+        {
+            "path": "Assets/_Project/Art/Environment/RoomExpansion48/blessing_01_sealed_sanctuary/composite.png",
+            "sha256": "1d8f82dae36ac52423b0a431bc9258bc2fca5e6e1b131ff9bda5e9c80cb340d7",
+            "width": 1920,
+            "height": 1344,
+            "ppu": 48.0,
+            "correctSettings": true
+        },
+        {
+            "path": "Assets/_Project/Art/Environment/RoomExpansion48/blessing_01_sealed_sanctuary/plate_reference.png",
+            "sha256": "5044a87bfc662b6df793b6c59fd3a07e5e4abacb5fee75d46af1d27066fa0b69",
+            "width": 1920,
+            "height": 1344,
+            "ppu": 48.0,
+            "correctSettings": true
+        },
+        {
+            "path": "Assets/_Project/Art/Environment/RoomExpansion48/elite_01_bell_chapel/ground.png",
+            "sha256": "834ce71944d502bc764596db8060990f88a39eb2d3eb2bd3b4cf93e27a895feb",
+            "width": 2112,
+            "height": 1440,
+            "ppu": 48.0,
+            "correctSettings": true
+        },
+        {
+            "path": "Assets/_Project/Art/Environment/RoomExpansion48/elite_01_bell_chapel/architecture.png",
+            "sha256": "cbfea15b03cb15c2094b2b5288bdc8c8130a1f98873388d485662be5ce705317",
+            "width": 2112,
+            "height": 1440,
+            "ppu": 48.0,
+            "correctSettings": true
+        },
+        {
+            "path": "Assets/_Project/Art/Environment/RoomExpansion48/elite_01_bell_chapel/props.png",
+            "sha256": "729de2be203864fc1b6667469eaf913302bb992cb0d68922df66c99f3940546c",
+            "width": 2112,
+            "height": 1440,
+            "ppu": 48.0,
+            "correctSettings": true
+        },
+        {
+            "path": "Assets/_Project/Art/Environment/RoomExpansion48/elite_01_bell_chapel/foreground.png",
+            "sha256": "4600604872bae65514cf354d42e7ead6cc491b928379483697051259ecb4c9d9",
+            "width": 2112,
+            "height": 1440,
+            "ppu": 48.0,
+            "correctSettings": true
+        },
+        {
+            "path": "Assets/_Project/Art/Environment/RoomExpansion48/elite_01_bell_chapel/composite.png",
+            "sha256": "224da41b9b5fe1171046b3c3f6d834f6e2b0df106500d28ecfd6f8add76162b8",
+            "width": 2112,
+            "height": 1440,
+            "ppu": 48.0,
+            "correctSettings": true
+        },
+        {
+            "path": "Assets/_Project/Art/Environment/RoomExpansion48/elite_01_bell_chapel/plate_reference.png",
+            "sha256": "7efb78ce9be6169cce2ae662873a694af19cb5178da52bb29ec78c30f15ed317",
+            "width": 2112,
+            "height": 1440,
+            "ppu": 48.0,
+            "correctSettings": true
+        },
+        {
+            "path": "Assets/_Project/Art/Environment/RoomExpansion48/rest_01_lamplit_basin/ground.png",
+            "sha256": "d4a02bcbce392534ba149db1ededbf3a63ff1cc6fdd49e1822923023a96e8fb9",
+            "width": 1920,
+            "height": 1344,
+            "ppu": 48.0,
+            "correctSettings": true
+        },
+        {
+            "path": "Assets/_Project/Art/Environment/RoomExpansion48/rest_01_lamplit_basin/architecture.png",
+            "sha256": "e1b191d0b77a6bcd17d9e1e9c991236f704e3af04225483fbbe6f7e3e95dd1cb",
+            "width": 1920,
+            "height": 1344,
+            "ppu": 48.0,
+            "correctSettings": true
+        },
+        {
+            "path": "Assets/_Project/Art/Environment/RoomExpansion48/rest_01_lamplit_basin/props.png",
+            "sha256": "5810b1365f965b1f9365f6f00709e95997f9250a7b8aa4e3d8862087dd942f2f",
+            "width": 1920,
+            "height": 1344,
+            "ppu": 48.0,
+            "correctSettings": true
+        },
+        {
+            "path": "Assets/_Project/Art/Environment/RoomExpansion48/rest_01_lamplit_basin/foreground.png",
+            "sha256": "9e409f5f08783792174c615253aeca54b2a231979ded3317826208575c44be3c",
+            "width": 1920,
+            "height": 1344,
+            "ppu": 48.0,
+            "correctSettings": true
+        },
+        {
+            "path": "Assets/_Project/Art/Environment/RoomExpansion48/rest_01_lamplit_basin/composite.png",
+            "sha256": "a6503223adadbd040b0d4626cd109ea341e027cf2310ea8e86243e7def89eecf",
+            "width": 1920,
+            "height": 1344,
+            "ppu": 48.0,
+            "correctSettings": true
+        },
+        {
+            "path": "Assets/_Project/Art/Environment/RoomExpansion48/rest_01_lamplit_basin/plate_reference.png",
+            "sha256": "18a3a15240558300de9d6d66076d47ffcab2a49a531e5df87ec6a40336a6d2b6",
+            "width": 1920,
+            "height": 1344,
+            "ppu": 48.0,
+            "correctSettings": true
+        },
+        {
+            "path": "Assets/_Project/Art/Environment/RoomExpansion48/shop_01_manifest_exchange/ground.png",
+            "sha256": "d787d40438c5aabce835cdcac17008250c9b60a43f250b573a274f14b233648b",
+            "width": 1632,
+            "height": 1200,
+            "ppu": 48.0,
+            "correctSettings": true
+        },
+        {
+            "path": "Assets/_Project/Art/Environment/RoomExpansion48/shop_01_manifest_exchange/architecture.png",
+            "sha256": "652460d481231a2aa11ce19226a28676085c616ddec2e0cc17c1a119a3e36698",
+            "width": 1632,
+            "height": 1200,
+            "ppu": 48.0,
+            "correctSettings": true
+        },
+        {
+            "path": "Assets/_Project/Art/Environment/RoomExpansion48/shop_01_manifest_exchange/props.png",
+            "sha256": "c52522ba8541425f62f1282862bce15edd189b744e07c1e7b0809875519cf722",
+            "width": 1632,
+            "height": 1200,
+            "ppu": 48.0,
+            "correctSettings": true
+        },
+        {
+            "path": "Assets/_Project/Art/Environment/RoomExpansion48/shop_01_manifest_exchange/foreground.png",
+            "sha256": "20b66e1a4ef2bb89083ca0e5b4325e27014bbfb16338c0d808a14ce9a9154ff3",
+            "width": 1632,
+            "height": 1200,
+            "ppu": 48.0,
+            "correctSettings": true
+        },
+        {
+            "path": "Assets/_Project/Art/Environment/RoomExpansion48/shop_01_manifest_exchange/composite.png",
+            "sha256": "c64262a1a7232a8c418fb3dabc2681a7ea50e63d98c04f6bfeb8213af23acbca",
+            "width": 1632,
+            "height": 1200,
+            "ppu": 48.0,
+            "correctSettings": true
+        },
+        {
+            "path": "Assets/_Project/Art/Environment/RoomExpansion48/shop_01_manifest_exchange/plate_reference.png",
+            "sha256": "1a99b84d744ec5b834f9afdf52a165e11c8bc334879d0d832ae5b32e6b565806",
+            "width": 1632,
+            "height": 1200,
+            "ppu": 48.0,
+            "correctSettings": true
+        },
+        {
+            "path": "Assets/_Project/Art/Environment/RoomExpansion48/treasure_01_sealed_reliquary/ground.png",
+            "sha256": "deae3df6b14259c3e1772354a3b62777f97bad4209a079f6bd710874570e7cc3",
+            "width": 1632,
+            "height": 1200,
+            "ppu": 48.0,
+            "correctSettings": true
+        },
+        {
+            "path": "Assets/_Project/Art/Environment/RoomExpansion48/treasure_01_sealed_reliquary/architecture.png",
+            "sha256": "246c7c07c6a607e02cff11ab69581eac1449cae6f31e04140f1d27550d9da7f8",
+            "width": 1632,
+            "height": 1200,
+            "ppu": 48.0,
+            "correctSettings": true
+        },
+        {
+            "path": "Assets/_Project/Art/Environment/RoomExpansion48/treasure_01_sealed_reliquary/props.png",
+            "sha256": "0b5d1b65c1b9b96a2b12c8c8a3064cc033d59ba0db459ce68ee820cae19dbd28",
+            "width": 1632,
+            "height": 1200,
+            "ppu": 48.0,
+            "correctSettings": true
+        },
+        {
+            "path": "Assets/_Project/Art/Environment/RoomExpansion48/treasure_01_sealed_reliquary/foreground.png",
+            "sha256": "8eddab73253749aef9559f03f534782bd51d6505418932f072c5e0c094f58125",
+            "width": 1632,
+            "height": 1200,
+            "ppu": 48.0,
+            "correctSettings": true
+        },
+        {
+            "path": "Assets/_Project/Art/Environment/RoomExpansion48/treasure_01_sealed_reliquary/composite.png",
+            "sha256": "8f8a950b4ee361e0717a9c421556168eeb544b02b81c503cd63a0c5f9d2f779d",
+            "width": 1632,
+            "height": 1200,
+            "ppu": 48.0,
+            "correctSettings": true
+        },
+        {
+            "path": "Assets/_Project/Art/Environment/RoomExpansion48/treasure_01_sealed_reliquary/plate_reference.png",
+            "sha256": "37281577ec52668f3f1909400b2459a8b411c5beaf83ca1119e43f3e1806b308",
+            "width": 1632,
+            "height": 1200,
+            "ppu": 48.0,
+            "correctSettings": true
+        },
+        {
+            "path": "Assets/_Project/Art/Environment/RoomExpansion48/boss_01_drowned_cathedral/ground.png",
+            "sha256": "1042177e7712e599357280b0281ecb03ceb8132819ed7a5e3b8b8243006fd072",
+            "width": 2496,
+            "height": 1632,
+            "ppu": 48.0,
+            "correctSettings": true
+        },
+        {
+            "path": "Assets/_Project/Art/Environment/RoomExpansion48/boss_01_drowned_cathedral/architecture.png",
+            "sha256": "32d27a56d3c97c3eed870319f4fa268dd6df70a81568b8b8a3962704c947189e",
+            "width": 2496,
+            "height": 1632,
+            "ppu": 48.0,
+            "correctSettings": true
+        },
+        {
+            "path": "Assets/_Project/Art/Environment/RoomExpansion48/boss_01_drowned_cathedral/props.png",
+            "sha256": "58cb6a5e620bbd15a16ac1cb1ce43d090daf4e68c858d1cbd31d5190730966b2",
+            "width": 2496,
+            "height": 1632,
+            "ppu": 48.0,
+            "correctSettings": true
+        },
+        {
+            "path": "Assets/_Project/Art/Environment/RoomExpansion48/boss_01_drowned_cathedral/foreground.png",
+            "sha256": "d91ad2c65d47c7691eee6d70d97aa41f72f8fce4eafe8f5cf852196dea810799",
+            "width": 2496,
+            "height": 1632,
+            "ppu": 48.0,
+            "correctSettings": true
+        },
+        {
+            "path": "Assets/_Project/Art/Environment/RoomExpansion48/boss_01_drowned_cathedral/composite.png",
+            "sha256": "5303d212a2ce685fe247159d709279cb4db08d28ca11f80df7e9cc09b443c349",
+            "width": 2496,
+            "height": 1632,
+            "ppu": 48.0,
+            "correctSettings": true
+        },
+        {
+            "path": "Assets/_Project/Art/Environment/RoomExpansion48/boss_01_drowned_cathedral/plate_reference.png",
+            "sha256": "1b596d3cfab9e425c172e844536222dec76331d5da40f0dafc85f3bceff011f5",
+            "width": 2496,
+            "height": 1632,
+            "ppu": 48.0,
+            "correctSettings": true
+        }
+    ],
+    "renderedPreviews": [
+        "gdd/design/art/source/room_expansion_2026_10_20/previews/unity/combat_01_drydock.png",
+        "gdd/design/art/source/room_expansion_2026_10_20/previews/unity/combat_02_chain_foundry.png",
+        "gdd/design/art/source/room_expansion_2026_10_20/previews/unity/combat_03_quarantine_market.png",
+        "gdd/design/art/source/room_expansion_2026_10_20/previews/unity/combat_04_tide_archive.png",
+        "gdd/design/art/source/room_expansion_2026_10_20/previews/unity/combat_05_broken_observatory.png",
+        "gdd/design/art/source/room_expansion_2026_10_20/previews/unity/blessing_01_sealed_sanctuary.png",
+        "gdd/design/art/source/room_expansion_2026_10_20/previews/unity/elite_01_bell_chapel.png",
+        "gdd/design/art/source/room_expansion_2026_10_20/previews/unity/rest_01_lamplit_basin.png",
+        "gdd/design/art/source/room_expansion_2026_10_20/previews/unity/shop_01_manifest_exchange.png",
+        "gdd/design/art/source/room_expansion_2026_10_20/previews/unity/treasure_01_sealed_reliquary.png",
+        "gdd/design/art/source/room_expansion_2026_10_20/previews/unity/boss_01_drowned_cathedral.png"
+    ]
+}

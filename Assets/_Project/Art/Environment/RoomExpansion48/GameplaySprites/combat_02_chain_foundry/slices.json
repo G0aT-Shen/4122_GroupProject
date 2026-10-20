@@ -1,0 +1,87 @@
+{
+  "id": "combat_02_chain_foundry",
+  "canvasPx": [
+    1920,
+    1344
+  ],
+  "pieces": [
+    {
+      "file": "object_00.png",
+      "name": "left_coal_cart",
+      "rect": [
+        126,
+        498,
+        336,
+        639
+      ],
+      "footYPx": 630
+    },
+    {
+      "file": "object_01.png",
+      "name": "left_barrel_crank",
+      "rect": [
+        351,
+        330,
+        522,
+        543
+      ],
+      "footYPx": 525
+    },
+    {
+      "file": "object_02.png",
+      "name": "right_coal_cart",
+      "rect": [
+        1602,
+        561,
+        1800,
+        723
+      ],
+      "footYPx": 705
+    },
+    {
+      "file": "object_03.png",
+      "name": "back_coal_cart",
+      "rect": [
+        1077,
+        285,
+        1209,
+        372
+      ],
+      "footYPx": 363
+    },
+    {
+      "file": "object_04.png",
+      "name": "left_furnace",
+      "rect": [
+        27,
+        147,
+        375,
+        588
+      ],
+      "footYPx": 549
+    },
+    {
+      "file": "object_05.png",
+      "name": "right_furnace",
+      "rect": [
+        1527,
+        27,
+        1899,
+        615
+      ],
+      "footYPx": 597
+    },
+    {
+      "file": "object_06.png",
+      "name": "back_crane",
+      "rect": [
+        741,
+        61,
+        1149,
+        348
+      ],
+      "footYPx": 333
+    }
+  ],
+  "exactOverlayReconstruction": true
+}

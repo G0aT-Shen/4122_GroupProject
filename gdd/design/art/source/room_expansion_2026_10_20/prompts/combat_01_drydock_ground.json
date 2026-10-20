@@ -1,0 +1,7 @@
+{
+  "prompt": "Use case: precise-object-edit / background-extraction. Produce the GROUND-ONLY production layer of the supplied tidal drydock room. Same FULL canvas1499x1049, same camera, no crop, exact pixel registration. Keep ONLY flat top stone paving, the two flat timber crossing top surfaces, basin bottom water, seawater and far harbor backdrop. Keep long drydock basin shape, bridging locations, complete outer platform outline and all paving/pool seams in EXACT same image coordinates. REMOVE every UPRIGHT wall, rail, post, front platform vertical fascia/support face, basin vertical side masonry, ship ribs, winch, crates, anchor, ropes, lamps and gate structures. Fill their removed footprints naturally with underlying flat stone or water, do not alter existing terrain. Do not create new holes, bridges, marks or structures. Walkable apron remains light readable cold blue-grey, quiet connected block colors with restrained broad chips, no grain or isolated light pixels. This is an EMPTY flat top terrain underlay: independent structure and prop layers will supply all uprights. Retain shallow basin water shadow naturally but no wall silhouette. Real crisp pixel art matching source, not painterly. Cold24color Art Bible palette, no characters, labels, grid, glow, blur, UI, text or watermark. All opaque sea/floor composition, no checkerboard.",
+  "referenced_image_paths": [
+    "E:/4122Game/4122_GroupProject/gdd/design/art/source/room_expansion_2026_10_20/generated/combat_01_drydock_plate.png"
+  ],
+  "transparent_background": false
+}

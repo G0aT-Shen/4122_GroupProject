@@ -1,0 +1,258 @@
+using System;
+using System.Collections;
+using System.IO;
+using System.Linq;
+using NUnit.Framework;
+using TMPro;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.TestTools;
+using Whisper.Levels;
+using Whisper.Narrative;
+using Whisper.Player;
+using Whisper.Presentation;
+
+namespace Whisper.Tests.PlayMode
+{
+    /// <summary>The production scene and disposable profile exercise the complete ferry transition.</summary>
+    public sealed class HomeDeparturePlayModeTests
+    {
+        private const string ScenePath = "Assets/_Project/Scenes/DrownedPortL01_25D/Playable.unity";
+        private DrownedPortCampaign _campaign;
+        private CampaignNarrativeBridge _bridge;
+        private Scene _scene;
+        private string _profileDirectory, _profilePath, _previousPath;
+        private bool _previousEnabled;
+        private int _runStarts;
+        private Rigidbody2D Body => _campaign.PlayerObject.GetComponent<Rigidbody2D>();
+        private PlayerController Controller => _campaign.PlayerObject.GetComponent<PlayerController>();
+        private HomeDepartureSequence Departure => _bridge.Departure;
+
+        [UnitySetUp]
+        public IEnumerator Setup()
+        {
+            _previousEnabled = NarrativeRuntimeOptions.Enabled;
+            _previousPath = NarrativeRuntimeOptions.ProfilePathOverride;
+            _profileDirectory = Path.Combine(Path.GetTempPath(), "WhisperHomeDepartureTests", Guid.NewGuid().ToString("N"));
+            _profilePath = Path.Combine(_profileDirectory, "progress.json");
+            NarrativeRuntimeOptions.Enabled = true;
+            NarrativeRuntimeOptions.ProfilePathOverride = _profilePath;
+            Time.timeScale = 1;
+            var load = SceneManager.LoadSceneAsync(ScenePath, LoadSceneMode.Single);
+            yield return Until(() => load.isDone, 30, "Playable scene loading");
+            _scene = SceneManager.GetActiveScene();
+            yield return Until(() =>
+            {
+                _campaign = UnityEngine.Object.FindAnyObjectByType<DrownedPortCampaign>();
+                return _campaign != null && _campaign.Narrative?.Departure != null;
+            }, 8, "Narrative and ferry installation");
+            _bridge = _campaign.Narrative;
+            _runStarts = 0;
+            _campaign.RunStarted += CountRun;
+            Assert.That(_bridge.InHome, Is.True);
+            Assert.That(Departure.Phase, Is.EqualTo(HomeDepartureSequence.DeparturePhase.Idle));
+            Assert.That(_bridge.Progress.State.ActiveRunId, Is.Empty);
+        }
+
+        private void CountRun() => _runStarts++;
+
+        [UnityTearDown]
+        public IEnumerator Teardown()
+        {
+            try
+            {
+                Time.timeScale = 1;
+                if (_campaign != null) _campaign.RunStarted -= CountRun;
+                if (_scene.IsValid() && _scene.isLoaded)
+                {
+                    SceneManager.SetActiveScene(SceneManager.CreateScene("Ferry test cleanup"));
+                    var unload = SceneManager.UnloadSceneAsync(_scene);
+                    if (unload != null) yield return Until(() => unload.isDone, 20, "Ferry scene cleanup");
+                }
+            }
+            finally
+            {
+                NarrativeRuntimeOptions.Enabled = _previousEnabled;
+                NarrativeRuntimeOptions.ProfilePathOverride = _previousPath;
+                if (!string.IsNullOrEmpty(_profileDirectory) && Directory.Exists(_profileDirectory)) Directory.Delete(_profileDirectory, true);
+                Time.timeScale = 1;
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator BoardingReachesConversationWithoutBeginningARunAndClosingReturnsToDock()
+        {
+            var home = _bridge.Home;
+            var boat = home.Boat.position;
+            var ferryman = home.Ferryman.position;
+            yield return BoardThroughStation();
+            Assert.That(_bridge.InHome, Is.True);
+            Assert.That(_campaign.Graph, Is.Null);
+            Assert.That(_campaign.BlessingChoiceOpen, Is.False);
+            Assert.That(_runStarts, Is.Zero);
+            Assert.That(_bridge.Progress.State.ActiveRunId, Is.Empty);
+            Assert.That(new NarrativeProgressStore(_profilePath).Load().ActiveRunId, Is.Empty);
+            Assert.That(Vector2.Distance(_campaign.PlayerObject.transform.position, home.SeatPoint), Is.LessThan(.02f));
+            Assert.That(Body.simulated, Is.False);
+            Assert.That(Controller.ControlsEnabled, Is.False);
+            Assert.That(_campaign.PlayerInput.UiActive, Is.True);
+
+            _bridge.Facilities.Close();
+            yield return Until(() => !Departure.Busy, 4, "Disembarking after closing the conversation");
+            yield return null;
+            Assert.That(_bridge.InHome, Is.True);
+            Assert.That(Body.simulated, Is.True);
+            Assert.That(Controller.ControlsEnabled, Is.True);
+            Assert.That(_campaign.PlayerInput.GameplayActive, Is.True);
+            Assert.That(home.InteractionsEnabled, Is.True);
+            Assert.That(Vector2.Distance(_campaign.PlayerObject.transform.position, home.BoardingPoint), Is.LessThan(.03f));
+            Assert.That(Vector3.Distance(home.Boat.position, boat), Is.LessThan(.001f));
+            Assert.That(Vector3.Distance(home.Ferryman.position, ferryman), Is.LessThan(.001f));
+            Assert.That(_runStarts, Is.Zero);
+        }
+
+        [UnityTest]
+        public IEnumerator CancellingDuringBoardingRestoresPhysicsInputAndDockWithoutStartingRun()
+        {
+            var home = _bridge.Home;
+            var callbackCount = 0;
+            Assert.That(Departure.Board(() => callbackCount++), Is.True);
+            Assert.That(Departure.Board(() => callbackCount++), Is.False, "The boarding operation must reject duplicates.");
+            Assert.That(Body.simulated, Is.False);
+            Assert.That(_campaign.PlayerInput.UiActive, Is.True);
+            yield return new WaitForSecondsRealtime(.1f);
+            Departure.Cancel();
+            yield return null;
+            Assert.That(Departure.Phase, Is.EqualTo(HomeDepartureSequence.DeparturePhase.Idle));
+            Assert.That(Body.simulated, Is.True);
+            Assert.That(Controller.ControlsEnabled, Is.True, "Cancel must refresh controls after clearing the travelling state.");
+            Assert.That(_campaign.PlayerInput.GameplayActive, Is.True);
+            Assert.That(home.InteractionsEnabled, Is.True);
+            Assert.That(Vector2.Distance(_campaign.PlayerObject.transform.position, home.BoardingPoint), Is.LessThan(.03f));
+            Assert.That(callbackCount, Is.Zero);
+            Assert.That(_runStarts, Is.Zero);
+            Assert.That(_bridge.Progress.State.ActiveRunId, Is.Empty);
+        }
+
+        [UnityTest]
+        public IEnumerator DisablingBridgeDuringConversationRestoresPlayerWithoutStartingDisembarkation()
+        {
+            yield return BoardThroughStation();
+            var boardingTransitions = 0;
+            Departure.PhaseChanged += phase =>
+            {
+                if (phase == HomeDepartureSequence.DeparturePhase.Boarding) boardingTransitions++;
+            };
+            Assert.That(_bridge.Facilities.MenuOpen, Is.True);
+            Assert.That(Body.simulated, Is.False);
+
+            // Disabling the parent also closes the facility Canvas. Its MenuChanged callback
+            // must not launch a new coroutine on this now-inactive departure component.
+            _bridge.gameObject.SetActive(false);
+            yield return null;
+            Assert.That(Departure.isActiveAndEnabled, Is.False);
+            Assert.That(_bridge.Facilities.MenuOpen, Is.False);
+            Assert.That(Departure.Phase, Is.EqualTo(HomeDepartureSequence.DeparturePhase.Idle));
+            Assert.That(boardingTransitions, Is.Zero, "Closing a disabled Canvas must not enter disembarkation.");
+            Assert.That(Body.simulated, Is.True);
+            Assert.That(Controller.ControlsEnabled, Is.True);
+            Assert.That(_campaign.PlayerInput.GameplayActive, Is.True);
+            Assert.That(Time.timeScale, Is.EqualTo(1));
+
+            Assert.That(Departure.Board(null), Is.False);
+            Assert.That(Departure.Depart(), Is.False);
+            Departure.Disembark();
+            yield return new WaitForSecondsRealtime(.75f);
+            Assert.That(Departure.Phase, Is.EqualTo(HomeDepartureSequence.DeparturePhase.Idle));
+            Assert.That(boardingTransitions, Is.Zero);
+            Assert.That(_runStarts, Is.Zero);
+            Assert.That(_bridge.Progress.State.ActiveRunId, Is.Empty);
+            Assert.That(Body.simulated, Is.True);
+            Assert.That(_campaign.PlayerInput.GameplayActive, Is.True);
+            LogAssert.NoUnexpectedReceived();
+        }
+
+        [UnityTest]
+        public IEnumerator DepartCommitsOneRunAtArrivalAndReturningHomeResetsTheFerry()
+        {
+            var home = _bridge.Home;
+            var restBoat = home.Boat.position;
+            var restFerryman = home.Ferryman.position;
+            yield return BoardThroughStation();
+            // Exercise the actual Canvas command; repeated clicks and direct requests cannot
+            // create another crossing while the first one is sailing.
+            yield return null;
+            var button = _bridge.Facilities.View.Buttons.FirstOrDefault(candidate =>
+                candidate.GetComponentInChildren<TextMeshProUGUI>().text == "请鸦启程");
+            Assert.That(button, Is.Not.Null);
+            Assert.That(button.interactable, Is.True);
+            button.onClick.Invoke();
+            button.onClick.Invoke();
+            Assert.That(Departure.Phase, Is.EqualTo(HomeDepartureSequence.DeparturePhase.Sailing));
+            Assert.That(Departure.Depart(), Is.False);
+            Assert.That(_bridge.Progress.State.ActiveRunId, Is.Empty, "The run must not commit before the sailing arrival.");
+            Assert.That(_runStarts, Is.Zero);
+
+            yield return Until(() => !_bridge.InHome && !Departure.Busy, 8, "Sailing arrival");
+            Assert.That(_campaign.CurrentNodeId, Is.EqualTo(RoomGraph.EntranceId));
+            Assert.That(_campaign.BlessingChoiceOpen, Is.True, "The first blessing still belongs to the courtyard arrival.");
+            Assert.That(_campaign.Graph, Is.Not.Null);
+            Assert.That(Body.simulated, Is.True);
+            Assert.That(_runStarts, Is.EqualTo(1));
+            Assert.That(Departure.CompletedCrossings, Is.EqualTo(1));
+            var runId = _bridge.Progress.State.ActiveRunId;
+            Assert.That(runId, Is.Not.Empty);
+            Assert.That(new NarrativeProgressStore(_profilePath).Load().ActiveRunId, Is.EqualTo(runId));
+            Assert.That(Departure.Depart(), Is.False);
+            // Include the final fade before returning to prevent a previous crossing coroutine
+            // from overlapping the next home setup.
+            yield return new WaitForSecondsRealtime(.7f);
+            Assert.That(_runStarts, Is.EqualTo(1));
+            Assert.That(_bridge.Progress.State.ActiveRunId, Is.EqualTo(runId));
+
+            _bridge.ReturnHome();
+            yield return Until(() => _bridge.InHome && _bridge.Home != null, 4, "Returning home");
+            yield return null;
+            var returned = _bridge.Home;
+            Assert.That(Departure.Phase, Is.EqualTo(HomeDepartureSequence.DeparturePhase.Idle));
+            Assert.That(Vector3.Distance(returned.Boat.position, restBoat), Is.LessThan(.001f));
+            Assert.That(Vector3.Distance(returned.Ferryman.position, restFerryman), Is.LessThan(.001f));
+            Assert.That(Quaternion.Angle(returned.OarPivot.localRotation, Quaternion.identity), Is.LessThan(.01f));
+            Assert.That(returned.InteractionsEnabled, Is.True);
+            Assert.That(Body.simulated, Is.True);
+            Assert.That(_campaign.PlayerInput.GameplayActive, Is.True);
+            Assert.That(_bridge.Progress.State.ActiveRunId, Is.Empty);
+            Assert.That(_bridge.Progress.State.SettledRunIds.Count(id => id == runId), Is.EqualTo(1));
+
+            returned.Boat.position += Vector3.right;
+            returned.Ferryman.position += Vector3.up;
+            returned.PoseFerry(27);
+            returned.InteractionsEnabled = false;
+            returned.ResetFerry();
+            Assert.That(Vector3.Distance(returned.Boat.position, restBoat), Is.LessThan(.001f));
+            Assert.That(Vector3.Distance(returned.Ferryman.position, restFerryman), Is.LessThan(.001f));
+            Assert.That(Quaternion.Angle(returned.OarPivot.localRotation, Quaternion.identity), Is.LessThan(.01f));
+            Assert.That(returned.InteractionsEnabled, Is.True);
+            Assert.That(_runStarts, Is.EqualTo(1));
+        }
+
+        private IEnumerator BoardThroughStation()
+        {
+            _campaign.PlayerObject.transform.position = _bridge.Home.FindStation("pier");
+            Body.linearVelocity = Vector2.zero;
+            Physics2D.SyncTransforms();
+            Assert.That(_bridge.Home.TryInteract(), Is.True);
+            Assert.That(Departure.Phase, Is.EqualTo(HomeDepartureSequence.DeparturePhase.Boarding));
+            Assert.That(_bridge.Home.TryInteract(), Is.False, "Home interactions are suspended during boarding.");
+            Assert.That(_bridge.Progress.State.ActiveRunId, Is.Empty);
+            yield return Until(() => Departure.AwaitingDeparture && _bridge.Facilities.MenuOpen, 8, "Boarding and seated conversation");
+        }
+
+        private static IEnumerator Until(Func<bool> predicate, float timeout, string operation)
+        {
+            var deadline = Time.realtimeSinceStartup + timeout;
+            while (!predicate() && Time.realtimeSinceStartup < deadline) yield return new WaitForSecondsRealtime(.02f);
+            Assert.That(predicate(), Is.True, operation + " exceeded its realtime timeout.");
+        }
+    }
+}

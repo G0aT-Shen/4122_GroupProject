@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace Whisper.Levels
 {
-    /// <summary>Data-first floor slice: 5-6 main rooms, a rejoining branch and reversible ordinary edges.</summary>
+    /// <summary>Data-first floor: 6-8 rooms before the Boss and a forward-only rejoining branch.</summary>
     public static class RoomGraphGenerator
     {
         private static readonly RoomKind[] WeightedKinds =
@@ -13,7 +13,8 @@ namespace Whisper.Levels
         public static RoomGraph Generate(int seed)
         {
             var random = new Random(seed);
-            var length = random.Next(5, 7);
+            // Keep this as one draw before room sampling so existing early-room seed cases stay stable.
+            var length = random.Next(6, 9);
             var ids = new List<string>();
             var kinds = new List<RoomKind>();
             var depths = new List<int>();
@@ -26,10 +27,9 @@ namespace Whisper.Levels
                 ids.Add(id); kinds.Add(kind); depths.Add(depth);
                 rewardSeeds.Add(random.Next()); edges.Add(new List<string>());
             }
-            void Connect(string from, string to, bool reversible = true)
+            void Connect(string from, string to)
             {
                 edges[ids.IndexOf(from)].Add(to);
-                if (reversible) edges[ids.IndexOf(to)].Add(from);
             }
 
             Add(RoomGraph.EntranceId, RoomKind.Entrance, 0);
@@ -61,7 +61,7 @@ namespace Whisper.Levels
             // The graph records a potential exit; BossEntryPolicy gates it at each UI-open snapshot.
             for (var i = 0; i < ids.Count; i++)
                 if (kinds[i] != RoomKind.Entrance && kinds[i] != RoomKind.Boss)
-                    Connect(ids[i], RoomGraph.BossId, false);
+                    Connect(ids[i], RoomGraph.BossId);
 
             var nodes = new List<RoomNode>();
             for (var i = 0; i < ids.Count; i++)

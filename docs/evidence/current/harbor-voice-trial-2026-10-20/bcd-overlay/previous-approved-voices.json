@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "voices": {
+    "whisper_maw": {
+      "source_file": "docs/evidence/current/harbor-voice-trial-2026-10-18/qwen-v1/maw-qwen-b-space-listen.wav",
+      "sha256": "1ea5e213480493112f382a3fd9f9e48bc4c8163f8d83d05ba456cd89bfaff110",
+      "transcript": "献出理智，换取力量。",
+      "source_voice": "Qwen3-TTS-12Hz-1.7B-VoiceDesign / B",
+      "approved_on": "2026-10-18",
+      "approval_quote": "b方案我觉得可行",
+      "approval_scope": "噬渊B声线与表演方向，以及本次试听的空间版。其他神明需保持各自身份；游戏混音另行验证。",
+      "processing": "Approved audition WAV, copied byte-for-byte without further processing",
+      "reference_dry": "docs/evidence/current/harbor-voice-trial-2026-10-18/qwen-v1/maw-qwen-b-dry.wav",
+      "reference_dry_sha256": "f02e061a5a185944787fbaeee19618f3e81c4b84c57812e7ff3058e9eea995ff",
+      "generation_metadata": "docs/evidence/current/harbor-voice-trial-2026-10-18/qwen-v1/maw-qwen-b-dry.json",
+      "license": "Apache-2.0 model; original generated voice; no third-party reference recording",
+      "model_card": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign"
+    }
+  }
+}

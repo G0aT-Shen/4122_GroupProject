@@ -157,6 +157,17 @@ MonoBehaviour:
   - {fileID: 1662546402536253918, guid: 2ef14ad564b83ae409c830967a1b95f8, type: 3}
   - {fileID: 4072154038670103962, guid: 85779b009e3c5cd4e9652c703a4be94b, type: 3}
   - {fileID: 357438162907675379, guid: 3a46cb9eeb5abe846aa11b504abf60bc, type: 3}
+  - {fileID: 8400427876934547060, guid: 916ee5ae3338fa44b94a476eb290ab33, type: 3}
+  - {fileID: 1307195551465791207, guid: d087f85cb84ed5b4e9823e637e349347, type: 3}
+  - {fileID: 6042374546002628199, guid: 0e5f1c5a45725424caf95284ebb00d7f, type: 3}
+  - {fileID: 7936100088359250524, guid: 2a21fdf146266d6418a68288c2a05037, type: 3}
+  - {fileID: 700635055622538235, guid: 781a92718bd152a4cbb2c88b310b79c8, type: 3}
+  - {fileID: 878491338912879053, guid: 7a248b15c2588fd4c8fb50b507cd2081, type: 3}
+  - {fileID: 1268279750766536153, guid: 45b87c7714b3cee4f9d127ad707b4726, type: 3}
+  - {fileID: 1397356095917631076, guid: 2515b85135deacb4c954489adcb79d42, type: 3}
+  - {fileID: 2654580546652352239, guid: 39903eb4d0fbc4c4884f5bb138884a81, type: 3}
+  - {fileID: 4336386082293625180, guid: f5a5df1dda7289e4e8c927578b21a162, type: 3}
+  - {fileID: 4309906092545768628, guid: a0a3096a3d11ddf49bb1095a6b7b5195, type: 3}
   roomMetadata:
   - {fileID: 4900000, guid: 7061683e3c5529f41907868e296baec4, type: 3}
   - {fileID: 4900000, guid: c997a49d8f69fdf4b95bfc8767eb9aff, type: 3}
@@ -166,6 +177,17 @@ MonoBehaviour:
   - {fileID: 4900000, guid: 521d5afaf94637147a8dc0bc8f57c2df, type: 3}
   - {fileID: 4900000, guid: 245b2c5b75e0a6a4c84d23814c31d620, type: 3}
   - {fileID: 4900000, guid: 401580cc5d11c794f9a54b5504de9d64, type: 3}
+  - {fileID: 4900000, guid: b181817fc45bb754981df158e4685de8, type: 3}
+  - {fileID: 4900000, guid: 01424ed3bcadbf344b114a96e991257b, type: 3}
+  - {fileID: 4900000, guid: f302439ae4e8cb041a1727a4a879068e, type: 3}
+  - {fileID: 4900000, guid: 2bb778070d0c25d46bbe85809b9b1b16, type: 3}
+  - {fileID: 4900000, guid: fb8c9b4551b44d94f8165a1f8c466613, type: 3}
+  - {fileID: 4900000, guid: 0835214827f1ec64bb6ae228004ba916, type: 3}
+  - {fileID: 4900000, guid: bffb04c0c874a3b49aa750d7f9e22973, type: 3}
+  - {fileID: 4900000, guid: b67489659657ded48a41197a23cf04f4, type: 3}
+  - {fileID: 4900000, guid: 72fe839facd48934d95b2acc8bca6931, type: 3}
+  - {fileID: 4900000, guid: b7e790a0a803bc04ea16fe53da04ec92, type: 3}
+  - {fileID: 4900000, guid: 086776969079e134b92f50b6ef9a1423, type: 3}
   collisionCsv:
   - {fileID: 0}
   - {fileID: 4900000, guid: c15fc7eff581878489ecd6493ded7e0c, type: 3}
@@ -175,12 +197,27 @@ MonoBehaviour:
   - {fileID: 4900000, guid: 5771b13dfb64cac478186c01900f7b76, type: 3}
   - {fileID: 4900000, guid: d93a5ba033482e645aace7db9800d63e, type: 3}
   - {fileID: 4900000, guid: 8c40140a8c13c9f4dabc92b949247104, type: 3}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
   player: {fileID: 1287487462}
   enemyTemplate: {fileID: 735240678}
   drownedSprite: {fileID: 21300000, guid: 05d36a93fdec42f4b8cd78303bc6a8c5, type: 3}
   keeperSprite: {fileID: 21300000, guid: c351f675a7467b04ab9395a890230aaa, type: 3}
   bishopSprite: {fileID: 21300000, guid: 2b0255ec869f4b549900edc6f54ea8a6, type: 3}
   roomCamera: {fileID: 1486313030}
+  runSeed: 20261005
+  normalEnemyHealth: 24
+  eliteEnemyHealth: 96
+  bossHealth: 720
 --- !u!4 &499094445
 Transform:
   m_ObjectHideFlags: 0

@@ -1,0 +1,103 @@
+{
+  "date_local": "2026-10-20",
+  "user_request": "将bcd重叠在一起我听听效果",
+  "text": "献出理智，换取力量。",
+  "sources": [
+    {
+      "take": "b",
+      "source": "E:\\4122Game\\4122_GroupProject\\docs\\evidence\\current\\harbor-voice-trial-2026-10-18\\qwen-v1\\maw-qwen-b-dry.wav",
+      "source_sha256": "f02e061a5a185944787fbaeee19618f3e81c4b84c57812e7ff3058e9eea995ff",
+      "source_boundaries_seconds": [
+        0.0,
+        1.69,
+        2.12,
+        3.52
+      ],
+      "target_boundaries_seconds": [
+        0.0,
+        1.69,
+        2.12,
+        3.52
+      ],
+      "pitch_preserving_time_stretch_rates": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "aligned_active_rms_before_gain_dbfs": -27.38844328950443,
+      "gain_before_equal_weight_db": 3.3884432895044334,
+      "mix_weight": 0.3333333333333333
+    },
+    {
+      "take": "c",
+      "source": "E:\\4122Game\\4122_GroupProject\\docs\\evidence\\current\\harbor-voice-trial-2026-10-20\\qwen-v2\\maw-qwen-c-dry.wav",
+      "source_sha256": "e735e267a6dee31fad77620d01c694809be94ba8bed6674fa630e0c4035d6e22",
+      "source_boundaries_seconds": [
+        0.0,
+        1.48,
+        1.82,
+        3.12
+      ],
+      "target_boundaries_seconds": [
+        0.0,
+        1.69,
+        2.12,
+        3.52
+      ],
+      "pitch_preserving_time_stretch_rates": [
+        0.8757396449704142,
+        0.7906976744186046,
+        0.9285714285714286
+      ],
+      "aligned_active_rms_before_gain_dbfs": -24.6165115974903,
+      "gain_before_equal_weight_db": 0.6165115974903022,
+      "mix_weight": 0.3333333333333333
+    },
+    {
+      "take": "d",
+      "source": "E:\\4122Game\\4122_GroupProject\\docs\\evidence\\current\\harbor-voice-trial-2026-10-20\\qwen-v2\\maw-qwen-d-dry.wav",
+      "source_sha256": "7e058570aaff04f4708ed587a02eda02e1c02d0ed9973b7d5623ba26bdae723f",
+      "source_boundaries_seconds": [
+        0.02,
+        1.9,
+        2.4,
+        4.08
+      ],
+      "target_boundaries_seconds": [
+        0.0,
+        1.69,
+        2.12,
+        3.52
+      ],
+      "pitch_preserving_time_stretch_rates": [
+        1.1124260355029585,
+        1.1627906976744187,
+        1.2
+      ],
+      "aligned_active_rms_before_gain_dbfs": -28.333180453539207,
+      "gain_before_equal_weight_db": 4.333180453539211,
+      "mix_weight": 0.3333333333333333
+    }
+  ],
+  "alignment_method": "B reference; low-energy clause boundaries, C/D pitch-preserving phase-vocoder duration mapping. No word-level alignment claim.",
+  "librosa_version": "1.0.0",
+  "final_uniform_gain_db": 4.762433585122761,
+  "compression_or_limiting": false,
+  "source_pitch_shift_semitones": 0,
+  "pan": "All three centered; mono output",
+  "dry_output": {
+    "frames": 84480,
+    "duration_seconds": 3.52,
+    "sample_rate": 24000,
+    "channels": 1,
+    "peak_linear": 0.48268580436706543,
+    "peak_dbfs": -6.326709469066653,
+    "whole_file_rms_dbfs": -24.608170452764803,
+    "samples_at_or_above_full_scale": 0,
+    "all_samples_finite": true
+  },
+  "dry_sha256": "c48ff998213ec067002b93266d029ffbc468e1b07ce8747960970764b6823dad",
+  "subjective_listening_performed": false,
+  "user_approved": false,
+  "integrated_into_game": false
+}

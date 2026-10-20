@@ -1,0 +1,410 @@
+{
+  "id": "combat_01_drydock",
+  "name": "潮蚀干船坞",
+  "type": "combat",
+  "logicalSize": [
+    20,
+    14
+  ],
+  "canvasPx": [
+    640,
+    448
+  ],
+  "originPx": [
+    320,
+    0
+  ],
+  "artScale": 1.0,
+  "visualPixelsPerLogicalPixel": 3,
+  "visualOccluderCoordinateSpace": "logicalPixels",
+  "visualOccluders": [
+    {
+      "name": "left_capstan",
+      "rectPx": [
+        66,
+        105,
+        80,
+        59
+      ],
+      "footYPx": 157,
+      "layer": "all"
+    },
+    {
+      "name": "back_cargo",
+      "rectPx": [
+        479,
+        142,
+        92,
+        57
+      ],
+      "footYPx": 194,
+      "layer": "all"
+    },
+    {
+      "name": "front_anchor_cargo",
+      "rectPx": [
+        380,
+        270,
+        91,
+        69
+      ],
+      "footYPx": 331,
+      "layer": "all"
+    },
+    {
+      "name": "ship_cradle",
+      "rectPx": [
+        68,
+        10,
+        202,
+        133
+      ],
+      "footYPx": 137,
+      "layer": "all"
+    }
+  ],
+  "walkablePolygonPx": [
+    {
+      "x": 280,
+      "y": 82
+    },
+    {
+      "x": 608,
+      "y": 189
+    },
+    {
+      "x": 613,
+      "y": 210
+    },
+    {
+      "x": 554,
+      "y": 245
+    },
+    {
+      "x": 542,
+      "y": 253
+    },
+    {
+      "x": 550,
+      "y": 281
+    },
+    {
+      "x": 520,
+      "y": 297
+    },
+    {
+      "x": 507,
+      "y": 282
+    },
+    {
+      "x": 373,
+      "y": 348
+    },
+    {
+      "x": 32,
+      "y": 193
+    }
+  ],
+  "obstaclePolygonsPx": [
+    {
+      "name": "water_back_of_upper_bridge",
+      "points": [
+        {
+          "x": 186,
+          "y": 131
+        },
+        {
+          "x": 254,
+          "y": 101
+        },
+        {
+          "x": 369,
+          "y": 145
+        },
+        {
+          "x": 333,
+          "y": 162
+        },
+        {
+          "x": 222,
+          "y": 122
+        }
+      ]
+    },
+    {
+      "name": "water_between_two_bridges",
+      "points": [
+        {
+          "x": 181,
+          "y": 149
+        },
+        {
+          "x": 202,
+          "y": 146
+        },
+        {
+          "x": 311,
+          "y": 186
+        },
+        {
+          "x": 321,
+          "y": 188
+        },
+        {
+          "x": 347,
+          "y": 205
+        },
+        {
+          "x": 290,
+          "y": 210
+        },
+        {
+          "x": 213,
+          "y": 244
+        },
+        {
+          "x": 108,
+          "y": 217
+        }
+      ]
+    },
+    {
+      "name": "water_front_of_lower_bridge",
+      "points": [
+        {
+          "x": 227,
+          "y": 265
+        },
+        {
+          "x": 307,
+          "y": 228
+        },
+        {
+          "x": 326,
+          "y": 236
+        },
+        {
+          "x": 264,
+          "y": 292
+        }
+      ]
+    },
+    {
+      "name": "ship_ribs_and_cradle_base",
+      "points": [
+        {
+          "x": 81,
+          "y": 132
+        },
+        {
+          "x": 255,
+          "y": 78
+        },
+        {
+          "x": 264,
+          "y": 83
+        },
+        {
+          "x": 91,
+          "y": 145
+        }
+      ]
+    },
+    {
+      "name": "left_capstan_base",
+      "points": [
+        {
+          "x": 72,
+          "y": 151
+        },
+        {
+          "x": 108,
+          "y": 136
+        },
+        {
+          "x": 138,
+          "y": 144
+        },
+        {
+          "x": 120,
+          "y": 157
+        },
+        {
+          "x": 90,
+          "y": 163
+        }
+      ]
+    },
+    {
+      "name": "back_right_crates_barrel_base",
+      "points": [
+        {
+          "x": 481,
+          "y": 167
+        },
+        {
+          "x": 505,
+          "y": 162
+        },
+        {
+          "x": 563,
+          "y": 180
+        },
+        {
+          "x": 568,
+          "y": 192
+        },
+        {
+          "x": 551,
+          "y": 198
+        },
+        {
+          "x": 497,
+          "y": 182
+        }
+      ]
+    },
+    {
+      "name": "front_anchor_crate_base",
+      "points": [
+        {
+          "x": 384,
+          "y": 323
+        },
+        {
+          "x": 404,
+          "y": 307
+        },
+        {
+          "x": 448,
+          "y": 313
+        },
+        {
+          "x": 460,
+          "y": 319
+        },
+        {
+          "x": 431,
+          "y": 333
+        },
+        {
+          "x": 401,
+          "y": 336
+        }
+      ]
+    }
+  ],
+  "doors": [
+    {
+      "from": "entry",
+      "screenEdgePx": [
+        535,
+        279
+      ],
+      "triggerSizePx": [
+        28,
+        22
+      ]
+    },
+    {
+      "to": "next",
+      "screenEdgePx": [
+        440,
+        145
+      ],
+      "triggerSizePx": [
+        28,
+        22
+      ]
+    }
+  ],
+  "markers": {
+    "arrival": {
+      "screenFootPx": [
+        499,
+        254
+      ]
+    },
+    "player": {
+      "screenFootPx": [
+        499,
+        254
+      ]
+    },
+    "reward": {
+      "screenFootPx": [
+        430,
+        247
+      ]
+    },
+    "enemies": [
+      {
+        "screenFootPx": [
+          431,
+          203
+        ]
+      },
+      {
+        "screenFootPx": [
+          522,
+          218
+        ]
+      },
+      {
+        "screenFootPx": [
+          367,
+          285
+        ]
+      },
+      {
+        "screenFootPx": [
+          304,
+          110
+        ]
+      }
+    ]
+  },
+  "layoutAuthoring": {
+    "author": "Shen Hanyang",
+    "date": "2026-10-20",
+    "coordinateSpace": "logical image pixels; visual pixels / 3; y down",
+    "navigation": "forward only; entry never returns to a visited node",
+    "playerClearanceRadiusPx": 8,
+    "requiredLocalRoutes": {
+      "upper_bridge": {
+        "start": [
+          180,
+          139
+        ],
+        "end": [
+          360,
+          181
+        ],
+        "boundsPx": [
+          165,
+          118,
+          375,
+          198
+        ]
+      },
+      "lower_bridge": {
+        "start": [
+          200,
+          255
+        ],
+        "end": [
+          340,
+          220
+        ],
+        "boundsPx": [
+          185,
+          213,
+          350,
+          276
+        ]
+      }
+    },
+    "notes": "U-shaped dock, two individually open bridges across a three-part water basin. The upper basin contour follows the bridge deck edge at its western mouth. Ship cradle, capstan and cargo use their floor footprints.",
+    "reviewScope": "Authored art registration plus deterministic clearance/connectivity QA. Runtime playthrough is a separate check."
+  }
+}

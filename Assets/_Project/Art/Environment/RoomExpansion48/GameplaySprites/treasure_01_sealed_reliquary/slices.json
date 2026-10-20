@@ -1,0 +1,76 @@
+{
+  "id": "treasure_01_sealed_reliquary",
+  "canvasPx": [
+    1632,
+    1200
+  ],
+  "pieces": [
+    {
+      "file": "object_00.png",
+      "name": "north_column",
+      "rect": [
+        747,
+        183,
+        912,
+        468
+      ],
+      "footYPx": 441
+    },
+    {
+      "file": "object_01.png",
+      "name": "west_column",
+      "rect": [
+        468,
+        312,
+        636,
+        608
+      ],
+      "footYPx": 603
+    },
+    {
+      "file": "object_02.png",
+      "name": "east_column",
+      "rect": [
+        1107,
+        423,
+        1284,
+        723
+      ],
+      "footYPx": 705
+    },
+    {
+      "file": "object_03.png",
+      "name": "reliquary",
+      "rect": [
+        683,
+        468,
+        1046,
+        718
+      ],
+      "footYPx": 702
+    },
+    {
+      "file": "object_04.png",
+      "name": "left_wall_cargo",
+      "rect": [
+        222,
+        363,
+        468,
+        576
+      ],
+      "footYPx": 546
+    },
+    {
+      "file": "object_05.png",
+      "name": "right_wall_supplies",
+      "rect": [
+        1305,
+        486,
+        1500,
+        678
+      ],
+      "footYPx": 663
+    }
+  ],
+  "exactOverlayReconstruction": true
+}

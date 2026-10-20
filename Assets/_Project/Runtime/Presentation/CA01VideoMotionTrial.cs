@@ -65,6 +65,14 @@ namespace Whisper.Presentation
         public string ResourceIssue => _resourceIssue;
         public string CurrentClip { get; private set; }
         public int CurrentFrame { get; private set; }
+        private string _cinematicAction;
+        private Vector2 _cinematicFacing;
+        private float _cinematicAge;
+
+        public void SetCinematicPose(string action, Vector2 facing, float age)
+        { _cinematicAction = action; _cinematicFacing = facing; _cinematicAge = age; }
+
+        public void ClearCinematicPose() { _cinematicAction = null; }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics()
@@ -147,6 +155,13 @@ namespace Whisper.Presentation
         private void LateUpdate()
         {
             if (!ResourcesReady) return;
+            if (!string.IsNullOrEmpty(_cinematicAction))
+            {
+                GetDirection(_cinematicFacing, out var direction, out var flip);
+                SampleTimed(_cinematicAction, direction, flip, _cinematicAge, _cinematicAction != "interact");
+                ApplyVideoSprite();
+                return;
+            }
             // Freeze the visible frame as well as its clock during pause and impact stop.
             if (_sampledSprite != null && (Time.deltaTime <= 0 || (_player != null && _player.IsImpactPaused)))
             {

@@ -1,0 +1,109 @@
+{
+  "id": "boss_01_drowned_cathedral",
+  "canvasPx": [
+    2496,
+    1632
+  ],
+  "pieces": [
+    {
+      "file": "object_00.png",
+      "name": "north_column",
+      "rect": [
+        1086,
+        408,
+        1179,
+        570
+      ],
+      "footYPx": 555
+    },
+    {
+      "file": "object_01.png",
+      "name": "west_column",
+      "rect": [
+        522,
+        588,
+        612,
+        760
+      ],
+      "footYPx": 747
+    },
+    {
+      "file": "object_02.png",
+      "name": "south_west_column",
+      "rect": [
+        748,
+        769,
+        835,
+        930
+      ],
+      "footYPx": 912
+    },
+    {
+      "file": "object_03.png",
+      "name": "south_column",
+      "rect": [
+        1173,
+        927,
+        1267,
+        1098
+      ],
+      "footYPx": 1086
+    },
+    {
+      "file": "object_04.png",
+      "name": "east_column",
+      "rect": [
+        1818,
+        678,
+        1905,
+        843
+      ],
+      "footYPx": 846
+    },
+    {
+      "file": "object_05.png",
+      "name": "west_pews",
+      "rect": [
+        561,
+        456,
+        921,
+        626
+      ],
+      "footYPx": 612
+    },
+    {
+      "file": "object_06.png",
+      "name": "organ_cargo",
+      "rect": [
+        372,
+        285,
+        744,
+        612
+      ],
+      "footYPx": 591
+    },
+    {
+      "file": "object_07.png",
+      "name": "east_pews",
+      "rect": [
+        2016,
+        711,
+        2340,
+        918
+      ],
+      "footYPx": 891
+    },
+    {
+      "file": "object_08.png",
+      "name": "front_cargo",
+      "rect": [
+        1527,
+        1067,
+        1764,
+        1281
+      ],
+      "footYPx": 1254
+    }
+  ],
+  "exactOverlayReconstruction": true
+}

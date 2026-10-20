@@ -2,11 +2,13 @@ using System.Collections;
 using System.Linq;
 using NUnit.Framework;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.LowLevel;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
-using UnityEngine.UIElements;
+using UnityEngine.UI;
+using TMPro;
 using Whisper.Levels;
 using Whisper.Presentation;
 
@@ -18,14 +20,12 @@ namespace Whisper.Tests.PlayMode
         private DrownedPortCampaign _campaign;
         private CampaignHudController _hud;
         private Keyboard _keyboard;
+        private Mouse _mouse;
+        private Gamepad _gamepad;
         private InputSettings.BackgroundBehavior _background;
 #if UNITY_EDITOR
         private InputSettings.EditorInputBehaviorInPlayMode _editorInput;
 #endif
-        private static void Submit(Button button)
-        {
-            using (var evt = NavigationSubmitEvent.GetPooled()) { evt.target = button; button.SendEvent(evt); }
-        }
         [UnitySetUp] public IEnumerator Setup()
         {
             Time.timeScale = 1;
@@ -38,118 +38,211 @@ namespace Whisper.Tests.PlayMode
             _keyboard = InputSystem.AddDevice<Keyboard>();
             yield return SceneManager.LoadSceneAsync("Assets/_Project/Scenes/DrownedPortL01_25D/Playable.unity");
             yield return null;
+            yield return null;
             _scene = SceneManager.GetActiveScene();
             _campaign = Object.FindAnyObjectByType<DrownedPortCampaign>();
             _hud = _campaign.GetComponentInChildren<CampaignHudController>();
-            Assert.That(_hud, Is.Not.Null); Assert.That(_hud.Ready, Is.True);
+            Assert.That(_hud, Is.Not.Null);
+            Assert.That(_hud.Ready, Is.True);
         }
         [UnityTearDown] public IEnumerator Cleanup()
         {
             Time.timeScale = 1;
             if (_scene.IsValid() && _scene.isLoaded)
             {
-                SceneManager.SetActiveScene(SceneManager.CreateScene("Campaign UI test cleanup"));
+                SceneManager.SetActiveScene(SceneManager.CreateScene("Canvas UI test cleanup"));
                 yield return SceneManager.UnloadSceneAsync(_scene);
             }
             Time.timeScale = 1;
             if (_keyboard != null) InputSystem.RemoveDevice(_keyboard);
+            if (_mouse != null) InputSystem.RemoveDevice(_mouse);
+            if (_gamepad != null) InputSystem.RemoveDevice(_gamepad);
             InputSystem.settings.backgroundBehavior = _background;
 #if UNITY_EDITOR
             InputSystem.settings.editorInputBehaviorInPlayMode = _editorInput;
 #endif
         }
-        [UnityTest] public IEnumerator RealUxmlShowsInitialOfferAndSubmitChargesExactlyOnce()
+        [UnityTest] public IEnumerator BrowsingDoesNotChargeAndExplicitAcceptanceChargesExactlyOnce()
         {
             var offer = _campaign.Blessings.PendingOffer;
-            var buttons = _hud.Root.Q<ScrollView>("modalBody").Query<Button>().ToList();
-            Assert.That(buttons.Count, Is.EqualTo(offer.Candidates.Count));
+            var view = _hud.BlessingView;
+            Assert.That(view.CardButtons.Count(button => button.gameObject.activeInHierarchy), Is.EqualTo(offer.Candidates.Count));
             var before = _campaign.PlayerSan.Current;
-            Submit(buttons[0]); Submit(buttons[0]);
+            view.CardButtons[1].onClick.Invoke();
+            yield return null;
+            Assert.That(_hud.SelectedBlessing, Is.EqualTo(1));
+            Assert.That(_campaign.Blessings.Owned, Is.Empty);
+            Assert.That(_campaign.PlayerSan.Current, Is.EqualTo(before));
+            view.AcceptButton.onClick.Invoke();
+            view.AcceptButton.onClick.Invoke();
             Assert.That(_campaign.TryChooseBlessing(0), Is.False);
-            Assert.That(_campaign.Blessings.Owned.Count, Is.EqualTo(1));
-            Assert.That(_campaign.PlayerSan.Current, Is.EqualTo(before - offer.Candidates[0].SelectionSanCost));
+            Assert.That(_campaign.Blessings.Owned.Single().Id, Is.EqualTo(offer.Candidates[1].Id));
+            Assert.That(_campaign.PlayerSan.Current, Is.EqualTo(Mathf.Max(0, before - offer.Candidates[1].SelectionSanCost)));
             yield return null;
-            Assert.That(_hud.Binding.Owned.Count, Is.EqualTo(1));
+            Assert.That(view.IsVisible, Is.False);
+            Assert.That(Time.timeScale, Is.EqualTo(1));
             LogAssert.NoUnexpectedReceived();
         }
-        [UnityTest] public IEnumerator RealUxmlStylesPositionHudAndKeepRewardModalInsideViewport()
+        [UnityTest] public IEnumerator CanvasHasOneEventSystemAndReadableFontsWithControlsInsideViewport()
         {
-            var root = _hud.Root;
-            var stats = root.Q("statsPanel");
-            var toolbar = root.Q("toolbar");
-            var modal = root.Q("modalPanel");
-            for (var frame = 0; frame < 10; frame++)
+            yield return null;
+            Canvas.ForceUpdateCanvases();
+            var canvas = _hud.GetComponent<Canvas>();
+            Assert.That(canvas.renderMode, Is.EqualTo(RenderMode.ScreenSpaceOverlay));
+            Assert.That(_hud.GetComponent<CanvasScaler>().uiScaleMode, Is.EqualTo(CanvasScaler.ScaleMode.ScaleWithScreenSize));
+            Assert.That(_hud.GetComponent<GraphicRaycaster>(), Is.Not.Null);
+            Assert.That(Object.FindObjectsByType<EventSystem>(FindObjectsSortMode.None).Length, Is.EqualTo(1));
+            foreach (var text in _hud.BlessingView.Root.GetComponentsInChildren<TMP_Text>())
             {
-                yield return null;
-                if (root.panel != null && root.worldBound.width > 0 && modal.worldBound.width > 0) break;
+                Assert.That(text.font, Is.Not.Null, text.name);
+                Assert.That(text.font.HasCharacters(text.text, out uint[] missing, true, false), Is.True, text.name + " missing glyphs");
+                Assert.That(text.enableAutoSizing, Is.False, text.name);
             }
-            yield return null;
-
-            Assert.That(root.panel, Is.Not.Null);
-            Assert.That(stats.resolvedStyle.position, Is.EqualTo(Position.Absolute));
-            Assert.That(toolbar.resolvedStyle.flexDirection, Is.EqualTo(FlexDirection.Row));
-            Assert.That(stats.resolvedStyle.backgroundColor.a, Is.GreaterThan(.9f));
-            Assert.That(modal.resolvedStyle.backgroundColor.a, Is.GreaterThan(.9f));
-            Assert.That(root.Q("modalShade").resolvedStyle.display, Is.EqualTo(DisplayStyle.Flex));
-
-            var viewport = root.worldBound;
-            var bounds = modal.worldBound;
-            foreach (var value in new[] { viewport.x, viewport.y, viewport.width, viewport.height,
-                bounds.x, bounds.y, bounds.width, bounds.height, stats.layout.width })
-                Assert.That(float.IsNaN(value) || float.IsInfinity(value), Is.False, "UI layout must be finite after real frames.");
-            Assert.That(viewport.width, Is.GreaterThan(0));
-            Assert.That(viewport.height, Is.GreaterThan(0));
-            Assert.That(bounds.width, Is.GreaterThan(0));
-            Assert.That(bounds.height, Is.GreaterThan(0));
-            Assert.That(stats.layout.width, Is.GreaterThan(0));
-            Assert.That(stats.layout.width, Is.LessThanOrEqualTo(381f));
-            Assert.That(bounds.width, Is.LessThanOrEqualTo(761f));
-            Assert.That(bounds.xMin, Is.GreaterThanOrEqualTo(viewport.xMin - 1f));
-            Assert.That(bounds.yMin, Is.GreaterThanOrEqualTo(viewport.yMin - 1f));
-            Assert.That(bounds.xMax, Is.LessThanOrEqualTo(viewport.xMax + 1f));
-            Assert.That(bounds.yMax, Is.LessThanOrEqualTo(viewport.yMax + 1f));
-            Assert.That(bounds.center.x, Is.EqualTo(viewport.center.x).Within(2f));
-            Assert.That(bounds.center.y, Is.EqualTo(viewport.center.y).Within(2f));
+            foreach (var button in _hud.BlessingView.CardButtons.Concat(new[] { _hud.BlessingView.AcceptButton, _hud.BlessingView.CancelButton }))
+            {
+                if (!button.gameObject.activeInHierarchy) continue;
+                var corners = new Vector3[4];
+                ((RectTransform)button.transform).GetWorldCorners(corners);
+                foreach (var corner in corners)
+                {
+                    Assert.That(corner.x, Is.InRange(-1f, Screen.width + 1f), button.name);
+                    Assert.That(corner.y, Is.InRange(-1f, Screen.height + 1f), button.name);
+                }
+            }
             LogAssert.NoUnexpectedReceived();
         }
-        [UnityTest] public IEnumerator ReenableAndTwoRestartsBindCurrentServiceAndIgnoreOldButtons()
+        [UnityTest] public IEnumerator CancelReopenAndRestartsKeepTheCorrectRewardSnapshot()
         {
-            var oldButton = _hud.Root.Q<ScrollView>("modalBody").Query<Button>().First();
+            var offer = _campaign.Blessings.PendingOffer;
             var oldService = _campaign.Blessings;
-            _campaign.StartSeededRun(42); _campaign.StartSeededRun(43);
+            var before = _campaign.PlayerSan.Current;
+            _hud.BlessingView.CancelButton.onClick.Invoke();
+            yield return null;
+            Assert.That(_campaign.Blessings.Owned, Is.Empty);
+            Assert.That(_campaign.PlayerSan.Current, Is.EqualTo(before));
+            _campaign.OpenBlessingReward();
+            yield return null;
+            Assert.That(_campaign.Blessings.PendingOffer, Is.SameAs(offer));
+            _campaign.StartSeededRun(42);
+            _campaign.StartSeededRun(43);
             yield return null;
             Assert.That(_hud.Binding.Service, Is.SameAs(_campaign.Blessings));
-            Assert.That(_hud.Binding.Service, Is.Not.SameAs(oldService));
-            Submit(oldButton);
+            Assert.That(_hud.Binding.Confirm(oldService, offer, offer.Candidates[0].Id), Is.False);
             Assert.That(_campaign.Blessings.Owned, Is.Empty);
             _hud.enabled = false;
             oldService.OpenOffer("old-service-after-disable", 3);
             _hud.enabled = true;
             yield return null;
             Assert.That(_hud.Binding.Offer, Is.SameAs(_campaign.Blessings.PendingOffer));
-            Assert.That(_hud.Root.Q<ScrollView>("modalBody").Query<Button>().ToList().Count,
-                Is.EqualTo(_campaign.Blessings.PendingOffer.Candidates.Count));
+            Assert.That(_hud.BlessingView.IsVisible, Is.True);
             LogAssert.NoUnexpectedReceived();
         }
-        [UnityTest] public IEnumerator ClosingSettingsPreservesUnderlyingRewardPauseAndDisablingUiRestoresFallback()
+        [UnityTest] public IEnumerator ClosingSettingsPreservesRewardPauseAndDisableRestoresFallback()
         {
-            _hud.OpenSettings(); yield return null;
+            _hud.OpenSettings();
+            yield return null;
             Assert.That(_campaign.PresentationMenuOpen, Is.True);
-            Submit(_hud.Root.Q<Button>("modalCancel")); yield return null;
+            _hud.Root.Q<Button>("modalCancel").onClick.Invoke();
+            yield return null;
             Assert.That(_campaign.PresentationMenuOpen, Is.False);
             Assert.That(_campaign.BlessingChoiceOpen, Is.True);
-            Assert.That(Time.timeScale, Is.Zero, "Closing settings must not unpause a pending reward.");
+            Assert.That(Time.timeScale, Is.Zero);
             _hud.enabled = false;
-            Assert.That(_campaign.PresentationMenuOpen, Is.False);
             Assert.That(_campaign.PlayerInput.PointerBlocked, Is.False);
-            _hud.enabled = true; yield return null;
+            _hud.enabled = true;
+            yield return null;
             Assert.That(_hud.Ready, Is.True);
             LogAssert.NoUnexpectedReceived();
         }
-        [UnityTest] public IEnumerator ExhaustedPoolCompletesEntranceWithoutLeavingInvisibleRewardModal()
+        [UnityTest] public IEnumerator NumericKeyBrowsesWithoutConfirmingAndAcceptanceBlocksGameplayInput()
+        {
+            InputSystem.QueueStateEvent(_keyboard, new KeyboardState(Key.Digit2, Key.J, Key.Space));
+            yield return null;
+            yield return null;
+            Assert.That(_campaign.Blessings.Owned, Is.Empty);
+            Assert.That(_hud.SelectedBlessing, Is.EqualTo(1));
+            InputSystem.QueueStateEvent(_keyboard, new KeyboardState());
+            yield return null;
+            yield return null;
+            _hud.BlessingView.AcceptButton.onClick.Invoke();
+            Assert.That(_campaign.PlayerInput.AttackPressed, Is.False);
+            Assert.That(_campaign.PlayerInput.DashPressed, Is.False);
+            Assert.That(_campaign.Blessings.Owned.Count, Is.EqualTo(1));
+            yield return null;
+            LogAssert.NoUnexpectedReceived();
+        }
+        [UnityTest] public IEnumerator ZeroSanStillAllowsThePricedRewardAndChargesOnlyToZero()
+        {
+            var offer = _campaign.Blessings.PendingOffer;
+            _campaign.PlayerSan.Initialize(100, 0);
+            _hud.SelectBlessing(0);
+            yield return null;
+            Assert.That(_hud.BlessingView.AcceptButton.interactable, Is.True);
+            _hud.BlessingView.AcceptButton.onClick.Invoke();
+            Assert.That(_campaign.PlayerSan.Current, Is.Zero);
+            Assert.That(_campaign.Blessings.Owned.Count, Is.EqualTo(1));
+            yield return null;
+            LogAssert.NoUnexpectedReceived();
+        }
+        [UnityTest] public IEnumerator HeldEscapeDoesNotOpenSettingsAfterCancellingReward()
+        {
+            InputSystem.QueueStateEvent(_keyboard, new KeyboardState(Key.Escape));
+            yield return null;
+            yield return null;
+            Assert.That(_campaign.BlessingChoiceOpen, Is.False);
+            Assert.That(_campaign.PresentationMenuOpen, Is.False);
+            InputSystem.QueueStateEvent(_keyboard, new KeyboardState());
+            yield return null;
+            LogAssert.NoUnexpectedReceived();
+        }
+        [UnityTest] public IEnumerator MouseRaycastsBrowseThenAcceptThroughTheInputModule()
+        {
+            _mouse = InputSystem.AddDevice<Mouse>();
+            var view = _hud.BlessingView;
+            var before = _campaign.PlayerSan.Current;
+            var offer = _campaign.Blessings.PendingOffer;
+            var target = (RectTransform)view.CardButtons[1].transform;
+            var point = (Vector2)target.TransformPoint(target.rect.center);
+            InputSystem.QueueStateEvent(_mouse, new MouseState { position = point });
+            yield return null;
+            InputSystem.QueueStateEvent(_mouse, new MouseState { position = point }.WithButton(MouseButton.Left));
+            yield return null;
+            InputSystem.QueueStateEvent(_mouse, new MouseState { position = point });
+            yield return null;
+            Assert.That(_hud.SelectedBlessing, Is.EqualTo(1));
+            Assert.That(_campaign.Blessings.Owned, Is.Empty);
+            Assert.That(_campaign.PlayerSan.Current, Is.EqualTo(before));
+            target = (RectTransform)view.AcceptButton.transform;
+            point = target.TransformPoint(target.rect.center);
+            InputSystem.QueueStateEvent(_mouse, new MouseState { position = point });
+            yield return null;
+            InputSystem.QueueStateEvent(_mouse, new MouseState { position = point }.WithButton(MouseButton.Left));
+            yield return null;
+            InputSystem.QueueStateEvent(_mouse, new MouseState { position = point });
+            yield return null;
+            Assert.That(_campaign.Blessings.Owned.Single().Id, Is.EqualTo(offer.Candidates[1].Id));
+            Assert.That(_campaign.PlayerSan.Current, Is.EqualTo(Mathf.Max(0, before - offer.Candidates[1].SelectionSanCost)));
+            LogAssert.NoUnexpectedReceived();
+        }
+        [UnityTest] public IEnumerator GamepadDirectionBrowsesAndSouthButtonConfirmsOnce()
+        {
+            _gamepad = InputSystem.AddDevice<Gamepad>();
+            yield return null;
+            InputSystem.QueueStateEvent(_gamepad, new GamepadState().WithButton(GamepadButton.DpadDown));
+            yield return null;
+            Assert.That(_hud.SelectedBlessing, Is.EqualTo(1));
+            Assert.That(_campaign.Blessings.Owned, Is.Empty);
+            InputSystem.QueueStateEvent(_gamepad, new GamepadState());
+            yield return null;
+            InputSystem.QueueStateEvent(_gamepad, new GamepadState().WithButton(GamepadButton.South));
+            yield return null;
+            yield return null;
+            Assert.That(_campaign.Blessings.Owned.Count, Is.EqualTo(1));
+            LogAssert.NoUnexpectedReceived();
+        }
+        [UnityTest] public IEnumerator ExhaustedPoolCompletesEntranceWithoutInvisibleModal()
         {
             var service = _campaign.Blessings;
-            // Exhaust through service APIs using separate rewards; then return to the original entrance.
             service.CancelPending();
             for (var i = 0; i < 18; i++)
             {
@@ -161,21 +254,8 @@ namespace Whisper.Tests.PlayMode
             yield return null;
             Assert.That(_campaign.RoomCleared, Is.True);
             Assert.That(_campaign.BlessingChoiceOpen, Is.False);
+            Assert.That(_hud.BlessingView.IsVisible, Is.False);
             Assert.That(Time.timeScale, Is.EqualTo(1));
-            LogAssert.NoUnexpectedReceived();
-        }
-        [UnityTest] public IEnumerator SameFrameUiCommandBlocksAttackDashAndDuplicateNumericConfirm()
-        {
-            InputSystem.QueueStateEvent(_keyboard, new KeyboardState(Key.J, Key.Space, Key.Digit1));
-            InputSystem.Update();
-            var button = _hud.Root.Q<ScrollView>("modalBody").Query<Button>().First();
-            Submit(button);
-            Assert.That(_campaign.PlayerInput.AttackPressed, Is.False);
-            Assert.That(_campaign.PlayerInput.DashPressed, Is.False);
-            yield return null;
-            Assert.That(_campaign.Blessings.Owned.Count, Is.EqualTo(1));
-            InputSystem.QueueStateEvent(_keyboard, new KeyboardState());
-            yield return null;
             LogAssert.NoUnexpectedReceived();
         }
     }

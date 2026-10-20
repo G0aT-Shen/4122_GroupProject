@@ -8,7 +8,9 @@
 
 ## 当前实现与目标架构的边界
 
-当前代码位于 `Assets/_Project/Runtime/`，编辑器工具位于 `Assets/_Project/Editor/`；`DrownedPortCampaign`用八种模板呈现seed房图首片，节点ID独立保存清房和奖励。RoomGraph与BlessingService已提供种子复现、分支回溯、入口/战后同神三选一、持有及成本接口；完整赐福效果和构筑仍待接入。入口用单张图及JSON多边形，其他房间用分层图及CSV；正交相机覆盖贴图边界，当前HUD与临时奖励界面为IMGUI，正式UI按ADR-0010接入。
+2026-10-20地图增量：入口后正常路线6–8房（含特殊房，不计入口与Boss），保留3房后San≥40提前Boss及单向推进。原入口与首战沉水广场保留，11套PPU48新增环境已接入独立JSON多边形碰撞、门位、交互、遮挡及`RoomNavigation2D`敌人绕障寻路；运行目录为原8项兼容引用加11项新增引用。以下描述保留较早架构边界，当前实现与验证见[项目基线](../docs/current-baseline.md)和[地图玩法证据](../docs/evidence/current/room-expansion-gameplay-2026-10-20/README.md)，深度难度缩放仍未实现。
+
+当前代码位于 `Assets/_Project/Runtime/`，编辑器工具位于 `Assets/_Project/Editor/`；`DrownedPortCampaign`用八种模板呈现seed房图首片，节点ID独立保存清房和奖励。RoomGraph与BlessingService已提供种子复现、单向分支与汇合、入口/战后同神三选一、持有及成本接口；完整赐福效果和构筑仍待接入。入口用单张图及JSON多边形，其他房间用分层图及CSV；正交相机覆盖贴图边界，当前HUD与临时奖励界面为IMGUI，正式UI按ADR-0010接入。
 
 以下ServiceLocator、EventBus、完整地图候选策略、加法场景加载、Tilemap和完整存档属于目标设计，尚未全部落地。正式决策以 `docs/decisions/` 为准；现行代码接口见 [房图与赐福接口](../docs/development/房图与赐福接口.md)，材料入口见 [文档索引](../docs/README.md)。
 

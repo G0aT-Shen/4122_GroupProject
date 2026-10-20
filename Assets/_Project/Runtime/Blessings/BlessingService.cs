@@ -67,7 +67,7 @@ namespace Whisper.Blessings
         public bool IsClaimed(string rewardId) => rewardId != null && _claimed.Contains(rewardId);
         public int SelectionCount(string blessingId) => blessingId != null && _selectionCounts.TryGetValue(blessingId, out var count) ? count : 0;
 
-        public BlessingOffer OpenOffer(string rewardId, int seed)
+        public BlessingOffer OpenOffer(string rewardId, int seed, BlessingGod? prayer = null)
         {
             if (_processing) throw new InvalidOperationException("A blessing transaction is already in progress.");
             if (string.IsNullOrWhiteSpace(rewardId)) throw new ArgumentException("Reward ID is required.", nameof(rewardId));
@@ -107,7 +107,8 @@ namespace Whisper.Blessings
                 var godIndex = 0;
                 for (; godIndex < gods.Length - 1 && godRoll >= godWeights[godIndex]; godIndex++)
                     godRoll -= godWeights[godIndex];
-                var god = gods[godIndex];
+                var god = prayer.HasValue && _catalog.Exists(entry => entry.God == prayer.Value && SelectionCount(entry.Id) == 0)
+                    ? prayer.Value : gods[godIndex];
                 var pool = _catalog.FindAll(entry => entry.God == god && SelectionCount(entry.Id) == 0);
                 var candidates = new List<BlessingDefinition>();
                 var ratio = (double)_san.Current / _san.Maximum;

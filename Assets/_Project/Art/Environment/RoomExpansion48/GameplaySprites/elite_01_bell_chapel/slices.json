@@ -1,0 +1,98 @@
+{
+  "id": "elite_01_bell_chapel",
+  "canvasPx": [
+    2112,
+    1440
+  ],
+  "pieces": [
+    {
+      "file": "object_00.png",
+      "name": "north_west_column",
+      "rect": [
+        645,
+        426,
+        777,
+        648
+      ],
+      "footYPx": 630
+    },
+    {
+      "file": "object_01.png",
+      "name": "north_east_column",
+      "rect": [
+        1350,
+        426,
+        1491,
+        651
+      ],
+      "footYPx": 633
+    },
+    {
+      "file": "object_02.png",
+      "name": "south_west_column",
+      "rect": [
+        633,
+        702,
+        768,
+        924
+      ],
+      "footYPx": 915
+    },
+    {
+      "file": "object_03.png",
+      "name": "south_east_column",
+      "rect": [
+        1361,
+        696,
+        1498,
+        924
+      ],
+      "footYPx": 918
+    },
+    {
+      "file": "object_04.png",
+      "name": "bell_frame",
+      "rect": [
+        858,
+        111,
+        1194,
+        483
+      ],
+      "footYPx": 468
+    },
+    {
+      "file": "object_05.png",
+      "name": "clapper",
+      "rect": [
+        1146,
+        429,
+        1305,
+        514
+      ],
+      "footYPx": 504
+    },
+    {
+      "file": "object_06.png",
+      "name": "rear_pew",
+      "rect": [
+        1491,
+        483,
+        1677,
+        624
+      ],
+      "footYPx": 603
+    },
+    {
+      "file": "object_07.png",
+      "name": "right_wall_cargo",
+      "rect": [
+        1680,
+        519,
+        1881,
+        709
+      ],
+      "footYPx": 690
+    }
+  ],
+  "exactOverlayReconstruction": true
+}

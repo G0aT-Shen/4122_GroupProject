@@ -1,0 +1,98 @@
+{
+  "id": "combat_04_tide_archive",
+  "canvasPx": [
+    1920,
+    1344
+  ],
+  "pieces": [
+    {
+      "file": "object_00.png",
+      "name": "north_map_table",
+      "rect": [
+        630,
+        447,
+        1023,
+        702
+      ],
+      "footYPx": 684
+    },
+    {
+      "file": "object_01.png",
+      "name": "south_map_table",
+      "rect": [
+        993,
+        589,
+        1369,
+        826
+      ],
+      "footYPx": 813
+    },
+    {
+      "file": "object_02.png",
+      "name": "left_scroll_cabinet",
+      "rect": [
+        183,
+        351,
+        390,
+        579
+      ],
+      "footYPx": 561
+    },
+    {
+      "file": "object_03.png",
+      "name": "rear_long_map_cabinet",
+      "rect": [
+        399,
+        240,
+        807,
+        537
+      ],
+      "footYPx": 519
+    },
+    {
+      "file": "object_04.png",
+      "name": "rear_scroll_rack",
+      "rect": [
+        777,
+        162,
+        903,
+        345
+      ],
+      "footYPx": 336
+    },
+    {
+      "file": "object_05.png",
+      "name": "rear_short_cabinet",
+      "rect": [
+        921,
+        240,
+        1092,
+        392
+      ],
+      "footYPx": 378
+    },
+    {
+      "file": "object_06.png",
+      "name": "right_cargo",
+      "rect": [
+        1548,
+        525,
+        1776,
+        711
+      ],
+      "footYPx": 684
+    },
+    {
+      "file": "object_07.png",
+      "name": "front_anchor_cargo",
+      "rect": [
+        1245,
+        871,
+        1431,
+        1035
+      ],
+      "footYPx": 1005
+    }
+  ],
+  "exactOverlayReconstruction": true
+}

@@ -1,0 +1,98 @@
+{
+  "id": "shop_01_manifest_exchange",
+  "canvasPx": [
+    1632,
+    1200
+  ],
+  "pieces": [
+    {
+      "file": "object_00.png",
+      "name": "south_west_column",
+      "rect": [
+        522,
+        351,
+        642,
+        595
+      ],
+      "footYPx": 588
+    },
+    {
+      "file": "object_01.png",
+      "name": "south_east_column",
+      "rect": [
+        879,
+        606,
+        1026,
+        765
+      ],
+      "footYPx": 753
+    },
+    {
+      "file": "object_02.png",
+      "name": "north_west_scale_column",
+      "rect": [
+        717,
+        177,
+        804,
+        456
+      ],
+      "footYPx": 441
+    },
+    {
+      "file": "object_03.png",
+      "name": "north_east_scale_column",
+      "rect": [
+        966,
+        321,
+        1053,
+        561
+      ],
+      "footYPx": 543
+    },
+    {
+      "file": "object_04.png",
+      "name": "trade_counter",
+      "rect": [
+        672,
+        336,
+        1032,
+        641
+      ],
+      "footYPx": 639
+    },
+    {
+      "file": "object_05.png",
+      "name": "left_wall_cargo",
+      "rect": [
+        228,
+        381,
+        489,
+        583
+      ],
+      "footYPx": 561
+    },
+    {
+      "file": "object_06.png",
+      "name": "back_shelf",
+      "rect": [
+        573,
+        240,
+        717,
+        447
+      ],
+      "footYPx": 441
+    },
+    {
+      "file": "object_07.png",
+      "name": "right_wall_goods",
+      "rect": [
+        1140,
+        432,
+        1446,
+        669
+      ],
+      "footYPx": 645
+    }
+  ],
+  "exactOverlayReconstruction": true
+}

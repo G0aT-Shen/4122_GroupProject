@@ -1,0 +1,3100 @@
+{
+  "executedUtc": "2026-10-20T00:53:33.5736155Z",
+  "unityVersion": "6000.6.2f1",
+  "baseCommit": "193958acad7a0959d1a775c9b9e7b48442bf37fa",
+  "source": "Current working tree, live Unity Editor executing RoomGraphGenerator; three generations per seed with an intervening different seed.",
+  "scope": "Graph data assertions only; no manual room traversal or combat.",
+  "seedCount": 24,
+  "results": [
+    {
+      "seed": 20261005,
+      "mainPathCount": 6,
+      "mainPath": [
+        {
+          "id": "room-01",
+          "kind": "Combat",
+          "rewardSeed": 2014401808
+        },
+        {
+          "id": "room-02",
+          "kind": "Elite",
+          "rewardSeed": 79133959
+        },
+        {
+          "id": "room-03",
+          "kind": "Combat",
+          "rewardSeed": 1924467350
+        },
+        {
+          "id": "room-04",
+          "kind": "Rest",
+          "rewardSeed": 1365870397
+        },
+        {
+          "id": "room-05",
+          "kind": "Shop",
+          "rewardSeed": 229328211
+        },
+        {
+          "id": "room-06",
+          "kind": "Combat",
+          "rewardSeed": 1599171024
+        }
+      ],
+      "nodes": [
+        {
+          "id": "entrance",
+          "kind": "Entrance",
+          "depth": 0,
+          "neighbors": [
+            "room-01"
+          ]
+        },
+        {
+          "id": "room-01",
+          "kind": "Combat",
+          "depth": 1,
+          "neighbors": [
+            "entrance",
+            "room-02",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-02",
+          "kind": "Elite",
+          "depth": 2,
+          "neighbors": [
+            "room-01",
+            "room-03",
+            "branch-3",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-03",
+          "kind": "Combat",
+          "depth": 3,
+          "neighbors": [
+            "room-02",
+            "room-04",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-04",
+          "kind": "Rest",
+          "depth": 4,
+          "neighbors": [
+            "room-03",
+            "room-05",
+            "branch-3",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-05",
+          "kind": "Shop",
+          "depth": 5,
+          "neighbors": [
+            "room-04",
+            "room-06",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-06",
+          "kind": "Combat",
+          "depth": 6,
+          "neighbors": [
+            "room-05",
+            "boss"
+          ]
+        },
+        {
+          "id": "branch-3",
+          "kind": "Blessing",
+          "depth": 3,
+          "neighbors": [
+            "room-02",
+            "room-04",
+            "boss"
+          ]
+        },
+        {
+          "id": "boss",
+          "kind": "Boss",
+          "depth": 7,
+          "neighbors": []
+        }
+      ],
+      "checks": {
+        "threeGenerationsIdentical": true,
+        "mainPathFiveOrSix": true,
+        "firstRoomCombat": true,
+        "fourthRoomRest": true,
+        "ordinaryEdgesReversible": true,
+        "noAdjacentRepeatedKind": true,
+        "restReachableFromEveryOrdinaryNode": true,
+        "oneRejoiningBranch": true,
+        "bossTerminal": true
+      },
+      "passed": true
+    },
+    {
+      "seed": -1,
+      "mainPathCount": 5,
+      "mainPath": [
+        {
+          "id": "room-01",
+          "kind": "Combat",
+          "rewardSeed": 1002897798
+        },
+        {
+          "id": "room-02",
+          "kind": "Treasure",
+          "rewardSeed": 1412011072
+        },
+        {
+          "id": "room-03",
+          "kind": "Combat",
+          "rewardSeed": 760389092
+        },
+        {
+          "id": "room-04",
+          "kind": "Rest",
+          "rewardSeed": 2026928803
+        },
+        {
+          "id": "room-05",
+          "kind": "Combat",
+          "rewardSeed": 1379662799
+        }
+      ],
+      "nodes": [
+        {
+          "id": "entrance",
+          "kind": "Entrance",
+          "depth": 0,
+          "neighbors": [
+            "room-01"
+          ]
+        },
+        {
+          "id": "room-01",
+          "kind": "Combat",
+          "depth": 1,
+          "neighbors": [
+            "entrance",
+            "room-02",
+            "branch-2",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-02",
+          "kind": "Treasure",
+          "depth": 2,
+          "neighbors": [
+            "room-01",
+            "room-03",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-03",
+          "kind": "Combat",
+          "depth": 3,
+          "neighbors": [
+            "room-02",
+            "room-04",
+            "branch-2",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-04",
+          "kind": "Rest",
+          "depth": 4,
+          "neighbors": [
+            "room-03",
+            "room-05",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-05",
+          "kind": "Combat",
+          "depth": 5,
+          "neighbors": [
+            "room-04",
+            "boss"
+          ]
+        },
+        {
+          "id": "branch-2",
+          "kind": "Blessing",
+          "depth": 2,
+          "neighbors": [
+            "room-01",
+            "room-03",
+            "boss"
+          ]
+        },
+        {
+          "id": "boss",
+          "kind": "Boss",
+          "depth": 6,
+          "neighbors": []
+        }
+      ],
+      "checks": {
+        "threeGenerationsIdentical": true,
+        "mainPathFiveOrSix": true,
+        "firstRoomCombat": true,
+        "fourthRoomRest": true,
+        "ordinaryEdgesReversible": true,
+        "noAdjacentRepeatedKind": true,
+        "restReachableFromEveryOrdinaryNode": true,
+        "oneRejoiningBranch": true,
+        "bossTerminal": true
+      },
+      "passed": true
+    },
+    {
+      "seed": -2147483648,
+      "mainPathCount": 6,
+      "mainPath": [
+        {
+          "id": "room-01",
+          "kind": "Combat",
+          "rewardSeed": 1649316172
+        },
+        {
+          "id": "room-02",
+          "kind": "Shop",
+          "rewardSeed": 442452829
+        },
+        {
+          "id": "room-03",
+          "kind": "Blessing",
+          "rewardSeed": 1945678308
+        },
+        {
+          "id": "room-04",
+          "kind": "Rest",
+          "rewardSeed": 949569752
+        },
+        {
+          "id": "room-05",
+          "kind": "Elite",
+          "rewardSeed": 587775835
+        },
+        {
+          "id": "room-06",
+          "kind": "Combat",
+          "rewardSeed": 1003550677
+        }
+      ],
+      "nodes": [
+        {
+          "id": "entrance",
+          "kind": "Entrance",
+          "depth": 0,
+          "neighbors": [
+            "room-01"
+          ]
+        },
+        {
+          "id": "room-01",
+          "kind": "Combat",
+          "depth": 1,
+          "neighbors": [
+            "entrance",
+            "room-02",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-02",
+          "kind": "Shop",
+          "depth": 2,
+          "neighbors": [
+            "room-01",
+            "room-03",
+            "branch-3",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-03",
+          "kind": "Blessing",
+          "depth": 3,
+          "neighbors": [
+            "room-02",
+            "room-04",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-04",
+          "kind": "Rest",
+          "depth": 4,
+          "neighbors": [
+            "room-03",
+            "room-05",
+            "branch-3",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-05",
+          "kind": "Elite",
+          "depth": 5,
+          "neighbors": [
+            "room-04",
+            "room-06",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-06",
+          "kind": "Combat",
+          "depth": 6,
+          "neighbors": [
+            "room-05",
+            "boss"
+          ]
+        },
+        {
+          "id": "branch-3",
+          "kind": "Combat",
+          "depth": 3,
+          "neighbors": [
+            "room-02",
+            "room-04",
+            "boss"
+          ]
+        },
+        {
+          "id": "boss",
+          "kind": "Boss",
+          "depth": 7,
+          "neighbors": []
+        }
+      ],
+      "checks": {
+        "threeGenerationsIdentical": true,
+        "mainPathFiveOrSix": true,
+        "firstRoomCombat": true,
+        "fourthRoomRest": true,
+        "ordinaryEdgesReversible": true,
+        "noAdjacentRepeatedKind": true,
+        "restReachableFromEveryOrdinaryNode": true,
+        "oneRejoiningBranch": true,
+        "bossTerminal": true
+      },
+      "passed": true
+    },
+    {
+      "seed": 2147483647,
+      "mainPathCount": 6,
+      "mainPath": [
+        {
+          "id": "room-01",
+          "kind": "Combat",
+          "rewardSeed": 1649316172
+        },
+        {
+          "id": "room-02",
+          "kind": "Shop",
+          "rewardSeed": 442452829
+        },
+        {
+          "id": "room-03",
+          "kind": "Blessing",
+          "rewardSeed": 1945678308
+        },
+        {
+          "id": "room-04",
+          "kind": "Rest",
+          "rewardSeed": 949569752
+        },
+        {
+          "id": "room-05",
+          "kind": "Elite",
+          "rewardSeed": 587775835
+        },
+        {
+          "id": "room-06",
+          "kind": "Combat",
+          "rewardSeed": 1003550677
+        }
+      ],
+      "nodes": [
+        {
+          "id": "entrance",
+          "kind": "Entrance",
+          "depth": 0,
+          "neighbors": [
+            "room-01"
+          ]
+        },
+        {
+          "id": "room-01",
+          "kind": "Combat",
+          "depth": 1,
+          "neighbors": [
+            "entrance",
+            "room-02",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-02",
+          "kind": "Shop",
+          "depth": 2,
+          "neighbors": [
+            "room-01",
+            "room-03",
+            "branch-3",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-03",
+          "kind": "Blessing",
+          "depth": 3,
+          "neighbors": [
+            "room-02",
+            "room-04",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-04",
+          "kind": "Rest",
+          "depth": 4,
+          "neighbors": [
+            "room-03",
+            "room-05",
+            "branch-3",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-05",
+          "kind": "Elite",
+          "depth": 5,
+          "neighbors": [
+            "room-04",
+            "room-06",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-06",
+          "kind": "Combat",
+          "depth": 6,
+          "neighbors": [
+            "room-05",
+            "boss"
+          ]
+        },
+        {
+          "id": "branch-3",
+          "kind": "Combat",
+          "depth": 3,
+          "neighbors": [
+            "room-02",
+            "room-04",
+            "boss"
+          ]
+        },
+        {
+          "id": "boss",
+          "kind": "Boss",
+          "depth": 7,
+          "neighbors": []
+        }
+      ],
+      "checks": {
+        "threeGenerationsIdentical": true,
+        "mainPathFiveOrSix": true,
+        "firstRoomCombat": true,
+        "fourthRoomRest": true,
+        "ordinaryEdgesReversible": true,
+        "noAdjacentRepeatedKind": true,
+        "restReachableFromEveryOrdinaryNode": true,
+        "oneRejoiningBranch": true,
+        "bossTerminal": true
+      },
+      "passed": true
+    },
+    {
+      "seed": 0,
+      "mainPathCount": 6,
+      "mainPath": [
+        {
+          "id": "room-01",
+          "kind": "Combat",
+          "rewardSeed": 1649316166
+        },
+        {
+          "id": "room-02",
+          "kind": "Shop",
+          "rewardSeed": 442452829
+        },
+        {
+          "id": "room-03",
+          "kind": "Blessing",
+          "rewardSeed": 1945678308
+        },
+        {
+          "id": "room-04",
+          "kind": "Rest",
+          "rewardSeed": 949569752
+        },
+        {
+          "id": "room-05",
+          "kind": "Elite",
+          "rewardSeed": 587775847
+        },
+        {
+          "id": "room-06",
+          "kind": "Combat",
+          "rewardSeed": 1003550677
+        }
+      ],
+      "nodes": [
+        {
+          "id": "entrance",
+          "kind": "Entrance",
+          "depth": 0,
+          "neighbors": [
+            "room-01"
+          ]
+        },
+        {
+          "id": "room-01",
+          "kind": "Combat",
+          "depth": 1,
+          "neighbors": [
+            "entrance",
+            "room-02",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-02",
+          "kind": "Shop",
+          "depth": 2,
+          "neighbors": [
+            "room-01",
+            "room-03",
+            "branch-3",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-03",
+          "kind": "Blessing",
+          "depth": 3,
+          "neighbors": [
+            "room-02",
+            "room-04",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-04",
+          "kind": "Rest",
+          "depth": 4,
+          "neighbors": [
+            "room-03",
+            "room-05",
+            "branch-3",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-05",
+          "kind": "Elite",
+          "depth": 5,
+          "neighbors": [
+            "room-04",
+            "room-06",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-06",
+          "kind": "Combat",
+          "depth": 6,
+          "neighbors": [
+            "room-05",
+            "boss"
+          ]
+        },
+        {
+          "id": "branch-3",
+          "kind": "Combat",
+          "depth": 3,
+          "neighbors": [
+            "room-02",
+            "room-04",
+            "boss"
+          ]
+        },
+        {
+          "id": "boss",
+          "kind": "Boss",
+          "depth": 7,
+          "neighbors": []
+        }
+      ],
+      "checks": {
+        "threeGenerationsIdentical": true,
+        "mainPathFiveOrSix": true,
+        "firstRoomCombat": true,
+        "fourthRoomRest": true,
+        "ordinaryEdgesReversible": true,
+        "noAdjacentRepeatedKind": true,
+        "restReachableFromEveryOrdinaryNode": true,
+        "oneRejoiningBranch": true,
+        "bossTerminal": true
+      },
+      "passed": true
+    },
+    {
+      "seed": 1,
+      "mainPathCount": 5,
+      "mainPath": [
+        {
+          "id": "room-01",
+          "kind": "Combat",
+          "rewardSeed": 1002897798
+        },
+        {
+          "id": "room-02",
+          "kind": "Treasure",
+          "rewardSeed": 1412011072
+        },
+        {
+          "id": "room-03",
+          "kind": "Combat",
+          "rewardSeed": 760389092
+        },
+        {
+          "id": "room-04",
+          "kind": "Rest",
+          "rewardSeed": 2026928803
+        },
+        {
+          "id": "room-05",
+          "kind": "Combat",
+          "rewardSeed": 1379662799
+        }
+      ],
+      "nodes": [
+        {
+          "id": "entrance",
+          "kind": "Entrance",
+          "depth": 0,
+          "neighbors": [
+            "room-01"
+          ]
+        },
+        {
+          "id": "room-01",
+          "kind": "Combat",
+          "depth": 1,
+          "neighbors": [
+            "entrance",
+            "room-02",
+            "branch-2",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-02",
+          "kind": "Treasure",
+          "depth": 2,
+          "neighbors": [
+            "room-01",
+            "room-03",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-03",
+          "kind": "Combat",
+          "depth": 3,
+          "neighbors": [
+            "room-02",
+            "room-04",
+            "branch-2",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-04",
+          "kind": "Rest",
+          "depth": 4,
+          "neighbors": [
+            "room-03",
+            "room-05",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-05",
+          "kind": "Combat",
+          "depth": 5,
+          "neighbors": [
+            "room-04",
+            "boss"
+          ]
+        },
+        {
+          "id": "branch-2",
+          "kind": "Blessing",
+          "depth": 2,
+          "neighbors": [
+            "room-01",
+            "room-03",
+            "boss"
+          ]
+        },
+        {
+          "id": "boss",
+          "kind": "Boss",
+          "depth": 6,
+          "neighbors": []
+        }
+      ],
+      "checks": {
+        "threeGenerationsIdentical": true,
+        "mainPathFiveOrSix": true,
+        "firstRoomCombat": true,
+        "fourthRoomRest": true,
+        "ordinaryEdgesReversible": true,
+        "noAdjacentRepeatedKind": true,
+        "restReachableFromEveryOrdinaryNode": true,
+        "oneRejoiningBranch": true,
+        "bossTerminal": true
+      },
+      "passed": true
+    },
+    {
+      "seed": 2,
+      "mainPathCount": 6,
+      "mainPath": [
+        {
+          "id": "room-01",
+          "kind": "Combat",
+          "rewardSeed": 356479430
+        },
+        {
+          "id": "room-02",
+          "kind": "Elite",
+          "rewardSeed": 234085668
+        },
+        {
+          "id": "room-03",
+          "kind": "Combat",
+          "rewardSeed": 1722583523
+        },
+        {
+          "id": "room-04",
+          "kind": "Rest",
+          "rewardSeed": 956804207
+        },
+        {
+          "id": "room-05",
+          "kind": "Combat",
+          "rewardSeed": 24066104
+        },
+        {
+          "id": "room-06",
+          "kind": "Treasure",
+          "rewardSeed": 61726391
+        }
+      ],
+      "nodes": [
+        {
+          "id": "entrance",
+          "kind": "Entrance",
+          "depth": 0,
+          "neighbors": [
+            "room-01"
+          ]
+        },
+        {
+          "id": "room-01",
+          "kind": "Combat",
+          "depth": 1,
+          "neighbors": [
+            "entrance",
+            "room-02",
+            "branch-2",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-02",
+          "kind": "Elite",
+          "depth": 2,
+          "neighbors": [
+            "room-01",
+            "room-03",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-03",
+          "kind": "Combat",
+          "depth": 3,
+          "neighbors": [
+            "room-02",
+            "room-04",
+            "branch-2",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-04",
+          "kind": "Rest",
+          "depth": 4,
+          "neighbors": [
+            "room-03",
+            "room-05",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-05",
+          "kind": "Combat",
+          "depth": 5,
+          "neighbors": [
+            "room-04",
+            "room-06",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-06",
+          "kind": "Treasure",
+          "depth": 6,
+          "neighbors": [
+            "room-05",
+            "boss"
+          ]
+        },
+        {
+          "id": "branch-2",
+          "kind": "Shop",
+          "depth": 2,
+          "neighbors": [
+            "room-01",
+            "room-03",
+            "boss"
+          ]
+        },
+        {
+          "id": "boss",
+          "kind": "Boss",
+          "depth": 7,
+          "neighbors": []
+        }
+      ],
+      "checks": {
+        "threeGenerationsIdentical": true,
+        "mainPathFiveOrSix": true,
+        "firstRoomCombat": true,
+        "fourthRoomRest": true,
+        "ordinaryEdgesReversible": true,
+        "noAdjacentRepeatedKind": true,
+        "restReachableFromEveryOrdinaryNode": true,
+        "oneRejoiningBranch": true,
+        "bossTerminal": true
+      },
+      "passed": true
+    },
+    {
+      "seed": 3,
+      "mainPathCount": 5,
+      "mainPath": [
+        {
+          "id": "room-01",
+          "kind": "Combat",
+          "rewardSeed": 1857544709
+        },
+        {
+          "id": "room-02",
+          "kind": "Blessing",
+          "rewardSeed": 1203643911
+        },
+        {
+          "id": "room-03",
+          "kind": "Combat",
+          "rewardSeed": 537294307
+        },
+        {
+          "id": "room-04",
+          "kind": "Rest",
+          "rewardSeed": 2034163258
+        },
+        {
+          "id": "room-05",
+          "kind": "Combat",
+          "rewardSeed": 815953056
+        }
+      ],
+      "nodes": [
+        {
+          "id": "entrance",
+          "kind": "Entrance",
+          "depth": 0,
+          "neighbors": [
+            "room-01"
+          ]
+        },
+        {
+          "id": "room-01",
+          "kind": "Combat",
+          "depth": 1,
+          "neighbors": [
+            "entrance",
+            "room-02",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-02",
+          "kind": "Blessing",
+          "depth": 2,
+          "neighbors": [
+            "room-01",
+            "room-03",
+            "branch-3",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-03",
+          "kind": "Combat",
+          "depth": 3,
+          "neighbors": [
+            "room-02",
+            "room-04",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-04",
+          "kind": "Rest",
+          "depth": 4,
+          "neighbors": [
+            "room-03",
+            "room-05",
+            "branch-3",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-05",
+          "kind": "Combat",
+          "depth": 5,
+          "neighbors": [
+            "room-04",
+            "boss"
+          ]
+        },
+        {
+          "id": "branch-3",
+          "kind": "Elite",
+          "depth": 3,
+          "neighbors": [
+            "room-02",
+            "room-04",
+            "boss"
+          ]
+        },
+        {
+          "id": "boss",
+          "kind": "Boss",
+          "depth": 6,
+          "neighbors": []
+        }
+      ],
+      "checks": {
+        "threeGenerationsIdentical": true,
+        "mainPathFiveOrSix": true,
+        "firstRoomCombat": true,
+        "fourthRoomRest": true,
+        "ordinaryEdgesReversible": true,
+        "noAdjacentRepeatedKind": true,
+        "restReachableFromEveryOrdinaryNode": true,
+        "oneRejoiningBranch": true,
+        "bossTerminal": true
+      },
+      "passed": true
+    },
+    {
+      "seed": 4,
+      "mainPathCount": 6,
+      "mainPath": [
+        {
+          "id": "room-01",
+          "kind": "Combat",
+          "rewardSeed": 1211126341
+        },
+        {
+          "id": "room-02",
+          "kind": "Shop",
+          "rewardSeed": 25718507
+        },
+        {
+          "id": "room-03",
+          "kind": "Combat",
+          "rewardSeed": 1499488738
+        },
+        {
+          "id": "room-04",
+          "kind": "Rest",
+          "rewardSeed": 964038662
+        },
+        {
+          "id": "room-05",
+          "kind": "Blessing",
+          "rewardSeed": 1607840008
+        },
+        {
+          "id": "room-06",
+          "kind": "Combat",
+          "rewardSeed": 1267385752
+        }
+      ],
+      "nodes": [
+        {
+          "id": "entrance",
+          "kind": "Entrance",
+          "depth": 0,
+          "neighbors": [
+            "room-01"
+          ]
+        },
+        {
+          "id": "room-01",
+          "kind": "Combat",
+          "depth": 1,
+          "neighbors": [
+            "entrance",
+            "room-02",
+            "branch-2",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-02",
+          "kind": "Shop",
+          "depth": 2,
+          "neighbors": [
+            "room-01",
+            "room-03",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-03",
+          "kind": "Combat",
+          "depth": 3,
+          "neighbors": [
+            "room-02",
+            "room-04",
+            "branch-2",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-04",
+          "kind": "Rest",
+          "depth": 4,
+          "neighbors": [
+            "room-03",
+            "room-05",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-05",
+          "kind": "Blessing",
+          "depth": 5,
+          "neighbors": [
+            "room-04",
+            "room-06",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-06",
+          "kind": "Combat",
+          "depth": 6,
+          "neighbors": [
+            "room-05",
+            "boss"
+          ]
+        },
+        {
+          "id": "branch-2",
+          "kind": "Treasure",
+          "depth": 2,
+          "neighbors": [
+            "room-01",
+            "room-03",
+            "boss"
+          ]
+        },
+        {
+          "id": "boss",
+          "kind": "Boss",
+          "depth": 7,
+          "neighbors": []
+        }
+      ],
+      "checks": {
+        "threeGenerationsIdentical": true,
+        "mainPathFiveOrSix": true,
+        "firstRoomCombat": true,
+        "fourthRoomRest": true,
+        "ordinaryEdgesReversible": true,
+        "noAdjacentRepeatedKind": true,
+        "restReachableFromEveryOrdinaryNode": true,
+        "oneRejoiningBranch": true,
+        "bossTerminal": true
+      },
+      "passed": true
+    },
+    {
+      "seed": 5,
+      "mainPathCount": 5,
+      "mainPath": [
+        {
+          "id": "room-01",
+          "kind": "Combat",
+          "rewardSeed": 564707973
+        },
+        {
+          "id": "room-02",
+          "kind": "Treasure",
+          "rewardSeed": 995276750
+        },
+        {
+          "id": "room-03",
+          "kind": "Elite",
+          "rewardSeed": 314199522
+        },
+        {
+          "id": "room-04",
+          "kind": "Rest",
+          "rewardSeed": 2041397713
+        },
+        {
+          "id": "room-05",
+          "kind": "Blessing",
+          "rewardSeed": 252243313
+        }
+      ],
+      "nodes": [
+        {
+          "id": "entrance",
+          "kind": "Entrance",
+          "depth": 0,
+          "neighbors": [
+            "room-01"
+          ]
+        },
+        {
+          "id": "room-01",
+          "kind": "Combat",
+          "depth": 1,
+          "neighbors": [
+            "entrance",
+            "room-02",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-02",
+          "kind": "Treasure",
+          "depth": 2,
+          "neighbors": [
+            "room-01",
+            "room-03",
+            "branch-3",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-03",
+          "kind": "Elite",
+          "depth": 3,
+          "neighbors": [
+            "room-02",
+            "room-04",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-04",
+          "kind": "Rest",
+          "depth": 4,
+          "neighbors": [
+            "room-03",
+            "room-05",
+            "branch-3",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-05",
+          "kind": "Blessing",
+          "depth": 5,
+          "neighbors": [
+            "room-04",
+            "boss"
+          ]
+        },
+        {
+          "id": "branch-3",
+          "kind": "Combat",
+          "depth": 3,
+          "neighbors": [
+            "room-02",
+            "room-04",
+            "boss"
+          ]
+        },
+        {
+          "id": "boss",
+          "kind": "Boss",
+          "depth": 6,
+          "neighbors": []
+        }
+      ],
+      "checks": {
+        "threeGenerationsIdentical": true,
+        "mainPathFiveOrSix": true,
+        "firstRoomCombat": true,
+        "fourthRoomRest": true,
+        "ordinaryEdgesReversible": true,
+        "noAdjacentRepeatedKind": true,
+        "restReachableFromEveryOrdinaryNode": true,
+        "oneRejoiningBranch": true,
+        "bossTerminal": true
+      },
+      "passed": true
+    },
+    {
+      "seed": 6,
+      "mainPathCount": 6,
+      "mainPath": [
+        {
+          "id": "room-01",
+          "kind": "Combat",
+          "rewardSeed": 2065773252
+        },
+        {
+          "id": "room-02",
+          "kind": "Elite",
+          "rewardSeed": 1964834993
+        },
+        {
+          "id": "room-03",
+          "kind": "Shop",
+          "rewardSeed": 1276393953
+        },
+        {
+          "id": "room-04",
+          "kind": "Rest",
+          "rewardSeed": 971273117
+        },
+        {
+          "id": "room-05",
+          "kind": "Shop",
+          "rewardSeed": 1044130265
+        },
+        {
+          "id": "room-06",
+          "kind": "Blessing",
+          "rewardSeed": 325561466
+        }
+      ],
+      "nodes": [
+        {
+          "id": "entrance",
+          "kind": "Entrance",
+          "depth": 0,
+          "neighbors": [
+            "room-01"
+          ]
+        },
+        {
+          "id": "room-01",
+          "kind": "Combat",
+          "depth": 1,
+          "neighbors": [
+            "entrance",
+            "room-02",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-02",
+          "kind": "Elite",
+          "depth": 2,
+          "neighbors": [
+            "room-01",
+            "room-03",
+            "branch-3",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-03",
+          "kind": "Shop",
+          "depth": 3,
+          "neighbors": [
+            "room-02",
+            "room-04",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-04",
+          "kind": "Rest",
+          "depth": 4,
+          "neighbors": [
+            "room-03",
+            "room-05",
+            "branch-3",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-05",
+          "kind": "Shop",
+          "depth": 5,
+          "neighbors": [
+            "room-04",
+            "room-06",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-06",
+          "kind": "Blessing",
+          "depth": 6,
+          "neighbors": [
+            "room-05",
+            "boss"
+          ]
+        },
+        {
+          "id": "branch-3",
+          "kind": "Combat",
+          "depth": 3,
+          "neighbors": [
+            "room-02",
+            "room-04",
+            "boss"
+          ]
+        },
+        {
+          "id": "boss",
+          "kind": "Boss",
+          "depth": 7,
+          "neighbors": []
+        }
+      ],
+      "checks": {
+        "threeGenerationsIdentical": true,
+        "mainPathFiveOrSix": true,
+        "firstRoomCombat": true,
+        "fourthRoomRest": true,
+        "ordinaryEdgesReversible": true,
+        "noAdjacentRepeatedKind": true,
+        "restReachableFromEveryOrdinaryNode": true,
+        "oneRejoiningBranch": true,
+        "bossTerminal": true
+      },
+      "passed": true
+    },
+    {
+      "seed": 7,
+      "mainPathCount": 5,
+      "mainPath": [
+        {
+          "id": "room-01",
+          "kind": "Combat",
+          "rewardSeed": 1419354884
+        },
+        {
+          "id": "room-02",
+          "kind": "Blessing",
+          "rewardSeed": 786909589
+        },
+        {
+          "id": "room-03",
+          "kind": "Shop",
+          "rewardSeed": 91104737
+        },
+        {
+          "id": "room-04",
+          "kind": "Rest",
+          "rewardSeed": 2048632168
+        },
+        {
+          "id": "room-05",
+          "kind": "Treasure",
+          "rewardSeed": 1836017217
+        }
+      ],
+      "nodes": [
+        {
+          "id": "entrance",
+          "kind": "Entrance",
+          "depth": 0,
+          "neighbors": [
+            "room-01"
+          ]
+        },
+        {
+          "id": "room-01",
+          "kind": "Combat",
+          "depth": 1,
+          "neighbors": [
+            "entrance",
+            "room-02",
+            "branch-2",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-02",
+          "kind": "Blessing",
+          "depth": 2,
+          "neighbors": [
+            "room-01",
+            "room-03",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-03",
+          "kind": "Shop",
+          "depth": 3,
+          "neighbors": [
+            "room-02",
+            "room-04",
+            "branch-2",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-04",
+          "kind": "Rest",
+          "depth": 4,
+          "neighbors": [
+            "room-03",
+            "room-05",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-05",
+          "kind": "Treasure",
+          "depth": 5,
+          "neighbors": [
+            "room-04",
+            "boss"
+          ]
+        },
+        {
+          "id": "branch-2",
+          "kind": "Elite",
+          "depth": 2,
+          "neighbors": [
+            "room-01",
+            "room-03",
+            "boss"
+          ]
+        },
+        {
+          "id": "boss",
+          "kind": "Boss",
+          "depth": 6,
+          "neighbors": []
+        }
+      ],
+      "checks": {
+        "threeGenerationsIdentical": true,
+        "mainPathFiveOrSix": true,
+        "firstRoomCombat": true,
+        "fourthRoomRest": true,
+        "ordinaryEdgesReversible": true,
+        "noAdjacentRepeatedKind": true,
+        "restReachableFromEveryOrdinaryNode": true,
+        "oneRejoiningBranch": true,
+        "bossTerminal": true
+      },
+      "passed": true
+    },
+    {
+      "seed": 8,
+      "mainPathCount": 6,
+      "mainPath": [
+        {
+          "id": "room-01",
+          "kind": "Combat",
+          "rewardSeed": 772936516
+        },
+        {
+          "id": "room-02",
+          "kind": "Blessing",
+          "rewardSeed": 1756467832
+        },
+        {
+          "id": "room-03",
+          "kind": "Combat",
+          "rewardSeed": 1053299168
+        },
+        {
+          "id": "room-04",
+          "kind": "Rest",
+          "rewardSeed": 978507572
+        },
+        {
+          "id": "room-05",
+          "kind": "Elite",
+          "rewardSeed": 480420522
+        },
+        {
+          "id": "room-06",
+          "kind": "Combat",
+          "rewardSeed": 1531220827
+        }
+      ],
+      "nodes": [
+        {
+          "id": "entrance",
+          "kind": "Entrance",
+          "depth": 0,
+          "neighbors": [
+            "room-01"
+          ]
+        },
+        {
+          "id": "room-01",
+          "kind": "Combat",
+          "depth": 1,
+          "neighbors": [
+            "entrance",
+            "room-02",
+            "branch-2",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-02",
+          "kind": "Blessing",
+          "depth": 2,
+          "neighbors": [
+            "room-01",
+            "room-03",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-03",
+          "kind": "Combat",
+          "depth": 3,
+          "neighbors": [
+            "room-02",
+            "room-04",
+            "branch-2",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-04",
+          "kind": "Rest",
+          "depth": 4,
+          "neighbors": [
+            "room-03",
+            "room-05",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-05",
+          "kind": "Elite",
+          "depth": 5,
+          "neighbors": [
+            "room-04",
+            "room-06",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-06",
+          "kind": "Combat",
+          "depth": 6,
+          "neighbors": [
+            "room-05",
+            "boss"
+          ]
+        },
+        {
+          "id": "branch-2",
+          "kind": "Treasure",
+          "depth": 2,
+          "neighbors": [
+            "room-01",
+            "room-03",
+            "boss"
+          ]
+        },
+        {
+          "id": "boss",
+          "kind": "Boss",
+          "depth": 7,
+          "neighbors": []
+        }
+      ],
+      "checks": {
+        "threeGenerationsIdentical": true,
+        "mainPathFiveOrSix": true,
+        "firstRoomCombat": true,
+        "fourthRoomRest": true,
+        "ordinaryEdgesReversible": true,
+        "noAdjacentRepeatedKind": true,
+        "restReachableFromEveryOrdinaryNode": true,
+        "oneRejoiningBranch": true,
+        "bossTerminal": true
+      },
+      "passed": true
+    },
+    {
+      "seed": 9,
+      "mainPathCount": 5,
+      "mainPath": [
+        {
+          "id": "room-01",
+          "kind": "Combat",
+          "rewardSeed": 126518148
+        },
+        {
+          "id": "room-02",
+          "kind": "Shop",
+          "rewardSeed": 578542428
+        },
+        {
+          "id": "room-03",
+          "kind": "Combat",
+          "rewardSeed": 2015493599
+        },
+        {
+          "id": "room-04",
+          "kind": "Rest",
+          "rewardSeed": 2055866623
+        },
+        {
+          "id": "room-05",
+          "kind": "Combat",
+          "rewardSeed": 1272307474
+        }
+      ],
+      "nodes": [
+        {
+          "id": "entrance",
+          "kind": "Entrance",
+          "depth": 0,
+          "neighbors": [
+            "room-01"
+          ]
+        },
+        {
+          "id": "room-01",
+          "kind": "Combat",
+          "depth": 1,
+          "neighbors": [
+            "entrance",
+            "room-02",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-02",
+          "kind": "Shop",
+          "depth": 2,
+          "neighbors": [
+            "room-01",
+            "room-03",
+            "branch-3",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-03",
+          "kind": "Combat",
+          "depth": 3,
+          "neighbors": [
+            "room-02",
+            "room-04",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-04",
+          "kind": "Rest",
+          "depth": 4,
+          "neighbors": [
+            "room-03",
+            "room-05",
+            "branch-3",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-05",
+          "kind": "Combat",
+          "depth": 5,
+          "neighbors": [
+            "room-04",
+            "boss"
+          ]
+        },
+        {
+          "id": "branch-3",
+          "kind": "Treasure",
+          "depth": 3,
+          "neighbors": [
+            "room-02",
+            "room-04",
+            "boss"
+          ]
+        },
+        {
+          "id": "boss",
+          "kind": "Boss",
+          "depth": 6,
+          "neighbors": []
+        }
+      ],
+      "checks": {
+        "threeGenerationsIdentical": true,
+        "mainPathFiveOrSix": true,
+        "firstRoomCombat": true,
+        "fourthRoomRest": true,
+        "ordinaryEdgesReversible": true,
+        "noAdjacentRepeatedKind": true,
+        "restReachableFromEveryOrdinaryNode": true,
+        "oneRejoiningBranch": true,
+        "bossTerminal": true
+      },
+      "passed": true
+    },
+    {
+      "seed": 10,
+      "mainPathCount": 6,
+      "mainPath": [
+        {
+          "id": "room-01",
+          "kind": "Combat",
+          "rewardSeed": 1627583427
+        },
+        {
+          "id": "room-02",
+          "kind": "Treasure",
+          "rewardSeed": 1548100671
+        },
+        {
+          "id": "room-03",
+          "kind": "Combat",
+          "rewardSeed": 830204383
+        },
+        {
+          "id": "room-04",
+          "kind": "Rest",
+          "rewardSeed": 985742027
+        },
+        {
+          "id": "room-05",
+          "kind": "Combat",
+          "rewardSeed": 2064194426
+        },
+        {
+          "id": "room-06",
+          "kind": "Treasure",
+          "rewardSeed": 589396541
+        }
+      ],
+      "nodes": [
+        {
+          "id": "entrance",
+          "kind": "Entrance",
+          "depth": 0,
+          "neighbors": [
+            "room-01"
+          ]
+        },
+        {
+          "id": "room-01",
+          "kind": "Combat",
+          "depth": 1,
+          "neighbors": [
+            "entrance",
+            "room-02",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-02",
+          "kind": "Treasure",
+          "depth": 2,
+          "neighbors": [
+            "room-01",
+            "room-03",
+            "branch-3",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-03",
+          "kind": "Combat",
+          "depth": 3,
+          "neighbors": [
+            "room-02",
+            "room-04",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-04",
+          "kind": "Rest",
+          "depth": 4,
+          "neighbors": [
+            "room-03",
+            "room-05",
+            "branch-3",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-05",
+          "kind": "Combat",
+          "depth": 5,
+          "neighbors": [
+            "room-04",
+            "room-06",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-06",
+          "kind": "Treasure",
+          "depth": 6,
+          "neighbors": [
+            "room-05",
+            "boss"
+          ]
+        },
+        {
+          "id": "branch-3",
+          "kind": "Shop",
+          "depth": 3,
+          "neighbors": [
+            "room-02",
+            "room-04",
+            "boss"
+          ]
+        },
+        {
+          "id": "boss",
+          "kind": "Boss",
+          "depth": 7,
+          "neighbors": []
+        }
+      ],
+      "checks": {
+        "threeGenerationsIdentical": true,
+        "mainPathFiveOrSix": true,
+        "firstRoomCombat": true,
+        "fourthRoomRest": true,
+        "ordinaryEdgesReversible": true,
+        "noAdjacentRepeatedKind": true,
+        "restReachableFromEveryOrdinaryNode": true,
+        "oneRejoiningBranch": true,
+        "bossTerminal": true
+      },
+      "passed": true
+    },
+    {
+      "seed": 11,
+      "mainPathCount": 5,
+      "mainPath": [
+        {
+          "id": "room-01",
+          "kind": "Combat",
+          "rewardSeed": 981165059
+        },
+        {
+          "id": "room-02",
+          "kind": "Elite",
+          "rewardSeed": 370175267
+        },
+        {
+          "id": "room-03",
+          "kind": "Combat",
+          "rewardSeed": 1792398814
+        },
+        {
+          "id": "room-04",
+          "kind": "Rest",
+          "rewardSeed": 2063101078
+        },
+        {
+          "id": "room-05",
+          "kind": "Combat",
+          "rewardSeed": 708597731
+        }
+      ],
+      "nodes": [
+        {
+          "id": "entrance",
+          "kind": "Entrance",
+          "depth": 0,
+          "neighbors": [
+            "room-01"
+          ]
+        },
+        {
+          "id": "room-01",
+          "kind": "Combat",
+          "depth": 1,
+          "neighbors": [
+            "entrance",
+            "room-02",
+            "branch-2",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-02",
+          "kind": "Elite",
+          "depth": 2,
+          "neighbors": [
+            "room-01",
+            "room-03",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-03",
+          "kind": "Combat",
+          "depth": 3,
+          "neighbors": [
+            "room-02",
+            "room-04",
+            "branch-2",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-04",
+          "kind": "Rest",
+          "depth": 4,
+          "neighbors": [
+            "room-03",
+            "room-05",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-05",
+          "kind": "Combat",
+          "depth": 5,
+          "neighbors": [
+            "room-04",
+            "boss"
+          ]
+        },
+        {
+          "id": "branch-2",
+          "kind": "Blessing",
+          "depth": 2,
+          "neighbors": [
+            "room-01",
+            "room-03",
+            "boss"
+          ]
+        },
+        {
+          "id": "boss",
+          "kind": "Boss",
+          "depth": 6,
+          "neighbors": []
+        }
+      ],
+      "checks": {
+        "threeGenerationsIdentical": true,
+        "mainPathFiveOrSix": true,
+        "firstRoomCombat": true,
+        "fourthRoomRest": true,
+        "ordinaryEdgesReversible": true,
+        "noAdjacentRepeatedKind": true,
+        "restReachableFromEveryOrdinaryNode": true,
+        "oneRejoiningBranch": true,
+        "bossTerminal": true
+      },
+      "passed": true
+    },
+    {
+      "seed": 12,
+      "mainPathCount": 6,
+      "mainPath": [
+        {
+          "id": "room-01",
+          "kind": "Combat",
+          "rewardSeed": 334746691
+        },
+        {
+          "id": "room-02",
+          "kind": "Blessing",
+          "rewardSeed": 1339733510
+        },
+        {
+          "id": "room-03",
+          "kind": "Combat",
+          "rewardSeed": 607109598
+        },
+        {
+          "id": "room-04",
+          "kind": "Rest",
+          "rewardSeed": 992976482
+        },
+        {
+          "id": "room-05",
+          "kind": "Combat",
+          "rewardSeed": 1500484683
+        },
+        {
+          "id": "room-06",
+          "kind": "Blessing",
+          "rewardSeed": 1795055902
+        }
+      ],
+      "nodes": [
+        {
+          "id": "entrance",
+          "kind": "Entrance",
+          "depth": 0,
+          "neighbors": [
+            "room-01"
+          ]
+        },
+        {
+          "id": "room-01",
+          "kind": "Combat",
+          "depth": 1,
+          "neighbors": [
+            "entrance",
+            "room-02",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-02",
+          "kind": "Blessing",
+          "depth": 2,
+          "neighbors": [
+            "room-01",
+            "room-03",
+            "branch-3",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-03",
+          "kind": "Combat",
+          "depth": 3,
+          "neighbors": [
+            "room-02",
+            "room-04",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-04",
+          "kind": "Rest",
+          "depth": 4,
+          "neighbors": [
+            "room-03",
+            "room-05",
+            "branch-3",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-05",
+          "kind": "Combat",
+          "depth": 5,
+          "neighbors": [
+            "room-04",
+            "room-06",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-06",
+          "kind": "Blessing",
+          "depth": 6,
+          "neighbors": [
+            "room-05",
+            "boss"
+          ]
+        },
+        {
+          "id": "branch-3",
+          "kind": "Treasure",
+          "depth": 3,
+          "neighbors": [
+            "room-02",
+            "room-04",
+            "boss"
+          ]
+        },
+        {
+          "id": "boss",
+          "kind": "Boss",
+          "depth": 7,
+          "neighbors": []
+        }
+      ],
+      "checks": {
+        "threeGenerationsIdentical": true,
+        "mainPathFiveOrSix": true,
+        "firstRoomCombat": true,
+        "fourthRoomRest": true,
+        "ordinaryEdgesReversible": true,
+        "noAdjacentRepeatedKind": true,
+        "restReachableFromEveryOrdinaryNode": true,
+        "oneRejoiningBranch": true,
+        "bossTerminal": true
+      },
+      "passed": true
+    },
+    {
+      "seed": 13,
+      "mainPathCount": 6,
+      "mainPath": [
+        {
+          "id": "room-01",
+          "kind": "Combat",
+          "rewardSeed": 1835811970
+        },
+        {
+          "id": "room-02",
+          "kind": "Blessing",
+          "rewardSeed": 161808106
+        },
+        {
+          "id": "room-03",
+          "kind": "Elite",
+          "rewardSeed": 1569304029
+        },
+        {
+          "id": "room-04",
+          "kind": "Rest",
+          "rewardSeed": 2070335533
+        },
+        {
+          "id": "room-05",
+          "kind": "Blessing",
+          "rewardSeed": 144887988
+        },
+        {
+          "id": "room-06",
+          "kind": "Treasure",
+          "rewardSeed": 1324143759
+        }
+      ],
+      "nodes": [
+        {
+          "id": "entrance",
+          "kind": "Entrance",
+          "depth": 0,
+          "neighbors": [
+            "room-01"
+          ]
+        },
+        {
+          "id": "room-01",
+          "kind": "Combat",
+          "depth": 1,
+          "neighbors": [
+            "entrance",
+            "room-02",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-02",
+          "kind": "Blessing",
+          "depth": 2,
+          "neighbors": [
+            "room-01",
+            "room-03",
+            "branch-3",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-03",
+          "kind": "Elite",
+          "depth": 3,
+          "neighbors": [
+            "room-02",
+            "room-04",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-04",
+          "kind": "Rest",
+          "depth": 4,
+          "neighbors": [
+            "room-03",
+            "room-05",
+            "branch-3",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-05",
+          "kind": "Blessing",
+          "depth": 5,
+          "neighbors": [
+            "room-04",
+            "room-06",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-06",
+          "kind": "Treasure",
+          "depth": 6,
+          "neighbors": [
+            "room-05",
+            "boss"
+          ]
+        },
+        {
+          "id": "branch-3",
+          "kind": "Combat",
+          "depth": 3,
+          "neighbors": [
+            "room-02",
+            "room-04",
+            "boss"
+          ]
+        },
+        {
+          "id": "boss",
+          "kind": "Boss",
+          "depth": 7,
+          "neighbors": []
+        }
+      ],
+      "checks": {
+        "threeGenerationsIdentical": true,
+        "mainPathFiveOrSix": true,
+        "firstRoomCombat": true,
+        "fourthRoomRest": true,
+        "ordinaryEdgesReversible": true,
+        "noAdjacentRepeatedKind": true,
+        "restReachableFromEveryOrdinaryNode": true,
+        "oneRejoiningBranch": true,
+        "bossTerminal": true
+      },
+      "passed": true
+    },
+    {
+      "seed": 14,
+      "mainPathCount": 5,
+      "mainPath": [
+        {
+          "id": "room-01",
+          "kind": "Combat",
+          "rewardSeed": 1189393602
+        },
+        {
+          "id": "room-02",
+          "kind": "Shop",
+          "rewardSeed": 1131366349
+        },
+        {
+          "id": "room-03",
+          "kind": "Treasure",
+          "rewardSeed": 384014813
+        },
+        {
+          "id": "room-04",
+          "kind": "Rest",
+          "rewardSeed": 1000210937
+        },
+        {
+          "id": "room-05",
+          "kind": "Shop",
+          "rewardSeed": 936774940
+        }
+      ],
+      "nodes": [
+        {
+          "id": "entrance",
+          "kind": "Entrance",
+          "depth": 0,
+          "neighbors": [
+            "room-01"
+          ]
+        },
+        {
+          "id": "room-01",
+          "kind": "Combat",
+          "depth": 1,
+          "neighbors": [
+            "entrance",
+            "room-02",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-02",
+          "kind": "Shop",
+          "depth": 2,
+          "neighbors": [
+            "room-01",
+            "room-03",
+            "branch-3",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-03",
+          "kind": "Treasure",
+          "depth": 3,
+          "neighbors": [
+            "room-02",
+            "room-04",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-04",
+          "kind": "Rest",
+          "depth": 4,
+          "neighbors": [
+            "room-03",
+            "room-05",
+            "branch-3",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-05",
+          "kind": "Shop",
+          "depth": 5,
+          "neighbors": [
+            "room-04",
+            "boss"
+          ]
+        },
+        {
+          "id": "branch-3",
+          "kind": "Combat",
+          "depth": 3,
+          "neighbors": [
+            "room-02",
+            "room-04",
+            "boss"
+          ]
+        },
+        {
+          "id": "boss",
+          "kind": "Boss",
+          "depth": 6,
+          "neighbors": []
+        }
+      ],
+      "checks": {
+        "threeGenerationsIdentical": true,
+        "mainPathFiveOrSix": true,
+        "firstRoomCombat": true,
+        "fourthRoomRest": true,
+        "ordinaryEdgesReversible": true,
+        "noAdjacentRepeatedKind": true,
+        "restReachableFromEveryOrdinaryNode": true,
+        "oneRejoiningBranch": true,
+        "bossTerminal": true
+      },
+      "passed": true
+    },
+    {
+      "seed": 15,
+      "mainPathCount": 6,
+      "mainPath": [
+        {
+          "id": "room-01",
+          "kind": "Combat",
+          "rewardSeed": 542975234
+        },
+        {
+          "id": "room-02",
+          "kind": "Treasure",
+          "rewardSeed": 2100924592
+        },
+        {
+          "id": "room-03",
+          "kind": "Blessing",
+          "rewardSeed": 1346209244
+        },
+        {
+          "id": "room-04",
+          "kind": "Rest",
+          "rewardSeed": 2077569988
+        },
+        {
+          "id": "room-05",
+          "kind": "Treasure",
+          "rewardSeed": 1728661892
+        },
+        {
+          "id": "room-06",
+          "kind": "Combat",
+          "rewardSeed": 382319473
+        }
+      ],
+      "nodes": [
+        {
+          "id": "entrance",
+          "kind": "Entrance",
+          "depth": 0,
+          "neighbors": [
+            "room-01"
+          ]
+        },
+        {
+          "id": "room-01",
+          "kind": "Combat",
+          "depth": 1,
+          "neighbors": [
+            "entrance",
+            "room-02",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-02",
+          "kind": "Treasure",
+          "depth": 2,
+          "neighbors": [
+            "room-01",
+            "room-03",
+            "branch-3",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-03",
+          "kind": "Blessing",
+          "depth": 3,
+          "neighbors": [
+            "room-02",
+            "room-04",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-04",
+          "kind": "Rest",
+          "depth": 4,
+          "neighbors": [
+            "room-03",
+            "room-05",
+            "branch-3",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-05",
+          "kind": "Treasure",
+          "depth": 5,
+          "neighbors": [
+            "room-04",
+            "room-06",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-06",
+          "kind": "Combat",
+          "depth": 6,
+          "neighbors": [
+            "room-05",
+            "boss"
+          ]
+        },
+        {
+          "id": "branch-3",
+          "kind": "Combat",
+          "depth": 3,
+          "neighbors": [
+            "room-02",
+            "room-04",
+            "boss"
+          ]
+        },
+        {
+          "id": "boss",
+          "kind": "Boss",
+          "depth": 7,
+          "neighbors": []
+        }
+      ],
+      "checks": {
+        "threeGenerationsIdentical": true,
+        "mainPathFiveOrSix": true,
+        "firstRoomCombat": true,
+        "fourthRoomRest": true,
+        "ordinaryEdgesReversible": true,
+        "noAdjacentRepeatedKind": true,
+        "restReachableFromEveryOrdinaryNode": true,
+        "oneRejoiningBranch": true,
+        "bossTerminal": true
+      },
+      "passed": true
+    },
+    {
+      "seed": 16,
+      "mainPathCount": 5,
+      "mainPath": [
+        {
+          "id": "room-01",
+          "kind": "Combat",
+          "rewardSeed": 2044040513
+        },
+        {
+          "id": "room-02",
+          "kind": "Elite",
+          "rewardSeed": 922999188
+        },
+        {
+          "id": "room-03",
+          "kind": "Blessing",
+          "rewardSeed": 160920028
+        },
+        {
+          "id": "room-04",
+          "kind": "Rest",
+          "rewardSeed": 1007445392
+        },
+        {
+          "id": "room-05",
+          "kind": "Elite",
+          "rewardSeed": 373065197
+        }
+      ],
+      "nodes": [
+        {
+          "id": "entrance",
+          "kind": "Entrance",
+          "depth": 0,
+          "neighbors": [
+            "room-01"
+          ]
+        },
+        {
+          "id": "room-01",
+          "kind": "Combat",
+          "depth": 1,
+          "neighbors": [
+            "entrance",
+            "room-02",
+            "branch-2",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-02",
+          "kind": "Elite",
+          "depth": 2,
+          "neighbors": [
+            "room-01",
+            "room-03",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-03",
+          "kind": "Blessing",
+          "depth": 3,
+          "neighbors": [
+            "room-02",
+            "room-04",
+            "branch-2",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-04",
+          "kind": "Rest",
+          "depth": 4,
+          "neighbors": [
+            "room-03",
+            "room-05",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-05",
+          "kind": "Elite",
+          "depth": 5,
+          "neighbors": [
+            "room-04",
+            "boss"
+          ]
+        },
+        {
+          "id": "branch-2",
+          "kind": "Treasure",
+          "depth": 2,
+          "neighbors": [
+            "room-01",
+            "room-03",
+            "boss"
+          ]
+        },
+        {
+          "id": "boss",
+          "kind": "Boss",
+          "depth": 6,
+          "neighbors": []
+        }
+      ],
+      "checks": {
+        "threeGenerationsIdentical": true,
+        "mainPathFiveOrSix": true,
+        "firstRoomCombat": true,
+        "fourthRoomRest": true,
+        "ordinaryEdgesReversible": true,
+        "noAdjacentRepeatedKind": true,
+        "restReachableFromEveryOrdinaryNode": true,
+        "oneRejoiningBranch": true,
+        "bossTerminal": true
+      },
+      "passed": true
+    },
+    {
+      "seed": 17,
+      "mainPathCount": 6,
+      "mainPath": [
+        {
+          "id": "room-01",
+          "kind": "Combat",
+          "rewardSeed": 1397622145
+        },
+        {
+          "id": "room-02",
+          "kind": "Blessing",
+          "rewardSeed": 1892557431
+        },
+        {
+          "id": "room-03",
+          "kind": "Combat",
+          "rewardSeed": 1123114459
+        },
+        {
+          "id": "room-04",
+          "kind": "Rest",
+          "rewardSeed": 2084804443
+        },
+        {
+          "id": "room-05",
+          "kind": "Combat",
+          "rewardSeed": 1164952149
+        },
+        {
+          "id": "room-06",
+          "kind": "Treasure",
+          "rewardSeed": 1587978834
+        }
+      ],
+      "nodes": [
+        {
+          "id": "entrance",
+          "kind": "Entrance",
+          "depth": 0,
+          "neighbors": [
+            "room-01"
+          ]
+        },
+        {
+          "id": "room-01",
+          "kind": "Combat",
+          "depth": 1,
+          "neighbors": [
+            "entrance",
+            "room-02",
+            "branch-2",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-02",
+          "kind": "Blessing",
+          "depth": 2,
+          "neighbors": [
+            "room-01",
+            "room-03",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-03",
+          "kind": "Combat",
+          "depth": 3,
+          "neighbors": [
+            "room-02",
+            "room-04",
+            "branch-2",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-04",
+          "kind": "Rest",
+          "depth": 4,
+          "neighbors": [
+            "room-03",
+            "room-05",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-05",
+          "kind": "Combat",
+          "depth": 5,
+          "neighbors": [
+            "room-04",
+            "room-06",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-06",
+          "kind": "Treasure",
+          "depth": 6,
+          "neighbors": [
+            "room-05",
+            "boss"
+          ]
+        },
+        {
+          "id": "branch-2",
+          "kind": "Shop",
+          "depth": 2,
+          "neighbors": [
+            "room-01",
+            "room-03",
+            "boss"
+          ]
+        },
+        {
+          "id": "boss",
+          "kind": "Boss",
+          "depth": 7,
+          "neighbors": []
+        }
+      ],
+      "checks": {
+        "threeGenerationsIdentical": true,
+        "mainPathFiveOrSix": true,
+        "firstRoomCombat": true,
+        "fourthRoomRest": true,
+        "ordinaryEdgesReversible": true,
+        "noAdjacentRepeatedKind": true,
+        "restReachableFromEveryOrdinaryNode": true,
+        "oneRejoiningBranch": true,
+        "bossTerminal": true
+      },
+      "passed": true
+    },
+    {
+      "seed": 18,
+      "mainPathCount": 5,
+      "mainPath": [
+        {
+          "id": "room-01",
+          "kind": "Combat",
+          "rewardSeed": 751203777
+        },
+        {
+          "id": "room-02",
+          "kind": "Shop",
+          "rewardSeed": 714632027
+        },
+        {
+          "id": "room-03",
+          "kind": "Combat",
+          "rewardSeed": 2085308890
+        },
+        {
+          "id": "room-04",
+          "kind": "Rest",
+          "rewardSeed": 1014679847
+        },
+        {
+          "id": "room-05",
+          "kind": "Combat",
+          "rewardSeed": 1956839101
+        }
+      ],
+      "nodes": [
+        {
+          "id": "entrance",
+          "kind": "Entrance",
+          "depth": 0,
+          "neighbors": [
+            "room-01"
+          ]
+        },
+        {
+          "id": "room-01",
+          "kind": "Combat",
+          "depth": 1,
+          "neighbors": [
+            "entrance",
+            "room-02",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-02",
+          "kind": "Shop",
+          "depth": 2,
+          "neighbors": [
+            "room-01",
+            "room-03",
+            "branch-3",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-03",
+          "kind": "Combat",
+          "depth": 3,
+          "neighbors": [
+            "room-02",
+            "room-04",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-04",
+          "kind": "Rest",
+          "depth": 4,
+          "neighbors": [
+            "room-03",
+            "room-05",
+            "branch-3",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-05",
+          "kind": "Combat",
+          "depth": 5,
+          "neighbors": [
+            "room-04",
+            "boss"
+          ]
+        },
+        {
+          "id": "branch-3",
+          "kind": "Treasure",
+          "depth": 3,
+          "neighbors": [
+            "room-02",
+            "room-04",
+            "boss"
+          ]
+        },
+        {
+          "id": "boss",
+          "kind": "Boss",
+          "depth": 6,
+          "neighbors": []
+        }
+      ],
+      "checks": {
+        "threeGenerationsIdentical": true,
+        "mainPathFiveOrSix": true,
+        "firstRoomCombat": true,
+        "fourthRoomRest": true,
+        "ordinaryEdgesReversible": true,
+        "noAdjacentRepeatedKind": true,
+        "restReachableFromEveryOrdinaryNode": true,
+        "oneRejoiningBranch": true,
+        "bossTerminal": true
+      },
+      "passed": true
+    },
+    {
+      "seed": 19,
+      "mainPathCount": 6,
+      "mainPath": [
+        {
+          "id": "room-01",
+          "kind": "Combat",
+          "rewardSeed": 104785409
+        },
+        {
+          "id": "room-02",
+          "kind": "Treasure",
+          "rewardSeed": 1684190270
+        },
+        {
+          "id": "room-03",
+          "kind": "Combat",
+          "rewardSeed": 900019674
+        },
+        {
+          "id": "room-04",
+          "kind": "Rest",
+          "rewardSeed": 2092038898
+        },
+        {
+          "id": "room-05",
+          "kind": "Combat",
+          "rewardSeed": 601242406
+        },
+        {
+          "id": "room-06",
+          "kind": "Blessing",
+          "rewardSeed": 646154548
+        }
+      ],
+      "nodes": [
+        {
+          "id": "entrance",
+          "kind": "Entrance",
+          "depth": 0,
+          "neighbors": [
+            "room-01"
+          ]
+        },
+        {
+          "id": "room-01",
+          "kind": "Combat",
+          "depth": 1,
+          "neighbors": [
+            "entrance",
+            "room-02",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-02",
+          "kind": "Treasure",
+          "depth": 2,
+          "neighbors": [
+            "room-01",
+            "room-03",
+            "branch-3",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-03",
+          "kind": "Combat",
+          "depth": 3,
+          "neighbors": [
+            "room-02",
+            "room-04",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-04",
+          "kind": "Rest",
+          "depth": 4,
+          "neighbors": [
+            "room-03",
+            "room-05",
+            "branch-3",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-05",
+          "kind": "Combat",
+          "depth": 5,
+          "neighbors": [
+            "room-04",
+            "room-06",
+            "boss"
+          ]
+        },
+        {
+          "id": "room-06",
+          "kind": "Blessing",
+          "depth": 6,
+          "neighbors": [
+            "room-05",
+            "boss"
+          ]
+        },
+        {
+          "id": "branch-3",
+          "kind": "Blessing",
+          "depth": 3,
+          "neighbors": [
+            "room-02",
+            "room-04",
+            "boss"
+          ]
+        },
+        {
+          "id": "boss",
+          "kind": "Boss",
+          "depth": 7,
+          "neighbors": []
+        }
+      ],
+      "checks": {
+        "threeGenerationsIdentical": true,
+        "mainPathFiveOrSix": true,
+        "firstRoomCombat": true,
+        "fourthRoomRest": true,
+        "ordinaryEdgesReversible": true,
+        "noAdjacentRepeatedKind": true,
+        "restReachableFromEveryOrdinaryNode": true,
+        "oneRejoiningBranch": true,
+        "bossTerminal": true
+      },
+      "passed": true
+    }
+  ]
+}

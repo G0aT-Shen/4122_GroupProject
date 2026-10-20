@@ -6,7 +6,8 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
-using UnityEngine.UIElements;
+using UnityEngine.UI;
+using TMPro;
 using Whisper.Blessings;
 using Whisper.Levels;
 using Whisper.Presentation;
@@ -116,7 +117,7 @@ namespace Whisper.Tests.PlayMode
                 Assert.That(_soundscape.VoiceSource.clip, Is.Not.Null);
                 Assert.That(_soundscape.Subtitle, Is.EqualTo(HarborSoundscape.WhisperText(god)));
                 yield return null;
-                var caption = _hud.Root.Q<Label>("godWhisper");
+                var caption = _hud.Root.Q<TMP_Text>("godWhisper");
                 Assert.That(caption, Is.Not.Null);
                 Assert.That(caption.text, Is.EqualTo(_soundscape.Subtitle));
             }

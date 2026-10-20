@@ -1,0 +1,101 @@
+{
+  "date_local": "2026-10-20",
+  "passed": true,
+  "files": [
+    {
+      "file": "sun-qwen-a-dry-listen.wav",
+      "sha256": "16453719b64c25b3745d80966bbb6d502150dce8a8f21f64467b9f08f3a27435",
+      "sample_rate": 24000,
+      "channels": 1,
+      "subtype": "PCM_24",
+      "seconds": 3.04,
+      "peak_dbfs": -9.653775528252794,
+      "full_scale_sample_count": 0,
+      "passed": true
+    },
+    {
+      "file": "sun-qwen-a-dry.wav",
+      "sha256": "4030b9de050a7a1383d6ccfe7b0790cc89d16fdba33ed8951916c449e8c2e5b0",
+      "sample_rate": 24000,
+      "channels": 1,
+      "subtype": "PCM_24",
+      "seconds": 3.04,
+      "peak_dbfs": -8.121478071106838,
+      "full_scale_sample_count": 0,
+      "passed": true
+    },
+    {
+      "file": "sun-qwen-a-space-listen.wav",
+      "sha256": "183c659c543da4e35e7737d1e4095e231547a8e52354120917c58564102367f9",
+      "sample_rate": 24000,
+      "channels": 1,
+      "subtype": "PCM_24",
+      "seconds": 4.639958333333333,
+      "peak_dbfs": -9.742769425105596,
+      "full_scale_sample_count": 0,
+      "passed": true
+    },
+    {
+      "file": "sun-qwen-a-space.wav",
+      "sha256": "2365050e29a22ac40ef0552b49c3ce712576efc6f1540374041e3d1fdf8cf3e9",
+      "sample_rate": 24000,
+      "channels": 1,
+      "subtype": "PCM_24",
+      "seconds": 4.639958333333333,
+      "peak_dbfs": -8.210469187531494,
+      "full_scale_sample_count": 0,
+      "passed": true
+    },
+    {
+      "file": "sun-qwen-b-dry-listen.wav",
+      "sha256": "04c631b8850382bd0d467e3072b91686b68bbdb7e4656a313cd480580568ed08",
+      "sample_rate": 24000,
+      "channels": 1,
+      "subtype": "PCM_24",
+      "seconds": 3.2,
+      "peak_dbfs": -8.83411632645163,
+      "full_scale_sample_count": 0,
+      "passed": true
+    },
+    {
+      "file": "sun-qwen-b-dry.wav",
+      "sha256": "e7a33121a8c7c1ac552ef22dfd6e67fd597511ed3fa4942ba6cb761d07c1d820",
+      "sample_rate": 24000,
+      "channels": 1,
+      "subtype": "PCM_24",
+      "seconds": 3.2,
+      "peak_dbfs": -3.815120421958866,
+      "full_scale_sample_count": 0,
+      "passed": true
+    },
+    {
+      "file": "sun-qwen-b-space-listen.wav",
+      "sha256": "e0fffb6366eaade5f5d1c1a691ae939b252e32a28776652c55f685984c56a2b2",
+      "sample_rate": 24000,
+      "channels": 1,
+      "subtype": "PCM_24",
+      "seconds": 4.7999583333333335,
+      "peak_dbfs": -9.087607191824993,
+      "full_scale_sample_count": 0,
+      "passed": true
+    },
+    {
+      "file": "sun-qwen-b-space.wav",
+      "sha256": "a23de9d6112b09377a7f05b8b3b302c3c5b4416d6dfe59ea6af25abf62628726",
+      "sample_rate": 24000,
+      "channels": 1,
+      "subtype": "PCM_24",
+      "seconds": 4.7999583333333335,
+      "peak_dbfs": -4.068610277216171,
+      "full_scale_sample_count": 0,
+      "passed": true
+    }
+  ],
+  "user_listening_approval_pending": true,
+  "agent_listened_to_audio": false,
+  "speech_recognition_performed": false,
+  "game_sun_file_sha256": "96138b1813c5a5b968a1cde632a1a4bdd29dde6ff19ed8965c34506870cf30ea",
+  "game_maw_matches_approved_bcd": true,
+  "sun_candidates_integrated_into_game": false,
+  "limitations": "File/sample checks cannot establish acting, grandeur, righteousness, radiance, diction, or subjective audio quality."
+}

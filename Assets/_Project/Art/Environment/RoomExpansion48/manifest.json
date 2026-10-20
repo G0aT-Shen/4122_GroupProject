@@ -1,0 +1,1507 @@
+{
+  "authorRecord": "Shen Hanyang",
+  "date": "2026-10-20",
+  "palette": [
+    "#0E1420",
+    "#1C2637",
+    "#2E3B4E",
+    "#4A6070",
+    "#3E6B5E",
+    "#D9D2C0",
+    "#C9A86A",
+    "#E8933C",
+    "#8C3B3B",
+    "#F2C879",
+    "#6B4A78",
+    "#C4306B",
+    "#16232D",
+    "#253747",
+    "#394E58",
+    "#62717B",
+    "#899093",
+    "#A9A899",
+    "#6B6849",
+    "#8D754F",
+    "#AB875A",
+    "#735F47",
+    "#284C4B",
+    "#4A5140"
+  ],
+  "pixelsPerUnit": 48,
+  "preserveExisting": [
+    "entrance",
+    "combat/sunken_square"
+  ],
+  "expectedNewRooms": 11,
+  "rooms": [
+    {
+      "id": "combat_01_drydock",
+      "name": "潮蚀干船坞",
+      "type": "combat",
+      "description": "长水槽、双木桥、右侧U形开阔码头",
+      "canvasPx": [
+        1920,
+        1344
+      ],
+      "logicalCanvasPx": [
+        640,
+        448
+      ],
+      "visualPixelsPerLogicalPixel": 3,
+      "visualCellPx": 48,
+      "logicalCellPx": 16,
+      "pixelsPerUnit": 48,
+      "worldCanvasSize": [
+        40.0,
+        28.0
+      ],
+      "layers": [
+        "ground",
+        "architecture",
+        "props",
+        "foreground"
+      ],
+      "layerOrders": [
+        -100,
+        -30,
+        10,
+        2000
+      ],
+      "palette": [
+        "#0E1420",
+        "#1C2637",
+        "#2E3B4E",
+        "#4A6070",
+        "#3E6B5E",
+        "#D9D2C0",
+        "#C9A86A",
+        "#E8933C",
+        "#8C3B3B",
+        "#F2C879",
+        "#6B4A78",
+        "#C4306B",
+        "#16232D",
+        "#253747",
+        "#394E58",
+        "#62717B",
+        "#899093",
+        "#A9A899",
+        "#6B6849",
+        "#8D754F",
+        "#AB875A",
+        "#735F47",
+        "#284C4B",
+        "#4A5140"
+      ],
+      "alpha": "binary, >=128 becomes255",
+      "sourceSizes": {
+        "plate": [
+          1499,
+          1049
+        ],
+        "ground": [
+          1499,
+          1049
+        ],
+        "objects": [
+          1499,
+          1049
+        ]
+      },
+      "inputSha256": {
+        "plate": "fa5d19c10a13148f04f4e52ca551699beb8eb8e11ec2476276ac643ef55e75f9",
+        "ground": "fb2f981786c05fb876cbb89b7e97c81e8fc605d8dde9914dec8972ee018af33d",
+        "objects": "ec0054f0ca041c5d874ce94372a731223fa4fff1bc37379ae3f11b677a33f93c"
+      },
+      "sourceTool": "built-in image_gen; model not exposed by tool",
+      "normalization": "nearest-neighbor canvas normalization, fixed project24color palette without dithering, binary alpha, recorded object group slicing",
+      "nativeHandPixelArt": false,
+      "approval": "technical checks only; user visual approval pending",
+      "runtimeIntegrated": false,
+      "layoutStatus": "New art preview; old JSON/collision/room graph not changed. Pixel coordinate transform is defined; visual landmark/door/collision registration still requires dedicated gameplay work.",
+      "groupMasks": {
+        "front": [
+          [
+            0.015,
+            0.37
+          ],
+          [
+            0.563,
+            0.735
+          ],
+          [
+            0.995,
+            0.435
+          ]
+        ],
+        "props": [
+          [
+            0.09,
+            0.2,
+            0.25,
+            0.385
+          ],
+          [
+            0.74,
+            0.27,
+            0.94,
+            0.47
+          ],
+          [
+            0.61,
+            0.56,
+            0.78,
+            0.76
+          ]
+        ]
+      },
+      "groupMaskCaution": "Editable regions partition an image_gen transparent objects overlay; masks are not physics geometry or per-object occluders.",
+      "files": {
+        "ground": "ground.png",
+        "architecture": "architecture.png",
+        "props": "props.png",
+        "foreground": "foreground.png"
+      },
+      "editableSource": "gdd/design/art/source/room_expansion_2026_10_20/rooms/combat_01_drydock/combat_01_drydock.ora",
+      "authorRecord": "Shen Hanyang",
+      "date": "2026-10-20",
+      "navigationStandard": "Forward-only; never return to visited nodes (ADR-0018). Single-door art advances to a new room."
+    },
+    {
+      "id": "combat_02_chain_foundry",
+      "name": "链炉铸造场",
+      "type": "combat",
+      "description": "八角场地、环形转盘、两侧吊链炉座",
+      "canvasPx": [
+        1920,
+        1344
+      ],
+      "logicalCanvasPx": [
+        640,
+        448
+      ],
+      "visualPixelsPerLogicalPixel": 3,
+      "visualCellPx": 48,
+      "logicalCellPx": 16,
+      "pixelsPerUnit": 48,
+      "worldCanvasSize": [
+        40.0,
+        28.0
+      ],
+      "layers": [
+        "ground",
+        "architecture",
+        "props",
+        "foreground"
+      ],
+      "layerOrders": [
+        -100,
+        -30,
+        10,
+        2000
+      ],
+      "palette": [
+        "#0E1420",
+        "#1C2637",
+        "#2E3B4E",
+        "#4A6070",
+        "#3E6B5E",
+        "#D9D2C0",
+        "#C9A86A",
+        "#E8933C",
+        "#8C3B3B",
+        "#F2C879",
+        "#6B4A78",
+        "#C4306B",
+        "#16232D",
+        "#253747",
+        "#394E58",
+        "#62717B",
+        "#899093",
+        "#A9A899",
+        "#6B6849",
+        "#8D754F",
+        "#AB875A",
+        "#735F47",
+        "#284C4B",
+        "#4A5140"
+      ],
+      "alpha": "binary, >=128 becomes255",
+      "sourceSizes": {
+        "plate": [
+          1500,
+          1049
+        ],
+        "ground": [
+          1500,
+          1049
+        ],
+        "objects": [
+          1500,
+          1049
+        ]
+      },
+      "inputSha256": {
+        "plate": "e023cf5c7338dad004e83bc6dd92647cb0fb39f6fb7d78ed1b9822febdaa709c",
+        "ground": "095f1c6cc594ca11bba73a153de130a486f3200a59d342cd28600cf764183d78",
+        "objects": "4e55507b0ec5ead122f729cc8e6b5d71c0587c8efcaa8bb45f4ee574ad022f9e"
+      },
+      "sourceTool": "built-in image_gen; model not exposed by tool",
+      "normalization": "nearest-neighbor canvas normalization, fixed project24color palette without dithering, binary alpha, recorded object group slicing",
+      "nativeHandPixelArt": false,
+      "approval": "technical checks only; user visual approval pending",
+      "runtimeIntegrated": false,
+      "layoutStatus": "New art preview; old JSON/collision/room graph not changed. Pixel coordinate transform is defined; visual landmark/door/collision registration still requires dedicated gameplay work.",
+      "groupMasks": {
+        "front": [
+          [
+            0.005,
+            0.425
+          ],
+          [
+            0.5,
+            0.725
+          ],
+          [
+            0.995,
+            0.425
+          ]
+        ],
+        "props": [
+          [
+            0.18,
+            0.3,
+            0.36,
+            0.455
+          ],
+          [
+            0.42,
+            0.18,
+            0.64,
+            0.35
+          ],
+          [
+            0.72,
+            0.29,
+            0.91,
+            0.48
+          ]
+        ]
+      },
+      "groupMaskCaution": "Editable regions partition an image_gen transparent objects overlay; masks are not physics geometry or per-object occluders.",
+      "files": {
+        "ground": "ground.png",
+        "architecture": "architecture.png",
+        "props": "props.png",
+        "foreground": "foreground.png"
+      },
+      "editableSource": "gdd/design/art/source/room_expansion_2026_10_20/rooms/combat_02_chain_foundry/combat_02_chain_foundry.ora",
+      "authorRecord": "Shen Hanyang",
+      "date": "2026-10-20",
+      "navigationStandard": "Forward-only; never return to visited nodes (ADR-0018). Single-door art advances to a new room."
+    },
+    {
+      "id": "combat_03_quarantine_market",
+      "name": "隔离鱼市",
+      "type": "combat",
+      "description": "错列货摊、S形绕行、腐朽棚架",
+      "canvasPx": [
+        1920,
+        1344
+      ],
+      "logicalCanvasPx": [
+        640,
+        448
+      ],
+      "visualPixelsPerLogicalPixel": 3,
+      "visualCellPx": 48,
+      "logicalCellPx": 16,
+      "pixelsPerUnit": 48,
+      "worldCanvasSize": [
+        40.0,
+        28.0
+      ],
+      "layers": [
+        "ground",
+        "architecture",
+        "props",
+        "foreground"
+      ],
+      "layerOrders": [
+        -100,
+        -30,
+        10,
+        2000
+      ],
+      "palette": [
+        "#0E1420",
+        "#1C2637",
+        "#2E3B4E",
+        "#4A6070",
+        "#3E6B5E",
+        "#D9D2C0",
+        "#C9A86A",
+        "#E8933C",
+        "#8C3B3B",
+        "#F2C879",
+        "#6B4A78",
+        "#C4306B",
+        "#16232D",
+        "#253747",
+        "#394E58",
+        "#62717B",
+        "#899093",
+        "#A9A899",
+        "#6B6849",
+        "#8D754F",
+        "#AB875A",
+        "#735F47",
+        "#284C4B",
+        "#4A5140"
+      ],
+      "alpha": "binary, >=128 becomes255",
+      "sourceSizes": {
+        "plate": [
+          1500,
+          1049
+        ],
+        "ground": [
+          1500,
+          1049
+        ],
+        "objects": [
+          1500,
+          1049
+        ]
+      },
+      "inputSha256": {
+        "plate": "64ae82c3f47cd8f99275ead419bb3de41a655731ce356b329e4fe9e39d733607",
+        "ground": "80831917f3cb9a2f7ff99c6449b3cfe8c036b937f14c67b0ee093559499a9c9e",
+        "objects": "d833846f228881a7376083cbeb4b7dce7cb50031c8c5fa977fffc546b5218d19"
+      },
+      "sourceTool": "built-in image_gen; model not exposed by tool",
+      "normalization": "nearest-neighbor canvas normalization, fixed project24color palette without dithering, binary alpha, recorded object group slicing",
+      "nativeHandPixelArt": false,
+      "approval": "technical checks only; user visual approval pending",
+      "runtimeIntegrated": false,
+      "layoutStatus": "New art preview; old JSON/collision/room graph not changed. Pixel coordinate transform is defined; visual landmark/door/collision registration still requires dedicated gameplay work.",
+      "groupMasks": {
+        "front": [
+          [
+            0.015,
+            0.42
+          ],
+          [
+            0.54,
+            0.735
+          ],
+          [
+            0.995,
+            0.43
+          ]
+        ],
+        "props": [
+          [
+            0.14,
+            0.22,
+            0.35,
+            0.43
+          ],
+          [
+            0.34,
+            0.1,
+            0.62,
+            0.32
+          ],
+          [
+            0.29,
+            0.35,
+            0.48,
+            0.52
+          ]
+        ]
+      },
+      "groupMaskCaution": "Editable regions partition an image_gen transparent objects overlay; masks are not physics geometry or per-object occluders.",
+      "files": {
+        "ground": "ground.png",
+        "architecture": "architecture.png",
+        "props": "props.png",
+        "foreground": "foreground.png"
+      },
+      "editableSource": "gdd/design/art/source/room_expansion_2026_10_20/rooms/combat_03_quarantine_market/combat_03_quarantine_market.ora",
+      "authorRecord": "Shen Hanyang",
+      "date": "2026-10-20",
+      "navigationStandard": "Forward-only; never return to visited nodes (ADR-0018). Single-door art advances to a new room."
+    },
+    {
+      "id": "combat_04_tide_archive",
+      "name": "潮汐档案馆",
+      "type": "combat",
+      "description": "低矮港务图柜、交叉通道、侧边绕行",
+      "canvasPx": [
+        1920,
+        1344
+      ],
+      "logicalCanvasPx": [
+        640,
+        448
+      ],
+      "visualPixelsPerLogicalPixel": 3,
+      "visualCellPx": 48,
+      "logicalCellPx": 16,
+      "pixelsPerUnit": 48,
+      "worldCanvasSize": [
+        40.0,
+        28.0
+      ],
+      "layers": [
+        "ground",
+        "architecture",
+        "props",
+        "foreground"
+      ],
+      "layerOrders": [
+        -100,
+        -30,
+        10,
+        2000
+      ],
+      "palette": [
+        "#0E1420",
+        "#1C2637",
+        "#2E3B4E",
+        "#4A6070",
+        "#3E6B5E",
+        "#D9D2C0",
+        "#C9A86A",
+        "#E8933C",
+        "#8C3B3B",
+        "#F2C879",
+        "#6B4A78",
+        "#C4306B",
+        "#16232D",
+        "#253747",
+        "#394E58",
+        "#62717B",
+        "#899093",
+        "#A9A899",
+        "#6B6849",
+        "#8D754F",
+        "#AB875A",
+        "#735F47",
+        "#284C4B",
+        "#4A5140"
+      ],
+      "alpha": "binary, >=128 becomes255",
+      "sourceSizes": {
+        "plate": [
+          1500,
+          1049
+        ],
+        "ground": [
+          1500,
+          1049
+        ],
+        "objects": [
+          1499,
+          1049
+        ]
+      },
+      "inputSha256": {
+        "plate": "539d3c18624f21eae9949d5506a79844ba0d51ac2d7fc9dbcc66242f28053304",
+        "ground": "ecf9d1d02d88820e67357c158ac552fcaa5c106b1bfc357b24ea71a4bee69da3",
+        "objects": "2772bbaecec57e8ab24a06f4e0973e009140c8479f9e99765a0e8caf45474719"
+      },
+      "sourceTool": "built-in image_gen; model not exposed by tool",
+      "normalization": "nearest-neighbor canvas normalization, fixed project24color palette without dithering, binary alpha, recorded object group slicing",
+      "nativeHandPixelArt": false,
+      "approval": "technical checks only; user visual approval pending",
+      "runtimeIntegrated": false,
+      "layoutStatus": "New art preview; old JSON/collision/room graph not changed. Pixel coordinate transform is defined; visual landmark/door/collision registration still requires dedicated gameplay work.",
+      "groupMasks": {
+        "front": [
+          [
+            0.015,
+            0.37
+          ],
+          [
+            0.565,
+            0.735
+          ],
+          [
+            0.995,
+            0.44
+          ]
+        ],
+        "props": [
+          [
+            0.32,
+            0.37,
+            0.55,
+            0.6
+          ],
+          [
+            0.5,
+            0.39,
+            0.745,
+            0.64
+          ],
+          [
+            0.77,
+            0.39,
+            0.945,
+            0.57
+          ]
+        ]
+      },
+      "groupMaskCaution": "Editable regions partition an image_gen transparent objects overlay; masks are not physics geometry or per-object occluders.",
+      "files": {
+        "ground": "ground.png",
+        "architecture": "architecture.png",
+        "props": "props.png",
+        "foreground": "foreground.png"
+      },
+      "editableSource": "gdd/design/art/source/room_expansion_2026_10_20/rooms/combat_04_tide_archive/combat_04_tide_archive.ora",
+      "authorRecord": "Shen Hanyang",
+      "date": "2026-10-20",
+      "navigationStandard": "Forward-only; never return to visited nodes (ADR-0018). Single-door art advances to a new room."
+    },
+    {
+      "id": "combat_05_broken_observatory",
+      "name": "断星观测台",
+      "type": "combat",
+      "description": "半环破损平台、偏心星仪、外侧绕行",
+      "canvasPx": [
+        1920,
+        1344
+      ],
+      "logicalCanvasPx": [
+        640,
+        448
+      ],
+      "visualPixelsPerLogicalPixel": 3,
+      "visualCellPx": 48,
+      "logicalCellPx": 16,
+      "pixelsPerUnit": 48,
+      "worldCanvasSize": [
+        40.0,
+        28.0
+      ],
+      "layers": [
+        "ground",
+        "architecture",
+        "props",
+        "foreground"
+      ],
+      "layerOrders": [
+        -100,
+        -30,
+        10,
+        2000
+      ],
+      "palette": [
+        "#0E1420",
+        "#1C2637",
+        "#2E3B4E",
+        "#4A6070",
+        "#3E6B5E",
+        "#D9D2C0",
+        "#C9A86A",
+        "#E8933C",
+        "#8C3B3B",
+        "#F2C879",
+        "#6B4A78",
+        "#C4306B",
+        "#16232D",
+        "#253747",
+        "#394E58",
+        "#62717B",
+        "#899093",
+        "#A9A899",
+        "#6B6849",
+        "#8D754F",
+        "#AB875A",
+        "#735F47",
+        "#284C4B",
+        "#4A5140"
+      ],
+      "alpha": "binary, >=128 becomes255",
+      "sourceSizes": {
+        "plate": [
+          1499,
+          1049
+        ],
+        "ground": [
+          1500,
+          1049
+        ],
+        "objects": [
+          1500,
+          1049
+        ]
+      },
+      "inputSha256": {
+        "plate": "70b76bd5f27504dfe29a36ab9c4f075e9cf71972f1116e631e83ef1624520197",
+        "ground": "ce59d511d202013bf829a76546deef5091b45305c46b98d56ffd28705c15ca56",
+        "objects": "bfb6d96e289d0a56777f90059d03cb9562ca745a1e568c9c87ecb560be7a8f70"
+      },
+      "sourceTool": "built-in image_gen; model not exposed by tool",
+      "normalization": "nearest-neighbor canvas normalization, fixed project24color palette without dithering, binary alpha, recorded object group slicing",
+      "nativeHandPixelArt": false,
+      "approval": "technical checks only; user visual approval pending",
+      "runtimeIntegrated": false,
+      "layoutStatus": "New art preview; old JSON/collision/room graph not changed. Pixel coordinate transform is defined; visual landmark/door/collision registration still requires dedicated gameplay work.",
+      "groupMasks": {
+        "front": [
+          [
+            0.01,
+            0.34
+          ],
+          [
+            0.54,
+            0.73
+          ],
+          [
+            0.995,
+            0.44
+          ]
+        ],
+        "props": [
+          [
+            0.09,
+            0.06,
+            0.33,
+            0.36
+          ],
+          [
+            0.78,
+            0.23,
+            0.965,
+            0.49
+          ],
+          [
+            0.36,
+            0.1,
+            0.52,
+            0.29
+          ]
+        ]
+      },
+      "groupMaskCaution": "Editable regions partition an image_gen transparent objects overlay; masks are not physics geometry or per-object occluders.",
+      "files": {
+        "ground": "ground.png",
+        "architecture": "architecture.png",
+        "props": "props.png",
+        "foreground": "foreground.png"
+      },
+      "editableSource": "gdd/design/art/source/room_expansion_2026_10_20/rooms/combat_05_broken_observatory/combat_05_broken_observatory.ora",
+      "authorRecord": "Shen Hanyang",
+      "date": "2026-10-20",
+      "navigationStandard": "Forward-only; never return to visited nodes (ADR-0018). Single-door art advances to a new room."
+    },
+    {
+      "id": "blessing_01_sealed_sanctuary",
+      "name": "封祷赐福祭坛",
+      "type": "blessing",
+      "description": "中央雕刻祭坛、封蜡祷文、克制神性色",
+      "canvasPx": [
+        1920,
+        1344
+      ],
+      "logicalCanvasPx": [
+        640,
+        448
+      ],
+      "visualPixelsPerLogicalPixel": 3,
+      "visualCellPx": 48,
+      "logicalCellPx": 16,
+      "pixelsPerUnit": 48,
+      "worldCanvasSize": [
+        40.0,
+        28.0
+      ],
+      "layers": [
+        "ground",
+        "architecture",
+        "props",
+        "foreground"
+      ],
+      "layerOrders": [
+        -100,
+        -30,
+        10,
+        2000
+      ],
+      "palette": [
+        "#0E1420",
+        "#1C2637",
+        "#2E3B4E",
+        "#4A6070",
+        "#3E6B5E",
+        "#D9D2C0",
+        "#C9A86A",
+        "#E8933C",
+        "#8C3B3B",
+        "#F2C879",
+        "#6B4A78",
+        "#C4306B",
+        "#16232D",
+        "#253747",
+        "#394E58",
+        "#62717B",
+        "#899093",
+        "#A9A899",
+        "#6B6849",
+        "#8D754F",
+        "#AB875A",
+        "#735F47",
+        "#284C4B",
+        "#4A5140"
+      ],
+      "alpha": "binary, >=128 becomes255",
+      "sourceSizes": {
+        "plate": [
+          1500,
+          1049
+        ],
+        "ground": [
+          1500,
+          1049
+        ],
+        "objects": [
+          1500,
+          1049
+        ]
+      },
+      "inputSha256": {
+        "plate": "7f61d096e2c07cdfd15555ec15c6686f925afc79472fbbf8382da45000d77415",
+        "ground": "86c25b6661bb387ed95c4c374e32e44ec8d3f28c69b5fafba717075663868269",
+        "objects": "ccee2cb5a5c6a3d9e735e37e58aee9448f11da91f2150ace2d46f01986e379da"
+      },
+      "sourceTool": "built-in image_gen; model not exposed by tool",
+      "normalization": "nearest-neighbor canvas normalization, fixed project24color palette without dithering, binary alpha, recorded object group slicing",
+      "nativeHandPixelArt": false,
+      "approval": "technical checks only; user visual approval pending",
+      "runtimeIntegrated": false,
+      "layoutStatus": "New art preview; old JSON/collision/room graph not changed. Pixel coordinate transform is defined; visual landmark/door/collision registration still requires dedicated gameplay work.",
+      "groupMasks": {
+        "front": [
+          [
+            0.005,
+            0.43
+          ],
+          [
+            0.535,
+            0.775
+          ],
+          [
+            0.995,
+            0.43
+          ]
+        ],
+        "props": [
+          [
+            0.41,
+            0.36,
+            0.6,
+            0.66
+          ],
+          [
+            0.16,
+            0.22,
+            0.345,
+            0.47
+          ],
+          [
+            0.81,
+            0.34,
+            0.955,
+            0.55
+          ]
+        ]
+      },
+      "groupMaskCaution": "Editable regions partition an image_gen transparent objects overlay; masks are not physics geometry or per-object occluders.",
+      "files": {
+        "ground": "ground.png",
+        "architecture": "architecture.png",
+        "props": "props.png",
+        "foreground": "foreground.png"
+      },
+      "editableSource": "gdd/design/art/source/room_expansion_2026_10_20/rooms/blessing_01_sealed_sanctuary/blessing_01_sealed_sanctuary.ora",
+      "authorRecord": "Shen Hanyang",
+      "date": "2026-10-20",
+      "navigationStandard": "Forward-only; never return to visited nodes (ADR-0018). Single-door art advances to a new room."
+    },
+    {
+      "id": "elite_01_bell_chapel",
+      "name": "断链钟卫礼拜堂",
+      "type": "elite",
+      "description": "巨型锈钟、断链、开放决斗场",
+      "canvasPx": [
+        2112,
+        1440
+      ],
+      "logicalCanvasPx": [
+        704,
+        480
+      ],
+      "visualPixelsPerLogicalPixel": 3,
+      "visualCellPx": 48,
+      "logicalCellPx": 16,
+      "pixelsPerUnit": 48,
+      "worldCanvasSize": [
+        44.0,
+        30.0
+      ],
+      "layers": [
+        "ground",
+        "architecture",
+        "props",
+        "foreground"
+      ],
+      "layerOrders": [
+        -100,
+        -30,
+        10,
+        2000
+      ],
+      "palette": [
+        "#0E1420",
+        "#1C2637",
+        "#2E3B4E",
+        "#4A6070",
+        "#3E6B5E",
+        "#D9D2C0",
+        "#C9A86A",
+        "#E8933C",
+        "#8C3B3B",
+        "#F2C879",
+        "#6B4A78",
+        "#C4306B",
+        "#16232D",
+        "#253747",
+        "#394E58",
+        "#62717B",
+        "#899093",
+        "#A9A899",
+        "#6B6849",
+        "#8D754F",
+        "#AB875A",
+        "#735F47",
+        "#284C4B",
+        "#4A5140"
+      ],
+      "alpha": "binary, >=128 becomes255",
+      "sourceSizes": {
+        "plate": [
+          1518,
+          1036
+        ],
+        "ground": [
+          1518,
+          1036
+        ],
+        "objects": [
+          1518,
+          1036
+        ]
+      },
+      "inputSha256": {
+        "plate": "4149918f8faf220a7e0452cd6b17d3e46401d952011672fd2a92231e86c7fc4c",
+        "ground": "1a394e87327951343709e2cc6e9d9f5645a1768a289adcb6388c473f0416264e",
+        "objects": "6df7e8381b812f8394fe7345625b4acebbbbf6527dd5600b4c998f093cf80b94"
+      },
+      "sourceTool": "built-in image_gen; model not exposed by tool",
+      "normalization": "nearest-neighbor canvas normalization, fixed project24color palette without dithering, binary alpha, recorded object group slicing",
+      "nativeHandPixelArt": false,
+      "approval": "technical checks only; user visual approval pending",
+      "runtimeIntegrated": false,
+      "layoutStatus": "New art preview; old JSON/collision/room graph not changed. Pixel coordinate transform is defined; visual landmark/door/collision registration still requires dedicated gameplay work.",
+      "groupMasks": {
+        "front": [
+          [
+            0.005,
+            0.4
+          ],
+          [
+            0.54,
+            0.78
+          ],
+          [
+            0.995,
+            0.43
+          ]
+        ],
+        "props": [
+          [
+            0.38,
+            0.06,
+            0.59,
+            0.32
+          ],
+          [
+            0.65,
+            0.25,
+            0.82,
+            0.42
+          ],
+          [
+            0.82,
+            0.33,
+            0.955,
+            0.49
+          ]
+        ]
+      },
+      "groupMaskCaution": "Editable regions partition an image_gen transparent objects overlay; masks are not physics geometry or per-object occluders.",
+      "files": {
+        "ground": "ground.png",
+        "architecture": "architecture.png",
+        "props": "props.png",
+        "foreground": "foreground.png"
+      },
+      "editableSource": "gdd/design/art/source/room_expansion_2026_10_20/rooms/elite_01_bell_chapel/elite_01_bell_chapel.ora",
+      "authorRecord": "Shen Hanyang",
+      "date": "2026-10-20",
+      "navigationStandard": "Forward-only; never return to visited nodes (ADR-0018). Single-door art advances to a new room."
+    },
+    {
+      "id": "rest_01_lamplit_basin",
+      "name": "煤灯水盆休整间",
+      "type": "rest",
+      "description": "小水盆、木凳、静态煤灯和安全动线",
+      "canvasPx": [
+        1920,
+        1344
+      ],
+      "logicalCanvasPx": [
+        640,
+        448
+      ],
+      "visualPixelsPerLogicalPixel": 3,
+      "visualCellPx": 48,
+      "logicalCellPx": 16,
+      "pixelsPerUnit": 48,
+      "worldCanvasSize": [
+        40.0,
+        28.0
+      ],
+      "layers": [
+        "ground",
+        "architecture",
+        "props",
+        "foreground"
+      ],
+      "layerOrders": [
+        -100,
+        -30,
+        10,
+        2000
+      ],
+      "palette": [
+        "#0E1420",
+        "#1C2637",
+        "#2E3B4E",
+        "#4A6070",
+        "#3E6B5E",
+        "#D9D2C0",
+        "#C9A86A",
+        "#E8933C",
+        "#8C3B3B",
+        "#F2C879",
+        "#6B4A78",
+        "#C4306B",
+        "#16232D",
+        "#253747",
+        "#394E58",
+        "#62717B",
+        "#899093",
+        "#A9A899",
+        "#6B6849",
+        "#8D754F",
+        "#AB875A",
+        "#735F47",
+        "#284C4B",
+        "#4A5140"
+      ],
+      "alpha": "binary, >=128 becomes255",
+      "sourceSizes": {
+        "plate": [
+          1499,
+          1049
+        ],
+        "ground": [
+          1499,
+          1049
+        ],
+        "objects": [
+          1500,
+          1049
+        ]
+      },
+      "inputSha256": {
+        "plate": "5fe8386dc2eda7936361ec7b6e7a4fb3803470dedcc02d227549033a57785d8d",
+        "ground": "620d927f833491ce84349307c066b88088ec184fd93002acbe6d0e3ef491b7a2",
+        "objects": "a051b07b3a0d16b58ab5b05ba9d7ff455371c64c5e79f4bd90bf2aef1eaca747"
+      },
+      "sourceTool": "built-in image_gen; model not exposed by tool",
+      "normalization": "nearest-neighbor canvas normalization, fixed project24color palette without dithering, binary alpha, recorded object group slicing",
+      "nativeHandPixelArt": false,
+      "approval": "technical checks only; user visual approval pending",
+      "runtimeIntegrated": false,
+      "layoutStatus": "New art preview; old JSON/collision/room graph not changed. Pixel coordinate transform is defined; visual landmark/door/collision registration still requires dedicated gameplay work.",
+      "groupMasks": {
+        "front": [
+          [
+            0.01,
+            0.42
+          ],
+          [
+            0.54,
+            0.765
+          ],
+          [
+            0.995,
+            0.43
+          ]
+        ],
+        "props": [
+          [
+            0.38,
+            0.34,
+            0.64,
+            0.62
+          ],
+          [
+            0.14,
+            0.22,
+            0.31,
+            0.42
+          ],
+          [
+            0.54,
+            0.19,
+            0.71,
+            0.36
+          ]
+        ]
+      },
+      "groupMaskCaution": "Editable regions partition an image_gen transparent objects overlay; masks are not physics geometry or per-object occluders.",
+      "files": {
+        "ground": "ground.png",
+        "architecture": "architecture.png",
+        "props": "props.png",
+        "foreground": "foreground.png"
+      },
+      "editableSource": "gdd/design/art/source/room_expansion_2026_10_20/rooms/rest_01_lamplit_basin/rest_01_lamplit_basin.ora",
+      "authorRecord": "Shen Hanyang",
+      "date": "2026-10-20",
+      "navigationStandard": "Forward-only; never return to visited nodes (ADR-0018). Single-door art advances to a new room."
+    },
+    {
+      "id": "shop_01_manifest_exchange",
+      "name": "旧契货栈商店",
+      "type": "shop",
+      "description": "可读柜台、吊秤、货物分区",
+      "canvasPx": [
+        1632,
+        1200
+      ],
+      "logicalCanvasPx": [
+        544,
+        400
+      ],
+      "visualPixelsPerLogicalPixel": 3,
+      "visualCellPx": 48,
+      "logicalCellPx": 16,
+      "pixelsPerUnit": 48,
+      "worldCanvasSize": [
+        34.0,
+        25.0
+      ],
+      "layers": [
+        "ground",
+        "architecture",
+        "props",
+        "foreground"
+      ],
+      "layerOrders": [
+        -100,
+        -30,
+        10,
+        2000
+      ],
+      "palette": [
+        "#0E1420",
+        "#1C2637",
+        "#2E3B4E",
+        "#4A6070",
+        "#3E6B5E",
+        "#D9D2C0",
+        "#C9A86A",
+        "#E8933C",
+        "#8C3B3B",
+        "#F2C879",
+        "#6B4A78",
+        "#C4306B",
+        "#16232D",
+        "#253747",
+        "#394E58",
+        "#62717B",
+        "#899093",
+        "#A9A899",
+        "#6B6849",
+        "#8D754F",
+        "#AB875A",
+        "#735F47",
+        "#284C4B",
+        "#4A5140"
+      ],
+      "alpha": "binary, >=128 becomes255",
+      "sourceSizes": {
+        "plate": [
+          1463,
+          1075
+        ],
+        "ground": [
+          1463,
+          1075
+        ],
+        "objects": [
+          1463,
+          1075
+        ]
+      },
+      "inputSha256": {
+        "plate": "5ac31af06521134f9237f5d60c37dbc4b50f4b15ed02d9147fcbbe99dff11c20",
+        "ground": "75bfa591f44b6a61ccd5ba371cadcca601cfc2565105f925379ab937153629c0",
+        "objects": "684c2ee7417c4ee9d0408e701a31609ad47718f8059008a87e3280cf061d527f"
+      },
+      "sourceTool": "built-in image_gen; model not exposed by tool",
+      "normalization": "nearest-neighbor canvas normalization, fixed project24color palette without dithering, binary alpha, recorded object group slicing",
+      "nativeHandPixelArt": false,
+      "approval": "technical checks only; user visual approval pending",
+      "runtimeIntegrated": false,
+      "layoutStatus": "New art preview; old JSON/collision/room graph not changed. Pixel coordinate transform is defined; visual landmark/door/collision registration still requires dedicated gameplay work.",
+      "groupMasks": {
+        "front": [
+          [
+            0.005,
+            0.43
+          ],
+          [
+            0.54,
+            0.77
+          ],
+          [
+            0.995,
+            0.43
+          ]
+        ],
+        "props": [
+          [
+            0.405,
+            0.255,
+            0.64,
+            0.565
+          ],
+          [
+            0.125,
+            0.28,
+            0.3,
+            0.51
+          ],
+          [
+            0.675,
+            0.36,
+            0.88,
+            0.58
+          ]
+        ]
+      },
+      "groupMaskCaution": "Editable regions partition an image_gen transparent objects overlay; masks are not physics geometry or per-object occluders.",
+      "files": {
+        "ground": "ground.png",
+        "architecture": "architecture.png",
+        "props": "props.png",
+        "foreground": "foreground.png"
+      },
+      "editableSource": "gdd/design/art/source/room_expansion_2026_10_20/rooms/shop_01_manifest_exchange/shop_01_manifest_exchange.ora",
+      "authorRecord": "Shen Hanyang",
+      "date": "2026-10-20",
+      "navigationStandard": "Forward-only; never return to visited nodes (ADR-0018). Single-door art advances to a new room."
+    },
+    {
+      "id": "treasure_01_sealed_reliquary",
+      "name": "封存遗物宝箱库",
+      "type": "treasure",
+      "description": "单箱地标、封蜡墙饰、单门前进至新房",
+      "canvasPx": [
+        1632,
+        1200
+      ],
+      "logicalCanvasPx": [
+        544,
+        400
+      ],
+      "visualPixelsPerLogicalPixel": 3,
+      "visualCellPx": 48,
+      "logicalCellPx": 16,
+      "pixelsPerUnit": 48,
+      "worldCanvasSize": [
+        34.0,
+        25.0
+      ],
+      "layers": [
+        "ground",
+        "architecture",
+        "props",
+        "foreground"
+      ],
+      "layerOrders": [
+        -100,
+        -30,
+        10,
+        2000
+      ],
+      "palette": [
+        "#0E1420",
+        "#1C2637",
+        "#2E3B4E",
+        "#4A6070",
+        "#3E6B5E",
+        "#D9D2C0",
+        "#C9A86A",
+        "#E8933C",
+        "#8C3B3B",
+        "#F2C879",
+        "#6B4A78",
+        "#C4306B",
+        "#16232D",
+        "#253747",
+        "#394E58",
+        "#62717B",
+        "#899093",
+        "#A9A899",
+        "#6B6849",
+        "#8D754F",
+        "#AB875A",
+        "#735F47",
+        "#284C4B",
+        "#4A5140"
+      ],
+      "alpha": "binary, >=128 becomes255",
+      "sourceSizes": {
+        "plate": [
+          1463,
+          1075
+        ],
+        "ground": [
+          1462,
+          1076
+        ],
+        "objects": [
+          1463,
+          1075
+        ]
+      },
+      "inputSha256": {
+        "plate": "124b0c1fcd0a1fbefca1ba4a3f12b7017033e87a647e2cce563bcc5806c067d7",
+        "ground": "06a53c74c55fc7222168388276517d380efe11aaa9da6ef0fe8a77fa0e0cd49c",
+        "objects": "13cfd0bbee50b8eef7027e713f6912946308d60304400c8b23d0808157c851cd"
+      },
+      "sourceTool": "built-in image_gen; model not exposed by tool",
+      "normalization": "nearest-neighbor canvas normalization, fixed project24color palette without dithering, binary alpha, recorded object group slicing",
+      "nativeHandPixelArt": false,
+      "approval": "technical checks only; user visual approval pending",
+      "runtimeIntegrated": false,
+      "layoutStatus": "New art preview; old JSON/collision/room graph not changed. Pixel coordinate transform is defined; visual landmark/door/collision registration still requires dedicated gameplay work.",
+      "groupMasks": {
+        "front": [
+          [
+            0.015,
+            0.42
+          ],
+          [
+            0.55,
+            0.745
+          ],
+          [
+            0.995,
+            0.435
+          ]
+        ],
+        "props": [
+          [
+            0.405,
+            0.345,
+            0.615,
+            0.57
+          ],
+          [
+            0.13,
+            0.3,
+            0.285,
+            0.485
+          ],
+          [
+            0.755,
+            0.375,
+            0.93,
+            0.56
+          ],
+          [
+            0.52,
+            0.49,
+            0.68,
+            0.64
+          ]
+        ]
+      },
+      "groupMaskCaution": "Editable regions partition an image_gen transparent objects overlay; masks are not physics geometry or per-object occluders.",
+      "files": {
+        "ground": "ground.png",
+        "architecture": "architecture.png",
+        "props": "props.png",
+        "foreground": "foreground.png"
+      },
+      "editableSource": "gdd/design/art/source/room_expansion_2026_10_20/rooms/treasure_01_sealed_reliquary/treasure_01_sealed_reliquary.ora",
+      "authorRecord": "Shen Hanyang",
+      "date": "2026-10-20",
+      "navigationStandard": "Forward-only; never return to visited nodes (ADR-0018). Single-door art advances to a new room."
+    },
+    {
+      "id": "boss_01_drowned_cathedral",
+      "name": "潮蚀主教堂",
+      "type": "boss",
+      "description": "破穹顶、偏后祭台、宽阔Boss战场",
+      "canvasPx": [
+        2496,
+        1632
+      ],
+      "logicalCanvasPx": [
+        832,
+        544
+      ],
+      "visualPixelsPerLogicalPixel": 3,
+      "visualCellPx": 48,
+      "logicalCellPx": 16,
+      "pixelsPerUnit": 48,
+      "worldCanvasSize": [
+        52.0,
+        34.0
+      ],
+      "layers": [
+        "ground",
+        "architecture",
+        "props",
+        "foreground"
+      ],
+      "layerOrders": [
+        -100,
+        -30,
+        10,
+        2000
+      ],
+      "palette": [
+        "#0E1420",
+        "#1C2637",
+        "#2E3B4E",
+        "#4A6070",
+        "#3E6B5E",
+        "#D9D2C0",
+        "#C9A86A",
+        "#E8933C",
+        "#8C3B3B",
+        "#F2C879",
+        "#6B4A78",
+        "#C4306B",
+        "#16232D",
+        "#253747",
+        "#394E58",
+        "#62717B",
+        "#899093",
+        "#A9A899",
+        "#6B6849",
+        "#8D754F",
+        "#AB875A",
+        "#735F47",
+        "#284C4B",
+        "#4A5140"
+      ],
+      "alpha": "binary, >=128 becomes255",
+      "sourceSizes": {
+        "plate": [
+          1551,
+          1014
+        ],
+        "ground": [
+          1551,
+          1014
+        ],
+        "objects": [
+          1551,
+          1014
+        ]
+      },
+      "inputSha256": {
+        "plate": "ee3fe21d5403d9a52aeb7424d694f5a5e8c0ff0e895637085ac72aad99cbc606",
+        "ground": "a1c75cca179359b231ae435d6c0ad1ff4b99a625d83d047acd1a39b605ddd1bd",
+        "objects": "a0b1d41f02f257153d7234086caf6cb2c0ebf385fb6d7f0273fd4eff73268c2e"
+      },
+      "sourceTool": "built-in image_gen; model not exposed by tool",
+      "normalization": "nearest-neighbor canvas normalization, fixed project24color palette without dithering, binary alpha, recorded object group slicing",
+      "nativeHandPixelArt": false,
+      "approval": "technical checks only; user visual approval pending",
+      "runtimeIntegrated": false,
+      "layoutStatus": "New art preview; old JSON/collision/room graph not changed. Pixel coordinate transform is defined; visual landmark/door/collision registration still requires dedicated gameplay work.",
+      "groupMasks": {
+        "front": [
+          [
+            0.005,
+            0.36
+          ],
+          [
+            0.54,
+            0.75
+          ],
+          [
+            0.995,
+            0.405
+          ]
+        ],
+        "props": [
+          [
+            0.16,
+            0.26,
+            0.36,
+            0.46
+          ],
+          [
+            0.705,
+            0.4,
+            0.92,
+            0.62
+          ],
+          [
+            0.57,
+            0.21,
+            0.75,
+            0.41
+          ]
+        ]
+      },
+      "groupMaskCaution": "Editable regions partition an image_gen transparent objects overlay; masks are not physics geometry or per-object occluders.",
+      "files": {
+        "ground": "ground.png",
+        "architecture": "architecture.png",
+        "props": "props.png",
+        "foreground": "foreground.png"
+      },
+      "editableSource": "gdd/design/art/source/room_expansion_2026_10_20/rooms/boss_01_drowned_cathedral/boss_01_drowned_cathedral.ora",
+      "authorRecord": "Shen Hanyang",
+      "date": "2026-10-20",
+      "navigationStandard": "Forward-only; never return to visited nodes (ADR-0018). Single-door art advances to a new room."
+    }
+  ]
+}

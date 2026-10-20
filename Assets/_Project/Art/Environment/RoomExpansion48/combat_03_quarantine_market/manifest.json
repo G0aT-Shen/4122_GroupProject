@@ -1,0 +1,133 @@
+{
+  "id": "combat_03_quarantine_market",
+  "name": "隔离鱼市",
+  "type": "combat",
+  "description": "错列货摊、S形绕行、腐朽棚架",
+  "canvasPx": [
+    1920,
+    1344
+  ],
+  "logicalCanvasPx": [
+    640,
+    448
+  ],
+  "visualPixelsPerLogicalPixel": 3,
+  "visualCellPx": 48,
+  "logicalCellPx": 16,
+  "pixelsPerUnit": 48,
+  "worldCanvasSize": [
+    40.0,
+    28.0
+  ],
+  "layers": [
+    "ground",
+    "architecture",
+    "props",
+    "foreground"
+  ],
+  "layerOrders": [
+    -100,
+    -30,
+    10,
+    2000
+  ],
+  "palette": [
+    "#0E1420",
+    "#1C2637",
+    "#2E3B4E",
+    "#4A6070",
+    "#3E6B5E",
+    "#D9D2C0",
+    "#C9A86A",
+    "#E8933C",
+    "#8C3B3B",
+    "#F2C879",
+    "#6B4A78",
+    "#C4306B",
+    "#16232D",
+    "#253747",
+    "#394E58",
+    "#62717B",
+    "#899093",
+    "#A9A899",
+    "#6B6849",
+    "#8D754F",
+    "#AB875A",
+    "#735F47",
+    "#284C4B",
+    "#4A5140"
+  ],
+  "alpha": "binary, >=128 becomes255",
+  "sourceSizes": {
+    "plate": [
+      1500,
+      1049
+    ],
+    "ground": [
+      1500,
+      1049
+    ],
+    "objects": [
+      1500,
+      1049
+    ]
+  },
+  "inputSha256": {
+    "plate": "64ae82c3f47cd8f99275ead419bb3de41a655731ce356b329e4fe9e39d733607",
+    "ground": "80831917f3cb9a2f7ff99c6449b3cfe8c036b937f14c67b0ee093559499a9c9e",
+    "objects": "d833846f228881a7376083cbeb4b7dce7cb50031c8c5fa977fffc546b5218d19"
+  },
+  "sourceTool": "built-in image_gen; model not exposed by tool",
+  "normalization": "nearest-neighbor canvas normalization, fixed project24color palette without dithering, binary alpha, recorded object group slicing",
+  "nativeHandPixelArt": false,
+  "approval": "technical checks only; user visual approval pending",
+  "runtimeIntegrated": false,
+  "layoutStatus": "New art preview; old JSON/collision/room graph not changed. Pixel coordinate transform is defined; visual landmark/door/collision registration still requires dedicated gameplay work.",
+  "groupMasks": {
+    "front": [
+      [
+        0.015,
+        0.42
+      ],
+      [
+        0.54,
+        0.735
+      ],
+      [
+        0.995,
+        0.43
+      ]
+    ],
+    "props": [
+      [
+        0.14,
+        0.22,
+        0.35,
+        0.43
+      ],
+      [
+        0.34,
+        0.1,
+        0.62,
+        0.32
+      ],
+      [
+        0.29,
+        0.35,
+        0.48,
+        0.52
+      ]
+    ]
+  },
+  "groupMaskCaution": "Editable regions partition an image_gen transparent objects overlay; masks are not physics geometry or per-object occluders.",
+  "files": {
+    "ground": "ground.png",
+    "architecture": "architecture.png",
+    "props": "props.png",
+    "foreground": "foreground.png"
+  },
+  "editableSource": "gdd/design/art/source/room_expansion_2026_10_20/rooms/combat_03_quarantine_market/combat_03_quarantine_market.ora",
+  "authorRecord": "Shen Hanyang",
+  "date": "2026-10-20",
+  "navigationStandard": "Forward-only; never return to visited nodes (ADR-0018). Single-door art advances to a new room."
+}

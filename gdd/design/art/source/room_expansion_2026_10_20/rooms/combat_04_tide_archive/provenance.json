@@ -1,0 +1,133 @@
+{
+  "id": "combat_04_tide_archive",
+  "name": "潮汐档案馆",
+  "type": "combat",
+  "description": "低矮港务图柜、交叉通道、侧边绕行",
+  "canvasPx": [
+    1920,
+    1344
+  ],
+  "logicalCanvasPx": [
+    640,
+    448
+  ],
+  "visualPixelsPerLogicalPixel": 3,
+  "visualCellPx": 48,
+  "logicalCellPx": 16,
+  "pixelsPerUnit": 48,
+  "worldCanvasSize": [
+    40.0,
+    28.0
+  ],
+  "layers": [
+    "ground",
+    "architecture",
+    "props",
+    "foreground"
+  ],
+  "layerOrders": [
+    -100,
+    -30,
+    10,
+    2000
+  ],
+  "palette": [
+    "#0E1420",
+    "#1C2637",
+    "#2E3B4E",
+    "#4A6070",
+    "#3E6B5E",
+    "#D9D2C0",
+    "#C9A86A",
+    "#E8933C",
+    "#8C3B3B",
+    "#F2C879",
+    "#6B4A78",
+    "#C4306B",
+    "#16232D",
+    "#253747",
+    "#394E58",
+    "#62717B",
+    "#899093",
+    "#A9A899",
+    "#6B6849",
+    "#8D754F",
+    "#AB875A",
+    "#735F47",
+    "#284C4B",
+    "#4A5140"
+  ],
+  "alpha": "binary, >=128 becomes255",
+  "sourceSizes": {
+    "plate": [
+      1500,
+      1049
+    ],
+    "ground": [
+      1500,
+      1049
+    ],
+    "objects": [
+      1499,
+      1049
+    ]
+  },
+  "inputSha256": {
+    "plate": "539d3c18624f21eae9949d5506a79844ba0d51ac2d7fc9dbcc66242f28053304",
+    "ground": "ecf9d1d02d88820e67357c158ac552fcaa5c106b1bfc357b24ea71a4bee69da3",
+    "objects": "2772bbaecec57e8ab24a06f4e0973e009140c8479f9e99765a0e8caf45474719"
+  },
+  "sourceTool": "built-in image_gen; model not exposed by tool",
+  "normalization": "nearest-neighbor canvas normalization, fixed project24color palette without dithering, binary alpha, recorded object group slicing",
+  "nativeHandPixelArt": false,
+  "approval": "technical checks only; user visual approval pending",
+  "runtimeIntegrated": false,
+  "layoutStatus": "New art preview; old JSON/collision/room graph not changed. Pixel coordinate transform is defined; visual landmark/door/collision registration still requires dedicated gameplay work.",
+  "groupMasks": {
+    "front": [
+      [
+        0.015,
+        0.37
+      ],
+      [
+        0.565,
+        0.735
+      ],
+      [
+        0.995,
+        0.44
+      ]
+    ],
+    "props": [
+      [
+        0.32,
+        0.37,
+        0.55,
+        0.6
+      ],
+      [
+        0.5,
+        0.39,
+        0.745,
+        0.64
+      ],
+      [
+        0.77,
+        0.39,
+        0.945,
+        0.57
+      ]
+    ]
+  },
+  "groupMaskCaution": "Editable regions partition an image_gen transparent objects overlay; masks are not physics geometry or per-object occluders.",
+  "files": {
+    "ground": "ground.png",
+    "architecture": "architecture.png",
+    "props": "props.png",
+    "foreground": "foreground.png"
+  },
+  "editableSource": "gdd/design/art/source/room_expansion_2026_10_20/rooms/combat_04_tide_archive/combat_04_tide_archive.ora",
+  "authorRecord": "Shen Hanyang",
+  "date": "2026-10-20",
+  "navigationStandard": "Forward-only; never return to visited nodes (ADR-0018). Single-door art advances to a new room."
+}

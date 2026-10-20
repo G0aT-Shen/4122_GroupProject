@@ -1,0 +1,414 @@
+{
+  "id": "combat_04_tide_archive",
+  "name": "潮汐档案馆",
+  "type": "combat",
+  "logicalSize": [
+    20,
+    14
+  ],
+  "canvasPx": [
+    640,
+    448
+  ],
+  "originPx": [
+    320,
+    0
+  ],
+  "artScale": 1.0,
+  "visualPixelsPerLogicalPixel": 3,
+  "visualOccluderCoordinateSpace": "logicalPixels",
+  "visualOccluders": [
+    {
+      "name": "north_map_table",
+      "rectPx": [
+        210,
+        149,
+        131,
+        85
+      ],
+      "footYPx": 228,
+      "layer": "all"
+    },
+    {
+      "name": "south_map_table",
+      "rectPx": [
+        330,
+        195,
+        130,
+        82
+      ],
+      "footYPx": 271,
+      "layer": "all"
+    },
+    {
+      "name": "left_scroll_cabinet",
+      "rectPx": [
+        61,
+        117,
+        69,
+        76
+      ],
+      "footYPx": 187,
+      "layer": "all"
+    },
+    {
+      "name": "rear_long_map_cabinet",
+      "rectPx": [
+        133,
+        80,
+        136,
+        99
+      ],
+      "footYPx": 173,
+      "layer": "all"
+    },
+    {
+      "name": "rear_scroll_rack",
+      "rectPx": [
+        259,
+        54,
+        42,
+        62
+      ],
+      "footYPx": 112,
+      "layer": "all"
+    },
+    {
+      "name": "rear_short_cabinet",
+      "rectPx": [
+        307,
+        80,
+        57,
+        51
+      ],
+      "footYPx": 126,
+      "layer": "all"
+    },
+    {
+      "name": "right_cargo",
+      "rectPx": [
+        516,
+        175,
+        76,
+        62
+      ],
+      "footYPx": 228,
+      "layer": "all"
+    },
+    {
+      "name": "front_anchor_cargo",
+      "rectPx": [
+        415,
+        288,
+        62,
+        57
+      ],
+      "footYPx": 335,
+      "layer": "all"
+    }
+  ],
+  "walkablePolygonPx": [
+    {
+      "x": 286,
+      "y": 103
+    },
+    {
+      "x": 613,
+      "y": 224
+    },
+    {
+      "x": 565,
+      "y": 255
+    },
+    {
+      "x": 564,
+      "y": 296
+    },
+    {
+      "x": 540,
+      "y": 311
+    },
+    {
+      "x": 525,
+      "y": 293
+    },
+    {
+      "x": 362,
+      "y": 357
+    },
+    {
+      "x": 36,
+      "y": 193
+    }
+  ],
+  "obstaclePolygonsPx": [
+    {
+      "name": "rear_long_map_cabinet_base",
+      "points": [
+        {
+          "x": 137,
+          "y": 164
+        },
+        {
+          "x": 263,
+          "y": 111
+        },
+        {
+          "x": 269,
+          "y": 120
+        },
+        {
+          "x": 140,
+          "y": 180
+        }
+      ]
+    },
+    {
+      "name": "left_scroll_cabinet_base",
+      "points": [
+        {
+          "x": 65,
+          "y": 175
+        },
+        {
+          "x": 94,
+          "y": 164
+        },
+        {
+          "x": 128,
+          "y": 174
+        },
+        {
+          "x": 98,
+          "y": 192
+        }
+      ]
+    },
+    {
+      "name": "rear_scroll_cabinet_base",
+      "points": [
+        {
+          "x": 271,
+          "y": 105
+        },
+        {
+          "x": 286,
+          "y": 99
+        },
+        {
+          "x": 296,
+          "y": 107
+        },
+        {
+          "x": 288,
+          "y": 115
+        }
+      ]
+    },
+    {
+      "name": "rear_short_cabinet_base",
+      "points": [
+        {
+          "x": 309,
+          "y": 111
+        },
+        {
+          "x": 321,
+          "y": 106
+        },
+        {
+          "x": 360,
+          "y": 121
+        },
+        {
+          "x": 353,
+          "y": 130
+        }
+      ]
+    },
+    {
+      "name": "north_map_table_base",
+      "points": [
+        {
+          "x": 213,
+          "y": 214
+        },
+        {
+          "x": 240,
+          "y": 232
+        },
+        {
+          "x": 338,
+          "y": 193
+        },
+        {
+          "x": 336,
+          "y": 182
+        },
+        {
+          "x": 314,
+          "y": 173
+        }
+      ]
+    },
+    {
+      "name": "south_map_table_base",
+      "points": [
+        {
+          "x": 332,
+          "y": 252
+        },
+        {
+          "x": 359,
+          "y": 274
+        },
+        {
+          "x": 456,
+          "y": 250
+        },
+        {
+          "x": 456,
+          "y": 235
+        },
+        {
+          "x": 430,
+          "y": 224
+        }
+      ]
+    },
+    {
+      "name": "right_wall_cargo_base",
+      "points": [
+        {
+          "x": 521,
+          "y": 205
+        },
+        {
+          "x": 539,
+          "y": 198
+        },
+        {
+          "x": 583,
+          "y": 216
+        },
+        {
+          "x": 585,
+          "y": 229
+        },
+        {
+          "x": 569,
+          "y": 234
+        },
+        {
+          "x": 521,
+          "y": 216
+        }
+      ]
+    },
+    {
+      "name": "front_anchor_cargo_base",
+      "points": [
+        {
+          "x": 418,
+          "y": 335
+        },
+        {
+          "x": 429,
+          "y": 321
+        },
+        {
+          "x": 469,
+          "y": 325
+        },
+        {
+          "x": 476,
+          "y": 332
+        },
+        {
+          "x": 451,
+          "y": 341
+        }
+      ]
+    }
+  ],
+  "doors": [
+    {
+      "from": "entry",
+      "screenEdgePx": [
+        551,
+        293
+      ],
+      "triggerSizePx": [
+        28,
+        22
+      ]
+    },
+    {
+      "to": "next",
+      "screenEdgePx": [
+        451,
+        175
+      ],
+      "triggerSizePx": [
+        28,
+        22
+      ]
+    }
+  ],
+  "markers": {
+    "arrival": {
+      "screenFootPx": [
+        510,
+        279
+      ]
+    },
+    "player": {
+      "screenFootPx": [
+        510,
+        279
+      ]
+    },
+    "reward": {
+      "screenFootPx": [
+        305,
+        269
+      ]
+    },
+    "enemies": [
+      {
+        "screenFootPx": [
+          287,
+          146
+        ]
+      },
+      {
+        "screenFootPx": [
+          410,
+          188
+        ]
+      },
+      {
+        "screenFootPx": [
+          233,
+          274
+        ]
+      },
+      {
+        "screenFootPx": [
+          472,
+          267
+        ]
+      }
+    ]
+  },
+  "layoutAuthoring": {
+    "author": "Shen Hanyang",
+    "date": "2026-10-20",
+    "coordinateSpace": "logical image pixels; visual pixels / 3; y down",
+    "navigation": "forward only; entry never returns to a visited node",
+    "playerClearanceRadiusPx": 8,
+    "requiredLocalRoutes": {},
+    "notes": "Remade archive v2. Two separate map cabinets form staggered aisles. Cabinet collision follows low floor footprints; scrolls, cabinet height and floor grates do not become tall rectangular blockers. Entry trigger is just inside the stair threshold for full player-body clearance.",
+    "reviewScope": "Authored art registration plus deterministic clearance/connectivity QA. Runtime playthrough is a separate check."
+  }
+}

@@ -1,0 +1,29 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+  <ui:Style src="Narrative.uss" />
+  <ui:VisualElement name="narrativeRoot" picking-mode="Ignore">
+    <ui:VisualElement name="narrativeStationLabels" picking-mode="Ignore" />
+    <ui:VisualElement name="narrativeSafeArea" picking-mode="Ignore">
+      <ui:VisualElement name="narrativeHomeStatus" class="narrative-panel" picking-mode="Ignore">
+        <ui:Label text="家" class="narrative-title" picking-mode="Ignore" />
+        <ui:Label name="narrativeHomeSummary" picking-mode="Ignore" />
+      </ui:VisualElement>
+      <ui:Button name="narrativeArchive" text="档案" class="narrative-button" />
+      <ui:Button name="narrativeReturn" text="回家" class="narrative-button narrative-primary" />
+      <ui:VisualElement name="narrativeSubtitle" picking-mode="Ignore">
+        <ui:Label name="narrativeSpeaker" picking-mode="Ignore" />
+        <ui:Label name="narrativeSubtitleText" picking-mode="Ignore" />
+      </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:VisualElement name="narrativeShade">
+      <ui:VisualElement name="narrativePanel" class="narrative-panel">
+        <ui:Label name="narrativePanelTitle" class="narrative-title" />
+        <ui:ScrollView name="narrativePanelBody" mode="Vertical">
+          <ui:Label name="narrativePanelText" />
+          <ui:VisualElement name="narrativePanelEntries" />
+          <ui:VisualElement name="narrativePanelActions" />
+        </ui:ScrollView>
+        <ui:Button name="narrativePanelClose" text="Esc · 返回" class="narrative-button" />
+      </ui:VisualElement>
+    </ui:VisualElement>
+  </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,114 @@
+{
+  "archives": [
+    {
+      "id": "home_clocktower_sketch", "title": "钟楼草图", "category": "手记", "speaker": "奈特·沃德",
+      "text": "是他的笔迹。最后一页，停在钟楼下。\n礼拜堂的轮廓被描过，墨迹从那里浸进纸背。"
+    },
+    {
+      "id": "profile_nate_ward", "title": "纳撒尼尔·埃利亚斯·沃德", "category": "人物资料", "speaker": "",
+      "text": "Nathaniel Elias Ward · 传奇调查员\n熟人称奈特·沃德（Nate Ward）；缄默者（The Hushed）。"
+    },
+    {
+      "id": "evidence_catch_ledger", "title": "潮湿的渔获账页", "category": "港口记录", "speaker": "账页",
+      "text": "渔获的墨迹还清楚。船员姓名被刮得很薄。\n页底粘着鱼鳞，空白处留着像指甲的压痕。"
+    },
+    {
+      "id": "evidence_missing_register", "title": "失踪登记与旧名牌", "category": "港口记录", "speaker": "登记簿",
+      "text": "名牌上的刻痕，还没有被盐填满。\n登记簿上的空行贴着同样的刮痕，末尾像有人重新描过。"
+    },
+    {
+      "id": "evidence_medical_notes", "title": "休整处的医师记录", "category": "港口记录", "speaker": "医师手稿",
+      "text": "纸边记着缓慢的呼吸，指间的皮肤被反复圈起。\n钟声响过的地方，笔尖穿透了纸。旁边的日期被划掉。"
+    },
+    {
+      "id": "evidence_chapel_margin", "title": "礼拜堂手记边页", "category": "手记", "speaker": "书写者",
+      "text": "同样的笔迹，停在主教座前。\n“他的嘴合上以后，我还听见那句话。”后面的字被水洇开。"
+    },
+    {
+      "id": "fragment_01", "title": "低语残章 01", "category": "手记", "speaker": "书写者",
+      "text": "雾从港外来。先遮住灯，再遮住路。若你看见第二盏灯，不要靠近——我已经试过。"
+    },
+    {
+      "id": "fragment_02", "title": "低语残章 02", "category": "手记", "speaker": "书写者",
+      "text": "义肢接上以后，手指还会在夜里敲桌。不是我在敲。……不是。"
+    },
+    {
+      "id": "fragment_03", "title": "低语残章 03", "category": "手记", "speaker": "书写者",
+      "text": "我在门里。你在门外。你在门里。——把这句划掉。把我划掉。"
+    }
+  ],
+  "lines": [
+    {
+      "id": "home_arrival", "text": "是他的笔迹。最后一页，停在钟楼下。", "speaker": "奈特·沃德",
+      "trigger": "HomeClue", "onceScope": "Permanent", "priority": 20, "archiveId": "home_clocktower_sketch"
+    },
+    {
+      "id": "home_clocktower_sketch", "text": "是他的笔迹。最后一页，停在钟楼下。", "speaker": "奈特·沃德",
+      "trigger": "ClueExamined", "onceScope": "Permanent", "priority": 20, "archiveId": "home_clocktower_sketch"
+    },
+    {
+      "id": "profile_nate_ward", "text": "纳撒尼尔·埃利亚斯·沃德。传奇调查员。", "speaker": "",
+      "trigger": "ProfileOpened", "onceScope": "Permanent", "priority": 10, "archiveId": "profile_nate_ward"
+    },
+    {
+      "id": "evidence_catch_ledger", "text": "渔获的墨迹还清楚。船员姓名被刮得很薄。", "speaker": "奈特·沃德",
+      "trigger": "ClueExamined", "onceScope": "Permanent", "priority": 20, "archiveId": "evidence_catch_ledger"
+    },
+    {
+      "id": "evidence_missing_register", "text": "名牌上的刻痕，还没有被盐填满。", "speaker": "奈特·沃德",
+      "trigger": "ClueExamined", "onceScope": "Permanent", "priority": 20, "archiveId": "evidence_missing_register"
+    },
+    {
+      "id": "evidence_medical_notes", "text": "钟声响过的地方，笔尖穿透了纸。", "speaker": "奈特·沃德",
+      "trigger": "ClueExamined", "onceScope": "Permanent", "priority": 20, "archiveId": "evidence_medical_notes"
+    },
+    {
+      "id": "evidence_chapel_margin", "text": "同样的笔迹，停在主教座前。", "speaker": "奈特·沃德",
+      "trigger": "ClueExamined", "onceScope": "Permanent", "priority": 20, "archiveId": "evidence_chapel_margin"
+    },
+    {
+      "id": "fragment_01", "text": "雾从港外来。先遮住灯，再遮住路。若你看见第二盏灯，不要靠近——我已经试过。", "speaker": "书写者",
+      "trigger": "FirstDeath", "onceScope": "Permanent", "priority": 30, "archiveId": "fragment_01"
+    },
+    {
+      "id": "fragment_02", "text": "义肢接上以后，手指还会在夜里敲桌。不是我在敲。……不是。", "speaker": "书写者",
+      "trigger": "SecondDeath", "onceScope": "Permanent", "priority": 30, "archiveId": "fragment_02"
+    },
+    {
+      "id": "fragment_03", "text": "我在门里。你在门外。你在门里。——把这句划掉。把我划掉。", "speaker": "书写者",
+      "trigger": "FirstBossDefeated", "onceScope": "Permanent", "priority": 30, "archiveId": "fragment_03"
+    },
+    {
+      "id": "boss_arrival", "text": "同样的笔迹，停在主教座前。", "speaker": "奈特·沃德",
+      "trigger": "BossRoomEntered", "onceScope": "Run", "priority": 20, "archiveId": "evidence_chapel_margin"
+    },
+    {
+      "id": "boss_phase3", "text": "主教的口型停了。声音还在继续。", "speaker": "奈特·沃德",
+      "trigger": "BossPhase3", "onceScope": "Run", "priority": 20
+    },
+    {
+      "id": "boss_victory", "text": "水位退了。你听见很远的地方，有一扇门阖上。", "speaker": "",
+      "trigger": "BossDefeated", "onceScope": "Run", "priority": 30
+    },
+    {
+      "id": "run_death", "text": "雾把你送了回来。你不记得自己走回去过。", "speaker": "",
+      "trigger": "RunEndedDeath", "onceScope": "Run", "priority": 30
+    },
+    {
+      "id": "run_interrupted", "text": "船绳还是湿的。纸页留在桌上。", "speaker": "",
+      "trigger": "RunEndedInterrupted", "onceScope": "Run", "priority": 10
+    },
+    {
+      "id": "god_kindled_sun", "text": "名字给你。用它叫我，我会听见。", "speaker": "祂",
+      "trigger": "GodEncountered", "onceScope": "Permanent", "priority": 30
+    },
+    {
+      "id": "god_muted_night", "text": "把黑暗叫作缄夜。别把它叫作夜。", "speaker": "祂",
+      "trigger": "GodEncountered", "onceScope": "Permanent", "priority": 30
+    },
+    {
+      "id": "god_devouring_maw", "text": "叫得出我的名字，你就已经欠了我。", "speaker": "祂",
+      "trigger": "GodEncountered", "onceScope": "Permanent", "priority": 30
+    }
+  ]
+}

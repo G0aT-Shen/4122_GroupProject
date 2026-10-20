@@ -5,7 +5,8 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
-using UnityEngine.UIElements;
+using UnityEngine.UI;
+using TMPro;
 using Whisper.Core;
 using Whisper.Enemy;
 using Whisper.Levels;
@@ -365,11 +366,7 @@ namespace Whisper.Tests.PlayMode
         private static void Submit(Button button)
         {
             Assert.That(button, Is.Not.Null);
-            using (var evt = NavigationSubmitEvent.GetPooled())
-            {
-                evt.target = button;
-                button.SendEvent(evt);
-            }
+            button.onClick.Invoke();
         }
     }
 }

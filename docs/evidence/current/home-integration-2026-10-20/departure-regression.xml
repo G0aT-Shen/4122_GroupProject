@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="4" result="Passed" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-20 08:39:00Z" end-time="2026-10-20 08:39:14Z" duration="13.9047248">
+  <test-suite type="TestSuite" id="1142" name="My project" fullname="My project" runstate="Runnable" testcasecount="115" result="Passed" start-time="2026-10-20 08:39:00Z" end-time="2026-10-20 08:39:14Z" duration="13.904725" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1279" name="Whisper.Combat.PlayModeTests.dll" fullname="E:/4122Game/4122_GroupProject/Library/ScriptAssemblies/Whisper.Combat.PlayModeTests.dll" runstate="Runnable" testcasecount="115" result="Passed" start-time="2026-10-20 08:39:00Z" end-time="2026-10-20 08:39:14Z" duration="13.895194" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="36608" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1280" name="Whisper" fullname="Whisper" runstate="Runnable" testcasecount="115" result="Passed" start-time="2026-10-20 08:39:00Z" end-time="2026-10-20 08:39:14Z" duration="13.892623" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1281" name="Tests" fullname="Whisper.Tests" runstate="Runnable" testcasecount="115" result="Passed" start-time="2026-10-20 08:39:00Z" end-time="2026-10-20 08:39:14Z" duration="13.890490" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="SetUpFixture" id="1253" name="PlayMode" fullname="Whisper.Tests.PlayMode.NarrativeBaselineIsolation" classname="Whisper.Tests.PlayMode.NarrativeBaselineIsolation" runstate="Runnable" testcasecount="115" result="Passed" start-time="2026-10-20 08:39:00Z" end-time="2026-10-20 08:39:14Z" duration="13.887928" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1235" name="HomeDeparturePlayModeTests" fullname="Whisper.Tests.PlayMode.HomeDeparturePlayModeTests" classname="Whisper.Tests.PlayMode.HomeDeparturePlayModeTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-10-20 08:39:00Z" end-time="2026-10-20 08:39:14Z" duration="13.882116" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1236" name="BoardingReachesConversationWithoutBeginningARunAndClosingReturnsToDock" fullname="Whisper.Tests.PlayMode.HomeDeparturePlayModeTests.BoardingReachesConversationWithoutBeginningARunAndClosingReturnsToDock" methodname="BoardingReachesConversationWithoutBeginningARunAndClosingReturnsToDock" classname="Whisper.Tests.PlayMode.HomeDeparturePlayModeTests" runstate="Runnable" seed="1601968128" result="Passed" start-time="2026-10-20 08:39:00Z" end-time="2026-10-20 08:39:03Z" duration="3.572845" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1237" name="CancellingDuringBoardingRestoresPhysicsInputAndDockWithoutStartingRun" fullname="Whisper.Tests.PlayMode.HomeDeparturePlayModeTests.CancellingDuringBoardingRestoresPhysicsInputAndDockWithoutStartingRun" methodname="CancellingDuringBoardingRestoresPhysicsInputAndDockWithoutStartingRun" classname="Whisper.Tests.PlayMode.HomeDeparturePlayModeTests" runstate="Runnable" seed="746266748" result="Passed" start-time="2026-10-20 08:39:03Z" end-time="2026-10-20 08:39:04Z" duration="0.287421" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1239" name="DepartCommitsOneRunAtArrivalAndReturningHomeResetsTheFerry" fullname="Whisper.Tests.PlayMode.HomeDeparturePlayModeTests.DepartCommitsOneRunAtArrivalAndReturningHomeResetsTheFerry" methodname="DepartCommitsOneRunAtArrivalAndReturningHomeResetsTheFerry" classname="Whisper.Tests.PlayMode.HomeDeparturePlayModeTests" runstate="Runnable" seed="1816227931" result="Passed" start-time="2026-10-20 08:39:04Z" end-time="2026-10-20 08:39:10Z" duration="6.826205" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1238" name="DisablingBridgeDuringConversationRestoresPlayerWithoutStartingDisembarkation" fullname="Whisper.Tests.PlayMode.HomeDeparturePlayModeTests.DisablingBridgeDuringConversationRestoresPlayerWithoutStartingDisembarkation" methodname="DisablingBridgeDuringConversationRestoresPlayerWithoutStartingDisembarkation" classname="Whisper.Tests.PlayMode.HomeDeparturePlayModeTests" runstate="Runnable" seed="111648186" result="Passed" start-time="2026-10-20 08:39:10Z" end-time="2026-10-20 08:39:14Z" duration="3.183992" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[Saving results to: C:/Users/Lenovo/AppData/LocalLow/DefaultCompany/My project\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

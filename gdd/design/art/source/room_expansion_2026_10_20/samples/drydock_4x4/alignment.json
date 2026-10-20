@@ -1,0 +1,30 @@
+{
+  "visualCropPx": [
+    720,
+    432,
+    912,
+    624
+  ],
+  "logicalCropPx": [
+    240,
+    144,
+    304,
+    208
+  ],
+  "logicalCellOrigin": [
+    15,
+    9
+  ],
+  "logicalCells": [
+    4,
+    4
+  ],
+  "pixelsPerVisualCell": 48,
+  "outputPx": [
+    192,
+    192
+  ],
+  "sourceRoom": "combat_01_drydock",
+  "mapping": "visual = logical *3; this is a new standard-room canvas, not the entrance exception",
+  "runtimeCollisionAlignmentVerified": false
+}

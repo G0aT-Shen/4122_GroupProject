@@ -1,0 +1,392 @@
+{
+  "id": "shop_01_manifest_exchange",
+  "name": "舱单交易所",
+  "type": "shop",
+  "logicalSize": [
+    17,
+    12
+  ],
+  "canvasPx": [
+    544,
+    400
+  ],
+  "originPx": [
+    272,
+    0
+  ],
+  "artScale": 1.0,
+  "visualPixelsPerLogicalPixel": 3,
+  "visualOccluderCoordinateSpace": "logicalPixels",
+  "visualOccluders": [
+    {
+      "name": "south_west_column",
+      "rectPx": [
+        174,
+        117,
+        40,
+        83
+      ],
+      "footYPx": 196,
+      "layer": "all"
+    },
+    {
+      "name": "south_east_column",
+      "rectPx": [
+        293,
+        202,
+        49,
+        56
+      ],
+      "footYPx": 251,
+      "layer": "all"
+    },
+    {
+      "name": "north_west_scale_column",
+      "rectPx": [
+        239,
+        59,
+        29,
+        93
+      ],
+      "footYPx": 147,
+      "layer": "all"
+    },
+    {
+      "name": "north_east_scale_column",
+      "rectPx": [
+        322,
+        107,
+        29,
+        80
+      ],
+      "footYPx": 181,
+      "layer": "all"
+    },
+    {
+      "name": "trade_counter",
+      "rectPx": [
+        224,
+        112,
+        120,
+        110
+      ],
+      "footYPx": 213,
+      "layer": "all"
+    },
+    {
+      "name": "left_wall_cargo",
+      "rectPx": [
+        76,
+        127,
+        87,
+        68
+      ],
+      "footYPx": 187,
+      "layer": "all"
+    },
+    {
+      "name": "back_shelf",
+      "rectPx": [
+        191,
+        80,
+        61,
+        77
+      ],
+      "footYPx": 147,
+      "layer": "all"
+    },
+    {
+      "name": "right_wall_goods",
+      "rectPx": [
+        380,
+        144,
+        102,
+        79
+      ],
+      "footYPx": 215,
+      "layer": "all"
+    }
+  ],
+  "walkablePolygonPx": [
+    {
+      "x": 260,
+      "y": 112
+    },
+    {
+      "x": 515,
+      "y": 202
+    },
+    {
+      "x": 453,
+      "y": 236
+    },
+    {
+      "x": 453,
+      "y": 260
+    },
+    {
+      "x": 402,
+      "y": 292
+    },
+    {
+      "x": 387,
+      "y": 278
+    },
+    {
+      "x": 291,
+      "y": 307
+    },
+    {
+      "x": 39,
+      "y": 196
+    }
+  ],
+  "obstaclePolygonsPx": [
+    {
+      "name": "central_trade_counter_base",
+      "points": [
+        {
+          "x": 229,
+          "y": 157
+        },
+        {
+          "x": 337,
+          "y": 191
+        },
+        {
+          "x": 338,
+          "y": 207
+        },
+        {
+          "x": 310,
+          "y": 218
+        },
+        {
+          "x": 229,
+          "y": 184
+        }
+      ]
+    },
+    {
+      "name": "north_west_scale_column",
+      "points": [
+        {
+          "x": 253,
+          "y": 136
+        },
+        {
+          "x": 266,
+          "y": 143
+        },
+        {
+          "x": 253,
+          "y": 150
+        },
+        {
+          "x": 240,
+          "y": 143
+        }
+      ]
+    },
+    {
+      "name": "north_east_scale_column",
+      "points": [
+        {
+          "x": 336,
+          "y": 169
+        },
+        {
+          "x": 350,
+          "y": 177
+        },
+        {
+          "x": 336,
+          "y": 185
+        },
+        {
+          "x": 322,
+          "y": 177
+        }
+      ]
+    },
+    {
+      "name": "south_west_column",
+      "points": [
+        {
+          "x": 193,
+          "y": 182
+        },
+        {
+          "x": 214,
+          "y": 192
+        },
+        {
+          "x": 193,
+          "y": 202
+        },
+        {
+          "x": 172,
+          "y": 192
+        }
+      ]
+    },
+    {
+      "name": "south_east_column",
+      "points": [
+        {
+          "x": 317,
+          "y": 233
+        },
+        {
+          "x": 340,
+          "y": 245
+        },
+        {
+          "x": 317,
+          "y": 257
+        },
+        {
+          "x": 294,
+          "y": 245
+        }
+      ]
+    },
+    {
+      "name": "left_wall_cargo",
+      "points": [
+        {
+          "x": 81,
+          "y": 176
+        },
+        {
+          "x": 99,
+          "y": 166
+        },
+        {
+          "x": 151,
+          "y": 174
+        },
+        {
+          "x": 164,
+          "y": 181
+        },
+        {
+          "x": 159,
+          "y": 190
+        },
+        {
+          "x": 111,
+          "y": 194
+        }
+      ]
+    },
+    {
+      "name": "back_shelf_base",
+      "points": [
+        {
+          "x": 194,
+          "y": 142
+        },
+        {
+          "x": 213,
+          "y": 132
+        },
+        {
+          "x": 244,
+          "y": 125
+        },
+        {
+          "x": 247,
+          "y": 138
+        },
+        {
+          "x": 213,
+          "y": 152
+        }
+      ]
+    },
+    {
+      "name": "right_wall_goods",
+      "points": [
+        {
+          "x": 384,
+          "y": 190
+        },
+        {
+          "x": 398,
+          "y": 181
+        },
+        {
+          "x": 475,
+          "y": 202
+        },
+        {
+          "x": 479,
+          "y": 211
+        },
+        {
+          "x": 461,
+          "y": 220
+        },
+        {
+          "x": 419,
+          "y": 211
+        }
+      ]
+    }
+  ],
+  "doors": [
+    {
+      "from": "entry",
+      "screenEdgePx": [
+        421,
+        259
+      ],
+      "triggerSizePx": [
+        28,
+        22
+      ]
+    },
+    {
+      "to": "next",
+      "screenEdgePx": [
+        394,
+        174
+      ],
+      "triggerSizePx": [
+        28,
+        22
+      ]
+    }
+  ],
+  "markers": {
+    "arrival": {
+      "screenFootPx": [
+        393,
+        242
+      ]
+    },
+    "player": {
+      "screenFootPx": [
+        393,
+        242
+      ]
+    },
+    "vendor": {
+      "screenFootPx": [
+        267,
+        235
+      ]
+    }
+  },
+  "layoutAuthoring": {
+    "author": "Shen Hanyang",
+    "date": "2026-10-20",
+    "coordinateSpace": "logical image pixels; visual pixels / 3; y down",
+    "navigation": "forward only; entry never returns to a visited node",
+    "playerClearanceRadiusPx": 8,
+    "requiredLocalRoutes": {},
+    "notes": "Trade counter and hanging-scale pillars are whole solid footprints. The vendor interaction is on the public side of the counter; both side aisles connect.",
+    "reviewScope": "Authored art registration plus deterministic clearance/connectivity QA. Runtime playthrough is a separate check."
+  }
+}

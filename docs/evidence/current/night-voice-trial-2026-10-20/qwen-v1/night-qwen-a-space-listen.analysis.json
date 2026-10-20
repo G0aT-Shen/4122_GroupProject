@@ -1,0 +1,23 @@
+{
+  "file": "night-qwen-a-space-listen.wav",
+  "source_file": "night-qwen-a-space.wav",
+  "source_sha256": "b90817447df0eac9b543a740a6026557fd5f693780df416c8602f4a18615f777",
+  "gain_db": -4.27271110716034,
+  "frames": 71999,
+  "duration_seconds": 2.999958,
+  "sample_rate": 24000,
+  "channels": 1,
+  "peak_linear": 0.3583141565322876,
+  "peak_dbfs": -8.91472066155069,
+  "whole_file_rms_dbfs": -27.564844274053716,
+  "samples_at_or_above_full_scale": 0,
+  "all_samples_finite": true,
+  "active_rms_dbfs_on_dry_mask": -23.99999999732371,
+  "sha256": "122fe44de227d5a354e4f0ea71361ee3c1285b67fa20404fb791c845a5ce4e5f",
+  "method": "Uniform input-selected active-block RMS matching; not LUFS or subjective equal loudness",
+  "uniform_gain_only": true,
+  "compression_or_limiting": false,
+  "listened_to_by_agent": false,
+  "user_approved": false,
+  "integrated_into_game": false
+}

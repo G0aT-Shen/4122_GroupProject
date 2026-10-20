@@ -1,0 +1,121 @@
+{
+  "startedUtc": "2026-10-20T00:57:04.1036229Z",
+  "finishedUtc": "2026-10-20T00:57:04.2935308Z",
+  "unityVersion": "6000.6.2f1",
+  "baseCommit": "193958acad7a0959d1a775c9b9e7b48442bf37fa",
+  "completed": true,
+  "method": "Controlled live Playable smoke: teleport to authored interaction coordinates, inject E and number keys via InputSystem. Preceding combat defeated with DebugDefeatEncounter; not manual walking/combat.",
+  "steps": [
+    {
+      "step": "initial-entrance-offer",
+      "seed": -1,
+      "nodeId": "entrance",
+      "template": "entrance",
+      "san": 100,
+      "hp": 20,
+      "cleared": false,
+      "clearedNormalRooms": 0,
+      "choicesOpen": false,
+      "choices": [],
+      "owned": []
+    },
+    {
+      "step": "treasure-before-interaction",
+      "seed": -1,
+      "nodeId": "room-02",
+      "template": "treasure",
+      "san": 90,
+      "hp": 60,
+      "cleared": false,
+      "clearedNormalRooms": 1,
+      "choicesOpen": false,
+      "choices": [
+        "room-02",
+        "branch-2",
+        "entrance"
+      ],
+      "owned": [
+        "maw_shell",
+        "maw_feast"
+      ]
+    },
+    {
+      "step": "treasure-cleared",
+      "seed": -1,
+      "nodeId": "room-02",
+      "template": "treasure",
+      "san": 90,
+      "hp": 66,
+      "cleared": true,
+      "clearedNormalRooms": 2,
+      "choicesOpen": false,
+      "choices": [
+        "room-02",
+        "branch-2",
+        "entrance"
+      ],
+      "owned": [
+        "maw_shell",
+        "maw_feast"
+      ]
+    },
+    {
+      "step": "treasure-e-navigation-open",
+      "seed": -1,
+      "nodeId": "room-02",
+      "template": "treasure",
+      "san": 90,
+      "hp": 66,
+      "cleared": true,
+      "clearedNormalRooms": 2,
+      "choicesOpen": true,
+      "choices": [
+        "room-03",
+        "room-01"
+      ],
+      "owned": [
+        "maw_shell",
+        "maw_feast"
+      ]
+    },
+    {
+      "step": "treasure-revisit-no-repeat-reward",
+      "seed": -1,
+      "nodeId": "room-02",
+      "template": "treasure",
+      "san": 90,
+      "hp": 66,
+      "cleared": true,
+      "clearedNormalRooms": 2,
+      "choicesOpen": false,
+      "choices": [
+        "room-02",
+        "branch-2",
+        "entrance"
+      ],
+      "owned": [
+        "maw_shell",
+        "maw_feast"
+      ]
+    },
+    {
+      "step": "revisit-navigation-open-for-screenshot",
+      "seed": -1,
+      "nodeId": "room-02",
+      "template": "treasure",
+      "san": 90,
+      "hp": 66,
+      "cleared": true,
+      "clearedNormalRooms": 2,
+      "choicesOpen": true,
+      "choices": [
+        "room-03",
+        "room-01"
+      ],
+      "owned": [
+        "maw_shell",
+        "maw_feast"
+      ]
+    }
+  ]
+}
