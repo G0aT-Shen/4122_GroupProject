@@ -6,6 +6,8 @@ Unity `6000.6.2f1` 的 2D 斜俯视 Roguelike 战斗游戏。Playable 已串联�
 
 更新：**2026-10-25**。近期已接入多局剧情与完整档案、据点存档管理、中英切换和英文配音，并重制 Boss 座堂互动。阅读入口：[当前项目基线](docs/current-baseline.md) · [文档索引](docs/README.md) · [按时间线排列的完整开发记录](docs/handoffs/DEVELOPMENT.md) · [提交与历史证据索引](docs/handoffs/development-history-index.md) · [验证总览](docs/evidence/current/README.md)。
 
+本日后续实玩修正：燧日中英文对白播放增益提高 3 dB；座堂镜头按窗口比例铺满地图，并在靠近边缘时跟随，消除宽窗口两侧的大块空白。已检查三种窗口比例与代表句实际音频输出，听感仍待实玩确认。见[本轮修正与验证](docs/evidence/current/sun-mix-camera-framing-2026-10-25/README.md)。
+
 ## 运行
 
 1. 克隆仓库，在 Unity Hub 使用 `6000.6.2f1` 打开工程根目录。

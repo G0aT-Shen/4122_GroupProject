@@ -9,6 +9,8 @@ namespace Whisper.Presentation
     public sealed class HarborSoundscape : MonoBehaviour
     {
         public const string ResourceRoot = "Audio/Harbor/";
+        // Sun's restrained delivery needs extra presence in the shared dialogue mix.
+        private const float SunVoiceBoostDb = 3f;
         private DrownedPortCampaign _campaign;
         private BlessingService _service;
         private AudioSource _sea, _creak, _bell, _voice;
@@ -456,7 +458,8 @@ namespace Whisper.Presentation
             _sea.volume = Gain(_ambienceDb) * ambient;
             _creak.volume = Gain(_ambienceDb - 1f) * ambient;
             _bell.volume = Gain(_ambienceDb + 2f) * ambient;
-            _voice.volume = Gain(_impactDuck > 0 ? -9f : -3f) * PresentationSettings.VoiceVolume;
+            var speakerDb = _activeSpeaker is "燧日" or "遂日" ? SunVoiceBoostDb : 0f;
+            _voice.volume = Gain((_impactDuck > 0 ? -9f : -3f) + speakerDb) * PresentationSettings.VoiceVolume;
         }
 
         private void OnDisable()

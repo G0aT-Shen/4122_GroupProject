@@ -648,14 +648,9 @@ namespace Whisper.Levels
 
         private void FrameArtwork(bool snap)
         {
-            // Cover the actual sprite, including after a window resize.
+            // Cover the actual sprite, including the cathedral and after a window resize.
+            // Containing the whole cathedral left wide empty bands on widescreen windows.
             var aspect = Mathf.Max(.01f, roomCamera.aspect);
-            if (_room?.id == ChapelPipeNetwork.RoomId)
-            {
-                roomCamera.orthographicSize = Mathf.Max(_artBounds.extents.y, _artBounds.extents.x / aspect) + .15f;
-                roomCamera.transform.position = new Vector3(_artBounds.center.x, _artBounds.center.y, roomCamera.transform.position.z);
-                return;
-            }
             var halfHeight = Mathf.Min(_artBounds.extents.y, _artBounds.extents.x / aspect);
             roomCamera.orthographicSize = halfHeight;
             var halfWidth = halfHeight * aspect;

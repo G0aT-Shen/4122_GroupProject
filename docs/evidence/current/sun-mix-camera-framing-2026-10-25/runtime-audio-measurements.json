@@ -1,0 +1,85 @@
+{
+  "rows": [
+    {
+      "language": "SimplifiedChinese",
+      "boosted": false,
+      "clip": "whisper_sun",
+      "duration": 3.082449,
+      "sourceGain": 0.707945764,
+      "master": 1.0,
+      "voice": 1.0,
+      "maxWindowRms": 0.0802480057,
+      "sampledPeak": 0.144282281,
+      "windows": 1998,
+      "fullScaleSamples": 0,
+      "measurement": "AudioListener channel 0, 1024 samples every ~20ms, other sources temporarily muted; sparse peak, not full mixed true peak"
+    },
+    {
+      "language": "SimplifiedChinese",
+      "boosted": true,
+      "clip": "whisper_sun",
+      "duration": 3.082449,
+      "sourceGain": 1.0,
+      "master": 1.0,
+      "voice": 1.0,
+      "maxWindowRms": 0.113353327,
+      "sampledPeak": 0.199368641,
+      "windows": 144,
+      "fullScaleSamples": 0,
+      "measurement": "AudioListener channel 0, 1024 samples every ~20ms, other sources temporarily muted; sparse peak, not full mixed true peak"
+    },
+    {
+      "language": "English",
+      "boosted": false,
+      "clip": "sun_82e57eb3c6567302",
+      "duration": 3.2,
+      "sourceGain": 0.707945764,
+      "master": 1.0,
+      "voice": 1.0,
+      "maxWindowRms": 0.0882322043,
+      "sampledPeak": 0.199974537,
+      "windows": 150,
+      "fullScaleSamples": 0,
+      "measurement": "AudioListener channel 0, 1024 samples every ~20ms, other sources temporarily muted; sparse peak, not full mixed true peak"
+    },
+    {
+      "language": "English",
+      "boosted": true,
+      "clip": "sun_82e57eb3c6567302",
+      "duration": 3.2,
+      "sourceGain": 1.0,
+      "master": 1.0,
+      "voice": 1.0,
+      "maxWindowRms": 0.1246313,
+      "sampledPeak": 0.282471538,
+      "windows": 151,
+      "fullScaleSamples": 0,
+      "measurement": "AudioListener channel 0, 1024 samples every ~20ms, other sources temporarily muted; sparse peak, not full mixed true peak"
+    }
+  ],
+  "gains": [
+    {
+      "speaker": "燧日",
+      "regular": 1.0,
+      "impact": 0.5011872
+    },
+    {
+      "speaker": "遂日",
+      "regular": 1.0,
+      "impact": 0.5011872
+    },
+    {
+      "speaker": "缄夜",
+      "regular": 0.707945764,
+      "impact": 0.3548134
+    },
+    {
+      "speaker": "奈特·沃德",
+      "regular": 0.707945764,
+      "impact": 0.3548134
+    }
+  ],
+  "mutedGain": 0.0,
+  "sourceFilesModified": false,
+  "subjectiveAudition": false
+}

@@ -1,0 +1,1396 @@
+{
+  "summary": [
+    {
+      "locale": "zh",
+      "speaker": "奈特·沃德",
+      "count": 192,
+      "median_active_rms_dbfs": -21.99999999145838,
+      "max_peak_dbfs": -2.9999995180030155
+    },
+    {
+      "locale": "zh",
+      "speaker": "缄夜",
+      "count": 80,
+      "median_active_rms_dbfs": -22.149148386288754,
+      "max_peak_dbfs": -7.866350869703446
+    },
+    {
+      "locale": "zh",
+      "speaker": "潮蚀主教",
+      "count": 32,
+      "median_active_rms_dbfs": -22.000000022425475,
+      "max_peak_dbfs": -3.776139576446851
+    },
+    {
+      "locale": "zh",
+      "speaker": "骸",
+      "count": 12,
+      "median_active_rms_dbfs": -21.999999943638112,
+      "max_peak_dbfs": -3.698151965454101
+    },
+    {
+      "locale": "zh",
+      "speaker": "鸦",
+      "count": 5,
+      "median_active_rms_dbfs": -22.000000135835897,
+      "max_peak_dbfs": -3.022832837945942
+    },
+    {
+      "locale": "zh",
+      "speaker": "燧日",
+      "count": 80,
+      "median_active_rms_dbfs": -22.0000000003532,
+      "max_peak_dbfs": -6.217978932048638
+    },
+    {
+      "locale": "zh",
+      "speaker": "噬渊",
+      "count": 79,
+      "median_active_rms_dbfs": -21.99999999949824,
+      "max_peak_dbfs": -3.1377347080508065
+    },
+    {
+      "locale": "en",
+      "speaker": "奈特·沃德",
+      "count": 192,
+      "median_active_rms_dbfs": -22.000000010148966,
+      "max_peak_dbfs": -2.9999995180030155
+    },
+    {
+      "locale": "en",
+      "speaker": "缄夜",
+      "count": 80,
+      "median_active_rms_dbfs": -22.234387373880352,
+      "max_peak_dbfs": -6.855898089772726
+    },
+    {
+      "locale": "en",
+      "speaker": "潮蚀主教",
+      "count": 32,
+      "median_active_rms_dbfs": -21.999999895096856,
+      "max_peak_dbfs": -5.1635196301414386
+    },
+    {
+      "locale": "en",
+      "speaker": "骸",
+      "count": 12,
+      "median_active_rms_dbfs": -22.000000133253888,
+      "max_peak_dbfs": -3.3676212560152106
+    },
+    {
+      "locale": "en",
+      "speaker": "鸦",
+      "count": 5,
+      "median_active_rms_dbfs": -22.00000000751929,
+      "max_peak_dbfs": -3.4143439445411983
+    },
+    {
+      "locale": "en",
+      "speaker": "燧日",
+      "count": 80,
+      "median_active_rms_dbfs": -22.00000003657219,
+      "max_peak_dbfs": -4.738442230539769
+    },
+    {
+      "locale": "en",
+      "speaker": "噬渊",
+      "count": 79,
+      "median_active_rms_dbfs": -21.99999999949824,
+      "max_peak_dbfs": -3.1377347080508065
+    }
+  ],
+  "sun": {
+    "zh": [
+      {
+        "resource": "Audio/Harbor/whisper_sun",
+        "text": "余火未熄，向光而行。",
+        "active_rms_dbfs": -23.92769323721721,
+        "sample_peak_dbfs": -10.804276944196767,
+        "sha256": "f31285d06e9dc7ea2fae82e8f3e172583b3b02d6d5067ce9e5b2960dbc2f9f9a",
+        "true_peak_dbfs_4x": -10.7987495691657
+      },
+      {
+        "resource": "Audio/Dialogue/sun_554cac5146d3c093",
+        "text": "你的手背已经热了。",
+        "active_rms_dbfs": -22.00000001331101,
+        "sample_peak_dbfs": -11.092788806567162,
+        "sha256": "c170df27d5a771819f4c548e2e1ebb90440467c87f61af01c01229547bc3d6d1",
+        "true_peak_dbfs_4x": -11.087261431536092
+      },
+      {
+        "resource": "Audio/Dialogue/sun_b25abb56ede07905",
+        "text": "燧日。名字给你。用它叫我，我会听见。",
+        "active_rms_dbfs": -22.000000002695714,
+        "sample_peak_dbfs": -8.25049709496293,
+        "sha256": "7cb685f1b188cf4f185f7a60352a0279382e559c84501e29fbe531ef2e6a76a5",
+        "true_peak_dbfs_4x": -8.24496971993186
+      },
+      {
+        "resource": "Audio/Dialogue/sun_3e17d76efc50be81",
+        "text": "我已经听见了。",
+        "active_rms_dbfs": -21.999999981911667,
+        "sample_peak_dbfs": -10.091781001816706,
+        "sha256": "a5aeac4e3e8c597e59cb6e5c7d79e1441be903e8dd725d0ee8b3ffeb3fb93a01",
+        "true_peak_dbfs_4x": -10.086253626785638
+      },
+      {
+        "resource": "Audio/Dialogue/sun_d64269747291cc13",
+        "text": "你在眯眼。",
+        "active_rms_dbfs": -22.000000019374014,
+        "sample_peak_dbfs": -11.28876715962842,
+        "sha256": "c83d7715ff1c7e70a2b22573c72c47f50e055d73608a31029664684348c433c4",
+        "true_peak_dbfs_4x": -11.280293288683062
+      },
+      {
+        "resource": "Audio/Dialogue/sun_f4460491919cd906",
+        "text": "却照得见你。",
+        "active_rms_dbfs": -22.00000003907479,
+        "sample_peak_dbfs": -8.012735546799735,
+        "sha256": "8cb6b9b901316a00928e2623c58cf060133753098420190f979ae81a4cf24ff3",
+        "true_peak_dbfs_4x": -8.007208171768665
+      },
+      {
+        "resource": "Audio/Dialogue/sun_18941194d86f928c",
+        "text": "铁都映红了。",
+        "active_rms_dbfs": -22.000000009205465,
+        "sample_peak_dbfs": -8.728147937920474,
+        "sha256": "0ee64c3c1c026f29877c8f590d14c35771bbbeadd750507adb8065e53e430dd6",
+        "true_peak_dbfs_4x": -8.722620562889405
+      },
+      {
+        "resource": "Audio/Dialogue/sun_f9e7ec109503181c",
+        "text": "你还留着那点肉。",
+        "active_rms_dbfs": -21.999999999549228,
+        "sample_peak_dbfs": -10.552302073369876,
+        "sha256": "42e3e1e67b1220005d5e9ef545ed1b1aa496be6372c0c980b38c17af2b0ab443",
+        "true_peak_dbfs_4x": -10.541502021671487
+      },
+      {
+        "resource": "Audio/Dialogue/sun_ff8a8d3f79881b58",
+        "text": "铁上的水，还没干。",
+        "active_rms_dbfs": -22.0000000253268,
+        "sample_peak_dbfs": -8.202276443948232,
+        "sha256": "8231e0391a1837e693fa36bb12082c46b810e36acc719a94a9e932d7049a8e08",
+        "true_peak_dbfs_4x": -8.196749068917164
+      },
+      {
+        "resource": "Audio/Dialogue/sun_e37fb4226ba82764",
+        "text": "你擦的是铁，还是那点肉？",
+        "active_rms_dbfs": -21.999999976890976,
+        "sample_peak_dbfs": -8.52769803725569,
+        "sha256": "fc903ec548f7521cbcc6f98a6c2e2bc3004ec3f3438f57740b5cc8b628bfb84b",
+        "true_peak_dbfs_4x": -8.518159856901677
+      },
+      {
+        "resource": "Audio/Dialogue/sun_527f49ab7035d269",
+        "text": "你盯着火，看了很久。",
+        "active_rms_dbfs": -22.000000030983664,
+        "sample_peak_dbfs": -9.5958207863615,
+        "sha256": "d60931812867caf83f3f2a73b0b289730329dc17dfc5c3926842f4e7bc0b78fd",
+        "true_peak_dbfs_4x": -9.59029341133043
+      },
+      {
+        "resource": "Audio/Dialogue/sun_b0a39008f6208f19",
+        "text": "听清叫的什么了？",
+        "active_rms_dbfs": -21.999999991620967,
+        "sample_peak_dbfs": -11.923276404499973,
+        "sha256": "ea9a047f0ed4198438fefbfd3a63188e056e30db531e06d571d0fd3a341fcfd6",
+        "true_peak_dbfs_4x": -11.917749029468903
+      },
+      {
+        "resource": "Audio/Dialogue/sun_50b04487ec47a8a3",
+        "text": "缄夜的名字，也到了你嘴里。",
+        "active_rms_dbfs": -21.99999998593092,
+        "sample_peak_dbfs": -8.352097778175239,
+        "sha256": "0ca79615a00d1ea007295a4049e34ac90b019ea4db62f72e603452458f5ecacc",
+        "true_peak_dbfs_4x": -8.346570403144169
+      },
+      {
+        "resource": "Audio/Dialogue/sun_3a351d2d47c3bd1f",
+        "text": "你倒肯用祂的字。",
+        "active_rms_dbfs": -22.000000003745157,
+        "sample_peak_dbfs": -8.574099111412233,
+        "sha256": "a4cd3ca7b200dcccc54723ca42b717bbce3e6ca244f6524d2da5aa2f5f311179",
+        "true_peak_dbfs_4x": -8.568571736381164
+      },
+      {
+        "resource": "Audio/Dialogue/sun_317bb2378b7888fb",
+        "text": "噬渊把听见，也算作欠账。",
+        "active_rms_dbfs": -22.000000010717887,
+        "sample_peak_dbfs": -8.761839344567381,
+        "sha256": "9353ddf57eeaa457e7ad9bcda553e01d049aae3dd330c1ec9312dfaaac76e54e",
+        "true_peak_dbfs_4x": -8.756311969536311
+      },
+      {
+        "resource": "Audio/Dialogue/sun_574c12a79059bf04",
+        "text": "你连欠的是什么，都没听见。",
+        "active_rms_dbfs": -21.999999966863722,
+        "sample_peak_dbfs": -9.710127367526448,
+        "sha256": "20085981e5b6250df224f15bfebcccf0bc71dd8f545a7565af65d47d739698ec",
+        "true_peak_dbfs_4x": -9.704599992495378
+      },
+      {
+        "resource": "Audio/Dialogue/sun_b9fa3cec142f291d",
+        "text": "这一行，纸都刮薄了。",
+        "active_rms_dbfs": -22.000000019636367,
+        "sample_peak_dbfs": -8.256902853600748,
+        "sha256": "22a50e010df28a5ba76f3bd2277bb5e7521ed2fa25818eb82dea6530753476ff",
+        "true_peak_dbfs_4x": -8.25137547856968
+      },
+      {
+        "resource": "Audio/Dialogue/sun_49394f371c38ec31",
+        "text": "你想从我这里听见哪个名字？",
+        "active_rms_dbfs": -21.999999987781017,
+        "sample_peak_dbfs": -9.812178502824478,
+        "sha256": "733901f4f31c173f365ae32a5dc8cb36e9a66678993bbd1317d7e08ea876ae83",
+        "true_peak_dbfs_4x": -9.806651127793408
+      },
+      {
+        "resource": "Audio/Dialogue/sun_ae82d1223de2ed44",
+        "text": "那块名牌，还硌着你的手。",
+        "active_rms_dbfs": -22.000000007288207,
+        "sample_peak_dbfs": -8.784919689859288,
+        "sha256": "8863b43515dc47452b830b4bdb2b0c286e1d28d79cb0c68a783042913cf1ab12",
+        "true_peak_dbfs_4x": -8.77939231482822
+      },
+      {
+        "resource": "Audio/Dialogue/sun_4f2076c3a473e5f0",
+        "text": "你认得底下的字？",
+        "active_rms_dbfs": -22.000000003427647,
+        "sample_peak_dbfs": -10.970394844268295,
+        "sha256": "e5ae5e6472b9ac1aa5431dbf26ddcc6da64c6492b2c941666387160638fd688e",
+        "true_peak_dbfs_4x": -10.963100996731574
+      },
+      {
+        "resource": "Audio/Dialogue/sun_af2ba7ced086351b",
+        "text": "纸又翻回这一页。",
+        "active_rms_dbfs": -21.999999996106983,
+        "sample_peak_dbfs": -7.950345273075059,
+        "sha256": "189be72a81169323113fe4b75e686abc3ec1a1fe19e5194f0757abcfd911ea2e",
+        "true_peak_dbfs_4x": -7.94481789804399
+      },
+      {
+        "resource": "Audio/Dialogue/sun_f586ce44de6e5ecf",
+        "text": "你看得见的，只有刮痕。",
+        "active_rms_dbfs": -21.999999996970732,
+        "sample_peak_dbfs": -8.307344213499574,
+        "sha256": "b0a369c8fe855cedec5a66de222ad1ed0fc31f185cc2ad991526ef9c7d4633a4",
+        "true_peak_dbfs_4x": -8.301468756805063
+      },
+      {
+        "resource": "Audio/Dialogue/sun_7910b002905893ee",
+        "text": "笔尖从这里穿过去了。",
+        "active_rms_dbfs": -21.9999999838775,
+        "sample_peak_dbfs": -9.520499419023745,
+        "sha256": "79c4e65c2b66ccb4f535f2f37bd93a3a41557b67c74917b627d02126392dfa11",
+        "true_peak_dbfs_4x": -9.514150801102407
+      },
+      {
+        "resource": "Audio/Dialogue/sun_607a5bad8855fa73",
+        "text": "你也在摸自己的指缝。",
+        "active_rms_dbfs": -22.000000009887795,
+        "sample_peak_dbfs": -11.588570483910503,
+        "sha256": "960281497d1bd3b2597fa46e59d9e9acd7e3cb9ea89aedaca864f44adcd6c1c5",
+        "true_peak_dbfs_4x": -11.583043108879433
+      },
+      {
+        "resource": "Audio/Dialogue/sun_e7abf453e696ac87",
+        "text": "写这页的时候，他的手还很稳。",
+        "active_rms_dbfs": -21.999999974645487,
+        "sample_peak_dbfs": -8.57086539822858,
+        "sha256": "4c04e4db33986eda4a4c499c0834e21d17eb9df701f062584cbdfe9440893fa8",
+        "true_peak_dbfs_4x": -8.565338023197512
+      },
+      {
+        "resource": "Audio/Dialogue/sun_8f196deca436024f",
+        "text": "你信这几个字，还是他的笔迹？",
+        "active_rms_dbfs": -21.999999990071824,
+        "sample_peak_dbfs": -10.105571148498884,
+        "sha256": "6a8be0fb2223f85e814792aac0ff4f9ba25ce7eb134d3af49081713a02c94103",
+        "true_peak_dbfs_4x": -10.100043773467815
+      },
+      {
+        "resource": "Audio/Dialogue/sun_668d0c74c6a6c684",
+        "text": "你在攥那只手。",
+        "active_rms_dbfs": -21.999999992283254,
+        "sample_peak_dbfs": -11.022910939506797,
+        "sha256": "6016d4c2556016c7facc5a6dce0aa0afb939a5c387e43518e03b8d3efc85aa5e",
+        "true_peak_dbfs_4x": -11.017383564475729
+      },
+      {
+        "resource": "Audio/Dialogue/sun_506e5326e9870466",
+        "text": "你的手指，也掐进肉里了。",
+        "active_rms_dbfs": -21.999999995464094,
+        "sample_peak_dbfs": -9.788860088717167,
+        "sha256": "81d1de871c664fbd82fe9e4e7b27c28cde4dc26ef768105125f521dc3c15c7a8",
+        "true_peak_dbfs_4x": -9.783332713686097
+      },
+      {
+        "resource": "Audio/Dialogue/sun_6311a21c5ec7b6e0",
+        "text": "水把后面的字浸没了。",
+        "active_rms_dbfs": -21.999999982522944,
+        "sample_peak_dbfs": -8.686163851254827,
+        "sha256": "1f1b8242e79b8876203155aead5b8b4d6fabd5bc7816eac7c601f32f52369172",
+        "true_peak_dbfs_4x": -8.680636476223757
+      },
+      {
+        "resource": "Audio/Dialogue/sun_7ce2848ad8d261de",
+        "text": "你想听的，偏偏没写下来。",
+        "active_rms_dbfs": -22.000000020388903,
+        "sample_peak_dbfs": -9.072050609537472,
+        "sha256": "d6c5474750e7987dac4a23297c30014ff8e9e02cb7509069352c83c37002483a",
+        "true_peak_dbfs_4x": -8.990932796052792
+      },
+      {
+        "resource": "Audio/Dialogue/sun_f409042acb7d7974",
+        "text": "潮退了。你身上的盐还没干。",
+        "active_rms_dbfs": -21.99999997996844,
+        "sample_peak_dbfs": -7.683128029649846,
+        "sha256": "33c4fa236f91e51205a62aecb94c64f6f0fa57f0562578537bf4f91acb41d931",
+        "true_peak_dbfs_4x": -7.677600654618777
+      },
+      {
+        "resource": "Audio/Dialogue/sun_fa0d84b2e74530dc",
+        "text": "你没看见门。",
+        "active_rms_dbfs": -22.00000002922437,
+        "sample_peak_dbfs": -11.187255393070682,
+        "sha256": "a5c690060e0abe48171818700fdfd46bf1ccd739e882d9acbd7460fe5847f58a",
+        "true_peak_dbfs_4x": -11.168268195772049
+      },
+      {
+        "resource": "Audio/Dialogue/sun_7b6881055edb6c82",
+        "text": "你念“我”的时候，声音变了。",
+        "active_rms_dbfs": -22.000000017973914,
+        "sample_peak_dbfs": -10.823753121657056,
+        "sha256": "f71871088fb4e3c35d6c7082fb1b09b128f333cb72bd37efd1bec58e63c3feff",
+        "true_peak_dbfs_4x": -10.818225746625988
+      },
+      {
+        "resource": "Audio/Dialogue/sun_ecb6649521ba02bc",
+        "text": "字没变。你又念了一遍。",
+        "active_rms_dbfs": -21.999999970428043,
+        "sample_peak_dbfs": -9.59368635207914,
+        "sha256": "a0e073023625d1c7ede6574ca9a6ccff312ac353b5c0840de3b87093f29df828",
+        "true_peak_dbfs_4x": -9.559014527293002
+      },
+      {
+        "resource": "Audio/Dialogue/sun_13ca69e26d6d3e89",
+        "text": "纸都潮了。你还攥着。",
+        "active_rms_dbfs": -21.999999987498132,
+        "sample_peak_dbfs": -6.263616170404092,
+        "sha256": "6074bef38e2c0d1a3718e300042b379a3b8a0d1ca0e93341d728cd8d58427f67",
+        "true_peak_dbfs_4x": -6.258088795373022
+      },
+      {
+        "resource": "Audio/Dialogue/sun_7010fc889395abc6",
+        "text": "你也快把纸磨透了。",
+        "active_rms_dbfs": -21.99999999255239,
+        "sample_peak_dbfs": -9.850532024650338,
+        "sha256": "b116748bfe15c7da425d40f5953756bf50c69a901a969bd250c43691ce7e0911",
+        "true_peak_dbfs_4x": -9.835630487296573
+      },
+      {
+        "resource": "Audio/Dialogue/sun_757e80b556d98aa1",
+        "text": "你的铁手又热了。",
+        "active_rms_dbfs": -22.000000005277066,
+        "sample_peak_dbfs": -9.241342712348796,
+        "sha256": "044161ef07b6f0058d0e281af3215e0b9aa6ab8ad4d3cc991710d756d4b27d38",
+        "true_peak_dbfs_4x": -9.235815337317726
+      },
+      {
+        "resource": "Audio/Dialogue/sun_7ae2be961f229c71",
+        "text": "这次倒没往后退。",
+        "active_rms_dbfs": -22.000000023008923,
+        "sample_peak_dbfs": -6.96953290479869,
+        "sha256": "5b6bbd01300607d227d93d021fc792c695cf4d42a2fc316de15fe3ae5756c417",
+        "true_peak_dbfs_4x": -6.96400552976762
+      },
+      {
+        "resource": "Audio/Dialogue/sun_7eb4bf643dc01786",
+        "text": "衣摆还在滴水。",
+        "active_rms_dbfs": -22.000000007169277,
+        "sample_peak_dbfs": -8.410491223163616,
+        "sha256": "10f7a2c51b69d27bb18fc6969cd43b649a0cbae6d0bd8b721bc8f8348a39c187",
+        "true_peak_dbfs_4x": -8.404963848132546
+      },
+      {
+        "resource": "Audio/Dialogue/sun_9974e1b789dfa2f7",
+        "text": "火抖了抖，你就抬头。",
+        "active_rms_dbfs": -21.999999982622942,
+        "sample_peak_dbfs": -6.842010814588582,
+        "sha256": "18430367bdad3607e0f84ab7d79f762c9dfcfc315beca839be8814d77beff488",
+        "true_peak_dbfs_4x": -6.83542440089
+      },
+      {
+        "resource": "Audio/Dialogue/sun_bf90f8fd87e597bf",
+        "text": "你一直护着手腕。",
+        "active_rms_dbfs": -22.000000027640326,
+        "sample_peak_dbfs": -10.35066180019679,
+        "sha256": "5a5e7054df61a0603860ec36e042f5298a9dec30a54c3013a20f5b8ef83c43d4",
+        "true_peak_dbfs_4x": -10.345134425165721
+      },
+      {
+        "resource": "Audio/Dialogue/sun_f01b42838f2717ad",
+        "text": "你的呼吸比刚才轻。",
+        "active_rms_dbfs": -22.00000002175575,
+        "sample_peak_dbfs": -10.37847453650089,
+        "sha256": "1574779e6d50dd8fd40a04de45b46d43fc6c371a3c6d13c09822c504110bcfb8",
+        "true_peak_dbfs_4x": -10.37294716146982
+      },
+      {
+        "resource": "Audio/Dialogue/sun_8eae64a4c4fbc4f3",
+        "text": "你把眼睛闭上了。",
+        "active_rms_dbfs": -21.999999989460836,
+        "sample_peak_dbfs": -8.98768035109023,
+        "sha256": "59acddd9e4a0ff866f83f9e9b617b13b867afcff965f3c985505ffe73ed7594f",
+        "true_peak_dbfs_4x": -8.982152976059162
+      },
+      {
+        "resource": "Audio/Dialogue/sun_2b520995f87c6076",
+        "text": "灯芯响得这么急。",
+        "active_rms_dbfs": -22.00000001404557,
+        "sample_peak_dbfs": -9.667523561381016,
+        "sha256": "cc34f01a869eb0c8d9626d27df49c00c8d6c0336bb05e52342e31d5a5b589bef",
+        "true_peak_dbfs_4x": -9.661996186349946
+      },
+      {
+        "resource": "Audio/Dialogue/sun_abd0841a5379a60a",
+        "text": "主教倒了。你眼里还映着门。",
+        "active_rms_dbfs": -22.000000027512318,
+        "sample_peak_dbfs": -9.391096304313624,
+        "sha256": "4853c2061e2ff167532c4cd97b069202903db07ef14595795da9c4e0f669cf69",
+        "true_peak_dbfs_4x": -9.385568929282556
+      },
+      {
+        "resource": "Audio/Dialogue/sun_fe291f16772e7d1d",
+        "text": "你这次看得比先前久。",
+        "active_rms_dbfs": -22.000000007282825,
+        "sample_peak_dbfs": -9.951771311351573,
+        "sha256": "e058d0661f8880d7d828a6584df6252227b4afddbf2b32ac91f89ade8fb4a7c1",
+        "true_peak_dbfs_4x": -9.944953585321878
+      },
+      {
+        "resource": "Audio/Dialogue/sun_d5733435d1391a75",
+        "text": "纸背的墨痕，比正面淡。",
+        "active_rms_dbfs": -21.99999999959537,
+        "sample_peak_dbfs": -8.8013817523247,
+        "sha256": "e14204051927692a0fc3be05db4820f926ca004bae8660b7898af13fde690f21",
+        "true_peak_dbfs_4x": -8.79585437729363
+      },
+      {
+        "resource": "Audio/Dialogue/sun_b78d4daa55a12b2a",
+        "text": "光从侧面来，细痕才会显出来。",
+        "active_rms_dbfs": -22.000000003839855,
+        "sample_peak_dbfs": -6.883997890161759,
+        "sha256": "cf99910cd9485043915b2c6493da1877dbeedf19b4840db15d947a473b8ce0bd",
+        "true_peak_dbfs_4x": -6.87847051513069
+      },
+      {
+        "resource": "Audio/Dialogue/sun_943d74aae894bae0",
+        "text": "你不再朝那道门找人了。",
+        "active_rms_dbfs": -22.000000017106366,
+        "sample_peak_dbfs": -8.863064223529085,
+        "sha256": "c124cd5faa5157588a38d97f4a332218bee3ce61981daf083bf904e93e6f8bac",
+        "true_peak_dbfs_4x": -8.857536848498016
+      },
+      {
+        "resource": "Audio/Dialogue/sun_6018e7c06e8a4bcd",
+        "text": "你却还留着那页草图。",
+        "active_rms_dbfs": -22.0000000175946,
+        "sample_peak_dbfs": -9.859741762409774,
+        "sha256": "2a05689f5382916b080b6842f8a21e8f55bb58d97d85fa65bfebfeebd6c6cd10",
+        "true_peak_dbfs_4x": -9.854214387378704
+      },
+      {
+        "resource": "Audio/Dialogue/sun_238fd4475a2e74f1",
+        "text": "纸上的死讯，不会因你盯着它而改。",
+        "active_rms_dbfs": -22.000000044619693,
+        "sample_peak_dbfs": -8.87392662978979,
+        "sha256": "7d4ddb4cbdedd50206c2a205033d75029519901e9c4543b225ed1e2aad6a8b38",
+        "true_peak_dbfs_4x": -8.863486788936182
+      },
+      {
+        "resource": "Audio/Dialogue/sun_f35d9b9d143f6cac",
+        "text": "这次，你知道写字的人不会回来了。",
+        "active_rms_dbfs": -22.00000000855797,
+        "sample_peak_dbfs": -7.111519659839065,
+        "sha256": "03eb7a7d50e056e9fd31aa2539421301085e2558eb3379e28727afaee89cb29b",
+        "true_peak_dbfs_4x": -7.105992284807995
+      },
+      {
+        "resource": "Audio/Dialogue/sun_a1618bfd30cf8e93",
+        "text": "那片铜落下时，你没有闭眼。",
+        "active_rms_dbfs": -21.999999986668882,
+        "sample_peak_dbfs": -8.556203787134809,
+        "sha256": "3e6c7b477a2e7cd11c92e80bac809fc84cb6d66c03de1d37f5b55e2476faf2bc",
+        "true_peak_dbfs_4x": -8.550676412103739
+      },
+      {
+        "resource": "Audio/Dialogue/sun_1e08ed260696ed3c",
+        "text": "现在，你又望着我。",
+        "active_rms_dbfs": -22.000000005880462,
+        "sample_peak_dbfs": -8.684584946301188,
+        "sha256": "aabfc7f57a8ef450b28e2d6327b0833608211ad6d9efbe2ce01b2b34e1356fe4",
+        "true_peak_dbfs_4x": -8.679057571270118
+      },
+      {
+        "resource": "Audio/Dialogue/sun_a86759db78c51942",
+        "text": "纸上的名字还在。窗后的光却断了。",
+        "active_rms_dbfs": -22.00000000041363,
+        "sample_peak_dbfs": -7.518943675147417,
+        "sha256": "8e095ecfcd98d3db842b17a40357cd0d0fc8d048f3627036362eb0068e6f331c",
+        "true_peak_dbfs_4x": -7.513416300116348
+      },
+      {
+        "resource": "Audio/Dialogue/sun_0f231b2baf37b029",
+        "text": "你替自己的目光，留了多少地方。",
+        "active_rms_dbfs": -21.999999988856608,
+        "sample_peak_dbfs": -9.381757117754752,
+        "sha256": "1fa90931aae5929ec6f14dc7fe9c847f7cefb7f64179d9202139e4af987c29f9",
+        "true_peak_dbfs_4x": -9.376229742723684
+      },
+      {
+        "resource": "Audio/Dialogue/sun_fdcfa5a0c3ffc049",
+        "text": "这层冷，贴得倒紧。",
+        "active_rms_dbfs": -21.999999978136884,
+        "sample_peak_dbfs": -8.851977258345878,
+        "sha256": "0c6623375704081c491ea5520de546ed5f307223a57fdfbc964a7b8e2cf08fb5",
+        "true_peak_dbfs_4x": -8.846449883314808
+      },
+      {
+        "resource": "Audio/Dialogue/sun_6dd26e3ccfaac6b4",
+        "text": "祂也用了那个“借”字？",
+        "active_rms_dbfs": -21.999999988962536,
+        "sample_peak_dbfs": -11.416719991193728,
+        "sha256": "747e5d91ab45b96cd234d23427f414556d469d0854882e6734b541099d4390b5",
+        "true_peak_dbfs_4x": -11.4074558528646
+      },
+      {
+        "resource": "Audio/Dialogue/sun_718c6af9dd23a193",
+        "text": "那层冷，你又带来了。",
+        "active_rms_dbfs": -22.000000018889835,
+        "sample_peak_dbfs": -8.296117753823456,
+        "sha256": "048574016a893feebe2edc395023bba976b65ce70003c1a89540061fb21330c2",
+        "true_peak_dbfs_4x": -8.274586086563684
+      },
+      {
+        "resource": "Audio/Dialogue/sun_c4cb6f9c7a3d7da1",
+        "text": "你的眼睛倒一直望着我。",
+        "active_rms_dbfs": -22.000000016960897,
+        "sample_peak_dbfs": -8.983892812341274,
+        "sha256": "0ea579edd72648f331bdeb228875ef21de0261d9507d76fb1c4b31f6154e37f6",
+        "true_peak_dbfs_4x": -8.978365437310206
+      },
+      {
+        "resource": "Audio/Dialogue/sun_9a4b2423eb5b7d62",
+        "text": "你带着冷，也带着一张死人的纸。",
+        "active_rms_dbfs": -22.00000000954926,
+        "sample_peak_dbfs": -6.217978932048638,
+        "sha256": "229933db8c21296deebe0e9d0a7d95fb776da17f6b1973ac842b37455c6a5af0",
+        "true_peak_dbfs_4x": -6.212451557017569
+      },
+      {
+        "resource": "Audio/Dialogue/sun_bed3b1aa267a8a12",
+        "text": "你把目光留在纸上，留了很久。",
+        "active_rms_dbfs": -21.99999999338599,
+        "sample_peak_dbfs": -7.412014641473187,
+        "sha256": "400b5c7e88b39170e557ae62d6a938c6a29611660c32d683529935c559d9f8f7",
+        "true_peak_dbfs_4x": -7.4064872664421175
+      },
+      {
+        "resource": "Audio/Dialogue/sun_d0ad8eb6b5017f36",
+        "text": "窗合上了。你身上的冷还在。",
+        "active_rms_dbfs": -21.99999999464126,
+        "sample_peak_dbfs": -9.021711075378414,
+        "sha256": "8a0a74d835345dbce37dbaca63c8739e3aa83f43f0931a523a82300889d0ca53",
+        "true_peak_dbfs_4x": -9.016129015302637
+      },
+      {
+        "resource": "Audio/Dialogue/sun_8339d0f8b36ea864",
+        "text": "你却还肯望向这里。",
+        "active_rms_dbfs": -22.000000000292772,
+        "sample_peak_dbfs": -7.670217802995635,
+        "sha256": "9aecefcf2f72540fb78a9cbd3e05152a0934df1ceff2161904bf714b14e8a5d9",
+        "true_peak_dbfs_4x": -7.664690427964567
+      },
+      {
+        "resource": "Audio/Dialogue/sun_6c671fe590adb44b",
+        "text": "那股腥气，先你一步到了。",
+        "active_rms_dbfs": -21.9999999710111,
+        "sample_peak_dbfs": -8.395621232481513,
+        "sha256": "4f5ecd8f009afa05b39f7563c4346b1c6b14d2005673e65df7c0068d4b45fc82",
+        "true_peak_dbfs_4x": -8.390093857450445
+      },
+      {
+        "resource": "Audio/Dialogue/sun_a9fcec35daedb823",
+        "text": "你已经走到我面前了。",
+        "active_rms_dbfs": -21.999999985612728,
+        "sample_peak_dbfs": -10.692437068809193,
+        "sha256": "83bb2422e00c481de607bcc54315debea71e481222980f27398b5c9c16223626",
+        "true_peak_dbfs_4x": -10.686909693778123
+      },
+      {
+        "resource": "Audio/Dialogue/sun_514312583ee6a172",
+        "text": "这股腥气，我见过。",
+        "active_rms_dbfs": -21.999999989777237,
+        "sample_peak_dbfs": -7.988875244953255,
+        "sha256": "0c2721773f53a358dae1ecef6ce877955a782e988071ef0333566c5ba8be26fa",
+        "true_peak_dbfs_4x": -7.983347869922186
+      },
+      {
+        "resource": "Audio/Dialogue/sun_a2a8e6b5ed7a004a",
+        "text": "你倒又把手伸到光里。",
+        "active_rms_dbfs": -22.00000001547648,
+        "sample_peak_dbfs": -9.377272630249681,
+        "sha256": "eec53dfddb249096f375739cb5ef7d40eefc000d02fcaa451311c86e29074e56",
+        "true_peak_dbfs_4x": -9.368192077810395
+      },
+      {
+        "resource": "Audio/Dialogue/sun_e2ba051efd278fa5",
+        "text": "那张验视纸，沾着你手上的腥气。",
+        "active_rms_dbfs": -21.999999980199284,
+        "sample_peak_dbfs": -7.819390549725419,
+        "sha256": "db1bd03d34f104cb2c0e947a5c1e96eade81b5ccb731c8437d0833888dd53efb",
+        "true_peak_dbfs_4x": -7.813863174694351
+      },
+      {
+        "resource": "Audio/Dialogue/sun_e0ea2d400b468d09",
+        "text": "你还在盯那几行字。",
+        "active_rms_dbfs": -22.00000000952619,
+        "sample_peak_dbfs": -9.1889594850537,
+        "sha256": "ce92a6bbac5f41194a2f99f6d5ad4207ba3bd9c43bfb8dc68738ccd81cfe4287",
+        "true_peak_dbfs_4x": -9.18343211002263
+      },
+      {
+        "resource": "Audio/Dialogue/sun_e54ba8e89b5c90cc",
+        "text": "铜板挡住了窗。挡不住你身上的腥气。",
+        "active_rms_dbfs": -21.99999998012541,
+        "sample_peak_dbfs": -8.975903610213829,
+        "sha256": "2e275d6643c4bf665229a8e5cf00b7b3e5cf1b2917a6b6eafca56ac667267a08",
+        "true_peak_dbfs_4x": -8.970376235182759
+      },
+      {
+        "resource": "Audio/Dialogue/sun_4565dfea16dd6d59",
+        "text": "你仍把脸转向了光。",
+        "active_rms_dbfs": -21.999999995729045,
+        "sample_peak_dbfs": -9.442677414749943,
+        "sha256": "8af5cfbcb1d86c340d5282a8e7e0ef2116892f9da1b56d42472d4f445207e737",
+        "true_peak_dbfs_4x": -9.436659830328809
+      },
+      {
+        "resource": "Audio/Dialogue/sun_9bcc2bf90c99931e",
+        "text": "这层冷里，还有没散的腥气。",
+        "active_rms_dbfs": -22.00000000246474,
+        "sample_peak_dbfs": -6.52959455808012,
+        "sha256": "f1f95e574715dd7883aaacf1947c9b6ad4e5a44298bcc4737b5787c414fe410f",
+        "true_peak_dbfs_4x": -6.52406718304905
+      },
+      {
+        "resource": "Audio/Dialogue/sun_9d91361c20c763d5",
+        "text": "你手上，倒没给自己留块干净地方。",
+        "active_rms_dbfs": -21.999999984921324,
+        "sample_peak_dbfs": -8.610578325231344,
+        "sha256": "06f8fb11f76fd8a5c3c1da1a2755ef05bccf22a1b6d4542da7c05cf8822b422d",
+        "true_peak_dbfs_4x": -8.602657866587883
+      },
+      {
+        "resource": "Audio/Dialogue/sun_bb390783d48c2532",
+        "text": "冷的，腥的。你又带齐了。",
+        "active_rms_dbfs": -21.999999992872468,
+        "sample_peak_dbfs": -8.488856647269031,
+        "sha256": "3b0d064d6e84faeed07fe70b845eb7460a1c8343ce8b46c1ba30bbc4ae3eee77",
+        "true_peak_dbfs_4x": -8.483329272237961
+      },
+      {
+        "resource": "Audio/Dialogue/sun_15816e0be1cbc6b2",
+        "text": "你说这句时，总看着自己的手。",
+        "active_rms_dbfs": -21.999999965712874,
+        "sample_peak_dbfs": -7.810166287483996,
+        "sha256": "ac4d0ab416fb534796713b36fbc33c3fb89866e1e1ddf3ba657dd63e12ccbb06",
+        "true_peak_dbfs_4x": -7.795582551818679
+      },
+      {
+        "resource": "Audio/Dialogue/sun_e5be3d6d7e78f629",
+        "text": "两道痕都还在。你却只盯那张纸。",
+        "active_rms_dbfs": -22.000000012400083,
+        "sample_peak_dbfs": -9.157896270130975,
+        "sha256": "9447477b2a064f68a9e984cd220a643b8fb97720b3696ee26cc57d779178cafe",
+        "true_peak_dbfs_4x": -9.152368895099906
+      },
+      {
+        "resource": "Audio/Dialogue/sun_6927cc06784374d7",
+        "text": "你终于把眼睛从门上移开了。",
+        "active_rms_dbfs": -22.000000018097357,
+        "sample_peak_dbfs": -8.320258168337588,
+        "sha256": "21f77da48154a8622eac2b7c424edc7d347de8d701a63966cf8fea2160a1ff88",
+        "true_peak_dbfs_4x": -8.297123282122628
+      },
+      {
+        "resource": "Audio/Dialogue/sun_1ea5876515dc5855",
+        "text": "冷与腥都没散。那扇小窗倒合严了。",
+        "active_rms_dbfs": -21.99999998614308,
+        "sample_peak_dbfs": -9.540737493213218,
+        "sha256": "ba81f462ece4d7fa2193f88d8bb19414045ffdc4b1f18137fc50cfc884a8b702",
+        "true_peak_dbfs_4x": -9.535210118182148
+      },
+      {
+        "resource": "Audio/Dialogue/sun_f55b28ce959aa890",
+        "text": "你仍愿意借这道光。",
+        "active_rms_dbfs": -21.999999994307217,
+        "sample_peak_dbfs": -11.137392572916829,
+        "sha256": "050fceade42152f9e2c709241adaa0dd8d2c85887ca1020b7978949b6bb892c3",
+        "true_peak_dbfs_4x": -11.131606771160715
+      }
+    ],
+    "en": [
+      {
+        "resource": "Audio/Dialogue/en/sun_82e57eb3c6567302",
+        "text": "The embers still burn. Walk toward the light.",
+        "active_rms_dbfs": -22.00000033267115,
+        "sample_peak_dbfs": -7.970620497791758,
+        "sha256": "f076d0df6d3fa9af6d5b80f2bfcc7dc6addd845806f45eb8a5fbbdb315011283",
+        "true_peak_dbfs_4x": -7.965093122760688
+      },
+      {
+        "resource": "Audio/Dialogue/en/sun_554cac5146d3c093",
+        "text": "The back of your hand is warm already.",
+        "active_rms_dbfs": -21.999999590577634,
+        "sample_peak_dbfs": -4.830690619392376,
+        "sha256": "acc9fb847357a1b77c90bd309991bfb590deccfb38769e0899f4034184255103",
+        "true_peak_dbfs_4x": -4.67951735954934
+      },
+      {
+        "resource": "Audio/Dialogue/en/sun_b25abb56ede07905",
+        "text": "Kindled Sun. Take my name. Call me by it, and I will hear.",
+        "active_rms_dbfs": -22.000000342259938,
+        "sample_peak_dbfs": -7.9636556671008165,
+        "sha256": "c6870ed83a90a05f63a83397ef96d5a6bfc8a645886a65139be2d49205bbccf2",
+        "true_peak_dbfs_4x": -7.958128292069747
+      },
+      {
+        "resource": "Audio/Dialogue/en/sun_3e17d76efc50be81",
+        "text": "I have already heard.",
+        "active_rms_dbfs": -22.000000311126993,
+        "sample_peak_dbfs": -8.133777690742628,
+        "sha256": "a18c6b0200bea14aff8dd749f29233f5a131564a8bd987b9d1515bd5c4460951",
+        "true_peak_dbfs_4x": -8.040110560692801
+      },
+      {
+        "resource": "Audio/Dialogue/en/sun_d64269747291cc13",
+        "text": "You're narrowing your eyes.",
+        "active_rms_dbfs": -22.000000206838113,
+        "sample_peak_dbfs": -11.189230189300751,
+        "sha256": "ab0efb1bb2050949f2594046ec9ca7d0e6c8a46e69fe8dfe34ffa91887a32917",
+        "true_peak_dbfs_4x": -11.154123427334072
+      },
+      {
+        "resource": "Audio/Dialogue/en/sun_f4460491919cd906",
+        "text": "Yet it reveals you.",
+        "active_rms_dbfs": -22.00000014863344,
+        "sample_peak_dbfs": -9.20059881390544,
+        "sha256": "5a90915460d6de5ed6da6489e85a99bdcd8b3ae4666662ac04a415cd24d8f1c7",
+        "true_peak_dbfs_4x": -9.118711450884952
+      },
+      {
+        "resource": "Audio/Dialogue/en/sun_18941194d86f928c",
+        "text": "Even the iron glows red.",
+        "active_rms_dbfs": -21.999999966356842,
+        "sample_peak_dbfs": -9.889602010470162,
+        "sha256": "345b438a10bf77f68d179256e229fdea5264d08899a5b1daf227ec60eb9546f8",
+        "true_peak_dbfs_4x": -9.803162090759805
+      },
+      {
+        "resource": "Audio/Dialogue/en/sun_f9e7ec109503181c",
+        "text": "You still keep that little bit of flesh.",
+        "active_rms_dbfs": -21.999999969402403,
+        "sample_peak_dbfs": -8.858107502404001,
+        "sha256": "e285afceb02de01d4b17622427f9c4709a5b524ed2e7d067461462ba32c4f141",
+        "true_peak_dbfs_4x": -8.789226950216374
+      },
+      {
+        "resource": "Audio/Dialogue/en/sun_ff8a8d3f79881b58",
+        "text": "The water on the iron has not dried.",
+        "active_rms_dbfs": -21.999999839618305,
+        "sample_peak_dbfs": -9.078358829147605,
+        "sha256": "def35ba4e74e7a9706d758885f0bb0ac054d457f1f1c9e223034773c24af99a7",
+        "true_peak_dbfs_4x": -8.967201943094027
+      },
+      {
+        "resource": "Audio/Dialogue/en/sun_e37fb4226ba82764",
+        "text": "Are you wiping the iron, or that little bit of flesh?",
+        "active_rms_dbfs": -21.999999990223525,
+        "sample_peak_dbfs": -9.39578951892933,
+        "sha256": "e2bf8d00ecba97402a32abe3b91fa470ebca8d6c6bb6536ddc5d6709377b2468",
+        "true_peak_dbfs_4x": -9.369069968881442
+      },
+      {
+        "resource": "Audio/Dialogue/en/sun_527f49ab7035d269",
+        "text": "You've watched the fire for a long time.",
+        "active_rms_dbfs": -22.000000159691304,
+        "sample_peak_dbfs": -8.214067273897301,
+        "sha256": "631cbd2bddff24e37391d3139442efda17e2e8c775b49680634e8f71696d8592",
+        "true_peak_dbfs_4x": -8.208539898866231
+      },
+      {
+        "resource": "Audio/Dialogue/en/sun_b0a39008f6208f19",
+        "text": "Did you hear what it called?",
+        "active_rms_dbfs": -21.999999848625684,
+        "sample_peak_dbfs": -7.452350244705494,
+        "sha256": "6714c97b9179029957157bc812ddaad4169a71cf8b90a9e0d1381e46363038ea",
+        "true_peak_dbfs_4x": -7.446822869674426
+      },
+      {
+        "resource": "Audio/Dialogue/en/sun_50b04487ec47a8a3",
+        "text": "Muted Night's name has reached your lips too.",
+        "active_rms_dbfs": -21.999999820758603,
+        "sample_peak_dbfs": -7.656881696326599,
+        "sha256": "a90142c19fd4275103a6cfee24eb2e2238391de0d71c1dc6f6acbc916f365620",
+        "true_peak_dbfs_4x": -7.536923566718004
+      },
+      {
+        "resource": "Audio/Dialogue/en/sun_3a351d2d47c3bd1f",
+        "text": "You are willing to use their word.",
+        "active_rms_dbfs": -22.000000074288522,
+        "sample_peak_dbfs": -12.555760557073256,
+        "sha256": "787427d0f12f11335dcf698367151df25e7596cab9c7da0da851de97aabfd188",
+        "true_peak_dbfs_4x": -12.529407030138852
+      },
+      {
+        "resource": "Audio/Dialogue/en/sun_317bb2378b7888fb",
+        "text": "Devouring Maw counts even hearing as a debt.",
+        "active_rms_dbfs": -21.999999992727517,
+        "sample_peak_dbfs": -8.719424059386414,
+        "sha256": "516f38a48388929e48b7a742eaa10363c240d9ba65cb5baae717c9d79a19a8f2",
+        "true_peak_dbfs_4x": -8.668310242187411
+      },
+      {
+        "resource": "Audio/Dialogue/en/sun_574c12a79059bf04",
+        "text": "You haven't even heard what you owe.",
+        "active_rms_dbfs": -22.000000225019537,
+        "sample_peak_dbfs": -7.097063244301919,
+        "sha256": "2c15c8f45c9b09f46a8926476275b99313818b9c2d0c1fcb8cba65c445b283af",
+        "true_peak_dbfs_4x": -6.950675602779136
+      },
+      {
+        "resource": "Audio/Dialogue/en/sun_b9fa3cec142f291d",
+        "text": "This line was scraped until the paper grew thin.",
+        "active_rms_dbfs": -21.999999826147594,
+        "sample_peak_dbfs": -7.053536919659123,
+        "sha256": "74d45a53a41d79bf62a5a23247172362745b46645b46a944b354b9d3e8dade54",
+        "true_peak_dbfs_4x": -6.976432567395396
+      },
+      {
+        "resource": "Audio/Dialogue/en/sun_49394f371c38ec31",
+        "text": "Which name do you want to hear from me?",
+        "active_rms_dbfs": -22.00000024452585,
+        "sample_peak_dbfs": -9.528546812471417,
+        "sha256": "76bccdcc1044c968885f07fd565008c763291a069da4897486d3a97b2977a339",
+        "true_peak_dbfs_4x": -9.301134033193323
+      },
+      {
+        "resource": "Audio/Dialogue/en/sun_ae82d1223de2ed44",
+        "text": "That name tag still presses into your hand.",
+        "active_rms_dbfs": -21.999999908038326,
+        "sample_peak_dbfs": -6.863790191918364,
+        "sha256": "0caad38a0a0aea7c48c922da473d9debce41b81684cd0d66040c495af23de8b6",
+        "true_peak_dbfs_4x": -6.858262816887294
+      },
+      {
+        "resource": "Audio/Dialogue/en/sun_4f2076c3a473e5f0",
+        "text": "Do you recognize the words beneath?",
+        "active_rms_dbfs": -22.000000206721513,
+        "sample_peak_dbfs": -8.084953891136323,
+        "sha256": "e09df475adb3c1bfe0e3273854edd8560c132a91b61d49c3dc6f1069b5339893",
+        "true_peak_dbfs_4x": -7.937962351149828
+      },
+      {
+        "resource": "Audio/Dialogue/en/sun_af2ba7ced086351b",
+        "text": "Back to this page again.",
+        "active_rms_dbfs": -21.999999844462913,
+        "sample_peak_dbfs": -8.735974654952884,
+        "sha256": "fcc04ccaf1527c55f4e376453df23042772c5f05f374575b597adb86662b271e",
+        "true_peak_dbfs_4x": -8.607090189328074
+      },
+      {
+        "resource": "Audio/Dialogue/en/sun_f586ce44de6e5ecf",
+        "text": "The scrape marks are all you can see.",
+        "active_rms_dbfs": -21.999999916363926,
+        "sample_peak_dbfs": -8.318609484776605,
+        "sha256": "7426abff080aa175dd8543149edf9398b72e84f13a3243d6662da24fb8ea150c",
+        "true_peak_dbfs_4x": -8.313082109745535
+      },
+      {
+        "resource": "Audio/Dialogue/en/sun_7910b002905893ee",
+        "text": "The pen went through here.",
+        "active_rms_dbfs": -22.000000014184753,
+        "sample_peak_dbfs": -9.946068296652793,
+        "sha256": "6b4601116491d1c267910c222d7a93a02254d00afdaa17fd542f8f3e6d66a222",
+        "true_peak_dbfs_4x": -9.940540921621725
+      },
+      {
+        "resource": "Audio/Dialogue/en/sun_607a5bad8855fa73",
+        "text": "You're touching the spaces between your own fingers too.",
+        "active_rms_dbfs": -22.00000042784329,
+        "sample_peak_dbfs": -8.862937829332264,
+        "sha256": "8f4117be71493561fb7fe102fa0e42475d6056c1eeb9bd6a4ad006dc6d87c1aa",
+        "true_peak_dbfs_4x": -8.857410454301194
+      },
+      {
+        "resource": "Audio/Dialogue/en/sun_e7abf453e696ac87",
+        "text": "His hand was still steady when he wrote this page.",
+        "active_rms_dbfs": -21.999999979792605,
+        "sample_peak_dbfs": -7.964075264410017,
+        "sha256": "2c7effc5baf40789ba72056ac3423d1b5dd16f34275c61188c13dd83849694b0",
+        "true_peak_dbfs_4x": -7.9511791861128565
+      },
+      {
+        "resource": "Audio/Dialogue/en/sun_8f196deca436024f",
+        "text": "Do you trust those words, or his handwriting?",
+        "active_rms_dbfs": -22.000003728464424,
+        "sample_peak_dbfs": -9.94123408378521,
+        "sha256": "7dc2b34327a0fcd3198a58f85c994e88f2ffe396260e6baff587197688ac86d8",
+        "true_peak_dbfs_4x": -9.929943834809935
+      },
+      {
+        "resource": "Audio/Dialogue/en/sun_668d0c74c6a6c684",
+        "text": "You're clenching that hand.",
+        "active_rms_dbfs": -22.000000031371517,
+        "sample_peak_dbfs": -8.18517544002691,
+        "sha256": "a2b9a95f95e2dcf1ad6f2927e0e49ea5813706bbcccc51e56d835d15fb0eeb19",
+        "true_peak_dbfs_4x": -8.147266405242767
+      },
+      {
+        "resource": "Audio/Dialogue/en/sun_506e5326e9870466",
+        "text": "Your fingers are digging into your flesh too.",
+        "active_rms_dbfs": -22.000000242841967,
+        "sample_peak_dbfs": -8.810762289106753,
+        "sha256": "f808138529139538ca8ad3b4a8b056458f53f3fe3fef4f19f3e8f14c4140232b",
+        "true_peak_dbfs_4x": -8.765959583605428
+      },
+      {
+        "resource": "Audio/Dialogue/en/sun_6311a21c5ec7b6e0",
+        "text": "Water swallowed the words that followed.",
+        "active_rms_dbfs": -21.999999783636106,
+        "sample_peak_dbfs": -8.936603391132735,
+        "sha256": "b30e46f5c406d0b2f83ca95a6cef698f4281eecd5460ae923ed52dcefed69336",
+        "true_peak_dbfs_4x": -8.852700763383815
+      },
+      {
+        "resource": "Audio/Dialogue/en/sun_7ce2848ad8d261de",
+        "text": "The very thing you want to hear was never written down.",
+        "active_rms_dbfs": -22.000000350213504,
+        "sample_peak_dbfs": -10.169955796062013,
+        "sha256": "7ad020ae2b100b20592369d3ad46109086bff6cb960bd6b7aaa3f373dad37537",
+        "true_peak_dbfs_4x": -10.15287199595618
+      },
+      {
+        "resource": "Audio/Dialogue/en/sun_f409042acb7d7974",
+        "text": "The tide has ebbed. The salt on you has not dried.",
+        "active_rms_dbfs": -21.99999970962921,
+        "sample_peak_dbfs": -6.394466260014461,
+        "sha256": "121e466894b93de6dc3b2d7b564f95e726e04c2b9312edb333bc2818ebeff8e8",
+        "true_peak_dbfs_4x": -6.388938884983392
+      },
+      {
+        "resource": "Audio/Dialogue/en/sun_fa0d84b2e74530dc",
+        "text": "You did not see the door.",
+        "active_rms_dbfs": -21.99999973552819,
+        "sample_peak_dbfs": -7.595932030766889,
+        "sha256": "55e042359709d50eb153e617ee76a9c41a9cf0e584ecc36dff1a3b8e8519a65a",
+        "true_peak_dbfs_4x": -7.59040465573582
+      },
+      {
+        "resource": "Audio/Dialogue/en/sun_7b6881055edb6c82",
+        "text": "Your voice changed when you said \"I.\"",
+        "active_rms_dbfs": -21.999999939667568,
+        "sample_peak_dbfs": -8.341944121054773,
+        "sha256": "b039e960dcbb72750cca45f3125bac5d23e29a40eb90d2afb6df88a8db4ac2e2",
+        "true_peak_dbfs_4x": -8.331959142235938
+      },
+      {
+        "resource": "Audio/Dialogue/en/sun_ecb6649521ba02bc",
+        "text": "The words haven't changed. You've read them again.",
+        "active_rms_dbfs": -22.000000327934252,
+        "sample_peak_dbfs": -6.575307224456174,
+        "sha256": "4d79ad875a4a17c93fd1993c71ff673d55f331cf7869b25f2109f834d45e0dbf",
+        "true_peak_dbfs_4x": -6.550720747718982
+      },
+      {
+        "resource": "Audio/Dialogue/en/sun_13ca69e26d6d3e89",
+        "text": "The paper is damp. Still you clutch it.",
+        "active_rms_dbfs": -22.00000025824894,
+        "sample_peak_dbfs": -8.433035418326345,
+        "sha256": "f2d982218d3f70a324038fe624182bb6d929bab153947886770ab64d24398a63",
+        "true_peak_dbfs_4x": -8.423230476292108
+      },
+      {
+        "resource": "Audio/Dialogue/en/sun_7010fc889395abc6",
+        "text": "You're close to wearing through the paper yourself.",
+        "active_rms_dbfs": -22.000000212664684,
+        "sample_peak_dbfs": -8.933367999469736,
+        "sha256": "b6714947d8fd1dbb5178666c97c28e7af15c7da351e6c15a0b58e656470acc15",
+        "true_peak_dbfs_4x": -8.927840624438666
+      },
+      {
+        "resource": "Audio/Dialogue/en/sun_757e80b556d98aa1",
+        "text": "Your iron hand is warm again.",
+        "active_rms_dbfs": -22.000000041772857,
+        "sample_peak_dbfs": -8.903668618406428,
+        "sha256": "478b73ea7edd2a6eee10b8a9dbf38dce7fa8e24430bae6779f913473275dee17",
+        "true_peak_dbfs_4x": -8.857201460158777
+      },
+      {
+        "resource": "Audio/Dialogue/en/sun_7ae2be961f229c71",
+        "text": "You didn't step back this time.",
+        "active_rms_dbfs": -22.000000056558964,
+        "sample_peak_dbfs": -6.003808911871021,
+        "sha256": "b672421f9b948a75ed52b54b5d384bd86bd5d82b8ee338e710bc05b76d580c84",
+        "true_peak_dbfs_4x": -5.8267224351276
+      },
+      {
+        "resource": "Audio/Dialogue/en/sun_7eb4bf643dc01786",
+        "text": "Your coat is still dripping.",
+        "active_rms_dbfs": -22.000000332413148,
+        "sample_peak_dbfs": -8.705798879235052,
+        "sha256": "72ce8182d281e2e18d12450bd1c62a4ea54c9691f48d0fd76a64dacde5c0cf9c",
+        "true_peak_dbfs_4x": -8.689258038987619
+      },
+      {
+        "resource": "Audio/Dialogue/en/sun_9974e1b789dfa2f7",
+        "text": "The flame trembled, and you looked up.",
+        "active_rms_dbfs": -22.000000167397758,
+        "sample_peak_dbfs": -5.192148311891094,
+        "sha256": "0236f89174f40c064069e105640bed02611488de3c34ff7ec5f82117c072f009",
+        "true_peak_dbfs_4x": -5.127622319208771
+      },
+      {
+        "resource": "Audio/Dialogue/en/sun_bf90f8fd87e597bf",
+        "text": "You keep shielding your wrist.",
+        "active_rms_dbfs": -21.999999888443917,
+        "sample_peak_dbfs": -9.309292762002354,
+        "sha256": "ebb910322a54a419967b51124dcf0e7ea4d39acc5c7c72c9adad2cc9d1cf252c",
+        "true_peak_dbfs_4x": -9.303765386971287
+      },
+      {
+        "resource": "Audio/Dialogue/en/sun_f01b42838f2717ad",
+        "text": "Your breathing is quieter than before.",
+        "active_rms_dbfs": -21.999999942847325,
+        "sample_peak_dbfs": -7.626400739076852,
+        "sha256": "35f8e09b1819a2c32ea96270ea654e43aa80568b22b5325f555276e3fa623e9e",
+        "true_peak_dbfs_4x": -7.620873364045782
+      },
+      {
+        "resource": "Audio/Dialogue/en/sun_8eae64a4c4fbc4f3",
+        "text": "You've closed your eyes.",
+        "active_rms_dbfs": -21.999999620225164,
+        "sample_peak_dbfs": -9.326922712193031,
+        "sha256": "ae5701d35b325046c31ee78d5b61aaa1855a38db1945a75b2ca10fb6a7b13fdd",
+        "true_peak_dbfs_4x": -9.321395337161961
+      },
+      {
+        "resource": "Audio/Dialogue/en/sun_2b520995f87c6076",
+        "text": "How urgently the wick crackles.",
+        "active_rms_dbfs": -22.000000144377264,
+        "sample_peak_dbfs": -8.386838707117093,
+        "sha256": "dfdf375d7decbe6494adcc757496302e0baa8fe880fdbad1b51ec3157957376e",
+        "true_peak_dbfs_4x": -8.381311332086023
+      },
+      {
+        "resource": "Audio/Dialogue/en/sun_abd0841a5379a60a",
+        "text": "The bishop has fallen. The door still reflects in your eyes.",
+        "active_rms_dbfs": -22.00000021051979,
+        "sample_peak_dbfs": -6.464187503058092,
+        "sha256": "c70775b90eaeff20b9304658836473946a0009b80505331e5a8ea55e2fcf44e8",
+        "true_peak_dbfs_4x": -6.458660128027023
+      },
+      {
+        "resource": "Audio/Dialogue/en/sun_fe291f16772e7d1d",
+        "text": "You've looked longer this time.",
+        "active_rms_dbfs": -22.000000069260743,
+        "sample_peak_dbfs": -7.533688832972528,
+        "sha256": "71e21b2ee0dad5dcf66adcf706aa3dce7fa1d4a7b5ea8eda7d6519361a52e72b",
+        "true_peak_dbfs_4x": -7.524287854631392
+      },
+      {
+        "resource": "Audio/Dialogue/en/sun_d5733435d1391a75",
+        "text": "The ink on the back is fainter than on the front.",
+        "active_rms_dbfs": -22.000000189591038,
+        "sample_peak_dbfs": -8.53908689953607,
+        "sha256": "0389cdbed842f8dfeddc65d767a3553d342e904f887d459b54d129daf3df96a1",
+        "true_peak_dbfs_4x": -8.49435256546737
+      },
+      {
+        "resource": "Audio/Dialogue/en/sun_b78d4daa55a12b2a",
+        "text": "Light from the side reveals the finer marks.",
+        "active_rms_dbfs": -21.999999890753926,
+        "sample_peak_dbfs": -8.938446104383893,
+        "sha256": "14a4660097ea99553d918c70924488c71cdf6d8a62174032d84bac5c0e3d6701",
+        "true_peak_dbfs_4x": -8.932918729352824
+      },
+      {
+        "resource": "Audio/Dialogue/en/sun_943d74aae894bae0",
+        "text": "You no longer look to that door for someone.",
+        "active_rms_dbfs": -22.000000073873775,
+        "sample_peak_dbfs": -6.372431428124993,
+        "sha256": "332302fada37a69599b6280fa44eab3a7ac59f46973cb91085a0d8c1aceadc2f",
+        "true_peak_dbfs_4x": -6.307251779805114
+      },
+      {
+        "resource": "Audio/Dialogue/en/sun_6018e7c06e8a4bcd",
+        "text": "Yet you kept that page of sketches.",
+        "active_rms_dbfs": -21.999999956279815,
+        "sample_peak_dbfs": -6.35548722959721,
+        "sha256": "c43c7a055d666ec09d499e7eadd1efb0fb66495b29195efde606965db8e7fe98",
+        "true_peak_dbfs_4x": -6.33974503211708
+      },
+      {
+        "resource": "Audio/Dialogue/en/sun_238fd4475a2e74f1",
+        "text": "Staring at a death record will not change it.",
+        "active_rms_dbfs": -22.000000025898977,
+        "sample_peak_dbfs": -8.003472890683707,
+        "sha256": "9db6a2d48dc0c4400af715d40e6bb56763e5b7f4d67e7a4baedbb3c98f5912d4",
+        "true_peak_dbfs_4x": -7.973565316233689
+      },
+      {
+        "resource": "Audio/Dialogue/en/sun_f35d9b9d143f6cac",
+        "text": "This time, you know the writer will not return.",
+        "active_rms_dbfs": -21.999999946468108,
+        "sample_peak_dbfs": -7.827308871214789,
+        "sha256": "ddbc75c7ed94cf6b27947c19dd82bf5f6589a944282c17c45c15db9c5bc89f7f",
+        "true_peak_dbfs_4x": -7.745653104936533
+      },
+      {
+        "resource": "Audio/Dialogue/en/sun_a1618bfd30cf8e93",
+        "text": "You didn't close your eyes when the copper fell.",
+        "active_rms_dbfs": -22.00000036507124,
+        "sample_peak_dbfs": -6.657438177784902,
+        "sha256": "744dda428d1414431f27dbbbdbe30b167fb25230a67287e05d9940bbe56168a5",
+        "true_peak_dbfs_4x": -6.615427357226769
+      },
+      {
+        "resource": "Audio/Dialogue/en/sun_1e08ed260696ed3c",
+        "text": "Now you're looking at me again.",
+        "active_rms_dbfs": -21.99999959226744,
+        "sample_peak_dbfs": -12.171784475037523,
+        "sha256": "23bea7c2b2ea9476879aec3a8826792a28f58649d4cfe1a57f8f33664d290b12",
+        "true_peak_dbfs_4x": -12.166257100006455
+      },
+      {
+        "resource": "Audio/Dialogue/en/sun_a86759db78c51942",
+        "text": "The names remain on the paper. The light beyond the window is cut off.",
+        "active_rms_dbfs": -22.00000022073709,
+        "sample_peak_dbfs": -8.557518242364662,
+        "sha256": "4ea7428ce3d48e31b62ea55fa423401497d13118320ab956ba2730292afbca2a",
+        "true_peak_dbfs_4x": -8.497067461076751
+      },
+      {
+        "resource": "Audio/Dialogue/en/sun_0f231b2baf37b029",
+        "text": "How much room have you left for your own gaze?",
+        "active_rms_dbfs": -21.999999839476388,
+        "sample_peak_dbfs": -11.221200935208099,
+        "sha256": "355309c00e7267474980c7a1ce8a315f7f7407b6af6f00edd603fe313aef3a1f",
+        "true_peak_dbfs_4x": -11.21567356017703
+      },
+      {
+        "resource": "Audio/Dialogue/en/sun_fdcfa5a0c3ffc049",
+        "text": "That layer of cold clings closely.",
+        "active_rms_dbfs": -22.000000113914346,
+        "sample_peak_dbfs": -9.81155689063613,
+        "sha256": "14734bb3c8af60efd40d5b003453eca0a91d2cbb4ef9ca31811bc3813e357bf9",
+        "true_peak_dbfs_4x": -9.769180093891594
+      },
+      {
+        "resource": "Audio/Dialogue/en/sun_6dd26e3ccfaac6b4",
+        "text": "Did they say \"borrow\" too?",
+        "active_rms_dbfs": -22.000000324720826,
+        "sample_peak_dbfs": -10.05636621827621,
+        "sha256": "e91d5dc873f40d6dec2893fd954f46f8debe337701e92b02d85282ec8013a744",
+        "true_peak_dbfs_4x": -10.02699772375516
+      },
+      {
+        "resource": "Audio/Dialogue/en/sun_718c6af9dd23a193",
+        "text": "You've brought that cold again.",
+        "active_rms_dbfs": -22.000000234071166,
+        "sample_peak_dbfs": -8.414737846496914,
+        "sha256": "1aa2eb6f310976522ef5bf5b02de89f1647a15908ae7a32810258bb96a5ffb78",
+        "true_peak_dbfs_4x": -8.401875932508947
+      },
+      {
+        "resource": "Audio/Dialogue/en/sun_c4cb6f9c7a3d7da1",
+        "text": "Yet your eyes remain on me.",
+        "active_rms_dbfs": -22.000000212501178,
+        "sample_peak_dbfs": -8.327633853822812,
+        "sha256": "76bad2b95d068093e95c65cef2a808c0b2ed9e856ca84012644dff013e407a74",
+        "true_peak_dbfs_4x": -8.322106478791744
+      },
+      {
+        "resource": "Audio/Dialogue/en/sun_9a4b2423eb5b7d62",
+        "text": "You carry cold, and a dead man's paper.",
+        "active_rms_dbfs": -21.999999987263152,
+        "sample_peak_dbfs": -7.5131381909367985,
+        "sha256": "1f0cbcb556696454e681508ea6fca29bf4bd4fff8bf4901c298f92f2779a3d8b",
+        "true_peak_dbfs_4x": -7.50761081590573
+      },
+      {
+        "resource": "Audio/Dialogue/en/sun_bed3b1aa267a8a12",
+        "text": "Your gaze rested on the paper for a long time.",
+        "active_rms_dbfs": -21.999999978889868,
+        "sample_peak_dbfs": -7.117598442589113,
+        "sha256": "0d80e87c10a7ecfcc53033b35962b31ccd89d3eaf28b9457dffa8807b609ef29",
+        "true_peak_dbfs_4x": -7.112071067558043
+      },
+      {
+        "resource": "Audio/Dialogue/en/sun_d0ad8eb6b5017f36",
+        "text": "The window is shut. The cold remains on you.",
+        "active_rms_dbfs": -22.00000032875772,
+        "sample_peak_dbfs": -8.25173931433341,
+        "sha256": "6b70b476705ac611b6bb846ed0edc416ea4c9793949531458eb15c5ab7f5a97e",
+        "true_peak_dbfs_4x": -8.24621193930234
+      },
+      {
+        "resource": "Audio/Dialogue/en/sun_8339d0f8b36ea864",
+        "text": "Yet you are still willing to look this way.",
+        "active_rms_dbfs": -22.000000256373045,
+        "sample_peak_dbfs": -10.154093133316167,
+        "sha256": "886360543b833be2d1bdf34304b9c2a7952b86d1cd8c22cf8c783a693324b601",
+        "true_peak_dbfs_4x": -10.148565758285098
+      },
+      {
+        "resource": "Audio/Dialogue/en/sun_6c671fe590adb44b",
+        "text": "That smell of blood arrived before you.",
+        "active_rms_dbfs": -21.999999839013906,
+        "sample_peak_dbfs": -6.5591064561974495,
+        "sha256": "9221c7807ec3ce3ee5d6ed83f43c62e5e203a6dcdb6e4424b4a1748fb6b20ba6",
+        "true_peak_dbfs_4x": -6.522879806325119
+      },
+      {
+        "resource": "Audio/Dialogue/en/sun_a9fcec35daedb823",
+        "text": "You've already come before me.",
+        "active_rms_dbfs": -22.000000009624998,
+        "sample_peak_dbfs": -6.931994424874487,
+        "sha256": "aacf50667052305254ea4ba0f9982a549cd2423d2d41121d10b07f7ce1d3eaa3",
+        "true_peak_dbfs_4x": -6.9078268932607205
+      },
+      {
+        "resource": "Audio/Dialogue/en/sun_514312583ee6a172",
+        "text": "I've encountered that scent before.",
+        "active_rms_dbfs": -21.999999748119524,
+        "sample_peak_dbfs": -5.667805379891599,
+        "sha256": "e6fe3df2587b7eb2785c7f2a5f3152ad89c44144b1367f004d0e6b4a44ce24b1",
+        "true_peak_dbfs_4x": -5.581309473999566
+      },
+      {
+        "resource": "Audio/Dialogue/en/sun_a2a8e6b5ed7a004a",
+        "text": "Yet you've reached into the light again.",
+        "active_rms_dbfs": -22.000000075194123,
+        "sample_peak_dbfs": -8.066658811292818,
+        "sha256": "4b5589f80f5b44448e2bb556de0fd36e74889ab9223be4daf911e296d3b4d498",
+        "true_peak_dbfs_4x": -8.061131436261748
+      },
+      {
+        "resource": "Audio/Dialogue/en/sun_e2ba051efd278fa5",
+        "text": "The examination paper carries the blood scent from your hand.",
+        "active_rms_dbfs": -22.000000414944218,
+        "sample_peak_dbfs": -6.968172455581627,
+        "sha256": "f9e1024b758195994e2dbebdc762154cd7c82cd2c3f143ea3a032b48fc1eaf16",
+        "true_peak_dbfs_4x": -6.868336409404588
+      },
+      {
+        "resource": "Audio/Dialogue/en/sun_e0ea2d400b468d09",
+        "text": "You're still staring at those few lines.",
+        "active_rms_dbfs": -22.00000031590436,
+        "sample_peak_dbfs": -8.053563979032376,
+        "sha256": "b89bf31ae280decdd0b7a23ba36dbc65e23067eb2b25e4bd045a2c703a4d9c8f",
+        "true_peak_dbfs_4x": -7.904720359188162
+      },
+      {
+        "resource": "Audio/Dialogue/en/sun_e54ba8e89b5c90cc",
+        "text": "Copper blocked the window. It cannot block the scent on you.",
+        "active_rms_dbfs": -22.00000029648525,
+        "sample_peak_dbfs": -5.350413276902936,
+        "sha256": "dc0b1320269b3db784ced381d8df313c04e8f63f50a1f8438adf7059de7272ea",
+        "true_peak_dbfs_4x": -5.206913593933233
+      },
+      {
+        "resource": "Audio/Dialogue/en/sun_4565dfea16dd6d59",
+        "text": "Still you turn your face toward the light.",
+        "active_rms_dbfs": -22.000000043144947,
+        "sample_peak_dbfs": -8.069416479593603,
+        "sha256": "79e8f22b0d3e37012e7e289347c1f380fa18a78a5b5bacb2bdcbc0f19617b700",
+        "true_peak_dbfs_4x": -8.017703144274863
+      },
+      {
+        "resource": "Audio/Dialogue/en/sun_9bcc2bf90c99931e",
+        "text": "There's still a blood scent within that cold.",
+        "active_rms_dbfs": -22.000000021166176,
+        "sample_peak_dbfs": -8.790042752012528,
+        "sha256": "19ff9aad5dff269c3f2303fce82446c18d3dd06ca271aaa9039d3c21e5fe1195",
+        "true_peak_dbfs_4x": -8.78451537698146
+      },
+      {
+        "resource": "Audio/Dialogue/en/sun_9d91361c20c763d5",
+        "text": "You haven't left yourself a clean patch on that hand.",
+        "active_rms_dbfs": -21.999999761046535,
+        "sample_peak_dbfs": -4.738442230539769,
+        "sha256": "4726c32c75833f6e16be5df178971a21cb4e12187c4a413e875be5d423e59e33",
+        "true_peak_dbfs_4x": -4.6772346770877355
+      },
+      {
+        "resource": "Audio/Dialogue/en/sun_bb390783d48c2532",
+        "text": "Cold and blood. You've brought them both again.",
+        "active_rms_dbfs": -21.999999948238962,
+        "sample_peak_dbfs": -8.173227392071938,
+        "sha256": "a73c9a6a924e4caba0658db9196d9f0e72acd8921fca33a6af0f1fba23a3c052",
+        "true_peak_dbfs_4x": -8.146679350482009
+      },
+      {
+        "resource": "Audio/Dialogue/en/sun_15816e0be1cbc6b2",
+        "text": "You always look at your hands when you say that.",
+        "active_rms_dbfs": -21.999999881523657,
+        "sample_peak_dbfs": -8.321351167081886,
+        "sha256": "1943ed87e0309b4f78dea7682859f5f908995e90a83302a86869c8e548752d85",
+        "true_peak_dbfs_4x": -8.306206390804727
+      },
+      {
+        "resource": "Audio/Dialogue/en/sun_e5be3d6d7e78f629",
+        "text": "Both marks remain. Yet you stare only at the paper.",
+        "active_rms_dbfs": -21.99999956138662,
+        "sample_peak_dbfs": -4.940999272362308,
+        "sha256": "8f8d6148c604d868b27cebabb1aaef3c1ab033310809096b6bf5928b323593f8",
+        "true_peak_dbfs_4x": -4.804393181971951
+      },
+      {
+        "resource": "Audio/Dialogue/en/sun_6927cc06784374d7",
+        "text": "You've finally taken your eyes off the door.",
+        "active_rms_dbfs": -22.00000042596752,
+        "sample_peak_dbfs": -8.24335510437981,
+        "sha256": "46db254f01e79dcca40ebcc3e652e2e61727e4e9efb386b9168533e0e3d058c2",
+        "true_peak_dbfs_4x": -8.118954843560363
+      },
+      {
+        "resource": "Audio/Dialogue/en/sun_1ea5876515dc5855",
+        "text": "Cold and blood linger. That little window is tightly shut.",
+        "active_rms_dbfs": -22.000000021192765,
+        "sample_peak_dbfs": -6.447096164186673,
+        "sha256": "533d19a92c12627edbc349ad0ba49b38105f0b0f9531d940b5c2094dae68e8ac",
+        "true_peak_dbfs_4x": -6.408836499843593
+      },
+      {
+        "resource": "Audio/Dialogue/en/sun_f55b28ce959aa890",
+        "text": "You are still willing to borrow this light.",
+        "active_rms_dbfs": -21.9999999100865,
+        "sample_peak_dbfs": -9.633545762687344,
+        "sha256": "762ee5a826cf4a35de83ddc920968d14ecc0236d759a34dc8f5cb5fd27a108ae",
+        "true_peak_dbfs_4x": -9.272999990004516
+      }
+    ]
+  },
+  "mix_change": {
+    "speaker_boost_db": 3,
+    "normal_source_db_before": -3,
+    "normal_source_db_after": 0,
+    "impact_source_db_before": -9,
+    "impact_source_db_after": -6,
+    "master_or_voice_preferences_overridden": false
+  }
+}
