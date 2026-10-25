@@ -58,6 +58,7 @@ namespace Whisper.Presentation
         private float _oneShotAge, _dashAge;
         private int _oneShotFrame, _dashFrame;
         private string _locomotion = "idle";
+        private Vector2 _lockedFacing = Vector2.down;
 
         public bool ResourcesReady => _clips != null;
         public bool Available => ResourcesReady;
@@ -68,6 +69,35 @@ namespace Whisper.Presentation
         private string _cinematicAction;
         private Vector2 _cinematicFacing;
         private float _cinematicAge;
+        private Sprite _assemblySprite, _beforeAssemblySprite;
+        private bool _beforeAssemblyFlip;
+        private string _beforeAssemblyClip;
+        private int _beforeAssemblyFrame;
+
+        // C12 has its own authored poses; it must not replay the generic interact action.
+        public void SetAssemblySprite(Sprite sprite, int frame)
+        {
+            if (sprite == null) return;
+            if (_renderer == null) _renderer = GetComponent<SpriteRenderer>();
+            if (_renderer == null) return;
+            if (_assemblySprite == null)
+            {
+                _beforeAssemblySprite = _sampledSprite != null ? _sampledSprite : _renderer.sprite;
+                _beforeAssemblyFlip = _renderer.flipX;
+                _beforeAssemblyClip = CurrentClip; _beforeAssemblyFrame = CurrentFrame;
+            }
+            _assemblySprite = sprite; _sampledSprite = sprite; _sampledFlip = false;
+            CurrentClip = "c12_assembly"; CurrentFrame = frame; ApplyVideoSprite();
+        }
+
+        public void ClearAssemblySprite()
+        {
+            if (_assemblySprite == null) return;
+            _assemblySprite = null; _sampledSprite = _beforeAssemblySprite;
+            _sampledFlip = _beforeAssemblyFlip;
+            CurrentClip = _beforeAssemblyClip; CurrentFrame = _beforeAssemblyFrame;
+            ApplyVideoSprite(); _beforeAssemblySprite = null;
+        }
 
         public void SetCinematicPose(string action, Vector2 facing, float age)
         { _cinematicAction = action; _cinematicFacing = facing; _cinematicAge = age; }
@@ -102,7 +132,7 @@ namespace Whisper.Presentation
             if (_player != null) { _player.DashStarted += OnDash; _player.DashEnded += OnDashEnded; }
             if (_health != null) { _health.Damaged += OnDamaged; _health.Died += OnDeath; }
             _dead = _health != null && _health.IsDead;
-            if (_dead) BeginOneShot("death");
+            if (_dead) { LockDirection(_player != null ? _player.Facing : Vector2.down); BeginOneShot("death"); }
         }
 
         private void OnDisable()
@@ -154,9 +184,11 @@ namespace Whisper.Presentation
 
         private void LateUpdate()
         {
+            if (_assemblySprite != null) { ApplyVideoSprite(); return; }
             if (!ResourcesReady) return;
             if (!string.IsNullOrEmpty(_cinematicAction))
             {
+                if (TrySamplePack04(_cinematicAction, _cinematicFacing, _cinematicAge)) { ApplyVideoSprite(); return; }
                 GetDirection(_cinematicFacing, out var direction, out var flip);
                 SampleTimed(_cinematicAction, direction, flip, _cinematicAge, _cinematicAction != "interact");
                 ApplyVideoSprite();
@@ -181,6 +213,7 @@ namespace Whisper.Presentation
             if (_dashFrame != Time.frameCount) _dashAge += delta;
             if (_dead)
             {
+                if (TrySamplePack04("death", _lockedFacing, _oneShotAge)) return;
                 SampleTimed("death", _lockedDirection, _lockedFlip, _oneShotAge, false);
                 return;
             }
@@ -205,6 +238,8 @@ namespace Whisper.Presentation
                 else
                 {
                     var move = _attack.CurrentMove;
+                    var taskAction = _attack.IsProstheticSkill ? "rend" : _attack.IsWhirlFinisher ? "whirl" : null;
+                    if (taskAction != null && TrySamplePack04(taskAction, _lockedFacing, _attack.Elapsed, true)) return;
                     var frames = _clips[_attackAction + "_" + _lockedDirection];
                     var time = _attack.Elapsed;
                     var contact = Mathf.Min(6, frames.sprites.Length - 1);
@@ -215,6 +250,15 @@ namespace Whisper.Presentation
                     Sample(_attackAction + "_" + _lockedDirection, _lockedFlip, Mathf.FloorToInt(frame));
                 }
                 return;
+            }
+            if (!string.IsNullOrEmpty(_oneShot))
+            {
+                if (_oneShot == "interact" && ActionPack04Library.TryGet("interact", _lockedFacing, out var interaction))
+                {
+                    if (_oneShotAge < interaction.Duration && Speed < .2f)
+                    { TrySamplePack04("interact", _lockedFacing, _oneShotAge); return; }
+                    _oneShot = null;
+                }
             }
             if (!string.IsNullOrEmpty(_oneShot))
             {
@@ -285,7 +329,23 @@ namespace Whisper.Presentation
             _renderer.flipX = _sampledFlip;
         }
 
-        private void LockDirection(Vector2 facing) => GetDirection(facing, out _lockedDirection, out _lockedFlip);
+        private void LockDirection(Vector2 facing)
+        { _lockedFacing = facing.sqrMagnitude > .001f ? facing : Vector2.down; GetDirection(facing, out _lockedDirection, out _lockedFlip); }
+
+        private bool TrySamplePack04(string action, Vector2 facing, float age, bool attack = false, bool contact = false)
+        {
+            if (!ActionPack04Library.TryGet(action, facing, out var clip)) return false;
+            var frame = ActionPack04Sampling.TimedFrame(clip.Spec, age);
+            if (attack && _attack != null)
+            {
+                var move = _attack.CurrentMove;
+                frame = contact ? clip.Spec.contactFrame : ActionPack04Sampling.AttackFrame(clip.Spec, age, move.windup, move.active, move.recovery);
+            }
+            CurrentClip = "pack04/" + action + "_" + ActionPack04Library.Direction(facing.x, facing.y);
+            CurrentFrame = Mathf.Clamp(frame, 0, clip.Frames.Length - 1);
+            _sampledSprite = clip.Frames[CurrentFrame]; _sampledFlip = false;
+            return true;
+        }
         private static void GetDirection(Vector2 facing, out string direction, out bool flip)
         {
             direction = Mathf.Abs(facing.x) > Mathf.Abs(facing.y) ? "s" : facing.y > 0 ? "b" : "f";
@@ -296,6 +356,8 @@ namespace Whisper.Presentation
         {
             LockDirection(_attack.AttackDirection);
             _oneShot = null;
+            if (_attack.IsProstheticSkill && TrySamplePack04("rend", _lockedFacing, 0, true)) return;
+            if (_attack.IsWhirlFinisher && TrySamplePack04("whirl", _lockedFacing, 0, true)) return;
             _attackAction = _attack.IsSkill ? "charge_release" : _attack.ComboIndex == 0 ? "attack" : _attack.ComboIndex == 1 ? "attack2" : "attack3";
             if (ResourcesReady) Sample(_attackAction + "_" + _lockedDirection, _lockedFlip, 0);
         }
@@ -306,6 +368,8 @@ namespace Whisper.Presentation
         }
         private void OnStrike()
         {
+            if (_attack.IsProstheticSkill && TrySamplePack04("rend", _lockedFacing, 0, true, true)) return;
+            if (_attack.IsWhirlFinisher && TrySamplePack04("whirl", _lockedFacing, 0, true, true)) return;
             // The impact callback can start hit stop before LateUpdate. Show contact immediately, then hold it.
             if (ResourcesReady) Sample(_attackAction + "_" + _lockedDirection, _lockedFlip, 6);
         }
@@ -332,6 +396,7 @@ namespace Whisper.Presentation
         private void BeginOneShot(string action)
         {
             _oneShot = action; _oneShotAge = 0; _oneShotFrame = Time.frameCount;
+            if (TrySamplePack04(action, _lockedFacing, 0)) return;
             if (ResourcesReady) Sample(action + "_" + _lockedDirection, _lockedFlip, 0);
         }
 

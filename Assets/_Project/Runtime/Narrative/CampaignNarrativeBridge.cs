@@ -258,6 +258,7 @@ namespace Whisper.Narrative
             _campaign.PlayerInput.PointerBlocked |= Presenter.PointerOverUi || MenuOpen || Travelling;
             if (!InHome || Home == null) return;
             if (Travelling && Departure.ControlsCamera) return;
+            if (Facilities != null && Facilities.Assembly != null && Facilities.Assembly.ControlsCamera) return;
             var camera = _campaign.RoomCamera;
             var bounds = Home.WorldBounds;
             camera.rect = new Rect(0, 0, 1, 1);

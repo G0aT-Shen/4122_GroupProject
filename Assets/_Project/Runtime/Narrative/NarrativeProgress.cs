@@ -34,6 +34,7 @@ namespace Whisper.Narrative
         public string lastRunId = "";
         public string lastRunEndReason = "";
         public int lastRunSettledPages;
+        public bool assemblySeen;
     }
 
     // Immutable published snapshot: a failed disk transaction cannot partially spend resources.
@@ -74,6 +75,7 @@ namespace Whisper.Narrative
         public string LastRunId => _data.lastRunId;
         public string LastRunEndReason => _data.lastRunEndReason;
         public int LastRunSettledPages => _data.lastRunSettledPages;
+        public bool AssemblySeen => _data.assemblySeen;
 
         public NarrativeProgress() : this(new NarrativeProgressData()) { }
 
@@ -116,7 +118,7 @@ namespace Whisper.Narrative
             activeRunId = data.activeRunId ?? "", activeRunEarnedPages = data.activeRunEarnedPages,
             activeRunBossDefeated = data.activeRunBossDefeated,
             lastRunId = data.lastRunId ?? "", lastRunEndReason = data.lastRunEndReason ?? "",
-            lastRunSettledPages = data.lastRunSettledPages
+            lastRunSettledPages = data.lastRunSettledPages, assemblySeen = data.assemblySeen
         };
 
         private static List<string> CopyIds(List<string> source)
@@ -260,6 +262,14 @@ namespace Whisper.Narrative
         }
 
         public bool MarkRead(string id) => Commit(data => data.archives.Contains(id) && Add(data.readArchives, id));
+
+        // The full doctor assembly staging is shown once per profile; repeats use the short cut.
+        public bool MarkAssemblySeen() => Commit(data =>
+        {
+            if (data.assemblySeen) return false;
+            data.assemblySeen = true;
+            return true;
+        });
 
         public bool TryPurchaseSanUpgrade() => Commit(data =>
         {

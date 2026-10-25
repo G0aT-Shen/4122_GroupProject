@@ -44,6 +44,7 @@ namespace Whisper.Presentation
         public Vector3 ArrivalPoint { get; private set; }
         public Transform Boat { get; private set; }
         public Transform Ferryman { get; private set; }
+        public Transform Doctor { get; private set; }
         public Transform OarPivot { get; private set; }
         public Vector3 BoardingPoint => ToWorld(_layout.boat.boardingPx);
         public Vector3 SeatPoint => ToWorld(_layout.boat.seatPx);
@@ -105,6 +106,7 @@ namespace Whisper.Presentation
             {
                 var renderer=Sprite("NPC · "+npc.id,npc.resource,transform,ToWorld(npc.footPx));
                 renderer.transform.localScale=Vector3.one*npc.scale; renderer.gameObject.AddComponent<YSortRenderer>();
+                if(npc.id.Contains("doctor")) Doctor=renderer.transform;
                 if(npc.id.Contains("ferryman"))
                 {
                     Ferryman=renderer.transform; _ferrymanRest=Ferryman.position;

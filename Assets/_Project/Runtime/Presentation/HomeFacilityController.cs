@@ -16,6 +16,8 @@ namespace Whisper.Presentation
         private NarrativeProgressService Progress => _bridge.Progress;
         private NarrativeCatalog _catalog;
         private HomeCanvasPanel _view;
+        private HomeAssemblySequence _assembly;
+        public HomeAssemblySequence Assembly => _assembly;
         private string _page = "home", _message = "", _readArchive;
         private bool _dirty, _busy, _stickHeld;
         private int _lastCommandFrame = -1, _openedFrame;
@@ -37,6 +39,8 @@ namespace Whisper.Presentation
             controller._catalog = NarrativeCatalog.LoadDefault();
             controller._view = root.AddComponent<HomeCanvasPanel>();
             controller._view.Initialize(controller.Close);
+            controller._assembly = root.AddComponent<HomeAssemblySequence>();
+            controller._assembly.Initialize(bridge);
             bridge.Progress.Changed += controller.ProgressChanged;
             return controller;
         }
@@ -71,6 +75,7 @@ namespace Whisper.Presentation
         public void Close()
         {
             if (!MenuOpen) return;
+            _assembly?.Cancel();
             _view.Close();
             if (_bridge != null && _bridge.Campaign != null) _bridge.Campaign.ConsumePresentationInput();
             MenuChanged?.Invoke();
@@ -81,6 +86,12 @@ namespace Whisper.Presentation
         {
             if (!MenuOpen) return false;
             var pad = Gamepad.current;
+            if (_assembly?.Busy == true)
+            {
+                if ((keyboard?.escapeKey.wasPressedThisFrame ?? false) || (keyboard?.enterKey.wasPressedThisFrame ?? false) ||
+                    (pad?.buttonEast.wasPressedThisFrame ?? false) || (pad?.buttonSouth.wasPressedThisFrame ?? false)) _assembly.Skip();
+                _bridge.Campaign.ConsumePresentationInput(); return true;
+            }
             var held = (keyboard != null && (keyboard.enterKey.isPressed || keyboard.eKey.isPressed || keyboard.numpadEnterKey.isPressed)) ||
                 (pad?.buttonSouth.isPressed ?? false);
             if (!held && Time.frameCount > _openedFrame) _confirmReleased = true;
@@ -116,7 +127,7 @@ namespace Whisper.Presentation
 
         private bool Command()
         {
-            if (!MenuOpen || !_bridge.InHome || _busy || Time.frameCount == _lastCommandFrame ||
+            if (!MenuOpen || !_bridge.InHome || _busy || _assembly?.Busy == true || Time.frameCount == _lastCommandFrame ||
                 Time.frameCount <= _openedFrame || Time.unscaledTime < _nextCommandTime) return false;
             _lastCommandFrame = Time.frameCount;
             _nextCommandTime = Time.unscaledTime + .18f;
@@ -124,11 +135,17 @@ namespace Whisper.Presentation
             return true;
         }
 
-        private void Mutate(Func<bool> mutation, string success)
+        private void Mutate(Func<bool> mutation, string success, bool assembly = false)
         {
             if (!Command()) return;
             _busy = true;
-            try { _message = mutation() ? success : SaveFailure(); }
+            try
+            {
+                bool committed = mutation();
+                _message = committed ? success : SaveFailure();
+                if (committed && assembly)
+                    _assembly.Play(() => { _message = "义肢校准完成。"; _dirty = true; });
+            }
             finally { _busy = false; }
             Render(true);
         }
@@ -225,7 +242,7 @@ namespace Whisper.Presentation
                         () => Mutate(() => Progress.TryUpgradeProsthetic(captured, level), "研究已保存。装配后的效果用于下一次出发。"),
                         unlocked && level < 3 && Progress.State.DeepResidue >= cost),
                     new HomeFacilityAction(equipped ? "卸下" : "装配",
-                        () => Mutate(() => Progress.TrySetProstheticEquipped(captured, !equipped), equipped ? "已卸下，下一次出发的理智上限已恢复。" : "已装配，下一次出发的理智上限已更新。"), level > 0));
+                        () => Mutate(() => Progress.TrySetProstheticEquipped(captured, !equipped), equipped ? "已卸下，下一次出发的理智上限已恢复。" : "已装配，下一次出发的理智上限已更新。", captured == ProstheticSlot.Arm && !equipped), level > 0));
             }
             _view.Section("材料来源", "真实击败精英获得 3 份深潜残渣，击败主教获得 5 份；归家时入柜。重复查看、重开或调试清场不会产生材料。");
         }

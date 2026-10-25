@@ -1,0 +1,30 @@
+{
+  "author": "Shen Hanyang",
+  "date": "2026-10-25",
+  "method": "Offline layered composition, not a Unity capture; imagegen hero key poses + existing doctor sequence + original Home layout/layers.",
+  "hero": "8 dedicated registered key poses with exact closed idle, no generic interact fallback",
+  "durationSeconds": 3.4,
+  "repeatDurationSeconds": 1.2,
+  "fps": 30,
+  "size": [
+    1280,
+    720
+  ],
+  "noAudio": true,
+  "noBakedUI": true,
+  "watermark": false,
+  "approved": false,
+  "unityAccepted": false,
+  "sourceVideoEdited": false,
+  "originalWatermarkedSampleRetained": true,
+  "videos": {
+    "C12-full-clean.mp4": {
+      "sha256": "baa6afa40a721761f11d0319f53381a9dd4375ad83a5cef3995f791cd41e35ec",
+      "bytes": 2407553
+    },
+    "C12-repeat-clean.mp4": {
+      "sha256": "b5c7250118ccb4c8cc5342d94d7a9dec5fecb7ef132ea1e8812e9eaf42527dcc",
+      "bytes": 1406232
+    }
+  }
+}

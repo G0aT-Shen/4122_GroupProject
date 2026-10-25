@@ -44,6 +44,7 @@ namespace Whisper.Tests.PlayMode
             _hud = _campaign.GetComponentInChildren<CampaignHudController>();
             Assert.That(_hud, Is.Not.Null);
             Assert.That(_hud.Ready, Is.True);
+            yield return new WaitForSecondsRealtime(DivineBlessingCanvasView.EntranceDuration + .05f);
         }
         [UnityTearDown] public IEnumerator Cleanup()
         {
@@ -78,7 +79,8 @@ namespace Whisper.Tests.PlayMode
             Assert.That(_campaign.TryChooseBlessing(0), Is.False);
             Assert.That(_campaign.Blessings.Owned.Single().Id, Is.EqualTo(offer.Candidates[1].Id));
             Assert.That(_campaign.PlayerSan.Current, Is.EqualTo(Mathf.Max(0, before - offer.Candidates[1].SelectionSanCost)));
-            yield return null;
+            Assert.That(Time.timeScale, Is.Zero, "Success feedback must retain the presentation pause.");
+            yield return new WaitForSecondsRealtime(DivineBlessingCanvasView.AcceptanceDuration + .05f);
             Assert.That(view.IsVisible, Is.False);
             Assert.That(Time.timeScale, Is.EqualTo(1));
             LogAssert.NoUnexpectedReceived();
@@ -117,7 +119,7 @@ namespace Whisper.Tests.PlayMode
             var oldService = _campaign.Blessings;
             var before = _campaign.PlayerSan.Current;
             _hud.BlessingView.CancelButton.onClick.Invoke();
-            yield return null;
+            yield return new WaitForSecondsRealtime(.18f);
             Assert.That(_campaign.Blessings.Owned, Is.Empty);
             Assert.That(_campaign.PlayerSan.Current, Is.EqualTo(before));
             _campaign.OpenBlessingReward();
@@ -190,6 +192,7 @@ namespace Whisper.Tests.PlayMode
             yield return null;
             yield return null;
             Assert.That(_campaign.BlessingChoiceOpen, Is.False);
+            yield return new WaitForSecondsRealtime(.18f);
             Assert.That(_campaign.PresentationMenuOpen, Is.False);
             InputSystem.QueueStateEvent(_keyboard, new KeyboardState());
             yield return null;
@@ -256,6 +259,60 @@ namespace Whisper.Tests.PlayMode
             Assert.That(_campaign.BlessingChoiceOpen, Is.False);
             Assert.That(_hud.BlessingView.IsVisible, Is.False);
             Assert.That(Time.timeScale, Is.EqualTo(1));
+            LogAssert.NoUnexpectedReceived();
+        }
+        [UnityTest] public IEnumerator EntranceIgnoresEarlyAcceptanceAndRestartCancelsSuccessFeedback()
+        {
+            _campaign.StartSeededRun(44);
+            yield return null;
+            var view = _hud.BlessingView;
+            var before = _campaign.PlayerSan.Current;
+            _hud.AcceptBlessing();
+            Assert.That(_campaign.Blessings.Owned, Is.Empty);
+            Assert.That(_campaign.PlayerSan.Current, Is.EqualTo(before));
+            yield return new WaitForSecondsRealtime(DivineBlessingCanvasView.EntranceDuration + .05f);
+            _hud.AcceptBlessing();
+            Assert.That(view.FeedbackPlaying, Is.True);
+            _campaign.StartSeededRun(45);
+            yield return new WaitForSecondsRealtime(DivineBlessingCanvasView.AcceptanceDuration + .05f);
+            Assert.That(_campaign.Blessings.Owned, Is.Empty);
+            Assert.That(_campaign.BlessingChoiceOpen, Is.True);
+            Assert.That(view.IsVisible, Is.True);
+            Assert.That(view.FeedbackPlaying, Is.False);
+            Assert.That(Time.timeScale, Is.Zero);
+            LogAssert.NoUnexpectedReceived();
+        }
+        [UnityTest] public IEnumerator NavigationWaitsForFeedbackAndRejectsRepeatedConfirmation()
+        {
+            var offer = _campaign.Blessings.PendingOffer;
+            Assert.That(_campaign.Blessings.TryConfirm(offer.RewardId, offer.Candidates[0].Id), Is.True);
+            Assert.That(_campaign.TryOpenRoomChoice(), Is.True);
+            yield return new WaitForSecondsRealtime(.25f);
+            var origin = _campaign.CurrentNodeId;
+            var destination = _campaign.RoomChoices[0];
+            Assert.That(_campaign.TryGetNavigationExit(out var exit), Is.True);
+            Assert.That(float.IsNaN(exit.x) || float.IsNaN(exit.y), Is.False);
+            _hud.ConfirmRoomNavigation(0); _hud.ConfirmRoomNavigation(0);
+            Assert.That(_campaign.CurrentNodeId, Is.EqualTo(origin));
+            Assert.That(Time.timeScale, Is.Zero);
+            yield return new WaitForSecondsRealtime(.28f);
+            Assert.That(_campaign.CurrentNodeId, Is.EqualTo(destination));
+            Assert.That(_campaign.RoomChoiceOpen, Is.False);
+            LogAssert.NoUnexpectedReceived();
+        }
+        [UnityTest] public IEnumerator NavigationCompletionCannotTravelAfterRestart()
+        {
+            var offer = _campaign.Blessings.PendingOffer;
+            Assert.That(_campaign.Blessings.TryConfirm(offer.RewardId, offer.Candidates[0].Id), Is.True);
+            Assert.That(_campaign.TryOpenRoomChoice(), Is.True);
+            yield return new WaitForSecondsRealtime(.25f);
+            _hud.ConfirmRoomNavigation(0);
+            _campaign.StartSeededRun(46);
+            var entrance = _campaign.CurrentNodeId;
+            yield return new WaitForSecondsRealtime(.3f);
+            Assert.That(_campaign.CurrentNodeId, Is.EqualTo(entrance));
+            Assert.That(_campaign.BlessingChoiceOpen, Is.True);
+            Assert.That(_campaign.RoomChoiceOpen, Is.False);
             LogAssert.NoUnexpectedReceived();
         }
     }

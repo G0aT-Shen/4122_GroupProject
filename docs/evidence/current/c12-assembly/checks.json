@@ -1,0 +1,1338 @@
+{
+  "ok": true,
+  "author": "Shen Hanyang",
+  "date": "2026-10-25",
+  "checks": [
+    "hero: 8 RGBA binary-alpha, PPU48 Point Clamp uncompressed FullRect, correct pivot, no clipped boundary, source hashes match",
+    "doctor: 121 RGBA binary-alpha, PPU48 Point Clamp uncompressed FullRect, correct pivot, no clipped boundary, source hashes match"
+  ],
+  "heroIdleClosure": "frame7 hash equals frame0",
+  "videos": {
+    "C12-full-clean.mp4": {
+      "frames": 102,
+      "duration": 3.4,
+      "size": [
+        1280,
+        720
+      ],
+      "fps": 30.0,
+      "audioStreams": 0,
+      "sha256": "baa6afa40a721761f11d0319f53381a9dd4375ad83a5cef3995f791cd41e35ec"
+    },
+    "C12-repeat-clean.mp4": {
+      "frames": 36,
+      "duration": 1.2,
+      "size": [
+        1280,
+        720
+      ],
+      "fps": 30.0,
+      "audioStreams": 0,
+      "sha256": "b5c7250118ccb4c8cc5342d94d7a9dec5fecb7ef132ea1e8812e9eaf42527dcc"
+    }
+  },
+  "assets": [
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/hero/hero_0000.png",
+      "sha256": "ea500db008e93b63afc59af628956fdeb4f3b677fafc403217b3e3fbcd7e1c9e",
+      "bbox": [
+        89,
+        5,
+        174,
+        132
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/hero/hero_0001.png",
+      "sha256": "46e0905d7bdca44f1595fec0101ceb92b5f46e876cb297b331da246841c43dcf",
+      "bbox": [
+        88,
+        5,
+        202,
+        132
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/hero/hero_0002.png",
+      "sha256": "337282c3da3aa6495942512a7c43255df0e1c5185ba6b24902040055831fd207",
+      "bbox": [
+        88,
+        5,
+        202,
+        132
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/hero/hero_0003.png",
+      "sha256": "2b5edc6450a66da37ef4df67e5ed9071c09eb581e9e501a95324e2a8a975196d",
+      "bbox": [
+        88,
+        5,
+        200,
+        132
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/hero/hero_0004.png",
+      "sha256": "dc356a42cc2ec6e5438eaddf451bd004fb9f436090bb5cad21edff63940dbcac",
+      "bbox": [
+        88,
+        4,
+        175,
+        132
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/hero/hero_0005.png",
+      "sha256": "dabb463617c5b636205886d33b89cf07fc2165d882a1579310500380bf1ae9f2",
+      "bbox": [
+        88,
+        4,
+        179,
+        132
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/hero/hero_0006.png",
+      "sha256": "497e4655fd217dd29d8803c3b18c1123515b8894bdbb479a0b5e4ceed03a112f",
+      "bbox": [
+        88,
+        4,
+        177,
+        132
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/hero/hero_0007.png",
+      "sha256": "ea500db008e93b63afc59af628956fdeb4f3b677fafc403217b3e3fbcd7e1c9e",
+      "bbox": [
+        89,
+        5,
+        174,
+        132
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0000.png",
+      "sha256": "00a4073c28693ebc0eccde618443270b374c771f6eb31b59dc0f51e5ad2cd26a",
+      "bbox": [
+        49,
+        18,
+        111,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0001.png",
+      "sha256": "26fed98adcfca34b10a41c45d74fb30dca711fcd3b77a67bd445561139def655",
+      "bbox": [
+        49,
+        18,
+        111,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0002.png",
+      "sha256": "fbc37ca843d08b21f790ba8566c970fc36fc3565a1299b11327b8fd8207b5cb8",
+      "bbox": [
+        49,
+        18,
+        111,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0003.png",
+      "sha256": "24a2b0a22f01043015ef9d615a73eefa88c121114554b1ed590109330b22db15",
+      "bbox": [
+        49,
+        18,
+        111,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0004.png",
+      "sha256": "92e0892e663dc1951b86819f0415a8e5f18f0ca4020b94297f4069527f4a641a",
+      "bbox": [
+        49,
+        18,
+        111,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0005.png",
+      "sha256": "1f1f05b815d1651067c94776fde475bb1b8e385060f99c4b34a828e295851645",
+      "bbox": [
+        49,
+        18,
+        111,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0006.png",
+      "sha256": "4740c7fed5d2acfd8f94680eca7dcbc66a4e9fd1e317a9282c87497f32d126bd",
+      "bbox": [
+        49,
+        18,
+        111,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0007.png",
+      "sha256": "a3e99a7a26ad972d7a9791dfa790752fd8694166f504c23516edb76a26b931b5",
+      "bbox": [
+        49,
+        18,
+        111,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0008.png",
+      "sha256": "fc0d80e7d6dc12cba9ff9a95a84ebe948ead8390a361bfc0c32e2c5698fc6dd3",
+      "bbox": [
+        49,
+        18,
+        111,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0009.png",
+      "sha256": "8e074f503856d7f6be9b3ec2b7ac518e7a88e01270a82ebe7a4a57f75f608ffb",
+      "bbox": [
+        49,
+        18,
+        111,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0010.png",
+      "sha256": "001a76176ae638378f52cec0b0b35d9fa2d874364eadff8246f39b58be1dd743",
+      "bbox": [
+        49,
+        18,
+        111,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0011.png",
+      "sha256": "f0e2ac9eb7dd8a4671859eda163636829c757e095a8e40b5801b1823ddc37bef",
+      "bbox": [
+        49,
+        18,
+        111,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0012.png",
+      "sha256": "33a03376dfb4c98ccedb1d751934c5cc44bd094ad6e570d232f18b1af9898d1f",
+      "bbox": [
+        49,
+        18,
+        111,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0013.png",
+      "sha256": "38669dfe5f01878e79e432a682f13520e08cf06f557d3a6518ccfb3ba43adf66",
+      "bbox": [
+        49,
+        18,
+        111,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0014.png",
+      "sha256": "e864327a0fa19f66d3113e801c327fe39cc04dc40dccc2bc2ec112a0069bbf93",
+      "bbox": [
+        49,
+        18,
+        111,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0015.png",
+      "sha256": "ed81ae19b22ce9e56a16bad040fca8d0f9aac4362a1c4cf0e13d2945e214861d",
+      "bbox": [
+        49,
+        18,
+        111,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0016.png",
+      "sha256": "d65b649ce22db39c957b735f8a4910505d243d36d20370d473beafed64c1e867",
+      "bbox": [
+        49,
+        18,
+        111,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0017.png",
+      "sha256": "78ab0308e64a3a5e51d1b92f9ad9c31ef2e9f97cf0948527c1a2e05c0de33314",
+      "bbox": [
+        49,
+        18,
+        111,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0018.png",
+      "sha256": "80f5b2f6b57294b6ff57061e317d2634a70af7dcd12427fc3fff80ae5592eb72",
+      "bbox": [
+        49,
+        18,
+        111,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0019.png",
+      "sha256": "26e77db1f76e3ae5ad5549553aebe2dc5035d4d922ae57657c4bb43b99165409",
+      "bbox": [
+        49,
+        18,
+        111,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0020.png",
+      "sha256": "9ff8764d2a07d1e87103df19ff91b3fd1ca5fe07cafad4e65248ccd7893ea550",
+      "bbox": [
+        49,
+        18,
+        111,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0021.png",
+      "sha256": "237e3e26d2557c7b205b5779470da91e215b9dcd5a26404c344758326f1cab2a",
+      "bbox": [
+        49,
+        18,
+        111,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0022.png",
+      "sha256": "fe493efb178754a86b56ca163d63ca2c45beace6e901e3fbc93fd67dc914f935",
+      "bbox": [
+        49,
+        18,
+        111,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0023.png",
+      "sha256": "d377f8a00a6ffb7bdbfb1e728ce30ba41343d0496d6922199d3e4fe0982efed7",
+      "bbox": [
+        49,
+        18,
+        111,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0024.png",
+      "sha256": "89dc7145f38f539b24883c33a1655a89ead39e067f76217aad6c0885b5298f4f",
+      "bbox": [
+        49,
+        18,
+        111,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0025.png",
+      "sha256": "8b2d5d2f98a95d345eb91f9856d3117d73f8ed84da7b4b118c7b5c02dc2bed38",
+      "bbox": [
+        48,
+        18,
+        111,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0026.png",
+      "sha256": "6965f71c8a17c37ff8b4d617627635d6316ba98dc7523df7a2539cb2c03bd6bb",
+      "bbox": [
+        48,
+        19,
+        110,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0027.png",
+      "sha256": "d99f84d8c74c5d5e46c93dd2390af802f8d6c48074b15905bcb8505475b98776",
+      "bbox": [
+        47,
+        19,
+        110,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0028.png",
+      "sha256": "843675630d51f5769d2cc3d93a601c81fe5f63b65fc87b43e8283cb1c16302c1",
+      "bbox": [
+        47,
+        20,
+        110,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0029.png",
+      "sha256": "a429b2bd7d9bb5643d61eda946bb32d29ea25d415161d05edc87a4dcbb2d02da",
+      "bbox": [
+        47,
+        20,
+        111,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0030.png",
+      "sha256": "74188449c0f4aca9d0a6f9ece316456239a15550d1bd78bf1bcb1a0c12985f62",
+      "bbox": [
+        46,
+        20,
+        111,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0031.png",
+      "sha256": "76154817955e6db9b3827962a9b1b9b6b90d356bfc74511a60f173b0f0f0ef88",
+      "bbox": [
+        45,
+        21,
+        111,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0032.png",
+      "sha256": "fd592b62d53b79643f90287ea391889ee682fe75e4c07207b8fb3218d4249d1c",
+      "bbox": [
+        45,
+        21,
+        112,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0033.png",
+      "sha256": "04b0284ebedc04bfc8d1028ed0e26d376a70a7b29a492d26c0959506c16d7642",
+      "bbox": [
+        44,
+        22,
+        112,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0034.png",
+      "sha256": "2280641fcfaa46358a88ef1cc35f8699c4583c4560884734835abbc996d09038",
+      "bbox": [
+        43,
+        22,
+        112,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0035.png",
+      "sha256": "310e75f75e08b6258b04668bfb0d971d50971805d3243f4dfa11a83002875f4b",
+      "bbox": [
+        43,
+        22,
+        112,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0036.png",
+      "sha256": "b47279a01498531ce43e8ea65670d7dc865d96c3b7087b5cc633f489b11094df",
+      "bbox": [
+        43,
+        23,
+        113,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0037.png",
+      "sha256": "6cd5f2c6b45212b833f08e67a7adbf1b794ac95e81905604dad91e22828cff43",
+      "bbox": [
+        42,
+        23,
+        113,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0038.png",
+      "sha256": "c54920b7c765cd5da02059335a19730f2b2de2e6fc0a0380d8f34452f1d77edb",
+      "bbox": [
+        41,
+        24,
+        114,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0039.png",
+      "sha256": "471b731bcb58924a595349a4a447ce9d2426d7ec5e9a8c79da5bbc031bddb876",
+      "bbox": [
+        41,
+        24,
+        114,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0040.png",
+      "sha256": "bc5b49f71d8df94e125c022530236cf4c1a0cd130b44532af30d56bca2c2a508",
+      "bbox": [
+        40,
+        25,
+        114,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0041.png",
+      "sha256": "dfdb61cea778371a1635168ef1586a8eff46ccb9890d583f1d96d0f6efbbd131",
+      "bbox": [
+        40,
+        25,
+        114,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0042.png",
+      "sha256": "633a5600d0682957e0590e01eebfe49eb113bb4cebf89c49f7fce7bd8f0c00ed",
+      "bbox": [
+        40,
+        25,
+        115,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0043.png",
+      "sha256": "a7610127f395a05a0a10c0ef69fd213f6acec42cb29f4536af9f211da22bd589",
+      "bbox": [
+        40,
+        25,
+        115,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0044.png",
+      "sha256": "f9b8cdbb4fbf54a49a9c7a52cefa03f3a4e9d5a09b6d2c26070c4d59fb8b1c75",
+      "bbox": [
+        40,
+        25,
+        115,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0045.png",
+      "sha256": "923d916e30b877083bc0bf47d4035e9d70ff07bd21b35110d26bbde74e96671f",
+      "bbox": [
+        40,
+        25,
+        115,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0046.png",
+      "sha256": "5622cf099e943b976874d7f3c901ceaa85a8f9e3cadd115e66a2d925ed665067",
+      "bbox": [
+        40,
+        25,
+        115,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0047.png",
+      "sha256": "d7c973c83d38dc2562b018751002f26c13bc6ebd37df2e31d5a9f9a46aa6b4a4",
+      "bbox": [
+        40,
+        25,
+        115,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0048.png",
+      "sha256": "c2592c098e5b27690be21d7b2cd3d65c18f7b53e80752f874f8e9c74e5cff0b7",
+      "bbox": [
+        40,
+        25,
+        115,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0049.png",
+      "sha256": "28870208970b1b5a1a3aa1347a9b119a12b4cb374b3e7d149cb6ad9ee5448ee1",
+      "bbox": [
+        40,
+        25,
+        115,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0050.png",
+      "sha256": "6dd237ae6e2165b49bcfdb1bd13976cd7f18eec750c20ae412b57a29762ede77",
+      "bbox": [
+        40,
+        25,
+        115,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0051.png",
+      "sha256": "8d3ee09d0cf9200ab0316db35321d9b70403bd9ba1ee28fe4087e3fd43f35b7e",
+      "bbox": [
+        40,
+        25,
+        115,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0052.png",
+      "sha256": "b86716094cf5e1c5a9b0ecc54c364c7feec64adcde10e6a460774e5510239f35",
+      "bbox": [
+        40,
+        25,
+        115,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0053.png",
+      "sha256": "5a7904c42358abcb073dc6f7ccaf6bb185df30ccbc9c98bd001838a13e0fbfe7",
+      "bbox": [
+        40,
+        25,
+        115,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0054.png",
+      "sha256": "6bcef2bff7b69f972b9a2b332c835e764682ed59c681494ead03bd1aa7b3d1d7",
+      "bbox": [
+        40,
+        25,
+        115,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0055.png",
+      "sha256": "bb9d860a80c63f8a2b4ede6c6e06af3124f3feeda7e2208da2b05d7fc917fe0d",
+      "bbox": [
+        40,
+        25,
+        115,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0056.png",
+      "sha256": "74ce63e5ac5d06bc5de955bb25960dea8a8e7d5f1040ea0d9a9b820117f927ef",
+      "bbox": [
+        40,
+        25,
+        115,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0057.png",
+      "sha256": "6bf16776bb7cc8dbba73b5ba6404273235f471e26a2a7ff1e8063aa8288a2021",
+      "bbox": [
+        40,
+        25,
+        115,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0058.png",
+      "sha256": "93de1b2dcf68a3a38871682dd1d51c40b907c7b98280abaf8d2118fdb26ba274",
+      "bbox": [
+        40,
+        25,
+        115,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0059.png",
+      "sha256": "4f170696241dd90a50a7064e72ac604c568e20e8a68be0a64f5a5bc6d20c6d49",
+      "bbox": [
+        40,
+        25,
+        115,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0060.png",
+      "sha256": "44c6f71008a6b290c26bdf3576b6ecbb318c17a9703e8b424bcfe3485a0a39a3",
+      "bbox": [
+        40,
+        25,
+        115,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0061.png",
+      "sha256": "d37cedac1c35189e801b19bbda104e0d2e50a2c6c1783fa9aa34a0160d636df7",
+      "bbox": [
+        40,
+        25,
+        115,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0062.png",
+      "sha256": "34c838e2a263cc03bd52cbc2dda2ba8d5c790c855df86ccfed129093ae432f7b",
+      "bbox": [
+        40,
+        25,
+        115,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0063.png",
+      "sha256": "328c555b6f57195ece062b07dc7c6725ffbef7f0a9b7983d98592a9f4f1e4ed5",
+      "bbox": [
+        40,
+        25,
+        115,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0064.png",
+      "sha256": "95022c4cc08b59f72197fd0848e90591a6e2532730fc7e008d6086552167e392",
+      "bbox": [
+        40,
+        25,
+        115,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0065.png",
+      "sha256": "53be4d9164b712fafd4a1363c156de244ed0477a9ad7aecf58a21e574c34eacf",
+      "bbox": [
+        40,
+        25,
+        115,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0066.png",
+      "sha256": "c8f5abad17370f0b79ef0d52988c5b83f17f17bd87ab366445a820c2e5bd65d3",
+      "bbox": [
+        40,
+        25,
+        115,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0067.png",
+      "sha256": "f8acedeb60dc69f7c6ec9798e14d8105b94714ebb244db8eb31039efc5ffaf85",
+      "bbox": [
+        40,
+        25,
+        115,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0068.png",
+      "sha256": "b97a8d4977eaca60e825b3e84588703c1513b66010f827220655e8a4ee084f25",
+      "bbox": [
+        40,
+        25,
+        115,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0069.png",
+      "sha256": "f8f82eb22dafbba9830c28207a753b99ac3962ff48581035ee42d42fd052e101",
+      "bbox": [
+        40,
+        25,
+        115,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0070.png",
+      "sha256": "a95a8532a4942af89fcfa0ca1758c11169c4a9c02de34a6c91c3f37a3237813a",
+      "bbox": [
+        40,
+        25,
+        115,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0071.png",
+      "sha256": "9fbe9a012a529be106ffbbd54b1d5fb37886563699cf76fae659d456a46fdcb6",
+      "bbox": [
+        40,
+        25,
+        115,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0072.png",
+      "sha256": "e20599a4b39a889ce7866eb6652da7b581a04184af01a1ff2ea2aa192f073c1e",
+      "bbox": [
+        40,
+        25,
+        115,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0073.png",
+      "sha256": "3402c0ca8ab680ffcbe96834137694f67140e2215b325211e3521bafaf66930f",
+      "bbox": [
+        40,
+        25,
+        115,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0074.png",
+      "sha256": "326e1f607b05bef2e2b376094206a314f0de348da8b16b7eab4627b5d08a9a6c",
+      "bbox": [
+        40,
+        25,
+        115,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0075.png",
+      "sha256": "9fdcac83cebba4cf5518bb08c06125a88475ca610e45f04f57259c5802e5d1a6",
+      "bbox": [
+        40,
+        25,
+        115,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0076.png",
+      "sha256": "7a8faa14814d7f83b8049f98572fd07ac5307882a7f313ce0f85bac869f07c7a",
+      "bbox": [
+        40,
+        25,
+        115,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0077.png",
+      "sha256": "3ca4afb8c9893e4eddc9485f38757ea506cc23a25325616b325967cd0dc8844e",
+      "bbox": [
+        40,
+        25,
+        115,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0078.png",
+      "sha256": "0c118e2b9845c2d9234da20b1e5794c1a048718a3c1246e521f5a5a0a8dd5497",
+      "bbox": [
+        40,
+        25,
+        115,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0079.png",
+      "sha256": "0683f524a82ce1c49ba26068f6bdcf54b6bfc2dc423ce32634211291d3b2d6e4",
+      "bbox": [
+        40,
+        25,
+        115,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0080.png",
+      "sha256": "9fe35ad2008ed50386802eb6530fe69bd131bbf132c0f8af6daa5b5fb2c41c81",
+      "bbox": [
+        40,
+        25,
+        115,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0081.png",
+      "sha256": "fda6d1d2945346f72b1594393541b0f87a5f4d3206fa4388d3ddeb00948e1e44",
+      "bbox": [
+        40,
+        25,
+        115,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0082.png",
+      "sha256": "91b878d1dcae400a29a9eaebaf6c4b41b855c0635ac2da659104df8c81839371",
+      "bbox": [
+        40,
+        25,
+        115,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0083.png",
+      "sha256": "ae87beb9b1d85bacf2101d4e7e4259aa39ce0e57b64cc47c2a78191be5708458",
+      "bbox": [
+        40,
+        25,
+        115,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0084.png",
+      "sha256": "987c37ea0c11e2f91f9ec39c8612f67044056a9f37ee23cbba6a19f8ee06fd8d",
+      "bbox": [
+        40,
+        25,
+        115,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0085.png",
+      "sha256": "a84908e0eee2b027679e141b088c7c780fd53ed60d615fcf88d253acd79409b9",
+      "bbox": [
+        40,
+        25,
+        115,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0086.png",
+      "sha256": "32cc3897cacab3a9fdcb6cdb029b1113aadca5960fc0f69b6eed69761f5ed326",
+      "bbox": [
+        40,
+        25,
+        115,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0087.png",
+      "sha256": "83ba5062689428821fc52d02ddab36d8bbea8f59f957ad9a699c915ef5764696",
+      "bbox": [
+        40,
+        25,
+        115,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0088.png",
+      "sha256": "5d8d48b11b62309899d7f360a5e5561f1f183ff768bb2cd3aefae923c9dfb5da",
+      "bbox": [
+        40,
+        25,
+        115,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0089.png",
+      "sha256": "fe0d089adecbe28987606c6bd092dfa7e9841ded45bbdf69ef33bdf1f5ce2ae8",
+      "bbox": [
+        40,
+        25,
+        115,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0090.png",
+      "sha256": "fac471eedbd8a7d3984983ce6530ad698cf3e35986adb46793065b392d08b171",
+      "bbox": [
+        40,
+        25,
+        115,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0091.png",
+      "sha256": "9be50bfa86c1fe02c376f692acd3cd30f635231d152ca91d8c561c170227c173",
+      "bbox": [
+        40,
+        25,
+        115,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0092.png",
+      "sha256": "e24747b49c48f715e48f1170a2989b7e98ee9d6da0dbdbf3b99f18e9d2e86eb6",
+      "bbox": [
+        40,
+        25,
+        114,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0093.png",
+      "sha256": "55a88af08b679d3fd0283bb3d19dc52d8eddd82610733c53dee2a769c3b4f1b9",
+      "bbox": [
+        41,
+        24,
+        114,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0094.png",
+      "sha256": "bb09b03c804baea0ee4ba30cca45f115226016b1a37de927ea6e1c3c72e28e24",
+      "bbox": [
+        42,
+        24,
+        114,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0095.png",
+      "sha256": "c0fcc16b857e1979dfdf070328a74a946be7230f25f63f4107231ad535d3fc1f",
+      "bbox": [
+        42,
+        23,
+        114,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0096.png",
+      "sha256": "bdeff428d185603bb0203d71bbe0711d2cae0d922c227bb2c50cf16ace19aa51",
+      "bbox": [
+        43,
+        23,
+        113,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0097.png",
+      "sha256": "ff286580a35d8a00ceca9cce1b76980b4b7291d18d40e33cbff28697d4b16da5",
+      "bbox": [
+        43,
+        22,
+        113,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0098.png",
+      "sha256": "a2e9d066e5b70e0599192c9be4660846d79bada7fdb6846ae4921ddbea58bdfc",
+      "bbox": [
+        44,
+        22,
+        112,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0099.png",
+      "sha256": "3b7c006ef2fe84d8165dd5f5728224b53453e30888387eb93bcd51357fb0107a",
+      "bbox": [
+        44,
+        21,
+        112,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0100.png",
+      "sha256": "ba9d89d8e095559f7a486e67821e3aa4d12caec5bbbc151c66ff15c53a911e31",
+      "bbox": [
+        45,
+        21,
+        112,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0101.png",
+      "sha256": "31abad67f96b26286935281c06c533b77a7736b7259b179175ecc046f1132019",
+      "bbox": [
+        45,
+        21,
+        111,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0102.png",
+      "sha256": "2fd1ea203c1b0526d3835b221e52c67603c9dd3a8983417355bac3fa5840dbfc",
+      "bbox": [
+        46,
+        20,
+        111,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0103.png",
+      "sha256": "25e4047c0171e99d42af63b62203fac3717da5fba40d58bac004cbf693b92573",
+      "bbox": [
+        46,
+        20,
+        111,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0104.png",
+      "sha256": "8e5e1ac7b5066586a229407864da3f06d00dff34b11cd041e6fc149f8517bd61",
+      "bbox": [
+        47,
+        19,
+        110,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0105.png",
+      "sha256": "e34de5d384ab51e6921fd61f5b64b2542dd291ebcf8e13f795c7e88bd9f1caa2",
+      "bbox": [
+        47,
+        19,
+        110,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0106.png",
+      "sha256": "00a5fcd0868f041e45715ef5d631a8e7633c9a62a42a9f9fdf3d5a3fe9052855",
+      "bbox": [
+        48,
+        18,
+        110,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0107.png",
+      "sha256": "f87d347a59fb644283945f48c765e3cc170a3404f863414406338907d2238981",
+      "bbox": [
+        48,
+        18,
+        110,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0108.png",
+      "sha256": "89511095d3841a6c789491d053467b41f6c3b57bde316f030c78014f0ddd7c64",
+      "bbox": [
+        48,
+        18,
+        111,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0109.png",
+      "sha256": "98efabcd9b1aa709897c7e7165b1c811342e9325abe73b227851fdd7cdcb574c",
+      "bbox": [
+        49,
+        18,
+        111,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0110.png",
+      "sha256": "7a3404f1593097512f9a3cb6fc7767fb75e0e8a4f0357741dbe3f0b521582584",
+      "bbox": [
+        49,
+        18,
+        111,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0111.png",
+      "sha256": "e28d9773c968c818b665e9d8b0bc02cf10b368809cbd46c9304c811b1fd6115e",
+      "bbox": [
+        49,
+        18,
+        111,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0112.png",
+      "sha256": "bd4b4677da27e5355a9e3eccc64a5a416da54b460a92a23e9eb6736a91440637",
+      "bbox": [
+        49,
+        18,
+        111,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0113.png",
+      "sha256": "49e633116e79765dd1aca9ede49ffb69cca62740b13c7d4609498a74e3fe1633",
+      "bbox": [
+        49,
+        18,
+        111,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0114.png",
+      "sha256": "146c2f6e37710fe403d24d9a5925de4b4adb45c98164546f341e5e0cb38355e6",
+      "bbox": [
+        49,
+        18,
+        111,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0115.png",
+      "sha256": "9b41945467a041b973bcedebf014681e6aacc0f921d33897b553bb7d8ec082c5",
+      "bbox": [
+        49,
+        18,
+        111,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0116.png",
+      "sha256": "f340eea6a098def5cf3d1af5c5af2e6c58808b9ff4291e610ed206c30d7ec8ff",
+      "bbox": [
+        49,
+        18,
+        111,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0117.png",
+      "sha256": "72e2645627c918a7a2b105a0de44a0d3efd17fbf703542d3f3a46707d8d27885",
+      "bbox": [
+        49,
+        18,
+        111,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0118.png",
+      "sha256": "daace9f940d86f3c0b996aed4803b7a3f6fbb6a8823cadd49d0f50e3a3737462",
+      "bbox": [
+        49,
+        18,
+        111,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0119.png",
+      "sha256": "ee6d12a0bff61211364a24fe076dd9fccbf37431ba5bd9428a82e2d715d60de6",
+      "bbox": [
+        49,
+        18,
+        111,
+        173
+      ]
+    },
+    {
+      "path": "Assets/_Project/Resources/ActionPack04/C12/doctor/doctor_0120.png",
+      "sha256": "9c16bc033d933a63126be414911b7f597ccceca9a44dddb0a3ed19f81e07f009",
+      "bbox": [
+        49,
+        18,
+        112,
+        173
+      ]
+    }
+  ],
+  "targetUnityExecuted": false,
+  "artApproved": false,
+  "gitCommitOrPushPerformed": false,
+  "previous32ActionManifestUnchanged": true,
+  "previous32ActionManifestSha256": "3970900ba3035b350266257acd90c0f44292b586ea8814aa1c8d9df2176708e4",
+  "projectLayoutVerification": {
+    "ok": true,
+    "files": 11796,
+    "markdown": 135,
+    "links": 1071,
+    "errors": 0
+  }
+}

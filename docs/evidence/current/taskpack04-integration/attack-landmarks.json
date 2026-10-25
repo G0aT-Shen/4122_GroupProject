@@ -1,0 +1,153 @@
+{
+  "credit": "开发记录署名：Shen Hanyang",
+  "date": "2026-10-25",
+  "indexBasis": "Zero-based indices into the unchanged 121-frame delivery sequences.",
+  "definition": "contactFrame is the selected first offensive visual cue (presented hook or beginning of sweep/turn), not an observed collision with an enemy. activeEndFrame ends the visible hook/pull or rotational sweep. Gameplay damage remains owned by PlayerAttack.",
+  "artApproved": false,
+  "clips": [
+    {
+      "id": "whirl_e",
+      "startFrame": 31,
+      "contactFrame": 39,
+      "activeEndFrame": 88,
+      "endFrame": 100,
+      "cue": "First turn with the hook leaving its resting alignment; end after the final visible sweep.",
+      "reviewNotes": "Multiple orientation changes in source; verify intended single-turn choreography during art review."
+    },
+    {
+      "id": "whirl_ne",
+      "startFrame": 40,
+      "contactFrame": 46,
+      "activeEndFrame": 90,
+      "endFrame": 100,
+      "cue": "Lateral weapon presentation starts the rotating sweep; fold back to the original stance.",
+      "reviewNotes": "Source has repeated orientation changes; single-turn fidelity remains unapproved."
+    },
+    {
+      "id": "whirl_n",
+      "startFrame": 31,
+      "contactFrame": 38,
+      "activeEndFrame": 90,
+      "endFrame": 100,
+      "cue": "Weapon begins lateral extension before rotation; final visible sweep ends before rest.",
+      "reviewNotes": "Timing uses the ground-refined, constant-offset candidate frames."
+    },
+    {
+      "id": "whirl_nw",
+      "startFrame": 27,
+      "contactFrame": 36,
+      "activeEndFrame": 86,
+      "endFrame": 96,
+      "cue": "First lateral sweep after body preparation; end before the resting staff returns.",
+      "reviewNotes": "Repeated turn phases in source need art review."
+    },
+    {
+      "id": "whirl_w",
+      "startFrame": 42,
+      "contactFrame": 50,
+      "activeEndFrame": 86,
+      "endFrame": 100,
+      "cue": "First forward/lateral movement of the staff; finish the return arc before folding.",
+      "reviewNotes": "Motion reads more as a staff arc than a clearly staged full-body 360 sweep; art rework may be needed."
+    },
+    {
+      "id": "whirl_sw",
+      "startFrame": 41,
+      "contactFrame": 46,
+      "activeEndFrame": 98,
+      "endFrame": 112,
+      "cue": "First clear body turn and horizontal weapon extension; final turning motion settles.",
+      "reviewNotes": "Long settling phase and original-root drift remain subject to art review."
+    },
+    {
+      "id": "whirl_s",
+      "startFrame": 33,
+      "contactFrame": 40,
+      "activeEndFrame": 70,
+      "endFrame": 82,
+      "cue": "First offensive body turn; end at the final turn before the facing returns.",
+      "reviewNotes": "Wide horizontal weapon extension is weak; these are timing landmarks only, not an approval of the 360 hit silhouette."
+    },
+    {
+      "id": "whirl_se",
+      "startFrame": 43,
+      "contactFrame": 54,
+      "activeEndFrame": 86,
+      "endFrame": 104,
+      "cue": "First clear body/weapon rotation; finish before settling to rest.",
+      "reviewNotes": "Character turns while the staff stays close to the body; readable horizontal sweep requires art review/rework."
+    },
+    {
+      "id": "rend_e",
+      "startFrame": 32,
+      "contactFrame": 46,
+      "activeEndFrame": 94,
+      "endFrame": 108,
+      "cue": "Hook first presented forward; active span includes the held hook and return pull.",
+      "reviewNotes": "Long held extension in source is retimed into the existing active window."
+    },
+    {
+      "id": "rend_ne",
+      "startFrame": 44,
+      "contactFrame": 66,
+      "activeEndFrame": 84,
+      "endFrame": 100,
+      "cue": "Opening hook after extension, followed by the visible pull and recovery.",
+      "reviewNotes": "Uses v3, not the rejected cropped or wrong-action versions."
+    },
+    {
+      "id": "rend_n",
+      "startFrame": 32,
+      "contactFrame": 66,
+      "activeEndFrame": 94,
+      "endFrame": 110,
+      "cue": "Opening hook after the forward extension; finish the pull before folding.",
+      "reviewNotes": "Uses v2. The projected hook angle still needs direction/identity art review."
+    },
+    {
+      "id": "rend_nw",
+      "startFrame": 32,
+      "contactFrame": 54,
+      "activeEndFrame": 72,
+      "endFrame": 96,
+      "cue": "Open hook reaches the left/front region, followed by the pull across the body.",
+      "reviewNotes": "Check target-direction readability during art review."
+    },
+    {
+      "id": "rend_w",
+      "startFrame": 38,
+      "contactFrame": 48,
+      "activeEndFrame": 94,
+      "endFrame": 108,
+      "cue": "Forward hook presentation through the start of the return pull.",
+      "reviewNotes": "Source holds the extension; no combat duration is taken from that hold."
+    },
+    {
+      "id": "rend_sw",
+      "startFrame": 33,
+      "contactFrame": 44,
+      "activeEndFrame": 90,
+      "endFrame": 104,
+      "cue": "Hook first extended and open; finish the rake before folding to rest.",
+      "reviewNotes": "Long source hold compressed to the existing active window."
+    },
+    {
+      "id": "rend_s",
+      "startFrame": 50,
+      "contactFrame": 70,
+      "activeEndFrame": 92,
+      "endFrame": 108,
+      "cue": "Hook opens forward/down after preparation; rake ends before the staff folds.",
+      "reviewNotes": "Uses v2; avoid rejected contaminated v1 frames."
+    },
+    {
+      "id": "rend_se",
+      "startFrame": 36,
+      "contactFrame": 54,
+      "activeEndFrame": 84,
+      "endFrame": 100,
+      "cue": "First forward open-hook pose; include the pull before folding back.",
+      "reviewNotes": "Hook size changes during extension need art review; uses v2."
+    }
+  ]
+}

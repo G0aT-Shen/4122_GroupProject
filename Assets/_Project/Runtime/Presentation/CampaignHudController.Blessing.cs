@@ -16,6 +16,7 @@ namespace Whisper.Presentation
         private int _selectedBlessing, _blessingOpenedFrame;
         private bool _blessingDialogue, _confirmReleased, _stickHeld;
         private bool _usingGamepad;
+        private bool _blessingFeedback;
         public DivineBlessingCanvasView BlessingView => _blessingView;
         public int SelectedBlessing => _selectedBlessing;
         public bool BlessingDialogue => _blessingDialogue;
@@ -29,6 +30,11 @@ namespace Whisper.Presentation
 
         partial void RefreshBlessingView(bool allowed)
         {
+            if (_blessingFeedback)
+            {
+                if (!allowed) StopBlessingFeedback();
+                return;
+            }
             var offer = _binding.Offer;
             if (offer == null || !allowed) { _blessingView?.Hide(); return; }
             if (!ReferenceEquals(offer, _displayedBlessing) || !ReferenceEquals(_binding.Service, _displayedBlessingService))
@@ -58,7 +64,29 @@ namespace Whisper.Presentation
             _campaign.ConsumePresentationInput();
         }
 
-        partial void HideBlessingView() => _blessingView?.Hide();
+        partial void HideBlessingView() { StopBlessingFeedback(); _blessingView?.Hide(); }
+
+        private void StopBlessingFeedback()
+        {
+            if (!_blessingFeedback) return;
+            _blessingFeedback = false;
+            _blessingView?.Hide();
+            if (_campaign != null) _campaign.SetPresentationMenu(_menu != Menu.None);
+        }
+        private void BeginBlessingFeedback(bool accepted)
+        {
+            _blessingFeedback = true;
+            _blessingView.PlayFeedback(accepted, _held.transform.position, () =>
+            {
+                _blessingFeedback = false; _displayedBlessing = null;
+                if (_campaign != null)
+                {
+                    _campaign.ConsumePresentationInput();
+                    _campaign.SetPresentationMenu(_menu != Menu.None);
+                }
+                MarkDirty();
+            });
+        }
 
         public void SelectBlessing(int index)
         {
@@ -80,28 +108,31 @@ namespace Whisper.Presentation
 
         public void AcceptBlessing()
         {
-            if (!CanUseBlessing() || _blessingDialogue || !Command()) return;
+            if (!CanUseBlessing() || !_blessingView.CanAcceptChoice || _blessingDialogue || !Command()) return;
             var offer = _displayedBlessing;
             if (_selectedBlessing < 0 || _selectedBlessing >= offer.Candidates.Count) return;
+            // Acquire the presentation pause before the transaction releases the reward pause.
+            _campaign.SetPresentationMenu(true);
             if (_binding.Confirm(_displayedBlessingService, offer, offer.Candidates[_selectedBlessing].Id))
             {
-                _blessingView.Hide();
-                _displayedBlessing = null;
+                BeginBlessingFeedback(true);
                 _campaign.ConsumePresentationInput();
             }
+            else _campaign.SetPresentationMenu(_menu != Menu.None);
             MarkDirty();
         }
 
         public void CancelBlessing()
         {
             if (!CanUseBlessing() || !Command()) return;
+            _campaign.SetPresentationMenu(true);
             _binding.Cancel();
-            _blessingView.Hide();
+            BeginBlessingFeedback(false);
             _campaign.ConsumePresentationInput();
             MarkDirty();
         }
 
-        private bool CanUseBlessing() => Ready && _blessingView != null && _blessingView.IsVisible &&
+        private bool CanUseBlessing() => Ready && !_blessingFeedback && _blessingView != null && _blessingView.IsVisible &&
             _menu == Menu.None && !_campaign.DebugPanelOpen && !(_campaign.Narrative?.MenuOpen ?? false) &&
             !_campaign.InHome && !_campaign.PlayerHealth.IsDead && !_campaign.Victory &&
             Time.frameCount > _blessingOpenedFrame && ReferenceEquals(_binding.Service, _displayedBlessingService) &&

@@ -1,0 +1,166 @@
+{
+  "sourceSha256": "469848f0e90eeda252a597752dd331754992754cedaf791aa4f4511becda61ed",
+  "sourceSize": [
+    1774,
+    887
+  ],
+  "binaryAlphaThreshold": 127,
+  "filter": "Nearest",
+  "outputSize": [
+    256,
+    160
+  ],
+  "footPx": [
+    128,
+    132
+  ],
+  "pixelsPerUnit": 48,
+  "registrations": [
+    {
+      "pose": 0,
+      "sourceRect": [
+        0,
+        0,
+        444,
+        444
+      ],
+      "sourceFoot": [
+        221.5,
+        422
+      ],
+      "scale": 0.3248730964467005,
+      "offset": [
+        56,
+        -5
+      ]
+    },
+    {
+      "pose": 1,
+      "sourceRect": [
+        444,
+        0,
+        887,
+        444
+      ],
+      "sourceFoot": [
+        205.5,
+        422
+      ],
+      "scale": 0.3248730964467005,
+      "offset": [
+        61,
+        -5
+      ]
+    },
+    {
+      "pose": 2,
+      "sourceRect": [
+        887,
+        0,
+        1330,
+        444
+      ],
+      "sourceFoot": [
+        205.5,
+        422
+      ],
+      "scale": 0.3248730964467005,
+      "offset": [
+        61,
+        -5
+      ]
+    },
+    {
+      "pose": 3,
+      "sourceRect": [
+        1330,
+        0,
+        1774,
+        444
+      ],
+      "sourceFoot": [
+        207.5,
+        422
+      ],
+      "scale": 0.3248730964467005,
+      "offset": [
+        61,
+        -5
+      ]
+    },
+    {
+      "pose": 4,
+      "sourceRect": [
+        0,
+        444,
+        444,
+        887
+      ],
+      "sourceFoot": [
+        219.5,
+        401
+      ],
+      "scale": 0.3248730964467005,
+      "offset": [
+        57,
+        2
+      ]
+    },
+    {
+      "pose": 5,
+      "sourceRect": [
+        444,
+        444,
+        887,
+        887
+      ],
+      "sourceFoot": [
+        205.5,
+        401
+      ],
+      "scale": 0.3248730964467005,
+      "offset": [
+        61,
+        2
+      ]
+    },
+    {
+      "pose": 6,
+      "sourceRect": [
+        887,
+        444,
+        1330,
+        887
+      ],
+      "sourceFoot": [
+        205.5,
+        401
+      ],
+      "scale": 0.3248730964467005,
+      "offset": [
+        61,
+        2
+      ]
+    },
+    {
+      "pose": 7,
+      "sourceRect": [
+        1330,
+        444,
+        1774,
+        887
+      ],
+      "sourceFoot": [
+        210.0,
+        401
+      ],
+      "scale": 0.3248730964467005,
+      "offset": [
+        60,
+        2
+      ]
+    }
+  ],
+  "finalPoseUsesFirstPose": true,
+  "approved": false
+}

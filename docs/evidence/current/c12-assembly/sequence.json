@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "author": "Shen Hanyang",
+  "heroResource": "ActionPack04/C12/hero",
+  "doctorResource": "ActionPack04/C12/doctor",
+  "heroCount": 8,
+  "doctorCount": 121,
+  "doctorOffsetPx": {
+    "x": 64,
+    "y": -4
+  },
+  "cameraCenterPx": {
+    "x": 446,
+    "y": 322
+  },
+  "cameraStartHalfHeight": 3.0,
+  "cameraEndHalfHeight": 2.8,
+  "approved": false,
+  "unityAccepted": false,
+  "notes": "Dedicated hero poses, authored limited animation; technical integration only. No art approval."
+}

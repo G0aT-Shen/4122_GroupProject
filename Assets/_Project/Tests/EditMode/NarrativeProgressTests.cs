@@ -294,6 +294,17 @@ namespace Whisper.Tests.EditMode
             Assert.Throws<ArgumentException>(() => NarrativeCatalog.Parse(asset.text.Replace("\"id\": \"fragment_02\"", "\"id\": \"fragment_01\"")));
         }
 
+        [Test]
+        public void AssemblySeenIsDurableAcrossReloadAndIdempotent()
+        {
+            var service = Service();
+            Assert.That(service.State.AssemblySeen, Is.False);
+            Assert.That(service.MarkAssemblySeen(), Is.True);
+            Assert.That(service.MarkAssemblySeen(), Is.False, "Marking twice must not create a second save transaction.");
+            var reloaded = Service();
+            Assert.That(reloaded.State.AssemblySeen, Is.True, "The first-play flag must survive a reload so repeats use the short staging.");
+        }
+
         private NarrativeProgressService Service() => new NarrativeProgressService(new NarrativeProgressStore(_path));
 
         private sealed class FailableStore : INarrativeProgressStore

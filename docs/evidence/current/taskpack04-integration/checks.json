@@ -1,0 +1,266 @@
+{
+  "credit": "开发记录署名：Shen Hanyang",
+  "date": "2026-10-25",
+  "installedClips": 32,
+  "installedFrames": 3872,
+  "attackClipsCalibrated": 16,
+  "pureLogicTests": {
+    "passed": 31,
+    "failed": 0
+  },
+  "importerPathAssertions": {
+    "passed": 3,
+    "failed": 0
+  },
+  "actualInstalledManifestProbe": {
+    "passed": true,
+    "attackBoundariesChecked": 16,
+    "timedDurationsChecked": 16
+  },
+  "compatibilityCompilation": {
+    "runtimeAndPureTestSources": 83,
+    "supplementSources": 8,
+    "exitCode": 0,
+    "limits": "Unity2022 reference assemblies plus temporary Unity6/TMP API adapters and InputSystem/TestTools compilation substitutes; not target Unity verification."
+  },
+  "targetUnityTestsExecuted": false,
+  "artApproved": false,
+  "clips": [
+    {
+      "id": "death_e",
+      "frames": 121,
+      "sourceVersion": "v1",
+      "bytesMatch": true,
+      "settingsMatch": true
+    },
+    {
+      "id": "death_ne",
+      "frames": 121,
+      "sourceVersion": "v1",
+      "bytesMatch": true,
+      "settingsMatch": true
+    },
+    {
+      "id": "death_n",
+      "frames": 121,
+      "sourceVersion": "v1",
+      "bytesMatch": true,
+      "settingsMatch": true
+    },
+    {
+      "id": "death_nw",
+      "frames": 121,
+      "sourceVersion": "v1",
+      "bytesMatch": true,
+      "settingsMatch": true
+    },
+    {
+      "id": "death_w",
+      "frames": 121,
+      "sourceVersion": "v1",
+      "bytesMatch": true,
+      "settingsMatch": true
+    },
+    {
+      "id": "death_sw",
+      "frames": 121,
+      "sourceVersion": "v1",
+      "bytesMatch": true,
+      "settingsMatch": true
+    },
+    {
+      "id": "death_s",
+      "frames": 121,
+      "sourceVersion": "v1",
+      "bytesMatch": true,
+      "settingsMatch": true
+    },
+    {
+      "id": "death_se",
+      "frames": 121,
+      "sourceVersion": "v1",
+      "bytesMatch": true,
+      "settingsMatch": true
+    },
+    {
+      "id": "interact_e",
+      "frames": 121,
+      "sourceVersion": "v1",
+      "bytesMatch": true,
+      "settingsMatch": true
+    },
+    {
+      "id": "interact_ne",
+      "frames": 121,
+      "sourceVersion": "v1",
+      "bytesMatch": true,
+      "settingsMatch": true
+    },
+    {
+      "id": "interact_n",
+      "frames": 121,
+      "sourceVersion": "v1",
+      "bytesMatch": true,
+      "settingsMatch": true
+    },
+    {
+      "id": "interact_nw",
+      "frames": 121,
+      "sourceVersion": "v1",
+      "bytesMatch": true,
+      "settingsMatch": true
+    },
+    {
+      "id": "interact_w",
+      "frames": 121,
+      "sourceVersion": "v1",
+      "bytesMatch": true,
+      "settingsMatch": true
+    },
+    {
+      "id": "interact_sw",
+      "frames": 121,
+      "sourceVersion": "v1",
+      "bytesMatch": true,
+      "settingsMatch": true
+    },
+    {
+      "id": "interact_s",
+      "frames": 121,
+      "sourceVersion": "v1",
+      "bytesMatch": true,
+      "settingsMatch": true
+    },
+    {
+      "id": "interact_se",
+      "frames": 121,
+      "sourceVersion": "v1",
+      "bytesMatch": true,
+      "settingsMatch": true
+    },
+    {
+      "id": "rend_e",
+      "frames": 121,
+      "sourceVersion": "v1",
+      "bytesMatch": true,
+      "settingsMatch": true
+    },
+    {
+      "id": "rend_ne",
+      "frames": 121,
+      "sourceVersion": "v3",
+      "bytesMatch": true,
+      "settingsMatch": true
+    },
+    {
+      "id": "rend_n",
+      "frames": 121,
+      "sourceVersion": "v2",
+      "bytesMatch": true,
+      "settingsMatch": true
+    },
+    {
+      "id": "rend_nw",
+      "frames": 121,
+      "sourceVersion": "v1",
+      "bytesMatch": true,
+      "settingsMatch": true
+    },
+    {
+      "id": "rend_w",
+      "frames": 121,
+      "sourceVersion": "v1",
+      "bytesMatch": true,
+      "settingsMatch": true
+    },
+    {
+      "id": "rend_sw",
+      "frames": 121,
+      "sourceVersion": "v1",
+      "bytesMatch": true,
+      "settingsMatch": true
+    },
+    {
+      "id": "rend_s",
+      "frames": 121,
+      "sourceVersion": "v2",
+      "bytesMatch": true,
+      "settingsMatch": true
+    },
+    {
+      "id": "rend_se",
+      "frames": 121,
+      "sourceVersion": "v2",
+      "bytesMatch": true,
+      "settingsMatch": true
+    },
+    {
+      "id": "whirl_e",
+      "frames": 121,
+      "sourceVersion": "v1",
+      "bytesMatch": true,
+      "settingsMatch": true
+    },
+    {
+      "id": "whirl_ne",
+      "frames": 121,
+      "sourceVersion": "v1",
+      "bytesMatch": true,
+      "settingsMatch": true
+    },
+    {
+      "id": "whirl_n",
+      "frames": 121,
+      "sourceVersion": "v1",
+      "bytesMatch": true,
+      "settingsMatch": true
+    },
+    {
+      "id": "whirl_nw",
+      "frames": 121,
+      "sourceVersion": "v1",
+      "bytesMatch": true,
+      "settingsMatch": true
+    },
+    {
+      "id": "whirl_w",
+      "frames": 121,
+      "sourceVersion": "v1",
+      "bytesMatch": true,
+      "settingsMatch": true
+    },
+    {
+      "id": "whirl_sw",
+      "frames": 121,
+      "sourceVersion": "v1",
+      "bytesMatch": true,
+      "settingsMatch": true
+    },
+    {
+      "id": "whirl_s",
+      "frames": 121,
+      "sourceVersion": "v1",
+      "bytesMatch": true,
+      "settingsMatch": true
+    },
+    {
+      "id": "whirl_se",
+      "frames": 121,
+      "sourceVersion": "v1",
+      "bytesMatch": true,
+      "settingsMatch": true
+    }
+  ],
+  "sourceSha256": {
+    "Assets/_Project/Runtime/Presentation/ActionPack04Library.cs": "7a6c544c8ab263af98d46a1e80206d1bfac1048775bb1a94885637af9a4db112",
+    "Assets/_Project/Runtime/Presentation/ActionPack04Sampling.cs": "b88b236fb1db5b1f641bf5ff3784f03418639c9d53bf50bb46d2bac07e78d7e9",
+    "Assets/_Project/Runtime/Presentation/CA01VideoMotionTrial.cs": "2f79ee537034d7d1f8ddd0c25ad5ee258ea0fae62b0cbbbd4fd907f89c3ecd60",
+    "Assets/_Project/Editor/ActionPack04Importer.cs": "07f48586991aa063a61006145f1a55a245a8770bd13a61bbf1b92e3e97e6d419",
+    "Assets/_Project/Tests/EditMode/ActionPack04LibraryTests.cs": "778047226daca407d253392f70fb29b2f9875c44a67915b7471f9dd732d734ab",
+    "Assets/_Project/Tests/EditMode/ActionPack04SamplingTests.cs": "4e3c73eafda560a4eb7409703fbc1d49f18a6b07cdce29d1058cdaaa793b8e7f",
+    "Assets/_Project/Tests/EditMode/ActionPack04ImporterTests.cs": "9723b002421e63a307b96411dc95acf1e062a83554d10a00bf514519171b2a59",
+    "Assets/_Project/Tests/PlayMode/ActionPack04ResourcesPlayModeTests.cs": "6c8fc643eac9dff2cd36908c6d438fd2edc86706fd01ad6f702146cc66ecf611",
+    "Assets/_Project/Tests/PlayMode/ProstheticCombatPlayModeTests.cs": "0b7d324e8a0c2113dd10cfd406ec8f76b7a107e22e83e84cb4da530f46310e6f",
+    "Assets/_Project/Resources/ActionPack04/manifest.json": "3970900ba3035b350266257acd90c0f44292b586ea8814aa1c8d9df2176708e4"
+  }
+}

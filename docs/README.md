@@ -6,6 +6,11 @@
 
 | 要查的内容 | 当前入口 |
 | --- | --- |
+| 第四包2026-10-25分支快照：实现范围、预览与保留待办 | [当前进度快照](development/taskpack04-progress-snapshot-2026-10-25.md) |
+| 第四包美术候选代审：43项筛选与逐项返工要求（未正式批准） | [美术检查与筛选](evidence/current/taskpack04-art-screening/README.md) |
+| C12专用主角装配、双人镜头与干净预览（美术/目标Unity验收待完成） | [C12本机实现与证据](evidence/current/c12-assembly/README.md) |
+| 第四包攻击帧标定与32段主角动作本机接入（美术/目标Unity验收待完成） | [标定表、资源与验证](evidence/current/taskpack04-integration/README.md) |
+| 第四包本机动作/过渡准备与验证边界（未提交、未Unity验收） | [实施和素材接入](development/taskpack04-local-implementation.md)、[本机检查](evidence/current/taskpack04-local/README.md) |
 | 材料分类与目录规则 | [目录与归档规范](目录与归档规范.md) |
 | 如何运行与操作 | [仓库 README](../README.md) |
 | 已实现功能和当前限制 | [当前项目基线](current-baseline.md) |

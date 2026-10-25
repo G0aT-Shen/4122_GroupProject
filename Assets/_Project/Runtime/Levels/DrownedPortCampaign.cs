@@ -640,6 +640,32 @@ namespace Whisper.Levels
             return false;
         }
 
+        // Presentation reads the same physical exits used by interaction, without changing navigation rules.
+        public bool TryGetNavigationExit(out Vector3 position)
+        {
+            position = default;
+            float nearest = float.PositiveInfinity;
+            foreach (var trigger in _exitTriggers)
+            {
+                if (trigger == null) continue;
+                var point = trigger.bounds.center;
+                float distance = Vector3.SqrMagnitude(point - player.transform.position);
+                if (distance >= nearest) continue;
+                nearest = distance; position = point;
+            }
+            if (!float.IsPositiveInfinity(nearest)) return true;
+            if (_room?.doors == null) return false;
+            foreach (var door in _room.doors)
+            {
+                if (!IsNavigationDoor(door) || door.screenEdgePx == null) continue;
+                Vector3 point = ToWorld(door.screenEdgePx);
+                float distance = Vector3.SqrMagnitude(point - player.transform.position);
+                if (distance >= nearest) continue;
+                nearest = distance; position = point;
+            }
+            return !float.IsPositiveInfinity(nearest);
+        }
+
         public bool OpenBlessingReward()
         {
             if (_room == null || RoomCleared || _health.IsDead || _victory || _choiceOpen) return false;

@@ -1,0 +1,65 @@
+{
+  "date": "2026-10-21",
+  "baseCommit": "a8a5ea9b78ebd4079a7028ab18a79d98590f4595",
+  "remoteMainVerified": "a8a5ea9b78ebd4079a7028ab18a79d98590f4595",
+  "committed": false,
+  "pushed": false,
+  "standalonePureLogicTests": {
+    "passed": 19,
+    "failed": 0,
+    "runner": "Reflection of actual NUnit test methods; not Unity Test Runner"
+  },
+  "compatibilityCompile": {
+    "runtimeAndPureTestSources": 80,
+    "supplementSources": 6,
+    "exitCode": 0,
+    "editor": "2022.3.62f3c1 references only",
+    "temporaryApiAdaptations": [
+      "linearVelocity -> velocity",
+      "linearDamping -> drag",
+      "GetEntityId -> GetInstanceID",
+      "TMP textWrappingMode -> enableWordWrapping"
+    ],
+    "compilationOnlyAdapters": [
+      "InputSystem",
+      "UnityEngine.TestTools"
+    ]
+  },
+  "targetUnity": {
+    "required": "6000.6.2f1",
+    "available": false,
+    "compiled": false,
+    "editmodeExecuted": false,
+    "playmodeExecuted": false,
+    "visualAccepted": false
+  },
+  "videoGeneration": {
+    "runwayConnected": false,
+    "deferredByUser": true,
+    "submittedJobs": 0,
+    "pendingVideoTasks": 33
+  },
+  "sourceSha256": {
+    "Assets/_Project/Editor/ActionPack04Importer.cs": "a4eb02cfd02cc390d7330ac646e5fada52e685686a7c9364ac2b2a1379425ee1",
+    "Assets/_Project/Runtime/Levels/DrownedPortCampaign.cs": "5ca57c349bd5faafb070f0e3f4836d819d1d56aafb71f1b238d9054575c49913",
+    "Assets/_Project/Runtime/Presentation/ActionPack04Library.cs": "572e37efb45ff97f0ea66d25ede0a62cf0e224308ddccf936866895d369b7e00",
+    "Assets/_Project/Runtime/Presentation/CA01VideoMotionTrial.cs": "4095772c08464a8f1c2a0564cb288727166cd31f2a3e2a8ea347f8e32c4f220e",
+    "Assets/_Project/Runtime/Presentation/CampaignHudController.Blessing.cs": "6ee26778b0c446255aba1a2b1593d8be5aa74f723db92f7d6585e7e8ecda40b9",
+    "Assets/_Project/Runtime/Presentation/CampaignHudController.cs": "e2703df2fe01b99e53303a75f339f6d8038b4f16756178df4b5ce8da5f1d81e6",
+    "Assets/_Project/Runtime/Presentation/CampaignHudController.Navigation.cs": "8f5e4560b353bdd09076c453ff71cd94e1399ffd48afc96e6aacb5508155e295",
+    "Assets/_Project/Runtime/Presentation/CanvasTransition.cs": "a57397f2f04f2ee7d61071b7ddeab2ce2531bbb07ea95ba199efd8c209c5cfa7",
+    "Assets/_Project/Runtime/Presentation/DivineBlessingCanvasView.cs": "f846028ed5919be91bfb2641b7df09c5ebacdfb46ea10f895712d8278be13b54",
+    "Assets/_Project/Runtime/Presentation/DivineBlessingCanvasView.Motion.cs": "e94ae7484933fad87de6ebec74dbf6aa3a4867e6c9798d0eddefe945c0cc4f24",
+    "Assets/_Project/Runtime/Presentation/HomeAssemblySequence.cs": "f63f6134c69c85d0270da51d3fff7b197671ff628a1bd962c481b4779742dec4",
+    "Assets/_Project/Runtime/Presentation/HomeCanvasPanel.cs": "d0cbc2706dba6b6d77b9dd54e8489781f49d6d419dacb0a3e4cfe2ba5df0e53e",
+    "Assets/_Project/Runtime/Presentation/HomeFacilityController.cs": "de6f486ac73fca61f082ab14fa6d2f4c43b848a538431866110dcb06dc085141",
+    "Assets/_Project/Runtime/Presentation/HomeWhitebox.cs": "6d14b07d245fd4a82d75d86a339c499ff74a2532af4a7c55caa317597c5996e5",
+    "Assets/_Project/Runtime/Presentation/PresentationSequence.cs": "0da93b019adff6c7a4d26817d63c6a016708a5ce24128ea170962dcbd393e946",
+    "Assets/_Project/Tests/EditMode/ActionPack04ImporterTests.cs": "50ea243e78ca1735e61fa9773f9ef6fa45ec6a6ad445aab0292760984f300b89",
+    "Assets/_Project/Tests/EditMode/ActionPack04LibraryTests.cs": "9ddcb48c88f92412a5d4a5813e29481e4957cf43a50080453a26aad603101055",
+    "Assets/_Project/Tests/EditMode/PresentationSequenceTests.cs": "cefc490c9755611257faafbda8dd3b30b8033118a03d9c33dba16ad5733d02c9",
+    "Assets/_Project/Tests/PlayMode/CampaignUiPlayModeTests.cs": "1321b09468cb1149e30f4d5a4f2b00f7b6ee1d14c50f0a7f93549e6babe9572c",
+    "Assets/_Project/Tests/PlayMode/CanvasTransitionPlayModeTests.cs": "af2141c12766988f414d7bc4a260bd34d9020fa247c6f1a3077692a63a51c6a8",
+    "Assets/_Project/Tests/PlayMode/HomeFacilityCanvasPlayModeTests.cs": "50c90706fe23261bb5170681be72d958c8ce8d368b1e7cbccfc040dbad69acec"
+  }
+}

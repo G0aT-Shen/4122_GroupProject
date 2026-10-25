@@ -1,0 +1,25 @@
+{
+  "credit": "开发记录署名：Shen Hanyang",
+  "date": "2026-10-25",
+  "runtimeAndPureTestSources": 85,
+  "supplementSources": 8,
+  "exitCode": 0,
+  "unityAssemblies": "2022.3.62f3c1",
+  "targetUnityExecuted": false,
+  "limitations": [
+    "Temporary Unity API adapters",
+    "Input System and TestTools compilation substitutes",
+    "No Unity engine runtime or input test executed"
+  ],
+  "sourcesSha256": {
+    "Assets/_Project/Runtime/Presentation/AssemblyTimeline.cs": "d37c593b824f14c542d370ba81daad9c509222fd6deeafa198d404049ff02467",
+    "Assets/_Project/Runtime/Presentation/HomeAssemblySequence.cs": "8577cddb6502625153283738673bf88c7f7457a13cbfb13f53907c5d601d8c4e",
+    "Assets/_Project/Runtime/Presentation/CA01VideoMotionTrial.cs": "486b40574ec9dbd20e225cd140b77d28d3990adb97c67985a7fd8d5db6df9588",
+    "Assets/_Project/Runtime/Presentation/CanvasTransition.cs": "e9ff193175e9022ae270f636804dca4103ed2fb7ae56a453e1455a04bd251745",
+    "Assets/_Project/Runtime/Narrative/CampaignNarrativeBridge.cs": "074a881a125a67238858deb8d2e6d1a3b279f2b436162a9998f6a9b11ae5b81d",
+    "Assets/_Project/Tests/EditMode/AssemblyTimelineTests.cs": "a4f793da1440e2dc0b3bd94acf777d02f48ecb610e4fadbcfd001c6f02418c00",
+    "Assets/_Project/Tests/PlayMode/CanvasTransitionPlayModeTests.cs": "1b6c42643081e22da968de21c9b472012a3e30a91973914ae4770a8724bec71e",
+    "Assets/_Project/Tests/PlayMode/HomeFacilityCanvasPlayModeTests.cs": "ced96e6f9545377557f4a391a49d6aecab9721461c202ac4638ebcaa6e85bf17",
+    "Assets/_Project/Tests/PlayMode/ActionPack04ResourcesPlayModeTests.cs": "551d0c5cf8091d1ae33fd3cc09e240314b94daf6532e6090c1c3b1d4666d453b"
+  }
+}

@@ -24,6 +24,8 @@ namespace Whisper.Presentation
         private UnityEngine.UI.ScrollRect _scroll;
         private readonly List<UnityEngine.UI.Button> _buttons = new();
         private UnityEngine.UI.Button _close;
+        private UnityEngine.UI.Button _assemblySkip;
+        private Action _skipAssembly;
         private int _generation, _focused;
         private bool _built;
         public bool IsOpen => _shade != null && _shade.gameObject.activeSelf;
@@ -81,7 +83,19 @@ namespace Whisper.Presentation
             var hint = CanvasUi.Text("NavigationHint", panel.transform, "滚轮翻阅 · ↑ ↓ 切换 · Enter 确认", 21, CanvasUi.Muted);
             hint.alignment = TextAlignmentOptions.Right;
             CanvasUi.Place(hint.rectTransform, new Vector2(.35f, 0), new Vector2(1, 0), new Vector2(10, 28), new Vector2(-36, 82));
+            _assemblySkip = CanvasUi.Button("SkipAssembly", _shade, "Enter / Esc · 跳过装配", () => _skipAssembly?.Invoke());
+            CanvasUi.Place((RectTransform)_assemblySkip.transform, new Vector2(.35f, .03f), new Vector2(.65f, .1f), Vector2.zero, Vector2.zero);
+            _assemblySkip.gameObject.SetActive(false);
             _shade.gameObject.SetActive(false);
+        }
+
+        public void SetAssemblyPlayback(bool playing, Action skip)
+        {
+            _skipAssembly = playing ? skip : null;
+            _panel.gameObject.SetActive(!playing);
+            _assemblySkip.gameObject.SetActive(playing);
+            var color = _backdrop.color; color.a = playing ? .15f : .78f; _backdrop.color = color;
+            EventSystem.current?.SetSelectedGameObject(null);
         }
 
         public void Begin(string title, string summary, string message, bool preserveScroll, bool dockside = false)
@@ -89,7 +103,7 @@ namespace Whisper.Presentation
             CanvasUi.Place(_panel, new Vector2(dockside ? .025f : .12f, .08f),
                 new Vector2(dockside ? .43f : .88f, .92f), Vector2.zero, Vector2.zero);
             var shadeColor = _backdrop.color;
-            shadeColor.a = dockside ? .15f : .78f;
+            shadeColor.a = dockside || _assemblySkip.gameObject.activeSelf ? .15f : .78f;
             _backdrop.color = shadeColor;
             _generation++;
             _buttons.Clear();

@@ -8,7 +8,7 @@ using Whisper.Blessings;
 namespace Whisper.Presentation
 {
     /// <summary>The presentation of a divine encounter; the presenter owns selection and transactions.</summary>
-    public sealed class DivineBlessingCanvasView : MonoBehaviour
+    public sealed partial class DivineBlessingCanvasView : MonoBehaviour
     {
         private static readonly Color Ink = Hex("E8E1D1"), Muted = Hex("A8B4BA"), Gold = Hex("CAB27C");
         private static readonly Color Panel = Hex("101923", .97f), Border = Hex("716650"), Cost = Hex("E5ADB6");
@@ -113,6 +113,9 @@ namespace Whisper.Presentation
             bool dialogue, string introduction)
         {
             if (Root == null || offer == null || offer.Candidates.Count == 0) { Hide(); return; }
+            if (FeedbackPlaying) return;
+            var entering = !IsVisible || !ReferenceEquals(_offer, offer) || (_isDialogue && !dialogue);
+            var focusChanged = IsVisible && ReferenceEquals(_offer, offer) && _selected != selected;
             selected = Mathf.Clamp(selected, 0, offer.Candidates.Count - 1);
             san = Mathf.Max(0, san); maxSan = Mathf.Max(1, maxSan);
             godName = string.IsNullOrEmpty(godName) ? "？？？" : godName;
@@ -187,16 +190,21 @@ namespace Whisper.Presentation
             AcceptButton.interactable = true;
             Root.gameObject.SetActive(true);
             Layout();
+            CaptureMotionPositions();
+            if (entering) BeginChoiceEntrance(dialogue);
+            else if (focusChanged) BeginFocusMotion();
         }
 
         public void Hide()
         {
+            ResetMotion();
             if (Root != null) Root.gameObject.SetActive(false);
         }
 
         private void LateUpdate()
         {
-            if (IsVisible && Root.rect.size != _lastSize) Layout();
+            if (IsVisible && Root.rect.size != _lastSize) { Layout(); CaptureMotionPositions(); }
+            if (IsVisible) ApplyMotion();
         }
 
         private void CreateCard(int index)

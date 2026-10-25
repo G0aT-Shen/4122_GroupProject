@@ -220,6 +220,7 @@ namespace Whisper.Presentation
         private void OnDisable()
         {
             Ready = false;
+            StopRoomNavigation();
             if (_canvas != null) _canvas.enabled = false;
             HideBlessingView();
             if (_campaign != null)
@@ -241,6 +242,7 @@ namespace Whisper.Presentation
         private void MarkDirty() => _dirty = true;
         private void RunStarted()
         {
+            StopRoomNavigation();
             _menu = Menu.None;
             HideBlessingView();
             _binding.Bind(_campaign.Blessings);
@@ -269,6 +271,7 @@ namespace Whisper.Presentation
                 blocked = _pointerHits.Count > 0;
             }
             if (_campaign.PlayerInput != null) _campaign.PlayerInput.PointerBlocked = blocked;
+            if (OnRoomNavigationInput()) return;
             if (_menu != Menu.None && Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame) CancelModal();
             else OnBlessingInput();
         }
@@ -325,7 +328,8 @@ namespace Whisper.Presentation
             _audio.Refresh(san.Current, home || Time.timeScale == 0 || health.IsDead || _campaign.Victory);
             var end = !home && (health.IsDead || _campaign.Victory);
             if (_dirty || !ReferenceEquals(_renderedOffer, _binding.Offer) || _renderedNode != _campaign.CurrentNodeId ||
-                _renderedChoice != _campaign.RoomChoiceOpen || _renderedEnd != end)
+                _renderedChoice != _campaign.RoomChoiceOpen || _renderedEnd != end ||
+                (_campaign.RoomChoiceOpen && _navigationNode == null && _menu == Menu.None && !narrativeMenu && !_campaign.DebugPanelOpen))
             {
                 _dirty = false; _renderedOffer = _binding.Offer; _renderedNode = _campaign.CurrentNodeId;
                 _renderedChoice = _campaign.RoomChoiceOpen; _renderedEnd = end;
@@ -360,6 +364,7 @@ namespace Whisper.Presentation
         public void OpenSettings()
         {
             if (!Ready || _campaign.DebugPanelOpen || !Command()) return;
+            StopRoomNavigation();
             _menu = Menu.Settings;
             foreach (var refresh in _settingRefreshers) refresh();
             _campaign.SetPresentationMenu(true); _dirty = true;
@@ -371,6 +376,7 @@ namespace Whisper.Presentation
         }
         private void CancelModal()
         {
+            if (_menu == Menu.None && _navigationNode != null) { CancelRoomNavigation(); return; }
             if (!Command()) return;
             if (_menu != Menu.None)
             { _menu = Menu.None; _campaign.SetPresentationMenu(false); PresentationSettings.Save(); }
@@ -390,7 +396,12 @@ namespace Whisper.Presentation
         }
         private void RenderModal(bool end)
         {
+            var navigation = _menu == Menu.None && !end && !_campaign.InHome && _binding.Offer == null && _campaign.RoomChoiceOpen &&
+                !(_campaign.Narrative?.MenuOpen ?? false) && !_campaign.DebugPanelOpen;
+            if (navigation && _navigationNode == _campaign.CurrentNodeId) return;
+            StopRoomNavigation();
             ClearModalBody();
+            if (_menu == Menu.None && !end && _campaign.RoomChoiceOpen && !navigation) { Show(_shade, false); return; }
             var visible = _menu != Menu.None || (!_campaign.InHome && (end || (_binding.Offer == null && _campaign.RoomChoiceOpen)));
             Show(_shade, visible); Show(_settings, _menu == Menu.Settings);
             Show(_modalBody.parent.parent, _menu != Menu.Settings); Show(_cancel, !end || _menu != Menu.None);
@@ -417,9 +428,18 @@ namespace Whisper.Presentation
             foreach (var id in _campaign.RoomChoices)
             {
                 var destination = id;
-                AddButton($"{++index}  /  {_campaign.ChoiceName(id)}", () =>
-                { if (Command() && node == _campaign.CurrentNodeId && _campaign.TryTravelTo(destination)) _audio.Confirm(); });
+                var choiceIndex = index++;
+                var kind = _campaign.Graph.GetNode(id).Kind;
+                var sigil = kind switch
+                {
+                    RoomKind.Combat => "战", RoomKind.Elite => "精", RoomKind.Blessing => "福", RoomKind.Rest => "歇",
+                    RoomKind.Treasure => "宝", RoomKind.Shop => "商", RoomKind.Boss => "首", _ => "路"
+                };
+                var button = AddButton($"{index}  /  [{sigil}]  {_campaign.ChoiceName(id)}", () => ConfirmRoomNavigation(choiceIndex));
+                _navigationButtons.Add(button); _navigationChoices.Add(destination);
+                button.gameObject.AddComponent<RoomChoiceHover>().Entered = () => SelectRoomNavigation(choiceIndex);
             }
+            BeginRoomNavigation(node);
         }
         private void ClearModalBody()
         {

@@ -173,6 +173,91 @@ namespace Whisper.Tests.PlayMode
             Assert.That(disk.NextRunSanMaximum, Is.EqualTo(95));
             Assert.That(disk.State.ProstheticLegLevel, Is.Zero);
             Assert.That(_campaign.PlayerInput.AttackPressed, Is.False);
+            Assert.That(_facilities.Assembly.Busy, Is.True);
+            Assert.That(_facilities.Assembly.FirstPlayback, Is.True);
+            Assert.That(_bridge.Home.InteractionsEnabled, Is.False);
+            _facilities.Assembly.Skip(); _facilities.Assembly.Skip();
+            Assert.That(_facilities.Assembly.Busy, Is.False);
+            Assert.That(_bridge.Home.InteractionsEnabled, Is.True);
+            Assert.That(new NarrativeProgressStore(_path).Load().DeepResidue, Is.EqualTo(1));
+            Assert.That(_facilities.Assembly.Play(null), Is.True);
+            Assert.That(_facilities.Assembly.FirstPlayback, Is.False);
+            _facilities.Close();
+            Assert.That(_facilities.Assembly.Busy, Is.False);
+            Assert.That(_bridge.Home.InteractionsEnabled, Is.True);
+            LogAssert.NoUnexpectedReceived();
+        }
+
+        [UnityTest] public IEnumerator C12DedicatedPosesCameraAndPhysicsRestoreAfterNaturalCompletion()
+        {
+            var reduced = CombatEffects.ReducedMotion; CombatEffects.SetReducedMotion(false);
+            try
+            {
+                _facilities.Open("clinic"); yield return null;
+                var sequence = _facilities.Assembly;
+                var player = _campaign.PlayerObject.transform;
+                var body = player.GetComponent<Rigidbody2D>();
+                var position = player.position; var simulated = body.simulated;
+                var velocity = new Vector2(.2f, .1f); body.linearVelocity = velocity; body.angularVelocity = 3;
+                var doctor = _bridge.Home.Doctor; var doctorPosition = doctor.position;
+                var doctorSprite = doctor.GetComponent<SpriteRenderer>().sprite;
+                var camera = _campaign.RoomCamera; var cameraPosition = camera.transform.position; var size = camera.orthographicSize;
+                int completed = 0;
+                Assert.That(sequence.HeroAnimationAvailable && sequence.DoctorAnimationAvailable, Is.True);
+                Assert.That(sequence.Play(() => completed++), Is.True);
+                Assert.That(sequence.Play(null), Is.False);
+                Assert.That(body.simulated, Is.False);
+                var clock = sequence.GetComponent<CanvasTransition>();
+                clock.Tick(AssemblyTimeline.FirstDuration * .7f);
+                yield return null;
+                Assert.That(sequence.ControlsCamera, Is.True);
+                Assert.That(camera.orthographicSize, Is.LessThan(size));
+                var view = player.GetComponentInChildren<CA01VideoMotionTrial>();
+                Assert.That(view.CurrentClip, Is.EqualTo("c12_assembly"));
+                Assert.That(view.CurrentFrame, Is.EqualTo(5));
+                clock.Tick(10);
+                Assert.That(completed, Is.EqualTo(1)); Assert.That(sequence.Busy, Is.False);
+                Assert.That(player.position, Is.EqualTo(position)); Assert.That(body.simulated, Is.EqualTo(simulated));
+                Assert.That(body.linearVelocity, Is.EqualTo(velocity)); Assert.That(body.angularVelocity, Is.EqualTo(3));
+                Assert.That(doctor.position, Is.EqualTo(doctorPosition));
+                Assert.That(doctor.GetComponent<SpriteRenderer>().sprite, Is.EqualTo(doctorSprite));
+                Assert.That(camera.transform.position, Is.EqualTo(cameraPosition)); Assert.That(camera.orthographicSize, Is.EqualTo(size));
+                Assert.That(new NarrativeProgressStore(_path).Load().AssemblySeen, Is.True);
+                Assert.That(sequence.Play(null), Is.True); Assert.That(sequence.FirstPlayback, Is.False);
+                sequence.Cancel(); Assert.That(view.CurrentClip, Is.Not.EqualTo("c12_assembly"));
+                Assert.That(_bridge.Home.InteractionsEnabled, Is.True);
+                LogAssert.NoUnexpectedReceived();
+            }
+            finally { CombatEffects.SetReducedMotion(reduced); }
+        }
+
+        [UnityTest] public IEnumerator C12ReturnHomeCancelsWithoutRestoringOldWorldPlacement()
+        {
+            _facilities.Open("clinic"); yield return null;
+            int completed = 0;
+            Assert.That(_facilities.Assembly.Play(() => completed++), Is.True);
+            var oldHome = _bridge.Home;
+            _bridge.ReturnHome(); yield return null;
+            Assert.That(_facilities.Assembly.Busy, Is.False); Assert.That(completed, Is.Zero);
+            Assert.That(_bridge.Home, Is.Not.EqualTo(oldHome));
+            Assert.That(_campaign.PlayerObject.transform.position, Is.EqualTo(_bridge.Home.ArrivalPoint));
+            Assert.That(_campaign.PlayerObject.GetComponent<Rigidbody2D>().simulated, Is.True);
+            Assert.That(_bridge.Progress.State.AssemblySeen, Is.False);
+            LogAssert.NoUnexpectedReceived();
+        }
+
+        [UnityTest] public IEnumerator C12DeathAtFinalSampleCancelsWithoutMarkingWatchedOrInvokingCallback()
+        {
+            _facilities.Open("clinic"); yield return null;
+            int completed = 0; var sequence = _facilities.Assembly;
+            Assert.That(sequence.Play(() => completed++), Is.True);
+            _campaign.PlayerHealth.ApplyDamage(int.MaxValue);
+            Assert.That(_campaign.PlayerHealth.IsDead, Is.True);
+            // Completion may run before this component's Update: the sample must recheck context.
+            sequence.GetComponent<CanvasTransition>().Complete();
+            Assert.That(sequence.Busy, Is.False); Assert.That(completed, Is.Zero);
+            Assert.That(_bridge.Progress.State.AssemblySeen, Is.False);
+            Assert.That(_campaign.PlayerObject.GetComponent<Rigidbody2D>().simulated, Is.True);
             LogAssert.NoUnexpectedReceived();
         }
 
