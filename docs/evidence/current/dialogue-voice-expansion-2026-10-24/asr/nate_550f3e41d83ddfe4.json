@@ -1,0 +1,14 @@
+{
+  "id": "nate_550f3e41d83ddfe4",
+  "expected": "验视册里是父亲的名字。义肢的伤痕也合得上。",
+  "recognized": "艳势冊里是父亲的名字意志的伤痕也合得上",
+  "character_error_rate": 0.2105,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "14a8d9463259cf48037af777b000fcacc360ff041093722da9caeff9b87be11b",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

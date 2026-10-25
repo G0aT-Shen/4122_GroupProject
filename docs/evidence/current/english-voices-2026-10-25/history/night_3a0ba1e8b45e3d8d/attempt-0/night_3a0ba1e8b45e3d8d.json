@@ -1,0 +1,62 @@
+{
+  "id": "night_3a0ba1e8b45e3d8d",
+  "speaker": "缄夜",
+  "text": "You said \"isn't theirs\" so softly.",
+  "mode": "speech",
+  "resource": "Audio/Dialogue/en/night_3a0ba1e8b45e3d8d",
+  "source_text": "那句“不归”，你说得很轻。",
+  "synthesis_text": "You said \"isn't theirs\" so softly.",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "language": "English",
+  "reference_audio": "docs/evidence/current/deity-voice-integration-2026-10-21/sources/night-original-dry.wav",
+  "reference_sha256": "f2b37320adca4ef033d77f540d988de91e4974da24a3a6751c5aaa7c8d253a20",
+  "seed": 42177397,
+  "attempt": 0,
+  "batch_ids": [
+    "night_3a0ba1e8b45e3d8d",
+    "night_c852706f45f2e180"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 140,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0.12,
+    "rt60": 0.6,
+    "ir_seed": 4122400,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 3.48,
+  "raw_duration_seconds": 3.28,
+  "peak_dbfs": -9.726,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.98067,
+  "gain_db": -1.763,
+  "contrast_speaker": null,
+  "contrast_reference_cosine": null,
+  "batch_generation_seconds": 10.329,
+  "peak_cuda_mib": 4735.9,
+  "output_sha256": "483564c6e9fa7aa7281cd1a0d17304820735c30d04d5beb93e1ebfe2dc173a9f",
+  "raw_sha256": "b8aa43ad63c82b45d35e6e17ecd01813326539d6adc5e1e4132b59bfaf6aacf6",
+  "subjective_review": "Original voice approved; cross-language timbre and individual English performance require subjective review."
+}

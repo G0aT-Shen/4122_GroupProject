@@ -1,0 +1,14 @@
+{
+  "id": "night_d53b622fc1f5fe8a",
+  "expected": "你这句，我记得。",
+  "recognized": "你这句 我记得",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "0dce7e0d62b601ea72b7a2d68b1e61d6ca80bfdf35bccb608a3ec08b3c5de7d6",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

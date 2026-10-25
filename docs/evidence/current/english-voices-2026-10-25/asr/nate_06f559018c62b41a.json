@@ -1,0 +1,14 @@
+{
+  "id": "nate_06f559018c62b41a",
+  "expected": "That's rust on the prosthesis, not blood. I can still tell the difference.",
+  "recognized": "That's rust on the prosthesis, not blood. I can still tell the difference.",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "5b337acc2d4eade0072b07ddefe7391e146eb3c5a2154dc76a1640538061fb65",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

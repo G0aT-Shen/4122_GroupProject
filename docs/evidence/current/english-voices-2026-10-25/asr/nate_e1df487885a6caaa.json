@@ -1,0 +1,14 @@
+{
+  "id": "nate_e1df487885a6caaa",
+  "expected": "It hasn't moved while I've been watching. I don't know what it does when I'm not.",
+  "recognized": "It hasn't moved while I've been watching. I don't know what it does when I'm not.",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "315f85ae57047ceed62f26f7099da2f1ff068c5e7d7302c162a1211841a4bd19",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

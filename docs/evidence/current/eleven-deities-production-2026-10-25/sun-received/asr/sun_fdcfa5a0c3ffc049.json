@@ -1,0 +1,25 @@
+{
+  "id": "sun_fdcfa5a0c3ffc049",
+  "expected": "这层冷，贴得倒紧。",
+  "recognized": "这层冷贴得倒紧",
+  "model": "sherpa-onnx-sensevoice-int8",
+  "source_sha256": "8b967f21d8023b06c55bc8cfe664ef82201ac050a0e3bacdf337983263d5f8c2",
+  "text_prompt": null,
+  "pinyin_edit_distance": 0,
+  "best_catalog_matches": [
+    {
+      "distance": 0,
+      "id": "sun_fdcfa5a0c3ffc049"
+    },
+    {
+      "distance": 6,
+      "id": "sun_514312583ee6a172"
+    },
+    {
+      "distance": 6,
+      "id": "sun_718c6af9dd23a193"
+    }
+  ],
+  "status": "screen_pass",
+  "listened": false
+}

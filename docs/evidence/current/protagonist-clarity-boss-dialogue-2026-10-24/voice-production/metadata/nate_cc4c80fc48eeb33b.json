@@ -1,0 +1,59 @@
+{
+  "id": "nate_cc4c80fc48eeb33b",
+  "speaker": "奈特·沃德",
+  "text": "上次打倒你以后，管道里的人声一直没有停。",
+  "resource": "Audio/Dialogue/nate_cc4c80fc48eeb33b",
+  "mode": "speech",
+  "locations": [
+    "lines/boss_multirun_repeatarrival_02"
+  ],
+  "synthesis_text": "上次打倒你以后，管道里的人声一直没有停。",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "reference_audio": "docs/evidence/current/protagonist-voice-trial-2026-10-24/qwen-v1/nate-a-raw.wav",
+  "reference_sha256": "87d6ad4026ffefbcb26ce8e40d487ee4ab1ef6e73722b0ed04eac9f13bf7eb94",
+  "seed": 51038290,
+  "attempt": 0,
+  "batch_ids": [
+    "nate_0cd0264d2c80ec48",
+    "nate_cc4c80fc48eeb33b"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 219,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 3.86,
+  "raw_duration_seconds": 4.24,
+  "peak_dbfs": -3.471,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.99111,
+  "gain_db": -0.927,
+  "batch_generation_seconds": 9.234,
+  "peak_cuda_mib": 4696.4,
+  "output_sha256": "a60648686d0f6e1cdebe427795bfeac2db759d260d06b80fcbaba44d907c0c9f",
+  "raw_sha256": "3ee3750262d3c2aed7d9638ef849c17096a48a21e6099f222926f30b632f0a78",
+  "subjective_review": "Reference voice approved; individual line subjective review pending."
+}

@@ -1,0 +1,40 @@
+{
+  "author": "Shen Hanyang",
+  "date": "2026-10-20",
+  "note": "All character, deity and scene references are existing repository assets/evidence. No sigils, new diagonal poses or cinematic art have been generated.",
+  "references": [
+    {
+      "file": "references/home-environment.png",
+      "source": "gdd/design/art/source/home_2026_10_20/home-square-furnished.png",
+      "role": "现行家图环境，不含角色；三房分隔和家具体量不重设计",
+      "method": "existing image copied as RGBA",
+      "sourceSha256": "55d3bdbd3242e9a5f097875de345ccc0db16713b156e7bc284c225c71318af6c",
+      "size": [
+        1536,
+        1024
+      ]
+    },
+    {
+      "file": "references/boss-room.png",
+      "source": "gdd/design/art/source/room_expansion_2026_10_20/previews/unity/boss_01_drowned_cathedral.png",
+      "role": "已接入主教座堂环境；不含正式Boss造型",
+      "method": "existing image copied as RGBA",
+      "sourceSha256": "f3bd979f25f92d16f52be5d4346254e155630f368eb061e9d2ccda18a6c3bfdf",
+      "size": [
+        2496,
+        1632
+      ]
+    },
+    {
+      "file": "references/boss-placeholder.png",
+      "source": "Assets/_Project/Art/Sprites/drowned_port/bishop.png",
+      "role": "仅旧Boss占位图/当前比例证据，不是正式P1/P3造型参考",
+      "method": "existing image copied as RGBA",
+      "sourceSha256": "1c199656e7b4ec0d45ec0c3f12f0fb7334ca58b07c1c8ba25c8a1a559a31849d",
+      "size": [
+        40,
+        56
+      ]
+    }
+  ]
+}

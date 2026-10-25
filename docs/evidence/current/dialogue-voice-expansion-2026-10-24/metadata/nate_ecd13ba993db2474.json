@@ -1,0 +1,57 @@
+{
+  "id": "nate_ecd13ba993db2474",
+  "speaker": "奈特·沃德",
+  "text": "我盯着的时候，它没动。",
+  "resource": "Audio/Dialogue/nate_ecd13ba993db2474",
+  "mode": "speech",
+  "locations": [
+    "godConversations/night_12/lines/1"
+  ],
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "reference_audio": "docs/evidence/current/protagonist-voice-trial-2026-10-24/qwen-v1/nate-a-raw.wav",
+  "reference_sha256": "87d6ad4026ffefbcb26ce8e40d487ee4ab1ef6e73722b0ed04eac9f13bf7eb94",
+  "seed": 48623561,
+  "attempt": 0,
+  "batch_ids": [
+    "nate_bca8a4c88b51a9b0",
+    "nate_ecd13ba993db2474"
+  ],
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 188,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 2.44,
+  "raw_duration_seconds": 2.72,
+  "peak_dbfs": -5.834,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.98914,
+  "gain_db": -1.016,
+  "batch_generation_seconds": 8.063,
+  "peak_cuda_mib": 4649.4,
+  "output_sha256": "5552f654349239f5c778f44d8b28e90dcaa76445f2878e08b88b541c9ff22f2f",
+  "raw_sha256": "1bbe3a178fa7886c2196868237336c81813178689847cf930641a695b9620335",
+  "subjective_review": "Reference voice approved; individual line subjective review pending."
+}

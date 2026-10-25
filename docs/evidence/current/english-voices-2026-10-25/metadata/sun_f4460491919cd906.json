@@ -1,0 +1,60 @@
+{
+  "id": "sun_f4460491919cd906",
+  "speaker": "燧日",
+  "text": "Yet it reveals you.",
+  "resource": "Audio/Dialogue/en/sun_f4460491919cd906",
+  "mode": "speech",
+  "source_text": "却照得见你。",
+  "synthesis_text": "Yet it reveals you.",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "language": "English",
+  "reference_audio": "Assets/_Project/Resources/Audio/Harbor/whisper_sun.wav",
+  "reference_sha256": "f31285d06e9dc7ea2fae82e8f3e172583b3b02d6d5067ce9e5b2960dbc2f9f9a",
+  "seed": 50538794,
+  "attempt": 0,
+  "batch_ids": [
+    "sun_f4460491919cd906",
+    "sun_18941194d86f928c"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 140,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 1.76,
+  "raw_duration_seconds": 1.44,
+  "peak_dbfs": -9.201,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.95583,
+  "gain_db": 0.224,
+  "contrast_speaker": null,
+  "contrast_reference_cosine": null,
+  "batch_generation_seconds": 4.438,
+  "peak_cuda_mib": 4864.3,
+  "output_sha256": "5a90915460d6de5ed6da6489e85a99bdcd8b3ae4666662ac04a415cd24d8f1c7",
+  "raw_sha256": "414e1cd7e120b2c93d60a661467c92019406cd060a81cb83faf70647dc2a4226",
+  "subjective_review": "Original voice approved; cross-language timbre and individual English performance require subjective review."
+}

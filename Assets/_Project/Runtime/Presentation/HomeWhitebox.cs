@@ -30,11 +30,9 @@ namespace Whisper.Presentation
         }
         private readonly List<HomeStation> _stations=new();
         private readonly Dictionary<string,string> _hints=new();
-        private readonly List<(SpriteRenderer renderer,Color color)> _occluders=new();
         private Transform _player;
         private Layout _layout;
         private PhysicsMaterial2D _stone;
-        private SpriteRenderer _marker;
         private GameObject _lampRepair,_bossRelic;
         private readonly List<GameObject> _evidence=new();
         private Vector3 _boatRest,_ferrymanRest;
@@ -78,8 +76,16 @@ namespace Whisper.Presentation
                 if(Array.IndexOf(_layout.boat.layers,layer.resource)>=0) continue;
                 var renderer=Sprite(layer.id,layer.resource,transform,ToWorld(layer.footPx));
                 renderer.sortingOrder=layer.sorting=="y" ? YSortRenderer.CalculateSortingOrder(renderer.transform.position.y,1000,100) : layer.order;
-                if(layer.sorting=="y") { renderer.gameObject.AddComponent<YSortRenderer>(); _occluders.Add((renderer,renderer.color)); }
-                else if(layer.sorting=="fixed" && layer.order>0) _occluders.Add((renderer,renderer.color));
+                if(layer.sorting=="y") renderer.gameObject.AddComponent<YSortRenderer>();
+                if(layer.sorting=="y" || (layer.sorting=="fixed" && layer.order>0))
+                {
+                    // Fixed quay walls can cover the pier even when the player is
+                    // south of their pivot. Use actual draw order and alpha coverage,
+                    // including the current animation silhouette, just like rooms.
+                    var occlusion=renderer.gameObject.AddComponent<EntranceLayerOccluder>();
+                    occlusion.Configure(renderer.transform.localPosition.y,layer.sorting=="fixed");
+                    occlusion.BindPlayer(_player);
+                }
             }
             var boundary=new GameObject("Home shoreline boundary"); boundary.transform.SetParent(transform,false);
             var edge=boundary.AddComponent<EdgeCollider2D>();
@@ -126,8 +132,6 @@ namespace Whisper.Presentation
                 var renderer=Sprite("Boat "+resource,resource,Boat,Boat.position);
                 renderer.sortingOrder=resource.Contains("front")?3202:3190;
             }
-            _marker=Sprite("Interaction mark","Courtyard/interact",transform,ArrivalPoint);
-            _marker.sortingOrder=4000; _marker.transform.localScale=Vector3.one*.5f;
             // Small persistent records use the project's existing paper/interaction sprite, not new awards.
             var lamp=FindStation("lamp"); var study=FindStation("study");
             _lampRepair=Milestone("Repaired lamp bracket",lamp+new Vector3(.1f,.3f,0),new Color(1,.8f,.3f));
@@ -157,20 +161,6 @@ namespace Whisper.Presentation
             return result;
         }
         public bool TryInteract() { var nearest=Nearest(); if(!nearest.HasValue)return false; Interacted?.Invoke(nearest.Value.Id);return true; }
-        private void LateUpdate()
-        {
-            if(_marker==null)return;
-            var nearest=Nearest(); _marker.gameObject.SetActive(nearest.HasValue);
-            if(nearest.HasValue) _marker.transform.position=nearest.Value.Position+Vector3.up*.15f;
-            foreach(var entry in _occluders)
-            {
-                if(entry.renderer==null || _player==null)continue;
-                var b=entry.renderer.bounds; var head=_player.position+Vector3.up*1.3f;
-                bool covers=b.Contains(new Vector3(head.x,head.y,b.center.z)) && _player.position.y>entry.renderer.transform.position.y;
-                var target=entry.color;target.a=covers?.42f:1;
-                entry.renderer.color=Color.Lerp(entry.renderer.color,target,1-Mathf.Exp(-15*Time.unscaledDeltaTime));
-            }
-        }
         public void SetProgress(bool lampUpgraded,int evidenceCount,bool bossDefeated)
         {
             if(_lampRepair!=null)_lampRepair.SetActive(lampUpgraded);

@@ -1,0 +1,14 @@
+{
+  "id": "nate_b9d26232bce05c31",
+  "expected": "……刚才那声，是在叫我？",
+  "recognized": "剛才那聲是在叫我",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "e0d7abda2bfadf74634512b0110ee553905768cde487234d70613e2ce6ada7e3",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

@@ -1,0 +1,14 @@
+{
+  "id": "bishop_5800c2edad90f5ad",
+  "expected": "Someone must sit on the benches.",
+  "recognized": "Someone must sit on the benches.",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "d2cc13e591bddde0b767611e76cd4c3f5fd15bc1f2f32e6b339e415cb6b5230a",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

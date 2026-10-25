@@ -1,0 +1,25 @@
+{
+  "id": "sun_6927cc06784374d7",
+  "expected": "你终于把眼睛从门上移开了。",
+  "recognized": "你终于把眼睛从门上移开了",
+  "model": "sherpa-onnx-sensevoice-int8",
+  "source_sha256": "4a921cd9c9d582f41c09f4273945eff79fbf458f7642bfdd7e7f7d2c165430d3",
+  "text_prompt": null,
+  "pinyin_edit_distance": 0,
+  "best_catalog_matches": [
+    {
+      "distance": 0,
+      "id": "sun_6927cc06784374d7"
+    },
+    {
+      "distance": 6,
+      "id": "sun_8eae64a4c4fbc4f3"
+    },
+    {
+      "distance": 9,
+      "id": "sun_554cac5146d3c093"
+    }
+  ],
+  "status": "screen_pass",
+  "listened": false
+}

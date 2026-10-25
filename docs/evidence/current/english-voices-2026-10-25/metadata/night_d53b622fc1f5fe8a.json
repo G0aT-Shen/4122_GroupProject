@@ -1,0 +1,62 @@
+{
+  "id": "night_d53b622fc1f5fe8a",
+  "speaker": "缄夜",
+  "text": "I remember you saying that.",
+  "mode": "speech",
+  "resource": "Audio/Dialogue/en/night_d53b622fc1f5fe8a",
+  "source_text": "你这句，我记得。",
+  "synthesis_text": "I remember you saying that.",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "language": "English",
+  "reference_audio": "docs/evidence/current/deity-voice-integration-2026-10-21/sources/night-original-dry.wav",
+  "reference_sha256": "f2b37320adca4ef033d77f540d988de91e4974da24a3a6751c5aaa7c8d253a20",
+  "seed": 52159825,
+  "attempt": 0,
+  "batch_ids": [
+    "night_d53b622fc1f5fe8a",
+    "night_a7620b95315711e3"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 145,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0.12,
+    "rt60": 0.6,
+    "ir_seed": 4122400,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 2.8,
+  "raw_duration_seconds": 2.72,
+  "peak_dbfs": -11.252,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.97682,
+  "gain_db": -4.248,
+  "contrast_speaker": null,
+  "contrast_reference_cosine": null,
+  "batch_generation_seconds": 9.828,
+  "peak_cuda_mib": 4735.9,
+  "output_sha256": "4234c52d89045581b0e39892c7d6e401f33289bab2651fd286f8c352b29bf035",
+  "raw_sha256": "412d63c01079d4612c70c14e42a0be6c8e8a7e67a43428770b896b06fc91c345",
+  "subjective_review": "Original voice approved; cross-language timbre and individual English performance require subjective review."
+}

@@ -1,0 +1,58 @@
+{
+  "id": "nate_76552f49e63b8279",
+  "speaker": "奈特·沃德",
+  "text": "Did you bring the missing people from the harbor here?",
+  "mode": "speech",
+  "resource": "Audio/Dialogue/en/nate_76552f49e63b8279",
+  "source_text": "港口失踪的那些人，是被你们带到这里来的吗？",
+  "synthesis_text": "Did you bring the missing people from the harbor here?",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "language": "English",
+  "reference_audio": "docs/evidence/current/protagonist-voice-trial-2026-10-24/qwen-v1/nate-a-raw.wav",
+  "reference_sha256": "87d6ad4026ffefbcb26ce8e40d487ee4ab1ef6e73722b0ed04eac9f13bf7eb94",
+  "seed": 52849575,
+  "attempt": 0,
+  "batch_ids": [
+    "nate_76552f49e63b8279",
+    "nate_8d3fc2e857307da3"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 153,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 2.94,
+  "raw_duration_seconds": 3.36,
+  "peak_dbfs": -7.315,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.97544,
+  "gain_db": -4.255,
+  "batch_generation_seconds": 9.921,
+  "peak_cuda_mib": 4760.1,
+  "output_sha256": "4ac687966190c397e54ed233d2e89079874d96d5369dcd728a590b30bf71ed9f",
+  "raw_sha256": "a9738dc8bb32fa01bc907f5ccaf2d13a566e460502099b3157a2875a2e85a65f",
+  "subjective_review": "Original voice approved; cross-language timbre and individual English performance require subjective review."
+}

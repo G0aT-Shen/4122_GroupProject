@@ -1,0 +1,14 @@
+{
+  "id": "nate_28fa5940184d3f88",
+  "expected": "这里的字迹和手记一样。写手记的人到过主教座前。",
+  "recognized": "这里的字迹和手机一样, 写手机的人倒过主教做钱。",
+  "character_error_rate": 0.2381,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "271278b680e73ee0fd6e19d027ac3546b54d101098eb39f94cb78589216044cc",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

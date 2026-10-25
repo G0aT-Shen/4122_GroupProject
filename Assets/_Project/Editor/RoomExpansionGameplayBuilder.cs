@@ -80,6 +80,14 @@ namespace Whisper.Editor
             finally { UnityEngine.Object.DestroyImmediate(root); }
         }
 
+        public static void RebuildCathedral()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("Exit Play Mode first.");
+            AssetDatabase.Refresh();
+            BuildPrefab(ChapelPipeNetwork.RoomId);
+            AssetDatabase.SaveAssets();
+        }
+
         private static void AddLayer(GameObject root, string name, string path, int order, Vector2 center, bool fade)
         {
             var importer = AssetImporter.GetAtPath(path) as TextureImporter;

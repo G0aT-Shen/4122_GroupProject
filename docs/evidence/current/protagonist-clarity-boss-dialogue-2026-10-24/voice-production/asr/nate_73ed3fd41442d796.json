@@ -1,0 +1,14 @@
+{
+  "id": "nate_73ed3fd41442d796",
+  "expected": "我在听你说话，可那边好像也有人。",
+  "recognized": "我在听你说话,可那边好像也有人。",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "009cf5b803a482059d4042ebe478416aec88e6b16de03cc9e6e5887bf5eff0f6",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

@@ -1,0 +1,14 @@
+{
+  "id": "night_e510f59f5253d1ea",
+  "expected": "你不念，我也听得见你喘气。",
+  "recognized": "你不念 我也听得见你喘气",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "ef4300bc798a3d8424aaae2f5559d3ccf3cb402bc2e0547fdfa319ac4690d18e",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

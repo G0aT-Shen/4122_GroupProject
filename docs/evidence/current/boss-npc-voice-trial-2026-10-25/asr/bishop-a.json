@@ -1,0 +1,13 @@
+{
+  "id": "bishop-a",
+  "expected": "手记带来了。人没有回来。这里坐过的人，不再点名。别看我的嘴。你不是也在听。",
+  "recognized": "手机带来了人没有回来这里坐过的人不再点名别看我的嘴你不是也在听",
+  "sha256": "6e54086dc4784f6e2d9070a46a6a03275fc6ae25801a8a86eb6fa69cb1791f83",
+  "pinyin_edit_distance": 0,
+  "model": "sherpa-onnx-sense-voice-int8",
+  "device": "cpu",
+  "text_prompt": null,
+  "human_listening": false,
+  "pronunciation_policy": "Contextual 系 in 绳还系着 = ji4 (to tie). Toneless pinyin comparison is only a screening aid.",
+  "status": "screen_pass"
+}

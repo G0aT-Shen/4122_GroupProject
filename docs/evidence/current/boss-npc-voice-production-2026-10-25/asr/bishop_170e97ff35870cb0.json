@@ -1,0 +1,14 @@
+{
+  "id": "bishop_170e97ff35870cb0",
+  "expected": "你还攥着那几页。",
+  "recognized": "你还攥着那几页",
+  "sha256": "c886a905f7347b440e6e084bda04b30cd6830cd8fc4b4599660bb1752e14c780",
+  "model": "sherpa-onnx-sense-voice-int8",
+  "device": "cpu",
+  "text_prompt": null,
+  "human_listening": false,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "policy": 1,
+  "pronunciation_policy": "Toneless pinyin screen; contextual 系 in 绳还系着 = ji4. ASR does not establish tone accuracy."
+}

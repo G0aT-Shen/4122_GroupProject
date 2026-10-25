@@ -1,0 +1,14 @@
+{
+  "id": "nate_5b167084d0bd7204",
+  "expected": "父亲已经死在听室里。我不会再替主教把那些话接着念。",
+  "recognized": "父亲已经死在听室里,我不会再替主教把那些话接着念。",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "8c32709ed2256ba1d735b46f835fa1960e0f520d963202d278633caf8116d64a",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

@@ -1,0 +1,58 @@
+{
+  "id": "nate_0d1d4c9558f1d2b7",
+  "speaker": "奈特·沃德",
+  "text": "缄夜给我的是名字。你却一直盯着我的手，想做什么？",
+  "resource": "Audio/Dialogue/nate_0d1d4c9558f1d2b7",
+  "mode": "speech",
+  "locations": [
+    "godConversations/maw_cross_night/lines/1"
+  ],
+  "synthesis_text": "坚，夜给我的是名字。你却一直盯着我的手，想做什么？",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "reference_audio": "docs/evidence/current/protagonist-voice-trial-2026-10-24/qwen-v1/nate-a-raw.wav",
+  "reference_sha256": "87d6ad4026ffefbcb26ce8e40d487ee4ab1ef6e73722b0ed04eac9f13bf7eb94",
+  "seed": 150554511,
+  "attempt": 1,
+  "batch_ids": [
+    "nate_0d1d4c9558f1d2b7"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 235,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 5.36,
+  "raw_duration_seconds": 5.76,
+  "peak_dbfs": -5.132,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.99252,
+  "gain_db": -0.774,
+  "batch_generation_seconds": 10.234,
+  "peak_cuda_mib": 4359.9,
+  "output_sha256": "d5d42ad43d94a1fe34cb9d39023c53bcde9e69b451679b4f71ba1839e28d43c9",
+  "raw_sha256": "bbe22150da8ae81c3baca6efbba0582c6b4b5d6e08ebe13ad3d45d398e9b9cb0",
+  "subjective_review": "Reference voice approved; individual line subjective review pending."
+}

@@ -1,0 +1,14 @@
+{
+  "id": "nate_7094f70b17fc71da",
+  "expected": "I'm looking for the person who wrote this journal. Have you seen him here?",
+  "recognized": "I'm looking for the person who wrote this journal. Have you seen him here?",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "f80418f2b36315c4a3c9827fe68257ada8c0016b1a486143ac7aa54bf0de1612",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

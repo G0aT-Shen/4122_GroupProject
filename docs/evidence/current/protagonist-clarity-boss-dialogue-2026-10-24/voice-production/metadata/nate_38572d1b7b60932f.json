@@ -1,0 +1,59 @@
+{
+  "id": "nate_38572d1b7b60932f",
+  "speaker": "奈特·沃德",
+  "text": "燧日。我只是念了你的名字，这就算答应你了？",
+  "resource": "Audio/Dialogue/nate_38572d1b7b60932f",
+  "mode": "speech",
+  "locations": [
+    "godConversations/sun_02/lines/1"
+  ],
+  "synthesis_text": "燧日。我只是念了你的名字，这就算答应你了？",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "reference_audio": "docs/evidence/current/protagonist-voice-trial-2026-10-24/qwen-v1/nate-a-raw.wav",
+  "reference_sha256": "87d6ad4026ffefbcb26ce8e40d487ee4ab1ef6e73722b0ed04eac9f13bf7eb94",
+  "seed": 57669979,
+  "attempt": 0,
+  "batch_ids": [
+    "nate_bb2a27d10e7f48b5",
+    "nate_38572d1b7b60932f"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 211,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 4.6,
+  "raw_duration_seconds": 4.88,
+  "peak_dbfs": -3.732,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.99238,
+  "gain_db": -1.142,
+  "batch_generation_seconds": 9.265,
+  "peak_cuda_mib": 4704.0,
+  "output_sha256": "0075ed3178aa6a648f9d23af83ea0f748e2af8e0f049a985ad39aeaf11c17388",
+  "raw_sha256": "68fe93dfbffb931714f0df402164c1c425b283222b1ab09c3bfaa9dba008289e",
+  "subjective_review": "Reference voice approved; individual line subjective review pending."
+}

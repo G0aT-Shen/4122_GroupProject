@@ -1,0 +1,14 @@
+{
+  "id": "night_76fc54e79495dcaf",
+  "expected": "Their mark is louder than your words.",
+  "recognized": "Their mark is louder than your words.",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "180fe13a56107bbb26bb40ed8dd4cebfbd158e95184f2567fb23ed38f1fbd3f3",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

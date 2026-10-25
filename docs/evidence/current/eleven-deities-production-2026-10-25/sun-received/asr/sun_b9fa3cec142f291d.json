@@ -1,0 +1,25 @@
+{
+  "id": "sun_b9fa3cec142f291d",
+  "expected": "这一行，纸都刮薄了。",
+  "recognized": "这一行纸都刮薄了",
+  "model": "sherpa-onnx-sensevoice-int8",
+  "source_sha256": "6533fe133512a2a1cea8cbaed2b2c2e74ef9bb92b9a3ebfd9b66c5fbf623124d",
+  "text_prompt": null,
+  "pinyin_edit_distance": 0,
+  "best_catalog_matches": [
+    {
+      "distance": 0,
+      "id": "sun_b9fa3cec142f291d"
+    },
+    {
+      "distance": 6,
+      "id": "sun_18941194d86f928c"
+    },
+    {
+      "distance": 6,
+      "id": "sun_3e17d76efc50be81"
+    }
+  ],
+  "status": "screen_pass",
+  "listened": false
+}

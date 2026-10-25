@@ -1,0 +1,59 @@
+{
+  "id": "nate_942c6cfb0a2aecd3",
+  "speaker": "奈特·沃德",
+  "text": "钟已经不响了，铜管里却还在传人声。声音不只是钟发出来的。",
+  "resource": "Audio/Dialogue/nate_942c6cfb0a2aecd3",
+  "mode": "speech",
+  "locations": [
+    "lines/evidence_bell_manifold"
+  ],
+  "synthesis_text": "钟已经不响了，铜管里却还在传人声。声音不只是钟发出来的。",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "reference_audio": "docs/evidence/current/protagonist-voice-trial-2026-10-24/qwen-v1/nate-a-raw.wav",
+  "reference_sha256": "87d6ad4026ffefbcb26ce8e40d487ee4ab1ef6e73722b0ed04eac9f13bf7eb94",
+  "seed": 44327244,
+  "attempt": 0,
+  "batch_ids": [
+    "nate_e5212548c64e1987",
+    "nate_942c6cfb0a2aecd3"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 274,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 5.8,
+  "raw_duration_seconds": 6.32,
+  "peak_dbfs": -4.516,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.98942,
+  "gain_db": -1.553,
+  "batch_generation_seconds": 12.594,
+  "peak_cuda_mib": 4696.4,
+  "output_sha256": "35382084d310e4cbb55381d2f34cb50ea352ffd874ab673825e3e26d8d2de655",
+  "raw_sha256": "a049e213d8a786fdcd15bfc9ef6ea6faf1b7dc61622f0926e14ee9162ff6025d",
+  "subjective_review": "Reference voice approved; individual line subjective review pending."
+}

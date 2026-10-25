@@ -1,0 +1,59 @@
+{
+  "id": "night_24c45386f73f5be6",
+  "speaker": "缄夜",
+  "text": "你拒绝的这句话，也有声音。",
+  "resource": "Audio/Dialogue/night_24c45386f73f5be6",
+  "mode": "speech",
+  "locations": [
+    "blessingAcquisitionConversations/night_after_both/fatherDeathLines/2"
+  ],
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "reference_audio": "docs/evidence/current/deity-voice-integration-2026-10-21/sources/night-original-dry.wav",
+  "reference_sha256": "f2b37320adca4ef033d77f540d988de91e4974da24a3a6751c5aaa7c8d253a20",
+  "seed": 55935926,
+  "attempt": 0,
+  "batch_ids": [
+    "night_24c45386f73f5be6",
+    "night_b81fe967e008608b"
+  ],
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 188,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0.12,
+    "rt60": 0.6,
+    "ir_seed": 4122400,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 4.32,
+  "raw_duration_seconds": 3.6,
+  "peak_dbfs": -9.289,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.98482,
+  "gain_db": -1.506,
+  "batch_generation_seconds": 10.484,
+  "peak_cuda_mib": 4649.4,
+  "output_sha256": "ca29db7ef20d856eb7abad6a2b6c9f371839d9d0a707cbaf8b469a388291d22c",
+  "raw_sha256": "3360764ec995007d763eec7972177e3fc1d5c9c1833a22eebaf95721ce35a556",
+  "subjective_review": "Reference voice approved; individual line subjective review pending."
+}

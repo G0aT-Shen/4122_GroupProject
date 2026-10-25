@@ -1,0 +1,59 @@
+{
+  "id": "nate_72759c2a85b9a6dd",
+  "speaker": "奈特·沃德",
+  "text": "这是父亲写给我的信。这个收笔的习惯，我不会认错。",
+  "resource": "Audio/Dialogue/nate_72759c2a85b9a6dd",
+  "mode": "speech",
+  "locations": [
+    "lines/evidence_father_letter"
+  ],
+  "synthesis_text": "这是父亲写给我的信。这个收笔的习惯，我不会认错。",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "reference_audio": "docs/evidence/current/protagonist-voice-trial-2026-10-24/qwen-v1/nate-a-raw.wav",
+  "reference_sha256": "87d6ad4026ffefbcb26ce8e40d487ee4ab1ef6e73722b0ed04eac9f13bf7eb94",
+  "seed": 52294642,
+  "attempt": 0,
+  "batch_ids": [
+    "nate_e8ba932e062c6914",
+    "nate_72759c2a85b9a6dd"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 266,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 4.94,
+  "raw_duration_seconds": 5.52,
+  "peak_dbfs": -4.671,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.99019,
+  "gain_db": -1.115,
+  "batch_generation_seconds": 10.625,
+  "peak_cuda_mib": 4684.7,
+  "output_sha256": "ec259b7ea14f18468436cc3e8047c034c322ac67dde799fd28ffb37fed09d801",
+  "raw_sha256": "5fd1298d34876ba9c812b10d32b437551a3bf437e57642ca038daee0f5fb19a0",
+  "subjective_review": "Reference voice approved; individual line subjective review pending."
+}

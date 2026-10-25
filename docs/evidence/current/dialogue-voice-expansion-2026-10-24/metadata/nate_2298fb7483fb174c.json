@@ -1,0 +1,57 @@
+{
+  "id": "nate_2298fb7483fb174c",
+  "speaker": "奈特·沃德",
+  "text": "指间的皮肤，圈了又圈。日期倒划掉了。",
+  "resource": "Audio/Dialogue/nate_2298fb7483fb174c",
+  "mode": "speech",
+  "locations": [
+    "godConversations/sun_10/lines/1"
+  ],
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "reference_audio": "docs/evidence/current/protagonist-voice-trial-2026-10-24/qwen-v1/nate-a-raw.wav",
+  "reference_sha256": "87d6ad4026ffefbcb26ce8e40d487ee4ab1ef6e73722b0ed04eac9f13bf7eb94",
+  "seed": 46614726,
+  "attempt": 0,
+  "batch_ids": [
+    "nate_f60e66c3cbb3fd54",
+    "nate_2298fb7483fb174c"
+  ],
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 188,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 4.4,
+  "raw_duration_seconds": 4.64,
+  "peak_dbfs": -4.082,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.99063,
+  "gain_db": -0.371,
+  "batch_generation_seconds": 7.969,
+  "peak_cuda_mib": 4649.4,
+  "output_sha256": "afdcb37f27d9f5e1b33b68c5e3c623cefebd096bbd6bb987c2c807b203fc1590",
+  "raw_sha256": "40a6676aa9c4343cfc67ecd34df567947daaeb823b9af3a408ae54bfd38c9817",
+  "subjective_review": "Reference voice approved; individual line subjective review pending."
+}

@@ -1,0 +1,14 @@
+{
+  "id": "night_19589bc096a57e42",
+  "expected": "那页纸，你翻得很快。",
+  "recognized": "那夜之,你翻得很快",
+  "character_error_rate": 0.25,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "aaaaa02f39c0bbe7b9cd2885ec9f50dc9218bb4c3739c52c2a7b9cf27fa78524",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

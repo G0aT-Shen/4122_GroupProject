@@ -1,0 +1,25 @@
+{
+  "id": "sun_f9e7ec109503181c",
+  "expected": "你还留着那点肉。",
+  "recognized": "你还留着那点肉",
+  "model": "sherpa-onnx-sensevoice-int8",
+  "source_sha256": "bb34b4963df4268510c1c2f44b9f43b81349e57a4c54697c6c414d43e9dd4744",
+  "text_prompt": null,
+  "pinyin_edit_distance": 0,
+  "best_catalog_matches": [
+    {
+      "distance": 0,
+      "id": "sun_f9e7ec109503181c"
+    },
+    {
+      "distance": 4,
+      "id": "sun_6018e7c06e8a4bcd"
+    },
+    {
+      "distance": 5,
+      "id": "sun_668d0c74c6a6c684"
+    }
+  ],
+  "status": "screen_pass",
+  "listened": false
+}

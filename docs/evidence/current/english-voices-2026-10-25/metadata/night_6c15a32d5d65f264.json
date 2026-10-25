@@ -1,0 +1,62 @@
+{
+  "id": "night_6c15a32d5d65f264",
+  "speaker": "缄夜",
+  "text": "You've kept those lines blank.",
+  "mode": "speech",
+  "resource": "Audio/Dialogue/en/night_6c15a32d5d65f264",
+  "source_text": "那些空行，你还留着。",
+  "synthesis_text": "You've kept those lines blank.",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "language": "English",
+  "reference_audio": "docs/evidence/current/deity-voice-integration-2026-10-21/sources/night-original-dry.wav",
+  "reference_sha256": "f2b37320adca4ef033d77f540d988de91e4974da24a3a6751c5aaa7c8d253a20",
+  "seed": 55621653,
+  "attempt": 0,
+  "batch_ids": [
+    "night_46202133b9152a23",
+    "night_6c15a32d5d65f264"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 153,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0.12,
+    "rt60": 0.6,
+    "ir_seed": 4122400,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 2.66,
+  "raw_duration_seconds": 2.32,
+  "peak_dbfs": -10.629,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.97786,
+  "gain_db": -4.091,
+  "contrast_speaker": null,
+  "contrast_reference_cosine": null,
+  "batch_generation_seconds": 8.734,
+  "peak_cuda_mib": 4735.9,
+  "output_sha256": "690b89cd1f0bea143db6f83f8ec95e7f5fb1519a46b13f67ac96e38fe41d954d",
+  "raw_sha256": "c2383b7d69cafc23c4077d57ff461778391ef769c78c333e9bf3ad14f6eb2891",
+  "subjective_review": "Original voice approved; cross-language timbre and individual English performance require subjective review."
+}

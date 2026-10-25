@@ -1,0 +1,14 @@
+{
+  "id": "nate_f7f2bf62117793b4",
+  "expected": "I only heard a distant door close. I didn't hear the journal's writer answer.",
+  "recognized": "I only heard a distant door close. I didn't hear the journal's writer answer.",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "56b65c22bfdc8a26505431c11488e0a974dc394422514a70bb3bde6850b9d931",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

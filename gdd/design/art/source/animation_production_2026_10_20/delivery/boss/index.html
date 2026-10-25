@@ -1,0 +1,82 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Boss 独立清单</title><style>body{background:#0b1119;color:#e1dac6;font:16px/1.8 "Microsoft YaHei",sans-serif;margin:0}main{max-width:1120px;margin:auto;padding:30px}a{color:#e6b85e}h1{font-size:30px}h2{margin-top:38px}.note,article{background:#111d29;border:1px solid #344754;border-radius:8px;padding:20px;margin:16px 0}.meta{color:#9caeb9}nav{display:flex;gap:18px;flex-wrap:wrap}.refs{display:flex;gap:14px;overflow:auto}.refs figure{margin:0;min-width:190px;width:240px}.refs img{width:100%;height:175px;object-fit:contain;background:#0a1018;image-rendering:pixelated}figcaption{font-size:12px;color:#9caeb9}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;background:#0a121b;padding:16px}button,input{font:inherit;color:#e1dac6;background:#182631;border:1px solid #657781;border-radius:4px;padding:6px 12px}button{cursor:pointer}input{width:100%;box-sizing:border-box}.hidden{display:none}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #344754;text-align:left;padding:9px}@media(max-width:650px){main{padding:16px}h1{font-size:25px}}</style><body><main><p class="meta">雾港低语 · 2026-10-20 · Shen Hanyang</p><h1>Boss 独立清单</h1>
+<p>3条视频任务 · 3条静态前置</p><p>Boss入场、真身转化、落幕与胜利归程；三阶段定帧作为前置资料。</p><p class="note">按视频任务数量分装；同一任务如包含两段独立镜头，仍须按原提示词分别输出。定帧与徽章设计提示词是前置配套，不计入视频数。徽章仅写提示词并附现有立绘，本包不生成徽章或视频。</p>
+<nav><a href="#videos">视频清单</a><a href="#prerequisites">静态前置</a><a href="README.md">Markdown</a><a href="tasks.json">JSON</a></nav>
+<section id="videos"><h2>视频任务</h2><input id="q" aria-label="搜索本份视频任务" placeholder="搜索编号或任务名称"><p id="count"></p>
+<article><h3>01 · C08 · Boss入场</h3>
+<p class="meta">4–5秒；16:9镜头小样＋分层/角色序列交付</p><p>当前：有出场文字，正式Boss造型与登场镜头未完成</p>
+<p class="note">前置：先完成并认可正式P1/P2/P3造型与关键姿态；现有占位图仅作尺寸证据，不能当正式Boss首帧。</p>
+<div class="refs">
+<figure><a href="references/boss-room.png"><img loading="lazy" src="references/boss-room.png" alt="已接入主教座堂环境；不含正式Boss造型"></a><figcaption>已接入主教座堂环境；不含正式Boss造型</figcaption></figure>
+<figure><a href="references/boss-placeholder.png"><img loading="lazy" src="references/boss-placeholder.png" alt="仅旧Boss占位图/当前比例证据，不是正式P1/P3造型参考"></a><figcaption>仅旧Boss占位图/当前比例证据，不是正式P1/P3造型参考</figcaption></figure>
+</div>
+<p>验收：可跳过、可重入、首次与重复播放有区别；退出/死亡/载入中断后恢复正确控制、相机、音量与碰撞；不重复结算或提前暴露神名。</p>
+<details><summary>完整提示词</summary><button onclick="copyPrompt(this)">复制提示词</button> · <a href="prompts/C08.txt">打开txt</a><pre>沿用《雾港低语》现有暗调高精度像素风、清楚的硬边像素块和斜俯视游戏视角。靛蓝、青灰、骨白与旧黄铜为主，危险只少量用崩坏品红；没有Bloom、镜头光斑或周期性闪光。保持参考场景建筑、家具、门位、角色身份和比例；不增加剧情人物或改写情节。镜头仅做克制的短移动，不做旋转、景深模糊、写实电影质感或快速闪切。字幕、台词、按键和游戏UI由Unity叠加，不烘焙在视频里，不生成音效或配音。每条是独立镜头小样，最终游戏内演出由分层场景、角色序列和Unity时序组成。
+主角是参考中的同一位缄默者：破宽檐帽、青灰高领围巾、破损长衣、分段黄铜机械左臂、黄铜靴尖，持黄铜机械潮钩杖。头身比例、衣物破口和手臂连接自然且连续；机械左臂属于角色解剖学左侧，换朝向不能换成另一只手。按参考保持同一只持杖手，不换手。黑钢杖杆、铜绿握带和黄铜铰轴长度恒定，仅钩爪铰链可开合。
+镜头稳定在现有主教座堂，正式P1主教在祭坛前停止布道，权杖轻落地，胸口静态暖色心核露出，随后朝玩家方向进入战斗待机。保持固定心核位置、半人半鱼法袍轮廓；不使用旧40×56占位图当正式造型。结束后血条出现并交还操作。
+拍摄范围只包含本镜头，禁止自动剪辑到其他剧情。
+</pre></details></article>
+<article><h3>02 · C09 · Boss真身转化</h3>
+<p class="meta">2–3秒；16:9镜头小样＋分层/角色序列交付</p><p>当前：已有一次240→480回血、P3锁定和音乐切换，缺正式形态转化</p>
+<p class="note">前置：先完成并认可正式P1/P2/P3造型与关键姿态；现有占位图仅作尺寸证据，不能当正式Boss首帧。</p>
+<div class="refs">
+<figure><a href="references/boss-room.png"><img loading="lazy" src="references/boss-room.png" alt="已接入主教座堂环境；不含正式Boss造型"></a><figcaption>已接入主教座堂环境；不含正式Boss造型</figcaption></figure>
+<figure><a href="references/boss-placeholder.png"><img loading="lazy" src="references/boss-placeholder.png" alt="仅旧Boss占位图/当前比例证据，不是正式P1/P3造型参考"></a><figcaption>仅旧Boss占位图/当前比例证据，不是正式P1/P3造型参考</figcaption></figure>
+</div>
+<p>验收：可跳过、可重入、首次与重复播放有区别；退出/死亡/载入中断后恢复正确控制、相机、音量与碰撞；不重复结算或提前暴露神名。</p>
+<details><summary>完整提示词</summary><button onclick="copyPrompt(this)">复制提示词</button> · <a href="prompts/C09.txt">打开txt</a><pre>沿用《雾港低语》现有暗调高精度像素风、清楚的硬边像素块和斜俯视游戏视角。靛蓝、青灰、骨白与旧黄铜为主，危险只少量用崩坏品红；没有Bloom、镜头光斑或周期性闪光。保持参考场景建筑、家具、门位、角色身份和比例；不增加剧情人物或改写情节。镜头仅做克制的短移动，不做旋转、景深模糊、写实电影质感或快速闪切。字幕、台词、按键和游戏UI由Unity叠加，不烘焙在视频里，不生成音效或配音。每条是独立镜头小样，最终游戏内演出由分层场景、角色序列和Unity时序组成。
+主角是参考中的同一位缄默者：破宽檐帽、青灰高领围巾、破损长衣、分段黄铜机械左臂、黄铜靴尖，持黄铜机械潮钩杖。头身比例、衣物破口和手臂连接自然且连续；机械左臂属于角色解剖学左侧，换朝向不能换成另一只手。按参考保持同一只持杖手，不换手。黑钢杖杆、铜绿握带和黄铜铰轴长度恒定，仅钩爪铰链可开合。
+严格从已认可P2末姿转入已认可P3：主教口型停止、法袍沿已有裂口分开，鱼首、多眼和蹼状长臂在原身体连接点展开，心核原位置不变而可见面积扩大约两倍，最后定住真身战斗姿态。不换成另一种怪、不液化、不靠闪白隐藏变形。
+拍摄范围只包含本镜头，禁止自动剪辑到其他剧情。
+</pre></details></article>
+<article><h3>03 · C11 · Boss落幕与胜利归程</h3>
+<p class="meta">4–5秒；16:9镜头小样＋分层/角色序列交付</p><p>当前：已有胜利文字和回家，缺落幕视觉</p>
+<p class="note">前置：先完成并认可正式P1/P2/P3造型与关键姿态；现有占位图仅作尺寸证据，不能当正式Boss首帧。</p>
+<div class="refs">
+<figure><a href="references/boss-room.png"><img loading="lazy" src="references/boss-room.png" alt="已接入主教座堂环境；不含正式Boss造型"></a><figcaption>已接入主教座堂环境；不含正式Boss造型</figcaption></figure>
+<figure><a href="references/home-environment.png"><img loading="lazy" src="references/home-environment.png" alt="现行家图环境，不含角色；三房分隔和家具体量不重设计"></a><figcaption>现行家图环境，不含角色；三房分隔和家具体量不重设计</figcaption></figure>
+</div>
+<p>验收：可跳过、可重入、首次与重复播放有区别；退出/死亡/载入中断后恢复正确控制、相机、音量与碰撞；不重复结算或提前暴露神名。</p>
+<details><summary>完整提示词</summary><button onclick="copyPrompt(this)">复制提示词</button> · <a href="prompts/C11.txt">打开txt</a><pre>沿用《雾港低语》现有暗调高精度像素风、清楚的硬边像素块和斜俯视游戏视角。靛蓝、青灰、骨白与旧黄铜为主，危险只少量用崩坏品红；没有Bloom、镜头光斑或周期性闪光。保持参考场景建筑、家具、门位、角色身份和比例；不增加剧情人物或改写情节。镜头仅做克制的短移动，不做旋转、景深模糊、写实电影质感或快速闪切。字幕、台词、按键和游戏UI由Unity叠加，不烘焙在视频里，不生成音效或配音。每条是独立镜头小样，最终游戏内演出由分层场景、角色序列和Unity时序组成。
+主角是参考中的同一位缄默者：破宽檐帽、青灰高领围巾、破损长衣、分段黄铜机械左臂、黄铜靴尖，持黄铜机械潮钩杖。头身比例、衣物破口和手臂连接自然且连续；机械左臂属于角色解剖学左侧，换朝向不能换成另一只手。按参考保持同一只持杖手，不换手。黑钢杖杆、铜绿握带和黄铜铰轴长度恒定，仅钩爪铰链可开合。
+正式Boss失去支撑，心核的静态暖色块逐渐被裂袍遮住，浅潮退下露出石地；主角收杖站稳。结尾短停留接归家转场，奖励先由玩法结算，不生成额外战利品或结局真相。
+拍摄范围只包含本镜头，禁止自动剪辑到其他剧情。
+</pre></details></article>
+</section><section id="prerequisites"><h2>静态前置：不计视频数量，已有认可稿时共用</h2>
+<article><h3>01 · BOSS-p1 · 正式Boss P1定帧</h3>
+<p class="meta">每层256×256 RGBA，PPU48，共用Pivot(0.5,0.08)</p><p>当前：旧bishop仅40×56/PPU24占位；正式分层造型未完成</p>
+<p class="note">前置：P1先作为造型样本，确认后做同身份P2、P3。</p>
+<div class="refs">
+<figure><a href="references/boss-room.png"><img loading="lazy" src="references/boss-room.png" alt="已接入主教座堂环境；不含正式Boss造型"></a><figcaption>已接入主教座堂环境；不含正式Boss造型</figcaption></figure>
+<figure><a href="references/boss-placeholder.png"><img loading="lazy" src="references/boss-placeholder.png" alt="仅旧Boss占位图/当前比例证据，不是正式P1/P3造型参考"></a><figcaption>仅旧Boss占位图/当前比例证据，不是正式P1/P3造型参考</figcaption></figure>
+</div>
+<p>验收：三形态一眼可分而身份连续；心核不漂移，肢体连接自然，待机无无限触须摆动/辉光。</p>
+<details><summary>完整提示词</summary><button onclick="copyPrompt(this)">复制提示词</button> · <a href="prompts/BOSS-p1.txt">打开txt</a><pre>沿用《雾港低语》现有暗调高精度像素风、清楚的硬边像素块和斜俯视游戏视角。靛蓝、青灰、骨白与旧黄铜为主，危险只少量用崩坏品红；没有Bloom、镜头光斑或周期性闪光。
+制作潮蚀主教的正式单帧造型：半人半鱼的主教，破裂法袍、潮蚀权杖、胸口静态暖色心核；教条肃穆。
+本体约192×224，严格按躯干、肢体、触须、心核overlay拆层设计；共享256×256画布及根锚。紫黑法袍、铜绿鱼皮、骨白硬边高光，心核用神性金/煤气焰橙静态色块。旧占位图只说明当前体量，不照抄其低细节；场景只作材质和摄影参考。单只完整Boss，透明背景，不含UI、文字或背景。
+</pre></details></article>
+<article><h3>02 · BOSS-p2 · 正式Boss P2定帧</h3>
+<p class="meta">每层256×256 RGBA，PPU48，共用Pivot(0.5,0.08)</p><p>当前：旧bishop仅40×56/PPU24占位；正式分层造型未完成</p>
+<p class="note">前置：P1先作为造型样本，确认后做同身份P2、P3。</p>
+<div class="refs">
+<figure><a href="references/boss-room.png"><img loading="lazy" src="references/boss-room.png" alt="已接入主教座堂环境；不含正式Boss造型"></a><figcaption>已接入主教座堂环境；不含正式Boss造型</figcaption></figure>
+<figure><a href="references/boss-placeholder.png"><img loading="lazy" src="references/boss-placeholder.png" alt="仅旧Boss占位图/当前比例证据，不是正式P1/P3造型参考"></a><figcaption>仅旧Boss占位图/当前比例证据，不是正式P1/P3造型参考</figcaption></figure>
+</div>
+<p>验收：三形态一眼可分而身份连续；心核不漂移，肢体连接自然，待机无无限触须摆动/辉光。</p>
+<details><summary>完整提示词</summary><button onclick="copyPrompt(this)">复制提示词</button> · <a href="prompts/BOSS-p2.txt">打开txt</a><pre>沿用《雾港低语》现有暗调高精度像素风、清楚的硬边像素块和斜俯视游戏视角。靛蓝、青灰、骨白与旧黄铜为主，危险只少量用崩坏品红；没有Bloom、镜头光斑或周期性闪光。
+制作潮蚀主教的正式单帧造型：同一主教法袍浸湿加深，权杖抬起，独立触须层有限展开；心核位置和尺寸与P1一致。
+本体约192×224，严格按躯干、肢体、触须、心核overlay拆层设计；共享256×256画布及根锚。紫黑法袍、铜绿鱼皮、骨白硬边高光，心核用神性金/煤气焰橙静态色块。旧占位图只说明当前体量，不照抄其低细节；场景只作材质和摄影参考。单只完整Boss，透明背景，不含UI、文字或背景。
+</pre></details></article>
+<article><h3>03 · BOSS-p3 · 正式Boss P3定帧</h3>
+<p class="meta">每层256×256 RGBA，PPU48，共用Pivot(0.5,0.08)</p><p>当前：旧bishop仅40×56/PPU24占位；正式分层造型未完成</p>
+<p class="note">前置：P1先作为造型样本，确认后做同身份P2、P3。</p>
+<div class="refs">
+<figure><a href="references/boss-room.png"><img loading="lazy" src="references/boss-room.png" alt="已接入主教座堂环境；不含正式Boss造型"></a><figcaption>已接入主教座堂环境；不含正式Boss造型</figcaption></figure>
+<figure><a href="references/boss-placeholder.png"><img loading="lazy" src="references/boss-placeholder.png" alt="仅旧Boss占位图/当前比例证据，不是正式P1/P3造型参考"></a><figcaption>仅旧Boss占位图/当前比例证据，不是正式P1/P3造型参考</figcaption></figure>
+</div>
+<p>验收：三形态一眼可分而身份连续；心核不漂移，肢体连接自然，待机无无限触须摆动/辉光。</p>
+<details><summary>完整提示词</summary><button onclick="copyPrompt(this)">复制提示词</button> · <a href="prompts/BOSS-p3.txt">打开txt</a><pre>沿用《雾港低语》现有暗调高精度像素风、清楚的硬边像素块和斜俯视游戏视角。靛蓝、青灰、骨白与旧黄铜为主，危险只少量用崩坏品红；没有Bloom、镜头光斑或周期性闪光。
+制作潮蚀主教的正式单帧造型：同一主教完全暴露鱼首、多眼、蹼状长臂，去人格化比例；心核原位置不变，面积扩大两倍，仍为静态色块。
+本体约192×224，严格按躯干、肢体、触须、心核overlay拆层设计；共享256×256画布及根锚。紫黑法袍、铜绿鱼皮、骨白硬边高光，心核用神性金/煤气焰橙静态色块。旧占位图只说明当前体量，不照抄其低细节；场景只作材质和摄影参考。单只完整Boss，透明背景，不含UI、文字或背景。
+</pre></details></article>
+</section><p class="meta">参考来源见reference-manifest.json；仅制作准备，动画体验待验收。</p></main><script>function filter(){const q=document.getElementById('q').value.trim().toLowerCase();let n=0;for(const el of document.querySelectorAll('#videos article')){const yes=!q||el.textContent.toLowerCase().includes(q);el.classList.toggle('hidden',!yes);if(yes)n++;}document.getElementById('count').textContent=n+' 条视频任务';}document.getElementById('q').addEventListener('input',filter);filter();async function copyPrompt(b){const text=b.closest('details').querySelector('pre').textContent;let ok=false;try{await navigator.clipboard.writeText(text);ok=true;}catch(e){const a=document.createElement('textarea');a.value=text;document.body.append(a);a.select();try{ok=document.execCommand('copy');}finally{a.remove();}}b.textContent=ok?'已复制':'请打开txt复制';setTimeout(()=>b.textContent='复制提示词',1500);}</script></body></html>

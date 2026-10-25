@@ -1,0 +1,14 @@
+{
+  "id": "nate_99adfea4d6fa4635",
+  "expected": "我听的是管口。",
+  "recognized": "我听的是管口",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "797dd3c98c28fa9899ec9ce61a2a381c0d2c6eb1883db0720fddcec4a47232ba",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

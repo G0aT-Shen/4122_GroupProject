@@ -1,0 +1,60 @@
+{
+  "id": "nate_1593440c86512d59",
+  "speaker": "奈特·沃德",
+  "text": "There's another case on the back, a carpenter from outside the harbor. The same changes between his fingers.",
+  "mode": "speech",
+  "resource": "Audio/Dialogue/en/nate_1593440c86512d59",
+  "source_text": "纸背还有一个港外木匠的病案，指间也是同样的变化。",
+  "synthesis_text": "There's another case on the back, a carpenter from outside the harbor. The same changes between his fingers.",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "language": "English",
+  "reference_audio": "docs/evidence/current/protagonist-voice-trial-2026-10-24/qwen-v1/nate-a-raw.wav",
+  "reference_sha256": "87d6ad4026ffefbcb26ce8e40d487ee4ab1ef6e73722b0ed04eac9f13bf7eb94",
+  "seed": 45539592,
+  "attempt": 0,
+  "batch_ids": [
+    "nate_fad5a548ec2d57d0",
+    "nate_1593440c86512d59"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 200,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 6.48,
+  "raw_duration_seconds": 6.88,
+  "peak_dbfs": -3.932,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.9851,
+  "gain_db": -0.376,
+  "contrast_speaker": null,
+  "contrast_reference_cosine": null,
+  "batch_generation_seconds": 14.188,
+  "peak_cuda_mib": 4735.9,
+  "output_sha256": "0442a6f63973cc21c849e2d2f529400930e2240dc00aad1d251d4e5059fc07ce",
+  "raw_sha256": "3531b517b9b19ece5fc3c8ed40b88c9e8eafa69f4e083504b6b6d58940ab59b2",
+  "subjective_review": "Original voice approved; cross-language timbre and individual English performance require subjective review."
+}

@@ -1,0 +1,14 @@
+{
+  "id": "nate_a1e2478e12a94b2c",
+  "expected": "你上次也这样闻我的血肉。我可没答应让你咬。",
+  "recognized": "你上次也這樣聞我的血肉,我可沒答應讓你咬",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "565363338897dac316c6400f82d6cd119c028391c01597bda6d99dd4cd9fbc95",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

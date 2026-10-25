@@ -1,0 +1,14 @@
+{
+  "id": "nate_bc4aff21a5fc1785",
+  "expected": "这里没有风。火刚才为什么会动？",
+  "recognized": "這裡沒有風,火剛才為什麼會動?",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "783ed8717abaae2e8ae6be9df17820c98259ac74cf46a37d1f777a775ec00ab3",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

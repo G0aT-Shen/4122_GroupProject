@@ -1,0 +1,60 @@
+{
+  "id": "nate_e07de93f1f850048",
+  "speaker": "奈特·沃德",
+  "text": "\"I'm not\" is what the journal's writer wrote. I was only reading his words.",
+  "mode": "speech",
+  "resource": "Audio/Dialogue/en/nate_e07de93f1f850048",
+  "source_text": "“不是我”是写手记的人留下的话。我只是把原句念出来。",
+  "synthesis_text": "\"I'm not\" is what the journal's writer wrote. I was only reading his words.",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "language": "English",
+  "reference_audio": "docs/evidence/current/protagonist-voice-trial-2026-10-24/qwen-v1/nate-a-raw.wav",
+  "reference_sha256": "87d6ad4026ffefbcb26ce8e40d487ee4ab1ef6e73722b0ed04eac9f13bf7eb94",
+  "seed": 44910156,
+  "attempt": 0,
+  "batch_ids": [
+    "nate_e07de93f1f850048",
+    "nate_839c6f9702f4c7ef"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 169,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 4.82,
+  "raw_duration_seconds": 5.12,
+  "peak_dbfs": -3.885,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.98402,
+  "gain_db": -1.157,
+  "contrast_speaker": null,
+  "contrast_reference_cosine": null,
+  "batch_generation_seconds": 11.875,
+  "peak_cuda_mib": 4752.4,
+  "output_sha256": "032536add3d2fb5e218ca431226e377518c7f98b084dc1effa5f570c682d999a",
+  "raw_sha256": "bb5ec89b7cc85f604aef38246e53a630fb8b657288b433f4c1fde25928226e25",
+  "subjective_review": "Original voice approved; cross-language timbre and individual English performance require subjective review."
+}

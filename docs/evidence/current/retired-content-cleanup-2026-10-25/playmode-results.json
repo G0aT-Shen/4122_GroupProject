@@ -1,0 +1,41 @@
+{
+  "passed": 6,
+  "failed": 0,
+  "skipped": 0,
+  "durationSeconds": 26.4313341,
+  "source": "Unity native TestResults.xml",
+  "startUtc": "2026-10-24 20:19:16Z",
+  "endUtc": "2026-10-24 20:19:42Z",
+  "tests": [
+    {
+      "name": "Whisper.Tests.PlayMode.BossCathedralRebuildPlayModeTests.RegisteredCoverAndWallHardwareRemainReachableAndRenderAtTwoAspects",
+      "result": "Passed",
+      "duration": "2.560956"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.RoomExpansionGameplayPlayModeTests.DrydockCargoSortsAndFadesAgainstTheActualPlayerSilhouette",
+      "result": "Passed",
+      "duration": "0.873308"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.RoomExpansionGameplayPlayModeTests.DrydockUpperAndLowerBridgesCarryTheRealPlayerBodyInBothDirections",
+      "result": "Passed",
+      "duration": "2.248673"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.RoomExpansionGameplayPlayModeTests.EveryNewArtworkHasLiveCollisionReachableContentAndOneSettlement",
+      "result": "Passed",
+      "duration": "13.250385"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.RoomExpansionGameplayPlayModeTests.MainAndAlternativeRoutesCompleteSixToEightRoomsWithoutReturning",
+      "result": "Passed",
+      "duration": "6.673184"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.RoomExpansionGameplayPlayModeTests.RigidbodyEnemyRoundsAnObstacleInsteadOfStickingToItsFront",
+      "result": "Passed",
+      "duration": "0.758785"
+    }
+  ]
+}

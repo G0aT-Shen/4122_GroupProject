@@ -1,0 +1,59 @@
+{
+  "id": "nate_295b59f958f9d1cb",
+  "speaker": "奈特·沃德",
+  "text": "我看着铜片落到了槽底。那道听窗已经封住了。",
+  "resource": "Audio/Dialogue/nate_295b59f958f9d1cb",
+  "mode": "speech",
+  "locations": [
+    "godConversations/sun_multirun_sealed_01/lines/1"
+  ],
+  "synthesis_text": "我看着铜片落到了槽底。那道听窗已经封住了。",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "reference_audio": "docs/evidence/current/protagonist-voice-trial-2026-10-24/qwen-v1/nate-a-raw.wav",
+  "reference_sha256": "87d6ad4026ffefbcb26ce8e40d487ee4ab1ef6e73722b0ed04eac9f13bf7eb94",
+  "seed": 49436848,
+  "attempt": 0,
+  "batch_ids": [
+    "nate_e8daa25f54243779",
+    "nate_295b59f958f9d1cb"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 266,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 4.56,
+  "raw_duration_seconds": 4.64,
+  "peak_dbfs": -3.256,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.9894,
+  "gain_db": -1.369,
+  "batch_generation_seconds": 12.297,
+  "peak_cuda_mib": 4713.7,
+  "output_sha256": "e3389fbcf4c69cdb3d3314ee23da96c7dcd9a5417655fc3e2d4175d0bef2dee8",
+  "raw_sha256": "8b0135f7d66adee2c8c24912e7a9f8e248aefd9ae6bcb3d3058dd8acf3d2143f",
+  "subjective_review": "Reference voice approved; individual line subjective review pending."
+}

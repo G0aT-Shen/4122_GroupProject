@@ -1,0 +1,60 @@
+{
+  "id": "night_3a0ba1e8b45e3d8d",
+  "speaker": "缄夜",
+  "text": "那句“不归”，你说得很轻。",
+  "resource": "Audio/Dialogue/night_3a0ba1e8b45e3d8d",
+  "mode": "speech",
+  "locations": [
+    "blessingAcquisitionConversations/night_after_both/lines/2"
+  ],
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "reference_audio": "docs/evidence/current/deity-voice-integration-2026-10-21/sources/night-original-dry.wav",
+  "reference_sha256": "f2b37320adca4ef033d77f540d988de91e4974da24a3a6751c5aaa7c8d253a20",
+  "seed": 49657089,
+  "attempt": 0,
+  "batch_ids": [
+    "night_fb35d4906c414343",
+    "night_3a0ba1e8b45e3d8d"
+  ],
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 149,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0.12,
+    "rt60": 0.6,
+    "ir_seed": 4122400,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 3.78,
+  "raw_duration_seconds": 3.68,
+  "peak_dbfs": -10.641,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.98518,
+  "gain_db": -1.474,
+  "batch_generation_seconds": 6.5,
+  "peak_cuda_mib": 4649.4,
+  "output_sha256": "c48fbcd0f5c95348b8d25ca46b02e5ab0cc2e66f9afa8b850d8dbe7761b6575a",
+  "raw_sha256": "974ba67e7121fcd4c8c9c701e6a332143e1bf29c65d364a6b41c7a66df6ee4ab",
+  "subjective_review": "Reference voice approved; individual line subjective review pending.",
+  "reused_from_previous_production": "docs\\evidence\\current\\dialogue-voice-expansion-2026-10-24"
+}

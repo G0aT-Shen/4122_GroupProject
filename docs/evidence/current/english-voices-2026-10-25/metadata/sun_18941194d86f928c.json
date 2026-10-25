@@ -1,0 +1,60 @@
+{
+  "id": "sun_18941194d86f928c",
+  "speaker": "燧日",
+  "text": "Even the iron glows red.",
+  "resource": "Audio/Dialogue/en/sun_18941194d86f928c",
+  "mode": "speech",
+  "source_text": "铁都映红了。",
+  "synthesis_text": "Even the iron glows red.",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "language": "English",
+  "reference_audio": "Assets/_Project/Resources/Audio/Harbor/whisper_sun.wav",
+  "reference_sha256": "f31285d06e9dc7ea2fae82e8f3e172583b3b02d6d5067ce9e5b2960dbc2f9f9a",
+  "seed": 50538794,
+  "attempt": 0,
+  "batch_ids": [
+    "sun_f4460491919cd906",
+    "sun_18941194d86f928c"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 140,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 2.4,
+  "raw_duration_seconds": 2.08,
+  "peak_dbfs": -9.89,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.97307,
+  "gain_db": -0.159,
+  "contrast_speaker": null,
+  "contrast_reference_cosine": null,
+  "batch_generation_seconds": 4.485,
+  "peak_cuda_mib": 4864.3,
+  "output_sha256": "345b438a10bf77f68d179256e229fdea5264d08899a5b1daf227ec60eb9546f8",
+  "raw_sha256": "326aa72ddd5406489b976684e8e7afd9524c20e8f79fd32b7901131de85fffcb",
+  "subjective_review": "Original voice approved; cross-language timbre and individual English performance require subjective review."
+}

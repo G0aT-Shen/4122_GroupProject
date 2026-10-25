@@ -1,0 +1,59 @@
+{
+  "id": "nate_54ba7a4af36c6317",
+  "speaker": "奈特·沃德",
+  "text": "验视册上写着父亲的名字。他已经死在这间听室里了。",
+  "resource": "Audio/Dialogue/nate_54ba7a4af36c6317",
+  "mode": "speech",
+  "locations": [
+    "lines/evidence_listening_death_register"
+  ],
+  "synthesis_text": "验视册上写着父亲的名字。他已经死在这间听室里了。",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "reference_audio": "docs/evidence/current/protagonist-voice-trial-2026-10-24/qwen-v1/nate-a-raw.wav",
+  "reference_sha256": "87d6ad4026ffefbcb26ce8e40d487ee4ab1ef6e73722b0ed04eac9f13bf7eb94",
+  "seed": 50225014,
+  "attempt": 0,
+  "batch_ids": [
+    "nate_54ba7a4af36c6317",
+    "nate_ad1b8da5aa795ee6"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 282,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 4.42,
+  "raw_duration_seconds": 4.56,
+  "peak_dbfs": -3.967,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.99279,
+  "gain_db": -0.956,
+  "batch_generation_seconds": 10.468,
+  "peak_cuda_mib": 4696.4,
+  "output_sha256": "2e77053e949959ccad36006f350569a6ff3b53350177f94c8cc4ce1fc2e29358",
+  "raw_sha256": "ee1f96899eb86f3857092d17a37022e92234d7f3bccf16cd42d79522fbe7fc93",
+  "subjective_review": "Reference voice approved; individual line subjective review pending."
+}

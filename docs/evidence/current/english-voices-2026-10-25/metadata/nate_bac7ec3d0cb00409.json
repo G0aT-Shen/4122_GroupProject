@@ -1,0 +1,60 @@
+{
+  "id": "nate_bac7ec3d0cb00409",
+  "speaker": "奈特·沃德",
+  "text": "The page I brought back is very thin now. I need to put it away and examine it carefully at home.",
+  "mode": "speech",
+  "resource": "Audio/Dialogue/en/nate_bac7ec3d0cb00409",
+  "source_text": "带回来的这页纸已经很薄了。我得把它收好，回去仔细看。",
+  "synthesis_text": "The page I brought back is very thin now. I need to put it away and examine it carefully at home.",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "language": "English",
+  "reference_audio": "docs/evidence/current/protagonist-voice-trial-2026-10-24/qwen-v1/nate-a-raw.wav",
+  "reference_sha256": "87d6ad4026ffefbcb26ce8e40d487ee4ab1ef6e73722b0ed04eac9f13bf7eb94",
+  "seed": 48483458,
+  "attempt": 0,
+  "batch_ids": [
+    "nate_bac7ec3d0cb00409",
+    "nate_5c2187f771ce55b2"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 223,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 5.96,
+  "raw_duration_seconds": 5.92,
+  "peak_dbfs": -3.438,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.98573,
+  "gain_db": -0.848,
+  "contrast_speaker": null,
+  "contrast_reference_cosine": null,
+  "batch_generation_seconds": 14.187,
+  "peak_cuda_mib": 4775.7,
+  "output_sha256": "72410ecad51ff1c5adeeb64206f8da23c4426f89d517d19fa9b8a68e404ab492",
+  "raw_sha256": "b1197a90c66c877ab09f9e1acffeb748cc52b9d17db281c1dd899b5f73df2d5a",
+  "subjective_review": "Original voice approved; cross-language timbre and individual English performance require subjective review."
+}

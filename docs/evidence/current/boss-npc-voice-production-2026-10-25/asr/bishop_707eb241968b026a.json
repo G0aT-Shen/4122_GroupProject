@@ -1,0 +1,14 @@
+{
+  "id": "bishop_707eb241968b026a",
+  "expected": "你不是也在听。",
+  "recognized": "你不是也在听",
+  "sha256": "34901804506be8784f3c18e8e9cdf86a6cb2c1328795aabd82cd532f5bfd72cd",
+  "model": "sherpa-onnx-sense-voice-int8",
+  "device": "cpu",
+  "text_prompt": null,
+  "human_listening": false,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "policy": 1,
+  "pronunciation_policy": "Toneless pinyin screen; contextual 系 in 绳还系着 = ji4. ASR does not establish tone accuracy."
+}

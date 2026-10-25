@@ -1,0 +1,34 @@
+{
+  "id": "night_4381027aa4c686f9",
+  "expected": "Devouring Maw has already charged the debt to you.",
+  "recognized": "Devouring Mall has already charged the debt to you.",
+  "word_edit_distance": 1,
+  "word_error_rate": 0.1111,
+  "status": "screen_pass",
+  "sha256": "212857e98d1bdea1cf884a102e4fb691b31beee51e4a26b228a23cc92f9f3815",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false,
+  "independent_recheck": {
+    "model": "Systran/faster-whisper-medium",
+    "recognized": "Devouring Ma has already charged the debt to you.",
+    "word_edit_distance": 1,
+    "word_error_rate": 0.1111,
+    "text_prompt": null
+  },
+  "limited_lexicon_recheck": {
+    "model": "Systran/faster-whisper-medium",
+    "recognized": "Devouring Maw has already charged the debt to you.",
+    "word_edit_distance": 0,
+    "text_prompt": "Game character names: Kindled Sun; Muted Night; Devouring Maw.",
+    "whole_target_sentence_supplied": false,
+    "eligibility": "At least one unprompted hypothesis matches every word outside the three deity names.",
+    "unprompted_name_only_hypothesis": {
+      "model": "Systran/faster-whisper-small",
+      "recognized": "Devouring Mall has already charged the debt to you."
+    },
+    "human_listening": false
+  }
+}

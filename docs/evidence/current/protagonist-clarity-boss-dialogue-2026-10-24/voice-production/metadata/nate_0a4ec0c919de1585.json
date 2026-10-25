@@ -1,0 +1,59 @@
+{
+  "id": "nate_0a4ec0c919de1585",
+  "speaker": "奈特·沃德",
+  "text": "手记揣得够深，潮气进不去。你的声音却还是跟了进来。",
+  "resource": "Audio/Dialogue/nate_0a4ec0c919de1585",
+  "mode": "speech",
+  "locations": [
+    "godConversations/night_ambient_06/lines/1"
+  ],
+  "synthesis_text": "手记揣得够深，潮气进不去。你的声音却还是跟了进来。",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "reference_audio": "docs/evidence/current/protagonist-voice-trial-2026-10-24/qwen-v1/nate-a-raw.wav",
+  "reference_sha256": "87d6ad4026ffefbcb26ce8e40d487ee4ab1ef6e73722b0ed04eac9f13bf7eb94",
+  "seed": 48871668,
+  "attempt": 0,
+  "batch_ids": [
+    "nate_1861f62e0d6495c4",
+    "nate_0a4ec0c919de1585"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 243,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 5.84,
+  "raw_duration_seconds": 6.0,
+  "peak_dbfs": -3.069,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.99176,
+  "gain_db": -0.968,
+  "batch_generation_seconds": 12.0,
+  "peak_cuda_mib": 4704.0,
+  "output_sha256": "f9f9f554b1b6fc177c6d74fe0897b2b75f53960602a95bd1c7878d6ac907dfd9",
+  "raw_sha256": "004d3be323fc8234011c2d54b7bfbbf12e60367a02a841110c0bb65401ca94cf",
+  "subjective_review": "Reference voice approved; individual line subjective review pending."
+}

@@ -1,0 +1,25 @@
+{
+  "id": "sun_c4cb6f9c7a3d7da1",
+  "expected": "你的眼睛倒一直望着我。",
+  "recognized": "你的眼睛倒一直望着我",
+  "model": "sherpa-onnx-sensevoice-int8",
+  "source_sha256": "c2d8910f9b5cbed5742dec6b6235f351f57d96027af2ef61b15de2c0d3d64ca4",
+  "text_prompt": null,
+  "pinyin_edit_distance": 0,
+  "best_catalog_matches": [
+    {
+      "distance": 0,
+      "id": "sun_c4cb6f9c7a3d7da1"
+    },
+    {
+      "distance": 7,
+      "id": "sun_1e08ed260696ed3c"
+    },
+    {
+      "distance": 7,
+      "id": "sun_554cac5146d3c093"
+    }
+  ],
+  "status": "screen_pass",
+  "listened": false
+}

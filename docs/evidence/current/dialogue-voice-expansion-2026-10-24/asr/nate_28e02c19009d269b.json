@@ -1,0 +1,14 @@
+{
+  "id": "nate_28e02c19009d269b",
+  "expected": "管子里还有声。不是他的嘴。",
+  "recognized": "管子里还有声,不是他的嘴。",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "35aaf3254fbcb9b5b7b2c8eb824d93dfc095c3c01b52b5736bbff2d9cdc1e4f7",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

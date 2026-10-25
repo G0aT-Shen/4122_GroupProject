@@ -28,6 +28,8 @@ namespace Whisper.Player
         private readonly List<RaycastHit2D> _obstructions = new(16);
         private PlayerController _controller;
         private Health _health;
+        private SanState _san;
+        private System.Random _sanRandom = new System.Random(412220);
         private PrototypeInput _input;
         private BlessingCombatRuntime _blessings;
         public void SetBlessingRuntime(BlessingCombatRuntime runtime) => _blessings=runtime;
@@ -68,6 +70,7 @@ namespace Whisper.Player
         {
             _controller = GetComponent<PlayerController>();
             _health = GetComponent<Health>();
+            _san = GetComponent<SanState>();
             _input = GetComponent<PrototypeInput>();
             if (profile == null) _runtimeProfile = ScriptableObject.CreateInstance<CombatProfile>();
             if (enemyLayers.value == 0) enemyLayers = LayerMask.GetMask("Enemy");
@@ -78,7 +81,7 @@ namespace Whisper.Player
         private void OnDamaged(int amount) { CancelAttack(); }
 
         private bool CanAct() => isActiveAndEnabled && _controlsEnabled && _health != null && !_health.IsDead &&
-            _input.GameplayActive && !_controller.IsStunned;
+            (_san == null || _san.Current > 0) && _input.GameplayActive && !_controller.IsStunned;
 
         private void Update()
         {
@@ -205,6 +208,9 @@ namespace Whisper.Player
             var fallback = _input.Move.sqrMagnitude > .01f ? _input.Move : _controller.Facing;
             AttackDirection = _input.AimDirection(transform.position, fallback).normalized;
             if (AttackDirection.sqrMagnitude < .1f) AttackDirection = Vector2.right;
+            if (_san != null && _san.Current > 0 && _san.Current < 25)
+                AttackDirection = SanGameplayRules.DeviateAttack(AttackDirection, _san.Current,
+                    _sanRandom.NextDouble(), _sanRandom.NextDouble());
             _controller.Face(AttackDirection);
         }
 

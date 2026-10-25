@@ -1,0 +1,761 @@
+{
+  "name": "drowned_ghost",
+  "source": "gdd/design/art/source/san_visions_2026_10_20/drowned_ghost_turnaround_sunburst_source.png",
+  "source_sha256": "15a8210c30e9d4754cecc48c18fc9ac0121a44175d87198ad50c114892d45f0e",
+  "source_dimensions": [
+    1536,
+    1024
+  ],
+  "grid": [
+    4,
+    2
+  ],
+  "direction_order": [
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne",
+    "e",
+    "se"
+  ],
+  "alpha_mode": "preserved_source_cutout",
+  "source_alpha_cleanup_threshold": 3,
+  "original_alpha": {
+    "extrema": [
+      0,
+      254
+    ],
+    "transparent_pixels": 1020351,
+    "fully_opaque_pixels": 0,
+    "soft_pixels": 552513,
+    "nonzero_bbox": [
+      33,
+      1,
+      1516,
+      1024
+    ],
+    "substantial_bbox": [
+      98,
+      16,
+      1434,
+      992
+    ]
+  },
+  "output_dimensions": [
+    512,
+    768
+  ],
+  "shared_scale": 1.5397489539748954,
+  "foot_anchor": [
+    256,
+    752
+  ],
+  "importer": {
+    "pixels_per_unit": 256,
+    "filter": "bilinear",
+    "mipmaps": false,
+    "compression": "none",
+    "pivot": [
+      0.5,
+      0.020833333333333332
+    ]
+  },
+  "contactsheet": "gdd/design/art/source/san_visions_2026_10_20/drowned_ghost_turnaround_contactsheet.png",
+  "annotated_source_grid": "gdd/design/art/source/san_visions_2026_10_20/drowned_ghost_turnaround_source_grid.png",
+  "outputs_unique": true,
+  "warnings": [],
+  "technical_checks_pass": true,
+  "visual_direction_review": "2026-10-20 root visually inspected both checkerboard contact sheets: front/profile/back present, asymmetry not mirrored, no background blocks or cut limbs",
+  "frames": [
+    {
+      "direction": "s",
+      "grid_index": 0,
+      "source_cell": [
+        0,
+        0,
+        384,
+        512
+      ],
+      "source_cell_dimensions": [
+        384,
+        512
+      ],
+      "source_alpha": {
+        "extrema": [
+          0,
+          254
+        ],
+        "transparent_pixels": 138670,
+        "fully_opaque_pixels": 0,
+        "soft_pixels": 57938,
+        "nonzero_bbox": [
+          106,
+          15,
+          291,
+          488
+        ],
+        "substantial_bbox": [
+          107,
+          16,
+          290,
+          486
+        ]
+      },
+      "source_border_contacts": [],
+      "soft_border_contacts": [],
+      "crop_bbox": [
+        106,
+        15,
+        291,
+        488
+      ],
+      "output": "Assets/_Project/Resources/SanVisions/drowned_ghost_s.png",
+      "output_sha256": "bfd726ea26b70e014b2425b2fedbb34359cf5c6db90e824287d1f9e8a5734525",
+      "dimensions": [
+        512,
+        768
+      ],
+      "scaled_size": [
+        285,
+        728
+      ],
+      "placement": [
+        114,
+        24
+      ],
+      "foot_anchor": [
+        256,
+        752
+      ],
+      "shared_scale": 1.5397489539748954,
+      "output_alpha": {
+        "extrema": [
+          0,
+          255
+        ],
+        "transparent_pixels": 252943,
+        "fully_opaque_pixels": 106,
+        "soft_pixels": 140167,
+        "nonzero_bbox": [
+          114,
+          24,
+          399,
+          752
+        ],
+        "substantial_bbox": [
+          116,
+          25,
+          397,
+          749
+        ]
+      },
+      "output_border_contacts": [],
+      "mirrored": false,
+      "rotated": false
+    },
+    {
+      "direction": "sw",
+      "grid_index": 1,
+      "source_cell": [
+        384,
+        0,
+        768,
+        512
+      ],
+      "source_cell_dimensions": [
+        384,
+        512
+      ],
+      "source_alpha": {
+        "extrema": [
+          0,
+          254
+        ],
+        "transparent_pixels": 138861,
+        "fully_opaque_pixels": 0,
+        "soft_pixels": 57747,
+        "nonzero_bbox": [
+          89,
+          14,
+          277,
+          492
+        ],
+        "substantial_bbox": [
+          90,
+          16,
+          276,
+          488
+        ]
+      },
+      "source_border_contacts": [],
+      "soft_border_contacts": [],
+      "crop_bbox": [
+        89,
+        14,
+        277,
+        492
+      ],
+      "output": "Assets/_Project/Resources/SanVisions/drowned_ghost_sw.png",
+      "output_sha256": "29254572da341749fb36f99bf16759741c220640ae9c249aee057062e7ef20de",
+      "dimensions": [
+        512,
+        768
+      ],
+      "scaled_size": [
+        289,
+        736
+      ],
+      "placement": [
+        112,
+        16
+      ],
+      "foot_anchor": [
+        256,
+        752
+      ],
+      "shared_scale": 1.5397489539748954,
+      "output_alpha": {
+        "extrema": [
+          0,
+          255
+        ],
+        "transparent_pixels": 254257,
+        "fully_opaque_pixels": 92,
+        "soft_pixels": 138867,
+        "nonzero_bbox": [
+          112,
+          16,
+          401,
+          752
+        ],
+        "substantial_bbox": [
+          114,
+          18,
+          400,
+          745
+        ]
+      },
+      "output_border_contacts": [],
+      "mirrored": false,
+      "rotated": false
+    },
+    {
+      "direction": "w",
+      "grid_index": 2,
+      "source_cell": [
+        768,
+        0,
+        1152,
+        512
+      ],
+      "source_cell_dimensions": [
+        384,
+        512
+      ],
+      "source_alpha": {
+        "extrema": [
+          0,
+          253
+        ],
+        "transparent_pixels": 150466,
+        "fully_opaque_pixels": 0,
+        "soft_pixels": 46142,
+        "nonzero_bbox": [
+          97,
+          16,
+          284,
+          492
+        ],
+        "substantial_bbox": [
+          97,
+          16,
+          283,
+          488
+        ]
+      },
+      "source_border_contacts": [],
+      "soft_border_contacts": [],
+      "crop_bbox": [
+        97,
+        16,
+        284,
+        492
+      ],
+      "output": "Assets/_Project/Resources/SanVisions/drowned_ghost_w.png",
+      "output_sha256": "801e8ed6a769454523d4f3a9b42e061373fbca2e5d369ffe1ad4361ce2a4dbc3",
+      "dimensions": [
+        512,
+        768
+      ],
+      "scaled_size": [
+        288,
+        733
+      ],
+      "placement": [
+        112,
+        19
+      ],
+      "foot_anchor": [
+        256,
+        752
+      ],
+      "shared_scale": 1.5397489539748954,
+      "output_alpha": {
+        "extrema": [
+          0,
+          255
+        ],
+        "transparent_pixels": 281642,
+        "fully_opaque_pixels": 61,
+        "soft_pixels": 111513,
+        "nonzero_bbox": [
+          112,
+          19,
+          400,
+          752
+        ],
+        "substantial_bbox": [
+          113,
+          19,
+          398,
+          745
+        ]
+      },
+      "output_border_contacts": [],
+      "mirrored": false,
+      "rotated": false
+    },
+    {
+      "direction": "nw",
+      "grid_index": 3,
+      "source_cell": [
+        1152,
+        0,
+        1536,
+        512
+      ],
+      "source_cell_dimensions": [
+        384,
+        512
+      ],
+      "source_alpha": {
+        "extrema": [
+          0,
+          253
+        ],
+        "transparent_pixels": 139117,
+        "fully_opaque_pixels": 0,
+        "soft_pixels": 57491,
+        "nonzero_bbox": [
+          70,
+          15,
+          278,
+          490
+        ],
+        "substantial_bbox": [
+          72,
+          16,
+          276,
+          488
+        ]
+      },
+      "source_border_contacts": [],
+      "soft_border_contacts": [],
+      "crop_bbox": [
+        70,
+        15,
+        278,
+        490
+      ],
+      "output": "Assets/_Project/Resources/SanVisions/drowned_ghost_nw.png",
+      "output_sha256": "99ee78a9711941acd6c3462784373316b6afbbb00041bd65f7f69d6dad8cb34e",
+      "dimensions": [
+        512,
+        768
+      ],
+      "scaled_size": [
+        320,
+        731
+      ],
+      "placement": [
+        96,
+        21
+      ],
+      "foot_anchor": [
+        256,
+        752
+      ],
+      "shared_scale": 1.5397489539748954,
+      "output_alpha": {
+        "extrema": [
+          0,
+          255
+        ],
+        "transparent_pixels": 254639,
+        "fully_opaque_pixels": 73,
+        "soft_pixels": 138504,
+        "nonzero_bbox": [
+          96,
+          21,
+          416,
+          752
+        ],
+        "substantial_bbox": [
+          99,
+          22,
+          413,
+          749
+        ]
+      },
+      "output_border_contacts": [],
+      "mirrored": false,
+      "rotated": false
+    },
+    {
+      "direction": "n",
+      "grid_index": 4,
+      "source_cell": [
+        0,
+        512,
+        384,
+        1024
+      ],
+      "source_cell_dimensions": [
+        384,
+        512
+      ],
+      "source_alpha": {
+        "extrema": [
+          0,
+          254
+        ],
+        "transparent_pixels": 136318,
+        "fully_opaque_pixels": 0,
+        "soft_pixels": 60290,
+        "nonzero_bbox": [
+          97,
+          6,
+          286,
+          479
+        ],
+        "substantial_bbox": [
+          98,
+          8,
+          285,
+          479
+        ]
+      },
+      "source_border_contacts": [],
+      "soft_border_contacts": [],
+      "crop_bbox": [
+        97,
+        6,
+        286,
+        479
+      ],
+      "output": "Assets/_Project/Resources/SanVisions/drowned_ghost_n.png",
+      "output_sha256": "bea3ee086cc8faa73eb2519b8a0d57418708ff6bb60dfa0a32cecb206a4a185e",
+      "dimensions": [
+        512,
+        768
+      ],
+      "scaled_size": [
+        291,
+        728
+      ],
+      "placement": [
+        111,
+        24
+      ],
+      "foot_anchor": [
+        256,
+        752
+      ],
+      "shared_scale": 1.5397489539748954,
+      "output_alpha": {
+        "extrema": [
+          0,
+          255
+        ],
+        "transparent_pixels": 247791,
+        "fully_opaque_pixels": 82,
+        "soft_pixels": 145343,
+        "nonzero_bbox": [
+          111,
+          24,
+          402,
+          752
+        ],
+        "substantial_bbox": [
+          112,
+          27,
+          401,
+          752
+        ]
+      },
+      "output_border_contacts": [],
+      "mirrored": false,
+      "rotated": false
+    },
+    {
+      "direction": "ne",
+      "grid_index": 5,
+      "source_cell": [
+        384,
+        512,
+        768,
+        1024
+      ],
+      "source_cell_dimensions": [
+        384,
+        512
+      ],
+      "source_alpha": {
+        "extrema": [
+          0,
+          254
+        ],
+        "transparent_pixels": 138371,
+        "fully_opaque_pixels": 0,
+        "soft_pixels": 58237,
+        "nonzero_bbox": [
+          82,
+          6,
+          270,
+          480
+        ],
+        "substantial_bbox": [
+          85,
+          8,
+          266,
+          479
+        ]
+      },
+      "source_border_contacts": [],
+      "soft_border_contacts": [],
+      "crop_bbox": [
+        82,
+        6,
+        270,
+        480
+      ],
+      "output": "Assets/_Project/Resources/SanVisions/drowned_ghost_ne.png",
+      "output_sha256": "961a8087212ff561c8130670cc1ed2ba648e148048c5573cc1d877d1628df717",
+      "dimensions": [
+        512,
+        768
+      ],
+      "scaled_size": [
+        289,
+        730
+      ],
+      "placement": [
+        112,
+        22
+      ],
+      "foot_anchor": [
+        256,
+        752
+      ],
+      "shared_scale": 1.5397489539748954,
+      "output_alpha": {
+        "extrema": [
+          0,
+          255
+        ],
+        "transparent_pixels": 252792,
+        "fully_opaque_pixels": 62,
+        "soft_pixels": 140362,
+        "nonzero_bbox": [
+          112,
+          22,
+          401,
+          752
+        ],
+        "substantial_bbox": [
+          116,
+          25,
+          396,
+          751
+        ]
+      },
+      "output_border_contacts": [],
+      "mirrored": false,
+      "rotated": false
+    },
+    {
+      "direction": "e",
+      "grid_index": 6,
+      "source_cell": [
+        768,
+        512,
+        1152,
+        1024
+      ],
+      "source_cell_dimensions": [
+        384,
+        512
+      ],
+      "source_alpha": {
+        "extrema": [
+          0,
+          253
+        ],
+        "transparent_pixels": 149798,
+        "fully_opaque_pixels": 0,
+        "soft_pixels": 46810,
+        "nonzero_bbox": [
+          54,
+          8,
+          235,
+          479
+        ],
+        "substantial_bbox": [
+          56,
+          9,
+          233,
+          478
+        ]
+      },
+      "source_border_contacts": [],
+      "soft_border_contacts": [],
+      "crop_bbox": [
+        54,
+        8,
+        235,
+        479
+      ],
+      "output": "Assets/_Project/Resources/SanVisions/drowned_ghost_e.png",
+      "output_sha256": "b409f49fc6675f51a884a148897a122a49bbe63a75c4f5d72aba6d9c08596b29",
+      "dimensions": [
+        512,
+        768
+      ],
+      "scaled_size": [
+        279,
+        725
+      ],
+      "placement": [
+        117,
+        27
+      ],
+      "foot_anchor": [
+        256,
+        752
+      ],
+      "shared_scale": 1.5397489539748954,
+      "output_alpha": {
+        "extrema": [
+          0,
+          255
+        ],
+        "transparent_pixels": 280181,
+        "fully_opaque_pixels": 35,
+        "soft_pixels": 113000,
+        "nonzero_bbox": [
+          117,
+          27,
+          396,
+          752
+        ],
+        "substantial_bbox": [
+          120,
+          28,
+          393,
+          751
+        ]
+      },
+      "output_border_contacts": [],
+      "mirrored": false,
+      "rotated": false
+    },
+    {
+      "direction": "se",
+      "grid_index": 7,
+      "source_cell": [
+        1152,
+        512,
+        1536,
+        1024
+      ],
+      "source_cell_dimensions": [
+        384,
+        512
+      ],
+      "source_alpha": {
+        "extrema": [
+          0,
+          254
+        ],
+        "transparent_pixels": 137795,
+        "fully_opaque_pixels": 0,
+        "soft_pixels": 58813,
+        "nonzero_bbox": [
+          56,
+          5,
+          285,
+          480
+        ],
+        "substantial_bbox": [
+          58,
+          8,
+          282,
+          480
+        ]
+      },
+      "source_border_contacts": [],
+      "soft_border_contacts": [],
+      "crop_bbox": [
+        56,
+        5,
+        285,
+        480
+      ],
+      "output": "Assets/_Project/Resources/SanVisions/drowned_ghost_se.png",
+      "output_sha256": "6e3865dc177ab51ac0ec0e29f33f966994150d10fd32ff1a978865d8c7114ba5",
+      "dimensions": [
+        512,
+        768
+      ],
+      "scaled_size": [
+        353,
+        731
+      ],
+      "placement": [
+        80,
+        21
+      ],
+      "foot_anchor": [
+        256,
+        752
+      ],
+      "shared_scale": 1.5397489539748954,
+      "output_alpha": {
+        "extrema": [
+          0,
+          255
+        ],
+        "transparent_pixels": 251207,
+        "fully_opaque_pixels": 65,
+        "soft_pixels": 141944,
+        "nonzero_bbox": [
+          80,
+          21,
+          433,
+          752
+        ],
+        "substantial_bbox": [
+          83,
+          25,
+          428,
+          752
+        ]
+      },
+      "output_border_contacts": [],
+      "mirrored": false,
+      "rotated": false
+    }
+  ]
+}

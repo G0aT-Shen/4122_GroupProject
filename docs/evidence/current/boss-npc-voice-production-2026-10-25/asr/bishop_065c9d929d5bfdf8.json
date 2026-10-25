@@ -1,0 +1,14 @@
+{
+  "id": "bishop_065c9d929d5bfdf8",
+  "expected": "管道不会认错声音。",
+  "recognized": "管道不会认错声音",
+  "sha256": "a6ab6a5f55f88ea8484326a4345ca1766a3c4d4fd0eb315ac21e284233d8a098",
+  "model": "sherpa-onnx-sense-voice-int8",
+  "device": "cpu",
+  "text_prompt": null,
+  "human_listening": false,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "policy": 1,
+  "pronunciation_policy": "Toneless pinyin screen; contextual 系 in 绳还系着 = ji4. ASR does not establish tone accuracy."
+}

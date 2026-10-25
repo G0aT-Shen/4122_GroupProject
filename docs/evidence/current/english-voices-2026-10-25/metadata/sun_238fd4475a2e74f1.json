@@ -1,0 +1,60 @@
+{
+  "id": "sun_238fd4475a2e74f1",
+  "speaker": "燧日",
+  "text": "Staring at a death record will not change it.",
+  "resource": "Audio/Dialogue/en/sun_238fd4475a2e74f1",
+  "mode": "speech",
+  "source_text": "纸上的死讯，不会因你盯着它而改。",
+  "synthesis_text": "Staring at a death record will not change it.",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "language": "English",
+  "reference_audio": "Assets/_Project/Resources/Audio/Harbor/whisper_sun.wav",
+  "reference_sha256": "f31285d06e9dc7ea2fae82e8f3e172583b3b02d6d5067ce9e5b2960dbc2f9f9a",
+  "seed": 57615407,
+  "attempt": 0,
+  "batch_ids": [
+    "sun_6018e7c06e8a4bcd",
+    "sun_238fd4475a2e74f1"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 140,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 2.64,
+  "raw_duration_seconds": 2.4,
+  "peak_dbfs": -8.003,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.94235,
+  "gain_db": 0.075,
+  "contrast_speaker": null,
+  "contrast_reference_cosine": null,
+  "batch_generation_seconds": 8.141,
+  "peak_cuda_mib": 4864.3,
+  "output_sha256": "9db6a2d48dc0c4400af715d40e6bb56763e5b7f4d67e7a4baedbb3c98f5912d4",
+  "raw_sha256": "6495e396cf492ea3575f43823a4424c8242c70a8467b70b91dfffd524340e95e",
+  "subjective_review": "Original voice approved; cross-language timbre and individual English performance require subjective review."
+}

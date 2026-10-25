@@ -1,0 +1,14 @@
+{
+  "id": "nate_da87828030f8c527",
+  "expected": "我在听。那声音还没断。",
+  "recognized": "我在聽,那聲音還沒斷。",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "30442d52dfd45f3e35c005209a80429de8c7d776a92826a654222c648dae5bd5",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

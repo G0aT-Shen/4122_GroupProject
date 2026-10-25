@@ -1,0 +1,2679 @@
+{
+  "version": 1,
+  "scope": [
+    "奈特·沃德",
+    "缄夜"
+  ],
+  "source_catalog_sha256": "c9f14eb371045bf7fd5c0c3697985faa2dcb94a8e44f428a2fe5d366760bf7ab",
+  "references": {
+    "奈特·沃德": {
+      "audio": "docs/evidence/current/protagonist-voice-trial-2026-10-24/qwen-v1/nate-a-raw.wav",
+      "text": "是他的笔迹。最后一页，停在钟楼下。字在你座前。写字的人呢？听见，不算答应。",
+      "approval": "docs/evidence/current/protagonist-voice-trial-2026-10-24/approval.json",
+      "sha256": "87d6ad4026ffefbcb26ce8e40d487ee4ab1ef6e73722b0ed04eac9f13bf7eb94"
+    },
+    "缄夜": {
+      "audio": "docs/evidence/current/deity-voice-integration-2026-10-21/sources/night-original-dry.wav",
+      "text": "别出声，它在听。",
+      "approval": "tools/approved_harbor_voices.json",
+      "sha256": "f2b37320adca4ef033d77f540d988de91e4974da24a3a6751c5aaa7c8d253a20"
+    }
+  },
+  "entries": [
+    {
+      "id": "nate_4814020fdcadb4db",
+      "speaker": "奈特·沃德",
+      "text": "这些字和手记里的笔迹一样。写字的人来过这里，后来去了哪儿？",
+      "resource": "Audio/Dialogue/nate_4814020fdcadb4db",
+      "mode": "speech",
+      "locations": [
+        "lines/boss_arrival_02"
+      ]
+    },
+    {
+      "id": "nate_259271eaacfb9a51",
+      "speaker": "奈特·沃德",
+      "text": "那我就查清楚，这些被抹掉的名字原来属于谁。",
+      "resource": "Audio/Dialogue/nate_259271eaacfb9a51",
+      "mode": "speech",
+      "locations": [
+        "lines/boss_arrival_04"
+      ]
+    },
+    {
+      "id": "nate_0ade6cd6271742ac",
+      "speaker": "奈特·沃德",
+      "text": "验视册写得很清楚，父亲已经死了。别再骗我等他开口。",
+      "resource": "Audio/Dialogue/nate_0ade6cd6271742ac",
+      "mode": "speech",
+      "locations": [
+        "lines/boss_return_02"
+      ]
+    },
+    {
+      "id": "nate_c8e4435e032f7036",
+      "speaker": "奈特·沃德",
+      "text": "我听得出，声音是从管道里传来的。",
+      "resource": "Audio/Dialogue/nate_c8e4435e032f7036",
+      "mode": "speech",
+      "locations": [
+        "lines/boss_return_04"
+      ]
+    },
+    {
+      "id": "nate_a42a5857a3f57902",
+      "speaker": "奈特·沃德",
+      "text": "这些空凳子原来坐着什么人？他们现在在哪儿？",
+      "resource": "Audio/Dialogue/nate_a42a5857a3f57902",
+      "mode": "speech",
+      "locations": [
+        "lines/boss_phase2_02"
+      ]
+    },
+    {
+      "id": "nate_e4cd4a53fd99347e",
+      "speaker": "奈特·沃德",
+      "text": "现在只有你在替他们说话。我想听他们自己的回答。",
+      "resource": "Audio/Dialogue/nate_e4cd4a53fd99347e",
+      "mode": "speech",
+      "locations": [
+        "lines/boss_phase2_04"
+      ]
+    },
+    {
+      "id": "nate_4150381e971a0a7e",
+      "speaker": "奈特·沃德",
+      "text": "你的嘴已经不动了，声音却还在。那声音到底从哪儿来的？",
+      "resource": "Audio/Dialogue/nate_4150381e971a0a7e",
+      "mode": "speech",
+      "locations": [
+        "lines/boss_trueform_02"
+      ]
+    },
+    {
+      "id": "nate_1d3c3999464d9694",
+      "speaker": "奈特·沃德",
+      "text": "我听见了，但这不代表我答应替你说话。",
+      "resource": "Audio/Dialogue/nate_1d3c3999464d9694",
+      "mode": "speech",
+      "locations": [
+        "lines/boss_trueform_04"
+      ]
+    },
+    {
+      "id": "nate_6126ad4c85ed967d",
+      "speaker": "奈特·沃德",
+      "text": "钟舌已经停了。我还得查清声音为什么没有停。",
+      "resource": "Audio/Dialogue/nate_6126ad4c85ed967d",
+      "mode": "speech",
+      "locations": [
+        "lines/boss_defeated_02"
+      ]
+    },
+    {
+      "id": "nate_44b106b1d3e33218",
+      "speaker": "奈特·沃德",
+      "text": "声音是从管口传来的。我去那里查。",
+      "resource": "Audio/Dialogue/nate_44b106b1d3e33218",
+      "mode": "speech",
+      "locations": [
+        "lines/boss_defeated_04"
+      ]
+    },
+    {
+      "id": "nate_91963b79fb56baf4",
+      "speaker": "奈特·沃德",
+      "text": "这笔迹我认得。手记最后一页提到了钟楼，我得去那里看看。",
+      "resource": "Audio/Dialogue/nate_91963b79fb56baf4",
+      "mode": "speech",
+      "locations": [
+        "lines/home_arrival",
+        "lines/home_clocktower_sketch"
+      ]
+    },
+    {
+      "id": "nate_5e4e2620d12fddcb",
+      "speaker": "奈特·沃德",
+      "text": "账上还看得清捕了多少鱼，船员的名字却被人刮掉了。",
+      "resource": "Audio/Dialogue/nate_5e4e2620d12fddcb",
+      "mode": "speech",
+      "locations": [
+        "lines/evidence_catch_ledger"
+      ]
+    },
+    {
+      "id": "nate_ff8c5d0f6aee6f71",
+      "speaker": "奈特·沃德",
+      "text": "名牌上的名字被刮过，刮痕还没被盐填满。",
+      "resource": "Audio/Dialogue/nate_ff8c5d0f6aee6f71",
+      "mode": "speech",
+      "locations": [
+        "lines/evidence_missing_register"
+      ]
+    },
+    {
+      "id": "nate_76328390d57a2814",
+      "speaker": "奈特·沃德",
+      "text": "写到钟声时，笔尖把纸都戳穿了。记录的人当时怎么了？",
+      "resource": "Audio/Dialogue/nate_76328390d57a2814",
+      "mode": "speech",
+      "locations": [
+        "lines/evidence_medical_notes"
+      ]
+    },
+    {
+      "id": "nate_28fa5940184d3f88",
+      "speaker": "奈特·沃德",
+      "text": "这里的字迹和手记一样。写手记的人到过主教座前。",
+      "resource": "Audio/Dialogue/nate_28fa5940184d3f88",
+      "mode": "speech",
+      "locations": [
+        "lines/evidence_chapel_margin",
+        "lines/boss_arrival"
+      ]
+    },
+    {
+      "id": "nate_e8ba932e062c6914",
+      "speaker": "奈特·沃德",
+      "text": "主教已经停了嘴，声音却还在继续。我得找到真正发声的地方。",
+      "resource": "Audio/Dialogue/nate_e8ba932e062c6914",
+      "mode": "speech",
+      "locations": [
+        "lines/boss_phase3"
+      ]
+    },
+    {
+      "id": "nate_72759c2a85b9a6dd",
+      "speaker": "奈特·沃德",
+      "text": "这是父亲写给我的信。这个收笔的习惯，我不会认错。",
+      "resource": "Audio/Dialogue/nate_72759c2a85b9a6dd",
+      "mode": "speech",
+      "locations": [
+        "lines/evidence_father_letter"
+      ]
+    },
+    {
+      "id": "nate_aa7fabe8e34f68b4",
+      "speaker": "奈特·沃德",
+      "text": "指导人写的是父亲的名字。印章完整，还附着他的义肢修补图。",
+      "resource": "Audio/Dialogue/nate_aa7fabe8e34f68b4",
+      "mode": "speech",
+      "locations": [
+        "lines/evidence_apprentice_record"
+      ]
+    },
+    {
+      "id": "nate_96493441462abfc7",
+      "speaker": "奈特·沃德",
+      "text": "上面那页的名字虽然被刮掉了，衬纸上却还留着字迹。",
+      "resource": "Audio/Dialogue/nate_96493441462abfc7",
+      "mode": "speech",
+      "locations": [
+        "lines/evidence_port_carbon"
+      ]
+    },
+    {
+      "id": "nate_7f5f57f472520832",
+      "speaker": "奈特·沃德",
+      "text": "名牌背面还有一枚铜印。这不是船上的记号，得查查它用在哪里。",
+      "resource": "Audio/Dialogue/nate_7f5f57f472520832",
+      "mode": "speech",
+      "locations": [
+        "lines/evidence_seat_tag"
+      ]
+    },
+    {
+      "id": "nate_ceba388ef527f2e8",
+      "speaker": "奈特·沃德",
+      "text": "港外来客也有这种指缝变化，旁边还特意记了“闻钟时”。",
+      "resource": "Audio/Dialogue/nate_ceba388ef527f2e8",
+      "mode": "speech",
+      "locations": [
+        "lines/evidence_bell_case_sheet"
+      ]
+    },
+    {
+      "id": "nate_e5212548c64e1987",
+      "speaker": "奈特·沃德",
+      "text": "失踪船员的名字都在座席簿上。他们被编进了礼拜堂的留听座席。",
+      "resource": "Audio/Dialogue/nate_e5212548c64e1987",
+      "mode": "speech",
+      "locations": [
+        "lines/evidence_choir_roster"
+      ]
+    },
+    {
+      "id": "nate_942c6cfb0a2aecd3",
+      "speaker": "奈特·沃德",
+      "text": "钟已经不响了，铜管里却还在传人声。声音不只是钟发出来的。",
+      "resource": "Audio/Dialogue/nate_942c6cfb0a2aecd3",
+      "mode": "speech",
+      "locations": [
+        "lines/evidence_bell_manifold"
+      ]
+    },
+    {
+      "id": "nate_8b1de345f22cecf3",
+      "speaker": "奈特·沃德",
+      "text": "封签写着父亲毁过名册。这截断刃也正好对得上纸上的刮痕。",
+      "resource": "Audio/Dialogue/nate_8b1de345f22cecf3",
+      "mode": "speech",
+      "locations": [
+        "lines/evidence_confiscated_blade"
+      ]
+    },
+    {
+      "id": "nate_38c3c31f8c991f2d",
+      "speaker": "奈特·沃德",
+      "text": "灯后并没有出口，只有一道连着铜管的窄听窗。",
+      "resource": "Audio/Dialogue/nate_38c3c31f8c991f2d",
+      "mode": "speech",
+      "locations": [
+        "lines/evidence_listening_lamp"
+      ]
+    },
+    {
+      "id": "nate_54ba7a4af36c6317",
+      "speaker": "奈特·沃德",
+      "text": "验视册上写着父亲的名字。他已经死在这间听室里了。",
+      "resource": "Audio/Dialogue/nate_54ba7a4af36c6317",
+      "mode": "speech",
+      "locations": [
+        "lines/evidence_listening_death_register"
+      ]
+    },
+    {
+      "id": "nate_ad1b8da5aa795ee6",
+      "speaker": "奈特·沃德",
+      "text": "这道补焊和父亲的义肢一样。他把义肢留在这里，从里面铆死了门。",
+      "resource": "Audio/Dialogue/nate_ad1b8da5aa795ee6",
+      "mode": "speech",
+      "locations": [
+        "lines/evidence_inner_bolt"
+      ]
+    },
+    {
+      "id": "nate_0cd0264d2c80ec48",
+      "speaker": "奈特·沃德",
+      "text": "门还是锁死的。听窗一合，管道里的声音就停了。",
+      "resource": "Audio/Dialogue/nate_0cd0264d2c80ec48",
+      "mode": "speech",
+      "locations": [
+        "lines/evidence_listening_seal"
+      ]
+    },
+    {
+      "id": "nate_cc4c80fc48eeb33b",
+      "speaker": "奈特·沃德",
+      "text": "上次打倒你以后，管道里的人声一直没有停。",
+      "resource": "Audio/Dialogue/nate_cc4c80fc48eeb33b",
+      "mode": "speech",
+      "locations": [
+        "lines/boss_multirun_repeatarrival_02"
+      ]
+    },
+    {
+      "id": "nate_1fdb630ccaa960f5",
+      "speaker": "奈特·沃德",
+      "text": "我回来是为了查管道，不是替你把那些话接着念下去。",
+      "resource": "Audio/Dialogue/nate_1fdb630ccaa960f5",
+      "mode": "speech",
+      "locations": [
+        "lines/boss_multirun_repeatarrival_04"
+      ]
+    },
+    {
+      "id": "nate_76552f49e63b8279",
+      "speaker": "奈特·沃德",
+      "text": "港口失踪的那些人，是被你们带到这里来的吗？",
+      "resource": "Audio/Dialogue/nate_76552f49e63b8279",
+      "mode": "speech",
+      "locations": [
+        "lines/boss_multirun_repeatphase2_02"
+      ]
+    },
+    {
+      "id": "nate_8d3fc2e857307da3",
+      "speaker": "奈特·沃德",
+      "text": "我会查清他们的去向。你回避也没有用。",
+      "resource": "Audio/Dialogue/nate_8d3fc2e857307da3",
+      "mode": "speech",
+      "locations": [
+        "lines/boss_multirun_repeatphase2_04"
+      ]
+    },
+    {
+      "id": "nate_272aa4fcc43464ee",
+      "speaker": "奈特·沃德",
+      "text": "你的身体下面也连着铜管。声音还经过那里。",
+      "resource": "Audio/Dialogue/nate_272aa4fcc43464ee",
+      "mode": "speech",
+      "locations": [
+        "lines/boss_multirun_repeattrueform_02"
+      ]
+    },
+    {
+      "id": "nate_5ec84e225c3e07cc",
+      "speaker": "奈特·沃德",
+      "text": "那我就沿着铜管，找到声音传来的地方。",
+      "resource": "Audio/Dialogue/nate_5ec84e225c3e07cc",
+      "mode": "speech",
+      "locations": [
+        "lines/boss_multirun_repeattrueform_04"
+      ]
+    },
+    {
+      "id": "nate_5a347ca691f40a0f",
+      "speaker": "奈特·沃德",
+      "text": "打倒你也没能让管道安静下来。后面还有东西得查。",
+      "resource": "Audio/Dialogue/nate_5a347ca691f40a0f",
+      "mode": "speech",
+      "locations": [
+        "lines/boss_multirun_repeatdefeated_02"
+      ]
+    },
+    {
+      "id": "nate_c914c41581298c4f",
+      "speaker": "奈特·沃德",
+      "text": "把记录留下。比起你的话，我更相信纸上能核对的东西。",
+      "resource": "Audio/Dialogue/nate_c914c41581298c4f",
+      "mode": "speech",
+      "locations": [
+        "lines/boss_multirun_repeatdefeated_04"
+      ]
+    },
+    {
+      "id": "nate_627056a71f2e9cf0",
+      "speaker": "奈特·沃德",
+      "text": "验视册上，那些人的名字后面都写着死讯。你还在叫他们听。",
+      "resource": "Audio/Dialogue/nate_627056a71f2e9cf0",
+      "mode": "speech",
+      "locations": [
+        "lines/boss_multirun_knowndeathphase2_02"
+      ]
+    },
+    {
+      "id": "nate_d8dacc43e72f1313",
+      "speaker": "奈特·沃德",
+      "text": "我要记下他们是谁，不是替你把他们的话继续念下去。",
+      "resource": "Audio/Dialogue/nate_d8dacc43e72f1313",
+      "mode": "speech",
+      "locations": [
+        "lines/boss_multirun_knowndeathphase2_04"
+      ]
+    },
+    {
+      "id": "nate_457659336604dfe3",
+      "speaker": "奈特·沃德",
+      "text": "父亲已经死了。你却还把他算成会听你说话的人。",
+      "resource": "Audio/Dialogue/nate_457659336604dfe3",
+      "mode": "speech",
+      "locations": [
+        "lines/boss_multirun_knowndeathtrueform_02"
+      ]
+    },
+    {
+      "id": "nate_1a61054409e6144d",
+      "speaker": "奈特·沃德",
+      "text": "人已经死了，名字也不归你拿来差遣。",
+      "resource": "Audio/Dialogue/nate_1a61054409e6144d",
+      "mode": "speech",
+      "locations": [
+        "lines/boss_multirun_knowndeathtrueform_04"
+      ]
+    },
+    {
+      "id": "nate_6c2544c06255582a",
+      "speaker": "奈特·沃德",
+      "text": "验视册已经说明父亲死在哪里。听室里还发生过什么，我会继续查。",
+      "resource": "Audio/Dialogue/nate_6c2544c06255582a",
+      "mode": "speech",
+      "locations": [
+        "lines/boss_multirun_knowndeathdefeated_02"
+      ]
+    },
+    {
+      "id": "nate_292501cb51eea087",
+      "speaker": "奈特·沃德",
+      "text": "下一步，我要去查听室外面的那道窄窗。",
+      "resource": "Audio/Dialogue/nate_292501cb51eea087",
+      "mode": "speech",
+      "locations": [
+        "lines/boss_multirun_knowndeathdefeated_04"
+      ]
+    },
+    {
+      "id": "nate_c7952b2cf49ca9d5",
+      "speaker": "奈特·沃德",
+      "text": "听窗已经封住了。那扇从里面锁死的门，我也不会打开。",
+      "resource": "Audio/Dialogue/nate_c7952b2cf49ca9d5",
+      "mode": "speech",
+      "locations": [
+        "lines/boss_multirun_sealedarrival_02"
+      ]
+    },
+    {
+      "id": "nate_c0da7fb56d15701c",
+      "speaker": "奈特·沃德",
+      "text": "我听得见你的声音，但不会替你把话传下去。",
+      "resource": "Audio/Dialogue/nate_c0da7fb56d15701c",
+      "mode": "speech",
+      "locations": [
+        "lines/boss_multirun_sealedarrival_04"
+      ]
+    },
+    {
+      "id": "nate_c117bf77be97599c",
+      "speaker": "奈特·沃德",
+      "text": "听窗封住了，那些坐过这里的人也不能就这么被忘掉。",
+      "resource": "Audio/Dialogue/nate_c117bf77be97599c",
+      "mode": "speech",
+      "locations": [
+        "lines/boss_multirun_sealedphase2_02"
+      ]
+    },
+    {
+      "id": "nate_21b919c77bac5937",
+      "speaker": "奈特·沃德",
+      "text": "他们的名字会留在记录里。我不会再替你念给谁听。",
+      "resource": "Audio/Dialogue/nate_21b919c77bac5937",
+      "mode": "speech",
+      "locations": [
+        "lines/boss_multirun_sealedphase2_04"
+      ]
+    },
+    {
+      "id": "nate_ef44bc145b419655",
+      "speaker": "奈特·沃德",
+      "text": "听窗已经封住。那条管道现在传不出听室的声音了。",
+      "resource": "Audio/Dialogue/nate_ef44bc145b419655",
+      "mode": "speech",
+      "locations": [
+        "lines/boss_multirun_sealedtrueform_02"
+      ]
+    },
+    {
+      "id": "nate_e848272daa4478ab",
+      "speaker": "奈特·沃德",
+      "text": "可你还能出声。看来那道听窗不是你唯一的声音来源。",
+      "resource": "Audio/Dialogue/nate_e848272daa4478ab",
+      "mode": "speech",
+      "locations": [
+        "lines/boss_multirun_sealedtrueform_04"
+      ]
+    },
+    {
+      "id": "nate_2fe34cc229d0791b",
+      "speaker": "奈特·沃德",
+      "text": "我明白，铜片只隔断了这一条通路。其他声音还得继续查。",
+      "resource": "Audio/Dialogue/nate_2fe34cc229d0791b",
+      "mode": "speech",
+      "locations": [
+        "lines/boss_multirun_sealeddefeated_02"
+      ]
+    },
+    {
+      "id": "nate_9877e5cc2a5ced37",
+      "speaker": "奈特·沃德",
+      "text": "我会继续调查，但那扇封死的门得保持原样。",
+      "resource": "Audio/Dialogue/nate_9877e5cc2a5ced37",
+      "mode": "speech",
+      "locations": [
+        "lines/boss_multirun_sealeddefeated_04"
+      ]
+    },
+    {
+      "id": "nate_cf785b0181094dfd",
+      "speaker": "奈特·沃德",
+      "text": "纸背还留着压痕。我把它带回岸上，借灯光仔细看看。",
+      "resource": "Audio/Dialogue/nate_cf785b0181094dfd",
+      "mode": "speech",
+      "locations": [
+        "lines/boss_victory_repeat"
+      ]
+    },
+    {
+      "id": "nate_2b2532cfdc9cc0c8",
+      "speaker": "奈特·沃德",
+      "text": "父亲的死讯已经记下了。我还得查清听室外面的机关。",
+      "resource": "Audio/Dialogue/nate_2b2532cfdc9cc0c8",
+      "mode": "speech",
+      "locations": [
+        "lines/boss_victory_father_death"
+      ]
+    },
+    {
+      "id": "nate_0f39f31dbf2af495",
+      "speaker": "奈特·沃德",
+      "text": "听室的管道还是安静的。那扇封死的门，也该继续关着。",
+      "resource": "Audio/Dialogue/nate_0f39f31dbf2af495",
+      "mode": "speech",
+      "locations": [
+        "lines/boss_victory_sealed"
+      ]
+    },
+    {
+      "id": "nate_bb2a27d10e7f48b5",
+      "speaker": "奈特·沃德",
+      "text": "那道光后面是谁？我看不清你。",
+      "resource": "Audio/Dialogue/nate_bb2a27d10e7f48b5",
+      "mode": "speech",
+      "locations": [
+        "godConversations/sun_01/lines/1"
+      ]
+    },
+    {
+      "id": "nate_38572d1b7b60932f",
+      "speaker": "奈特·沃德",
+      "text": "燧日。我只是念了你的名字，这就算答应你了？",
+      "resource": "Audio/Dialogue/nate_38572d1b7b60932f",
+      "mode": "speech",
+      "locations": [
+        "godConversations/sun_02/lines/1"
+      ]
+    },
+    {
+      "id": "nate_e84610477a4f6945",
+      "speaker": "奈特·沃德",
+      "text": "光太亮了。我看得见光，却看不见你的脸。",
+      "resource": "Audio/Dialogue/nate_e84610477a4f6945",
+      "mode": "speech",
+      "locations": [
+        "godConversations/sun_03/lines/1"
+      ]
+    },
+    {
+      "id": "nate_1866b750fa07bcb2",
+      "speaker": "奈特·沃德",
+      "text": "义肢接缝很疼，手指却一点感觉也没有。",
+      "resource": "Audio/Dialogue/nate_1866b750fa07bcb2",
+      "mode": "speech",
+      "locations": [
+        "godConversations/sun_04/lines/1"
+      ]
+    },
+    {
+      "id": "nate_7781cf95a378be84",
+      "speaker": "奈特·沃德",
+      "text": "我已经擦过了。可义肢接缝里还在往外渗水。",
+      "resource": "Audio/Dialogue/nate_7781cf95a378be84",
+      "mode": "speech",
+      "locations": [
+        "godConversations/sun_05/lines/1"
+      ]
+    },
+    {
+      "id": "nate_a75e95b70aee2041",
+      "speaker": "奈特·沃德",
+      "text": "刚才火里传出了人声，听起来像是在叫我。",
+      "resource": "Audio/Dialogue/nate_a75e95b70aee2041",
+      "mode": "speech",
+      "locations": [
+        "godConversations/sun_06/lines/1"
+      ]
+    },
+    {
+      "id": "nate_a457512c47e0eeea",
+      "speaker": "奈特·沃德",
+      "text": "缄夜说，眼前那片黑暗要用祂的名字来称呼。",
+      "resource": "Audio/Dialogue/nate_a457512c47e0eeea",
+      "mode": "speech",
+      "locations": [
+        "godConversations/sun_cross_night/lines/1"
+      ]
+    },
+    {
+      "id": "nate_f0541cd8466169d0",
+      "speaker": "奈特·沃德",
+      "text": "噬渊把听见也算成欠债。我可没答应把自己交给祂。",
+      "resource": "Audio/Dialogue/nate_f0541cd8466169d0",
+      "mode": "speech",
+      "locations": [
+        "godConversations/sun_cross_maw/lines/1"
+      ]
+    },
+    {
+      "id": "nate_6c98e54d052e4f4e",
+      "speaker": "奈特·沃德",
+      "text": "渔获的数目记得很清楚，偏偏船员的名字被删掉了。",
+      "resource": "Audio/Dialogue/nate_6c98e54d052e4f4e",
+      "mode": "speech",
+      "locations": [
+        "godConversations/sun_07/lines/1"
+      ]
+    },
+    {
+      "id": "nate_e5dfa41f7bdf0e43",
+      "speaker": "奈特·沃德",
+      "text": "登记簿末尾的刮痕像被人描过。我还看不清原来的字。",
+      "resource": "Audio/Dialogue/nate_e5dfa41f7bdf0e43",
+      "mode": "speech",
+      "locations": [
+        "godConversations/sun_08/lines/1"
+      ]
+    },
+    {
+      "id": "nate_ec9910cd0b7cd478",
+      "speaker": "奈特·沃德",
+      "text": "这两处刮痕很像，但还不能断定是同一个人留下的。",
+      "resource": "Audio/Dialogue/nate_ec9910cd0b7cd478",
+      "mode": "speech",
+      "locations": [
+        "godConversations/sun_09/lines/1"
+      ]
+    },
+    {
+      "id": "nate_dee10bbf5f44facb",
+      "speaker": "奈特·沃德",
+      "text": "医师反复圈出指间的皮肤变化，却把日期划掉了。",
+      "resource": "Audio/Dialogue/nate_dee10bbf5f44facb",
+      "mode": "speech",
+      "locations": [
+        "godConversations/sun_10/lines/1"
+      ]
+    },
+    {
+      "id": "nate_a4c75105177e8ab2",
+      "speaker": "奈特·沃德",
+      "text": "他写的是“我已经试过”，可没说那盏灯后面到底有什么。",
+      "resource": "Audio/Dialogue/nate_a4c75105177e8ab2",
+      "mode": "speech",
+      "locations": [
+        "godConversations/sun_11/lines/1"
+      ]
+    },
+    {
+      "id": "nate_cff23da6f39da95b",
+      "speaker": "奈特·沃德",
+      "text": "他先写“不是我在敲”，后面又只剩“不是”。他自己也在怀疑吧。",
+      "resource": "Audio/Dialogue/nate_cff23da6f39da95b",
+      "mode": "speech",
+      "locations": [
+        "godConversations/sun_12/lines/1"
+      ]
+    },
+    {
+      "id": "nate_1e61f40d56014605",
+      "speaker": "奈特·沃德",
+      "text": "他写自己还听得见那句话，却没留下那句话的内容。",
+      "resource": "Audio/Dialogue/nate_1e61f40d56014605",
+      "mode": "speech",
+      "locations": [
+        "godConversations/sun_13/lines/1"
+      ]
+    },
+    {
+      "id": "nate_ca4821c25d10c280",
+      "speaker": "奈特·沃德",
+      "text": "主教倒下的时候，我听见远处有门合上的声音。",
+      "resource": "Audio/Dialogue/nate_ca4821c25d10c280",
+      "mode": "speech",
+      "locations": [
+        "godConversations/sun_14/lines/1"
+      ]
+    },
+    {
+      "id": "nate_ba0fc1867e8551fa",
+      "speaker": "奈特·沃德",
+      "text": "我认得这笔迹，却分不清手记里的“我”和“你”究竟指谁。",
+      "resource": "Audio/Dialogue/nate_ba0fc1867e8551fa",
+      "mode": "speech",
+      "locations": [
+        "godConversations/sun_15/lines/1"
+      ]
+    },
+    {
+      "id": "nate_b8d2eb9679a83323",
+      "speaker": "奈特·沃德",
+      "text": "写手记的人留下了这些话，却又把名字刮掉。他在防着谁？",
+      "resource": "Audio/Dialogue/nate_b8d2eb9679a83323",
+      "mode": "speech",
+      "locations": [
+        "godConversations/sun_16/lines/1"
+      ]
+    },
+    {
+      "id": "nate_6c875bd98d46e2f2",
+      "speaker": "奈特·沃德",
+      "text": "义肢表面发热，里面却还是冷的。",
+      "resource": "Audio/Dialogue/nate_6c875bd98d46e2f2",
+      "mode": "speech",
+      "locations": [
+        "godConversations/sun_ambient_01/lines/1"
+      ]
+    },
+    {
+      "id": "nate_bfb5e6b555bec47e",
+      "speaker": "奈特·沃德",
+      "text": "我退开过了，可那股热还是贴着我。",
+      "resource": "Audio/Dialogue/nate_bfb5e6b555bec47e",
+      "mode": "speech",
+      "locations": [
+        "godConversations/sun_ambient_02/lines/1"
+      ]
+    },
+    {
+      "id": "nate_b7456c3ad221c457",
+      "speaker": "奈特·沃德",
+      "text": "衣服外面的盐渍已经硬了，里面却一直没干。",
+      "resource": "Audio/Dialogue/nate_b7456c3ad221c457",
+      "mode": "speech",
+      "locations": [
+        "godConversations/sun_ambient_03/lines/1"
+      ]
+    },
+    {
+      "id": "nate_bc4aff21a5fc1785",
+      "speaker": "奈特·沃德",
+      "text": "这里没有风。火刚才为什么会动？",
+      "resource": "Audio/Dialogue/nate_bc4aff21a5fc1785",
+      "mode": "speech",
+      "locations": [
+        "godConversations/sun_ambient_04/lines/1"
+      ]
+    },
+    {
+      "id": "nate_be7d929df4fd8e75",
+      "speaker": "奈特·沃德",
+      "text": "手腕里面一直有摩擦声，我却摸不到卡住的地方。",
+      "resource": "Audio/Dialogue/nate_be7d929df4fd8e75",
+      "mode": "speech",
+      "locations": [
+        "godConversations/sun_ambient_05/lines/1"
+      ]
+    },
+    {
+      "id": "nate_0b4456f000edeae5",
+      "speaker": "奈特·沃德",
+      "text": "我把呼吸放轻了，想听清地板下面的声音。",
+      "resource": "Audio/Dialogue/nate_0b4456f000edeae5",
+      "mode": "speech",
+      "locations": [
+        "godConversations/sun_ambient_06/lines/1"
+      ]
+    },
+    {
+      "id": "nate_4cebcc03da0f97d5",
+      "speaker": "奈特·沃德",
+      "text": "闭上眼睛也没用，那道光还是刺得我难受。",
+      "resource": "Audio/Dialogue/nate_4cebcc03da0f97d5",
+      "mode": "speech",
+      "locations": [
+        "godConversations/sun_ambient_07/lines/1"
+      ]
+    },
+    {
+      "id": "nate_71fb7c1562120b0f",
+      "speaker": "奈特·沃德",
+      "text": "我没听出灯芯有什么不同，只闻到湿木头的味道。",
+      "resource": "Audio/Dialogue/nate_71fb7c1562120b0f",
+      "mode": "speech",
+      "locations": [
+        "godConversations/sun_ambient_08/lines/1"
+      ]
+    },
+    {
+      "id": "night_0e478dc28b00b9bd",
+      "speaker": "缄夜",
+      "text": "别出声，它在听",
+      "resource": "Audio/Dialogue/night_0e478dc28b00b9bd",
+      "mode": "speech",
+      "locations": [
+        "godConversations/night_01/lines/0"
+      ],
+      "existing_resource": "Audio/Harbor/whisper_night",
+      "existing_sha256": "122fe44de227d5a354e4f0ea71361ee3c1285b67fa20404fb791c845a5ce4e5f"
+    },
+    {
+      "id": "nate_99650777f657253e",
+      "speaker": "奈特·沃德",
+      "text": "你说的是水下那个东西？我刚才听见那里有动静。",
+      "resource": "Audio/Dialogue/nate_99650777f657253e",
+      "mode": "speech",
+      "locations": [
+        "godConversations/night_01/lines/1"
+      ]
+    },
+    {
+      "id": "night_b3a0ab3249fc69d4",
+      "speaker": "缄夜",
+      "text": "你听见的，只有那一处？",
+      "resource": "Audio/Dialogue/night_b3a0ab3249fc69d4",
+      "mode": "speech",
+      "locations": [
+        "godConversations/night_01/lines/2"
+      ]
+    },
+    {
+      "id": "night_0f69243cb5e31886",
+      "speaker": "缄夜",
+      "text": "把黑暗叫作缄夜。别把它叫作夜。",
+      "resource": "Audio/Dialogue/night_0f69243cb5e31886",
+      "mode": "speech",
+      "locations": [
+        "godConversations/night_02/lines/0"
+      ]
+    },
+    {
+      "id": "nate_afa974644c356455",
+      "speaker": "奈特·沃德",
+      "text": "缄夜。可我连你在哪里都看不见，该朝哪边跟你说话？",
+      "resource": "Audio/Dialogue/nate_afa974644c356455",
+      "mode": "speech",
+      "locations": [
+        "godConversations/night_02/lines/1"
+      ]
+    },
+    {
+      "id": "night_e054a851a38d9e49",
+      "speaker": "缄夜",
+      "text": "你已经在看我了。",
+      "resource": "Audio/Dialogue/night_e054a851a38d9e49",
+      "mode": "speech",
+      "locations": [
+        "godConversations/night_02/lines/2"
+      ]
+    },
+    {
+      "id": "night_f0ee2ca386a85ebf",
+      "speaker": "缄夜",
+      "text": "你一直在屏息。",
+      "resource": "Audio/Dialogue/night_f0ee2ca386a85ebf",
+      "mode": "speech",
+      "locations": [
+        "godConversations/night_03/lines/0"
+      ]
+    },
+    {
+      "id": "nate_cd5a0d66536aafc7",
+      "speaker": "奈特·沃德",
+      "text": "水声一停，我就能听见自己的喘气，所以才屏住呼吸。",
+      "resource": "Audio/Dialogue/nate_cd5a0d66536aafc7",
+      "mode": "speech",
+      "locations": [
+        "godConversations/night_03/lines/1"
+      ]
+    },
+    {
+      "id": "night_1f76b4d429475da9",
+      "speaker": "缄夜",
+      "text": "还有一声，你没数进去。",
+      "resource": "Audio/Dialogue/night_1f76b4d429475da9",
+      "mode": "speech",
+      "locations": [
+        "godConversations/night_03/lines/2"
+      ]
+    },
+    {
+      "id": "night_ea4f97b44c16495d",
+      "speaker": "缄夜",
+      "text": "你的铁手，又握紧了。",
+      "resource": "Audio/Dialogue/night_ea4f97b44c16495d",
+      "mode": "speech",
+      "locations": [
+        "godConversations/night_04/lines/0"
+      ]
+    },
+    {
+      "id": "nate_dd7195b61781cbb9",
+      "speaker": "奈特·沃德",
+      "text": "我松开手也会响。那声音是从义肢的接缝里传出来的。",
+      "resource": "Audio/Dialogue/nate_dd7195b61781cbb9",
+      "mode": "speech",
+      "locations": [
+        "godConversations/night_04/lines/1"
+      ]
+    },
+    {
+      "id": "night_4de24a6d9e182393",
+      "speaker": "缄夜",
+      "text": "你先听见，还是先握住的？",
+      "resource": "Audio/Dialogue/night_4de24a6d9e182393",
+      "mode": "speech",
+      "locations": [
+        "godConversations/night_04/lines/2"
+      ]
+    },
+    {
+      "id": "night_fa60a78ba6dba985",
+      "speaker": "缄夜",
+      "text": "你没叫我的名字。",
+      "resource": "Audio/Dialogue/night_fa60a78ba6dba985",
+      "mode": "speech",
+      "locations": [
+        "godConversations/night_05/lines/0"
+      ]
+    },
+    {
+      "id": "nate_4334aa5363cd9da6",
+      "speaker": "奈特·沃德",
+      "text": "我还没打算求你帮忙。真需要的时候，我会开口。",
+      "resource": "Audio/Dialogue/nate_4334aa5363cd9da6",
+      "mode": "speech",
+      "locations": [
+        "godConversations/night_05/lines/1"
+      ]
+    },
+    {
+      "id": "night_6061247995414fcf",
+      "speaker": "缄夜",
+      "text": "你已经伸手了。",
+      "resource": "Audio/Dialogue/night_6061247995414fcf",
+      "mode": "speech",
+      "locations": [
+        "godConversations/night_05/lines/2"
+      ]
+    },
+    {
+      "id": "night_c814322412b911a0",
+      "speaker": "缄夜",
+      "text": "你要听谁的声音？",
+      "resource": "Audio/Dialogue/night_c814322412b911a0",
+      "mode": "speech",
+      "locations": [
+        "godConversations/night_06/lines/0"
+      ]
+    },
+    {
+      "id": "nate_bd86d99fbbd367a7",
+      "speaker": "奈特·沃德",
+      "text": "我想找的是写这本手记的人。你听过他的声音吗？",
+      "resource": "Audio/Dialogue/nate_bd86d99fbbd367a7",
+      "mode": "speech",
+      "locations": [
+        "godConversations/night_06/lines/1"
+      ]
+    },
+    {
+      "id": "night_daf4342976c4ce07",
+      "speaker": "缄夜",
+      "text": "我听见的，是你。",
+      "resource": "Audio/Dialogue/night_daf4342976c4ce07",
+      "mode": "speech",
+      "locations": [
+        "godConversations/night_06/lines/2"
+      ]
+    },
+    {
+      "id": "night_19ac2ad1aaeabe54",
+      "speaker": "缄夜",
+      "text": "燧日把名字给了你。",
+      "resource": "Audio/Dialogue/night_19ac2ad1aaeabe54",
+      "mode": "speech",
+      "locations": [
+        "godConversations/night_cross_sun/lines/0"
+      ]
+    },
+    {
+      "id": "nate_1d53de863fe04d3b",
+      "speaker": "奈特·沃德",
+      "text": "燧日说会听见我叫祂，可没说听见以后会做什么。",
+      "resource": "Audio/Dialogue/nate_1d53de863fe04d3b",
+      "mode": "speech",
+      "locations": [
+        "godConversations/night_cross_sun/lines/1"
+      ]
+    },
+    {
+      "id": "night_242f354797c179cf",
+      "speaker": "缄夜",
+      "text": "祂很会让人先开口。",
+      "resource": "Audio/Dialogue/night_242f354797c179cf",
+      "mode": "speech",
+      "locations": [
+        "godConversations/night_cross_sun/lines/2"
+      ]
+    },
+    {
+      "id": "night_4381027aa4c686f9",
+      "speaker": "缄夜",
+      "text": "噬渊已经把账算到你头上了。",
+      "resource": "Audio/Dialogue/night_4381027aa4c686f9",
+      "mode": "speech",
+      "locations": [
+        "godConversations/night_cross_maw/lines/0"
+      ]
+    },
+    {
+      "id": "nate_fd8d1da6661eb4c0",
+      "speaker": "奈特·沃德",
+      "text": "欠账是噬渊自己定的。我没答应，你也要这么算吗？",
+      "resource": "Audio/Dialogue/nate_fd8d1da6661eb4c0",
+      "mode": "speech",
+      "locations": [
+        "godConversations/night_cross_maw/lines/1"
+      ]
+    },
+    {
+      "id": "night_742c49b54a376ac5",
+      "speaker": "缄夜",
+      "text": "我没替祂应声。",
+      "resource": "Audio/Dialogue/night_742c49b54a376ac5",
+      "mode": "speech",
+      "locations": [
+        "godConversations/night_cross_maw/lines/2"
+      ]
+    },
+    {
+      "id": "night_def85de30c60beb2",
+      "speaker": "缄夜",
+      "text": "纸上有人名？",
+      "resource": "Audio/Dialogue/night_def85de30c60beb2",
+      "mode": "speech",
+      "locations": [
+        "godConversations/night_07/lines/0"
+      ]
+    },
+    {
+      "id": "nate_716f3495cb9f4ded",
+      "speaker": "奈特·沃德",
+      "text": "账上原来有船员的名字，后来被人刮掉了。",
+      "resource": "Audio/Dialogue/nate_716f3495cb9f4ded",
+      "mode": "speech",
+      "locations": [
+        "godConversations/night_07/lines/1"
+      ]
+    },
+    {
+      "id": "night_f2ebd033252883e9",
+      "speaker": "缄夜",
+      "text": "剩下那些字，你倒没念。",
+      "resource": "Audio/Dialogue/night_f2ebd033252883e9",
+      "mode": "speech",
+      "locations": [
+        "godConversations/night_07/lines/2"
+      ]
+    },
+    {
+      "id": "night_bf3ab070fa8a646b",
+      "speaker": "缄夜",
+      "text": "盐蹭在指尖上了。",
+      "resource": "Audio/Dialogue/night_bf3ab070fa8a646b",
+      "mode": "speech",
+      "locations": [
+        "godConversations/night_08/lines/0"
+      ]
+    },
+    {
+      "id": "nate_9ec588d84a62d536",
+      "speaker": "奈特·沃德",
+      "text": "名牌上的名字被刮过，登记簿末尾又像被人描过字。",
+      "resource": "Audio/Dialogue/nate_9ec588d84a62d536",
+      "mode": "speech",
+      "locations": [
+        "godConversations/night_08/lines/1"
+      ]
+    },
+    {
+      "id": "night_94a1eafa80584578",
+      "speaker": "缄夜",
+      "text": "你念的是留下的，还是抹掉的？",
+      "resource": "Audio/Dialogue/night_94a1eafa80584578",
+      "mode": "speech",
+      "locations": [
+        "godConversations/night_08/lines/2"
+      ]
+    },
+    {
+      "id": "night_eb4644ad1e2600c7",
+      "speaker": "缄夜",
+      "text": "你又把那两页并在一起。",
+      "resource": "Audio/Dialogue/night_eb4644ad1e2600c7",
+      "mode": "speech",
+      "locations": [
+        "godConversations/night_09/lines/0"
+      ]
+    },
+    {
+      "id": "nate_0e32c58f31661595",
+      "speaker": "奈特·沃德",
+      "text": "这两页上的刮痕很像。你知道是不是同一个人留下的吗？",
+      "resource": "Audio/Dialogue/nate_0e32c58f31661595",
+      "mode": "speech",
+      "locations": [
+        "godConversations/night_09/lines/1"
+      ]
+    },
+    {
+      "id": "night_b6d591f7b7122ee9",
+      "speaker": "缄夜",
+      "text": "你想听我说，是。",
+      "resource": "Audio/Dialogue/night_b6d591f7b7122ee9",
+      "mode": "speech",
+      "locations": [
+        "godConversations/night_09/lines/2"
+      ]
+    },
+    {
+      "id": "night_19589bc096a57e42",
+      "speaker": "缄夜",
+      "text": "那页纸，你翻得很快。",
+      "resource": "Audio/Dialogue/night_19589bc096a57e42",
+      "mode": "speech",
+      "locations": [
+        "godConversations/night_10/lines/0"
+      ]
+    },
+    {
+      "id": "nate_2cb12b3181f07212",
+      "speaker": "奈特·沃德",
+      "text": "医师一直圈着皮肤的变化，日期却反复涂改。他为什么这样记？",
+      "resource": "Audio/Dialogue/nate_2cb12b3181f07212",
+      "mode": "speech",
+      "locations": [
+        "godConversations/night_10/lines/1"
+      ]
+    },
+    {
+      "id": "night_848c9bf863da0439",
+      "speaker": "缄夜",
+      "text": "你先摸了自己的手。",
+      "resource": "Audio/Dialogue/night_848c9bf863da0439",
+      "mode": "speech",
+      "locations": [
+        "godConversations/night_10/lines/2"
+      ]
+    },
+    {
+      "id": "night_e2a4d10abbb09c19",
+      "speaker": "缄夜",
+      "text": "你还记得回来的路？",
+      "resource": "Audio/Dialogue/night_e2a4d10abbb09c19",
+      "mode": "speech",
+      "locations": [
+        "godConversations/night_11/lines/0"
+      ]
+    },
+    {
+      "id": "nate_17850f892a7d99bd",
+      "speaker": "奈特·沃德",
+      "text": "我只记得手记里写过那条路，自己回来的过程却想不起来。",
+      "resource": "Audio/Dialogue/nate_17850f892a7d99bd",
+      "mode": "speech",
+      "locations": [
+        "godConversations/night_11/lines/1"
+      ]
+    },
+    {
+      "id": "night_dfc56cdf9d4828d4",
+      "speaker": "缄夜",
+      "text": "你倒分得清。",
+      "resource": "Audio/Dialogue/night_dfc56cdf9d4828d4",
+      "mode": "speech",
+      "locations": [
+        "godConversations/night_11/lines/2"
+      ]
+    },
+    {
+      "id": "night_4c60ecdb9a1c57d6",
+      "speaker": "缄夜",
+      "text": "手指停了吗？",
+      "resource": "Audio/Dialogue/night_4c60ecdb9a1c57d6",
+      "mode": "speech",
+      "locations": [
+        "godConversations/night_12/lines/0"
+      ]
+    },
+    {
+      "id": "nate_e1df487885a6caaa",
+      "speaker": "奈特·沃德",
+      "text": "我盯着这根手指时，它没有动。我不知道没看着的时候会怎样。",
+      "resource": "Audio/Dialogue/nate_e1df487885a6caaa",
+      "mode": "speech",
+      "locations": [
+        "godConversations/night_12/lines/1"
+      ]
+    },
+    {
+      "id": "night_53e3a4c09f6a7431",
+      "speaker": "缄夜",
+      "text": "那你还握着手腕做什么？",
+      "resource": "Audio/Dialogue/night_53e3a4c09f6a7431",
+      "mode": "speech",
+      "locations": [
+        "godConversations/night_12/lines/2"
+      ]
+    },
+    {
+      "id": "night_1ecb11fbe77958e9",
+      "speaker": "缄夜",
+      "text": "洇开的那一行，你读了很久。",
+      "resource": "Audio/Dialogue/night_1ecb11fbe77958e9",
+      "mode": "speech",
+      "locations": [
+        "godConversations/night_13/lines/0"
+      ]
+    },
+    {
+      "id": "nate_de79295001c5f91a",
+      "speaker": "奈特·沃德",
+      "text": "他写主教的嘴已经合上，自己却还听得见话。那句话是什么？",
+      "resource": "Audio/Dialogue/nate_de79295001c5f91a",
+      "mode": "speech",
+      "locations": [
+        "godConversations/night_13/lines/1"
+      ]
+    },
+    {
+      "id": "night_ab52cf3c76d65765",
+      "speaker": "缄夜",
+      "text": "你念那个“嘴”字，倒很清楚。",
+      "resource": "Audio/Dialogue/night_ab52cf3c76d65765",
+      "mode": "speech",
+      "locations": [
+        "godConversations/night_13/lines/2"
+      ]
+    },
+    {
+      "id": "night_fe22ee62ba1e4033",
+      "speaker": "缄夜",
+      "text": "你不念那个“我”了。",
+      "resource": "Audio/Dialogue/night_fe22ee62ba1e4033",
+      "mode": "speech",
+      "locations": [
+        "godConversations/night_14/lines/0"
+      ]
+    },
+    {
+      "id": "nate_85578f2d76769b02",
+      "speaker": "奈特·沃德",
+      "text": "手记上写着“把我划掉”。读起来像是写字的人在对自己说。",
+      "resource": "Audio/Dialogue/nate_85578f2d76769b02",
+      "mode": "speech",
+      "locations": [
+        "godConversations/night_14/lines/1"
+      ]
+    },
+    {
+      "id": "night_7dd54bd83ff04960",
+      "speaker": "缄夜",
+      "text": "你读出来，却是自己的声音。",
+      "resource": "Audio/Dialogue/night_7dd54bd83ff04960",
+      "mode": "speech",
+      "locations": [
+        "godConversations/night_14/lines/2"
+      ]
+    },
+    {
+      "id": "night_7120faffb6aff107",
+      "speaker": "缄夜",
+      "text": "那声门响过，你还在听。",
+      "resource": "Audio/Dialogue/night_7120faffb6aff107",
+      "mode": "speech",
+      "locations": [
+        "godConversations/night_15/lines/0"
+      ]
+    },
+    {
+      "id": "nate_4a35cdc2a70698e9",
+      "speaker": "奈特·沃德",
+      "text": "主教倒下后，那声关门会不会跟写手记的人有关？",
+      "resource": "Audio/Dialogue/nate_4a35cdc2a70698e9",
+      "mode": "speech",
+      "locations": [
+        "godConversations/night_15/lines/1"
+      ]
+    },
+    {
+      "id": "night_46202133b9152a23",
+      "speaker": "缄夜",
+      "text": "你认得他的脚步。认得门声么？",
+      "resource": "Audio/Dialogue/night_46202133b9152a23",
+      "mode": "speech",
+      "locations": [
+        "godConversations/night_15/lines/2"
+      ]
+    },
+    {
+      "id": "night_6c15a32d5d65f264",
+      "speaker": "缄夜",
+      "text": "那些空行，你还留着。",
+      "resource": "Audio/Dialogue/night_6c15a32d5d65f264",
+      "mode": "speech",
+      "locations": [
+        "godConversations/night_16/lines/0"
+      ]
+    },
+    {
+      "id": "nate_1ebb909ffaffef76",
+      "speaker": "奈特·沃德",
+      "text": "被删掉名字的地方，纸都刮薄了。写手记的人当时下手很重。",
+      "resource": "Audio/Dialogue/nate_1ebb909ffaffef76",
+      "mode": "speech",
+      "locations": [
+        "godConversations/night_16/lines/1"
+      ]
+    },
+    {
+      "id": "night_c52bcdcb460bbb68",
+      "speaker": "缄夜",
+      "text": "你倒把他的字念熟了。",
+      "resource": "Audio/Dialogue/night_c52bcdcb460bbb68",
+      "mode": "speech",
+      "locations": [
+        "godConversations/night_16/lines/2"
+      ]
+    },
+    {
+      "id": "night_e2f1f388ad1e0b32",
+      "speaker": "缄夜",
+      "text": "你又在等水声停。",
+      "resource": "Audio/Dialogue/night_e2f1f388ad1e0b32",
+      "mode": "speech",
+      "locations": [
+        "godConversations/night_ambient_01/lines/0"
+      ]
+    },
+    {
+      "id": "nate_25383abec42ccbec",
+      "speaker": "奈特·沃德",
+      "text": "刚才水声下面像是有人说了一句话，我还没听清。",
+      "resource": "Audio/Dialogue/nate_25383abec42ccbec",
+      "mode": "speech",
+      "locations": [
+        "godConversations/night_ambient_01/lines/1"
+      ]
+    },
+    {
+      "id": "night_bc6225b76b73a6cf",
+      "speaker": "缄夜",
+      "text": "衣领湿了。",
+      "resource": "Audio/Dialogue/night_bc6225b76b73a6cf",
+      "mode": "speech",
+      "locations": [
+        "godConversations/night_ambient_02/lines/0"
+      ]
+    },
+    {
+      "id": "nate_9a50e2a21891f9ec",
+      "speaker": "奈特·沃德",
+      "text": "海水还没到我这里，衣领怎么会湿？",
+      "resource": "Audio/Dialogue/nate_9a50e2a21891f9ec",
+      "mode": "speech",
+      "locations": [
+        "godConversations/night_ambient_02/lines/1"
+      ]
+    },
+    {
+      "id": "night_b1c9b7d7e409cfdc",
+      "speaker": "缄夜",
+      "text": "你回头时，没发出声音。",
+      "resource": "Audio/Dialogue/night_b1c9b7d7e409cfdc",
+      "mode": "speech",
+      "locations": [
+        "godConversations/night_ambient_03/lines/0"
+      ]
+    },
+    {
+      "id": "nate_c10387f9cee21d35",
+      "speaker": "奈特·沃德",
+      "text": "我一回头，身后那个声音也停了。它像是在跟着我。",
+      "resource": "Audio/Dialogue/nate_c10387f9cee21d35",
+      "mode": "speech",
+      "locations": [
+        "godConversations/night_ambient_03/lines/1"
+      ]
+    },
+    {
+      "id": "night_75e00a8f639f94de",
+      "speaker": "缄夜",
+      "text": "你听我时，眼睛却看着别处。",
+      "resource": "Audio/Dialogue/night_75e00a8f639f94de",
+      "mode": "speech",
+      "locations": [
+        "godConversations/night_ambient_04/lines/0"
+      ]
+    },
+    {
+      "id": "nate_73ed3fd41442d796",
+      "speaker": "奈特·沃德",
+      "text": "我在听你说话，可那边好像也有人。",
+      "resource": "Audio/Dialogue/nate_73ed3fd41442d796",
+      "mode": "speech",
+      "locations": [
+        "godConversations/night_ambient_04/lines/1"
+      ]
+    },
+    {
+      "id": "night_a9be8935013c8559",
+      "speaker": "缄夜",
+      "text": "铁擦着衣料。很响。",
+      "resource": "Audio/Dialogue/night_a9be8935013c8559",
+      "mode": "speech",
+      "locations": [
+        "godConversations/night_ambient_05/lines/0"
+      ]
+    },
+    {
+      "id": "nate_1861f62e0d6495c4",
+      "speaker": "奈特·沃德",
+      "text": "我自己都没留意到。你连铁擦过衣服的声音也听得见？",
+      "resource": "Audio/Dialogue/nate_1861f62e0d6495c4",
+      "mode": "speech",
+      "locations": [
+        "godConversations/night_ambient_05/lines/1"
+      ]
+    },
+    {
+      "id": "night_f700010cd9f43b8d",
+      "speaker": "缄夜",
+      "text": "你把纸揣得很深。",
+      "resource": "Audio/Dialogue/night_f700010cd9f43b8d",
+      "mode": "speech",
+      "locations": [
+        "godConversations/night_ambient_06/lines/0"
+      ]
+    },
+    {
+      "id": "nate_0a4ec0c919de1585",
+      "speaker": "奈特·沃德",
+      "text": "手记揣得够深，潮气进不去。你的声音却还是跟了进来。",
+      "resource": "Audio/Dialogue/nate_0a4ec0c919de1585",
+      "mode": "speech",
+      "locations": [
+        "godConversations/night_ambient_06/lines/1"
+      ]
+    },
+    {
+      "id": "night_e75e24b007bc9548",
+      "speaker": "缄夜",
+      "text": "你还没问。",
+      "resource": "Audio/Dialogue/night_e75e24b007bc9548",
+      "mode": "speech",
+      "locations": [
+        "godConversations/night_ambient_07/lines/0"
+      ]
+    },
+    {
+      "id": "nate_6e8187c03b020b16",
+      "speaker": "奈特·沃德",
+      "text": "我还没问出口，你怎么像是已经知道我要问什么？",
+      "resource": "Audio/Dialogue/nate_6e8187c03b020b16",
+      "mode": "speech",
+      "locations": [
+        "godConversations/night_ambient_07/lines/1"
+      ]
+    },
+    {
+      "id": "night_70105ea7ed6ee3fb",
+      "speaker": "缄夜",
+      "text": "你打算在这里站多久？",
+      "resource": "Audio/Dialogue/night_70105ea7ed6ee3fb",
+      "mode": "speech",
+      "locations": [
+        "godConversations/night_ambient_08/lines/0"
+      ]
+    },
+    {
+      "id": "nate_33e2b96e6818e65c",
+      "speaker": "奈特·沃德",
+      "text": "只要那个声音还在，我就想留下来听清楚。",
+      "resource": "Audio/Dialogue/nate_33e2b96e6818e65c",
+      "mode": "speech",
+      "locations": [
+        "godConversations/night_ambient_08/lines/1"
+      ]
+    },
+    {
+      "id": "nate_452ed8295098d5e7",
+      "speaker": "奈特·沃德",
+      "text": "刚才那声低吟是在叫我吗？",
+      "resource": "Audio/Dialogue/nate_452ed8295098d5e7",
+      "mode": "speech",
+      "locations": [
+        "godConversations/maw_01/lines/1"
+      ]
+    },
+    {
+      "id": "nate_cdff971e8eb5b219",
+      "speaker": "奈特·沃德",
+      "text": "我听见你的名字了，可没答应你随便拿我的血肉。",
+      "resource": "Audio/Dialogue/nate_cdff971e8eb5b219",
+      "mode": "speech",
+      "locations": [
+        "godConversations/maw_02/lines/1"
+      ]
+    },
+    {
+      "id": "nate_59b2ba09ade26d02",
+      "speaker": "奈特·沃德",
+      "text": "我没答应拿剩下的血肉跟你交换。别把它算成你的。",
+      "resource": "Audio/Dialogue/nate_59b2ba09ade26d02",
+      "mode": "speech",
+      "locations": [
+        "godConversations/maw_03/lines/1"
+      ]
+    },
+    {
+      "id": "nate_7094f70b17fc71da",
+      "speaker": "奈特·沃德",
+      "text": "我来找写这本手记的人。你在这里见过他吗？",
+      "resource": "Audio/Dialogue/nate_7094f70b17fc71da",
+      "mode": "speech",
+      "locations": [
+        "godConversations/maw_04/lines/1"
+      ]
+    },
+    {
+      "id": "nate_f2d15f4b8d65291c",
+      "speaker": "奈特·沃德",
+      "text": "我咬紧牙，是想听清那个一直没停的声音。",
+      "resource": "Audio/Dialogue/nate_f2d15f4b8d65291c",
+      "mode": "speech",
+      "locations": [
+        "godConversations/maw_05/lines/1"
+      ]
+    },
+    {
+      "id": "nate_771e7f57fb3717e3",
+      "speaker": "奈特·沃德",
+      "text": "你认得的是我这个人，还是我身上的伤口？",
+      "resource": "Audio/Dialogue/nate_771e7f57fb3717e3",
+      "mode": "speech",
+      "locations": [
+        "godConversations/maw_06/lines/1"
+      ]
+    },
+    {
+      "id": "nate_2d72b28de887f53b",
+      "speaker": "奈特·沃德",
+      "text": "燧日说祂会听见我叫祂。你也一直在听我说话吗？",
+      "resource": "Audio/Dialogue/nate_2d72b28de887f53b",
+      "mode": "speech",
+      "locations": [
+        "godConversations/maw_cross_sun/lines/1"
+      ]
+    },
+    {
+      "id": "nate_0d1d4c9558f1d2b7",
+      "speaker": "奈特·沃德",
+      "text": "缄夜给我的是名字。你却一直盯着我的手，想做什么？",
+      "resource": "Audio/Dialogue/nate_0d1d4c9558f1d2b7",
+      "mode": "speech",
+      "locations": [
+        "godConversations/maw_cross_night/lines/1"
+      ]
+    },
+    {
+      "id": "nate_16c8ad48485decc1",
+      "speaker": "奈特·沃德",
+      "text": "渔获的记录还在，只有船员的姓名被刮掉了。有人想藏住这些人。",
+      "resource": "Audio/Dialogue/nate_16c8ad48485decc1",
+      "mode": "speech",
+      "locations": [
+        "godConversations/maw_07/lines/1"
+      ]
+    },
+    {
+      "id": "nate_46eef9255e7610d1",
+      "speaker": "奈特·沃德",
+      "text": "我摸到的刮痕，跟失踪登记簿上的很像。两件东西可能有关。",
+      "resource": "Audio/Dialogue/nate_46eef9255e7610d1",
+      "mode": "speech",
+      "locations": [
+        "godConversations/maw_08/lines/1"
+      ]
+    },
+    {
+      "id": "nate_bcc58f2dba0c3c1b",
+      "speaker": "奈特·沃德",
+      "text": "刮痕看着相似，还不足以证明是同一个人刮的。",
+      "resource": "Audio/Dialogue/nate_bcc58f2dba0c3c1b",
+      "mode": "speech",
+      "locations": [
+        "godConversations/maw_09/lines/1"
+      ]
+    },
+    {
+      "id": "nate_8e52fce59eb7bcdc",
+      "speaker": "奈特·沃德",
+      "text": "记录的人把纸戳穿了，还把旁边的日期划掉。他当时很不安。",
+      "resource": "Audio/Dialogue/nate_8e52fce59eb7bcdc",
+      "mode": "speech",
+      "locations": [
+        "godConversations/maw_10/lines/1"
+      ]
+    },
+    {
+      "id": "nate_1d7cca6596efbc90",
+      "speaker": "奈特·沃德",
+      "text": "他在手记里提过那盏灯，却没写靠近以后看见了什么。",
+      "resource": "Audio/Dialogue/nate_1d7cca6596efbc90",
+      "mode": "speech",
+      "locations": [
+        "godConversations/maw_11/lines/1"
+      ]
+    },
+    {
+      "id": "nate_e07de93f1f850048",
+      "speaker": "奈特·沃德",
+      "text": "“不是我”是写手记的人留下的话。我只是把原句念出来。",
+      "resource": "Audio/Dialogue/nate_e07de93f1f850048",
+      "mode": "speech",
+      "locations": [
+        "godConversations/maw_12/lines/1"
+      ]
+    },
+    {
+      "id": "nate_839c6f9702f4c7ef",
+      "speaker": "奈特·沃德",
+      "text": "他写自己还听见主教的话，后面的内容却被水洇掉了。",
+      "resource": "Audio/Dialogue/nate_839c6f9702f4c7ef",
+      "mode": "speech",
+      "locations": [
+        "godConversations/maw_13/lines/1"
+      ]
+    },
+    {
+      "id": "nate_810d111cdb7cd6aa",
+      "speaker": "奈特·沃德",
+      "text": "这页写着“把我划掉”。我没动后面的空白。",
+      "resource": "Audio/Dialogue/nate_810d111cdb7cd6aa",
+      "mode": "speech",
+      "locations": [
+        "godConversations/maw_14/lines/1"
+      ]
+    },
+    {
+      "id": "nate_f7f2bf62117793b4",
+      "speaker": "奈特·沃德",
+      "text": "我只听见远处关了门，没听见写手记的人回答。",
+      "resource": "Audio/Dialogue/nate_f7f2bf62117793b4",
+      "mode": "speech",
+      "locations": [
+        "godConversations/maw_15/lines/1"
+      ]
+    },
+    {
+      "id": "nate_b6ed7dd6ba9acc76",
+      "speaker": "奈特·沃德",
+      "text": "名字被删了，手记里的门内门外也写乱了。我还没查清写字人的去向。",
+      "resource": "Audio/Dialogue/nate_b6ed7dd6ba9acc76",
+      "mode": "speech",
+      "locations": [
+        "godConversations/maw_16/lines/1"
+      ]
+    },
+    {
+      "id": "nate_06f559018c62b41a",
+      "speaker": "奈特·沃德",
+      "text": "那是义肢上的锈，不是血。这点我还分得清。",
+      "resource": "Audio/Dialogue/nate_06f559018c62b41a",
+      "mode": "speech",
+      "locations": [
+        "godConversations/maw_ambient_01/lines/1"
+      ]
+    },
+    {
+      "id": "nate_69969b8c6813460b",
+      "speaker": "奈特·沃德",
+      "text": "我还在喘气，别急着把这条命算成你的。",
+      "resource": "Audio/Dialogue/nate_69969b8c6813460b",
+      "mode": "speech",
+      "locations": [
+        "godConversations/maw_ambient_02/lines/1"
+      ]
+    },
+    {
+      "id": "nate_3d95bb978b8a1bd9",
+      "speaker": "奈特·沃德",
+      "text": "我一直在听，可还没听见一句能让我相信的话。",
+      "resource": "Audio/Dialogue/nate_3d95bb978b8a1bd9",
+      "mode": "speech",
+      "locations": [
+        "godConversations/maw_ambient_03/lines/1"
+      ]
+    },
+    {
+      "id": "nate_3194fbb58e908889",
+      "speaker": "奈特·沃德",
+      "text": "响的是义肢接缝。我还能分清，不是骨头里的声音。",
+      "resource": "Audio/Dialogue/nate_3194fbb58e908889",
+      "mode": "speech",
+      "locations": [
+        "godConversations/maw_ambient_04/lines/1"
+      ]
+    },
+    {
+      "id": "nate_f09143a29a1976ce",
+      "speaker": "奈特·沃德",
+      "text": "你看得见我的手，也不代表这只手就归你。",
+      "resource": "Audio/Dialogue/nate_f09143a29a1976ce",
+      "mode": "speech",
+      "locations": [
+        "godConversations/maw_ambient_05/lines/1"
+      ]
+    },
+    {
+      "id": "nate_1c6f05e4b5ca34ff",
+      "speaker": "奈特·沃德",
+      "text": "嘴里一直发苦。比起那股苦味，盐味反倒不算什么。",
+      "resource": "Audio/Dialogue/nate_1c6f05e4b5ca34ff",
+      "mode": "speech",
+      "locations": [
+        "godConversations/maw_ambient_06/lines/1"
+      ]
+    },
+    {
+      "id": "nate_a7ab9397d57c42ec",
+      "speaker": "奈特·沃德",
+      "text": "手记上的字还能看清，我不能就这么把它扔掉。",
+      "resource": "Audio/Dialogue/nate_a7ab9397d57c42ec",
+      "mode": "speech",
+      "locations": [
+        "godConversations/maw_ambient_07/lines/1"
+      ]
+    },
+    {
+      "id": "nate_e4ff65ef329a6d39",
+      "speaker": "奈特·沃德",
+      "text": "还有地方没查完。我现在不能停下来。",
+      "resource": "Audio/Dialogue/nate_e4ff65ef329a6d39",
+      "mode": "speech",
+      "locations": [
+        "godConversations/maw_ambient_08/lines/1"
+      ]
+    },
+    {
+      "id": "nate_774bc4850fb8b045",
+      "speaker": "奈特·沃德",
+      "text": "主教已经不说话了，管道里却还在传人声。我得找到声音的来处。",
+      "resource": "Audio/Dialogue/nate_774bc4850fb8b045",
+      "mode": "speech",
+      "locations": [
+        "godConversations/sun_multirun_firstvictory_01/lines/1"
+      ]
+    },
+    {
+      "id": "nate_ec0498a16f98bed2",
+      "speaker": "奈特·沃德",
+      "text": "纸背被水洇过，字很淡。我得找个办法把它看清。",
+      "resource": "Audio/Dialogue/nate_ec0498a16f98bed2",
+      "mode": "speech",
+      "locations": [
+        "godConversations/sun_multirun_firstvictory_02/lines/1"
+      ]
+    },
+    {
+      "id": "nate_a6e5168ef409bf39",
+      "speaker": "奈特·沃德",
+      "text": "验视册上是父亲的名字，义肢的伤痕也对得上。他确实已经死了。",
+      "resource": "Audio/Dialogue/nate_a6e5168ef409bf39",
+      "mode": "speech",
+      "locations": [
+        "godConversations/sun_multirun_fatherdeath_01/lines/1"
+      ]
+    },
+    {
+      "id": "nate_e8daa25f54243779",
+      "speaker": "奈特·沃德",
+      "text": "我知道父亲回不来了。但他草图上没查完的事，我还想查下去。",
+      "resource": "Audio/Dialogue/nate_e8daa25f54243779",
+      "mode": "speech",
+      "locations": [
+        "godConversations/sun_multirun_fatherdeath_02/lines/1"
+      ]
+    },
+    {
+      "id": "nate_295b59f958f9d1cb",
+      "speaker": "奈特·沃德",
+      "text": "我看着铜片落到了槽底。那道听窗已经封住了。",
+      "resource": "Audio/Dialogue/nate_295b59f958f9d1cb",
+      "mode": "speech",
+      "locations": [
+        "godConversations/sun_multirun_sealed_01/lines/1"
+      ]
+    },
+    {
+      "id": "nate_12f394eff9f1e3b5",
+      "speaker": "奈特·沃德",
+      "text": "那扇门始终没有打开。我也不会进去，替父亲坐上那个位置。",
+      "resource": "Audio/Dialogue/nate_12f394eff9f1e3b5",
+      "mode": "speech",
+      "locations": [
+        "godConversations/sun_multirun_sealed_02/lines/1"
+      ]
+    },
+    {
+      "id": "night_f42f3cccb85fce55",
+      "speaker": "缄夜",
+      "text": "他不说话了。你仍在听。",
+      "resource": "Audio/Dialogue/night_f42f3cccb85fce55",
+      "mode": "speech",
+      "locations": [
+        "godConversations/night_multirun_firstvictory_01/lines/0"
+      ]
+    },
+    {
+      "id": "nate_ee0fdcf9a21f7eae",
+      "speaker": "奈特·沃德",
+      "text": "我听见的是管道里的人声。主教的嘴已经不动了。",
+      "resource": "Audio/Dialogue/nate_ee0fdcf9a21f7eae",
+      "mode": "speech",
+      "locations": [
+        "godConversations/night_multirun_firstvictory_01/lines/1"
+      ]
+    },
+    {
+      "id": "night_4bdb56c02840573f",
+      "speaker": "缄夜",
+      "text": "你总把耳朵贴得很近。",
+      "resource": "Audio/Dialogue/night_4bdb56c02840573f",
+      "mode": "speech",
+      "locations": [
+        "godConversations/night_multirun_firstvictory_01/lines/2"
+      ]
+    },
+    {
+      "id": "night_b8f464c6be080c04",
+      "speaker": "缄夜",
+      "text": "你又把那页纸折起来了。",
+      "resource": "Audio/Dialogue/night_b8f464c6be080c04",
+      "mode": "speech",
+      "locations": [
+        "godConversations/night_multirun_firstvictory_02/lines/0"
+      ]
+    },
+    {
+      "id": "nate_bac7ec3d0cb00409",
+      "speaker": "奈特·沃德",
+      "text": "带回来的这页纸已经很薄了。我得把它收好，回去仔细看。",
+      "resource": "Audio/Dialogue/nate_bac7ec3d0cb00409",
+      "mode": "speech",
+      "locations": [
+        "godConversations/night_multirun_firstvictory_02/lines/1"
+      ]
+    },
+    {
+      "id": "night_a9b4de4eb8662f54",
+      "speaker": "缄夜",
+      "text": "纸折起来，声音就小了。",
+      "resource": "Audio/Dialogue/night_a9b4de4eb8662f54",
+      "mode": "speech",
+      "locations": [
+        "godConversations/night_multirun_firstvictory_02/lines/2"
+      ]
+    },
+    {
+      "id": "night_04da180886cd0f40",
+      "speaker": "缄夜",
+      "text": "你没有再朝门里叫他。",
+      "resource": "Audio/Dialogue/night_04da180886cd0f40",
+      "mode": "speech",
+      "locations": [
+        "godConversations/night_multirun_fatherdeath_01/lines/0"
+      ]
+    },
+    {
+      "id": "nate_5c2187f771ce55b2",
+      "speaker": "奈特·沃德",
+      "text": "验视册写得很清楚，父亲已经死了。我不能再把管声当成他还活着。",
+      "resource": "Audio/Dialogue/nate_5c2187f771ce55b2",
+      "mode": "speech",
+      "locations": [
+        "godConversations/night_multirun_fatherdeath_01/lines/1"
+      ]
+    },
+    {
+      "id": "night_6cc99b0f96136d66",
+      "speaker": "缄夜",
+      "text": "你把后半句说完了。",
+      "resource": "Audio/Dialogue/night_6cc99b0f96136d66",
+      "mode": "speech",
+      "locations": [
+        "godConversations/night_multirun_fatherdeath_01/lines/2"
+      ]
+    },
+    {
+      "id": "night_2207b0fb7764a6ba",
+      "speaker": "缄夜",
+      "text": "你翻纸的声音，停在同一页。",
+      "resource": "Audio/Dialogue/night_2207b0fb7764a6ba",
+      "mode": "speech",
+      "locations": [
+        "godConversations/night_multirun_fatherdeath_02/lines/0"
+      ]
+    },
+    {
+      "id": "nate_45ae8b29bd70a8fb",
+      "speaker": "奈特·沃德",
+      "text": "名字和义肢伤痕都核对过了。那份死讯确实是父亲的。",
+      "resource": "Audio/Dialogue/nate_45ae8b29bd70a8fb",
+      "mode": "speech",
+      "locations": [
+        "godConversations/night_multirun_fatherdeath_02/lines/1"
+      ]
+    },
+    {
+      "id": "night_31b3a3caccff6650",
+      "speaker": "缄夜",
+      "text": "这一回，你没有朝门里喊。",
+      "resource": "Audio/Dialogue/night_31b3a3caccff6650",
+      "mode": "speech",
+      "locations": [
+        "godConversations/night_multirun_fatherdeath_02/lines/2"
+      ]
+    },
+    {
+      "id": "night_9b6c0d3f95d48102",
+      "speaker": "缄夜",
+      "text": "管声断了。你还听得见我。",
+      "resource": "Audio/Dialogue/night_9b6c0d3f95d48102",
+      "mode": "speech",
+      "locations": [
+        "godConversations/night_multirun_sealed_01/lines/0"
+      ]
+    },
+    {
+      "id": "nate_d7872277050a1e70",
+      "speaker": "奈特·沃德",
+      "text": "听窗封住以后，你还在说话。你的声音和听室的管声不是一回事。",
+      "resource": "Audio/Dialogue/nate_d7872277050a1e70",
+      "mode": "speech",
+      "locations": [
+        "godConversations/night_multirun_sealed_01/lines/1"
+      ]
+    },
+    {
+      "id": "night_6013b809f3b5933b",
+      "speaker": "缄夜",
+      "text": "这句话，是你自己分开的。",
+      "resource": "Audio/Dialogue/night_6013b809f3b5933b",
+      "mode": "speech",
+      "locations": [
+        "godConversations/night_multirun_sealed_01/lines/2"
+      ]
+    },
+    {
+      "id": "night_5913775302e39abe",
+      "speaker": "缄夜",
+      "text": "你没有把他的名字念给那道门。",
+      "resource": "Audio/Dialogue/night_5913775302e39abe",
+      "mode": "speech",
+      "locations": [
+        "godConversations/night_multirun_sealed_02/lines/0"
+      ]
+    },
+    {
+      "id": "nate_062b6b69b73cdb34",
+      "speaker": "奈特·沃德",
+      "text": "父亲的名字会留在记录里，但我不会再对着听室替谁念下去。",
+      "resource": "Audio/Dialogue/nate_062b6b69b73cdb34",
+      "mode": "speech",
+      "locations": [
+        "godConversations/night_multirun_sealed_02/lines/1"
+      ]
+    },
+    {
+      "id": "night_345f174352a5eef1",
+      "speaker": "缄夜",
+      "text": "到这里为止。你说得很轻。",
+      "resource": "Audio/Dialogue/night_345f174352a5eef1",
+      "mode": "speech",
+      "locations": [
+        "godConversations/night_multirun_sealed_02/lines/2"
+      ]
+    },
+    {
+      "id": "nate_3b0f543667b1527a",
+      "speaker": "奈特·沃德",
+      "text": "主教倒下了，管道里的声音却没停。事情还没查完。",
+      "resource": "Audio/Dialogue/nate_3b0f543667b1527a",
+      "mode": "speech",
+      "locations": [
+        "godConversations/maw_multirun_firstvictory_01/lines/1"
+      ]
+    },
+    {
+      "id": "nate_f083e172af704733",
+      "speaker": "奈特·沃德",
+      "text": "纸虽然湿了，字还看得清。我先收好，免得再弄坏。",
+      "resource": "Audio/Dialogue/nate_f083e172af704733",
+      "mode": "speech",
+      "locations": [
+        "godConversations/maw_multirun_firstvictory_02/lines/1"
+      ]
+    },
+    {
+      "id": "nate_200a863789e8e33b",
+      "speaker": "奈特·沃德",
+      "text": "死讯里写的是父亲，连义肢的旧伤都有记录。我没有认错人。",
+      "resource": "Audio/Dialogue/nate_200a863789e8e33b",
+      "mode": "speech",
+      "locations": [
+        "godConversations/maw_multirun_fatherdeath_01/lines/1"
+      ]
+    },
+    {
+      "id": "nate_ec1c52c1148a09f3",
+      "speaker": "奈特·沃德",
+      "text": "我要把父亲的死讯带回去，不会留在听室里接替他。",
+      "resource": "Audio/Dialogue/nate_ec1c52c1148a09f3",
+      "mode": "speech",
+      "locations": [
+        "godConversations/maw_multirun_fatherdeath_02/lines/1"
+      ]
+    },
+    {
+      "id": "nate_977363226b27c1d0",
+      "speaker": "奈特·沃德",
+      "text": "我取下了卡件，封住的是听窗。那扇人能走进去的门，我没动。",
+      "resource": "Audio/Dialogue/nate_977363226b27c1d0",
+      "mode": "speech",
+      "locations": [
+        "godConversations/maw_multirun_sealed_01/lines/1"
+      ]
+    },
+    {
+      "id": "nate_4f4743f3048a75c1",
+      "speaker": "奈特·沃德",
+      "text": "我还活着，这口气暂时还归我。你别惦记了。",
+      "resource": "Audio/Dialogue/nate_4f4743f3048a75c1",
+      "mode": "speech",
+      "locations": [
+        "godConversations/maw_multirun_sealed_02/lines/1"
+      ]
+    },
+    {
+      "id": "nate_272e4d03430deb36",
+      "speaker": "奈特·沃德",
+      "text": "我借的是缄夜的力量，没答应把自己交给祂。",
+      "resource": "Audio/Dialogue/nate_272e4d03430deb36",
+      "mode": "speech",
+      "locations": [
+        "blessingAcquisitionConversations/sun_after_night/lines/1"
+      ]
+    },
+    {
+      "id": "nate_fa79fe469fc15893",
+      "speaker": "奈特·沃德",
+      "text": "上次接受赐福，也没把这只手交给谁。这次也一样。",
+      "resource": "Audio/Dialogue/nate_fa79fe469fc15893",
+      "mode": "speech",
+      "locations": [
+        "blessingAcquisitionConversations/sun_after_night/repeatLines/1"
+      ]
+    },
+    {
+      "id": "nate_f967cbc645e6fc07",
+      "speaker": "奈特·沃德",
+      "text": "验视册上写的是我父亲。我已经核对过，不是缄夜编出来的名字。",
+      "resource": "Audio/Dialogue/nate_f967cbc645e6fc07",
+      "mode": "speech",
+      "locations": [
+        "blessingAcquisitionConversations/sun_after_night/fatherDeathLines/1"
+      ]
+    },
+    {
+      "id": "nate_3e72eb0872ca108a",
+      "speaker": "奈特·沃德",
+      "text": "那道听窗不该继续敞着，让里面的声音传出来。",
+      "resource": "Audio/Dialogue/nate_3e72eb0872ca108a",
+      "mode": "speech",
+      "locations": [
+        "blessingAcquisitionConversations/sun_after_night/sealedLines/1"
+      ]
+    },
+    {
+      "id": "nate_7530a29a5ed33fab",
+      "speaker": "奈特·沃德",
+      "text": "你认得噬渊。祂一直惦记我的身体，你也想拿走它吗？",
+      "resource": "Audio/Dialogue/nate_7530a29a5ed33fab",
+      "mode": "speech",
+      "locations": [
+        "blessingAcquisitionConversations/sun_after_maw/lines/1"
+      ]
+    },
+    {
+      "id": "nate_d15aff89cc44ab9d",
+      "speaker": "奈特·沃德",
+      "text": "我接受过噬渊的赐福，但这只手还归我。",
+      "resource": "Audio/Dialogue/nate_d15aff89cc44ab9d",
+      "mode": "speech",
+      "locations": [
+        "blessingAcquisitionConversations/sun_after_maw/repeatLines/1"
+      ]
+    },
+    {
+      "id": "nate_2d72ca393defd542",
+      "speaker": "奈特·沃德",
+      "text": "父亲死在听室。验视记录和留下的伤痕，已经能对上了。",
+      "resource": "Audio/Dialogue/nate_2d72ca393defd542",
+      "mode": "speech",
+      "locations": [
+        "blessingAcquisitionConversations/sun_after_maw/fatherDeathLines/1"
+      ]
+    },
+    {
+      "id": "nate_cfec40efd71b5683",
+      "speaker": "奈特·沃德",
+      "text": "我封住的是听室那条管道，不是你留在我身上的光。",
+      "resource": "Audio/Dialogue/nate_cfec40efd71b5683",
+      "mode": "speech",
+      "locations": [
+        "blessingAcquisitionConversations/sun_after_maw/sealedLines/1"
+      ]
+    },
+    {
+      "id": "night_313a565c2c820b00",
+      "speaker": "缄夜",
+      "text": "有点烫。那位把光留得太近。",
+      "resource": "Audio/Dialogue/night_313a565c2c820b00",
+      "mode": "speech",
+      "locations": [
+        "blessingAcquisitionConversations/night_after_sun/lines/0"
+      ]
+    },
+    {
+      "id": "nate_4f0f7d5011179eb9",
+      "speaker": "奈特·沃德",
+      "text": "你也要看我的手吗？燧日留在上面的东西，我没藏着。",
+      "resource": "Audio/Dialogue/nate_4f0f7d5011179eb9",
+      "mode": "speech",
+      "locations": [
+        "blessingAcquisitionConversations/night_after_sun/lines/1"
+      ]
+    },
+    {
+      "id": "night_91e652b6fe0a4e1f",
+      "speaker": "缄夜",
+      "text": "我听的是你，不是祂的火。",
+      "resource": "Audio/Dialogue/night_91e652b6fe0a4e1f",
+      "mode": "speech",
+      "locations": [
+        "blessingAcquisitionConversations/night_after_sun/lines/2"
+      ]
+    },
+    {
+      "id": "night_ecb1625a29d6fa9e",
+      "speaker": "缄夜",
+      "text": "那道热还在。",
+      "resource": "Audio/Dialogue/night_ecb1625a29d6fa9e",
+      "mode": "speech",
+      "locations": [
+        "blessingAcquisitionConversations/night_after_sun/repeatLines/0"
+      ]
+    },
+    {
+      "id": "nate_4994c4983b8db8a8",
+      "speaker": "奈特·沃德",
+      "text": "我借用燧日的力量，不等于把自己交给祂。这次也一样。",
+      "resource": "Audio/Dialogue/nate_4994c4983b8db8a8",
+      "mode": "speech",
+      "locations": [
+        "blessingAcquisitionConversations/night_after_sun/repeatLines/1"
+      ]
+    },
+    {
+      "id": "night_aebbc02a2ec1b98b",
+      "speaker": "缄夜",
+      "text": "你每次都这么说。",
+      "resource": "Audio/Dialogue/night_aebbc02a2ec1b98b",
+      "mode": "speech",
+      "locations": [
+        "blessingAcquisitionConversations/night_after_sun/repeatLines/2"
+      ]
+    },
+    {
+      "id": "night_1f86cef38ed90222",
+      "speaker": "缄夜",
+      "text": "纸在那道光里响。你一直没有念。",
+      "resource": "Audio/Dialogue/night_1f86cef38ed90222",
+      "mode": "speech",
+      "locations": [
+        "blessingAcquisitionConversations/night_after_sun/fatherDeathLines/0"
+      ]
+    },
+    {
+      "id": "nate_03089f5c10150ef0",
+      "speaker": "奈特·沃德",
+      "text": "验视册已经写明父亲死了。我再叫他，也不会有回答。",
+      "resource": "Audio/Dialogue/nate_03089f5c10150ef0",
+      "mode": "speech",
+      "locations": [
+        "blessingAcquisitionConversations/night_after_sun/fatherDeathLines/1"
+      ]
+    },
+    {
+      "id": "night_e510f59f5253d1ea",
+      "speaker": "缄夜",
+      "text": "你不念，我也听得见你喘气。",
+      "resource": "Audio/Dialogue/night_e510f59f5253d1ea",
+      "mode": "speech",
+      "locations": [
+        "blessingAcquisitionConversations/night_after_sun/fatherDeathLines/2"
+      ]
+    },
+    {
+      "id": "night_1888de38bf625f4e",
+      "speaker": "缄夜",
+      "text": "那道热还在。管子却静了。",
+      "resource": "Audio/Dialogue/night_1888de38bf625f4e",
+      "mode": "speech",
+      "locations": [
+        "blessingAcquisitionConversations/night_after_sun/sealedLines/0"
+      ]
+    },
+    {
+      "id": "nate_78b8ff3f4acd4848",
+      "speaker": "奈特·沃德",
+      "text": "听窗已经封住，管道里的声音停了。燧日的热却还在我身上。",
+      "resource": "Audio/Dialogue/nate_78b8ff3f4acd4848",
+      "mode": "speech",
+      "locations": [
+        "blessingAcquisitionConversations/night_after_sun/sealedLines/1"
+      ]
+    },
+    {
+      "id": "night_5c7ce3b8677862fb",
+      "speaker": "缄夜",
+      "text": "我说的是你身边的声音。",
+      "resource": "Audio/Dialogue/night_5c7ce3b8677862fb",
+      "mode": "speech",
+      "locations": [
+        "blessingAcquisitionConversations/night_after_sun/sealedLines/2"
+      ]
+    },
+    {
+      "id": "night_8a238bfc7a9c80ba",
+      "speaker": "缄夜",
+      "text": "你喉咙里，像是还压着一声低吟。",
+      "resource": "Audio/Dialogue/night_8a238bfc7a9c80ba",
+      "mode": "speech",
+      "locations": [
+        "blessingAcquisitionConversations/night_after_maw/lines/0"
+      ]
+    },
+    {
+      "id": "nate_f245cffbbe0a8d63",
+      "speaker": "奈特·沃德",
+      "text": "噬渊的低吟还在耳边，但我没答应替祂开口。",
+      "resource": "Audio/Dialogue/nate_f245cffbbe0a8d63",
+      "mode": "speech",
+      "locations": [
+        "blessingAcquisitionConversations/night_after_maw/lines/1"
+      ]
+    },
+    {
+      "id": "night_76fc54e79495dcaf",
+      "speaker": "缄夜",
+      "text": "祂留的痕迹，比你说话还响。",
+      "resource": "Audio/Dialogue/night_76fc54e79495dcaf",
+      "mode": "speech",
+      "locations": [
+        "blessingAcquisitionConversations/night_after_maw/lines/2"
+      ]
+    },
+    {
+      "id": "night_25d0e39f76c68509",
+      "speaker": "缄夜",
+      "text": "那声低吟，又压在你喉边。",
+      "resource": "Audio/Dialogue/night_25d0e39f76c68509",
+      "mode": "speech",
+      "locations": [
+        "blessingAcquisitionConversations/night_after_maw/repeatLines/0"
+      ]
+    },
+    {
+      "id": "nate_f5202e3659ba2b00",
+      "speaker": "奈特·沃德",
+      "text": "我借了祂的力量，可这张嘴不会替祂开口。",
+      "resource": "Audio/Dialogue/nate_f5202e3659ba2b00",
+      "mode": "speech",
+      "locations": [
+        "blessingAcquisitionConversations/night_after_maw/repeatLines/1"
+      ]
+    },
+    {
+      "id": "night_d53b622fc1f5fe8a",
+      "speaker": "缄夜",
+      "text": "你这句，我记得。",
+      "resource": "Audio/Dialogue/night_d53b622fc1f5fe8a",
+      "mode": "speech",
+      "locations": [
+        "blessingAcquisitionConversations/night_after_maw/repeatLines/2"
+      ]
+    },
+    {
+      "id": "night_a7620b95315711e3",
+      "speaker": "缄夜",
+      "text": "腥味盖着纸。你的声音倒稳了。",
+      "resource": "Audio/Dialogue/night_a7620b95315711e3",
+      "mode": "speech",
+      "locations": [
+        "blessingAcquisitionConversations/night_after_maw/fatherDeathLines/0"
+      ]
+    },
+    {
+      "id": "nate_4016032648be38be",
+      "speaker": "奈特·沃德",
+      "text": "验视册上的人就是父亲。我把名字和伤痕都核对过了。",
+      "resource": "Audio/Dialogue/nate_4016032648be38be",
+      "mode": "speech",
+      "locations": [
+        "blessingAcquisitionConversations/night_after_maw/fatherDeathLines/1"
+      ]
+    },
+    {
+      "id": "night_c881ebd0a6fb062c",
+      "speaker": "缄夜",
+      "text": "你停在“父亲”那里，比别处久。",
+      "resource": "Audio/Dialogue/night_c881ebd0a6fb062c",
+      "mode": "speech",
+      "locations": [
+        "blessingAcquisitionConversations/night_after_maw/fatherDeathLines/2"
+      ]
+    },
+    {
+      "id": "night_9ab4be16e81316b1",
+      "speaker": "缄夜",
+      "text": "你身边还有低吟。那条管子已经静了。",
+      "resource": "Audio/Dialogue/night_9ab4be16e81316b1",
+      "mode": "speech",
+      "locations": [
+        "blessingAcquisitionConversations/night_after_maw/sealedLines/0"
+      ]
+    },
+    {
+      "id": "nate_7068b9277e99609a",
+      "speaker": "奈特·沃德",
+      "text": "管道已经安静了。这声低吟是跟着赐福来的，我分得清。",
+      "resource": "Audio/Dialogue/nate_7068b9277e99609a",
+      "mode": "speech",
+      "locations": [
+        "blessingAcquisitionConversations/night_after_maw/sealedLines/1"
+      ]
+    },
+    {
+      "id": "night_e7177a85672f27da",
+      "speaker": "缄夜",
+      "text": "那就别替祂接下去。",
+      "resource": "Audio/Dialogue/night_e7177a85672f27da",
+      "mode": "speech",
+      "locations": [
+        "blessingAcquisitionConversations/night_after_maw/sealedLines/2"
+      ]
+    },
+    {
+      "id": "nate_38c3617af48b1ef0",
+      "speaker": "奈特·沃德",
+      "text": "我借了燧日的力量，但那道光没把我的身体交给你。",
+      "resource": "Audio/Dialogue/nate_38c3617af48b1ef0",
+      "mode": "speech",
+      "locations": [
+        "blessingAcquisitionConversations/maw_after_sun/lines/1"
+      ]
+    },
+    {
+      "id": "nate_a1e2478e12a94b2c",
+      "speaker": "奈特·沃德",
+      "text": "你上次也这样闻我的血肉。我可没答应让你咬。",
+      "resource": "Audio/Dialogue/nate_a1e2478e12a94b2c",
+      "mode": "speech",
+      "locations": [
+        "blessingAcquisitionConversations/maw_after_sun/repeatLines/1"
+      ]
+    },
+    {
+      "id": "nate_c8edf75f95d4642e",
+      "speaker": "奈特·沃德",
+      "text": "父亲的死讯已经确认了。我的身体仍然只归我自己。",
+      "resource": "Audio/Dialogue/nate_c8edf75f95d4642e",
+      "mode": "speech",
+      "locations": [
+        "blessingAcquisitionConversations/maw_after_sun/fatherDeathLines/1"
+      ]
+    },
+    {
+      "id": "nate_63cab542de1a0c5b",
+      "speaker": "奈特·沃德",
+      "text": "铜片落下只是封住听窗，不是拿我的身体跟谁做交易。",
+      "resource": "Audio/Dialogue/nate_63cab542de1a0c5b",
+      "mode": "speech",
+      "locations": [
+        "blessingAcquisitionConversations/maw_after_sun/sealedLines/1"
+      ]
+    },
+    {
+      "id": "nate_1b99c710293ed272",
+      "speaker": "奈特·沃德",
+      "text": "我没想遮住身上的气味，也没打算把血肉给你。",
+      "resource": "Audio/Dialogue/nate_1b99c710293ed272",
+      "mode": "speech",
+      "locations": [
+        "blessingAcquisitionConversations/maw_after_night/lines/1"
+      ]
+    },
+    {
+      "id": "nate_c278f506255d4090",
+      "speaker": "奈特·沃德",
+      "text": "缄夜的赐福还在，我也还站得住。你用不着替我收尾。",
+      "resource": "Audio/Dialogue/nate_c278f506255d4090",
+      "mode": "speech",
+      "locations": [
+        "blessingAcquisitionConversations/maw_after_night/repeatLines/1"
+      ]
+    },
+    {
+      "id": "nate_06b27dd1fc344cfa",
+      "speaker": "奈特·沃德",
+      "text": "父亲已经死了。别想让我到听室里接替他。",
+      "resource": "Audio/Dialogue/nate_06b27dd1fc344cfa",
+      "mode": "speech",
+      "locations": [
+        "blessingAcquisitionConversations/maw_after_night/fatherDeathLines/1"
+      ]
+    },
+    {
+      "id": "nate_0b87916ceb420ecb",
+      "speaker": "奈特·沃德",
+      "text": "听窗既然封住了，我不会为了谁的赐福再把它打开。",
+      "resource": "Audio/Dialogue/nate_0b87916ceb420ecb",
+      "mode": "speech",
+      "locations": [
+        "blessingAcquisitionConversations/maw_after_night/sealedLines/1"
+      ]
+    },
+    {
+      "id": "nate_01f62e68fb6b110a",
+      "speaker": "奈特·沃德",
+      "text": "缄夜和噬渊的痕迹，你都认得。但我没把自己许给任何一位。",
+      "resource": "Audio/Dialogue/nate_01f62e68fb6b110a",
+      "mode": "speech",
+      "locations": [
+        "blessingAcquisitionConversations/sun_after_both/lines/1"
+      ]
+    },
+    {
+      "id": "nate_1752d9ac2b36e45d",
+      "speaker": "奈特·沃德",
+      "text": "接受过两位的赐福，这双手也还听我的。",
+      "resource": "Audio/Dialogue/nate_1752d9ac2b36e45d",
+      "mode": "speech",
+      "locations": [
+        "blessingAcquisitionConversations/sun_after_both/repeatLines/1"
+      ]
+    },
+    {
+      "id": "nate_30922850386db4ce",
+      "speaker": "奈特·沃德",
+      "text": "父亲确实死了。验视册把他的名字和义肢伤痕记在了一起。",
+      "resource": "Audio/Dialogue/nate_30922850386db4ce",
+      "mode": "speech",
+      "locations": [
+        "blessingAcquisitionConversations/sun_after_both/fatherDeathLines/1"
+      ]
+    },
+    {
+      "id": "nate_573e6e43e7eb8793",
+      "speaker": "奈特·沃德",
+      "text": "卡件是我亲手取下来的。我没把封窗这件事交给祂们。",
+      "resource": "Audio/Dialogue/nate_573e6e43e7eb8793",
+      "mode": "speech",
+      "locations": [
+        "blessingAcquisitionConversations/sun_after_both/sealedLines/1"
+      ]
+    },
+    {
+      "id": "night_fb35d4906c414343",
+      "speaker": "缄夜",
+      "text": "火声底下，还压着那阵低吟。",
+      "resource": "Audio/Dialogue/night_fb35d4906c414343",
+      "mode": "speech",
+      "locations": [
+        "blessingAcquisitionConversations/night_after_both/lines/0"
+      ]
+    },
+    {
+      "id": "nate_6ae9c3c5eee97bb1",
+      "speaker": "奈特·沃德",
+      "text": "燧日和噬渊的声音，我都听得见。可这张嘴还不归祂们。",
+      "resource": "Audio/Dialogue/nate_6ae9c3c5eee97bb1",
+      "mode": "speech",
+      "locations": [
+        "blessingAcquisitionConversations/night_after_both/lines/1"
+      ]
+    },
+    {
+      "id": "night_3a0ba1e8b45e3d8d",
+      "speaker": "缄夜",
+      "text": "那句“不归”，你说得很轻。",
+      "resource": "Audio/Dialogue/night_3a0ba1e8b45e3d8d",
+      "mode": "speech",
+      "locations": [
+        "blessingAcquisitionConversations/night_after_both/lines/2"
+      ]
+    },
+    {
+      "id": "night_c852706f45f2e180",
+      "speaker": "缄夜",
+      "text": "火声，低吟。还是你夹在中间。",
+      "resource": "Audio/Dialogue/night_c852706f45f2e180",
+      "mode": "speech",
+      "locations": [
+        "blessingAcquisitionConversations/night_after_both/repeatLines/0"
+      ]
+    },
+    {
+      "id": "nate_58862cb28686023e",
+      "speaker": "奈特·沃德",
+      "text": "我记得自己答应过什么，也记得哪些条件从没答应。",
+      "resource": "Audio/Dialogue/nate_58862cb28686023e",
+      "mode": "speech",
+      "locations": [
+        "blessingAcquisitionConversations/night_after_both/repeatLines/1"
+      ]
+    },
+    {
+      "id": "night_f9c9e536fa514a6b",
+      "speaker": "缄夜",
+      "text": "那就慢慢说。",
+      "resource": "Audio/Dialogue/night_f9c9e536fa514a6b",
+      "mode": "speech",
+      "locations": [
+        "blessingAcquisitionConversations/night_after_both/repeatLines/2"
+      ]
+    },
+    {
+      "id": "night_7a099731ca758978",
+      "speaker": "缄夜",
+      "text": "两边都在响。你把那个人的名字压在底下。",
+      "resource": "Audio/Dialogue/night_7a099731ca758978",
+      "mode": "speech",
+      "locations": [
+        "blessingAcquisitionConversations/night_after_both/fatherDeathLines/0"
+      ]
+    },
+    {
+      "id": "nate_5b167084d0bd7204",
+      "speaker": "奈特·沃德",
+      "text": "父亲已经死在听室里。我不会再替主教把那些话接着念。",
+      "resource": "Audio/Dialogue/nate_5b167084d0bd7204",
+      "mode": "speech",
+      "locations": [
+        "blessingAcquisitionConversations/night_after_both/fatherDeathLines/1"
+      ]
+    },
+    {
+      "id": "night_24c45386f73f5be6",
+      "speaker": "缄夜",
+      "text": "你拒绝的这句话，也有声音。",
+      "resource": "Audio/Dialogue/night_24c45386f73f5be6",
+      "mode": "speech",
+      "locations": [
+        "blessingAcquisitionConversations/night_after_both/fatherDeathLines/2"
+      ]
+    },
+    {
+      "id": "night_b81fe967e008608b",
+      "speaker": "缄夜",
+      "text": "火声没断，低吟没断。少了窗后的管声。",
+      "resource": "Audio/Dialogue/night_b81fe967e008608b",
+      "mode": "speech",
+      "locations": [
+        "blessingAcquisitionConversations/night_after_both/sealedLines/0"
+      ]
+    },
+    {
+      "id": "nate_7e3e73e3f6e8332b",
+      "speaker": "奈特·沃德",
+      "text": "我只封住了听室的管道。燧日和噬渊的声音并没有一起消失。",
+      "resource": "Audio/Dialogue/nate_7e3e73e3f6e8332b",
+      "mode": "speech",
+      "locations": [
+        "blessingAcquisitionConversations/night_after_both/sealedLines/1"
+      ]
+    },
+    {
+      "id": "night_dca3689e99e77309",
+      "speaker": "缄夜",
+      "text": "还有你的呼吸。",
+      "resource": "Audio/Dialogue/night_dca3689e99e77309",
+      "mode": "speech",
+      "locations": [
+        "blessingAcquisitionConversations/night_after_both/sealedLines/2"
+      ]
+    },
+    {
+      "id": "nate_498febabd41cf6e4",
+      "speaker": "奈特·沃德",
+      "text": "我借过祂们的力量，但不是祂们送给你的食物。",
+      "resource": "Audio/Dialogue/nate_498febabd41cf6e4",
+      "mode": "speech",
+      "locations": [
+        "blessingAcquisitionConversations/maw_after_both/lines/1"
+      ]
+    },
+    {
+      "id": "nate_b0f8230ab16fc6e7",
+      "speaker": "奈特·沃德",
+      "text": "我记得上次你盯着哪处血肉。我可没答应让你咬。",
+      "resource": "Audio/Dialogue/nate_b0f8230ab16fc6e7",
+      "mode": "speech",
+      "locations": [
+        "blessingAcquisitionConversations/maw_after_both/repeatLines/1"
+      ]
+    },
+    {
+      "id": "nate_ce2f9364dff7254d",
+      "speaker": "奈特·沃德",
+      "text": "父亲已经死了，不该再被当成听者。我也不会补进那份名单。",
+      "resource": "Audio/Dialogue/nate_ce2f9364dff7254d",
+      "mode": "speech",
+      "locations": [
+        "blessingAcquisitionConversations/maw_after_both/fatherDeathLines/1"
+      ]
+    },
+    {
+      "id": "nate_9aab8fe50dacc409",
+      "speaker": "奈特·沃德",
+      "text": "听窗已经封住。我没有为此把身体押给你们。",
+      "resource": "Audio/Dialogue/nate_9aab8fe50dacc409",
+      "mode": "speech",
+      "locations": [
+        "blessingAcquisitionConversations/maw_after_both/sealedLines/1"
+      ]
+    }
+  ],
+  "excluded": "Archive documents and UI labels are reading material, not spoken dialogue. Other speakers retain approved existing audio."
+}

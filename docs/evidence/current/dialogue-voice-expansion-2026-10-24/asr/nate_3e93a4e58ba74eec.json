@@ -1,0 +1,14 @@
+{
+  "id": "nate_3e93a4e58ba74eec",
+  "expected": "是他的笔迹。最后一页，停在钟楼下。",
+  "recognized": "是他的笔记,最后一夜停在中楼下。",
+  "character_error_rate": 0.2143,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "cc324fb6e9e37c9b90649d6b70bd73dada5fae8f5722a606946875f340de88e4",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

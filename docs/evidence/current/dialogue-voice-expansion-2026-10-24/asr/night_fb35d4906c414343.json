@@ -1,0 +1,19 @@
+{
+  "id": "night_fb35d4906c414343",
+  "expected": "火声底下，还压着那阵低吟。",
+  "recognized": "火声底下还压着那阵低影",
+  "character_error_rate": 0.0909,
+  "pinyin_error_rate": 0.0909,
+  "pinyin_edit_distance": 1,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "5c0ccb1ea1dc94f5efad735e782ff503a5e67565fbe6d7beb4e61d9337c8063d",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false,
+  "independent_recheck": {
+    "model": "Systran/faster-whisper-medium",
+    "recognized": "火聲底下,還壓著那陣低音",
+    "pinyin_edit_distance": 0
+  }
+}

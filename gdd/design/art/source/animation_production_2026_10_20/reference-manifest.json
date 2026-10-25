@@ -1,0 +1,298 @@
+{
+  "author": "Shen Hanyang",
+  "date": "2026-10-20",
+  "note": "All character, deity and scene references are existing repository assets/evidence. No sigils, new diagonal poses or cinematic art have been generated.",
+  "references": [
+    {
+      "file": "references/hero-f-current.png",
+      "source": "Assets/_Project/Resources/CA01VideoTrial/idle_f.png",
+      "role": "当前已接入角色首帧：正面，屏幕下；仅有三套方向，不能冒充八向完成",
+      "method": "first-frame crop, nearest-neighbor only",
+      "sourceSha256": "76bc40d510651a02299e030622542c99429f15500232216fef4d8f06b02a0efc",
+      "size": [
+        256,
+        160
+      ]
+    },
+    {
+      "file": "references/hero-f-upload.png",
+      "source": "references/hero-f-current.png",
+      "method": "nearest-neighbor 5x, solid work background",
+      "size": [
+        1536,
+        864
+      ]
+    },
+    {
+      "file": "references/hero-b-current.png",
+      "source": "Assets/_Project/Resources/CA01VideoTrial/idle_b.png",
+      "role": "当前已接入角色首帧：背面，屏幕上；仅有三套方向，不能冒充八向完成",
+      "method": "first-frame crop, nearest-neighbor only",
+      "sourceSha256": "6d4db9218f6c0dbe1e1a6c7b3d14ed9436939c278b154cb8ebe6669096141d12",
+      "size": [
+        256,
+        160
+      ]
+    },
+    {
+      "file": "references/hero-b-upload.png",
+      "source": "references/hero-b-current.png",
+      "method": "nearest-neighbor 5x, solid work background",
+      "size": [
+        1536,
+        864
+      ]
+    },
+    {
+      "file": "references/hero-s-current.png",
+      "source": "Assets/_Project/Resources/CA01VideoTrial/idle_s.png",
+      "role": "当前已接入角色首帧：右侧，屏幕右；仅有三套方向，不能冒充八向完成",
+      "method": "first-frame crop, nearest-neighbor only",
+      "sourceSha256": "5fd169119f9f8e32626ec859b521934eb8e5539bfbebbfbbc54f288dbd5e0203",
+      "size": [
+        256,
+        160
+      ]
+    },
+    {
+      "file": "references/hero-s-upload.png",
+      "source": "references/hero-s-current.png",
+      "method": "nearest-neighbor 5x, solid work background",
+      "size": [
+        1536,
+        864
+      ]
+    },
+    {
+      "file": "references/weapon-folded.png",
+      "source": "gdd/design/art/source/ca01_video_generation/references/weapon_folded_s_reference.png",
+      "role": "现用潮钩杖折叠结构，仅作武器辅助参考",
+      "method": "existing image copied as RGBA",
+      "sourceSha256": "f14000b979fbf573bd1d708e038289fd319929f59a0a868553a6e30abc72f090",
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "file": "references/weapon-deployed.png",
+      "source": "gdd/design/art/source/ca01_video_generation/references/weapon_deployed_s_reference.png",
+      "role": "潮钩杖钩爪展开结构，只有铰链开合，长杆不伸缩",
+      "method": "existing image copied as RGBA",
+      "sourceSha256": "7384102acac97dcc7bd7bb4e70f829719ee0cc4cfd05cc5b466163920062ca6a",
+      "size": [
+        768,
+        768
+      ]
+    },
+    {
+      "file": "references/home-environment.png",
+      "source": "gdd/design/art/source/home_2026_10_20/home-square-furnished.png",
+      "role": "现行家图环境，不含角色；三房分隔和家具体量不重设计",
+      "method": "existing image copied as RGBA",
+      "sourceSha256": "55d3bdbd3242e9a5f097875de345ccc0db16713b156e7bc284c225c71318af6c",
+      "size": [
+        1536,
+        1024
+      ]
+    },
+    {
+      "file": "references/home-current.png",
+      "source": "docs/evidence/current/home-integration-2026-10-20/home-overview.png",
+      "role": "已有实机总览；UI和标签仅用于位置说明，不烘焙进过场",
+      "method": "existing image copied as RGBA",
+      "sourceSha256": "2202ae2bbfd24245b53156b7f797d0e48a09d62da4aa7ffc356b9bf3f8a7132f",
+      "size": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "file": "references/boarding-current.png",
+      "source": "docs/evidence/current/home-integration-2026-10-20/ferry-final-frames/004.png",
+      "role": "现行程序登船阶段记录，沿用场景和人物比例；不是完整逐帧新动画",
+      "method": "existing image copied as RGBA",
+      "sourceSha256": "8f305b388ad206a90dd86cf677f016a592f6cac2327af425c8536173665a2aaa",
+      "size": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "file": "references/sailing-current.png",
+      "source": "docs/evidence/current/home-integration-2026-10-20/ferry-final-frames/018.png",
+      "role": "现行程序渡海运行记录，船夫身体与桨为分件摆动",
+      "method": "existing image copied as RGBA",
+      "sourceSha256": "826880e268a3337a474350c921666a7772f1c742547d7a5e304c059479b74821",
+      "size": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "file": "references/doctor-current.png",
+      "source": "gdd/design/art/source/home_2026_10_20/exports/plague-doctor-idle-sw.png",
+      "role": "当前鸟嘴医生单方向Sprite；身份与体量参考",
+      "method": "existing image copied as RGBA",
+      "sourceSha256": "f4e524c72ae5ee79fc77571a709610e057396d1591a92cd70ed03ab5ba9aceb0",
+      "size": [
+        160,
+        192
+      ]
+    },
+    {
+      "file": "references/ferryman-current.png",
+      "source": "gdd/design/art/source/home_2026_10_20/exports/skeleton-ferryman-idle-sw.png",
+      "role": "当前骷髅船夫单方向Sprite；木桨与握持参考",
+      "method": "existing image copied as RGBA",
+      "sourceSha256": "3399c2902bef97d6a8b4595d79e51e956abd036ccdb270db69d21b61ba64e4cc",
+      "size": [
+        160,
+        192
+      ]
+    },
+    {
+      "file": "references/sun-portrait.png",
+      "source": "gdd/design/art/source/deity_blessing_canvas_2026_10_20/sun-portrait-v1.png",
+      "role": "当前采用燧日立绘：日轮、灯杖、炽白遮面、金色垂饰",
+      "method": "existing image copied as RGBA",
+      "sourceSha256": "5256a486c37ccbe25a8d2de75924f76b418bd21235a514fe2f351949c3a609a7",
+      "size": [
+        1024,
+        1536
+      ]
+    },
+    {
+      "file": "references/night-portrait.png",
+      "source": "gdd/design/art/source/deity_blessing_canvas_2026_10_20/night-portrait-v2.png",
+      "role": "用户认可缄夜v2：空白面纱、明确女性体态、深蓝垂幕；禁止退回老年男性轮廓",
+      "method": "existing image copied as RGBA",
+      "sourceSha256": "18b1d26a4531d5d370d56b56886fb8a1449688832819192c4156f4f9e13af6d3",
+      "size": [
+        1024,
+        1536
+      ]
+    },
+    {
+      "file": "references/maw-portrait.png",
+      "source": "gdd/design/art/source/deity_blessing_canvas_2026_10_20/maw-portrait-v2.png",
+      "role": "当前采用噬渊立绘：暗腔遮面、非对称利齿、潮纹、覆鳞手臂",
+      "method": "existing image copied as RGBA",
+      "sourceSha256": "815c46e1e6e92bc775625b17cc45d71cd1f26e84c14ddd8b9aba9946ef9ef518",
+      "size": [
+        1024,
+        1536
+      ]
+    },
+    {
+      "file": "references/blessing-current.png",
+      "source": "docs/evidence/current/canvas-ui-2026-10-20/maw-choice-1920x1080.png",
+      "role": "现行赐福三卡构图：选择与接受分开，布局继续保持",
+      "method": "existing image copied as RGBA",
+      "sourceSha256": "d7aa0d45b52032bc88a3b6083a5f1a56cfc3863c2ec05c7668d90e4714fd2286",
+      "size": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "file": "references/hud-current.png",
+      "source": "docs/evidence/current/canvas-ui-2026-10-20/hud-1920x1080.png",
+      "role": "当前HUD版式；用于动画挂点、信息层级和遮挡检查",
+      "method": "existing image copied as RGBA",
+      "sourceSha256": "eeefe3ed69393771b40ffdbc4486c85e541d66c744818b534784c5072e1b35cb",
+      "size": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "file": "references/navigation-current.png",
+      "source": "docs/evidence/current/canvas-ui-2026-10-20/room-choice-1920x1080.png",
+      "role": "现行选房页面；只向前，不增加回访",
+      "method": "existing image copied as RGBA",
+      "sourceSha256": "0498616bd737ded57b8a8b8ba4e8b36f53fd43e3cff80aa0e9619b6fb020f074",
+      "size": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "file": "references/courtyard-current.png",
+      "source": "docs/evidence/current/home-integration-2026-10-20/courtyard-arrival-final.png",
+      "role": "入口当前画面；角色/场景比例与到达位置参考",
+      "method": "existing image copied as RGBA",
+      "sourceSha256": "05c203df6815836526d01eb362272147839bafac9dfa530cf8e9a77e544b7c80",
+      "size": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "file": "references/combat-room.png",
+      "source": "gdd/design/art/source/room_expansion_2026_10_20/previews/unity/combat_01_drydock.png",
+      "role": "现有干船坞环境，出生预告/战斗封门/清场/换房的代表房间",
+      "method": "existing image copied as RGBA",
+      "sourceSha256": "0be19e771f52aa0412c27cac3660f4215a00fe304de59f08e454a49fd505f6de",
+      "size": [
+        1920,
+        1344
+      ]
+    },
+    {
+      "file": "references/boss-room.png",
+      "source": "gdd/design/art/source/room_expansion_2026_10_20/previews/unity/boss_01_drowned_cathedral.png",
+      "role": "已接入主教座堂环境；不含正式Boss造型",
+      "method": "existing image copied as RGBA",
+      "sourceSha256": "f3bd979f25f92d16f52be5d4346254e155630f368eb061e9d2ccda18a6c3bfdf",
+      "size": [
+        2496,
+        1632
+      ]
+    },
+    {
+      "file": "references/rest-room.png",
+      "source": "gdd/design/art/source/room_expansion_2026_10_20/previews/unity/rest_01_lamplit_basin.png",
+      "role": "现行休整水盆间",
+      "method": "existing image copied as RGBA",
+      "sourceSha256": "3cf8e38d2f3526d7476f6dbab5309bbd391650b1984782a853e41917264e9156",
+      "size": [
+        1920,
+        1344
+      ]
+    },
+    {
+      "file": "references/shop-room.png",
+      "source": "gdd/design/art/source/room_expansion_2026_10_20/previews/unity/shop_01_manifest_exchange.png",
+      "role": "现行商店环境；购买机制仍待补",
+      "method": "existing image copied as RGBA",
+      "sourceSha256": "ae6addeb3b513f58b08ce9bcffc14ff624c7ef9a3536df2a9c291689170584a7",
+      "size": [
+        1632,
+        1200
+      ]
+    },
+    {
+      "file": "references/treasure-room.png",
+      "source": "gdd/design/art/source/room_expansion_2026_10_20/previews/unity/treasure_01_sealed_reliquary.png",
+      "role": "现行封存宝箱房；独特奖励选择仍待补",
+      "method": "existing image copied as RGBA",
+      "sourceSha256": "637ed5d92b396df0782f9ed4e9e63ec398204a910c75c39e93e0a56011375bf4",
+      "size": [
+        1632,
+        1200
+      ]
+    },
+    {
+      "file": "references/boss-placeholder.png",
+      "source": "Assets/_Project/Art/Sprites/drowned_port/bishop.png",
+      "role": "仅旧Boss占位图/当前比例证据，不是正式P1/P3造型参考",
+      "method": "existing image copied as RGBA",
+      "sourceSha256": "1c199656e7b4ec0d45ec0c3f12f0fb7334ca58b07c1c8ba25c8a1a559a31849d",
+      "size": [
+        40,
+        56
+      ]
+    }
+  ]
+}

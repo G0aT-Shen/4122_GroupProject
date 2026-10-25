@@ -71,7 +71,7 @@ namespace Whisper.Tests.PlayMode
             }
 
             Assert.That(_home.Stations.Select(station => station.Id), Is.EquivalentTo(new[]
-                { "arrival", "clinic", "surgery_chair", "workbench", "parts_cabinet", "shrine", "study", "bookshelf", "lamp", "pier" }));
+                { "arrival", "clinic", "parts_cabinet", "shrine", "study", "bookshelf", "lamp", "pier" }));
             foreach (var station in _home.Stations)
                 AssertReachable(station.Position, station.Name, visited, bounds);
             AssertReachable(_home.BoardingPoint, "Boarding point", visited, bounds);
@@ -98,7 +98,7 @@ namespace Whisper.Tests.PlayMode
             _player.position = _home.ArrivalPoint;
             _home.gameObject.SetActive(false);
             Assert.That(_home.TryInteract(), Is.False);
-            Assert.That(selected.Count, Is.EqualTo(10));
+            Assert.That(selected.Count, Is.EqualTo(8));
         }
 
         [UnityTest]

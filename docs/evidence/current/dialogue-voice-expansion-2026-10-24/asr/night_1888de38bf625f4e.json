@@ -1,0 +1,14 @@
+{
+  "id": "night_1888de38bf625f4e",
+  "expected": "那道热还在。管子却静了。",
+  "recognized": "那道热还在管子却静了",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "b8b3912b21e8cb3fcdcc9c9cab95323296c2b1644bdd17d13695458f50e21682",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

@@ -1,0 +1,14 @@
+{
+  "id": "nate_553d67953bd3583f",
+  "expected": "纸背的压痕仍在。带回岸上，灯下看得清些。",
+  "recognized": "紙背的压痕仍在,帶回暗上,登下看得清些。",
+  "character_error_rate": 0.1176,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "70dca72ac30c2851efab03c78a773a9963f2ba4fe1e0e4b2cf616c7d06307620",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

@@ -1,0 +1,59 @@
+{
+  "id": "nate_4016032648be38be",
+  "speaker": "奈特·沃德",
+  "text": "验视册上的人就是父亲。我把名字和伤痕都核对过了。",
+  "resource": "Audio/Dialogue/nate_4016032648be38be",
+  "mode": "speech",
+  "locations": [
+    "blessingAcquisitionConversations/night_after_maw/fatherDeathLines/1"
+  ],
+  "synthesis_text": "验视册上的人就是父亲。我把名字和伤痕都核对过了。",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "reference_audio": "docs/evidence/current/protagonist-voice-trial-2026-10-24/qwen-v1/nate-a-raw.wav",
+  "reference_sha256": "87d6ad4026ffefbcb26ce8e40d487ee4ab1ef6e73722b0ed04eac9f13bf7eb94",
+  "seed": 57959923,
+  "attempt": 0,
+  "batch_ids": [
+    "nate_f5202e3659ba2b00",
+    "nate_4016032648be38be"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 235,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 4.72,
+  "raw_duration_seconds": 4.8,
+  "peak_dbfs": -5.045,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.99235,
+  "gain_db": -0.687,
+  "batch_generation_seconds": 10.219,
+  "peak_cuda_mib": 4713.7,
+  "output_sha256": "56eff620c50b6b63f2ef7b840d513751e6a5e8e5da8dc08a05b21771aa7007e4",
+  "raw_sha256": "3e4a0b602232fe34177eccb5659009831615d7f3d99a6aa491e1d644e8ea976a",
+  "subjective_review": "Reference voice approved; individual line subjective review pending."
+}

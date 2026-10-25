@@ -1,0 +1,14 @@
+{
+  "id": "night_b8f464c6be080c04",
+  "expected": "你又把那页纸折起来了。",
+  "recognized": "你又把那叶指折起来了",
+  "character_error_rate": 0.2,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "72c50e93bbac59136829312aeeb8b7e897ab336d66a65c9bb9e1015afb76a4d7",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

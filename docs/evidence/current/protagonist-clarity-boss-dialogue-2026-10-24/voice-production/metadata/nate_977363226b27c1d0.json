@@ -1,0 +1,59 @@
+{
+  "id": "nate_977363226b27c1d0",
+  "speaker": "奈特·沃德",
+  "text": "我取下了卡件，封住的是听窗。那扇人能走进去的门，我没动。",
+  "resource": "Audio/Dialogue/nate_977363226b27c1d0",
+  "mode": "speech",
+  "locations": [
+    "godConversations/maw_multirun_sealed_01/lines/1"
+  ],
+  "synthesis_text": "我取下了卡件，封住的是听窗。那扇人能走进去的门，我没动。",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "reference_audio": "docs/evidence/current/protagonist-voice-trial-2026-10-24/qwen-v1/nate-a-raw.wav",
+  "reference_sha256": "87d6ad4026ffefbcb26ce8e40d487ee4ab1ef6e73722b0ed04eac9f13bf7eb94",
+  "seed": 56813764,
+  "attempt": 0,
+  "batch_ids": [
+    "nate_ec1c52c1148a09f3",
+    "nate_977363226b27c1d0"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 266,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 5.82,
+  "raw_duration_seconds": 5.92,
+  "peak_dbfs": -3.0,
+  "active_rms_dbfs": -22.33,
+  "speaker_reference_cosine": 0.99294,
+  "gain_db": -0.456,
+  "batch_generation_seconds": 12.39,
+  "peak_cuda_mib": 4713.7,
+  "output_sha256": "480e1766a9dc40a07e26f79e22869c91c00328c72b2ba995d1f9596d2f8b1681",
+  "raw_sha256": "616118e59d3ab68b13b4171b1648f4c0f44b47005bda40137940d5fd99c3d186",
+  "subjective_review": "Reference voice approved; individual line subjective review pending."
+}

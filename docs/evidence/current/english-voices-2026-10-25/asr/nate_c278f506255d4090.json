@@ -1,0 +1,14 @@
+{
+  "id": "nate_c278f506255d4090",
+  "expected": "Muted Night's boon remains, and I can still stand. You don't need to finish me off.",
+  "recognized": "Muted Night's Boon remains and I can still stand. You don't need to finish me off.",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "c0f7ed760d768083063c3baeac4a0b03c5fd73d6fdd123b5e0beb9c7e4fa98c8",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

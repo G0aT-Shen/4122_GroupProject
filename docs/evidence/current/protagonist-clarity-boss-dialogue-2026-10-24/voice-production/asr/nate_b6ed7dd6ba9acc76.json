@@ -1,0 +1,14 @@
+{
+  "id": "nate_b6ed7dd6ba9acc76",
+  "expected": "名字被删了，手记里的门内门外也写乱了。我还没查清写字人的去向。",
+  "recognized": "名字被删了,手机里的门内门外也写乱了。我还没查清写字人的去向。",
+  "character_error_rate": 0.0357,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "5bed8c78638b849282b38fe2a56fd6b6ec9e737e0e3b9ae24ad62f79976f5c03",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

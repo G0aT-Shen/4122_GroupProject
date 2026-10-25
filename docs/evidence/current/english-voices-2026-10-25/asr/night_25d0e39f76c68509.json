@@ -1,0 +1,14 @@
+{
+  "id": "night_25d0e39f76c68509",
+  "expected": "That groan is pressed against your throat again.",
+  "recognized": "That groan is pressed against your throat again.",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "cc284e7c4f759f63d8cd65743f0ac371d2bfa6dfa73e5dc2cc61d38708882b58",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

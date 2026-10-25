@@ -1,0 +1,14 @@
+{
+  "id": "nate_1fdb630ccaa960f5",
+  "expected": "I came back to investigate the pipes, not to keep reciting those words for you.",
+  "recognized": "I came back to investigate the pipes, not to keep reciting those words for you.",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "3df9cc6d4854da53e1d385d4a3f05ba77047ac005eef458434c2be46378efd69",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

@@ -1,0 +1,59 @@
+{
+  "id": "nate_4994c4983b8db8a8",
+  "speaker": "奈特·沃德",
+  "text": "我借用燧日的力量，不等于把自己交给祂。这次也一样。",
+  "resource": "Audio/Dialogue/nate_4994c4983b8db8a8",
+  "mode": "speech",
+  "locations": [
+    "blessingAcquisitionConversations/night_after_sun/repeatLines/1"
+  ],
+  "synthesis_text": "我借用燧日的力量，不等于把自己交给祂。这次也一样。",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "reference_audio": "docs/evidence/current/protagonist-voice-trial-2026-10-24/qwen-v1/nate-a-raw.wav",
+  "reference_sha256": "87d6ad4026ffefbcb26ce8e40d487ee4ab1ef6e73722b0ed04eac9f13bf7eb94",
+  "seed": 53031886,
+  "attempt": 0,
+  "batch_ids": [
+    "nate_4994c4983b8db8a8",
+    "nate_03089f5c10150ef0"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 243,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 5.1,
+  "raw_duration_seconds": 5.12,
+  "peak_dbfs": -5.428,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.99177,
+  "gain_db": -1.236,
+  "batch_generation_seconds": 11.859,
+  "peak_cuda_mib": 4713.7,
+  "output_sha256": "100309e7c6f526ae116655a2eebf8907150baa3a6fc9a91af4f785265d669f82",
+  "raw_sha256": "c5032b7655fbe5417042ff2deaa0235e6a13f26c306908a70d1b470297c91354",
+  "subjective_review": "Reference voice approved; individual line subjective review pending."
+}

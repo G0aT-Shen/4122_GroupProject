@@ -1,0 +1,25 @@
+{
+  "id": "nate_f245cffbbe0a8d63",
+  "expected": "噬渊的低吟还在耳边，但我没答应替祂开口。",
+  "recognized": "試驗的低音還在耳邊,但我沒答應替它開口。",
+  "character_error_rate": 0.2222,
+  "pinyin_error_rate": 0.0556,
+  "pinyin_edit_distance": 1,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "e3bb74dec491be7553e42d0072bdcd9f6da3e8762a965006cda5c03db585b1c9",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false,
+  "independent_recheck": {
+    "model": "Systran/faster-whisper-medium",
+    "recognized": "誓約的低音還在耳邊,但我沒答應替他開口。",
+    "pinyin_edit_distance": 1
+  },
+  "sensevoice_recheck": {
+    "model": "sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17-int8",
+    "recognized": "誓渊的低吟还在耳边但我没答应替他开口",
+    "pinyin_edit_distance": 0,
+    "text_prompt": null
+  }
+}

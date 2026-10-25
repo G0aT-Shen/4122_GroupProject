@@ -1,0 +1,14 @@
+{
+  "id": "night_4bdb56c02840573f",
+  "expected": "你总把耳朵贴得很近。",
+  "recognized": "你总把耳朵贴得很近",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "74c179c6913e7cfe3e0419416f861f957e865f1d63a2252963e162f3b0e0ccb6",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

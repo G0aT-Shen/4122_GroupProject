@@ -1,0 +1,168 @@
+{
+  "version": 1,
+  "scope": [
+    "奈特·沃德",
+    "骸"
+  ],
+  "references": {
+    "奈特·沃德": {
+      "audio": "docs/evidence/current/protagonist-voice-trial-2026-10-24/qwen-v1/nate-a-raw.wav",
+      "text": "是他的笔迹。最后一页，停在钟楼下。字在你座前。写字的人呢？听见，不算答应。",
+      "approval": "docs/evidence/current/protagonist-voice-trial-2026-10-24/approval.json",
+      "sha256": "87d6ad4026ffefbcb26ce8e40d487ee4ab1ef6e73722b0ed04eac9f13bf7eb94"
+    },
+    "骸": {
+      "audio": "docs/evidence/current/boss-npc-voice-trial-2026-10-25/qwen-v1/doctor-b-raw.wav",
+      "text": "肉还是热的。铁已经凉了。眼底全是血丝。脉倒很稳。铜屑卡在指缝里。先把手摊开。",
+      "sha256": "81d8eb76b76cace989adc342cd49d94a19635a99679fabe20338a57f6f905fe0",
+      "approval": "docs/evidence/current/boss-npc-voice-trial-2026-10-25/approval.json",
+      "take": "b"
+    }
+  },
+  "entries": [
+    {
+      "id": "nate_d7918bfbc6e167bb",
+      "speaker": "奈特·沃德",
+      "text": "我在休整处找到你的病案。指缝的变化，你圈了几遍。",
+      "resource": "Audio/Dialogue/nate_d7918bfbc6e167bb",
+      "mode": "speech",
+      "locations": [
+        "doctor_medical_notes/0"
+      ]
+    },
+    {
+      "id": "doctor_baa128fa813fc675",
+      "speaker": "骸",
+      "text": "送来的人呼吸很慢，掌心还暖着。我得把看见的留住。",
+      "resource": "Audio/Dialogue/doctor_baa128fa813fc675",
+      "mode": "speech",
+      "locations": [
+        "doctor_medical_notes/1"
+      ]
+    },
+    {
+      "id": "nate_0b574d96eb0ddc89",
+      "speaker": "奈特·沃德",
+      "text": "这些人后来回来复诊了吗？",
+      "resource": "Audio/Dialogue/nate_0b574d96eb0ddc89",
+      "mode": "speech",
+      "locations": [
+        "doctor_medical_notes/2"
+      ]
+    },
+    {
+      "id": "doctor_bb216b895e82251e",
+      "speaker": "骸",
+      "text": "没有。名牌号码还在纸上，转归那一栏我没填。",
+      "resource": "Audio/Dialogue/doctor_bb216b895e82251e",
+      "mode": "speech",
+      "locations": [
+        "doctor_medical_notes/3"
+      ]
+    },
+    {
+      "id": "nate_b8dba82ded569d05",
+      "speaker": "奈特·沃德",
+      "text": "日期为什么划掉了？",
+      "resource": "Audio/Dialogue/nate_b8dba82ded569d05",
+      "mode": "speech",
+      "locations": [
+        "doctor_medical_notes/4"
+      ]
+    },
+    {
+      "id": "doctor_ffc7ecd83efe8600",
+      "speaker": "骸",
+      "text": "换药的先后还记得，钟响过几回，我对不上。",
+      "resource": "Audio/Dialogue/doctor_ffc7ecd83efe8600",
+      "mode": "speech",
+      "locations": [
+        "doctor_medical_notes/5"
+      ]
+    },
+    {
+      "id": "nate_fad5a548ec2d57d0",
+      "speaker": "奈特·沃德",
+      "text": "所以，不能凭这份病案说他们已经死了。",
+      "resource": "Audio/Dialogue/nate_fad5a548ec2d57d0",
+      "mode": "speech",
+      "locations": [
+        "doctor_medical_notes/6"
+      ]
+    },
+    {
+      "id": "doctor_ddfadf33d0b330a2",
+      "speaker": "骸",
+      "text": "不能。我只写亲手检查过的。",
+      "resource": "Audio/Dialogue/doctor_ddfadf33d0b330a2",
+      "mode": "speech",
+      "locations": [
+        "doctor_medical_notes/7"
+      ]
+    },
+    {
+      "id": "nate_1593440c86512d59",
+      "speaker": "奈特·沃德",
+      "text": "纸背还有一个港外木匠的病案，指间也是同样的变化。",
+      "resource": "Audio/Dialogue/nate_1593440c86512d59",
+      "mode": "speech",
+      "locations": [
+        "doctor_medical_impression/0"
+      ]
+    },
+    {
+      "id": "doctor_e7a91e48dfbb4ebf",
+      "speaker": "骸",
+      "text": "来处不同，伤处一样。不能因此说是同一家系。",
+      "resource": "Audio/Dialogue/doctor_e7a91e48dfbb4ebf",
+      "mode": "speech",
+      "locations": [
+        "doctor_medical_impression/1"
+      ]
+    },
+    {
+      "id": "nate_198ddbbb8062513b",
+      "speaker": "奈特·沃德",
+      "text": "旁边压着“闻钟时”。你是照钟声记时间？",
+      "resource": "Audio/Dialogue/nate_198ddbbb8062513b",
+      "mode": "speech",
+      "locations": [
+        "doctor_medical_impression/2"
+      ]
+    },
+    {
+      "id": "doctor_9a4775599affef16",
+      "speaker": "骸",
+      "text": "那时只能拿它作记号。日期已经涂过，算不出间隔。",
+      "resource": "Audio/Dialogue/doctor_9a4775599affef16",
+      "mode": "speech",
+      "locations": [
+        "doctor_medical_impression/3"
+      ]
+    },
+    {
+      "id": "nate_ffc351e99af3613f",
+      "speaker": "奈特·沃德",
+      "text": "那就把症候和钟声分开查，不能拿这页算出什么规律。",
+      "resource": "Audio/Dialogue/nate_ffc351e99af3613f",
+      "mode": "speech",
+      "locations": [
+        "doctor_medical_impression/4"
+      ]
+    },
+    {
+      "id": "doctor_7f3e8a0a75fd9b71",
+      "speaker": "骸",
+      "text": "先把原纸收好。纸会坏，别替它多写一句。",
+      "resource": "Audio/Dialogue/doctor_7f3e8a0a75fd9b71",
+      "mode": "speech",
+      "locations": [
+        "doctor_medical_impression/5"
+      ]
+    }
+  ],
+  "source_catalog_sha256": "4d112db86f42b1fd4bff84f8a4f53cb305d91745bcb71a982becb0f2408b3158",
+  "doctor_source_sha256": "4d112db86f42b1fd4bff84f8a4f53cb305d91745bcb71a982becb0f2408b3158",
+  "authorization": "加完和医生的对话后记得把两者语音做好",
+  "archive_catalog_sha256": "14ea31dce18f4a8111ef396d3a09dd3d4b85a27e578d89d19a645ef04031cb95"
+}

@@ -21,12 +21,28 @@ namespace Whisper.Blessings
         }
     }
 
+    /// <summary>A receipt for a real second- or third-god acquisition in this run.</summary>
+    public sealed class BlessingAcquisitionContext
+    {
+        public string RewardId { get; }
+        public BlessingGod God { get; }
+        public IReadOnlyList<BlessingGod> PreviouslyHeldGods { get; }
+
+        internal BlessingAcquisitionContext(string rewardId, BlessingGod god, List<BlessingGod> previouslyHeldGods)
+        {
+            RewardId = rewardId;
+            God = god;
+            PreviouslyHeldGods = new ReadOnlyCollection<BlessingGod>(previouslyHeldGods.ToArray());
+        }
+    }
+
     public readonly struct BlessingSelection
     {
         public string RewardId { get; }
         public BlessingDefinition Definition { get; }
-        internal BlessingSelection(string rewardId, BlessingDefinition definition)
-        { RewardId = rewardId; Definition = definition; }
+        public BlessingAcquisitionContext AcquisitionContext { get; }
+        internal BlessingSelection(string rewardId, BlessingDefinition definition, BlessingAcquisitionContext acquisitionContext = null)
+        { RewardId = rewardId; Definition = definition; AcquisitionContext = acquisitionContext; }
     }
 
     /// <summary>One offer per room reward. Each blessing can be acquired once per run.</summary>
@@ -38,6 +54,7 @@ namespace Whisper.Blessings
         private readonly Dictionary<string, int> _selectionCounts = new(StringComparer.Ordinal);
         private readonly List<BlessingDefinition> _owned = new();
         private readonly List<BlessingGod> _heldGods = new();
+        private readonly List<BlessingAcquisitionContext> _acquisitionInteractions = new();
         private readonly SanState _san;
         private readonly SanTransactions _transactions;
         private bool _processing;
@@ -45,6 +62,8 @@ namespace Whisper.Blessings
         public BlessingOffer PendingOffer { get; private set; }
         public IReadOnlyList<BlessingDefinition> Owned { get; }
         public IReadOnlyList<BlessingGod> HeldGods { get; }
+        public IReadOnlyList<BlessingAcquisitionContext> AcquisitionInteractions { get; }
+        public BlessingAcquisitionContext LastAcquisitionContext { get; private set; }
         public event Action<BlessingOffer> OfferChanged;
         public event Action<BlessingSelection> SelectionConfirmed;
         public event Action<BlessingDefinition> ActivationConfirmed;
@@ -62,6 +81,7 @@ namespace Whisper.Blessings
                 if (_catalog.FindAll(entry => entry.God == god).Count < 3)
                     throw new ArgumentException("Each god needs at least three cards.", nameof(catalog));
             Owned = _owned.AsReadOnly(); HeldGods = _heldGods.AsReadOnly();
+            AcquisitionInteractions = _acquisitionInteractions.AsReadOnly();
         }
 
         public bool IsClaimed(string rewardId) => rewardId != null && _claimed.Contains(rewardId);
@@ -69,11 +89,21 @@ namespace Whisper.Blessings
 
         public BlessingOffer OpenOffer(string rewardId, int seed, BlessingGod? prayer = null)
         {
+            if (PendingOffer != null && PendingOffer.RewardId != rewardId)
+                throw new InvalidOperationException("Cancel or confirm the pending offer first.");
+            var offer = PrepareOffer(rewardId, seed, prayer);
+            if (offer == null || ReferenceEquals(PendingOffer, offer)) return offer;
+            PendingOffer = offer;
+            OfferChanged?.Invoke(offer);
+            return offer;
+        }
+
+        /// <summary>Freezes a world reward without opening its modal or emitting UI events.</summary>
+        public BlessingOffer PrepareOffer(string rewardId, int seed, BlessingGod? prayer = null)
+        {
             if (_processing) throw new InvalidOperationException("A blessing transaction is already in progress.");
             if (string.IsNullOrWhiteSpace(rewardId)) throw new ArgumentException("Reward ID is required.", nameof(rewardId));
             if (IsClaimed(rewardId)) throw new InvalidOperationException("This room reward was already claimed.");
-            if (PendingOffer != null && PendingOffer.RewardId != rewardId)
-                throw new InvalidOperationException("Cancel or confirm the pending offer first.");
             if (_offers.TryGetValue(rewardId, out var offer))
             {
                 if (offer.Seed != seed) throw new ArgumentException("A room reward cannot change seed.", nameof(seed));
@@ -133,9 +163,6 @@ namespace Whisper.Blessings
                 offer = new BlessingOffer(rewardId, seed, god, _san.Current, _san.Maximum, candidates);
                 _offers[rewardId] = offer;
             }
-            if (ReferenceEquals(PendingOffer, offer)) return offer;
-            PendingOffer = offer;
-            OfferChanged?.Invoke(offer);
             return offer;
         }
 
@@ -155,6 +182,8 @@ namespace Whisper.Blessings
             foreach (var candidate in PendingOffer.Candidates)
                 if (candidate.Id == blessingId) { selected = candidate; break; }
             if (selected == null) return false;
+            var acquisition = !_heldGods.Contains(selected.God) && _heldGods.Count > 0
+                ? new BlessingAcquisitionContext(rewardId, selected.God, _heldGods) : null;
             _processing = true;
             try
             {
@@ -163,9 +192,11 @@ namespace Whisper.Blessings
                 if (!_heldGods.Contains(selected.God)) _heldGods.Add(selected.God);
                 _owned.Add(selected);
                 _selectionCounts[selected.Id] = 1;
+                LastAcquisitionContext = acquisition;
+                if (acquisition != null) _acquisitionInteractions.Add(acquisition);
                 _transactions.BlessingSelected(selected.SelectionSanCost);
                 OfferChanged?.Invoke(null);
-                SelectionConfirmed?.Invoke(new BlessingSelection(rewardId, selected));
+                SelectionConfirmed?.Invoke(new BlessingSelection(rewardId, selected, acquisition));
                 return true;
             }
             finally { _processing = false; }

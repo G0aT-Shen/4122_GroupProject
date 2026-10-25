@@ -1,0 +1,60 @@
+{
+  "id": "doctor_a80903ed4a972db6",
+  "speaker": "骸",
+  "text": "Your eyes are bloodshot. Your pulse is steady, though.",
+  "resource": "Audio/Dialogue/en/doctor_a80903ed4a972db6",
+  "mode": "speech",
+  "source_text": "眼底全是血丝。脉倒很稳。",
+  "synthesis_text": "Your eyes are bloodshot. Your pulse is steady, though.",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "language": "English",
+  "reference_audio": "docs/evidence/current/boss-npc-voice-trial-2026-10-25/qwen-v1/doctor-b-raw.wav",
+  "reference_sha256": "81d8eb76b76cace989adc342cd49d94a19635a99679fabe20338a57f6f905fe0",
+  "seed": 45091680,
+  "attempt": 0,
+  "batch_ids": [
+    "doctor_a80903ed4a972db6",
+    "doctor_9d6ce3f95b3bdfb0"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 140,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 3.58,
+  "raw_duration_seconds": 3.52,
+  "peak_dbfs": -3.368,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.97753,
+  "gain_db": 3.396,
+  "contrast_speaker": null,
+  "contrast_reference_cosine": null,
+  "batch_generation_seconds": 8.078,
+  "peak_cuda_mib": 4742.4,
+  "output_sha256": "04f214694d26ef84fcb36914a9dc416990e2f312f5dba4317d9475ef589fba34",
+  "raw_sha256": "fdb6ba76b7ef3db3d9e4c93ecff576739fab2eb224d85b79a771f4f8ea9d5070",
+  "subjective_review": "Original voice approved; cross-language timbre and individual English performance require subjective review."
+}

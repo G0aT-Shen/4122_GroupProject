@@ -1,0 +1,14 @@
+{
+  "id": "nate_76242cf2a274f1e1",
+  "expected": "名字留在册上。接诵到这里为止。",
+  "recognized": "名字留在冊上,接送到这里为止。",
+  "character_error_rate": 0.0769,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "edac93915abfc4617c141f26ed17088b65ac104a6f3f742bc4f4ec651597a0e0",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

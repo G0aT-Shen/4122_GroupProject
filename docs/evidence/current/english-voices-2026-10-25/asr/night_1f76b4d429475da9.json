@@ -1,0 +1,14 @@
+{
+  "id": "night_1f76b4d429475da9",
+  "expected": "There's one more breath you haven't counted.",
+  "recognized": "There's one more breath you haven't counted.",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "a4356b9e35c7ddd8cbeb640af36d4f0789f9864535d88875bb65069f2df635d7",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

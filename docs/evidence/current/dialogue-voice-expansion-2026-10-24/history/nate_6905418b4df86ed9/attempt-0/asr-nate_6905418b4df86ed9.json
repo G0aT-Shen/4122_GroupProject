@@ -1,0 +1,19 @@
+{
+  "id": "nate_6905418b4df86ed9",
+  "expected": "渔获还记得清。偏偏没有船员姓名。",
+  "recognized": "余霍還記得清,偏偏沒有傳言姓名。",
+  "character_error_rate": 0.2857,
+  "pinyin_error_rate": 0.0714,
+  "pinyin_edit_distance": 1,
+  "status": "review",
+  "quality_policy": 2,
+  "sha256": "778994b9aeba161859bf72a4a554581a1bd41da6cbd7a0171f102b3493d6a259",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false,
+  "independent_recheck": {
+    "model": "Systran/faster-whisper-medium",
+    "recognized": "漁獲還記得清,偏偏沒有傳言姓名。",
+    "pinyin_edit_distance": 1
+  }
+}

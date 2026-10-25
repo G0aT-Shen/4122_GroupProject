@@ -1,0 +1,14 @@
+{
+  "id": "nate_839c6f9702f4c7ef",
+  "expected": "他写自己还听见主教的话，后面的内容却被水洇掉了。",
+  "recognized": "他寫自己還聽見主教的話,後面的內容卻被水陰掉了。",
+  "character_error_rate": 0.0455,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "d1eed4d1489f6236bafe4fad81705ebc5458978504286277eba5717135501507",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

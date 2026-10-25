@@ -1,0 +1,25 @@
+{
+  "id": "sun_b25abb56ede07905",
+  "expected": "燧日。名字给你。用它叫我，我会听见。",
+  "recognized": "岁日名字给你用它叫我我会听见",
+  "model": "sherpa-onnx-sensevoice-int8",
+  "source_sha256": "7f5836ba448d5fdbc9de4d4c612cfa3e6844ecba30481e739538ac5d3a3303b9",
+  "text_prompt": null,
+  "pinyin_edit_distance": 0,
+  "best_catalog_matches": [
+    {
+      "distance": 0,
+      "id": "sun_b25abb56ede07905"
+    },
+    {
+      "distance": 12,
+      "id": "sun_1e08ed260696ed3c"
+    },
+    {
+      "distance": 12,
+      "id": "sun_3a351d2d47c3bd1f"
+    }
+  ],
+  "status": "screen_pass",
+  "listened": false
+}

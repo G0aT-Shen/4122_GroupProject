@@ -28,7 +28,8 @@ namespace Whisper.Core
         RestRoom,
         Sedative,
         LimbMaximum,
-        FallbackRecovery
+        FallbackRecovery,
+        CollapseRecovery
     }
 
     public readonly struct SanChange

@@ -1,0 +1,14 @@
+{
+  "id": "nate_1e61f40d56014605",
+  "expected": "他写自己还听得见那句话，却没留下那句话的内容。",
+  "recognized": "他寫自己還聽得見那句話,卻沒留下那句話的內容。",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "0af2fcb2215b5bd25e40a398402161d7f6041ac24409b521bd5993dc0fb3b818",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

@@ -1,0 +1,60 @@
+{
+  "id": "night_e75e24b007bc9548",
+  "speaker": "缄夜",
+  "text": "你还没问。",
+  "resource": "Audio/Dialogue/night_e75e24b007bc9548",
+  "mode": "speech",
+  "locations": [
+    "godConversations/night_ambient_07/lines/0"
+  ],
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "reference_audio": "docs/evidence/current/deity-voice-integration-2026-10-21/sources/night-original-dry.wav",
+  "reference_sha256": "f2b37320adca4ef033d77f540d988de91e4974da24a3a6751c5aaa7c8d253a20",
+  "seed": 44095507,
+  "attempt": 0,
+  "batch_ids": [
+    "night_e75e24b007bc9548",
+    "night_70105ea7ed6ee3fb"
+  ],
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 126,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0.12,
+    "rt60": 0.6,
+    "ir_seed": 4122400,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 1.84,
+  "raw_duration_seconds": 1.84,
+  "peak_dbfs": -13.168,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.96441,
+  "gain_db": -3.903,
+  "batch_generation_seconds": 5.031,
+  "peak_cuda_mib": 4649.4,
+  "output_sha256": "53fd570459c7b4d2057bce97e984d1d8e40a246fa52e5c50d6b74ec5ae09e7ca",
+  "raw_sha256": "8cb5b3ef38886f0b86cb383acc9c6faf576197634b4988c054dcbf4052d51ba1",
+  "subjective_review": "Reference voice approved; individual line subjective review pending.",
+  "reused_from_previous_production": "docs\\evidence\\current\\dialogue-voice-expansion-2026-10-24"
+}

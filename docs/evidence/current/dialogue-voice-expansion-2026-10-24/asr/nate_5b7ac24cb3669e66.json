@@ -1,0 +1,14 @@
+{
+  "id": "nate_5b7ac24cb3669e66",
+  "expected": "我来查管道。不是来接你那句话。",
+  "recognized": "我來查管道,不是來接你那句話。",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "514441a0f693fcf067080237a27522f7a410758cdc414be66500e37dcdfd4659",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

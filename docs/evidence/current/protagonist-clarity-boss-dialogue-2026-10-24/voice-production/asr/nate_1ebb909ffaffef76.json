@@ -1,0 +1,14 @@
+{
+  "id": "nate_1ebb909ffaffef76",
+  "expected": "被删掉名字的地方，纸都刮薄了。写手记的人当时下手很重。",
+  "recognized": "被删掉名字的地方,紙都刮薄了。寫手機的人當時下手很重。",
+  "character_error_rate": 0.0417,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "b7043af1d10ca0801ad4a5bdff4da6a8d94ac622956a7ddff2fc787f28df130c",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

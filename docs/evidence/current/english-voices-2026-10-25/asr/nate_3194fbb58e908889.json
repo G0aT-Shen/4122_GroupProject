@@ -1,0 +1,14 @@
+{
+  "id": "nate_3194fbb58e908889",
+  "expected": "It's the prosthesis joint. I can still tell it isn't coming from my bones.",
+  "recognized": "It's the prosthesis joint. I can still tell it isn't coming from my bones.",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "723924b1a2d6d1aaaaa2449bc5d5d2b1cd2c74a5f4c74326630764a1463e7602",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

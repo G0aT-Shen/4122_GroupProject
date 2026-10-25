@@ -1,0 +1,58 @@
+{
+  "id": "doctor_6ceabc489ba9b58f",
+  "speaker": "骸",
+  "text": "袖口全是盐。脉还稳着。",
+  "resource": "Audio/Dialogue/doctor_6ceabc489ba9b58f",
+  "mode": "speech",
+  "locations": [
+    "Assets/_Project/Runtime/Presentation/HomeFacilityController.NpcConversation.cs#NpcDialogue/4"
+  ],
+  "synthesis_text": "袖口全是盐。脉还稳着。",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "reference_audio": "docs/evidence/current/boss-npc-voice-trial-2026-10-25/qwen-v1/doctor-b-raw.wav",
+  "reference_sha256": "81d8eb76b76cace989adc342cd49d94a19635a99679fabe20338a57f6f905fe0",
+  "seed": 50964221,
+  "attempt": 0,
+  "batch_ids": [
+    "doctor_6ceabc489ba9b58f"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 133,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 3.36,
+  "raw_duration_seconds": 3.04,
+  "peak_dbfs": -4.017,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.98895,
+  "gain_db": 3.44,
+  "batch_generation_seconds": 5.859,
+  "peak_cuda_mib": 4365.2,
+  "output_sha256": "bff1beb837c8f713ae1dea539f9444847f7c5987fd03ac481950a1324f6af35a",
+  "raw_sha256": "57fd71b6880a508743f5870aa599ea21870aefde3b9aa8325a364a6ab9f22d46",
+  "subjective_review": "Reference voice approved; individual line subjective review pending."
+}

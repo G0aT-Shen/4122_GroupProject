@@ -1,0 +1,14 @@
+{
+  "id": "night_24c45386f73f5be6",
+  "expected": "Your refusal has a voice too.",
+  "recognized": "Your refusal has a voice too.",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "89bb749745f795bf7358e64c60081b7345af47f224b02a6a3b4ff5457f65b1b4",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

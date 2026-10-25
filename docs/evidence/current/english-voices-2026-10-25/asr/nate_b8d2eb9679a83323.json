@@ -1,0 +1,14 @@
+{
+  "id": "nate_b8d2eb9679a83323",
+  "expected": "The writer left these words, then scraped away the names. Who was he guarding against?",
+  "recognized": "The writer left these words, then scraped away the names. Who was he guarding against?",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "160123b44b79dc1d3c0f6949f6f654beee2b213e199430ff3913b3898689da5b",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

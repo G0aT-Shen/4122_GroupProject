@@ -1,0 +1,14 @@
+{
+  "id": "nate_259271eaacfb9a51",
+  "expected": "那我就查清楚，这些被抹掉的名字原来属于谁。",
+  "recognized": "那我就查清楚,這些被抹掉的名字原來屬於誰。",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "d6015bdaf8c75cf1523169946a0ed74d9d7a751bf5439aa70e9448630e514d9e",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

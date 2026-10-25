@@ -1,0 +1,29 @@
+{
+  "ok": false,
+  "type": "finished",
+  "exitCode": 3,
+  "summary": "Test run finished: 4 passed, 2 failed, 0 skipped (playMode, 7.0s)",
+  "data": {
+    "phase": "finished",
+    "runId": "66167bdd-b697-4691-84ce-ad2508663f2f",
+    "mode": "playMode",
+    "startedUtc": "2026-10-24T11:11:57.1083801Z",
+    "finishedUtc": "2026-10-24T11:12:08.8830742Z",
+    "durationSeconds": 7.0210584,
+    "passed": 4,
+    "failed": 2,
+    "skipped": 0,
+    "inconclusive": 0,
+    "failures": [
+      {
+        "testName": "Whisper.Tests.PlayMode.DialogueVoicePlayModeTests.HomeNarrativeUsesItsRecordingAndPausesItsCaptionWithTheMenu",
+        "message": "  Expected: \"home_arrival\"\r\n  But was:  null\r\n"
+      },
+      {
+        "testName": "Whisper.Tests.PlayMode.DialogueVoicePlayModeTests.HidingAHomeCaptionBehindAFacilityPanelResumesTheSameSentenceWithoutExtendingIt",
+        "message": "  Expected: \"home_arrival\"\r\n  But was:  null\r\n"
+      }
+    ],
+    "message": "2 test(s) failed"
+  }
+}

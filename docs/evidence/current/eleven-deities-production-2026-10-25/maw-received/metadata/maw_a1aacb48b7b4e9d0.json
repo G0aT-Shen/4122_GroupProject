@@ -1,0 +1,61 @@
+{
+  "id": "maw_a1aacb48b7b4e9d0",
+  "number": 70,
+  "text": "那阵管声断了。冷气还跟着你。",
+  "intent": "listening after a distant mechanism stops",
+  "planned_sfx_duration": 2.5,
+  "recipe": "two_complete_breaths",
+  "segments": [
+    {
+      "source_index": 2,
+      "file": "Charon_from_Hades_(2_#1-1792903302631.wav",
+      "sha256": "48e020bdd9a6dcacf6f9496d4245ab2ea899183fff82349dcc1c39ca5f5437b6",
+      "rate": 48000,
+      "channels": 2,
+      "frames": 96000,
+      "start_frame": 2400,
+      "end_frame": 96000,
+      "gain_db": 14.269794259436008,
+      "output_start_frame": 2400,
+      "output_end_frame": 96000,
+      "fade_in_frames": 960,
+      "fade_out_frames": 960
+    },
+    {
+      "source_index": 4,
+      "file": "Charon_from_Hades_(2_#4-1792903261937.wav",
+      "sha256": "3b7392742ab6318099e0198ea4d9fcfa5e1f7284b49dfe623dd9dc5814852716",
+      "rate": 48000,
+      "channels": 2,
+      "frames": 71040,
+      "start_frame": 0,
+      "end_frame": 71040,
+      "gain_db": 4.250529098172705,
+      "output_start_frame": 100800,
+      "output_end_frame": 171840,
+      "fade_in_frames": 960,
+      "fade_out_frames": 960
+    }
+  ],
+  "gap_frames": 4800,
+  "final_gain_db": 0.026208293010927777,
+  "duration_seconds": 3.66,
+  "sample_rate": 48000,
+  "channels": 2,
+  "peak_dbfs": -7.790708592869412,
+  "true_peak_dbfs_4x": -7.785181217838343,
+  "active_rms_dbfs": -22.000000012335846,
+  "seam_max_step": 0.0,
+  "sha256": "96308aabc16e0faa83658cb9892d0e7d674b6247d4c80a65944d63fd81a145e3",
+  "listened": false,
+  "processing": {
+    "pitch_changed": false,
+    "speed_changed": false,
+    "effects": [],
+    "outer_fades_ms": 20,
+    "pad_ms": [
+      50,
+      80
+    ]
+  }
+}

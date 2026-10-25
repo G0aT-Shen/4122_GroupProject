@@ -1,0 +1,25 @@
+{
+  "id": "sun_15816e0be1cbc6b2",
+  "expected": "你说这句时，总看着自己的手。",
+  "recognized": "你说这句时总看着自己的手",
+  "model": "sherpa-onnx-sensevoice-int8",
+  "source_sha256": "7092d00909f8ef327cf6802e76892cd02c50570047a91cef784edd82f74dee86",
+  "text_prompt": null,
+  "pinyin_edit_distance": 0,
+  "best_catalog_matches": [
+    {
+      "distance": 0,
+      "id": "sun_15816e0be1cbc6b2"
+    },
+    {
+      "distance": 9,
+      "id": "sun_607a5bad8855fa73"
+    },
+    {
+      "distance": 9,
+      "id": "sun_ae82d1223de2ed44"
+    }
+  ],
+  "status": "screen_pass",
+  "listened": false
+}

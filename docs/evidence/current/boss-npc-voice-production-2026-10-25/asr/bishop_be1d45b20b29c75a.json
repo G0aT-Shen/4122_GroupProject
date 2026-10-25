@@ -1,0 +1,14 @@
+{
+  "id": "bishop_be1d45b20b29c75a",
+  "expected": "你听得见的，可不只活人。",
+  "recognized": "你听得见的可不止活人",
+  "sha256": "b6646f66ea176219936740a52586225481f27aadd38ae755f76d3f22c69f9805",
+  "model": "sherpa-onnx-sense-voice-int8",
+  "device": "cpu",
+  "text_prompt": null,
+  "human_listening": false,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "policy": 1,
+  "pronunciation_policy": "Toneless pinyin screen; contextual 系 in 绳还系着 = ji4. ASR does not establish tone accuracy."
+}

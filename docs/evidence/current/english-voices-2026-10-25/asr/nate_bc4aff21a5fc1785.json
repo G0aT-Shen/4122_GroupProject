@@ -1,0 +1,14 @@
+{
+  "id": "nate_bc4aff21a5fc1785",
+  "expected": "There's no wind here. Why did the flame move?",
+  "recognized": "There's no wind here. Why did the flame move?",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "7b93e885ec00a00824c777347a96185aa2d3f196c09f59fc3b0d88e439ec6b91",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

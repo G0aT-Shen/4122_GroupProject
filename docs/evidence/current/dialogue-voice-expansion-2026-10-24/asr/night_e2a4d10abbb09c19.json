@@ -1,0 +1,14 @@
+{
+  "id": "night_e2a4d10abbb09c19",
+  "expected": "你还记得回来的路？",
+  "recognized": "你还记得回来的路",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "f60c60679e49b071f0a999d1bb757842feb617a5f20db1456f8b9343ea05b8b5",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

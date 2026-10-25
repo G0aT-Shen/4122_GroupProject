@@ -1,0 +1,25 @@
+{
+  "id": "sun_9974e1b789dfa2f7",
+  "expected": "火抖了抖，你就抬头。",
+  "recognized": "火抖了抖你就抬头",
+  "model": "sherpa-onnx-sensevoice-int8",
+  "source_sha256": "62c18e10cdafb034df36bb2e82d068b2d5241bf7c1aa627ef045582a35d6582f",
+  "text_prompt": null,
+  "pinyin_edit_distance": 0,
+  "best_catalog_matches": [
+    {
+      "distance": 0,
+      "id": "sun_9974e1b789dfa2f7"
+    },
+    {
+      "distance": 6,
+      "id": "sun_13ca69e26d6d3e89"
+    },
+    {
+      "distance": 7,
+      "id": "sun_18941194d86f928c"
+    }
+  ],
+  "status": "screen_pass",
+  "listened": false
+}

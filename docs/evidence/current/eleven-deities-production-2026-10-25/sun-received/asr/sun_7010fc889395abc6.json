@@ -1,0 +1,25 @@
+{
+  "id": "sun_7010fc889395abc6",
+  "expected": "你也快把纸磨透了。",
+  "recognized": "你也快把纸磨透了",
+  "model": "sherpa-onnx-sensevoice-int8",
+  "source_sha256": "e1791230dc2bd277abc73b2e80c17cf770302d0271745a9525bd4a8dc6b9e406",
+  "text_prompt": null,
+  "pinyin_edit_distance": 0,
+  "best_catalog_matches": [
+    {
+      "distance": 0,
+      "id": "sun_7010fc889395abc6"
+    },
+    {
+      "distance": 6,
+      "id": "sun_4565dfea16dd6d59"
+    },
+    {
+      "distance": 6,
+      "id": "sun_554cac5146d3c093"
+    }
+  ],
+  "status": "screen_pass",
+  "listened": false
+}

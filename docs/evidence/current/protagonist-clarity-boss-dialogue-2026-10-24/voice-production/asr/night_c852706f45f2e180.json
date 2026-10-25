@@ -1,0 +1,14 @@
+{
+  "id": "night_c852706f45f2e180",
+  "expected": "火声，低吟。还是你夹在中间。",
+  "recognized": "或生 低隐还是你夹在中间",
+  "character_error_rate": 0.2727,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "43bedd28ccc597410123903daa36268932226805cc22f3984fafe74f77861a59",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

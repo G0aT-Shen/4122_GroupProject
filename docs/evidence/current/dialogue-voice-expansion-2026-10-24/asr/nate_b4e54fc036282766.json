@@ -1,0 +1,14 @@
+{
+  "id": "nate_b4e54fc036282766",
+  "expected": "我没有借祂们的手封窗。",
+  "recognized": "我沒有借他們的手封窗",
+  "character_error_rate": 0.1,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "c90a9c68382f91a25270ad3dfd1ff4ad22b14575fa5022779bafd24fc699bc20",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

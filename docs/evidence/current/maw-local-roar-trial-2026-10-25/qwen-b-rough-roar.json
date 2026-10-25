@@ -1,0 +1,21 @@
+{
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+  "model_path": "E:/4122Game/tmp/qwen-voice-trial/models/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+  "seed": 41222511,
+  "text": "Hrrrraaaah...",
+  "language": "English",
+  "instruction": "A gigantic ancient inhuman creature makes one slow, deep, breath-driven guttural roar. Extremely low dense resonance, dry coarse sandpaper rasp, open throat and a broad ah vowel. A restrained intelligent presence rather than a frightened animal. Heavy stable low pitch with a falling ending. Only nonverbal vocal sound. Isolated dry recording. No words, no letters spelled out, no cat meows, purring, high squeals, bubbling, music or ambience.",
+  "max_new_tokens": 130,
+  "generation_seconds": 4.26600000000326,
+  "model_license": "Apache-2.0",
+  "sample_rate": 24000,
+  "channels": 1,
+  "duration_seconds": 2.4,
+  "gain_db": 0.9205394661897233,
+  "raw_sha256": "2e157b1e823a6751c611c3e3735b878df9161135029444b43bfa32904a4c844a",
+  "output_sha256": "253d4bc267de2d94c6e28060138c3edecdb512acd5e49063e4ce76164e453979",
+  "true_peak_dbfs_4x": -7.230300386484538,
+  "processing": "constant gain only; no trim, pitch, time stretch, layering or effects",
+  "listened": false,
+  "status": "audition_not_approved"
+}

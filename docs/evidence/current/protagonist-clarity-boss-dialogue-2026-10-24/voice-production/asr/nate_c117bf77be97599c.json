@@ -1,0 +1,14 @@
+{
+  "id": "nate_c117bf77be97599c",
+  "expected": "听窗封住了，那些坐过这里的人也不能就这么被忘掉。",
+  "recognized": "聽窗封住了,那些做過這裡的人也不能就這麼被忘掉。",
+  "character_error_rate": 0.0455,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "4d0cc3e186035fcd12db31ecb7687c7b905f4b4a35c5c6dcda79a3c0349d1d29",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

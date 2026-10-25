@@ -1,0 +1,77 @@
+{
+  "success": true,
+  "command": "command test_status",
+  "data": {
+    "command": "test_status",
+    "parameters": {},
+    "result": {
+      "status": "completed",
+      "duration": 6.07,
+      "summary": {
+        "total": 7,
+        "passed": 7,
+        "failed": 0,
+        "skipped": 0,
+        "inconclusive": 0
+      },
+      "results": [
+        {
+          "FullName": "Whisper.Tests.PlayMode.HarborAudioPlayModeTests.DeathClearsVoiceAndAccentsAndDisablingStopsEverySoundscapeSource",
+          "Status": "Passed",
+          "Duration": 0.7146983,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "Whisper.Tests.PlayMode.HarborAudioPlayModeTests.EachGodAcquisitionSelectsItsRecordedVoiceAndVisibleSubtitle",
+          "Status": "Passed",
+          "Duration": 0.2410841,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "Whisper.Tests.PlayMode.HarborAudioPlayModeTests.MechanicalAttacksRouteToPullAndReleaseWithoutGrowingSourcesOrRepeatingVariants",
+          "Status": "Passed",
+          "Duration": 0.2013867,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "Whisper.Tests.PlayMode.HarborAudioPlayModeTests.RealSceneKeepsOneSoundscapeAndFourSourcesAcrossUiReenableAndRestarts",
+          "Status": "Passed",
+          "Duration": 0.2188603,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "Whisper.Tests.PlayMode.HarborAudioPlayModeTests.RestartUnsubscribesOldBlessingServiceAndBindsTheNewRun",
+          "Status": "Passed",
+          "Duration": 0.2118567,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "Whisper.Tests.PlayMode.HarborAudioPlayModeTests.SettingsPausePreservesWhisperSubtitleAndResumesItsAudioPosition",
+          "Status": "Passed",
+          "Duration": 4.2842697,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "Whisper.Tests.PlayMode.HarborAudioPlayModeTests.SettingsSlidersIndependentlyMuteCurrentAmbienceVoiceAndMechanicalEffects",
+          "Status": "Passed",
+          "Duration": 0.183956,
+          "Message": null,
+          "StackTrace": null
+        }
+      ]
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7801,
+      "projectPath": "E:\\4122Game\\4122_GroupProject"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

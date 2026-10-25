@@ -1,0 +1,14 @@
+{
+  "id": "night_242f354797c179cf",
+  "expected": "They're good at making people speak first.",
+  "recognized": "They're good at making people speak first.",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "34e86d5b1d4281f6d78e5dd3b706ea1dbb349e14b87354b86947b6eb1d4a1b53",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

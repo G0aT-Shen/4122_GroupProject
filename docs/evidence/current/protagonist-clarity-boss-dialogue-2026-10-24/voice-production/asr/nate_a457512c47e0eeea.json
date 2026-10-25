@@ -1,0 +1,19 @@
+{
+  "id": "nate_a457512c47e0eeea",
+  "expected": "缄夜说，眼前那片黑暗要用祂的名字来称呼。",
+  "recognized": "監獄說眼前那片黑暗要用他的名字來稱呼",
+  "character_error_rate": 0.1667,
+  "pinyin_error_rate": 0.0556,
+  "pinyin_edit_distance": 1,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "1b71e7e732c266d5ed8b781cac5a1141375da8afa00da299272ac63f1e08a4fd",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false,
+  "independent_recheck": {
+    "model": "Systran/faster-whisper-medium",
+    "recognized": "奸業說,眼前那片黑暗要用他的名字來稱呼。",
+    "pinyin_edit_distance": 0
+  }
+}

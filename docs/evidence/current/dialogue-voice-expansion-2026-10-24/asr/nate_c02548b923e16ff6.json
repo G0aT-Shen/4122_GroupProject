@@ -1,0 +1,14 @@
+{
+  "id": "nate_c02548b923e16ff6",
+  "expected": "留在册上。不会再送进你嘴里。",
+  "recognized": "留在冊上 不會再送進你嘴裡",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "2f7b6b5cd4cbaf1e61df4772f1ff1eded48ee6287ea01100ccdba7247e4ca69a",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

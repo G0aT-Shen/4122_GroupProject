@@ -1,0 +1,14 @@
+{
+  "id": "nate_7e8cac9cac76cc68",
+  "expected": "盐渍都硬了。里面还是湿的。",
+  "recognized": "岩字都硬了,里面还是湿的。",
+  "character_error_rate": 0.1818,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "6816dcf184debef7b88d91c5e0eba4d00eb3f50357db7580960719596c1edcaf",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

@@ -1,0 +1,20 @@
+{
+  "ok": true,
+  "type": "finished",
+  "exitCode": 0,
+  "summary": "Test run finished: 5 passed, 0 failed, 0 skipped (playMode, 10.5s)",
+  "data": {
+    "phase": "finished",
+    "runId": "f50b1260-6dea-4190-9049-d49e13859750",
+    "mode": "playMode",
+    "startedUtc": "2026-10-24T13:39:06.8002463Z",
+    "finishedUtc": "2026-10-24T13:39:21.1986543Z",
+    "durationSeconds": 10.4750007,
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0,
+    "inconclusive": 0,
+    "failures": [],
+    "message": "All tests passed"
+  }
+}

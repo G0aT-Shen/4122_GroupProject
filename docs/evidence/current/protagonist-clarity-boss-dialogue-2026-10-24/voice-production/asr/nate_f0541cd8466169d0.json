@@ -1,0 +1,14 @@
+{
+  "id": "nate_f0541cd8466169d0",
+  "expected": "噬渊把听见也算成欠债。我可没答应把自己交给祂。",
+  "recognized": "是冤把听见也算成欠债,我可没答应把自己交给他。",
+  "character_error_rate": 0.1429,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "fbfec809b13b7f186372dd97027fd1de447372e781ffa9fbf0d2cf228e5d7c28",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

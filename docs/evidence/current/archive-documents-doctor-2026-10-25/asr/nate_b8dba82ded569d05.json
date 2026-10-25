@@ -1,0 +1,14 @@
+{
+  "id": "nate_b8dba82ded569d05",
+  "expected": "日期为什么划掉了？",
+  "recognized": "日期为什么花掉了",
+  "sha256": "6bf32fc17c50b6268ce3592e19ebdb0e9c4c254e0815cc2b096cd5afd26bb50d",
+  "model": "sherpa-onnx-sense-voice-int8",
+  "device": "cpu",
+  "text_prompt": null,
+  "human_listening": false,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "policy": 1,
+  "pronunciation_policy": "Toneless pinyin screen; contextual 系 in 绳还系着 = ji4. ASR does not establish tone accuracy."
+}

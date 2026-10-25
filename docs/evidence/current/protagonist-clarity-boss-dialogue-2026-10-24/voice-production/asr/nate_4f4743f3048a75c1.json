@@ -1,0 +1,14 @@
+{
+  "id": "nate_4f4743f3048a75c1",
+  "expected": "我还活着，这口气暂时还归我。你别惦记了。",
+  "recognized": "我還活著,這口氣暫時還歸我,你別惦記了。",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "03c5043de474c1920a0fae137fc6d38e9e6bf9265175cf6ebd04c1a93671e217",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

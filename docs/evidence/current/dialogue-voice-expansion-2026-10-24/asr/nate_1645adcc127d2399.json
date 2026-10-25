@@ -1,0 +1,14 @@
+{
+  "id": "nate_1645adcc127d2399",
+  "expected": "我只让那条管道停下来。",
+  "recognized": "我只让那条管道停下来",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "83a320307b070f1b2f91038940e648e860ee6da749e36df6a0f288f1cdf7996c",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

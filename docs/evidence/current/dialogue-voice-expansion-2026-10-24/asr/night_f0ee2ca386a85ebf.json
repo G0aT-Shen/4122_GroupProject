@@ -1,0 +1,14 @@
+{
+  "id": "night_f0ee2ca386a85ebf",
+  "expected": "你一直在屏息。",
+  "recognized": "你一直在秉息",
+  "character_error_rate": 0.1667,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "ed6bf826186335ed201b0fd213a172554a167b4e8cd5f4c00251538a2681d4d6",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

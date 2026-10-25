@@ -1,0 +1,14 @@
+{
+  "id": "night_4381027aa4c686f9",
+  "expected": "噬渊已经把账算到你头上了。",
+  "recognized": "世淵已經把帳算到你頭上了",
+  "character_error_rate": 0.1667,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "ec0cfbf1c4fb76e613b786a9f7b8ddc17ca9da1b0d872f08d5d0f353e9a76f7d",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

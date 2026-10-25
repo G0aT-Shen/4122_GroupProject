@@ -1,0 +1,14 @@
+{
+  "id": "nate_a7611393125c27a8",
+  "expected": "他写“把我划掉”。像在对自己说。",
+  "recognized": "他寫把我滑掉,像在對自己說。",
+  "character_error_rate": 0.0833,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "e895da2f52ea3a0e45f1c0062b68a1dc41ea4878510904af1b7caf544e5c0441",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

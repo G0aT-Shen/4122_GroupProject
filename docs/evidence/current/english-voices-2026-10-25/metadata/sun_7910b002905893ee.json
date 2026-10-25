@@ -1,0 +1,60 @@
+{
+  "id": "sun_7910b002905893ee",
+  "speaker": "燧日",
+  "text": "The pen went through here.",
+  "resource": "Audio/Dialogue/en/sun_7910b002905893ee",
+  "mode": "speech",
+  "source_text": "笔尖从这里穿过去了。",
+  "synthesis_text": "The pen went through here.",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "language": "English",
+  "reference_audio": "Assets/_Project/Resources/Audio/Harbor/whisper_sun.wav",
+  "reference_sha256": "f31285d06e9dc7ea2fae82e8f3e172583b3b02d6d5067ce9e5b2960dbc2f9f9a",
+  "seed": 55913777,
+  "attempt": 0,
+  "batch_ids": [
+    "sun_f586ce44de6e5ecf",
+    "sun_7910b002905893ee"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 140,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 1.92,
+  "raw_duration_seconds": 1.68,
+  "peak_dbfs": -9.946,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.95243,
+  "gain_db": -0.471,
+  "contrast_speaker": null,
+  "contrast_reference_cosine": null,
+  "batch_generation_seconds": 5.063,
+  "peak_cuda_mib": 4864.3,
+  "output_sha256": "6b4601116491d1c267910c222d7a93a02254d00afdaa17fd542f8f3e6d66a222",
+  "raw_sha256": "1b9dc4365041580b63ba4216a5ec73b466ec429fbf30353159c9da6d4539b254",
+  "subjective_review": "Original voice approved; cross-language timbre and individual English performance require subjective review."
+}

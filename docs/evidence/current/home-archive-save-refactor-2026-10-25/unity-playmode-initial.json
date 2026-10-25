@@ -1,0 +1,40 @@
+{
+  "ok": true,
+  "summary": "Test run finished: 65 passed, 5 failed, 0 skipped",
+  "data": {
+    "phase": "finished",
+    "runId": "3660c8d3-212d-4365-a957-4a5e35f07ba9",
+    "mode": "playMode",
+    "startedUtc": "2026-10-24T17:02:32.2241227Z",
+    "finishedUtc": "2026-10-24T17:05:00.4358089Z",
+    "durationSeconds": 144.3597285,
+    "passed": 65,
+    "failed": 5,
+    "skipped": 0,
+    "inconclusive": 0,
+    "failures": [
+      {
+        "testName": "Whisper.Tests.PlayMode.HomeWhiteboxPlayModeTests.InteractionUsesTheCurrentPlayerPositionAndStopsWhenHomeIsHidden",
+        "message": "  Expected: 10\r\n  But was:  8\r\n"
+      },
+      {
+        "testName": "Whisper.Tests.PlayMode.HomeStreamliningPlayModeTests.ReadingReusesRowsAndAllRecordsFitTheScrollableBodyAtTwoAspectRatios",
+        "message": "  Expected: True\r\n  But was:  False\r\n"
+      },
+      {
+        "testName": "Whisper.Tests.PlayMode.HomeFacilityCanvasPlayModeTests.InvestigationReadsRealArchiveAndUnlocksRouteWithEvidence",
+        "message": "  Expected: True\r\n  But was:  False\r\n"
+      },
+      {
+        "testName": "Whisper.Tests.PlayMode.CampaignNarrativePlayModeTests.FailedBossRecordAndVictoryWritesRetryBeforeHomeAndSurviveReload",
+        "message": "  This fixture needs an available world reward.\r\n  Expected: True\r\n  But was:  False\r\n"
+      },
+      {
+        "testName": "Whisper.Tests.PlayMode.CampaignNarrativePlayModeTests.BossDeathIsDurableBeforeRewardAndVictoryReturnsThroughTheRealButton",
+        "message": "  Expected: True\r\n  But was:  False\r\n"
+      }
+    ],
+    "message": "5 test(s) failed"
+  },
+  "id": "editor/test.status"
+}

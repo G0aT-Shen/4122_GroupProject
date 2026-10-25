@@ -1,0 +1,60 @@
+{
+  "id": "nate_30922850386db4ce",
+  "speaker": "奈特·沃德",
+  "text": "Father really is dead. The register records his name beside the damage to his prosthesis.",
+  "mode": "speech",
+  "resource": "Audio/Dialogue/en/nate_30922850386db4ce",
+  "source_text": "父亲确实死了。验视册把他的名字和义肢伤痕记在了一起。",
+  "synthesis_text": "Father really is dead. The register records his name beside the damage to his prosthesis.",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "language": "English",
+  "reference_audio": "docs/evidence/current/protagonist-voice-trial-2026-10-24/qwen-v1/nate-a-raw.wav",
+  "reference_sha256": "87d6ad4026ffefbcb26ce8e40d487ee4ab1ef6e73722b0ed04eac9f13bf7eb94",
+  "seed": 43747372,
+  "attempt": 0,
+  "batch_ids": [
+    "nate_1752d9ac2b36e45d",
+    "nate_30922850386db4ce"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 177,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 5.9,
+  "raw_duration_seconds": 6.56,
+  "peak_dbfs": -4.391,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.9853,
+  "gain_db": -2.203,
+  "contrast_speaker": null,
+  "contrast_reference_cosine": null,
+  "batch_generation_seconds": 12.922,
+  "peak_cuda_mib": 4734.0,
+  "output_sha256": "7e8c5fd3fb892bd7529c98b79b14de547a7fe38f7a9084abba7b80bc0983f74b",
+  "raw_sha256": "ea15ebf01ceb92e8ee96db1f9fefd8c1f6c29f8d08322529e2c583a53f25a4b5",
+  "subjective_review": "Original voice approved; cross-language timbre and individual English performance require subjective review."
+}

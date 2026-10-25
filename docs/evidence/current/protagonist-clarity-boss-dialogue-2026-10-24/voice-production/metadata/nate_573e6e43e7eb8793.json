@@ -1,0 +1,59 @@
+{
+  "id": "nate_573e6e43e7eb8793",
+  "speaker": "奈特·沃德",
+  "text": "卡件是我亲手取下来的。我没把封窗这件事交给祂们。",
+  "resource": "Audio/Dialogue/nate_573e6e43e7eb8793",
+  "mode": "speech",
+  "locations": [
+    "blessingAcquisitionConversations/sun_after_both/sealedLines/1"
+  ],
+  "synthesis_text": "卡件是我亲手取下来的。我没把封窗这件事交给祂们。",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "reference_audio": "docs/evidence/current/protagonist-voice-trial-2026-10-24/qwen-v1/nate-a-raw.wav",
+  "reference_sha256": "87d6ad4026ffefbcb26ce8e40d487ee4ab1ef6e73722b0ed04eac9f13bf7eb94",
+  "seed": 50046264,
+  "attempt": 0,
+  "batch_ids": [
+    "nate_573e6e43e7eb8793",
+    "nate_6ae9c3c5eee97bb1"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 243,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 4.88,
+  "raw_duration_seconds": 4.56,
+  "peak_dbfs": -3.0,
+  "active_rms_dbfs": -23.185,
+  "speaker_reference_cosine": 0.98709,
+  "gain_db": -1.238,
+  "batch_generation_seconds": 10.453,
+  "peak_cuda_mib": 4713.7,
+  "output_sha256": "b3ca21810779e8e9fa4a6bb7728e2d9247974a8a079640b1e6dba4a4be3a9fc1",
+  "raw_sha256": "d5d770a8ab6f727d400407e5be1b223221cb19a2953f91aa94f4fa877d1a778b",
+  "subjective_review": "Reference voice approved; individual line subjective review pending."
+}

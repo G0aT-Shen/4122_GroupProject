@@ -20,6 +20,8 @@ namespace Whisper.Editor
             public string resource;
             public int[] rectPx;
             public Point footPx;
+            public string sorting;
+            public int order;
         }
         [Serializable] private sealed class Layout
         {
@@ -52,7 +54,9 @@ namespace Whisper.Editor
                 var r = layer.rectPx;
                 var pivot = new Vector2((layer.footPx.x - r[0]) / r[2],
                     (r[1] + r[3] - layer.footPx.y) / r[3]);
-                Import(layer.resource, layout.pixelsPerUnit, pivot, r[2], r[3]);
+                bool occludes = layer.sorting == "y" || (layer.sorting == "fixed" && layer.order > 0 &&
+                    layer.resource != "Home/layers/boat_front");
+                Import(layer.resource, layout.pixelsPerUnit, pivot, r[2], r[3], readable: occludes);
                 imported.Add(layer.resource);
             }
             foreach (var name in new[] { "doctor", "ferryman", "ferryman-body", "ferryman-oar" })
@@ -73,7 +77,7 @@ namespace Whisper.Editor
             Debug.Log("HomeArtBuilder: imported and verified " + imported.Count + " independent sprites at " + layout.pixelsPerUnit + " PPU.");
         }
 
-        private static void Import(string resource, float ppu, Vector2 pivot, int width, int height, bool repeat = false)
+        private static void Import(string resource, float ppu, Vector2 pivot, int width, int height, bool repeat = false, bool readable = false)
         {
             if (pivot.x < 0 || pivot.x > 1 || pivot.y < 0 || pivot.y > 1)
                 throw new InvalidDataException("Pivot outside sprite: " + resource + " " + pivot);
@@ -90,7 +94,7 @@ namespace Whisper.Editor
             importer.filterMode = FilterMode.Point;
             importer.wrapMode = repeat ? TextureWrapMode.Repeat : TextureWrapMode.Clamp;
             importer.mipmapEnabled = false;
-            importer.isReadable = false;
+            importer.isReadable = readable; // Only foreground cutouts need runtime alpha coverage.
             importer.textureCompression = TextureImporterCompression.Uncompressed;
             importer.npotScale = TextureImporterNPOTScale.None;
             importer.maxTextureSize = 2048;

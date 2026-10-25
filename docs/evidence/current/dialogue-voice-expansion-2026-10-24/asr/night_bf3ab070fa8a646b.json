@@ -1,0 +1,14 @@
+{
+  "id": "night_bf3ab070fa8a646b",
+  "expected": "盐蹭在指尖上了。",
+  "recognized": "沿蹭在指尖上了",
+  "character_error_rate": 0.1429,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "fb1aa87dac10fb869fa15a7ef810fd227beb65e38386217d81b3179bb9f3e9c8",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

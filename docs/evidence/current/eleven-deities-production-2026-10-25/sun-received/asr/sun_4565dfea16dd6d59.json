@@ -1,0 +1,25 @@
+{
+  "id": "sun_4565dfea16dd6d59",
+  "expected": "你仍把脸转向了光。",
+  "recognized": "你仍把脸转向了光",
+  "model": "sherpa-onnx-sensevoice-int8",
+  "source_sha256": "1961353ae346475e2f2bae5b137f6cd1fcd8b33ebedebcf9adf4f6ebacc2cf8e",
+  "text_prompt": null,
+  "pinyin_edit_distance": 0,
+  "best_catalog_matches": [
+    {
+      "distance": 0,
+      "id": "sun_4565dfea16dd6d59"
+    },
+    {
+      "distance": 5,
+      "id": "sun_f55b28ce959aa890"
+    },
+    {
+      "distance": 6,
+      "id": "sun_7010fc889395abc6"
+    }
+  ],
+  "status": "screen_pass",
+  "listened": false
+}

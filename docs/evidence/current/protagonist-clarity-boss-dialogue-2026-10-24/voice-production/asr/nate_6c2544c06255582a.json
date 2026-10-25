@@ -1,0 +1,14 @@
+{
+  "id": "nate_6c2544c06255582a",
+  "expected": "验视册已经说明父亲死在哪里。听室里还发生过什么，我会继续查。",
+  "recognized": "驗施冊已經說明父親死在那裡。聽室裡還發生過什麼,我會繼續查。",
+  "character_error_rate": 0.0741,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "afa500b1bd84d07472e7383d1a6a47259323301d131e3da4987b2c9e7d5f3cb3",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

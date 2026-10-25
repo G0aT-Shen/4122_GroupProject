@@ -1,0 +1,14 @@
+{
+  "id": "sun_f01b42838f2717ad",
+  "expected": "Your breathing is quieter than before.",
+  "recognized": "Your breathing is quieter than before.",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "35f8e09b1819a2c32ea96270ea654e43aa80568b22b5325f555276e3fa623e9e",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

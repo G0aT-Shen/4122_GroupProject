@@ -1,0 +1,25 @@
+{
+  "id": "sun_d0ad8eb6b5017f36",
+  "expected": "窗合上了。你身上的冷还在。",
+  "recognized": "窗合上了你身上的冷还在",
+  "model": "sherpa-onnx-sensevoice-int8",
+  "source_sha256": "3c36fc5adfd6d41fee18658e96c41fe060e7c2b5c2cbf82773e8d472e24e81bc",
+  "text_prompt": null,
+  "pinyin_edit_distance": 0,
+  "best_catalog_matches": [
+    {
+      "distance": 0,
+      "id": "sun_d0ad8eb6b5017f36"
+    },
+    {
+      "distance": 6,
+      "id": "sun_f409042acb7d7974"
+    },
+    {
+      "distance": 9,
+      "id": "sun_13ca69e26d6d3e89"
+    }
+  ],
+  "status": "screen_pass",
+  "listened": false
+}

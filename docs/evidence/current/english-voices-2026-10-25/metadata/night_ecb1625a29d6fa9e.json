@@ -1,0 +1,62 @@
+{
+  "id": "night_ecb1625a29d6fa9e",
+  "speaker": "缄夜",
+  "text": "That warmth remains.",
+  "mode": "speech",
+  "resource": "Audio/Dialogue/en/night_ecb1625a29d6fa9e",
+  "source_text": "那道热还在。",
+  "synthesis_text": "That warmth remains.",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "language": "English",
+  "reference_audio": "docs/evidence/current/deity-voice-integration-2026-10-21/sources/night-original-dry.wav",
+  "reference_sha256": "f2b37320adca4ef033d77f540d988de91e4974da24a3a6751c5aaa7c8d253a20",
+  "seed": 48255583,
+  "attempt": 0,
+  "batch_ids": [
+    "night_91e652b6fe0a4e1f",
+    "night_ecb1625a29d6fa9e"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 140,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0.12,
+    "rt60": 0.6,
+    "ir_seed": 4122400,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 2.64,
+  "raw_duration_seconds": 2.48,
+  "peak_dbfs": -9.6,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.97618,
+  "gain_db": -1.875,
+  "contrast_speaker": null,
+  "contrast_reference_cosine": null,
+  "batch_generation_seconds": 6.156,
+  "peak_cuda_mib": 4735.9,
+  "output_sha256": "07aaa5709bf4414450b67393d8036a1042063b0351447e00ab4639b93c09752c",
+  "raw_sha256": "d7d1dd945c068baa96801209eab5526f659d7be3eff5c91f7b525d1c94e90418",
+  "subjective_review": "Original voice approved; cross-language timbre and individual English performance require subjective review."
+}

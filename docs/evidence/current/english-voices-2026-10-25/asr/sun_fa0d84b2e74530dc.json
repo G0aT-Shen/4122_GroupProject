@@ -1,0 +1,14 @@
+{
+  "id": "sun_fa0d84b2e74530dc",
+  "expected": "You did not see the door.",
+  "recognized": "You did not see the door.",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "55e042359709d50eb153e617ee76a9c41a9cf0e584ecc36dff1a3b8e8519a65a",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

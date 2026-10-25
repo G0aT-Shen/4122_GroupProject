@@ -1,0 +1,14 @@
+{
+  "id": "nate_8bf7250a64f5458d",
+  "expected": "你刚才回的是哪句话？",
+  "recognized": "你剛才回的是哪句話",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "2f5ebced62635adb0e841c33c861a63908e0163e4f11d245b8055e2c00b38564",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

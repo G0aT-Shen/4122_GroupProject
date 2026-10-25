@@ -1,0 +1,613 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第三份｜蓄力受击与神明显现</title><style>body{background:#0b1119;color:#e1dac6;font:16px/1.8 "Microsoft YaHei",sans-serif;margin:0}main{max-width:1120px;margin:auto;padding:30px}a{color:#e6b85e}h1{font-size:30px}h2{margin-top:38px}.note,article{background:#111d29;border:1px solid #344754;border-radius:8px;padding:20px;margin:16px 0}.meta{color:#9caeb9}nav{display:flex;gap:18px;flex-wrap:wrap}.refs{display:flex;gap:14px;overflow:auto}.refs figure{margin:0;min-width:190px;width:240px}.refs img{width:100%;height:175px;object-fit:contain;background:#0a1018;image-rendering:pixelated}figcaption{font-size:12px;color:#9caeb9}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;background:#0a121b;padding:16px}button,input{font:inherit;color:#e1dac6;background:#182631;border:1px solid #657781;border-radius:4px;padding:6px 12px}button{cursor:pointer}input{width:100%;box-sizing:border-box}.hidden{display:none}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #344754;text-align:left;padding:9px}@media(max-width:650px){main{padding:16px}h1{font-size:25px}}</style><body><main><p class="meta">雾港低语 · 2026-10-20 · Shen Hanyang</p><h1>第三份｜蓄力受击与神明显现</h1>
+<p>36条视频任务 · 11条静态前置</p><p>八向蓄力/释放/受击，三神首次显现与徽记显现、选中、确认动画。</p><p class="note">按视频任务数量分装；同一任务如包含两段独立镜头，仍须按原提示词分别输出。定帧与徽章设计提示词是前置配套，不计入视频数。徽章仅写提示词并附现有立绘，本包不生成徽章或视频。</p>
+<nav><a href="#videos">视频清单</a><a href="#prerequisites">静态前置</a><a href="README.md">Markdown</a><a href="tasks.json">JSON</a></nav>
+<section id="videos"><h2>视频任务</h2><input id="q" aria-label="搜索本份视频任务" placeholder="搜索编号或任务名称"><p id="count"></p>
+<article><h3>01 · H-charge-e · 右向蓄力举杖持姿</h3>
+<p class="meta">charge_e独立RGBA序列；最终时长服从玩法</p><p>当前：有旧三方向动作可复用节奏，但八向独立素材与接入尚未完成</p>
+<p class="note">前置：先完成并认可H01-e的keyframe_e.png；包内是当前身份参考，尚无该新方向定帧。</p>
+<div class="refs">
+<figure><a href="references/hero-s-upload.png"><img loading="lazy" src="references/hero-s-upload.png" alt="hero-s-upload.png"></a><figcaption>hero-s-upload.png</figcaption></figure>
+<figure><a href="references/weapon-deployed.png"><img loading="lazy" src="references/weapon-deployed.png" alt="潮钩杖钩爪展开结构，只有铰链开合，长杆不伸缩"></a><figcaption>潮钩杖钩爪展开结构，只有铰链开合，长杆不伸缩</figcaption></figure>
+</div>
+<p>验收：八向同速、无滑步/跳脚；帽檐/衣摆/武器不漂移，进入、循环、停止、受击与攻击衔接自然；攻击有效帧对齐真实判定。</p>
+<details><summary>完整提示词</summary><button onclick="copyPrompt(this)">复制提示词</button> · <a href="prompts/H-charge-e.txt">打开txt</a><pre>沿用《雾港低语》现有暗调高精度像素风、清楚的硬边像素块和斜俯视游戏视角。靛蓝、青灰、骨白与旧黄铜为主，危险只少量用崩坏品红；没有Bloom、镜头光斑或周期性闪光。
+主角是参考中的同一位缄默者：破宽檐帽、青灰高领围巾、破损长衣、分段黄铜机械左臂、黄铜靴尖，持黄铜机械潮钩杖。头身比例、衣物破口和手臂连接自然且连续；机械左臂属于角色解剖学左侧，换朝向不能换成另一只手。按参考保持同一只持杖手，不换手。黑钢杖杆、铜绿握带和黄铜铰轴长度恒定，仅钩爪铰链可开合。
+主首帧使用已经认可的keyframe_e.png，保持目标朝向：屏幕右，角色完整右侧面。静止0.4秒，屈膝举杖、展开钩爪，进入稳定蓄力姿势后保持至少1秒，停在该姿势结束，不释放、不回待机。手、肩、肘、杖连接稳定，不抖动，方便游戏维持末帧。
+一条片只包含一个角色、一个方向、一个动作；正交镜头完全静止，不旋转、不推拉、不自动跟踪。全身、帽子、脚与武器完整留在安全框内，角色比例恒定。原地动作，角色根节点固定，世界位移由游戏控制。纯色浅灰工作背景，光照恒定，没有地面线、投影、文字、UI、敌人、道具和音效。源视频是抽帧素材，不把预览时长当作攻击判定时长。
+建议模型源视频约4–5秒，24fps或最高可用清晰度；只做规定动作，不重复增加动作。整理交付目标：256×160 RGBA单帧、二值透明、PPU48、左上坐标脚底锚点(128,132)、Unity Pivot(0.5,0.175)，Point、无压缩、无Mip。纯灰源视频需要另行去背；没有真正alpha不能冒充透明成品。
+</pre></details></article>
+<article><h3>02 · H-charge-ne · 右上向蓄力举杖持姿</h3>
+<p class="meta">charge_ne独立RGBA序列；最终时长服从玩法</p><p>当前：有旧三方向动作可复用节奏，但八向独立素材与接入尚未完成</p>
+<p class="note">前置：先完成并认可H01-ne的keyframe_ne.png；包内是当前身份参考，尚无该新方向定帧。</p>
+<div class="refs">
+<figure><a href="references/hero-b-upload.png"><img loading="lazy" src="references/hero-b-upload.png" alt="hero-b-upload.png"></a><figcaption>hero-b-upload.png</figcaption></figure>
+<figure><a href="references/weapon-deployed.png"><img loading="lazy" src="references/weapon-deployed.png" alt="潮钩杖钩爪展开结构，只有铰链开合，长杆不伸缩"></a><figcaption>潮钩杖钩爪展开结构，只有铰链开合，长杆不伸缩</figcaption></figure>
+</div>
+<p>验收：八向同速、无滑步/跳脚；帽檐/衣摆/武器不漂移，进入、循环、停止、受击与攻击衔接自然；攻击有效帧对齐真实判定。</p>
+<details><summary>完整提示词</summary><button onclick="copyPrompt(this)">复制提示词</button> · <a href="prompts/H-charge-ne.txt">打开txt</a><pre>沿用《雾港低语》现有暗调高精度像素风、清楚的硬边像素块和斜俯视游戏视角。靛蓝、青灰、骨白与旧黄铜为主，危险只少量用崩坏品红；没有Bloom、镜头光斑或周期性闪光。
+主角是参考中的同一位缄默者：破宽檐帽、青灰高领围巾、破损长衣、分段黄铜机械左臂、黄铜靴尖，持黄铜机械潮钩杖。头身比例、衣物破口和手臂连接自然且连续；机械左臂属于角色解剖学左侧，换朝向不能换成另一只手。按参考保持同一只持杖手，不换手。黑钢杖杆、铜绿握带和黄铜铰轴长度恒定，仅钩爪铰链可开合。
+主首帧使用已经认可的keyframe_ne.png，保持目标朝向：屏幕右上，背面与右侧之间的45度背三分之四姿态。静止0.4秒，屈膝举杖、展开钩爪，进入稳定蓄力姿势后保持至少1秒，停在该姿势结束，不释放、不回待机。手、肩、肘、杖连接稳定，不抖动，方便游戏维持末帧。
+一条片只包含一个角色、一个方向、一个动作；正交镜头完全静止，不旋转、不推拉、不自动跟踪。全身、帽子、脚与武器完整留在安全框内，角色比例恒定。原地动作，角色根节点固定，世界位移由游戏控制。纯色浅灰工作背景，光照恒定，没有地面线、投影、文字、UI、敌人、道具和音效。源视频是抽帧素材，不把预览时长当作攻击判定时长。
+建议模型源视频约4–5秒，24fps或最高可用清晰度；只做规定动作，不重复增加动作。整理交付目标：256×160 RGBA单帧、二值透明、PPU48、左上坐标脚底锚点(128,132)、Unity Pivot(0.5,0.175)，Point、无压缩、无Mip。纯灰源视频需要另行去背；没有真正alpha不能冒充透明成品。
+</pre></details></article>
+<article><h3>03 · H-charge-n · 上向蓄力举杖持姿</h3>
+<p class="meta">charge_n独立RGBA序列；最终时长服从玩法</p><p>当前：有旧三方向动作可复用节奏，但八向独立素材与接入尚未完成</p>
+<p class="note">前置：先完成并认可H01-n的keyframe_n.png；包内是当前身份参考，尚无该新方向定帧。</p>
+<div class="refs">
+<figure><a href="references/hero-b-upload.png"><img loading="lazy" src="references/hero-b-upload.png" alt="hero-b-upload.png"></a><figcaption>hero-b-upload.png</figcaption></figure>
+<figure><a href="references/weapon-deployed.png"><img loading="lazy" src="references/weapon-deployed.png" alt="潮钩杖钩爪展开结构，只有铰链开合，长杆不伸缩"></a><figcaption>潮钩杖钩爪展开结构，只有铰链开合，长杆不伸缩</figcaption></figure>
+</div>
+<p>验收：八向同速、无滑步/跳脚；帽檐/衣摆/武器不漂移，进入、循环、停止、受击与攻击衔接自然；攻击有效帧对齐真实判定。</p>
+<details><summary>完整提示词</summary><button onclick="copyPrompt(this)">复制提示词</button> · <a href="prompts/H-charge-n.txt">打开txt</a><pre>沿用《雾港低语》现有暗调高精度像素风、清楚的硬边像素块和斜俯视游戏视角。靛蓝、青灰、骨白与旧黄铜为主，危险只少量用崩坏品红；没有Bloom、镜头光斑或周期性闪光。
+主角是参考中的同一位缄默者：破宽檐帽、青灰高领围巾、破损长衣、分段黄铜机械左臂、黄铜靴尖，持黄铜机械潮钩杖。头身比例、衣物破口和手臂连接自然且连续；机械左臂属于角色解剖学左侧，换朝向不能换成另一只手。按参考保持同一只持杖手，不换手。黑钢杖杆、铜绿握带和黄铜铰轴长度恒定，仅钩爪铰链可开合。
+主首帧使用已经认可的keyframe_n.png，保持目标朝向：屏幕上，完整背面。静止0.4秒，屈膝举杖、展开钩爪，进入稳定蓄力姿势后保持至少1秒，停在该姿势结束，不释放、不回待机。手、肩、肘、杖连接稳定，不抖动，方便游戏维持末帧。
+一条片只包含一个角色、一个方向、一个动作；正交镜头完全静止，不旋转、不推拉、不自动跟踪。全身、帽子、脚与武器完整留在安全框内，角色比例恒定。原地动作，角色根节点固定，世界位移由游戏控制。纯色浅灰工作背景，光照恒定，没有地面线、投影、文字、UI、敌人、道具和音效。源视频是抽帧素材，不把预览时长当作攻击判定时长。
+建议模型源视频约4–5秒，24fps或最高可用清晰度；只做规定动作，不重复增加动作。整理交付目标：256×160 RGBA单帧、二值透明、PPU48、左上坐标脚底锚点(128,132)、Unity Pivot(0.5,0.175)，Point、无压缩、无Mip。纯灰源视频需要另行去背；没有真正alpha不能冒充透明成品。
+</pre></details></article>
+<article><h3>04 · H-charge-nw · 左上向蓄力举杖持姿</h3>
+<p class="meta">charge_nw独立RGBA序列；最终时长服从玩法</p><p>当前：有旧三方向动作可复用节奏，但八向独立素材与接入尚未完成</p>
+<p class="note">前置：先完成并认可H01-nw的keyframe_nw.png；包内是当前身份参考，尚无该新方向定帧。</p>
+<div class="refs">
+<figure><a href="references/hero-b-upload.png"><img loading="lazy" src="references/hero-b-upload.png" alt="hero-b-upload.png"></a><figcaption>hero-b-upload.png</figcaption></figure>
+<figure><a href="references/weapon-deployed.png"><img loading="lazy" src="references/weapon-deployed.png" alt="潮钩杖钩爪展开结构，只有铰链开合，长杆不伸缩"></a><figcaption>潮钩杖钩爪展开结构，只有铰链开合，长杆不伸缩</figcaption></figure>
+</div>
+<p>验收：八向同速、无滑步/跳脚；帽檐/衣摆/武器不漂移，进入、循环、停止、受击与攻击衔接自然；攻击有效帧对齐真实判定。</p>
+<details><summary>完整提示词</summary><button onclick="copyPrompt(this)">复制提示词</button> · <a href="prompts/H-charge-nw.txt">打开txt</a><pre>沿用《雾港低语》现有暗调高精度像素风、清楚的硬边像素块和斜俯视游戏视角。靛蓝、青灰、骨白与旧黄铜为主，危险只少量用崩坏品红；没有Bloom、镜头光斑或周期性闪光。
+主角是参考中的同一位缄默者：破宽檐帽、青灰高领围巾、破损长衣、分段黄铜机械左臂、黄铜靴尖，持黄铜机械潮钩杖。头身比例、衣物破口和手臂连接自然且连续；机械左臂属于角色解剖学左侧，换朝向不能换成另一只手。按参考保持同一只持杖手，不换手。黑钢杖杆、铜绿握带和黄铜铰轴长度恒定，仅钩爪铰链可开合。
+主首帧使用已经认可的keyframe_nw.png，保持目标朝向：屏幕左上，背面与左侧之间的45度背三分之四姿态。静止0.4秒，屈膝举杖、展开钩爪，进入稳定蓄力姿势后保持至少1秒，停在该姿势结束，不释放、不回待机。手、肩、肘、杖连接稳定，不抖动，方便游戏维持末帧。
+一条片只包含一个角色、一个方向、一个动作；正交镜头完全静止，不旋转、不推拉、不自动跟踪。全身、帽子、脚与武器完整留在安全框内，角色比例恒定。原地动作，角色根节点固定，世界位移由游戏控制。纯色浅灰工作背景，光照恒定，没有地面线、投影、文字、UI、敌人、道具和音效。源视频是抽帧素材，不把预览时长当作攻击判定时长。
+建议模型源视频约4–5秒，24fps或最高可用清晰度；只做规定动作，不重复增加动作。整理交付目标：256×160 RGBA单帧、二值透明、PPU48、左上坐标脚底锚点(128,132)、Unity Pivot(0.5,0.175)，Point、无压缩、无Mip。纯灰源视频需要另行去背；没有真正alpha不能冒充透明成品。
+</pre></details></article>
+<article><h3>05 · H-charge-w · 左向蓄力举杖持姿</h3>
+<p class="meta">charge_w独立RGBA序列；最终时长服从玩法</p><p>当前：有旧三方向动作可复用节奏，但八向独立素材与接入尚未完成</p>
+<p class="note">前置：先完成并认可H01-w的keyframe_w.png；包内是当前身份参考，尚无该新方向定帧。</p>
+<div class="refs">
+<figure><a href="references/hero-s-upload.png"><img loading="lazy" src="references/hero-s-upload.png" alt="hero-s-upload.png"></a><figcaption>hero-s-upload.png</figcaption></figure>
+<figure><a href="references/weapon-deployed.png"><img loading="lazy" src="references/weapon-deployed.png" alt="潮钩杖钩爪展开结构，只有铰链开合，长杆不伸缩"></a><figcaption>潮钩杖钩爪展开结构，只有铰链开合，长杆不伸缩</figcaption></figure>
+</div>
+<p>验收：八向同速、无滑步/跳脚；帽檐/衣摆/武器不漂移，进入、循环、停止、受击与攻击衔接自然；攻击有效帧对齐真实判定。</p>
+<details><summary>完整提示词</summary><button onclick="copyPrompt(this)">复制提示词</button> · <a href="prompts/H-charge-w.txt">打开txt</a><pre>沿用《雾港低语》现有暗调高精度像素风、清楚的硬边像素块和斜俯视游戏视角。靛蓝、青灰、骨白与旧黄铜为主，危险只少量用崩坏品红；没有Bloom、镜头光斑或周期性闪光。
+主角是参考中的同一位缄默者：破宽檐帽、青灰高领围巾、破损长衣、分段黄铜机械左臂、黄铜靴尖，持黄铜机械潮钩杖。头身比例、衣物破口和手臂连接自然且连续；机械左臂属于角色解剖学左侧，换朝向不能换成另一只手。按参考保持同一只持杖手，不换手。黑钢杖杆、铜绿握带和黄铜铰轴长度恒定，仅钩爪铰链可开合。
+主首帧使用已经认可的keyframe_w.png，保持目标朝向：屏幕左，角色完整左侧面。静止0.4秒，屈膝举杖、展开钩爪，进入稳定蓄力姿势后保持至少1秒，停在该姿势结束，不释放、不回待机。手、肩、肘、杖连接稳定，不抖动，方便游戏维持末帧。
+一条片只包含一个角色、一个方向、一个动作；正交镜头完全静止，不旋转、不推拉、不自动跟踪。全身、帽子、脚与武器完整留在安全框内，角色比例恒定。原地动作，角色根节点固定，世界位移由游戏控制。纯色浅灰工作背景，光照恒定，没有地面线、投影、文字、UI、敌人、道具和音效。源视频是抽帧素材，不把预览时长当作攻击判定时长。
+建议模型源视频约4–5秒，24fps或最高可用清晰度；只做规定动作，不重复增加动作。整理交付目标：256×160 RGBA单帧、二值透明、PPU48、左上坐标脚底锚点(128,132)、Unity Pivot(0.5,0.175)，Point、无压缩、无Mip。纯灰源视频需要另行去背；没有真正alpha不能冒充透明成品。
+</pre></details></article>
+<article><h3>06 · H-charge-sw · 左下向蓄力举杖持姿</h3>
+<p class="meta">charge_sw独立RGBA序列；最终时长服从玩法</p><p>当前：有旧三方向动作可复用节奏，但八向独立素材与接入尚未完成</p>
+<p class="note">前置：先完成并认可H01-sw的keyframe_sw.png；包内是当前身份参考，尚无该新方向定帧。</p>
+<div class="refs">
+<figure><a href="references/hero-f-upload.png"><img loading="lazy" src="references/hero-f-upload.png" alt="hero-f-upload.png"></a><figcaption>hero-f-upload.png</figcaption></figure>
+<figure><a href="references/weapon-deployed.png"><img loading="lazy" src="references/weapon-deployed.png" alt="潮钩杖钩爪展开结构，只有铰链开合，长杆不伸缩"></a><figcaption>潮钩杖钩爪展开结构，只有铰链开合，长杆不伸缩</figcaption></figure>
+</div>
+<p>验收：八向同速、无滑步/跳脚；帽檐/衣摆/武器不漂移，进入、循环、停止、受击与攻击衔接自然；攻击有效帧对齐真实判定。</p>
+<details><summary>完整提示词</summary><button onclick="copyPrompt(this)">复制提示词</button> · <a href="prompts/H-charge-sw.txt">打开txt</a><pre>沿用《雾港低语》现有暗调高精度像素风、清楚的硬边像素块和斜俯视游戏视角。靛蓝、青灰、骨白与旧黄铜为主，危险只少量用崩坏品红；没有Bloom、镜头光斑或周期性闪光。
+主角是参考中的同一位缄默者：破宽檐帽、青灰高领围巾、破损长衣、分段黄铜机械左臂、黄铜靴尖，持黄铜机械潮钩杖。头身比例、衣物破口和手臂连接自然且连续；机械左臂属于角色解剖学左侧，换朝向不能换成另一只手。按参考保持同一只持杖手，不换手。黑钢杖杆、铜绿握带和黄铜铰轴长度恒定，仅钩爪铰链可开合。
+主首帧使用已经认可的keyframe_sw.png，保持目标朝向：屏幕左下，正面与左侧之间的45度前三分之四姿态。静止0.4秒，屈膝举杖、展开钩爪，进入稳定蓄力姿势后保持至少1秒，停在该姿势结束，不释放、不回待机。手、肩、肘、杖连接稳定，不抖动，方便游戏维持末帧。
+一条片只包含一个角色、一个方向、一个动作；正交镜头完全静止，不旋转、不推拉、不自动跟踪。全身、帽子、脚与武器完整留在安全框内，角色比例恒定。原地动作，角色根节点固定，世界位移由游戏控制。纯色浅灰工作背景，光照恒定，没有地面线、投影、文字、UI、敌人、道具和音效。源视频是抽帧素材，不把预览时长当作攻击判定时长。
+建议模型源视频约4–5秒，24fps或最高可用清晰度；只做规定动作，不重复增加动作。整理交付目标：256×160 RGBA单帧、二值透明、PPU48、左上坐标脚底锚点(128,132)、Unity Pivot(0.5,0.175)，Point、无压缩、无Mip。纯灰源视频需要另行去背；没有真正alpha不能冒充透明成品。
+</pre></details></article>
+<article><h3>07 · H-charge-s · 下向蓄力举杖持姿</h3>
+<p class="meta">charge_s独立RGBA序列；最终时长服从玩法</p><p>当前：有旧三方向动作可复用节奏，但八向独立素材与接入尚未完成</p>
+<p class="note">前置：先完成并认可H01-s的keyframe_s.png；包内是当前身份参考，尚无该新方向定帧。</p>
+<div class="refs">
+<figure><a href="references/hero-f-upload.png"><img loading="lazy" src="references/hero-f-upload.png" alt="hero-f-upload.png"></a><figcaption>hero-f-upload.png</figcaption></figure>
+<figure><a href="references/weapon-deployed.png"><img loading="lazy" src="references/weapon-deployed.png" alt="潮钩杖钩爪展开结构，只有铰链开合，长杆不伸缩"></a><figcaption>潮钩杖钩爪展开结构，只有铰链开合，长杆不伸缩</figcaption></figure>
+</div>
+<p>验收：八向同速、无滑步/跳脚；帽檐/衣摆/武器不漂移，进入、循环、停止、受击与攻击衔接自然；攻击有效帧对齐真实判定。</p>
+<details><summary>完整提示词</summary><button onclick="copyPrompt(this)">复制提示词</button> · <a href="prompts/H-charge-s.txt">打开txt</a><pre>沿用《雾港低语》现有暗调高精度像素风、清楚的硬边像素块和斜俯视游戏视角。靛蓝、青灰、骨白与旧黄铜为主，危险只少量用崩坏品红；没有Bloom、镜头光斑或周期性闪光。
+主角是参考中的同一位缄默者：破宽檐帽、青灰高领围巾、破损长衣、分段黄铜机械左臂、黄铜靴尖，持黄铜机械潮钩杖。头身比例、衣物破口和手臂连接自然且连续；机械左臂属于角色解剖学左侧，换朝向不能换成另一只手。按参考保持同一只持杖手，不换手。黑钢杖杆、铜绿握带和黄铜铰轴长度恒定，仅钩爪铰链可开合。
+主首帧使用已经认可的keyframe_s.png，保持目标朝向：屏幕下，完整正面。静止0.4秒，屈膝举杖、展开钩爪，进入稳定蓄力姿势后保持至少1秒，停在该姿势结束，不释放、不回待机。手、肩、肘、杖连接稳定，不抖动，方便游戏维持末帧。
+一条片只包含一个角色、一个方向、一个动作；正交镜头完全静止，不旋转、不推拉、不自动跟踪。全身、帽子、脚与武器完整留在安全框内，角色比例恒定。原地动作，角色根节点固定，世界位移由游戏控制。纯色浅灰工作背景，光照恒定，没有地面线、投影、文字、UI、敌人、道具和音效。源视频是抽帧素材，不把预览时长当作攻击判定时长。
+建议模型源视频约4–5秒，24fps或最高可用清晰度；只做规定动作，不重复增加动作。整理交付目标：256×160 RGBA单帧、二值透明、PPU48、左上坐标脚底锚点(128,132)、Unity Pivot(0.5,0.175)，Point、无压缩、无Mip。纯灰源视频需要另行去背；没有真正alpha不能冒充透明成品。
+</pre></details></article>
+<article><h3>08 · H-charge-se · 右下向蓄力举杖持姿</h3>
+<p class="meta">charge_se独立RGBA序列；最终时长服从玩法</p><p>当前：有旧三方向动作可复用节奏，但八向独立素材与接入尚未完成</p>
+<p class="note">前置：先完成并认可H01-se的keyframe_se.png；包内是当前身份参考，尚无该新方向定帧。</p>
+<div class="refs">
+<figure><a href="references/hero-f-upload.png"><img loading="lazy" src="references/hero-f-upload.png" alt="hero-f-upload.png"></a><figcaption>hero-f-upload.png</figcaption></figure>
+<figure><a href="references/weapon-deployed.png"><img loading="lazy" src="references/weapon-deployed.png" alt="潮钩杖钩爪展开结构，只有铰链开合，长杆不伸缩"></a><figcaption>潮钩杖钩爪展开结构，只有铰链开合，长杆不伸缩</figcaption></figure>
+</div>
+<p>验收：八向同速、无滑步/跳脚；帽檐/衣摆/武器不漂移，进入、循环、停止、受击与攻击衔接自然；攻击有效帧对齐真实判定。</p>
+<details><summary>完整提示词</summary><button onclick="copyPrompt(this)">复制提示词</button> · <a href="prompts/H-charge-se.txt">打开txt</a><pre>沿用《雾港低语》现有暗调高精度像素风、清楚的硬边像素块和斜俯视游戏视角。靛蓝、青灰、骨白与旧黄铜为主，危险只少量用崩坏品红；没有Bloom、镜头光斑或周期性闪光。
+主角是参考中的同一位缄默者：破宽檐帽、青灰高领围巾、破损长衣、分段黄铜机械左臂、黄铜靴尖，持黄铜机械潮钩杖。头身比例、衣物破口和手臂连接自然且连续；机械左臂属于角色解剖学左侧，换朝向不能换成另一只手。按参考保持同一只持杖手，不换手。黑钢杖杆、铜绿握带和黄铜铰轴长度恒定，仅钩爪铰链可开合。
+主首帧使用已经认可的keyframe_se.png，保持目标朝向：屏幕右下，正面与右侧之间的45度前三分之四姿态。静止0.4秒，屈膝举杖、展开钩爪，进入稳定蓄力姿势后保持至少1秒，停在该姿势结束，不释放、不回待机。手、肩、肘、杖连接稳定，不抖动，方便游戏维持末帧。
+一条片只包含一个角色、一个方向、一个动作；正交镜头完全静止，不旋转、不推拉、不自动跟踪。全身、帽子、脚与武器完整留在安全框内，角色比例恒定。原地动作，角色根节点固定，世界位移由游戏控制。纯色浅灰工作背景，光照恒定，没有地面线、投影、文字、UI、敌人、道具和音效。源视频是抽帧素材，不把预览时长当作攻击判定时长。
+建议模型源视频约4–5秒，24fps或最高可用清晰度；只做规定动作，不重复增加动作。整理交付目标：256×160 RGBA单帧、二值透明、PPU48、左上坐标脚底锚点(128,132)、Unity Pivot(0.5,0.175)，Point、无压缩、无Mip。纯灰源视频需要另行去背；没有真正alpha不能冒充透明成品。
+</pre></details></article>
+<article><h3>09 · H-charge_release-e · 右向蓄力释放</h3>
+<p class="meta">charge_release_e独立RGBA序列；最终时长服从玩法</p><p>当前：有旧三方向动作可复用节奏，但八向独立素材与接入尚未完成</p>
+<p class="note">前置：先完成并认可H01-e的keyframe_e.png；包内是当前身份参考，尚无该新方向定帧。</p>
+<div class="refs">
+<figure><a href="references/hero-s-upload.png"><img loading="lazy" src="references/hero-s-upload.png" alt="hero-s-upload.png"></a><figcaption>hero-s-upload.png</figcaption></figure>
+<figure><a href="references/weapon-deployed.png"><img loading="lazy" src="references/weapon-deployed.png" alt="潮钩杖钩爪展开结构，只有铰链开合，长杆不伸缩"></a><figcaption>潮钩杖钩爪展开结构，只有铰链开合，长杆不伸缩</figcaption></figure>
+</div>
+<p>验收：八向同速、无滑步/跳脚；帽檐/衣摆/武器不漂移，进入、循环、停止、受击与攻击衔接自然；攻击有效帧对齐真实判定。</p>
+<details><summary>完整提示词</summary><button onclick="copyPrompt(this)">复制提示词</button> · <a href="prompts/H-charge_release-e.txt">打开txt</a><pre>沿用《雾港低语》现有暗调高精度像素风、清楚的硬边像素块和斜俯视游戏视角。靛蓝、青灰、骨白与旧黄铜为主，危险只少量用崩坏品红；没有Bloom、镜头光斑或周期性闪光。
+主角是参考中的同一位缄默者：破宽檐帽、青灰高领围巾、破损长衣、分段黄铜机械左臂、黄铜靴尖，持黄铜机械潮钩杖。头身比例、衣物破口和手臂连接自然且连续；机械左臂属于角色解剖学左侧，换朝向不能换成另一只手。按参考保持同一只持杖手，不换手。黑钢杖杆、铜绿握带和黄铜铰轴长度恒定，仅钩爪铰链可开合。
+主首帧使用已经认可的keyframe_e.png，保持目标朝向：屏幕右，角色完整右侧面。首帧严格从同方向已定的举杖蓄力末姿开始，只做一次沿前下方的强力重砸、接触短停、回弹、折钩回待机；不能再重复举杖蓄力。武器接触帧需要可明确定位，无能量球/冲击环/镜头震动。
+一条片只包含一个角色、一个方向、一个动作；正交镜头完全静止，不旋转、不推拉、不自动跟踪。全身、帽子、脚与武器完整留在安全框内，角色比例恒定。原地动作，角色根节点固定，世界位移由游戏控制。纯色浅灰工作背景，光照恒定，没有地面线、投影、文字、UI、敌人、道具和音效。源视频是抽帧素材，不把预览时长当作攻击判定时长。
+建议模型源视频约4–5秒，24fps或最高可用清晰度；只做规定动作，不重复增加动作。整理交付目标：256×160 RGBA单帧、二值透明、PPU48、左上坐标脚底锚点(128,132)、Unity Pivot(0.5,0.175)，Point、无压缩、无Mip。纯灰源视频需要另行去背；没有真正alpha不能冒充透明成品。
+</pre></details></article>
+<article><h3>10 · H-charge_release-ne · 右上向蓄力释放</h3>
+<p class="meta">charge_release_ne独立RGBA序列；最终时长服从玩法</p><p>当前：有旧三方向动作可复用节奏，但八向独立素材与接入尚未完成</p>
+<p class="note">前置：先完成并认可H01-ne的keyframe_ne.png；包内是当前身份参考，尚无该新方向定帧。</p>
+<div class="refs">
+<figure><a href="references/hero-b-upload.png"><img loading="lazy" src="references/hero-b-upload.png" alt="hero-b-upload.png"></a><figcaption>hero-b-upload.png</figcaption></figure>
+<figure><a href="references/weapon-deployed.png"><img loading="lazy" src="references/weapon-deployed.png" alt="潮钩杖钩爪展开结构，只有铰链开合，长杆不伸缩"></a><figcaption>潮钩杖钩爪展开结构，只有铰链开合，长杆不伸缩</figcaption></figure>
+</div>
+<p>验收：八向同速、无滑步/跳脚；帽檐/衣摆/武器不漂移，进入、循环、停止、受击与攻击衔接自然；攻击有效帧对齐真实判定。</p>
+<details><summary>完整提示词</summary><button onclick="copyPrompt(this)">复制提示词</button> · <a href="prompts/H-charge_release-ne.txt">打开txt</a><pre>沿用《雾港低语》现有暗调高精度像素风、清楚的硬边像素块和斜俯视游戏视角。靛蓝、青灰、骨白与旧黄铜为主，危险只少量用崩坏品红；没有Bloom、镜头光斑或周期性闪光。
+主角是参考中的同一位缄默者：破宽檐帽、青灰高领围巾、破损长衣、分段黄铜机械左臂、黄铜靴尖，持黄铜机械潮钩杖。头身比例、衣物破口和手臂连接自然且连续；机械左臂属于角色解剖学左侧，换朝向不能换成另一只手。按参考保持同一只持杖手，不换手。黑钢杖杆、铜绿握带和黄铜铰轴长度恒定，仅钩爪铰链可开合。
+主首帧使用已经认可的keyframe_ne.png，保持目标朝向：屏幕右上，背面与右侧之间的45度背三分之四姿态。首帧严格从同方向已定的举杖蓄力末姿开始，只做一次沿前下方的强力重砸、接触短停、回弹、折钩回待机；不能再重复举杖蓄力。武器接触帧需要可明确定位，无能量球/冲击环/镜头震动。
+一条片只包含一个角色、一个方向、一个动作；正交镜头完全静止，不旋转、不推拉、不自动跟踪。全身、帽子、脚与武器完整留在安全框内，角色比例恒定。原地动作，角色根节点固定，世界位移由游戏控制。纯色浅灰工作背景，光照恒定，没有地面线、投影、文字、UI、敌人、道具和音效。源视频是抽帧素材，不把预览时长当作攻击判定时长。
+建议模型源视频约4–5秒，24fps或最高可用清晰度；只做规定动作，不重复增加动作。整理交付目标：256×160 RGBA单帧、二值透明、PPU48、左上坐标脚底锚点(128,132)、Unity Pivot(0.5,0.175)，Point、无压缩、无Mip。纯灰源视频需要另行去背；没有真正alpha不能冒充透明成品。
+</pre></details></article>
+<article><h3>11 · H-charge_release-n · 上向蓄力释放</h3>
+<p class="meta">charge_release_n独立RGBA序列；最终时长服从玩法</p><p>当前：有旧三方向动作可复用节奏，但八向独立素材与接入尚未完成</p>
+<p class="note">前置：先完成并认可H01-n的keyframe_n.png；包内是当前身份参考，尚无该新方向定帧。</p>
+<div class="refs">
+<figure><a href="references/hero-b-upload.png"><img loading="lazy" src="references/hero-b-upload.png" alt="hero-b-upload.png"></a><figcaption>hero-b-upload.png</figcaption></figure>
+<figure><a href="references/weapon-deployed.png"><img loading="lazy" src="references/weapon-deployed.png" alt="潮钩杖钩爪展开结构，只有铰链开合，长杆不伸缩"></a><figcaption>潮钩杖钩爪展开结构，只有铰链开合，长杆不伸缩</figcaption></figure>
+</div>
+<p>验收：八向同速、无滑步/跳脚；帽檐/衣摆/武器不漂移，进入、循环、停止、受击与攻击衔接自然；攻击有效帧对齐真实判定。</p>
+<details><summary>完整提示词</summary><button onclick="copyPrompt(this)">复制提示词</button> · <a href="prompts/H-charge_release-n.txt">打开txt</a><pre>沿用《雾港低语》现有暗调高精度像素风、清楚的硬边像素块和斜俯视游戏视角。靛蓝、青灰、骨白与旧黄铜为主，危险只少量用崩坏品红；没有Bloom、镜头光斑或周期性闪光。
+主角是参考中的同一位缄默者：破宽檐帽、青灰高领围巾、破损长衣、分段黄铜机械左臂、黄铜靴尖，持黄铜机械潮钩杖。头身比例、衣物破口和手臂连接自然且连续；机械左臂属于角色解剖学左侧，换朝向不能换成另一只手。按参考保持同一只持杖手，不换手。黑钢杖杆、铜绿握带和黄铜铰轴长度恒定，仅钩爪铰链可开合。
+主首帧使用已经认可的keyframe_n.png，保持目标朝向：屏幕上，完整背面。首帧严格从同方向已定的举杖蓄力末姿开始，只做一次沿前下方的强力重砸、接触短停、回弹、折钩回待机；不能再重复举杖蓄力。武器接触帧需要可明确定位，无能量球/冲击环/镜头震动。
+一条片只包含一个角色、一个方向、一个动作；正交镜头完全静止，不旋转、不推拉、不自动跟踪。全身、帽子、脚与武器完整留在安全框内，角色比例恒定。原地动作，角色根节点固定，世界位移由游戏控制。纯色浅灰工作背景，光照恒定，没有地面线、投影、文字、UI、敌人、道具和音效。源视频是抽帧素材，不把预览时长当作攻击判定时长。
+建议模型源视频约4–5秒，24fps或最高可用清晰度；只做规定动作，不重复增加动作。整理交付目标：256×160 RGBA单帧、二值透明、PPU48、左上坐标脚底锚点(128,132)、Unity Pivot(0.5,0.175)，Point、无压缩、无Mip。纯灰源视频需要另行去背；没有真正alpha不能冒充透明成品。
+</pre></details></article>
+<article><h3>12 · H-charge_release-nw · 左上向蓄力释放</h3>
+<p class="meta">charge_release_nw独立RGBA序列；最终时长服从玩法</p><p>当前：有旧三方向动作可复用节奏，但八向独立素材与接入尚未完成</p>
+<p class="note">前置：先完成并认可H01-nw的keyframe_nw.png；包内是当前身份参考，尚无该新方向定帧。</p>
+<div class="refs">
+<figure><a href="references/hero-b-upload.png"><img loading="lazy" src="references/hero-b-upload.png" alt="hero-b-upload.png"></a><figcaption>hero-b-upload.png</figcaption></figure>
+<figure><a href="references/weapon-deployed.png"><img loading="lazy" src="references/weapon-deployed.png" alt="潮钩杖钩爪展开结构，只有铰链开合，长杆不伸缩"></a><figcaption>潮钩杖钩爪展开结构，只有铰链开合，长杆不伸缩</figcaption></figure>
+</div>
+<p>验收：八向同速、无滑步/跳脚；帽檐/衣摆/武器不漂移，进入、循环、停止、受击与攻击衔接自然；攻击有效帧对齐真实判定。</p>
+<details><summary>完整提示词</summary><button onclick="copyPrompt(this)">复制提示词</button> · <a href="prompts/H-charge_release-nw.txt">打开txt</a><pre>沿用《雾港低语》现有暗调高精度像素风、清楚的硬边像素块和斜俯视游戏视角。靛蓝、青灰、骨白与旧黄铜为主，危险只少量用崩坏品红；没有Bloom、镜头光斑或周期性闪光。
+主角是参考中的同一位缄默者：破宽檐帽、青灰高领围巾、破损长衣、分段黄铜机械左臂、黄铜靴尖，持黄铜机械潮钩杖。头身比例、衣物破口和手臂连接自然且连续；机械左臂属于角色解剖学左侧，换朝向不能换成另一只手。按参考保持同一只持杖手，不换手。黑钢杖杆、铜绿握带和黄铜铰轴长度恒定，仅钩爪铰链可开合。
+主首帧使用已经认可的keyframe_nw.png，保持目标朝向：屏幕左上，背面与左侧之间的45度背三分之四姿态。首帧严格从同方向已定的举杖蓄力末姿开始，只做一次沿前下方的强力重砸、接触短停、回弹、折钩回待机；不能再重复举杖蓄力。武器接触帧需要可明确定位，无能量球/冲击环/镜头震动。
+一条片只包含一个角色、一个方向、一个动作；正交镜头完全静止，不旋转、不推拉、不自动跟踪。全身、帽子、脚与武器完整留在安全框内，角色比例恒定。原地动作，角色根节点固定，世界位移由游戏控制。纯色浅灰工作背景，光照恒定，没有地面线、投影、文字、UI、敌人、道具和音效。源视频是抽帧素材，不把预览时长当作攻击判定时长。
+建议模型源视频约4–5秒，24fps或最高可用清晰度；只做规定动作，不重复增加动作。整理交付目标：256×160 RGBA单帧、二值透明、PPU48、左上坐标脚底锚点(128,132)、Unity Pivot(0.5,0.175)，Point、无压缩、无Mip。纯灰源视频需要另行去背；没有真正alpha不能冒充透明成品。
+</pre></details></article>
+<article><h3>13 · H-charge_release-w · 左向蓄力释放</h3>
+<p class="meta">charge_release_w独立RGBA序列；最终时长服从玩法</p><p>当前：有旧三方向动作可复用节奏，但八向独立素材与接入尚未完成</p>
+<p class="note">前置：先完成并认可H01-w的keyframe_w.png；包内是当前身份参考，尚无该新方向定帧。</p>
+<div class="refs">
+<figure><a href="references/hero-s-upload.png"><img loading="lazy" src="references/hero-s-upload.png" alt="hero-s-upload.png"></a><figcaption>hero-s-upload.png</figcaption></figure>
+<figure><a href="references/weapon-deployed.png"><img loading="lazy" src="references/weapon-deployed.png" alt="潮钩杖钩爪展开结构，只有铰链开合，长杆不伸缩"></a><figcaption>潮钩杖钩爪展开结构，只有铰链开合，长杆不伸缩</figcaption></figure>
+</div>
+<p>验收：八向同速、无滑步/跳脚；帽檐/衣摆/武器不漂移，进入、循环、停止、受击与攻击衔接自然；攻击有效帧对齐真实判定。</p>
+<details><summary>完整提示词</summary><button onclick="copyPrompt(this)">复制提示词</button> · <a href="prompts/H-charge_release-w.txt">打开txt</a><pre>沿用《雾港低语》现有暗调高精度像素风、清楚的硬边像素块和斜俯视游戏视角。靛蓝、青灰、骨白与旧黄铜为主，危险只少量用崩坏品红；没有Bloom、镜头光斑或周期性闪光。
+主角是参考中的同一位缄默者：破宽檐帽、青灰高领围巾、破损长衣、分段黄铜机械左臂、黄铜靴尖，持黄铜机械潮钩杖。头身比例、衣物破口和手臂连接自然且连续；机械左臂属于角色解剖学左侧，换朝向不能换成另一只手。按参考保持同一只持杖手，不换手。黑钢杖杆、铜绿握带和黄铜铰轴长度恒定，仅钩爪铰链可开合。
+主首帧使用已经认可的keyframe_w.png，保持目标朝向：屏幕左，角色完整左侧面。首帧严格从同方向已定的举杖蓄力末姿开始，只做一次沿前下方的强力重砸、接触短停、回弹、折钩回待机；不能再重复举杖蓄力。武器接触帧需要可明确定位，无能量球/冲击环/镜头震动。
+一条片只包含一个角色、一个方向、一个动作；正交镜头完全静止，不旋转、不推拉、不自动跟踪。全身、帽子、脚与武器完整留在安全框内，角色比例恒定。原地动作，角色根节点固定，世界位移由游戏控制。纯色浅灰工作背景，光照恒定，没有地面线、投影、文字、UI、敌人、道具和音效。源视频是抽帧素材，不把预览时长当作攻击判定时长。
+建议模型源视频约4–5秒，24fps或最高可用清晰度；只做规定动作，不重复增加动作。整理交付目标：256×160 RGBA单帧、二值透明、PPU48、左上坐标脚底锚点(128,132)、Unity Pivot(0.5,0.175)，Point、无压缩、无Mip。纯灰源视频需要另行去背；没有真正alpha不能冒充透明成品。
+</pre></details></article>
+<article><h3>14 · H-charge_release-sw · 左下向蓄力释放</h3>
+<p class="meta">charge_release_sw独立RGBA序列；最终时长服从玩法</p><p>当前：有旧三方向动作可复用节奏，但八向独立素材与接入尚未完成</p>
+<p class="note">前置：先完成并认可H01-sw的keyframe_sw.png；包内是当前身份参考，尚无该新方向定帧。</p>
+<div class="refs">
+<figure><a href="references/hero-f-upload.png"><img loading="lazy" src="references/hero-f-upload.png" alt="hero-f-upload.png"></a><figcaption>hero-f-upload.png</figcaption></figure>
+<figure><a href="references/weapon-deployed.png"><img loading="lazy" src="references/weapon-deployed.png" alt="潮钩杖钩爪展开结构，只有铰链开合，长杆不伸缩"></a><figcaption>潮钩杖钩爪展开结构，只有铰链开合，长杆不伸缩</figcaption></figure>
+</div>
+<p>验收：八向同速、无滑步/跳脚；帽檐/衣摆/武器不漂移，进入、循环、停止、受击与攻击衔接自然；攻击有效帧对齐真实判定。</p>
+<details><summary>完整提示词</summary><button onclick="copyPrompt(this)">复制提示词</button> · <a href="prompts/H-charge_release-sw.txt">打开txt</a><pre>沿用《雾港低语》现有暗调高精度像素风、清楚的硬边像素块和斜俯视游戏视角。靛蓝、青灰、骨白与旧黄铜为主，危险只少量用崩坏品红；没有Bloom、镜头光斑或周期性闪光。
+主角是参考中的同一位缄默者：破宽檐帽、青灰高领围巾、破损长衣、分段黄铜机械左臂、黄铜靴尖，持黄铜机械潮钩杖。头身比例、衣物破口和手臂连接自然且连续；机械左臂属于角色解剖学左侧，换朝向不能换成另一只手。按参考保持同一只持杖手，不换手。黑钢杖杆、铜绿握带和黄铜铰轴长度恒定，仅钩爪铰链可开合。
+主首帧使用已经认可的keyframe_sw.png，保持目标朝向：屏幕左下，正面与左侧之间的45度前三分之四姿态。首帧严格从同方向已定的举杖蓄力末姿开始，只做一次沿前下方的强力重砸、接触短停、回弹、折钩回待机；不能再重复举杖蓄力。武器接触帧需要可明确定位，无能量球/冲击环/镜头震动。
+一条片只包含一个角色、一个方向、一个动作；正交镜头完全静止，不旋转、不推拉、不自动跟踪。全身、帽子、脚与武器完整留在安全框内，角色比例恒定。原地动作，角色根节点固定，世界位移由游戏控制。纯色浅灰工作背景，光照恒定，没有地面线、投影、文字、UI、敌人、道具和音效。源视频是抽帧素材，不把预览时长当作攻击判定时长。
+建议模型源视频约4–5秒，24fps或最高可用清晰度；只做规定动作，不重复增加动作。整理交付目标：256×160 RGBA单帧、二值透明、PPU48、左上坐标脚底锚点(128,132)、Unity Pivot(0.5,0.175)，Point、无压缩、无Mip。纯灰源视频需要另行去背；没有真正alpha不能冒充透明成品。
+</pre></details></article>
+<article><h3>15 · H-charge_release-s · 下向蓄力释放</h3>
+<p class="meta">charge_release_s独立RGBA序列；最终时长服从玩法</p><p>当前：有旧三方向动作可复用节奏，但八向独立素材与接入尚未完成</p>
+<p class="note">前置：先完成并认可H01-s的keyframe_s.png；包内是当前身份参考，尚无该新方向定帧。</p>
+<div class="refs">
+<figure><a href="references/hero-f-upload.png"><img loading="lazy" src="references/hero-f-upload.png" alt="hero-f-upload.png"></a><figcaption>hero-f-upload.png</figcaption></figure>
+<figure><a href="references/weapon-deployed.png"><img loading="lazy" src="references/weapon-deployed.png" alt="潮钩杖钩爪展开结构，只有铰链开合，长杆不伸缩"></a><figcaption>潮钩杖钩爪展开结构，只有铰链开合，长杆不伸缩</figcaption></figure>
+</div>
+<p>验收：八向同速、无滑步/跳脚；帽檐/衣摆/武器不漂移，进入、循环、停止、受击与攻击衔接自然；攻击有效帧对齐真实判定。</p>
+<details><summary>完整提示词</summary><button onclick="copyPrompt(this)">复制提示词</button> · <a href="prompts/H-charge_release-s.txt">打开txt</a><pre>沿用《雾港低语》现有暗调高精度像素风、清楚的硬边像素块和斜俯视游戏视角。靛蓝、青灰、骨白与旧黄铜为主，危险只少量用崩坏品红；没有Bloom、镜头光斑或周期性闪光。
+主角是参考中的同一位缄默者：破宽檐帽、青灰高领围巾、破损长衣、分段黄铜机械左臂、黄铜靴尖，持黄铜机械潮钩杖。头身比例、衣物破口和手臂连接自然且连续；机械左臂属于角色解剖学左侧，换朝向不能换成另一只手。按参考保持同一只持杖手，不换手。黑钢杖杆、铜绿握带和黄铜铰轴长度恒定，仅钩爪铰链可开合。
+主首帧使用已经认可的keyframe_s.png，保持目标朝向：屏幕下，完整正面。首帧严格从同方向已定的举杖蓄力末姿开始，只做一次沿前下方的强力重砸、接触短停、回弹、折钩回待机；不能再重复举杖蓄力。武器接触帧需要可明确定位，无能量球/冲击环/镜头震动。
+一条片只包含一个角色、一个方向、一个动作；正交镜头完全静止，不旋转、不推拉、不自动跟踪。全身、帽子、脚与武器完整留在安全框内，角色比例恒定。原地动作，角色根节点固定，世界位移由游戏控制。纯色浅灰工作背景，光照恒定，没有地面线、投影、文字、UI、敌人、道具和音效。源视频是抽帧素材，不把预览时长当作攻击判定时长。
+建议模型源视频约4–5秒，24fps或最高可用清晰度；只做规定动作，不重复增加动作。整理交付目标：256×160 RGBA单帧、二值透明、PPU48、左上坐标脚底锚点(128,132)、Unity Pivot(0.5,0.175)，Point、无压缩、无Mip。纯灰源视频需要另行去背；没有真正alpha不能冒充透明成品。
+</pre></details></article>
+<article><h3>16 · H-charge_release-se · 右下向蓄力释放</h3>
+<p class="meta">charge_release_se独立RGBA序列；最终时长服从玩法</p><p>当前：有旧三方向动作可复用节奏，但八向独立素材与接入尚未完成</p>
+<p class="note">前置：先完成并认可H01-se的keyframe_se.png；包内是当前身份参考，尚无该新方向定帧。</p>
+<div class="refs">
+<figure><a href="references/hero-f-upload.png"><img loading="lazy" src="references/hero-f-upload.png" alt="hero-f-upload.png"></a><figcaption>hero-f-upload.png</figcaption></figure>
+<figure><a href="references/weapon-deployed.png"><img loading="lazy" src="references/weapon-deployed.png" alt="潮钩杖钩爪展开结构，只有铰链开合，长杆不伸缩"></a><figcaption>潮钩杖钩爪展开结构，只有铰链开合，长杆不伸缩</figcaption></figure>
+</div>
+<p>验收：八向同速、无滑步/跳脚；帽檐/衣摆/武器不漂移，进入、循环、停止、受击与攻击衔接自然；攻击有效帧对齐真实判定。</p>
+<details><summary>完整提示词</summary><button onclick="copyPrompt(this)">复制提示词</button> · <a href="prompts/H-charge_release-se.txt">打开txt</a><pre>沿用《雾港低语》现有暗调高精度像素风、清楚的硬边像素块和斜俯视游戏视角。靛蓝、青灰、骨白与旧黄铜为主，危险只少量用崩坏品红；没有Bloom、镜头光斑或周期性闪光。
+主角是参考中的同一位缄默者：破宽檐帽、青灰高领围巾、破损长衣、分段黄铜机械左臂、黄铜靴尖，持黄铜机械潮钩杖。头身比例、衣物破口和手臂连接自然且连续；机械左臂属于角色解剖学左侧，换朝向不能换成另一只手。按参考保持同一只持杖手，不换手。黑钢杖杆、铜绿握带和黄铜铰轴长度恒定，仅钩爪铰链可开合。
+主首帧使用已经认可的keyframe_se.png，保持目标朝向：屏幕右下，正面与右侧之间的45度前三分之四姿态。首帧严格从同方向已定的举杖蓄力末姿开始，只做一次沿前下方的强力重砸、接触短停、回弹、折钩回待机；不能再重复举杖蓄力。武器接触帧需要可明确定位，无能量球/冲击环/镜头震动。
+一条片只包含一个角色、一个方向、一个动作；正交镜头完全静止，不旋转、不推拉、不自动跟踪。全身、帽子、脚与武器完整留在安全框内，角色比例恒定。原地动作，角色根节点固定，世界位移由游戏控制。纯色浅灰工作背景，光照恒定，没有地面线、投影、文字、UI、敌人、道具和音效。源视频是抽帧素材，不把预览时长当作攻击判定时长。
+建议模型源视频约4–5秒，24fps或最高可用清晰度；只做规定动作，不重复增加动作。整理交付目标：256×160 RGBA单帧、二值透明、PPU48、左上坐标脚底锚点(128,132)、Unity Pivot(0.5,0.175)，Point、无压缩、无Mip。纯灰源视频需要另行去背；没有真正alpha不能冒充透明成品。
+</pre></details></article>
+<article><h3>17 · H-hit-e · 右向受击</h3>
+<p class="meta">hit_e独立RGBA序列；最终时长服从玩法</p><p>当前：有旧三方向动作可复用节奏，但八向独立素材与接入尚未完成</p>
+<p class="note">前置：先完成并认可H01-e的keyframe_e.png；包内是当前身份参考，尚无该新方向定帧。</p>
+<div class="refs">
+<figure><a href="references/hero-s-upload.png"><img loading="lazy" src="references/hero-s-upload.png" alt="hero-s-upload.png"></a><figcaption>hero-s-upload.png</figcaption></figure>
+<figure><a href="references/weapon-folded.png"><img loading="lazy" src="references/weapon-folded.png" alt="现用潮钩杖折叠结构，仅作武器辅助参考"></a><figcaption>现用潮钩杖折叠结构，仅作武器辅助参考</figcaption></figure>
+</div>
+<p>验收：八向同速、无滑步/跳脚；帽檐/衣摆/武器不漂移，进入、循环、停止、受击与攻击衔接自然；攻击有效帧对齐真实判定。</p>
+<details><summary>完整提示词</summary><button onclick="copyPrompt(this)">复制提示词</button> · <a href="prompts/H-hit-e.txt">打开txt</a><pre>沿用《雾港低语》现有暗调高精度像素风、清楚的硬边像素块和斜俯视游戏视角。靛蓝、青灰、骨白与旧黄铜为主，危险只少量用崩坏品红；没有Bloom、镜头光斑或周期性闪光。
+主角是参考中的同一位缄默者：破宽檐帽、青灰高领围巾、破损长衣、分段黄铜机械左臂、黄铜靴尖，持黄铜机械潮钩杖。头身比例、衣物破口和手臂连接自然且连续；机械左臂属于角色解剖学左侧，换朝向不能换成另一只手。按参考保持同一只持杖手，不换手。黑钢杖杆、铜绿握带和黄铜铰轴长度恒定，仅钩爪铰链可开合。
+主首帧使用已经认可的keyframe_e.png，保持目标朝向：屏幕右，角色完整右侧面。静止0.4秒，来自前方的一次短促撞击使胸肩后缩、膝盖缓冲，机械臂绷紧；握杖不断开，随后稳住回同方向待机。角色根节点不后退，不倒地，无血液、闪白、红色覆盖或攻击者。
+一条片只包含一个角色、一个方向、一个动作；正交镜头完全静止，不旋转、不推拉、不自动跟踪。全身、帽子、脚与武器完整留在安全框内，角色比例恒定。原地动作，角色根节点固定，世界位移由游戏控制。纯色浅灰工作背景，光照恒定，没有地面线、投影、文字、UI、敌人、道具和音效。源视频是抽帧素材，不把预览时长当作攻击判定时长。
+建议模型源视频约4–5秒，24fps或最高可用清晰度；只做规定动作，不重复增加动作。整理交付目标：256×160 RGBA单帧、二值透明、PPU48、左上坐标脚底锚点(128,132)、Unity Pivot(0.5,0.175)，Point、无压缩、无Mip。纯灰源视频需要另行去背；没有真正alpha不能冒充透明成品。
+</pre></details></article>
+<article><h3>18 · H-hit-ne · 右上向受击</h3>
+<p class="meta">hit_ne独立RGBA序列；最终时长服从玩法</p><p>当前：有旧三方向动作可复用节奏，但八向独立素材与接入尚未完成</p>
+<p class="note">前置：先完成并认可H01-ne的keyframe_ne.png；包内是当前身份参考，尚无该新方向定帧。</p>
+<div class="refs">
+<figure><a href="references/hero-b-upload.png"><img loading="lazy" src="references/hero-b-upload.png" alt="hero-b-upload.png"></a><figcaption>hero-b-upload.png</figcaption></figure>
+<figure><a href="references/weapon-folded.png"><img loading="lazy" src="references/weapon-folded.png" alt="现用潮钩杖折叠结构，仅作武器辅助参考"></a><figcaption>现用潮钩杖折叠结构，仅作武器辅助参考</figcaption></figure>
+</div>
+<p>验收：八向同速、无滑步/跳脚；帽檐/衣摆/武器不漂移，进入、循环、停止、受击与攻击衔接自然；攻击有效帧对齐真实判定。</p>
+<details><summary>完整提示词</summary><button onclick="copyPrompt(this)">复制提示词</button> · <a href="prompts/H-hit-ne.txt">打开txt</a><pre>沿用《雾港低语》现有暗调高精度像素风、清楚的硬边像素块和斜俯视游戏视角。靛蓝、青灰、骨白与旧黄铜为主，危险只少量用崩坏品红；没有Bloom、镜头光斑或周期性闪光。
+主角是参考中的同一位缄默者：破宽檐帽、青灰高领围巾、破损长衣、分段黄铜机械左臂、黄铜靴尖，持黄铜机械潮钩杖。头身比例、衣物破口和手臂连接自然且连续；机械左臂属于角色解剖学左侧，换朝向不能换成另一只手。按参考保持同一只持杖手，不换手。黑钢杖杆、铜绿握带和黄铜铰轴长度恒定，仅钩爪铰链可开合。
+主首帧使用已经认可的keyframe_ne.png，保持目标朝向：屏幕右上，背面与右侧之间的45度背三分之四姿态。静止0.4秒，来自前方的一次短促撞击使胸肩后缩、膝盖缓冲，机械臂绷紧；握杖不断开，随后稳住回同方向待机。角色根节点不后退，不倒地，无血液、闪白、红色覆盖或攻击者。
+一条片只包含一个角色、一个方向、一个动作；正交镜头完全静止，不旋转、不推拉、不自动跟踪。全身、帽子、脚与武器完整留在安全框内，角色比例恒定。原地动作，角色根节点固定，世界位移由游戏控制。纯色浅灰工作背景，光照恒定，没有地面线、投影、文字、UI、敌人、道具和音效。源视频是抽帧素材，不把预览时长当作攻击判定时长。
+建议模型源视频约4–5秒，24fps或最高可用清晰度；只做规定动作，不重复增加动作。整理交付目标：256×160 RGBA单帧、二值透明、PPU48、左上坐标脚底锚点(128,132)、Unity Pivot(0.5,0.175)，Point、无压缩、无Mip。纯灰源视频需要另行去背；没有真正alpha不能冒充透明成品。
+</pre></details></article>
+<article><h3>19 · H-hit-n · 上向受击</h3>
+<p class="meta">hit_n独立RGBA序列；最终时长服从玩法</p><p>当前：有旧三方向动作可复用节奏，但八向独立素材与接入尚未完成</p>
+<p class="note">前置：先完成并认可H01-n的keyframe_n.png；包内是当前身份参考，尚无该新方向定帧。</p>
+<div class="refs">
+<figure><a href="references/hero-b-upload.png"><img loading="lazy" src="references/hero-b-upload.png" alt="hero-b-upload.png"></a><figcaption>hero-b-upload.png</figcaption></figure>
+<figure><a href="references/weapon-folded.png"><img loading="lazy" src="references/weapon-folded.png" alt="现用潮钩杖折叠结构，仅作武器辅助参考"></a><figcaption>现用潮钩杖折叠结构，仅作武器辅助参考</figcaption></figure>
+</div>
+<p>验收：八向同速、无滑步/跳脚；帽檐/衣摆/武器不漂移，进入、循环、停止、受击与攻击衔接自然；攻击有效帧对齐真实判定。</p>
+<details><summary>完整提示词</summary><button onclick="copyPrompt(this)">复制提示词</button> · <a href="prompts/H-hit-n.txt">打开txt</a><pre>沿用《雾港低语》现有暗调高精度像素风、清楚的硬边像素块和斜俯视游戏视角。靛蓝、青灰、骨白与旧黄铜为主，危险只少量用崩坏品红；没有Bloom、镜头光斑或周期性闪光。
+主角是参考中的同一位缄默者：破宽檐帽、青灰高领围巾、破损长衣、分段黄铜机械左臂、黄铜靴尖，持黄铜机械潮钩杖。头身比例、衣物破口和手臂连接自然且连续；机械左臂属于角色解剖学左侧，换朝向不能换成另一只手。按参考保持同一只持杖手，不换手。黑钢杖杆、铜绿握带和黄铜铰轴长度恒定，仅钩爪铰链可开合。
+主首帧使用已经认可的keyframe_n.png，保持目标朝向：屏幕上，完整背面。静止0.4秒，来自前方的一次短促撞击使胸肩后缩、膝盖缓冲，机械臂绷紧；握杖不断开，随后稳住回同方向待机。角色根节点不后退，不倒地，无血液、闪白、红色覆盖或攻击者。
+一条片只包含一个角色、一个方向、一个动作；正交镜头完全静止，不旋转、不推拉、不自动跟踪。全身、帽子、脚与武器完整留在安全框内，角色比例恒定。原地动作，角色根节点固定，世界位移由游戏控制。纯色浅灰工作背景，光照恒定，没有地面线、投影、文字、UI、敌人、道具和音效。源视频是抽帧素材，不把预览时长当作攻击判定时长。
+建议模型源视频约4–5秒，24fps或最高可用清晰度；只做规定动作，不重复增加动作。整理交付目标：256×160 RGBA单帧、二值透明、PPU48、左上坐标脚底锚点(128,132)、Unity Pivot(0.5,0.175)，Point、无压缩、无Mip。纯灰源视频需要另行去背；没有真正alpha不能冒充透明成品。
+</pre></details></article>
+<article><h3>20 · H-hit-nw · 左上向受击</h3>
+<p class="meta">hit_nw独立RGBA序列；最终时长服从玩法</p><p>当前：有旧三方向动作可复用节奏，但八向独立素材与接入尚未完成</p>
+<p class="note">前置：先完成并认可H01-nw的keyframe_nw.png；包内是当前身份参考，尚无该新方向定帧。</p>
+<div class="refs">
+<figure><a href="references/hero-b-upload.png"><img loading="lazy" src="references/hero-b-upload.png" alt="hero-b-upload.png"></a><figcaption>hero-b-upload.png</figcaption></figure>
+<figure><a href="references/weapon-folded.png"><img loading="lazy" src="references/weapon-folded.png" alt="现用潮钩杖折叠结构，仅作武器辅助参考"></a><figcaption>现用潮钩杖折叠结构，仅作武器辅助参考</figcaption></figure>
+</div>
+<p>验收：八向同速、无滑步/跳脚；帽檐/衣摆/武器不漂移，进入、循环、停止、受击与攻击衔接自然；攻击有效帧对齐真实判定。</p>
+<details><summary>完整提示词</summary><button onclick="copyPrompt(this)">复制提示词</button> · <a href="prompts/H-hit-nw.txt">打开txt</a><pre>沿用《雾港低语》现有暗调高精度像素风、清楚的硬边像素块和斜俯视游戏视角。靛蓝、青灰、骨白与旧黄铜为主，危险只少量用崩坏品红；没有Bloom、镜头光斑或周期性闪光。
+主角是参考中的同一位缄默者：破宽檐帽、青灰高领围巾、破损长衣、分段黄铜机械左臂、黄铜靴尖，持黄铜机械潮钩杖。头身比例、衣物破口和手臂连接自然且连续；机械左臂属于角色解剖学左侧，换朝向不能换成另一只手。按参考保持同一只持杖手，不换手。黑钢杖杆、铜绿握带和黄铜铰轴长度恒定，仅钩爪铰链可开合。
+主首帧使用已经认可的keyframe_nw.png，保持目标朝向：屏幕左上，背面与左侧之间的45度背三分之四姿态。静止0.4秒，来自前方的一次短促撞击使胸肩后缩、膝盖缓冲，机械臂绷紧；握杖不断开，随后稳住回同方向待机。角色根节点不后退，不倒地，无血液、闪白、红色覆盖或攻击者。
+一条片只包含一个角色、一个方向、一个动作；正交镜头完全静止，不旋转、不推拉、不自动跟踪。全身、帽子、脚与武器完整留在安全框内，角色比例恒定。原地动作，角色根节点固定，世界位移由游戏控制。纯色浅灰工作背景，光照恒定，没有地面线、投影、文字、UI、敌人、道具和音效。源视频是抽帧素材，不把预览时长当作攻击判定时长。
+建议模型源视频约4–5秒，24fps或最高可用清晰度；只做规定动作，不重复增加动作。整理交付目标：256×160 RGBA单帧、二值透明、PPU48、左上坐标脚底锚点(128,132)、Unity Pivot(0.5,0.175)，Point、无压缩、无Mip。纯灰源视频需要另行去背；没有真正alpha不能冒充透明成品。
+</pre></details></article>
+<article><h3>21 · H-hit-w · 左向受击</h3>
+<p class="meta">hit_w独立RGBA序列；最终时长服从玩法</p><p>当前：有旧三方向动作可复用节奏，但八向独立素材与接入尚未完成</p>
+<p class="note">前置：先完成并认可H01-w的keyframe_w.png；包内是当前身份参考，尚无该新方向定帧。</p>
+<div class="refs">
+<figure><a href="references/hero-s-upload.png"><img loading="lazy" src="references/hero-s-upload.png" alt="hero-s-upload.png"></a><figcaption>hero-s-upload.png</figcaption></figure>
+<figure><a href="references/weapon-folded.png"><img loading="lazy" src="references/weapon-folded.png" alt="现用潮钩杖折叠结构，仅作武器辅助参考"></a><figcaption>现用潮钩杖折叠结构，仅作武器辅助参考</figcaption></figure>
+</div>
+<p>验收：八向同速、无滑步/跳脚；帽檐/衣摆/武器不漂移，进入、循环、停止、受击与攻击衔接自然；攻击有效帧对齐真实判定。</p>
+<details><summary>完整提示词</summary><button onclick="copyPrompt(this)">复制提示词</button> · <a href="prompts/H-hit-w.txt">打开txt</a><pre>沿用《雾港低语》现有暗调高精度像素风、清楚的硬边像素块和斜俯视游戏视角。靛蓝、青灰、骨白与旧黄铜为主，危险只少量用崩坏品红；没有Bloom、镜头光斑或周期性闪光。
+主角是参考中的同一位缄默者：破宽檐帽、青灰高领围巾、破损长衣、分段黄铜机械左臂、黄铜靴尖，持黄铜机械潮钩杖。头身比例、衣物破口和手臂连接自然且连续；机械左臂属于角色解剖学左侧，换朝向不能换成另一只手。按参考保持同一只持杖手，不换手。黑钢杖杆、铜绿握带和黄铜铰轴长度恒定，仅钩爪铰链可开合。
+主首帧使用已经认可的keyframe_w.png，保持目标朝向：屏幕左，角色完整左侧面。静止0.4秒，来自前方的一次短促撞击使胸肩后缩、膝盖缓冲，机械臂绷紧；握杖不断开，随后稳住回同方向待机。角色根节点不后退，不倒地，无血液、闪白、红色覆盖或攻击者。
+一条片只包含一个角色、一个方向、一个动作；正交镜头完全静止，不旋转、不推拉、不自动跟踪。全身、帽子、脚与武器完整留在安全框内，角色比例恒定。原地动作，角色根节点固定，世界位移由游戏控制。纯色浅灰工作背景，光照恒定，没有地面线、投影、文字、UI、敌人、道具和音效。源视频是抽帧素材，不把预览时长当作攻击判定时长。
+建议模型源视频约4–5秒，24fps或最高可用清晰度；只做规定动作，不重复增加动作。整理交付目标：256×160 RGBA单帧、二值透明、PPU48、左上坐标脚底锚点(128,132)、Unity Pivot(0.5,0.175)，Point、无压缩、无Mip。纯灰源视频需要另行去背；没有真正alpha不能冒充透明成品。
+</pre></details></article>
+<article><h3>22 · H-hit-sw · 左下向受击</h3>
+<p class="meta">hit_sw独立RGBA序列；最终时长服从玩法</p><p>当前：有旧三方向动作可复用节奏，但八向独立素材与接入尚未完成</p>
+<p class="note">前置：先完成并认可H01-sw的keyframe_sw.png；包内是当前身份参考，尚无该新方向定帧。</p>
+<div class="refs">
+<figure><a href="references/hero-f-upload.png"><img loading="lazy" src="references/hero-f-upload.png" alt="hero-f-upload.png"></a><figcaption>hero-f-upload.png</figcaption></figure>
+<figure><a href="references/weapon-folded.png"><img loading="lazy" src="references/weapon-folded.png" alt="现用潮钩杖折叠结构，仅作武器辅助参考"></a><figcaption>现用潮钩杖折叠结构，仅作武器辅助参考</figcaption></figure>
+</div>
+<p>验收：八向同速、无滑步/跳脚；帽檐/衣摆/武器不漂移，进入、循环、停止、受击与攻击衔接自然；攻击有效帧对齐真实判定。</p>
+<details><summary>完整提示词</summary><button onclick="copyPrompt(this)">复制提示词</button> · <a href="prompts/H-hit-sw.txt">打开txt</a><pre>沿用《雾港低语》现有暗调高精度像素风、清楚的硬边像素块和斜俯视游戏视角。靛蓝、青灰、骨白与旧黄铜为主，危险只少量用崩坏品红；没有Bloom、镜头光斑或周期性闪光。
+主角是参考中的同一位缄默者：破宽檐帽、青灰高领围巾、破损长衣、分段黄铜机械左臂、黄铜靴尖，持黄铜机械潮钩杖。头身比例、衣物破口和手臂连接自然且连续；机械左臂属于角色解剖学左侧，换朝向不能换成另一只手。按参考保持同一只持杖手，不换手。黑钢杖杆、铜绿握带和黄铜铰轴长度恒定，仅钩爪铰链可开合。
+主首帧使用已经认可的keyframe_sw.png，保持目标朝向：屏幕左下，正面与左侧之间的45度前三分之四姿态。静止0.4秒，来自前方的一次短促撞击使胸肩后缩、膝盖缓冲，机械臂绷紧；握杖不断开，随后稳住回同方向待机。角色根节点不后退，不倒地，无血液、闪白、红色覆盖或攻击者。
+一条片只包含一个角色、一个方向、一个动作；正交镜头完全静止，不旋转、不推拉、不自动跟踪。全身、帽子、脚与武器完整留在安全框内，角色比例恒定。原地动作，角色根节点固定，世界位移由游戏控制。纯色浅灰工作背景，光照恒定，没有地面线、投影、文字、UI、敌人、道具和音效。源视频是抽帧素材，不把预览时长当作攻击判定时长。
+建议模型源视频约4–5秒，24fps或最高可用清晰度；只做规定动作，不重复增加动作。整理交付目标：256×160 RGBA单帧、二值透明、PPU48、左上坐标脚底锚点(128,132)、Unity Pivot(0.5,0.175)，Point、无压缩、无Mip。纯灰源视频需要另行去背；没有真正alpha不能冒充透明成品。
+</pre></details></article>
+<article><h3>23 · H-hit-s · 下向受击</h3>
+<p class="meta">hit_s独立RGBA序列；最终时长服从玩法</p><p>当前：有旧三方向动作可复用节奏，但八向独立素材与接入尚未完成</p>
+<p class="note">前置：先完成并认可H01-s的keyframe_s.png；包内是当前身份参考，尚无该新方向定帧。</p>
+<div class="refs">
+<figure><a href="references/hero-f-upload.png"><img loading="lazy" src="references/hero-f-upload.png" alt="hero-f-upload.png"></a><figcaption>hero-f-upload.png</figcaption></figure>
+<figure><a href="references/weapon-folded.png"><img loading="lazy" src="references/weapon-folded.png" alt="现用潮钩杖折叠结构，仅作武器辅助参考"></a><figcaption>现用潮钩杖折叠结构，仅作武器辅助参考</figcaption></figure>
+</div>
+<p>验收：八向同速、无滑步/跳脚；帽檐/衣摆/武器不漂移，进入、循环、停止、受击与攻击衔接自然；攻击有效帧对齐真实判定。</p>
+<details><summary>完整提示词</summary><button onclick="copyPrompt(this)">复制提示词</button> · <a href="prompts/H-hit-s.txt">打开txt</a><pre>沿用《雾港低语》现有暗调高精度像素风、清楚的硬边像素块和斜俯视游戏视角。靛蓝、青灰、骨白与旧黄铜为主，危险只少量用崩坏品红；没有Bloom、镜头光斑或周期性闪光。
+主角是参考中的同一位缄默者：破宽檐帽、青灰高领围巾、破损长衣、分段黄铜机械左臂、黄铜靴尖，持黄铜机械潮钩杖。头身比例、衣物破口和手臂连接自然且连续；机械左臂属于角色解剖学左侧，换朝向不能换成另一只手。按参考保持同一只持杖手，不换手。黑钢杖杆、铜绿握带和黄铜铰轴长度恒定，仅钩爪铰链可开合。
+主首帧使用已经认可的keyframe_s.png，保持目标朝向：屏幕下，完整正面。静止0.4秒，来自前方的一次短促撞击使胸肩后缩、膝盖缓冲，机械臂绷紧；握杖不断开，随后稳住回同方向待机。角色根节点不后退，不倒地，无血液、闪白、红色覆盖或攻击者。
+一条片只包含一个角色、一个方向、一个动作；正交镜头完全静止，不旋转、不推拉、不自动跟踪。全身、帽子、脚与武器完整留在安全框内，角色比例恒定。原地动作，角色根节点固定，世界位移由游戏控制。纯色浅灰工作背景，光照恒定，没有地面线、投影、文字、UI、敌人、道具和音效。源视频是抽帧素材，不把预览时长当作攻击判定时长。
+建议模型源视频约4–5秒，24fps或最高可用清晰度；只做规定动作，不重复增加动作。整理交付目标：256×160 RGBA单帧、二值透明、PPU48、左上坐标脚底锚点(128,132)、Unity Pivot(0.5,0.175)，Point、无压缩、无Mip。纯灰源视频需要另行去背；没有真正alpha不能冒充透明成品。
+</pre></details></article>
+<article><h3>24 · H-hit-se · 右下向受击</h3>
+<p class="meta">hit_se独立RGBA序列；最终时长服从玩法</p><p>当前：有旧三方向动作可复用节奏，但八向独立素材与接入尚未完成</p>
+<p class="note">前置：先完成并认可H01-se的keyframe_se.png；包内是当前身份参考，尚无该新方向定帧。</p>
+<div class="refs">
+<figure><a href="references/hero-f-upload.png"><img loading="lazy" src="references/hero-f-upload.png" alt="hero-f-upload.png"></a><figcaption>hero-f-upload.png</figcaption></figure>
+<figure><a href="references/weapon-folded.png"><img loading="lazy" src="references/weapon-folded.png" alt="现用潮钩杖折叠结构，仅作武器辅助参考"></a><figcaption>现用潮钩杖折叠结构，仅作武器辅助参考</figcaption></figure>
+</div>
+<p>验收：八向同速、无滑步/跳脚；帽檐/衣摆/武器不漂移，进入、循环、停止、受击与攻击衔接自然；攻击有效帧对齐真实判定。</p>
+<details><summary>完整提示词</summary><button onclick="copyPrompt(this)">复制提示词</button> · <a href="prompts/H-hit-se.txt">打开txt</a><pre>沿用《雾港低语》现有暗调高精度像素风、清楚的硬边像素块和斜俯视游戏视角。靛蓝、青灰、骨白与旧黄铜为主，危险只少量用崩坏品红；没有Bloom、镜头光斑或周期性闪光。
+主角是参考中的同一位缄默者：破宽檐帽、青灰高领围巾、破损长衣、分段黄铜机械左臂、黄铜靴尖，持黄铜机械潮钩杖。头身比例、衣物破口和手臂连接自然且连续；机械左臂属于角色解剖学左侧，换朝向不能换成另一只手。按参考保持同一只持杖手，不换手。黑钢杖杆、铜绿握带和黄铜铰轴长度恒定，仅钩爪铰链可开合。
+主首帧使用已经认可的keyframe_se.png，保持目标朝向：屏幕右下，正面与右侧之间的45度前三分之四姿态。静止0.4秒，来自前方的一次短促撞击使胸肩后缩、膝盖缓冲，机械臂绷紧；握杖不断开，随后稳住回同方向待机。角色根节点不后退，不倒地，无血液、闪白、红色覆盖或攻击者。
+一条片只包含一个角色、一个方向、一个动作；正交镜头完全静止，不旋转、不推拉、不自动跟踪。全身、帽子、脚与武器完整留在安全框内，角色比例恒定。原地动作，角色根节点固定，世界位移由游戏控制。纯色浅灰工作背景，光照恒定，没有地面线、投影、文字、UI、敌人、道具和音效。源视频是抽帧素材，不把预览时长当作攻击判定时长。
+建议模型源视频约4–5秒，24fps或最高可用清晰度；只做规定动作，不重复增加动作。整理交付目标：256×160 RGBA单帧、二值透明、PPU48、左上坐标脚底锚点(128,132)、Unity Pivot(0.5,0.175)，Point、无压缩、无Mip。纯灰源视频需要另行去背；没有真正alpha不能冒充透明成品。
+</pre></details></article>
+<article><h3>25 · I-sun-reveal · 燧日徽记显现</h3>
+<p class="meta">0.45–0.70秒；分层遮罩/短序列＋Unity时序</p><p>当前：现有基础按钮变色/静态选中条，不等于专属徽记过渡动画</p>
+<p class="note">前置：先按I-sun提示词完成并认可静态徽记；本包仅有提示词和已有立绘，没有生成徽记图。</p>
+<div class="refs">
+<figure><a href="references/sun-portrait.png"><img loading="lazy" src="references/sun-portrait.png" alt="当前采用燧日立绘：日轮、灯杖、炽白遮面、金色垂饰"></a><figcaption>当前采用燧日立绘：日轮、灯杖、炽白遮面、金色垂饰</figcaption></figure>
+<figure><a href="references/blessing-current.png"><img loading="lazy" src="references/blessing-current.png" alt="现行赐福三卡构图：选择与接受分开，布局继续保持"></a><figcaption>现行赐福三卡构图：选择与接受分开，布局继续保持</figcaption></figure>
+</div>
+<p>验收：选择只改候选，不扣San不领取；仅事务成功后播接受并更新HUD；失败保留可操作状态，取消恢复上层。</p>
+<details><summary>完整提示词</summary><button onclick="copyPrompt(this)">复制提示词</button> · <a href="prompts/I-sun-reveal.txt">打开txt</a><pre>沿用《雾港低语》现有暗调高精度像素风、清楚的硬边像素块和斜俯视游戏视角。靛蓝、青灰、骨白与旧黄铜为主，危险只少量用崩坏品红；没有Bloom、镜头光斑或周期性闪光。
+以当前燧日立绘为身份参考，待按I-sun提示词制作并认可燧日徽记后，再以该徽记为形状参考，保留日轮＋灯杖轮廓。展示一次reveal状态：外轮廓由分段遮罩显现，中心核心随后凝定，最后挂饰落定。结束保持静态，不持续呼吸。
+建议目标时长0.45–0.70秒。保持现有左立绘、中三卡、右详情和底部独立接受按钮构图；只表现当前动画，不改写文字/卡牌信息。背景/文字不要烘焙入透明效果，底图另供预览；不用镜头震动、周期发光或全屏闪白。
+</pre></details></article>
+<article><h3>26 · I-sun-focus · 燧日徽记选中</h3>
+<p class="meta">0.10–0.16秒；分层遮罩/短序列＋Unity时序</p><p>当前：现有基础按钮变色/静态选中条，不等于专属徽记过渡动画</p>
+<p class="note">前置：先按I-sun提示词完成并认可静态徽记；本包仅有提示词和已有立绘，没有生成徽记图。</p>
+<div class="refs">
+<figure><a href="references/sun-portrait.png"><img loading="lazy" src="references/sun-portrait.png" alt="当前采用燧日立绘：日轮、灯杖、炽白遮面、金色垂饰"></a><figcaption>当前采用燧日立绘：日轮、灯杖、炽白遮面、金色垂饰</figcaption></figure>
+<figure><a href="references/blessing-current.png"><img loading="lazy" src="references/blessing-current.png" alt="现行赐福三卡构图：选择与接受分开，布局继续保持"></a><figcaption>现行赐福三卡构图：选择与接受分开，布局继续保持</figcaption></figure>
+</div>
+<p>验收：选择只改候选，不扣San不领取；仅事务成功后播接受并更新HUD；失败保留可操作状态，取消恢复上层。</p>
+<details><summary>完整提示词</summary><button onclick="copyPrompt(this)">复制提示词</button> · <a href="prompts/I-sun-focus.txt">打开txt</a><pre>沿用《雾港低语》现有暗调高精度像素风、清楚的硬边像素块和斜俯视游戏视角。靛蓝、青灰、骨白与旧黄铜为主，危险只少量用崩坏品红；没有Bloom、镜头光斑或周期性闪光。
+以当前燧日立绘为身份参考，待按I-sun提示词制作并认可燧日徽记后，再以该徽记为形状参考，保留日轮＋灯杖轮廓。展示一次focus状态：在原位置给外边框一次克制的线条加重/内缩反馈，核心保持稳定；高亮只发生在当前选中项，移走恢复。
+建议目标时长0.10–0.16秒。保持现有左立绘、中三卡、右详情和底部独立接受按钮构图；只表现当前动画，不改写文字/卡牌信息。背景/文字不要烘焙入透明效果，底图另供预览；不用镜头震动、周期发光或全屏闪白。
+</pre></details></article>
+<article><h3>27 · I-sun-accept · 燧日徽记接受确认</h3>
+<p class="meta">0.40–0.60秒；分层遮罩/短序列＋Unity时序</p><p>当前：现有基础按钮变色/静态选中条，不等于专属徽记过渡动画</p>
+<p class="note">前置：先按I-sun提示词完成并认可静态徽记；本包仅有提示词和已有立绘，没有生成徽记图。</p>
+<div class="refs">
+<figure><a href="references/sun-portrait.png"><img loading="lazy" src="references/sun-portrait.png" alt="当前采用燧日立绘：日轮、灯杖、炽白遮面、金色垂饰"></a><figcaption>当前采用燧日立绘：日轮、灯杖、炽白遮面、金色垂饰</figcaption></figure>
+<figure><a href="references/blessing-current.png"><img loading="lazy" src="references/blessing-current.png" alt="现行赐福三卡构图：选择与接受分开，布局继续保持"></a><figcaption>现行赐福三卡构图：选择与接受分开，布局继续保持</figcaption></figure>
+</div>
+<p>验收：选择只改候选，不扣San不领取；仅事务成功后播接受并更新HUD；失败保留可操作状态，取消恢复上层。</p>
+<details><summary>完整提示词</summary><button onclick="copyPrompt(this)">复制提示词</button> · <a href="prompts/I-sun-accept.txt">打开txt</a><pre>沿用《雾港低语》现有暗调高精度像素风、清楚的硬边像素块和斜俯视游戏视角。靛蓝、青灰、骨白与旧黄铜为主，危险只少量用崩坏品红；没有Bloom、镜头光斑或周期性闪光。
+以当前燧日立绘为身份参考，待按I-sun提示词制作并认可燧日徽记后，再以该徽记为形状参考，保留日轮＋灯杖轮廓。展示一次accept状态：确认成功后标志向内收束一次，契约边框闭合，徽记沿短路径汇入HUD已持有槽，槽位落定；不重复爆闪、不把选择当接受。
+建议目标时长0.40–0.60秒。保持现有左立绘、中三卡、右详情和底部独立接受按钮构图；只表现当前动画，不改写文字/卡牌信息。背景/文字不要烘焙入透明效果，底图另供预览；不用镜头震动、周期发光或全屏闪白。
+</pre></details></article>
+<article><h3>28 · I-night-reveal · 缄夜徽记显现</h3>
+<p class="meta">0.45–0.70秒；分层遮罩/短序列＋Unity时序</p><p>当前：现有基础按钮变色/静态选中条，不等于专属徽记过渡动画</p>
+<p class="note">前置：先按I-night提示词完成并认可静态徽记；本包仅有提示词和已有立绘，没有生成徽记图。</p>
+<div class="refs">
+<figure><a href="references/night-portrait.png"><img loading="lazy" src="references/night-portrait.png" alt="用户认可缄夜v2：空白面纱、明确女性体态、深蓝垂幕；禁止退回老年男性轮廓"></a><figcaption>用户认可缄夜v2：空白面纱、明确女性体态、深蓝垂幕；禁止退回老年男性轮廓</figcaption></figure>
+<figure><a href="references/blessing-current.png"><img loading="lazy" src="references/blessing-current.png" alt="现行赐福三卡构图：选择与接受分开，布局继续保持"></a><figcaption>现行赐福三卡构图：选择与接受分开，布局继续保持</figcaption></figure>
+</div>
+<p>验收：选择只改候选，不扣San不领取；仅事务成功后播接受并更新HUD；失败保留可操作状态，取消恢复上层。</p>
+<details><summary>完整提示词</summary><button onclick="copyPrompt(this)">复制提示词</button> · <a href="prompts/I-night-reveal.txt">打开txt</a><pre>沿用《雾港低语》现有暗调高精度像素风、清楚的硬边像素块和斜俯视游戏视角。靛蓝、青灰、骨白与旧黄铜为主，危险只少量用崩坏品红；没有Bloom、镜头光斑或周期性闪光。
+以当前缄夜立绘为身份参考，待按I-night提示词制作并认可缄夜徽记后，再以该徽记为形状参考，保留空白面纱＋垂幕轮廓。展示一次reveal状态：外轮廓由分段遮罩显现，中心核心随后凝定，最后挂饰落定。结束保持静态，不持续呼吸。
+建议目标时长0.45–0.70秒。保持现有左立绘、中三卡、右详情和底部独立接受按钮构图；只表现当前动画，不改写文字/卡牌信息。背景/文字不要烘焙入透明效果，底图另供预览；不用镜头震动、周期发光或全屏闪白。
+</pre></details></article>
+<article><h3>29 · I-night-focus · 缄夜徽记选中</h3>
+<p class="meta">0.10–0.16秒；分层遮罩/短序列＋Unity时序</p><p>当前：现有基础按钮变色/静态选中条，不等于专属徽记过渡动画</p>
+<p class="note">前置：先按I-night提示词完成并认可静态徽记；本包仅有提示词和已有立绘，没有生成徽记图。</p>
+<div class="refs">
+<figure><a href="references/night-portrait.png"><img loading="lazy" src="references/night-portrait.png" alt="用户认可缄夜v2：空白面纱、明确女性体态、深蓝垂幕；禁止退回老年男性轮廓"></a><figcaption>用户认可缄夜v2：空白面纱、明确女性体态、深蓝垂幕；禁止退回老年男性轮廓</figcaption></figure>
+<figure><a href="references/blessing-current.png"><img loading="lazy" src="references/blessing-current.png" alt="现行赐福三卡构图：选择与接受分开，布局继续保持"></a><figcaption>现行赐福三卡构图：选择与接受分开，布局继续保持</figcaption></figure>
+</div>
+<p>验收：选择只改候选，不扣San不领取；仅事务成功后播接受并更新HUD；失败保留可操作状态，取消恢复上层。</p>
+<details><summary>完整提示词</summary><button onclick="copyPrompt(this)">复制提示词</button> · <a href="prompts/I-night-focus.txt">打开txt</a><pre>沿用《雾港低语》现有暗调高精度像素风、清楚的硬边像素块和斜俯视游戏视角。靛蓝、青灰、骨白与旧黄铜为主，危险只少量用崩坏品红；没有Bloom、镜头光斑或周期性闪光。
+以当前缄夜立绘为身份参考，待按I-night提示词制作并认可缄夜徽记后，再以该徽记为形状参考，保留空白面纱＋垂幕轮廓。展示一次focus状态：在原位置给外边框一次克制的线条加重/内缩反馈，核心保持稳定；高亮只发生在当前选中项，移走恢复。
+建议目标时长0.10–0.16秒。保持现有左立绘、中三卡、右详情和底部独立接受按钮构图；只表现当前动画，不改写文字/卡牌信息。背景/文字不要烘焙入透明效果，底图另供预览；不用镜头震动、周期发光或全屏闪白。
+</pre></details></article>
+<article><h3>30 · I-night-accept · 缄夜徽记接受确认</h3>
+<p class="meta">0.40–0.60秒；分层遮罩/短序列＋Unity时序</p><p>当前：现有基础按钮变色/静态选中条，不等于专属徽记过渡动画</p>
+<p class="note">前置：先按I-night提示词完成并认可静态徽记；本包仅有提示词和已有立绘，没有生成徽记图。</p>
+<div class="refs">
+<figure><a href="references/night-portrait.png"><img loading="lazy" src="references/night-portrait.png" alt="用户认可缄夜v2：空白面纱、明确女性体态、深蓝垂幕；禁止退回老年男性轮廓"></a><figcaption>用户认可缄夜v2：空白面纱、明确女性体态、深蓝垂幕；禁止退回老年男性轮廓</figcaption></figure>
+<figure><a href="references/blessing-current.png"><img loading="lazy" src="references/blessing-current.png" alt="现行赐福三卡构图：选择与接受分开，布局继续保持"></a><figcaption>现行赐福三卡构图：选择与接受分开，布局继续保持</figcaption></figure>
+</div>
+<p>验收：选择只改候选，不扣San不领取；仅事务成功后播接受并更新HUD；失败保留可操作状态，取消恢复上层。</p>
+<details><summary>完整提示词</summary><button onclick="copyPrompt(this)">复制提示词</button> · <a href="prompts/I-night-accept.txt">打开txt</a><pre>沿用《雾港低语》现有暗调高精度像素风、清楚的硬边像素块和斜俯视游戏视角。靛蓝、青灰、骨白与旧黄铜为主，危险只少量用崩坏品红；没有Bloom、镜头光斑或周期性闪光。
+以当前缄夜立绘为身份参考，待按I-night提示词制作并认可缄夜徽记后，再以该徽记为形状参考，保留空白面纱＋垂幕轮廓。展示一次accept状态：确认成功后标志向内收束一次，契约边框闭合，徽记沿短路径汇入HUD已持有槽，槽位落定；不重复爆闪、不把选择当接受。
+建议目标时长0.40–0.60秒。保持现有左立绘、中三卡、右详情和底部独立接受按钮构图；只表现当前动画，不改写文字/卡牌信息。背景/文字不要烘焙入透明效果，底图另供预览；不用镜头震动、周期发光或全屏闪白。
+</pre></details></article>
+<article><h3>31 · I-maw-reveal · 噬渊徽记显现</h3>
+<p class="meta">0.45–0.70秒；分层遮罩/短序列＋Unity时序</p><p>当前：现有基础按钮变色/静态选中条，不等于专属徽记过渡动画</p>
+<p class="note">前置：先按I-maw提示词完成并认可静态徽记；本包仅有提示词和已有立绘，没有生成徽记图。</p>
+<div class="refs">
+<figure><a href="references/maw-portrait.png"><img loading="lazy" src="references/maw-portrait.png" alt="当前采用噬渊立绘：暗腔遮面、非对称利齿、潮纹、覆鳞手臂"></a><figcaption>当前采用噬渊立绘：暗腔遮面、非对称利齿、潮纹、覆鳞手臂</figcaption></figure>
+<figure><a href="references/blessing-current.png"><img loading="lazy" src="references/blessing-current.png" alt="现行赐福三卡构图：选择与接受分开，布局继续保持"></a><figcaption>现行赐福三卡构图：选择与接受分开，布局继续保持</figcaption></figure>
+</div>
+<p>验收：选择只改候选，不扣San不领取；仅事务成功后播接受并更新HUD；失败保留可操作状态，取消恢复上层。</p>
+<details><summary>完整提示词</summary><button onclick="copyPrompt(this)">复制提示词</button> · <a href="prompts/I-maw-reveal.txt">打开txt</a><pre>沿用《雾港低语》现有暗调高精度像素风、清楚的硬边像素块和斜俯视游戏视角。靛蓝、青灰、骨白与旧黄铜为主，危险只少量用崩坏品红；没有Bloom、镜头光斑或周期性闪光。
+以当前噬渊立绘为身份参考，待按I-maw提示词制作并认可噬渊徽记后，再以该徽记为形状参考，保留暗腔＋不对称齿弧＋潮纹轮廓。展示一次reveal状态：外轮廓由分段遮罩显现，中心核心随后凝定，最后挂饰落定。结束保持静态，不持续呼吸。
+建议目标时长0.45–0.70秒。保持现有左立绘、中三卡、右详情和底部独立接受按钮构图；只表现当前动画，不改写文字/卡牌信息。背景/文字不要烘焙入透明效果，底图另供预览；不用镜头震动、周期发光或全屏闪白。
+</pre></details></article>
+<article><h3>32 · I-maw-focus · 噬渊徽记选中</h3>
+<p class="meta">0.10–0.16秒；分层遮罩/短序列＋Unity时序</p><p>当前：现有基础按钮变色/静态选中条，不等于专属徽记过渡动画</p>
+<p class="note">前置：先按I-maw提示词完成并认可静态徽记；本包仅有提示词和已有立绘，没有生成徽记图。</p>
+<div class="refs">
+<figure><a href="references/maw-portrait.png"><img loading="lazy" src="references/maw-portrait.png" alt="当前采用噬渊立绘：暗腔遮面、非对称利齿、潮纹、覆鳞手臂"></a><figcaption>当前采用噬渊立绘：暗腔遮面、非对称利齿、潮纹、覆鳞手臂</figcaption></figure>
+<figure><a href="references/blessing-current.png"><img loading="lazy" src="references/blessing-current.png" alt="现行赐福三卡构图：选择与接受分开，布局继续保持"></a><figcaption>现行赐福三卡构图：选择与接受分开，布局继续保持</figcaption></figure>
+</div>
+<p>验收：选择只改候选，不扣San不领取；仅事务成功后播接受并更新HUD；失败保留可操作状态，取消恢复上层。</p>
+<details><summary>完整提示词</summary><button onclick="copyPrompt(this)">复制提示词</button> · <a href="prompts/I-maw-focus.txt">打开txt</a><pre>沿用《雾港低语》现有暗调高精度像素风、清楚的硬边像素块和斜俯视游戏视角。靛蓝、青灰、骨白与旧黄铜为主，危险只少量用崩坏品红；没有Bloom、镜头光斑或周期性闪光。
+以当前噬渊立绘为身份参考，待按I-maw提示词制作并认可噬渊徽记后，再以该徽记为形状参考，保留暗腔＋不对称齿弧＋潮纹轮廓。展示一次focus状态：在原位置给外边框一次克制的线条加重/内缩反馈，核心保持稳定；高亮只发生在当前选中项，移走恢复。
+建议目标时长0.10–0.16秒。保持现有左立绘、中三卡、右详情和底部独立接受按钮构图；只表现当前动画，不改写文字/卡牌信息。背景/文字不要烘焙入透明效果，底图另供预览；不用镜头震动、周期发光或全屏闪白。
+</pre></details></article>
+<article><h3>33 · I-maw-accept · 噬渊徽记接受确认</h3>
+<p class="meta">0.40–0.60秒；分层遮罩/短序列＋Unity时序</p><p>当前：现有基础按钮变色/静态选中条，不等于专属徽记过渡动画</p>
+<p class="note">前置：先按I-maw提示词完成并认可静态徽记；本包仅有提示词和已有立绘，没有生成徽记图。</p>
+<div class="refs">
+<figure><a href="references/maw-portrait.png"><img loading="lazy" src="references/maw-portrait.png" alt="当前采用噬渊立绘：暗腔遮面、非对称利齿、潮纹、覆鳞手臂"></a><figcaption>当前采用噬渊立绘：暗腔遮面、非对称利齿、潮纹、覆鳞手臂</figcaption></figure>
+<figure><a href="references/blessing-current.png"><img loading="lazy" src="references/blessing-current.png" alt="现行赐福三卡构图：选择与接受分开，布局继续保持"></a><figcaption>现行赐福三卡构图：选择与接受分开，布局继续保持</figcaption></figure>
+</div>
+<p>验收：选择只改候选，不扣San不领取；仅事务成功后播接受并更新HUD；失败保留可操作状态，取消恢复上层。</p>
+<details><summary>完整提示词</summary><button onclick="copyPrompt(this)">复制提示词</button> · <a href="prompts/I-maw-accept.txt">打开txt</a><pre>沿用《雾港低语》现有暗调高精度像素风、清楚的硬边像素块和斜俯视游戏视角。靛蓝、青灰、骨白与旧黄铜为主，危险只少量用崩坏品红；没有Bloom、镜头光斑或周期性闪光。
+以当前噬渊立绘为身份参考，待按I-maw提示词制作并认可噬渊徽记后，再以该徽记为形状参考，保留暗腔＋不对称齿弧＋潮纹轮廓。展示一次accept状态：确认成功后标志向内收束一次，契约边框闭合，徽记沿短路径汇入HUD已持有槽，槽位落定；不重复爆闪、不把选择当接受。
+建议目标时长0.40–0.60秒。保持现有左立绘、中三卡、右详情和底部独立接受按钮构图；只表现当前动画，不改写文字/卡牌信息。背景/文字不要烘焙入透明效果，底图另供预览；不用镜头震动、周期发光或全屏闪白。
+</pre></details></article>
+<article><h3>34 · C07-sun · 燧日首次显现</h3>
+<p class="meta">3–4秒；16:9镜头小样＋分层/角色序列交付</p><p>当前：已有立绘会面和文字，缺徽记至立绘的完整显现演出</p>
+<p class="note">前置：先根据对应I系列提示词制作并认可神明徽记，再做显现镜头；现有立绘沿用，本包不生成徽记。</p>
+<div class="refs">
+<figure><a href="references/sun-portrait.png"><img loading="lazy" src="references/sun-portrait.png" alt="当前采用燧日立绘：日轮、灯杖、炽白遮面、金色垂饰"></a><figcaption>当前采用燧日立绘：日轮、灯杖、炽白遮面、金色垂饰</figcaption></figure>
+<figure><a href="references/blessing-current.png"><img loading="lazy" src="references/blessing-current.png" alt="现行赐福三卡构图：选择与接受分开，布局继续保持"></a><figcaption>现行赐福三卡构图：选择与接受分开，布局继续保持</figcaption></figure>
+</div>
+<p>验收：可跳过、可重入、首次与重复播放有区别；退出/死亡/载入中断后恢复正确控制、相机、音量与碰撞；不重复结算或提前暴露神名。</p>
+<details><summary>完整提示词</summary><button onclick="copyPrompt(this)">复制提示词</button> · <a href="prompts/C07-sun.txt">打开txt</a><pre>沿用《雾港低语》现有暗调高精度像素风、清楚的硬边像素块和斜俯视游戏视角。靛蓝、青灰、骨白与旧黄铜为主，危险只少量用崩坏品红；没有Bloom、镜头光斑或周期性闪光。保持参考场景建筑、家具、门位、角色身份和比例；不增加剧情人物或改写情节。镜头仅做克制的短移动，不做旋转、景深模糊、写实电影质感或快速闪切。字幕、台词、按键和游戏UI由Unity叠加，不烘焙在视频里，不生成音效或配音。每条是独立镜头小样，最终游戏内演出由分层场景、角色序列和Unity时序组成。
+主角是参考中的同一位缄默者：破宽檐帽、青灰高领围巾、破损长衣、分段黄铜机械左臂、黄铜靴尖，持黄铜机械潮钩杖。头身比例、衣物破口和手臂连接自然且连续；机械左臂属于角色解剖学左侧，换朝向不能换成另一只手。按参考保持同一只持杖手，不换手。黑钢杖杆、铜绿握带和黄铜铰轴长度恒定，仅钩爪铰链可开合。
+以已设计的燧日徽记为起点，日轮轮辐分段显现，中央炽白遮面轮廓凝定，立绘由金色布幕般的硬边遮罩展开。保留现有日轮、灯杖、衣袍与无五官遮面，庄严、神性、克制。结束停在当前会面构图。
+拍摄范围只包含本镜头，禁止自动剪辑到其他剧情。
+</pre></details></article>
+<article><h3>35 · C07-night · 缄夜首次显现</h3>
+<p class="meta">3–4秒；16:9镜头小样＋分层/角色序列交付</p><p>当前：已有认可女性立绘与文字，缺垂幕式显现演出</p>
+<p class="note">前置：先根据对应I系列提示词制作并认可神明徽记，再做显现镜头；现有立绘沿用，本包不生成徽记。</p>
+<div class="refs">
+<figure><a href="references/night-portrait.png"><img loading="lazy" src="references/night-portrait.png" alt="用户认可缄夜v2：空白面纱、明确女性体态、深蓝垂幕；禁止退回老年男性轮廓"></a><figcaption>用户认可缄夜v2：空白面纱、明确女性体态、深蓝垂幕；禁止退回老年男性轮廓</figcaption></figure>
+<figure><a href="references/blessing-current.png"><img loading="lazy" src="references/blessing-current.png" alt="现行赐福三卡构图：选择与接受分开，布局继续保持"></a><figcaption>现行赐福三卡构图：选择与接受分开，布局继续保持</figcaption></figure>
+</div>
+<p>验收：可跳过、可重入、首次与重复播放有区别；退出/死亡/载入中断后恢复正确控制、相机、音量与碰撞；不重复结算或提前暴露神名。</p>
+<details><summary>完整提示词</summary><button onclick="copyPrompt(this)">复制提示词</button> · <a href="prompts/C07-night.txt">打开txt</a><pre>沿用《雾港低语》现有暗调高精度像素风、清楚的硬边像素块和斜俯视游戏视角。靛蓝、青灰、骨白与旧黄铜为主，危险只少量用崩坏品红；没有Bloom、镜头光斑或周期性闪光。保持参考场景建筑、家具、门位、角色身份和比例；不增加剧情人物或改写情节。镜头仅做克制的短移动，不做旋转、景深模糊、写实电影质感或快速闪切。字幕、台词、按键和游戏UI由Unity叠加，不烘焙在视频里，不生成音效或配音。每条是独立镜头小样，最终游戏内演出由分层场景、角色序列和Unity时序组成。
+主角是参考中的同一位缄默者：破宽檐帽、青灰高领围巾、破损长衣、分段黄铜机械左臂、黄铜靴尖，持黄铜机械潮钩杖。头身比例、衣物破口和手臂连接自然且连续；机械左臂属于角色解剖学左侧，换朝向不能换成另一只手。按参考保持同一只持杖手，不换手。黑钢杖杆、铜绿握带和黄铜铰轴长度恒定，仅钩爪铰链可开合。
+先出现缄夜徽记的覆面帘形，冷色垂幕缓慢分开，露出认可v2立绘的修长女性肩颈、腰身与长裙，面纱始终完全空白、不显眼鼻口。只做一次有限展幕，安静、神秘、压迫而非惊吓。结束稳定，不循环呼吸。
+拍摄范围只包含本镜头，禁止自动剪辑到其他剧情。
+</pre></details></article>
+<article><h3>36 · C07-maw · 噬渊首次显现</h3>
+<p class="meta">3–4秒；16:9镜头小样＋分层/角色序列交付</p><p>当前：已有立绘会面和声音，缺暗腔/潮纹式显现演出</p>
+<p class="note">前置：先根据对应I系列提示词制作并认可神明徽记，再做显现镜头；现有立绘沿用，本包不生成徽记。</p>
+<div class="refs">
+<figure><a href="references/maw-portrait.png"><img loading="lazy" src="references/maw-portrait.png" alt="当前采用噬渊立绘：暗腔遮面、非对称利齿、潮纹、覆鳞手臂"></a><figcaption>当前采用噬渊立绘：暗腔遮面、非对称利齿、潮纹、覆鳞手臂</figcaption></figure>
+<figure><a href="references/blessing-current.png"><img loading="lazy" src="references/blessing-current.png" alt="现行赐福三卡构图：选择与接受分开，布局继续保持"></a><figcaption>现行赐福三卡构图：选择与接受分开，布局继续保持</figcaption></figure>
+</div>
+<p>验收：可跳过、可重入、首次与重复播放有区别；退出/死亡/载入中断后恢复正确控制、相机、音量与碰撞；不重复结算或提前暴露神名。</p>
+<details><summary>完整提示词</summary><button onclick="copyPrompt(this)">复制提示词</button> · <a href="prompts/C07-maw.txt">打开txt</a><pre>沿用《雾港低语》现有暗调高精度像素风、清楚的硬边像素块和斜俯视游戏视角。靛蓝、青灰、骨白与旧黄铜为主，危险只少量用崩坏品红；没有Bloom、镜头光斑或周期性闪光。保持参考场景建筑、家具、门位、角色身份和比例；不增加剧情人物或改写情节。镜头仅做克制的短移动，不做旋转、景深模糊、写实电影质感或快速闪切。字幕、台词、按键和游戏UI由Unity叠加，不烘焙在视频里，不生成音效或配音。每条是独立镜头小样，最终游戏内演出由分层场景、角色序列和Unity时序组成。
+主角是参考中的同一位缄默者：破宽檐帽、青灰高领围巾、破损长衣、分段黄铜机械左臂、黄铜靴尖，持黄铜机械潮钩杖。头身比例、衣物破口和手臂连接自然且连续；机械左臂属于角色解剖学左侧，换朝向不能换成另一只手。按参考保持同一只持杖手，不换手。黑钢杖杆、铜绿握带和黄铜铰轴长度恒定，仅钩爪铰链可开合。
+从噬渊徽记的非对称齿弧开始，一层暗潮形遮罩向外退去，出现现有覆鳞、暗腔遮面、利齿与下摆潮纹立绘；空腔保持纯暗，不补眼珠或人脸。压迫感来自体量与停顿，不用放大弹跳或连续闪光。
+拍摄范围只包含本镜头，禁止自动剪辑到其他剧情。
+</pre></details></article>
+</section><section id="prerequisites"><h2>静态前置：不计视频数量，已有认可稿时共用</h2>
+<article><h3>01 · H01-e · 右向定帧</h3>
+<p class="meta">keyframe_e.png；256×160</p><p>当前：现有正面/背面/右侧可作身份参考，缺独立八向映射；不能沿用水平镜像冒充机械左臂正确的左向动作</p>
+<div class="refs">
+<figure><a href="references/hero-s-upload.png"><img loading="lazy" src="references/hero-s-upload.png" alt="hero-s-upload.png"></a><figcaption>hero-s-upload.png</figcaption></figure>
+<figure><a href="references/weapon-folded.png"><img loading="lazy" src="references/weapon-folded.png" alt="现用潮钩杖折叠结构，仅作武器辅助参考"></a><figcaption>现用潮钩杖折叠结构，仅作武器辅助参考</figcaption></figure>
+</div>
+<p>验收：八向一圈轮廓连贯；45°斜向不是正/背/侧图替代；脚底、身高、握持和机械左臂一致。</p>
+<details><summary>完整提示词</summary><button onclick="copyPrompt(this)">复制提示词</button> · <a href="prompts/H01-e.txt">打开txt</a><pre>沿用《雾港低语》现有暗调高精度像素风、清楚的硬边像素块和斜俯视游戏视角。靛蓝、青灰、骨白与旧黄铜为主，危险只少量用崩坏品红；没有Bloom、镜头光斑或周期性闪光。
+主角是参考中的同一位缄默者：破宽檐帽、青灰高领围巾、破损长衣、分段黄铜机械左臂、黄铜靴尖，持黄铜机械潮钩杖。头身比例、衣物破口和手臂连接自然且连续；机械左臂属于角色解剖学左侧，换朝向不能换成另一只手。按参考保持同一只持杖手，不换手。黑钢杖杆、铜绿握带和黄铜铰轴长度恒定，仅钩爪铰链可开合。
+制作同一角色的一张独立待机定帧。目标朝向：屏幕右，角色完整右侧面。保持游戏斜俯视摄影高度，不能通过旋转相机形成朝向。不要把右向图直接水平翻转制造左向；真实换身体朝向，机械左臂与持杖手归属保持。钩爪折叠，待机静止，不添加呼吸动画。输出单人全身、纯灰底工作参考，不拼图、不写方向文字。
+整理交付目标：256×160 RGBA单帧、二值透明、PPU48、左上坐标脚底锚点(128,132)、Unity Pivot(0.5,0.175)，Point、无压缩、无Mip。纯灰源视频需要另行去背；没有真正alpha不能冒充透明成品。
+</pre></details></article>
+<article><h3>02 · H01-ne · 右上向定帧</h3>
+<p class="meta">keyframe_ne.png；256×160</p><p>当前：现有正面/背面/右侧可作身份参考，缺独立八向映射；不能沿用水平镜像冒充机械左臂正确的左向动作</p>
+<div class="refs">
+<figure><a href="references/hero-b-upload.png"><img loading="lazy" src="references/hero-b-upload.png" alt="hero-b-upload.png"></a><figcaption>hero-b-upload.png</figcaption></figure>
+<figure><a href="references/weapon-folded.png"><img loading="lazy" src="references/weapon-folded.png" alt="现用潮钩杖折叠结构，仅作武器辅助参考"></a><figcaption>现用潮钩杖折叠结构，仅作武器辅助参考</figcaption></figure>
+</div>
+<p>验收：八向一圈轮廓连贯；45°斜向不是正/背/侧图替代；脚底、身高、握持和机械左臂一致。</p>
+<details><summary>完整提示词</summary><button onclick="copyPrompt(this)">复制提示词</button> · <a href="prompts/H01-ne.txt">打开txt</a><pre>沿用《雾港低语》现有暗调高精度像素风、清楚的硬边像素块和斜俯视游戏视角。靛蓝、青灰、骨白与旧黄铜为主，危险只少量用崩坏品红；没有Bloom、镜头光斑或周期性闪光。
+主角是参考中的同一位缄默者：破宽檐帽、青灰高领围巾、破损长衣、分段黄铜机械左臂、黄铜靴尖，持黄铜机械潮钩杖。头身比例、衣物破口和手臂连接自然且连续；机械左臂属于角色解剖学左侧，换朝向不能换成另一只手。按参考保持同一只持杖手，不换手。黑钢杖杆、铜绿握带和黄铜铰轴长度恒定，仅钩爪铰链可开合。
+制作同一角色的一张独立待机定帧。目标朝向：屏幕右上，背面与右侧之间的45度背三分之四姿态。保持游戏斜俯视摄影高度，不能通过旋转相机形成朝向。不要把右向图直接水平翻转制造左向；真实换身体朝向，机械左臂与持杖手归属保持。钩爪折叠，待机静止，不添加呼吸动画。输出单人全身、纯灰底工作参考，不拼图、不写方向文字。
+整理交付目标：256×160 RGBA单帧、二值透明、PPU48、左上坐标脚底锚点(128,132)、Unity Pivot(0.5,0.175)，Point、无压缩、无Mip。纯灰源视频需要另行去背；没有真正alpha不能冒充透明成品。
+</pre></details></article>
+<article><h3>03 · H01-n · 上向定帧</h3>
+<p class="meta">keyframe_n.png；256×160</p><p>当前：现有正面/背面/右侧可作身份参考，缺独立八向映射；不能沿用水平镜像冒充机械左臂正确的左向动作</p>
+<div class="refs">
+<figure><a href="references/hero-b-upload.png"><img loading="lazy" src="references/hero-b-upload.png" alt="hero-b-upload.png"></a><figcaption>hero-b-upload.png</figcaption></figure>
+<figure><a href="references/weapon-folded.png"><img loading="lazy" src="references/weapon-folded.png" alt="现用潮钩杖折叠结构，仅作武器辅助参考"></a><figcaption>现用潮钩杖折叠结构，仅作武器辅助参考</figcaption></figure>
+</div>
+<p>验收：八向一圈轮廓连贯；45°斜向不是正/背/侧图替代；脚底、身高、握持和机械左臂一致。</p>
+<details><summary>完整提示词</summary><button onclick="copyPrompt(this)">复制提示词</button> · <a href="prompts/H01-n.txt">打开txt</a><pre>沿用《雾港低语》现有暗调高精度像素风、清楚的硬边像素块和斜俯视游戏视角。靛蓝、青灰、骨白与旧黄铜为主，危险只少量用崩坏品红；没有Bloom、镜头光斑或周期性闪光。
+主角是参考中的同一位缄默者：破宽檐帽、青灰高领围巾、破损长衣、分段黄铜机械左臂、黄铜靴尖，持黄铜机械潮钩杖。头身比例、衣物破口和手臂连接自然且连续；机械左臂属于角色解剖学左侧，换朝向不能换成另一只手。按参考保持同一只持杖手，不换手。黑钢杖杆、铜绿握带和黄铜铰轴长度恒定，仅钩爪铰链可开合。
+制作同一角色的一张独立待机定帧。目标朝向：屏幕上，完整背面。保持游戏斜俯视摄影高度，不能通过旋转相机形成朝向。不要把右向图直接水平翻转制造左向；真实换身体朝向，机械左臂与持杖手归属保持。钩爪折叠，待机静止，不添加呼吸动画。输出单人全身、纯灰底工作参考，不拼图、不写方向文字。
+整理交付目标：256×160 RGBA单帧、二值透明、PPU48、左上坐标脚底锚点(128,132)、Unity Pivot(0.5,0.175)，Point、无压缩、无Mip。纯灰源视频需要另行去背；没有真正alpha不能冒充透明成品。
+</pre></details></article>
+<article><h3>04 · H01-nw · 左上向定帧</h3>
+<p class="meta">keyframe_nw.png；256×160</p><p>当前：现有正面/背面/右侧可作身份参考，缺独立八向映射；不能沿用水平镜像冒充机械左臂正确的左向动作</p>
+<div class="refs">
+<figure><a href="references/hero-b-upload.png"><img loading="lazy" src="references/hero-b-upload.png" alt="hero-b-upload.png"></a><figcaption>hero-b-upload.png</figcaption></figure>
+<figure><a href="references/weapon-folded.png"><img loading="lazy" src="references/weapon-folded.png" alt="现用潮钩杖折叠结构，仅作武器辅助参考"></a><figcaption>现用潮钩杖折叠结构，仅作武器辅助参考</figcaption></figure>
+</div>
+<p>验收：八向一圈轮廓连贯；45°斜向不是正/背/侧图替代；脚底、身高、握持和机械左臂一致。</p>
+<details><summary>完整提示词</summary><button onclick="copyPrompt(this)">复制提示词</button> · <a href="prompts/H01-nw.txt">打开txt</a><pre>沿用《雾港低语》现有暗调高精度像素风、清楚的硬边像素块和斜俯视游戏视角。靛蓝、青灰、骨白与旧黄铜为主，危险只少量用崩坏品红；没有Bloom、镜头光斑或周期性闪光。
+主角是参考中的同一位缄默者：破宽檐帽、青灰高领围巾、破损长衣、分段黄铜机械左臂、黄铜靴尖，持黄铜机械潮钩杖。头身比例、衣物破口和手臂连接自然且连续；机械左臂属于角色解剖学左侧，换朝向不能换成另一只手。按参考保持同一只持杖手，不换手。黑钢杖杆、铜绿握带和黄铜铰轴长度恒定，仅钩爪铰链可开合。
+制作同一角色的一张独立待机定帧。目标朝向：屏幕左上，背面与左侧之间的45度背三分之四姿态。保持游戏斜俯视摄影高度，不能通过旋转相机形成朝向。不要把右向图直接水平翻转制造左向；真实换身体朝向，机械左臂与持杖手归属保持。钩爪折叠，待机静止，不添加呼吸动画。输出单人全身、纯灰底工作参考，不拼图、不写方向文字。
+整理交付目标：256×160 RGBA单帧、二值透明、PPU48、左上坐标脚底锚点(128,132)、Unity Pivot(0.5,0.175)，Point、无压缩、无Mip。纯灰源视频需要另行去背；没有真正alpha不能冒充透明成品。
+</pre></details></article>
+<article><h3>05 · H01-w · 左向定帧</h3>
+<p class="meta">keyframe_w.png；256×160</p><p>当前：现有正面/背面/右侧可作身份参考，缺独立八向映射；不能沿用水平镜像冒充机械左臂正确的左向动作</p>
+<div class="refs">
+<figure><a href="references/hero-s-upload.png"><img loading="lazy" src="references/hero-s-upload.png" alt="hero-s-upload.png"></a><figcaption>hero-s-upload.png</figcaption></figure>
+<figure><a href="references/weapon-folded.png"><img loading="lazy" src="references/weapon-folded.png" alt="现用潮钩杖折叠结构，仅作武器辅助参考"></a><figcaption>现用潮钩杖折叠结构，仅作武器辅助参考</figcaption></figure>
+</div>
+<p>验收：八向一圈轮廓连贯；45°斜向不是正/背/侧图替代；脚底、身高、握持和机械左臂一致。</p>
+<details><summary>完整提示词</summary><button onclick="copyPrompt(this)">复制提示词</button> · <a href="prompts/H01-w.txt">打开txt</a><pre>沿用《雾港低语》现有暗调高精度像素风、清楚的硬边像素块和斜俯视游戏视角。靛蓝、青灰、骨白与旧黄铜为主，危险只少量用崩坏品红；没有Bloom、镜头光斑或周期性闪光。
+主角是参考中的同一位缄默者：破宽檐帽、青灰高领围巾、破损长衣、分段黄铜机械左臂、黄铜靴尖，持黄铜机械潮钩杖。头身比例、衣物破口和手臂连接自然且连续；机械左臂属于角色解剖学左侧，换朝向不能换成另一只手。按参考保持同一只持杖手，不换手。黑钢杖杆、铜绿握带和黄铜铰轴长度恒定，仅钩爪铰链可开合。
+制作同一角色的一张独立待机定帧。目标朝向：屏幕左，角色完整左侧面。保持游戏斜俯视摄影高度，不能通过旋转相机形成朝向。不要把右向图直接水平翻转制造左向；真实换身体朝向，机械左臂与持杖手归属保持。钩爪折叠，待机静止，不添加呼吸动画。输出单人全身、纯灰底工作参考，不拼图、不写方向文字。
+整理交付目标：256×160 RGBA单帧、二值透明、PPU48、左上坐标脚底锚点(128,132)、Unity Pivot(0.5,0.175)，Point、无压缩、无Mip。纯灰源视频需要另行去背；没有真正alpha不能冒充透明成品。
+</pre></details></article>
+<article><h3>06 · H01-sw · 左下向定帧</h3>
+<p class="meta">keyframe_sw.png；256×160</p><p>当前：现有正面/背面/右侧可作身份参考，缺独立八向映射；不能沿用水平镜像冒充机械左臂正确的左向动作</p>
+<div class="refs">
+<figure><a href="references/hero-f-upload.png"><img loading="lazy" src="references/hero-f-upload.png" alt="hero-f-upload.png"></a><figcaption>hero-f-upload.png</figcaption></figure>
+<figure><a href="references/weapon-folded.png"><img loading="lazy" src="references/weapon-folded.png" alt="现用潮钩杖折叠结构，仅作武器辅助参考"></a><figcaption>现用潮钩杖折叠结构，仅作武器辅助参考</figcaption></figure>
+</div>
+<p>验收：八向一圈轮廓连贯；45°斜向不是正/背/侧图替代；脚底、身高、握持和机械左臂一致。</p>
+<details><summary>完整提示词</summary><button onclick="copyPrompt(this)">复制提示词</button> · <a href="prompts/H01-sw.txt">打开txt</a><pre>沿用《雾港低语》现有暗调高精度像素风、清楚的硬边像素块和斜俯视游戏视角。靛蓝、青灰、骨白与旧黄铜为主，危险只少量用崩坏品红；没有Bloom、镜头光斑或周期性闪光。
+主角是参考中的同一位缄默者：破宽檐帽、青灰高领围巾、破损长衣、分段黄铜机械左臂、黄铜靴尖，持黄铜机械潮钩杖。头身比例、衣物破口和手臂连接自然且连续；机械左臂属于角色解剖学左侧，换朝向不能换成另一只手。按参考保持同一只持杖手，不换手。黑钢杖杆、铜绿握带和黄铜铰轴长度恒定，仅钩爪铰链可开合。
+制作同一角色的一张独立待机定帧。目标朝向：屏幕左下，正面与左侧之间的45度前三分之四姿态。保持游戏斜俯视摄影高度，不能通过旋转相机形成朝向。不要把右向图直接水平翻转制造左向；真实换身体朝向，机械左臂与持杖手归属保持。钩爪折叠，待机静止，不添加呼吸动画。输出单人全身、纯灰底工作参考，不拼图、不写方向文字。
+整理交付目标：256×160 RGBA单帧、二值透明、PPU48、左上坐标脚底锚点(128,132)、Unity Pivot(0.5,0.175)，Point、无压缩、无Mip。纯灰源视频需要另行去背；没有真正alpha不能冒充透明成品。
+</pre></details></article>
+<article><h3>07 · H01-s · 下向定帧</h3>
+<p class="meta">keyframe_s.png；256×160</p><p>当前：现有正面/背面/右侧可作身份参考，缺独立八向映射；不能沿用水平镜像冒充机械左臂正确的左向动作</p>
+<div class="refs">
+<figure><a href="references/hero-f-upload.png"><img loading="lazy" src="references/hero-f-upload.png" alt="hero-f-upload.png"></a><figcaption>hero-f-upload.png</figcaption></figure>
+<figure><a href="references/weapon-folded.png"><img loading="lazy" src="references/weapon-folded.png" alt="现用潮钩杖折叠结构，仅作武器辅助参考"></a><figcaption>现用潮钩杖折叠结构，仅作武器辅助参考</figcaption></figure>
+</div>
+<p>验收：八向一圈轮廓连贯；45°斜向不是正/背/侧图替代；脚底、身高、握持和机械左臂一致。</p>
+<details><summary>完整提示词</summary><button onclick="copyPrompt(this)">复制提示词</button> · <a href="prompts/H01-s.txt">打开txt</a><pre>沿用《雾港低语》现有暗调高精度像素风、清楚的硬边像素块和斜俯视游戏视角。靛蓝、青灰、骨白与旧黄铜为主，危险只少量用崩坏品红；没有Bloom、镜头光斑或周期性闪光。
+主角是参考中的同一位缄默者：破宽檐帽、青灰高领围巾、破损长衣、分段黄铜机械左臂、黄铜靴尖，持黄铜机械潮钩杖。头身比例、衣物破口和手臂连接自然且连续；机械左臂属于角色解剖学左侧，换朝向不能换成另一只手。按参考保持同一只持杖手，不换手。黑钢杖杆、铜绿握带和黄铜铰轴长度恒定，仅钩爪铰链可开合。
+制作同一角色的一张独立待机定帧。目标朝向：屏幕下，完整正面。保持游戏斜俯视摄影高度，不能通过旋转相机形成朝向。不要把右向图直接水平翻转制造左向；真实换身体朝向，机械左臂与持杖手归属保持。钩爪折叠，待机静止，不添加呼吸动画。输出单人全身、纯灰底工作参考，不拼图、不写方向文字。
+整理交付目标：256×160 RGBA单帧、二值透明、PPU48、左上坐标脚底锚点(128,132)、Unity Pivot(0.5,0.175)，Point、无压缩、无Mip。纯灰源视频需要另行去背；没有真正alpha不能冒充透明成品。
+</pre></details></article>
+<article><h3>08 · H01-se · 右下向定帧</h3>
+<p class="meta">keyframe_se.png；256×160</p><p>当前：现有正面/背面/右侧可作身份参考，缺独立八向映射；不能沿用水平镜像冒充机械左臂正确的左向动作</p>
+<div class="refs">
+<figure><a href="references/hero-f-upload.png"><img loading="lazy" src="references/hero-f-upload.png" alt="hero-f-upload.png"></a><figcaption>hero-f-upload.png</figcaption></figure>
+<figure><a href="references/weapon-folded.png"><img loading="lazy" src="references/weapon-folded.png" alt="现用潮钩杖折叠结构，仅作武器辅助参考"></a><figcaption>现用潮钩杖折叠结构，仅作武器辅助参考</figcaption></figure>
+</div>
+<p>验收：八向一圈轮廓连贯；45°斜向不是正/背/侧图替代；脚底、身高、握持和机械左臂一致。</p>
+<details><summary>完整提示词</summary><button onclick="copyPrompt(this)">复制提示词</button> · <a href="prompts/H01-se.txt">打开txt</a><pre>沿用《雾港低语》现有暗调高精度像素风、清楚的硬边像素块和斜俯视游戏视角。靛蓝、青灰、骨白与旧黄铜为主，危险只少量用崩坏品红；没有Bloom、镜头光斑或周期性闪光。
+主角是参考中的同一位缄默者：破宽檐帽、青灰高领围巾、破损长衣、分段黄铜机械左臂、黄铜靴尖，持黄铜机械潮钩杖。头身比例、衣物破口和手臂连接自然且连续；机械左臂属于角色解剖学左侧，换朝向不能换成另一只手。按参考保持同一只持杖手，不换手。黑钢杖杆、铜绿握带和黄铜铰轴长度恒定，仅钩爪铰链可开合。
+制作同一角色的一张独立待机定帧。目标朝向：屏幕右下，正面与右侧之间的45度前三分之四姿态。保持游戏斜俯视摄影高度，不能通过旋转相机形成朝向。不要把右向图直接水平翻转制造左向；真实换身体朝向，机械左臂与持杖手归属保持。钩爪折叠，待机静止，不添加呼吸动画。输出单人全身、纯灰底工作参考，不拼图、不写方向文字。
+整理交付目标：256×160 RGBA单帧、二值透明、PPU48、左上坐标脚底锚点(128,132)、Unity Pivot(0.5,0.175)，Point、无压缩、无Mip。纯灰源视频需要另行去背；没有真正alpha不能冒充透明成品。
+</pre></details></article>
+<article><h3>09 · I-sun · 燧日徽记设计</h3>
+<p class="meta">后续制作目标：分层SVG/透明PNG；静态/显现/选中/确认状态，本包仅交付提示词</p><p>当前：立绘已有；目前卡面神徽主要用文字符号，本包仅提供设计提示词与立绘参考，不生成徽记</p>
+<div class="refs">
+<figure><a href="references/sun-portrait.png"><img loading="lazy" src="references/sun-portrait.png" alt="当前采用燧日立绘：日轮、灯杖、炽白遮面、金色垂饰"></a><figcaption>当前采用燧日立绘：日轮、灯杖、炽白遮面、金色垂饰</figcaption></figure>
+</div>
+<p>验收：单色剪影可区分三神；小尺寸不糊成一团；标志和立绘母题对应；不同状态不改变身份轮廓。</p>
+<details><summary>完整提示词</summary><button onclick="copyPrompt(this)">复制提示词</button> · <a href="prompts/I-sun.txt">打开txt</a><pre>为《雾港低语》的燧日设计独立可读的神明徽记，严格参考上传的当前采用立绘。从现有立绘的背后日轮提取八枚轮辐，中心采用炽白遮面形，向下延伸短灯杖和灯笼坠。圆形、纵轴、金色层级保持庄严；不使用普通太阳笑脸或火球。
+三神共用128×128正方形安全框、约8像素边距和相近线条重量；只用主体色#E6B85E、骨白、少量黄铜与透明负形，轮廓适合24/48/96像素UI。高对比、平面硬边，不做立绘缩略图，不加文字、字母、泛光、脉动或背景。输出静态徽记与可拆的外轮廓/核心/挂饰三层，供显现、选中与确认动画使用。
+</pre></details></article>
+<article><h3>10 · I-night · 缄夜徽记设计</h3>
+<p class="meta">后续制作目标：分层SVG/透明PNG；静态/显现/选中/确认状态，本包仅交付提示词</p><p>当前：立绘已有；目前卡面神徽主要用文字符号，本包仅提供设计提示词与立绘参考，不生成徽记</p>
+<div class="refs">
+<figure><a href="references/night-portrait.png"><img loading="lazy" src="references/night-portrait.png" alt="用户认可缄夜v2：空白面纱、明确女性体态、深蓝垂幕；禁止退回老年男性轮廓"></a><figcaption>用户认可缄夜v2：空白面纱、明确女性体态、深蓝垂幕；禁止退回老年男性轮廓</figcaption></figure>
+</div>
+<p>验收：单色剪影可区分三神；小尺寸不糊成一团；标志和立绘母题对应；不同状态不改变身份轮廓。</p>
+<details><summary>完整提示词</summary><button onclick="copyPrompt(this)">复制提示词</button> · <a href="prompts/I-night.txt">打开txt</a><pre>为《雾港低语》的缄夜设计独立可读的神明徽记，严格参考上传的当前采用立绘。从认可v2立绘提取尖拱兜帽、完全空白面纱和两侧下垂帘带；用长而窄的轮廓区别于燧日圆轮，少量黄铜扣呼应衣饰。不画眼睛、鼻、嘴，不泛化成普通月牙；立绘女性身份保持。
+三神共用128×128正方形安全框、约8像素边距和相近线条重量；只用主体色#9EB9CB、骨白、少量黄铜与透明负形，轮廓适合24/48/96像素UI。高对比、平面硬边，不做立绘缩略图，不加文字、字母、泛光、脉动或背景。输出静态徽记与可拆的外轮廓/核心/挂饰三层，供显现、选中与确认动画使用。
+</pre></details></article>
+<article><h3>11 · I-maw · 噬渊徽记设计</h3>
+<p class="meta">后续制作目标：分层SVG/透明PNG；静态/显现/选中/确认状态，本包仅交付提示词</p><p>当前：立绘已有；目前卡面神徽主要用文字符号，本包仅提供设计提示词与立绘参考，不生成徽记</p>
+<div class="refs">
+<figure><a href="references/maw-portrait.png"><img loading="lazy" src="references/maw-portrait.png" alt="当前采用噬渊立绘：暗腔遮面、非对称利齿、潮纹、覆鳞手臂"></a><figcaption>当前采用噬渊立绘：暗腔遮面、非对称利齿、潮纹、覆鳞手臂</figcaption></figure>
+</div>
+<p>验收：单色剪影可区分三神；小尺寸不糊成一团；标志和立绘母题对应；不同状态不改变身份轮廓。</p>
+<details><summary>完整提示词</summary><button onclick="copyPrompt(this)">复制提示词</button> · <a href="prompts/I-maw.txt">打开txt</a><pre>为《雾港低语》的噬渊设计独立可读的神明徽记，严格参考上传的当前采用立绘。提取立绘的大暗腔、下缘长短不齐的六枚齿与底部暗潮卷边；左侧留一处黄铜扣。暗腔留空，拒绝补眼；轮廓有意不对称，不画通用骷髅、眼球或圆形怪脸。
+三神共用128×128正方形安全框、约8像素边距和相近线条重量；只用主体色#78AFA1、骨白、少量黄铜与透明负形，轮廓适合24/48/96像素UI。高对比、平面硬边，不做立绘缩略图，不加文字、字母、泛光、脉动或背景。输出静态徽记与可拆的外轮廓/核心/挂饰三层，供显现、选中与确认动画使用。
+</pre></details></article>
+</section><p class="meta">参考来源见reference-manifest.json；仅制作准备，动画体验待验收。</p></main><script>function filter(){const q=document.getElementById('q').value.trim().toLowerCase();let n=0;for(const el of document.querySelectorAll('#videos article')){const yes=!q||el.textContent.toLowerCase().includes(q);el.classList.toggle('hidden',!yes);if(yes)n++;}document.getElementById('count').textContent=n+' 条视频任务';}document.getElementById('q').addEventListener('input',filter);filter();async function copyPrompt(b){const text=b.closest('details').querySelector('pre').textContent;let ok=false;try{await navigator.clipboard.writeText(text);ok=true;}catch(e){const a=document.createElement('textarea');a.value=text;document.body.append(a);a.select();try{ok=document.execCommand('copy');}finally{a.remove();}}b.textContent=ok?'已复制':'请打开txt复制';setTimeout(()=>b.textContent='复制提示词',1500);}</script></body></html>

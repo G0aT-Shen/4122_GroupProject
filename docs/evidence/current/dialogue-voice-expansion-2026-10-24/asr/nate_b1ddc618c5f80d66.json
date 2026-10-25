@@ -1,0 +1,14 @@
+{
+  "id": "nate_b1ddc618c5f80d66",
+  "expected": "我只闻到湿木头的味道。",
+  "recognized": "我只闻到湿木头的味道",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "995c2c07f498bb3c5246089f1ae19c91ae626d98d060d51166173bef67d2e584",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

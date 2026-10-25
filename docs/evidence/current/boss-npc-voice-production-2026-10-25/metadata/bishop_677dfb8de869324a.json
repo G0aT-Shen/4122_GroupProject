@@ -1,0 +1,58 @@
+{
+  "id": "bishop_677dfb8de869324a",
+  "speaker": "潮蚀主教",
+  "text": "这副肉……还会响。",
+  "resource": "Audio/Dialogue/bishop_677dfb8de869324a",
+  "mode": "speech",
+  "locations": [
+    "lines/boss_multirun_sealedtrueform_03"
+  ],
+  "synthesis_text": "这副肉……还会响。",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "reference_audio": "docs/evidence/current/boss-npc-voice-trial-2026-10-25/qwen-v1/bishop-b-raw.wav",
+  "reference_sha256": "f252b7c7cb232cdf02721c05edb327698dd0731620940b05c8625427c9d1e3dc",
+  "seed": 45454586,
+  "attempt": 0,
+  "batch_ids": [
+    "bishop_677dfb8de869324a"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 118,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 2.66,
+  "raw_duration_seconds": 2.8,
+  "peak_dbfs": -3.776,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.97895,
+  "gain_db": 1.102,
+  "batch_generation_seconds": 5.672,
+  "peak_cuda_mib": 4355.9,
+  "output_sha256": "d94663dd158517dbc3a76730dea69ac37e5dd87bac14737e7880e73bb5d0cf38",
+  "raw_sha256": "88256c09c9682a38c4bc184899c93b7e03d2c1e3cecb89831eb06f4a918cd3a7",
+  "subjective_review": "Reference voice approved; individual line subjective review pending."
+}

@@ -1,0 +1,199 @@
+{
+  "method": "Actual sampler tail folded into beginning, preserving all decay; no fade across musical attacks",
+  "loopStartFrame": 0,
+  "loopEndFrame": 5292000,
+  "sampleRate": 44100,
+  "channels": 2,
+  "mix": {
+    "frames": 5292000,
+    "seconds": 120.0,
+    "peakDbFS": -3.023,
+    "rmsDbFS": -18.312,
+    "clippedFrames": 0,
+    "seamStepMax": 0.0074462890625,
+    "nearSeamDerivativeP999": 0.05285040283203157
+  },
+  "stems": [
+    {
+      "id": "cello-march",
+      "frames": 5292000,
+      "seconds": 120.0,
+      "peakDbFS": -8.367,
+      "rmsDbFS": -25.703,
+      "clippedFrames": 0,
+      "seamStepMax": 0.00103759765625,
+      "nearSeamDerivativeP999": 0.03942266845703157
+    },
+    {
+      "id": "choir-answer",
+      "frames": 5292000,
+      "seconds": 120.0,
+      "peakDbFS": -15.899,
+      "rmsDbFS": -34.077,
+      "clippedFrames": 0,
+      "seamStepMax": 0.00042724609375,
+      "nearSeamDerivativeP999": 0.006927490234375
+    },
+    {
+      "id": "choir-call",
+      "frames": 5292000,
+      "seconds": 120.0,
+      "peakDbFS": -13.241,
+      "rmsDbFS": -30.361,
+      "clippedFrames": 0,
+      "seamStepMax": 0.0,
+      "nearSeamDerivativeP999": 0.006927490234375
+    },
+    {
+      "id": "cymbal",
+      "frames": 5292000,
+      "seconds": 120.0,
+      "peakDbFS": -15.632,
+      "rmsDbFS": -45.058,
+      "clippedFrames": 0,
+      "seamStepMax": 0.0,
+      "nearSeamDerivativeP999": 0.039703369140625
+    },
+    {
+      "id": "march-snare",
+      "frames": 5292000,
+      "seconds": 120.0,
+      "peakDbFS": -15.434,
+      "rmsDbFS": -43.044,
+      "clippedFrames": 0,
+      "seamStepMax": 0.000518798828125,
+      "nearSeamDerivativeP999": 0.011138916015625
+    },
+    {
+      "id": "organ-manual",
+      "frames": 5292000,
+      "seconds": 120.0,
+      "peakDbFS": -14.515,
+      "rmsDbFS": -28.158,
+      "clippedFrames": 0,
+      "seamStepMax": 0.001068115234375,
+      "nearSeamDerivativeP999": 0.005889892578125
+    },
+    {
+      "id": "organ-pedal",
+      "frames": 5292000,
+      "seconds": 120.0,
+      "peakDbFS": -17.982,
+      "rmsDbFS": -25.623,
+      "clippedFrames": 0,
+      "seamStepMax": 9.1552734375e-05,
+      "nearSeamDerivativeP999": 0.0015869140625
+    },
+    {
+      "id": "soprano-chant",
+      "frames": 5292000,
+      "seconds": 120.0,
+      "peakDbFS": -9.133,
+      "rmsDbFS": -24.578,
+      "clippedFrames": 0,
+      "seamStepMax": 0.00103759765625,
+      "nearSeamDerivativeP999": 0.021752990722656573
+    },
+    {
+      "id": "soprano-harmony",
+      "frames": 5292000,
+      "seconds": 120.0,
+      "peakDbFS": -16.183,
+      "rmsDbFS": -33.984,
+      "clippedFrames": 0,
+      "seamStepMax": 0.00030517578125,
+      "nearSeamDerivativeP999": 0.008392333984375
+    },
+    {
+      "id": "soprano-response",
+      "frames": 5292000,
+      "seconds": 120.0,
+      "peakDbFS": -16.269,
+      "rmsDbFS": -36.606,
+      "clippedFrames": 0,
+      "seamStepMax": 0.001312255859375,
+      "nearSeamDerivativeP999": 0.012780822753906573
+    },
+    {
+      "id": "strings-answer",
+      "frames": 5292000,
+      "seconds": 120.0,
+      "peakDbFS": -18.571,
+      "rmsDbFS": -40.699,
+      "clippedFrames": 0,
+      "seamStepMax": 0.000335693359375,
+      "nearSeamDerivativeP999": 0.010589599609375
+    },
+    {
+      "id": "timpani",
+      "frames": 5292000,
+      "seconds": 120.0,
+      "peakDbFS": -7.309,
+      "rmsDbFS": -29.257,
+      "clippedFrames": 0,
+      "seamStepMax": 0.004302978515625,
+      "nearSeamDerivativeP999": 0.016272216796876293
+    },
+    {
+      "id": "violin-pulse",
+      "frames": 5292000,
+      "seconds": 120.0,
+      "peakDbFS": -18.359,
+      "rmsDbFS": -36.53,
+      "clippedFrames": 0,
+      "seamStepMax": 0.000640869140625,
+      "nearSeamDerivativeP999": 0.014434814453125
+    },
+    {
+      "id": "war-drum",
+      "frames": 5292000,
+      "seconds": 120.0,
+      "peakDbFS": -8.637,
+      "rmsDbFS": -31.599,
+      "clippedFrames": 0,
+      "seamStepMax": 0.000213623046875,
+      "nearSeamDerivativeP999": 0.024981811523438147
+    }
+  ],
+  "openingComparison": {
+    "reference": "exports\\boss-sacred-full-20261021-v1\\mix.wav",
+    "seconds": 29,
+    "maxAbsolutePcmDifference": 0.224334716796875,
+    "rmsDifference": 0.03242727730206153,
+    "pcmIdentical": false
+  },
+  "transitionPreviewSeconds": 30,
+  "sections": [
+    {
+      "name": "approved-theme",
+      "startSeconds": 0,
+      "endSeconds": 30,
+      "rmsDbFS": -17.846
+    },
+    {
+      "name": "variation",
+      "startSeconds": 30,
+      "endSeconds": 60,
+      "rmsDbFS": -18.715
+    },
+    {
+      "name": "shadow",
+      "startSeconds": 60,
+      "endSeconds": 75,
+      "rmsDbFS": -22.289
+    },
+    {
+      "name": "rebuild",
+      "startSeconds": 75,
+      "endSeconds": 90,
+      "rmsDbFS": -18.38
+    },
+    {
+      "name": "climax",
+      "startSeconds": 90,
+      "endSeconds": 120,
+      "rmsDbFS": -17.231
+    }
+  ],
+  "listeningJudgment": "Not listened to by the agent; musical seam and full-form quality require user playback."
+}

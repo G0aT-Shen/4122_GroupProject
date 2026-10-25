@@ -1,0 +1,62 @@
+{
+  "id": "night_3a0ba1e8b45e3d8d",
+  "speaker": "缄夜",
+  "text": "You said \"isn't theirs\" so softly.",
+  "mode": "speech",
+  "resource": "Audio/Dialogue/en/night_3a0ba1e8b45e3d8d",
+  "source_text": "那句“不归”，你说得很轻。",
+  "synthesis_text": "You said \"isn't theirs\" so softly.",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "language": "English",
+  "reference_audio": "docs/evidence/current/deity-voice-integration-2026-10-21/sources/night-original-dry.wav",
+  "reference_sha256": "f2b37320adca4ef033d77f540d988de91e4974da24a3a6751c5aaa7c8d253a20",
+  "synthesis_override_reason": null,
+  "seed": 146474949,
+  "attempt": 1,
+  "batch_ids": [
+    "night_3a0ba1e8b45e3d8d"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 140,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0.12,
+    "rt60": 0.6,
+    "ir_seed": 4122400,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 3.6,
+  "raw_duration_seconds": 3.04,
+  "peak_dbfs": -8.932,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.97932,
+  "gain_db": -2.087,
+  "contrast_speaker": null,
+  "contrast_reference_cosine": null,
+  "batch_generation_seconds": 6.235,
+  "peak_cuda_mib": 4379.7,
+  "output_sha256": "6397401ed7813982f58d66f608f50e1edbff46ea77a44f03393cf7f01aaf3628",
+  "raw_sha256": "cf896c20cb84b5d4d1ad90deac8ac27e993d8c2bc714149ae6c8ba823d6ffcff",
+  "subjective_review": "Original voice approved; cross-language timbre and individual English performance require subjective review."
+}

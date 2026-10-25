@@ -1,0 +1,14 @@
+{
+  "id": "night_9b6c0d3f95d48102",
+  "expected": "管声断了。你还听得见我。",
+  "recognized": "管声断了你还听得见我",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "8be2a7e9462f84b9d40b464894cf1765fd0ff148039e52057e64640b99c9eda7",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

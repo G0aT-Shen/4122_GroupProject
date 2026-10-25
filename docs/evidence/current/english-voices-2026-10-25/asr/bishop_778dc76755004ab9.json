@@ -1,0 +1,14 @@
+{
+  "id": "bishop_778dc76755004ab9",
+  "expected": "Still... listening.",
+  "recognized": "Still listening?",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "4f24bca240b4aae0e2f370cdbe13f82ee3914778ff74eaa44c41a12a438367ac",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

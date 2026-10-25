@@ -1,0 +1,14 @@
+{
+  "id": "nate_e07de93f1f850048",
+  "expected": "\"I'm not\" is what the journal's writer wrote. I was only reading his words.",
+  "recognized": "I'm not is what the journal's writer wrote. I was only reading his words.",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "032536add3d2fb5e218ca431226e377518c7f98b084dc1effa5f570c682d999a",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

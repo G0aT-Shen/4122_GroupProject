@@ -1,0 +1,14 @@
+{
+  "id": "nate_1d3c3999464d9694",
+  "expected": "我听见了，但这不代表我答应替你说话。",
+  "recognized": "我听见了,但这不代表我答应替你说话。",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "4bca97ec596fe10680edc757cf202cf5a9054b67f7af843eae5ddbe5055cdda6",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

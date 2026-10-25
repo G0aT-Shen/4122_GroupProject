@@ -1,0 +1,30 @@
+{
+  "id": "nate_4994c4983b8db8a8",
+  "expected": "Borrowing Kindled Sun's power doesn't mean giving myself away. This time is no different.",
+  "recognized": "Borrowing Kindle the Sun's power doesn't mean giving myself away. This time is no different.",
+  "word_edit_distance": 2,
+  "word_error_rate": 0.1333,
+  "status": "review",
+  "sha256": "b8ca8b088de5ac5ad70f452e95416bedacbc556a084b8b37cb58b99c59a8dc80",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false,
+  "independent_recheck": {
+    "model": "sherpa-onnx-sense-voice-int8",
+    "recognized": "borrowing kindled the sun's power doesn't mean giving myself away this time is no different",
+    "word_edit_distance": 1,
+    "word_error_rate": 0.0667,
+    "text_prompt": null
+  },
+  "additional_rechecks": [
+    {
+      "model": "Systran/faster-whisper-medium",
+      "recognized": "Borrowing Kindle the Sun's power doesn't mean giving myself away. This time is no different.",
+      "word_edit_distance": 2,
+      "word_error_rate": 0.1333,
+      "text_prompt": null
+    }
+  ]
+}

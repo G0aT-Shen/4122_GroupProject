@@ -1,0 +1,60 @@
+{
+  "id": "night_7a099731ca758978",
+  "speaker": "缄夜",
+  "text": "两边都在响。你把那个人的名字压在底下。",
+  "resource": "Audio/Dialogue/night_7a099731ca758978",
+  "mode": "speech",
+  "locations": [
+    "blessingAcquisitionConversations/night_after_both/fatherDeathLines/0"
+  ],
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "reference_audio": "docs/evidence/current/deity-voice-integration-2026-10-21/sources/night-original-dry.wav",
+  "reference_sha256": "f2b37320adca4ef033d77f540d988de91e4974da24a3a6751c5aaa7c8d253a20",
+  "seed": 46031564,
+  "attempt": 0,
+  "batch_ids": [
+    "night_0f69243cb5e31886",
+    "night_7a099731ca758978"
+  ],
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 196,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0.12,
+    "rt60": 0.6,
+    "ir_seed": 4122400,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 5.22,
+  "raw_duration_seconds": 5.04,
+  "peak_dbfs": -10.176,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.9853,
+  "gain_db": -2.677,
+  "batch_generation_seconds": 8.25,
+  "peak_cuda_mib": 4649.4,
+  "output_sha256": "7579cc3ce8f24f8266d744127d5c3feb0f637bf3d611c49ce8ec85f591bd0df9",
+  "raw_sha256": "95e160db9ec62f761b0a61fed2e1242e6ac6daad98bbfbb2ccda832ff5bf3996",
+  "subjective_review": "Reference voice approved; individual line subjective review pending.",
+  "reused_from_previous_production": "docs\\evidence\\current\\dialogue-voice-expansion-2026-10-24"
+}

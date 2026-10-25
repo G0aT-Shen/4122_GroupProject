@@ -1,0 +1,60 @@
+{
+  "id": "nate_716f3495cb9f4ded",
+  "speaker": "奈特·沃德",
+  "text": "The ledger had the crew's names. Someone scraped them away.",
+  "mode": "speech",
+  "resource": "Audio/Dialogue/en/nate_716f3495cb9f4ded",
+  "source_text": "账上原来有船员的名字，后来被人刮掉了。",
+  "synthesis_text": "The ledger had the crew's names. Someone scraped them away.",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "language": "English",
+  "reference_audio": "docs/evidence/current/protagonist-voice-trial-2026-10-24/qwen-v1/nate-a-raw.wav",
+  "reference_sha256": "87d6ad4026ffefbcb26ce8e40d487ee4ab1ef6e73722b0ed04eac9f13bf7eb94",
+  "seed": 51349150,
+  "attempt": 0,
+  "batch_ids": [
+    "nate_fd8d1da6661eb4c0",
+    "nate_716f3495cb9f4ded"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 184,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 4.18,
+  "raw_duration_seconds": 4.24,
+  "peak_dbfs": -3.898,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.98463,
+  "gain_db": -1.216,
+  "contrast_speaker": null,
+  "contrast_reference_cosine": null,
+  "batch_generation_seconds": 13.188,
+  "peak_cuda_mib": 4752.4,
+  "output_sha256": "a7ddba7fd1c4f9614068b98b4094c6c8f8a2d62bbb00b6487d3e7774208ddb53",
+  "raw_sha256": "afe11aaa15604deba68fef46ec13bccb646b503d7cb38aefac1092fa763050da",
+  "subjective_review": "Original voice approved; cross-language timbre and individual English performance require subjective review."
+}

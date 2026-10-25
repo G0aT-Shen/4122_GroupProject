@@ -1,0 +1,14 @@
+{
+  "id": "doctor_7f3e8a0a75fd9b71",
+  "expected": "Keep the original paper safe first. Paper decays. Don't add a word on its behalf.",
+  "recognized": "Keep the original paper safe first. Paper decays. Don't add a word on its behalf.",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "cf04d40591599568a5c542b42bddca25c3b77c48af82678c23305521c2470c09",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

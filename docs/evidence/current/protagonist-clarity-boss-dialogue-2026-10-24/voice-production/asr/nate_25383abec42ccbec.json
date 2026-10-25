@@ -1,0 +1,14 @@
+{
+  "id": "nate_25383abec42ccbec",
+  "expected": "刚才水声下面像是有人说了一句话，我还没听清。",
+  "recognized": "剛才水聲下面像是有人說了一句話,我還沒聽清。",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "9d58764a618bf144d2037497d9e4e70f260460e2586584255db960b17707e41c",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

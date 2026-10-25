@@ -1,0 +1,14 @@
+{
+  "id": "nate_4ddcda89b2e5ffaa",
+  "expected": "我还站得住。",
+  "recognized": "我還站得住",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "f752da148dc73c703ca4ace14ac4147c969f843a016e9e3a68258e3cb7c2be0f",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

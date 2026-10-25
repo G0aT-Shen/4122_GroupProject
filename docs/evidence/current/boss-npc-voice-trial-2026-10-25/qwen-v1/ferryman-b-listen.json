@@ -1,0 +1,62 @@
+{
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+  "model_directory": "E:/4122Game/tmp/qwen-voice-trial/models/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+  "language": "Chinese",
+  "generation": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 480,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.9,
+    "repetition_penalty": 1.05,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "spec_sha256": "2561f461a7f18e9b71d849a3f69d40929bf5049e19112311a9294d1a946fe5db",
+  "generator_sha256": "97537e0a685069c0fab49b41f4ed978627c546357213dc025c8f9f8649688dff",
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "model_load_seconds": 4.828,
+  "package_versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3",
+    "soundfile": "0.14.0",
+    "numpy": "2.5.4"
+  },
+  "review_status": "Audition only; human listening approval pending.",
+  "offline": true,
+  "label": "带笑意的引路人",
+  "seed": 41222506,
+  "instruct": "四十岁左右男性，音高稍高于普通男中音，清瘦、轻盈、略带鼻腔的明亮边缘，字音清楚，气息贴近。像一位总比客人多知道一些的摆渡人，从容、熟络、话里藏着没说的半句。正常口语速度，比老船夫轻快，前两句嘴角有极轻笑意，似乎在邀请熟客再次出发；水退了与钟声像不经意的闲话；最后一句笑意自然消失，轻声落在少了一个人。亲近但难以看透，不轻佻、不油腻、不恶意奸笑、不青年少年声，不模仿任何已有角色。原创单人游戏配音。自然普通话，字词连贯清楚，按句意自然停连，完整准确地说出另附台词，不添加字句。所有句子保持同一演员的声纹和年龄。近讲录音棚干声，不带音乐、环境声、回声、混响或电子变声。避免主持播报、预告片、朗诵、机械逐字停顿、夸张反派笑声和故意挤喉。",
+  "id": "ferryman-b",
+  "character": "鸦 · 摆渡人",
+  "text": "绳还系着。雾里像有人等你。水退了。底下好像还有钟声。这一趟，船上少了一个等着回来的人。",
+  "source_file": "Assets/_Project/Runtime/Presentation/HomeFacilityController.NpcConversation.cs",
+  "source_sha256": "6060028f9ebecf3748fe2f535af1606a3dcbfe7bcbdf1ab21443a95993f90702",
+  "source_lines": null,
+  "source_fragments": [
+    "绳还系着。雾里像有人等你。",
+    "水退了。底下好像还有钟声。",
+    "这一趟，船上少了一个等着回来的人。"
+  ],
+  "sample_rate": 24000,
+  "raw_duration_seconds": 9.44,
+  "listening_duration_seconds": 9.84,
+  "generation_seconds": 17.563,
+  "raw_peak_dbfs": -4.358,
+  "listening_gain_db": -0.642,
+  "listening_active_rms_dbfs": -22.0,
+  "trim_source_seconds": [
+    0.0,
+    9.44
+  ],
+  "processing": "Constant gain and silence margins only; no EQ, pitch, speed, reverb or layering.",
+  "raw_sha256": "a97971b9f8c07b2f29c619bdab1f8b5f39d7e5aa2a5092617d98c49a1417bc5a",
+  "listening_sha256": "b52114c1c098d96959b80f805c0e62862b75ac197fa71ecb59b828c1a745636d",
+  "peak_cuda_allocated_mib": 4247.0
+}

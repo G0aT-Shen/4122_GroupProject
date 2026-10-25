@@ -1,0 +1,20 @@
+{
+  "status": "completed",
+  "duration": 2.91,
+  "summary": {
+    "total": 1,
+    "passed": 0,
+    "failed": 1,
+    "skipped": 0,
+    "inconclusive": 0
+  },
+  "results": [
+    {
+      "FullName": "Whisper.Tests.PlayMode.LocalizationLayoutPlayModeTests.EnglishScreensAtWideAndStandardAspectRemainReadable",
+      "Status": "Failed",
+      "Duration": 2.8639332,
+      "Message": "  blessings-1280/Rarity overflow: Common · Passive\nblessings-1280/Effect overflow: After 3 seconds out of combat, become invisible and gain +10% movement speed.\nblessings-1280/Rarity overflow: Legendary · Passive\nblessings-1280/Effect overflow: Negate the first fatal hit in each room, then become invulnerable and hidden for 2 seconds.\nblessings-1280/Rarity overflow: Common · Passive\nblessings-1280/Effect overflow: After 3 seconds out of combat, become invisible and gain +10% movement speed.\nblessings-1280/Conditions overflow: Takes effect automatically after you claim it.\nSee the effect above for its trigger conditions.\nblessings-1024/Rarity overflow: Common · Passive\nblessings-1024/Rarity overflow: Legendary · Passive\nblessings-1024/Rarity overflow: Common · Passive\r\n  Expected: <empty>\r\n  But was:  < \"blessings-1280/Rarity overflow: Common · Passive\", \"blessings-1280/Effect overflow: After 3 seconds out of combat, become invisible and gain +10% movement speed.\", \"blessings-1280/Rarity overflow: Legendary · Passive\", \"blessings-1280/Effect overflow: Negate the first fatal hit in each room, then become invulnerable and hidden for 2 seconds.\", \"blessings-1280/Rarity overflow: Common · Passive\", \"blessings-1280/Effect overflow: After 3 seconds out of combat, become invisible and gain +10% movement speed.\", \"blessings-1280/Conditions overflow: Takes effect automatically after you claim it.\nSee the effect above for its trigger conditions.\", \"blessings-1024/Rarity overflow: Common · Passive\", \"blessings-1024/Rarity overflow: Legendary · Passive\", \"blessings-1024/Rarity overflow: Common · Passive\" >\r\n",
+      "StackTrace": "at Whisper.Tests.PlayMode.LocalizationLayoutPlayModeTests+<EnglishScreensAtWideAndStandardAspectRemainReadable>d__19.MoveNext () [0x00730] in E:\\4122Game\\4122_GroupProject\\Assets\\_Project\\Tests\\PlayMode\\LocalizationLayoutPlayModeTests.cs:117\r\nat UnityEngine.TestTools.TestEnumerator+<Execute>d__8.MoveNext () [0x0003a] in .\\Library\\PackageCache\\com.unity.test-framework@7a3849e09bd0\\UnityEngine.TestRunner\\NUnitExtensions\\Attributes\\TestEnumerator.cs:52\r\n"
+    }
+  ]
+}

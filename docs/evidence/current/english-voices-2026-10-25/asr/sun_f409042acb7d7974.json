@@ -1,0 +1,14 @@
+{
+  "id": "sun_f409042acb7d7974",
+  "expected": "The tide has ebbed. The salt on you has not dried.",
+  "recognized": "The tide has ebbed, the salt on you has not dried.",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "121e466894b93de6dc3b2d7b564f95e726e04c2b9312edb333bc2818ebeff8e8",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

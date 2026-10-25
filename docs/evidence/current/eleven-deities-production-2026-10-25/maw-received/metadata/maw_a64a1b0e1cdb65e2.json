@@ -1,0 +1,46 @@
+{
+  "id": "maw_a64a1b0e1cdb65e2",
+  "number": 79,
+  "text": "你还在这里喘气。",
+  "intent": "close attentive listening to a living breath",
+  "planned_sfx_duration": 2,
+  "recipe": "single_complete_breath",
+  "segments": [
+    {
+      "source_index": 1,
+      "file": "Charon_from_Hades_(2_#1-1792903239850.wav",
+      "sha256": "bc3bce989ade7a038598953760e4ba395e2b426997f4e818141f22d6fca58d8b",
+      "rate": 48000,
+      "channels": 2,
+      "frames": 96000,
+      "start_frame": 0,
+      "end_frame": 96000,
+      "gain_db": 9.889475968733253,
+      "output_start_frame": 2400,
+      "output_end_frame": 98400,
+      "fade_in_frames": 960,
+      "fade_out_frames": 960
+    }
+  ],
+  "gap_frames": 0,
+  "final_gain_db": 2.0896803794841455e-05,
+  "duration_seconds": 2.13,
+  "sample_rate": 48000,
+  "channels": 2,
+  "peak_dbfs": -6.4470526622969615,
+  "true_peak_dbfs_4x": -5.6097113852146565,
+  "active_rms_dbfs": -21.99999999156939,
+  "seam_max_step": 0.0,
+  "sha256": "de7c1adbfb76e5fb49a2e2619780b928a5ae95ce56ea4a095ac841714e4f923f",
+  "listened": false,
+  "processing": {
+    "pitch_changed": false,
+    "speed_changed": false,
+    "effects": [],
+    "outer_fades_ms": 20,
+    "pad_ms": [
+      50,
+      80
+    ]
+  }
+}

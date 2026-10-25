@@ -1,0 +1,58 @@
+{
+  "id": "bishop_fe21cf5fe725e7e6",
+  "speaker": "潮蚀主教",
+  "text": "你听得见，便还在席上。",
+  "resource": "Audio/Dialogue/bishop_fe21cf5fe725e7e6",
+  "mode": "speech",
+  "locations": [
+    "lines/boss_multirun_repeattrueform_01"
+  ],
+  "synthesis_text": "你听得见，便还在席上。",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "reference_audio": "docs/evidence/current/boss-npc-voice-trial-2026-10-25/qwen-v1/bishop-b-raw.wav",
+  "reference_sha256": "f252b7c7cb232cdf02721c05edb327698dd0731620940b05c8625427c9d1e3dc",
+  "seed": 44790237,
+  "attempt": 0,
+  "batch_ids": [
+    "bishop_fe21cf5fe725e7e6"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 133,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 2.64,
+  "raw_duration_seconds": 2.56,
+  "peak_dbfs": -5.033,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.98748,
+  "gain_db": -0.619,
+  "batch_generation_seconds": 4.563,
+  "peak_cuda_mib": 4343.3,
+  "output_sha256": "0dbac83dd3a3c921dcd3dba40bf12957d8058b84c6d7309584396edcf3f4040b",
+  "raw_sha256": "1c162e4f289ff3984c693ba496f6949198417e71aea5bd0672aeec2017e2d98b",
+  "subjective_review": "Reference voice approved; individual line subjective review pending."
+}

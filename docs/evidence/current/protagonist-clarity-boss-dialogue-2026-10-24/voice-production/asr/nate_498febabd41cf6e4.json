@@ -1,0 +1,14 @@
+{
+  "id": "nate_498febabd41cf6e4",
+  "expected": "我借过祂们的力量，但不是祂们送给你的食物。",
+  "recognized": "我借過他們的力量,但不是他們送給你的食物。",
+  "character_error_rate": 0.1053,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "6d2aa57c9f0abd5a4dcbbe85d78a90e410c8dfdaf99eae9509c9db48109f1aa5",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

@@ -1,0 +1,14 @@
+{
+  "id": "nate_1752d9ac2b36e45d",
+  "expected": "Even after accepting both their boons, these hands still answer to me.",
+  "recognized": "Even after accepting both their boons, these hands still answer to me.",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "6923315243960d25ee61c3095fe04d8b9c7c313babc2a569c9c0dc19da0c6b35",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

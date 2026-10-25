@@ -1,0 +1,14 @@
+{
+  "id": "nate_91963b79fb56baf4",
+  "expected": "这笔迹我认得。手记最后一页提到了钟楼，我得去那里看看。",
+  "recognized": "这笔记我认得,手机最后一页提到了中楼,我得去那里看看。",
+  "character_error_rate": 0.125,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "0d52f727c4054232cd01728a171001744e17f354a920a9d5e096b7f0c4a7a97b",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

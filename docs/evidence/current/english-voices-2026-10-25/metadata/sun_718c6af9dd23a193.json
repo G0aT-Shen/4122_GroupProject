@@ -1,0 +1,60 @@
+{
+  "id": "sun_718c6af9dd23a193",
+  "speaker": "燧日",
+  "text": "You've brought that cold again.",
+  "resource": "Audio/Dialogue/en/sun_718c6af9dd23a193",
+  "mode": "speech",
+  "source_text": "那层冷，你又带来了。",
+  "synthesis_text": "You've brought that cold again.",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "language": "English",
+  "reference_audio": "Assets/_Project/Resources/Audio/Harbor/whisper_sun.wav",
+  "reference_sha256": "f31285d06e9dc7ea2fae82e8f3e172583b3b02d6d5067ce9e5b2960dbc2f9f9a",
+  "seed": 53232461,
+  "attempt": 0,
+  "batch_ids": [
+    "sun_6dd26e3ccfaac6b4",
+    "sun_718c6af9dd23a193"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 140,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 2.0,
+  "raw_duration_seconds": 1.68,
+  "peak_dbfs": -8.415,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.93716,
+  "gain_db": 1.06,
+  "contrast_speaker": null,
+  "contrast_reference_cosine": null,
+  "batch_generation_seconds": 5.563,
+  "peak_cuda_mib": 4864.3,
+  "output_sha256": "1aa2eb6f310976522ef5bf5b02de89f1647a15908ae7a32810258bb96a5ffb78",
+  "raw_sha256": "251685441df1a255332c3dd872cf5455bc646ad508280959e0e5fa11b31a7511",
+  "subjective_review": "Original voice approved; cross-language timbre and individual English performance require subjective review."
+}

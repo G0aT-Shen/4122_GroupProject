@@ -1,0 +1,62 @@
+{
+  "id": "night_b3a0ab3249fc69d4",
+  "speaker": "缄夜",
+  "text": "Was that the only place you heard it?",
+  "mode": "speech",
+  "resource": "Audio/Dialogue/en/night_b3a0ab3249fc69d4",
+  "source_text": "你听见的，只有那一处？",
+  "synthesis_text": "Was that the only place you heard it?",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "language": "English",
+  "reference_audio": "docs/evidence/current/deity-voice-integration-2026-10-21/sources/night-original-dry.wav",
+  "reference_sha256": "f2b37320adca4ef033d77f540d988de91e4974da24a3a6751c5aaa7c8d253a20",
+  "seed": 56353056,
+  "attempt": 0,
+  "batch_ids": [
+    "night_b3a0ab3249fc69d4",
+    "night_0f69243cb5e31886"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 140,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0.12,
+    "rt60": 0.6,
+    "ir_seed": 4122400,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 2.98,
+  "raw_duration_seconds": 2.72,
+  "peak_dbfs": -11.166,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.9794,
+  "gain_db": -2.516,
+  "contrast_speaker": null,
+  "contrast_reference_cosine": null,
+  "batch_generation_seconds": 9.031,
+  "peak_cuda_mib": 4735.9,
+  "output_sha256": "17b4e6a9fa5755bbe42330140d0b40c3324d67cfb59cbb4c88ebd0d2595b37c5",
+  "raw_sha256": "0cf3e373ca2f13f3a40f23d579442d5f666c5f0887a7bb5c6d79de5a868e9ebd",
+  "subjective_review": "Original voice approved; cross-language timbre and individual English performance require subjective review."
+}

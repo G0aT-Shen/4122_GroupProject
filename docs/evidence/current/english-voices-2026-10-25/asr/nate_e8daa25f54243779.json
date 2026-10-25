@@ -1,0 +1,14 @@
+{
+  "id": "nate_e8daa25f54243779",
+  "expected": "I know Father isn't coming back. But I still want to investigate what he left unfinished in that sketch.",
+  "recognized": "I know father isn't coming back, but I still want to investigate what he left unfinished in that sketch.",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "6a438d11604b894eaa20c5505d9efeefc73092a8880bf8d23f2eea963b1309cc",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

@@ -1,0 +1,14 @@
+{
+  "id": "night_ab52cf3c76d65765",
+  "expected": "You said \"mouth\" very clearly.",
+  "recognized": "You said mouth very clearly.",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "f4d377b4d5af8596d4c440856508926344a0b5ad86cd78df181878d2fa1aaa38",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

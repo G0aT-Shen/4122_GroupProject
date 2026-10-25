@@ -1,0 +1,14 @@
+{
+  "id": "doctor_baa128fa813fc675",
+  "expected": "They were breathing slowly when they arrived, but their palms were warm. I had to preserve what I saw.",
+  "recognized": "They were breathing slowly when they arrived, but their palms were warm. I had to preserve what I saw.",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "adbf0c9437556ff99e3562725ef50fd091f0966e7b6b914bea50d9f02dc4baa1",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

@@ -1,0 +1,29 @@
+{
+  "method": "approved A edit; no new synthesis",
+  "source_sha256": "253d4bc267de2d94c6e28060138c3edecdb512acd5e49063e4ce76164e453979",
+  "source_intervals_seconds": [
+    [
+      0,
+      0.88
+    ],
+    [
+      1.5,
+      2.4
+    ]
+  ],
+  "equal_power_crossfade_ms": 60,
+  "processing": "cut sustained middle, 60ms crossfade; no pitch/speed/texture changes",
+  "file": "01_A短回应剪辑.wav",
+  "duration_seconds": 1.72,
+  "sample_rate": 24000,
+  "channels": 1,
+  "subtype": "PCM_24",
+  "gain_db": 0.0,
+  "active_rms_dbfs": -22.500048370236073,
+  "true_peak_dbfs_4x": -7.2303011459940585,
+  "sha256": "c7cf117ae8aa46f800d463b336a6143040b0c33cea700fb01f555f138907b2ee",
+  "raw_sha256": "0fd31094843c3f557be1824058644735527bde6506e204384db3b4059936c51a",
+  "listened_by_assistant": false,
+  "status": "audition_pending_subjective_feedback",
+  "published_to_game": false
+}

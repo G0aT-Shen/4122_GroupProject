@@ -1,0 +1,14 @@
+{
+  "id": "nate_ad0775ec5cb72f5e",
+  "expected": "你听见的倒清楚。",
+  "recognized": "你听见得到清楚。",
+  "character_error_rate": 0.2857,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "616b2e52318b37969ac0beb10a2bd0d29d6bb56b509e3b6df70a235c8bbdc5af",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

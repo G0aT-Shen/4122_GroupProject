@@ -1,0 +1,25 @@
+{
+  "id": "sun_b0a39008f6208f19",
+  "expected": "听清叫的什么了？",
+  "recognized": "听清教的什么了",
+  "model": "sherpa-onnx-sensevoice-int8",
+  "source_sha256": "f1d47dcf89f55c72774b562751785f2c7e697a7d3e38cfd53cad724338bddddc",
+  "text_prompt": null,
+  "pinyin_edit_distance": 0,
+  "best_catalog_matches": [
+    {
+      "distance": 0,
+      "id": "sun_b0a39008f6208f19"
+    },
+    {
+      "distance": 5,
+      "id": "sun_2b520995f87c6076"
+    },
+    {
+      "distance": 6,
+      "id": "sun_18941194d86f928c"
+    }
+  ],
+  "status": "screen_pass",
+  "listened": false
+}

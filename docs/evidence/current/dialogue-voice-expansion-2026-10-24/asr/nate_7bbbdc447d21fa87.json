@@ -1,0 +1,14 @@
+{
+  "id": "nate_7bbbdc447d21fa87",
+  "expected": "不会因为窗闭了，就忘掉坐过的人。",
+  "recognized": "不會因為窗閉了,就忘掉做過的人",
+  "character_error_rate": 0.0714,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "4935db04bd23c9aaa2ce198fb48ac034007c75781afe746691f98b1bd2bdbfae",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

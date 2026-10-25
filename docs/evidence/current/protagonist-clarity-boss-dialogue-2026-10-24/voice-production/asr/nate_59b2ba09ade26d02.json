@@ -1,0 +1,14 @@
+{
+  "id": "nate_59b2ba09ade26d02",
+  "expected": "我没答应拿剩下的血肉跟你交换。别把它算成你的。",
+  "recognized": "我沒答應拿剩下的血肉跟你交換,別把它算成你的。",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "6958de2ab89fea5ace2a5454108a2cf67db82ebdf45965e3bb6f7a6224808f86",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

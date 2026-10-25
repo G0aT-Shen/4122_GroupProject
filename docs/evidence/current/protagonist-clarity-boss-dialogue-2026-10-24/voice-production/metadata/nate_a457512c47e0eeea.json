@@ -1,0 +1,59 @@
+{
+  "id": "nate_a457512c47e0eeea",
+  "speaker": "奈特·沃德",
+  "text": "缄夜说，眼前那片黑暗要用祂的名字来称呼。",
+  "resource": "Audio/Dialogue/nate_a457512c47e0eeea",
+  "mode": "speech",
+  "locations": [
+    "godConversations/sun_cross_night/lines/1"
+  ],
+  "synthesis_text": "坚夜说，眼前那片黑暗要用祂的名字来称呼。",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "reference_audio": "docs/evidence/current/protagonist-voice-trial-2026-10-24/qwen-v1/nate-a-raw.wav",
+  "reference_sha256": "87d6ad4026ffefbcb26ce8e40d487ee4ab1ef6e73722b0ed04eac9f13bf7eb94",
+  "seed": 41716771,
+  "attempt": 0,
+  "batch_ids": [
+    "nate_a457512c47e0eeea",
+    "nate_f0541cd8466169d0"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 227,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 3.74,
+  "raw_duration_seconds": 3.84,
+  "peak_dbfs": -5.327,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.99237,
+  "gain_db": -1.668,
+  "batch_generation_seconds": 9.515,
+  "peak_cuda_mib": 4704.0,
+  "output_sha256": "1b71e7e732c266d5ed8b781cac5a1141375da8afa00da299272ac63f1e08a4fd",
+  "raw_sha256": "3cea05d070482668ca0041df7b5d74db6c27afce4e7b3c9a9478328e22688f64",
+  "subjective_review": "Reference voice approved; individual line subjective review pending."
+}

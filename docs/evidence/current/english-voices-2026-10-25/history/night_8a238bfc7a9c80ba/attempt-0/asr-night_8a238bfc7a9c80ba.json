@@ -1,0 +1,30 @@
+{
+  "id": "night_8a238bfc7a9c80ba",
+  "expected": "There seems to be a low groan caught in your throat.",
+  "recognized": "There seems to be a low-grown cod in your throat.",
+  "word_edit_distance": 1,
+  "word_error_rate": 0.0909,
+  "status": "review",
+  "sha256": "0bf23a09e120771801ed6202809b5d83bcb0e34ba63fa56c471d64a450d77972",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false,
+  "independent_recheck": {
+    "model": "Systran/faster-whisper-medium",
+    "recognized": "There seems to be a low-grown cut in your throat.",
+    "word_edit_distance": 1,
+    "word_error_rate": 0.0909,
+    "text_prompt": null
+  },
+  "additional_rechecks": [
+    {
+      "model": "sherpa-onnx-sense-voice-int8",
+      "recognized": "there seems to be a low groan co in your throat",
+      "word_edit_distance": 1,
+      "word_error_rate": 0.0909,
+      "text_prompt": null
+    }
+  ]
+}

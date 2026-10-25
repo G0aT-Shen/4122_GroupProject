@@ -1,0 +1,14 @@
+{
+  "id": "nate_a4c75105177e8ab2",
+  "expected": "He wrote, \"I've already tried,\" but never said what was behind that lamp.",
+  "recognized": "He wrote, I've already tried, but never said what was behind that lamp.",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "bc454f6d9c9ed6e5f8a8029474d451739677eb2c3001723a010601e27e4f5657",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

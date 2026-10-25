@@ -1,0 +1,14 @@
+{
+  "id": "sun_b78d4daa55a12b2a",
+  "expected": "Light from the side reveals the finer marks.",
+  "recognized": "Light from the side reveals the finer marks.",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "14a4660097ea99553d918c70924488c71cdf6d8a62174032d84bac5c0e3d6701",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

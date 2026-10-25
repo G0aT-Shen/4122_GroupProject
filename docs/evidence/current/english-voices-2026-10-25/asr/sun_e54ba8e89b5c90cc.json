@@ -1,0 +1,14 @@
+{
+  "id": "sun_e54ba8e89b5c90cc",
+  "expected": "Copper blocked the window. It cannot block the scent on you.",
+  "recognized": "Copper blocked the window. It cannot block the scent on you.",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "dc0b1320269b3db784ced381d8df313c04e8f63f50a1f8438adf7059de7272ea",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

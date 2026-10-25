@@ -1,0 +1,14 @@
+{
+  "id": "night_91e652b6fe0a4e1f",
+  "expected": "I listen to you, not their fire.",
+  "recognized": "I listen to you, not their fire.",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "ae266f8feca9bd3d21c30b532bbfa94f6d84f0cc906b79e8c6c100d40535699d",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

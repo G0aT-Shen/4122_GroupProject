@@ -1,0 +1,25 @@
+{
+  "id": "sun_f586ce44de6e5ecf",
+  "expected": "你看得见的，只有刮痕。",
+  "recognized": "你看得见的只有刮痕",
+  "model": "sherpa-onnx-sensevoice-int8",
+  "source_sha256": "398a0e711a1dffa99677291f5f4e525d80a06e65bf08c0da2ad2582c6309ad53",
+  "text_prompt": null,
+  "pinyin_edit_distance": 0,
+  "best_catalog_matches": [
+    {
+      "distance": 0,
+      "id": "sun_f586ce44de6e5ecf"
+    },
+    {
+      "distance": 6,
+      "id": "sun_757e80b556d98aa1"
+    },
+    {
+      "distance": 7,
+      "id": "sun_4f2076c3a473e5f0"
+    }
+  ],
+  "status": "screen_pass",
+  "listened": false
+}

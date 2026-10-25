@@ -1,0 +1,14 @@
+{
+  "id": "sun_2b520995f87c6076",
+  "expected": "How urgently the wick crackles.",
+  "recognized": "how urgently the wick crackles.",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "dfdf375d7decbe6494adcc757496302e0baa8fe880fdbad1b51ec3157957376e",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

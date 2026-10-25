@@ -1,0 +1,59 @@
+{
+  "id": "nate_a4c75105177e8ab2",
+  "speaker": "奈特·沃德",
+  "text": "他写的是“我已经试过”，可没说那盏灯后面到底有什么。",
+  "resource": "Audio/Dialogue/nate_a4c75105177e8ab2",
+  "mode": "speech",
+  "locations": [
+    "godConversations/sun_11/lines/1"
+  ],
+  "synthesis_text": "他写的是“我已经试过”，可没说那盏灯后面到底有什么。",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "reference_audio": "docs/evidence/current/protagonist-voice-trial-2026-10-24/qwen-v1/nate-a-raw.wav",
+  "reference_sha256": "87d6ad4026ffefbcb26ce8e40d487ee4ab1ef6e73722b0ed04eac9f13bf7eb94",
+  "seed": 56253295,
+  "attempt": 0,
+  "batch_ids": [
+    "nate_a4c75105177e8ab2",
+    "nate_cff23da6f39da95b"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 282,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 4.96,
+  "raw_duration_seconds": 5.2,
+  "peak_dbfs": -3.936,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.99092,
+  "gain_db": -1.792,
+  "batch_generation_seconds": 10.312,
+  "peak_cuda_mib": 4704.0,
+  "output_sha256": "5a1dc51a04fb379f928de87803f57dc2f807dcbf8f627df46172fa6c0c3499c9",
+  "raw_sha256": "841df67c984c9bd8ec3a9318e18c2369ec2551a38a0997cb2b130c13c473da7a",
+  "subjective_review": "Reference voice approved; individual line subjective review pending."
+}

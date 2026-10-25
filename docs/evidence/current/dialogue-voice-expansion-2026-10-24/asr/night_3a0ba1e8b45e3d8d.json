@@ -1,0 +1,14 @@
+{
+  "id": "night_3a0ba1e8b45e3d8d",
+  "expected": "那句“不归”，你说得很轻。",
+  "recognized": "那句不歸 你說得很輕",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "c48fbcd0f5c95348b8d25ca46b02e5ab0cc2e66f9afa8b850d8dbe7761b6575a",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

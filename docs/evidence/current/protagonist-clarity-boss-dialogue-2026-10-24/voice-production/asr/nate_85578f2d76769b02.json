@@ -1,0 +1,14 @@
+{
+  "id": "nate_85578f2d76769b02",
+  "expected": "手记上写着“把我划掉”。读起来像是写字的人在对自己说。",
+  "recognized": "手機上寫著 把我劃掉 讀起來像是寫字的人在對自己說",
+  "character_error_rate": 0.0435,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "b480d27b220d79f6d988d142d6acaa4ce92719ff6835d1c3023e4af0738260ac",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

@@ -1,0 +1,25 @@
+{
+  "id": "sun_bb390783d48c2532",
+  "expected": "冷的，腥的。你又带齐了。",
+  "recognized": "冷的腥的你又带齐了",
+  "model": "sherpa-onnx-sensevoice-int8",
+  "source_sha256": "7221501c3252e05bf4e4e4fa8e2875a276c2751561ba0e5cb1a2315a5a3be78a",
+  "text_prompt": null,
+  "pinyin_edit_distance": 0,
+  "best_catalog_matches": [
+    {
+      "distance": 0,
+      "id": "sun_bb390783d48c2532"
+    },
+    {
+      "distance": 5,
+      "id": "sun_718c6af9dd23a193"
+    },
+    {
+      "distance": 6,
+      "id": "sun_757e80b556d98aa1"
+    }
+  ],
+  "status": "screen_pass",
+  "listened": false
+}

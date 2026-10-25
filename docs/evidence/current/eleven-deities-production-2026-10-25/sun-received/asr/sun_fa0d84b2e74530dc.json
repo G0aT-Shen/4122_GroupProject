@@ -1,0 +1,25 @@
+{
+  "id": "sun_fa0d84b2e74530dc",
+  "expected": "你没看见门。",
+  "recognized": "你没看见门",
+  "model": "sherpa-onnx-sensevoice-int8",
+  "source_sha256": "0e24cf69ae39f0005e097205fee493edf2e280df4a7ae4a5fde72b4b24234393",
+  "text_prompt": null,
+  "pinyin_edit_distance": 0,
+  "best_catalog_matches": [
+    {
+      "distance": 0,
+      "id": "sun_fa0d84b2e74530dc"
+    },
+    {
+      "distance": 4,
+      "id": "sun_d64269747291cc13"
+    },
+    {
+      "distance": 4,
+      "id": "sun_f4460491919cd906"
+    }
+  ],
+  "status": "screen_pass",
+  "listened": false
+}

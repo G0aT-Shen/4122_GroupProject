@@ -1,0 +1,14 @@
+{
+  "id": "nate_d7918bfbc6e167bb",
+  "expected": "我在休整处找到你的病案。指缝的变化，你圈了几遍。",
+  "recognized": "我在休整处找到你的病案指缝的变化你圈了几遍",
+  "sha256": "48f4db5e0ba1e76a1cc5b0f21b3c750f25669fac466a59c04ae5401922edcbc1",
+  "model": "sherpa-onnx-sense-voice-int8",
+  "device": "cpu",
+  "text_prompt": null,
+  "human_listening": false,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "policy": 1,
+  "pronunciation_policy": "Toneless pinyin screen; contextual 系 in 绳还系着 = ji4. ASR does not establish tone accuracy."
+}

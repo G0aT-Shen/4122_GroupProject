@@ -1,0 +1,14 @@
+{
+  "id": "nate_f650fb6ec75506b4",
+  "expected": "苦味压着。盐还算轻的。",
+  "recognized": "苦味壓著 鹽還算輕的",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "b120bdd79cc44fcf1ec9d705186d4aa3bfeeccc7e02dfe099c909f4c839cfe42",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

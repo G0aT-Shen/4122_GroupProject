@@ -1,0 +1,57 @@
+{
+  "id": "nate_2326e698f009d895",
+  "speaker": "奈特·沃德",
+  "text": "他说嘴合上了。可他听到的是哪句？",
+  "resource": "Audio/Dialogue/nate_2326e698f009d895",
+  "mode": "speech",
+  "locations": [
+    "godConversations/night_13/lines/1"
+  ],
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "reference_audio": "docs/evidence/current/protagonist-voice-trial-2026-10-24/qwen-v1/nate-a-raw.wav",
+  "reference_sha256": "87d6ad4026ffefbcb26ce8e40d487ee4ab1ef6e73722b0ed04eac9f13bf7eb94",
+  "seed": 55786276,
+  "attempt": 0,
+  "batch_ids": [
+    "nate_2326e698f009d895",
+    "nate_a7611393125c27a8"
+  ],
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 172,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 3.48,
+  "raw_duration_seconds": 3.52,
+  "peak_dbfs": -3.784,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.98999,
+  "gain_db": -0.868,
+  "batch_generation_seconds": 6.64,
+  "peak_cuda_mib": 4649.4,
+  "output_sha256": "d245bb3dfacfa234840b70b5f8a2bde9182af919cbdc62f602c8f6b91e0b9069",
+  "raw_sha256": "7e4a43783c6d416978a075451a011e4bec9289bb7c792fc18831507430f991dc",
+  "subjective_review": "Reference voice approved; individual line subjective review pending."
+}

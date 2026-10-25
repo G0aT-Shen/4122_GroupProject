@@ -1,0 +1,25 @@
+{
+  "id": "sun_9bcc2bf90c99931e",
+  "expected": "这层冷里，还有没散的腥气。",
+  "recognized": "这层冷里还有没散的腥气",
+  "model": "sherpa-onnx-sensevoice-int8",
+  "source_sha256": "86845a3fc849ac15f7ece17327d207e8b98f5ab00b638cb47f79734be78bb7df",
+  "text_prompt": null,
+  "pinyin_edit_distance": 0,
+  "best_catalog_matches": [
+    {
+      "distance": 0,
+      "id": "sun_9bcc2bf90c99931e"
+    },
+    {
+      "distance": 7,
+      "id": "sun_fdcfa5a0c3ffc049"
+    },
+    {
+      "distance": 8,
+      "id": "sun_718c6af9dd23a193"
+    }
+  ],
+  "status": "screen_pass",
+  "listened": false
+}

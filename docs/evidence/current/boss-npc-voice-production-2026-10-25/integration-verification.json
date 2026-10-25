@@ -1,0 +1,232 @@
+{
+  "status": "passed",
+  "date": "2026-10-25",
+  "spoken_inventory_matches_current_sources": true,
+  "approved_reference_and_listening_hashes_preserved": true,
+  "new_recordings": 42,
+  "speakers": {
+    "潮蚀主教": 32,
+    "骸": 5,
+    "鸦": 5
+  },
+  "previous_manifest_entries_preserved_exactly": 265,
+  "manifest_entries": 307,
+  "protected_files_checked": 271,
+  "original_manifest_checked_via_preserved_snapshot": true,
+  "published_prepared_metadata_and_asr_hashes_match": true,
+  "runtime_output_windows_and_zero_control_pass": true,
+  "final_editor_and_settings_restored": true,
+  "subjective_per_line_listening": false,
+  "recordings": [
+    {
+      "id": "bishop_c7bb3d08e35d7a25",
+      "speaker": "潮蚀主教",
+      "sha256": "455035a93b2b32ef1ee1a7a63a519c4123f6b53f3822aa9cb785c65bfba79e22"
+    },
+    {
+      "id": "bishop_44554bec9847eedc",
+      "speaker": "潮蚀主教",
+      "sha256": "b4f050eff63189874d8be77f4ac80c15f19de57f185595e5293b5d73fb56c85c"
+    },
+    {
+      "id": "bishop_170e97ff35870cb0",
+      "speaker": "潮蚀主教",
+      "sha256": "c886a905f7347b440e6e084bda04b30cd6830cd8fc4b4599660bb1752e14c780"
+    },
+    {
+      "id": "bishop_be1d45b20b29c75a",
+      "speaker": "潮蚀主教",
+      "sha256": "b6646f66ea176219936740a52586225481f27aadd38ae755f76d3f22c69f9805"
+    },
+    {
+      "id": "bishop_be33c3c07e57ec4f",
+      "speaker": "潮蚀主教",
+      "sha256": "c98e643a33bfa81aca92bd605064484ac982c97ac763d40f4d9e863337663377"
+    },
+    {
+      "id": "bishop_d1a98ed503983428",
+      "speaker": "潮蚀主教",
+      "sha256": "c98620a8f5098aaa24c0c9b59318e1d180266bb300253b26840bd92d76e13cb2"
+    },
+    {
+      "id": "bishop_234d50d3a2ec0c39",
+      "speaker": "潮蚀主教",
+      "sha256": "ff31331d48a5843f1e4a88148a105e77e564106713e3ea1039901ceaea497931"
+    },
+    {
+      "id": "bishop_707eb241968b026a",
+      "speaker": "潮蚀主教",
+      "sha256": "34901804506be8784f3c18e8e9cdf86a6cb2c1328795aabd82cd532f5bfd72cd"
+    },
+    {
+      "id": "bishop_4a5005979424f3cc",
+      "speaker": "潮蚀主教",
+      "sha256": "18c1fe295d473e415f5c6d6eeeaae479f26855111b585db9d1c2f8991c909de9"
+    },
+    {
+      "id": "bishop_778dc76755004ab9",
+      "speaker": "潮蚀主教",
+      "sha256": "af9cae277b752cfae88e93d4ac1f3da93cea74220e6d5a4931a7e32f5df49b12"
+    },
+    {
+      "id": "bishop_7a35aa1834c627b0",
+      "speaker": "潮蚀主教",
+      "sha256": "78b9b439dbdf50c336b2e6f96ff7b97ccc7e984d2f40d64bb697a8eecb224a93"
+    },
+    {
+      "id": "bishop_43a5eb2dd63b03c0",
+      "speaker": "潮蚀主教",
+      "sha256": "82034d1cebf5d862935c9da71ebf251cce8efc23c1864beb431e62f77bf3a2b7"
+    },
+    {
+      "id": "bishop_3c5284fd2f3c22c0",
+      "speaker": "潮蚀主教",
+      "sha256": "5ff9f6241dc4a026023b14669cc1bf6cb844f21d750bd0062c6a0c518f3db12e"
+    },
+    {
+      "id": "bishop_5800c2edad90f5ad",
+      "speaker": "潮蚀主教",
+      "sha256": "2b9e8aa7eca839694e568fa00f5d31a9cbbdd5d0e86d03fe53c6ded6a6850be5"
+    },
+    {
+      "id": "bishop_fe21cf5fe725e7e6",
+      "speaker": "潮蚀主教",
+      "sha256": "0dbac83dd3a3c921dcd3dba40bf12957d8058b84c6d7309584396edcf3f4040b"
+    },
+    {
+      "id": "bishop_065c9d929d5bfdf8",
+      "speaker": "潮蚀主教",
+      "sha256": "a6ab6a5f55f88ea8484326a4345ca1766a3c4d4fd0eb315ac21e284233d8a098"
+    },
+    {
+      "id": "bishop_9b9fd01a283c8521",
+      "speaker": "潮蚀主教",
+      "sha256": "0d149157c791acb29650a59c29a0061cc9393eb84258a07a380a9c84d3474707"
+    },
+    {
+      "id": "bishop_7312a13ae2d10a82",
+      "speaker": "潮蚀主教",
+      "sha256": "7a22ed6c26f11af6b2a04679b31509d0008948027e1f41abaf73cb3eb52e21ad"
+    },
+    {
+      "id": "bishop_5032bc143744913e",
+      "speaker": "潮蚀主教",
+      "sha256": "cf9da58551de27ec0ddd0abd98fe4642eb5956ef920811343668a2338c4cd0c4"
+    },
+    {
+      "id": "bishop_1125ad95fee3552f",
+      "speaker": "潮蚀主教",
+      "sha256": "7aad375a482749df103ff818ea3c3ec470212b1e83edcb2be79f6ab40d9997e1"
+    },
+    {
+      "id": "bishop_dcf7b19ec104492e",
+      "speaker": "潮蚀主教",
+      "sha256": "31688f9df8d5db48f9289785a90edcc50a47fd3f18032e9a8da359eb5980a99e"
+    },
+    {
+      "id": "bishop_b146250076d886b0",
+      "speaker": "潮蚀主教",
+      "sha256": "b706fa8aece2e1789c99dafcfad0f85131b43cc9848f4642bfa45f032b97536c"
+    },
+    {
+      "id": "bishop_78ba930851b29181",
+      "speaker": "潮蚀主教",
+      "sha256": "088539c8ec0f46706a8d270ef66f2cb82fad22ed2ba5d094255e6a035a8c89de"
+    },
+    {
+      "id": "bishop_b77333e93bbdddb2",
+      "speaker": "潮蚀主教",
+      "sha256": "5d782974001b53f42ff971c6423f9a77cb0a116ea6beee2684e3eda81e33ab0a"
+    },
+    {
+      "id": "bishop_4fb2a16f90f40237",
+      "speaker": "潮蚀主教",
+      "sha256": "6e0478c3cc8a8973d9079332c413cf790e95406775756a9f187c743cc19a5c4b"
+    },
+    {
+      "id": "bishop_fb54b853579b8934",
+      "speaker": "潮蚀主教",
+      "sha256": "a597e7fd9598d7df501bcd0759816c20313a462ae6a7f2065a40fee0ecfb004f"
+    },
+    {
+      "id": "bishop_22d0de7d874affd2",
+      "speaker": "潮蚀主教",
+      "sha256": "fdf6a89b0677c05798801263e7ebc6c92d04cb543d4a6e555bfa39323e2d8e81"
+    },
+    {
+      "id": "bishop_b8c5d8e3626ea50e",
+      "speaker": "潮蚀主教",
+      "sha256": "648cda8ffdb07df6c1a087c903b5a7f4397728c01f4ff7d9000bc7cd21b7a9a9"
+    },
+    {
+      "id": "bishop_446d44024605a5cf",
+      "speaker": "潮蚀主教",
+      "sha256": "8d4eb082562655f2291bb5c415ec520bd1a535b351362cac144a09a526611ceb"
+    },
+    {
+      "id": "bishop_677dfb8de869324a",
+      "speaker": "潮蚀主教",
+      "sha256": "d94663dd158517dbc3a76730dea69ac37e5dd87bac14737e7880e73bb5d0cf38"
+    },
+    {
+      "id": "bishop_3a3f68d5e9101247",
+      "speaker": "潮蚀主教",
+      "sha256": "9168af6e05b52aebc0a122bd4ca952954e1b0bc7dd97b09ab70d781e01f791ae"
+    },
+    {
+      "id": "bishop_13f9020b7ceeb624",
+      "speaker": "潮蚀主教",
+      "sha256": "cfa52092dc5aff77f958224416893a16d217fa7f1837a747fbc31f6f2f16914b"
+    },
+    {
+      "id": "doctor_d14a6483630cfbc0",
+      "speaker": "骸",
+      "sha256": "16de90c1b536446308808cbddd70fe522c5e0ff070197c8cc24fd3aae704e5eb"
+    },
+    {
+      "id": "ferryman_3536199cce28c310",
+      "speaker": "鸦",
+      "sha256": "d16296a06f4a1a5b6443d808200ef5ba453bdee0998e0ec9d732cc2e6682ecf1"
+    },
+    {
+      "id": "doctor_2fc135caba9f112a",
+      "speaker": "骸",
+      "sha256": "905419267376640c38b56b3531b307bcb07a90bf53051df5ad41d6a469299537"
+    },
+    {
+      "id": "ferryman_a02153f2ede1a422",
+      "speaker": "鸦",
+      "sha256": "6c76b1dc32308c66e575c1f1702617be15e17088d89c221348962fa72006383b"
+    },
+    {
+      "id": "doctor_6ceabc489ba9b58f",
+      "speaker": "骸",
+      "sha256": "bff1beb837c8f713ae1dea539f9444847f7c5987fd03ac481950a1324f6af35a"
+    },
+    {
+      "id": "doctor_a80903ed4a972db6",
+      "speaker": "骸",
+      "sha256": "734c654cb899c391fe338e885938c0fad1224b3b5b807f4467b05ce6f938e868"
+    },
+    {
+      "id": "doctor_9d6ce3f95b3bdfb0",
+      "speaker": "骸",
+      "sha256": "f2723a9b251ac497acb1993db67ca91fa26f1c3c841de105d283282ea76e90db"
+    },
+    {
+      "id": "ferryman_20b380a29dd3e2a0",
+      "speaker": "鸦",
+      "sha256": "2fe0268465b9517cedb3818dcc44edd8d4f6e842438f05f6ef6af54a2069b32a"
+    },
+    {
+      "id": "ferryman_0126509490660b86",
+      "speaker": "鸦",
+      "sha256": "9d7a8802ab6624551eacffce5154ca2438a3bb3626d84e9b13404fa1de8c72f4"
+    },
+    {
+      "id": "ferryman_d62a88182c82e834",
+      "speaker": "鸦",
+      "sha256": "fde897ea2f83146fdc92ae74a21d06880210575169db0f78d3c5e26b95b61de9"
+    }
+  ]
+}

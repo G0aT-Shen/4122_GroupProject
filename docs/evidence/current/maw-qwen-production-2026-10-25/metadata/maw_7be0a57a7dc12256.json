@@ -1,0 +1,27 @@
+{
+  "id": "maw_7be0a57a7dc12256",
+  "number": 1,
+  "speaker": "噬渊",
+  "text": "呃啊啊啊啊啊",
+  "mode": "nonverbal",
+  "locations": [
+    "godConversations/maw_01/lines/0"
+  ],
+  "intent": "approved identity introduction",
+  "performance": "approved_A",
+  "synthesis_text": "Hrrrraaaah...",
+  "resource": "Audio/Harbor/whisper_maw",
+  "seed": 56247838,
+  "approved_original": true,
+  "model": "Qwen3-TTS-VoiceDesign approved audition A",
+  "output_sha256": "253d4bc267de2d94c6e28060138c3edecdb512acd5e49063e4ce76164e453979",
+  "raw_sha256": "2e157b1e823a6751c611c3e3735b878df9161135029444b43bfa32904a4c844a",
+  "reference_sha256": "2e157b1e823a6751c611c3e3735b878df9161135029444b43bfa32904a4c844a",
+  "sample_rate": 24000,
+  "channels": 1,
+  "duration_seconds": 2.4,
+  "speaker_reference_cosine": 1.0,
+  "processing": "approved A exact bytes",
+  "subjective_status": "user approved A",
+  "gain_db": 0.9205394661897233
+}

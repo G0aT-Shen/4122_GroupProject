@@ -1,0 +1,58 @@
+{
+  "id": "bishop_13f9020b7ceeb624",
+  "speaker": "潮蚀主教",
+  "text": "你还会……回来。",
+  "resource": "Audio/Dialogue/bishop_13f9020b7ceeb624",
+  "mode": "speech",
+  "locations": [
+    "lines/boss_multirun_sealeddefeated_03"
+  ],
+  "synthesis_text": "你还会……回来。",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "reference_audio": "docs/evidence/current/boss-npc-voice-trial-2026-10-25/qwen-v1/bishop-b-raw.wav",
+  "reference_sha256": "f252b7c7cb232cdf02721c05edb327698dd0731620940b05c8625427c9d1e3dc",
+  "seed": 56928139,
+  "attempt": 0,
+  "batch_ids": [
+    "bishop_13f9020b7ceeb624"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 110,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 1.46,
+  "raw_duration_seconds": 1.52,
+  "peak_dbfs": -4.223,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.97092,
+  "gain_db": 4.251,
+  "batch_generation_seconds": 3.125,
+  "peak_cuda_mib": 4355.9,
+  "output_sha256": "cfa52092dc5aff77f958224416893a16d217fa7f1837a747fbc31f6f2f16914b",
+  "raw_sha256": "829250f49cd377ad7fe3211dddb039ac382d22a322cbc66456a7b2c9a20f6601",
+  "subjective_review": "Reference voice approved; individual line subjective review pending."
+}

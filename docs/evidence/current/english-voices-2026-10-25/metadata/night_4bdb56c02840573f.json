@@ -1,0 +1,62 @@
+{
+  "id": "night_4bdb56c02840573f",
+  "speaker": "缄夜",
+  "text": "You always bring your ear so close.",
+  "mode": "speech",
+  "resource": "Audio/Dialogue/en/night_4bdb56c02840573f",
+  "source_text": "你总把耳朵贴得很近。",
+  "synthesis_text": "You always bring your ear so close.",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "language": "English",
+  "reference_audio": "docs/evidence/current/deity-voice-integration-2026-10-21/sources/night-original-dry.wav",
+  "reference_sha256": "f2b37320adca4ef033d77f540d988de91e4974da24a3a6751c5aaa7c8d253a20",
+  "seed": 47306452,
+  "attempt": 0,
+  "batch_ids": [
+    "night_4bdb56c02840573f",
+    "night_b8f464c6be080c04"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 140,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0.12,
+    "rt60": 0.6,
+    "ir_seed": 4122400,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 3.54,
+  "raw_duration_seconds": 3.2,
+  "peak_dbfs": -11.254,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.97413,
+  "gain_db": -3.092,
+  "contrast_speaker": null,
+  "contrast_reference_cosine": null,
+  "batch_generation_seconds": 6.532,
+  "peak_cuda_mib": 4735.9,
+  "output_sha256": "4f7c51f2cc7613acfda2b1149285f590d29c735e2d18e5d204ae70cf225192f0",
+  "raw_sha256": "a46c8665e29338b48c1c81c1fabd5007c64d0b0e701d12f6ec4fb6c6b22e1930",
+  "subjective_review": "Original voice approved; cross-language timbre and individual English performance require subjective review."
+}

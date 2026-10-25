@@ -1,0 +1,22 @@
+{
+  "status": "partial-observation",
+  "rawProbeStatus": "refused",
+  "concealed": {
+    "elapsed": 0.303161621,
+    "displacement": 0.4499997,
+    "pathLength": 0.44999975,
+    "distanceReduction": 0.4499998,
+    "playerDrift": 0.0,
+    "remainedConcealed": true
+  },
+  "warning": {
+    "elapsed": 0.302307129,
+    "displacement": 0.0,
+    "maxSpeed": 0.0,
+    "playerDrift": 0.239997685,
+    "stillVisible": true,
+    "threatsStillDisabled": true
+  },
+  "conclusion": "Concealed enemy moved 0.45 world units in 0.303 seconds toward a stationary player. During the sampled natural reveal warning the enemy displacement and maximum speed were zero. The full guarded probe was refused because other input or contacts moved the player 0.24 units during the warning interval; it is not counted as a complete measured-pass.",
+  "setup": "Disposable production run, seed 7804, production APIs used to settle the entrance gift and enter the real first combat; player debug positioning and Physics2D clearance checks. No enemy stage/speed/health edits."
+}

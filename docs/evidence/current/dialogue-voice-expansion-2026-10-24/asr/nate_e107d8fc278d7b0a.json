@@ -1,0 +1,14 @@
+{
+  "id": "nate_e107d8fc278d7b0a",
+  "expected": "父亲的死讯，我带回去了。我的手还归我。",
+  "recognized": "父親的死訊我帶回去了 我的手還歸我",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "ee24b9f73bc47446f92c14c6b9ad5412b5dd9da028750c57767554b6524c9a03",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

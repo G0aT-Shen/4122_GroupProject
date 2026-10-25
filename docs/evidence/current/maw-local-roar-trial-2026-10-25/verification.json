@@ -1,0 +1,53 @@
+{
+  "status": "technical_checks_passed_audition_pending",
+  "files": 6,
+  "rows": [
+    {
+      "file": "qwen-a-low-groan.wav",
+      "duration": 10.32,
+      "true_peak_dbfs_4x": -8.881340878060723,
+      "constant_gain_reconstruction_max_error": 1.1897218271661458e-07,
+      "metadata": "qwen-a-low-groan.json"
+    },
+    {
+      "file": "qwen-b-rough-roar.wav",
+      "duration": 2.4,
+      "true_peak_dbfs_4x": -7.2303011459940585,
+      "constant_gain_reconstruction_max_error": 1.1896443687098301e-07,
+      "metadata": "qwen-b-rough-roar.json"
+    },
+    {
+      "file": "qwen-c-two-breaths.wav",
+      "duration": 8.0,
+      "true_peak_dbfs_4x": -10.514630670924669,
+      "constant_gain_reconstruction_max_error": 1.189376691436661e-07,
+      "metadata": "qwen-c-two-breaths.json"
+    },
+    {
+      "file": "sfx-a-guttural.wav",
+      "duration": 6.0,
+      "true_peak_dbfs_4x": -20.354813474399652,
+      "constant_gain_reconstruction_max_error": 1.189755589811603e-07,
+      "metadata": "sfx-a-guttural.json"
+    },
+    {
+      "file": "sfx-b-ancient-groan.wav",
+      "duration": 6.0,
+      "true_peak_dbfs_4x": -13.216387235394638,
+      "constant_gain_reconstruction_max_error": 1.1897507613649327e-07,
+      "metadata": "sfx-b-ancient-groan.json"
+    },
+    {
+      "file": "sfx-c-gravel-roar.wav",
+      "duration": 6.0,
+      "true_peak_dbfs_4x": -14.806947112435791,
+      "constant_gain_reconstruction_max_error": 1.1897345395233544e-07,
+      "metadata": "sfx-c-gravel-roar.json"
+    }
+  ],
+  "models_run_locally": true,
+  "runtime_manifest_and_all_159_deity_resources_unchanged": true,
+  "listened": false,
+  "selection": "No winner chosen without listening",
+  "audioldm_license_scope": "Non-commercial model; research audition only"
+}

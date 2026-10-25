@@ -1,0 +1,26 @@
+{
+  "success": true,
+  "command": "command run_script",
+  "data": {
+    "command": "run_script",
+    "parameters": {
+      "entry": "DeityVoiceRuntimeCheck.Restore",
+      "file": "docs/evidence/current/deity-voice-integration-2026-10-21/runtime-check.cs"
+    },
+    "result": {
+      "diagnostics": [],
+      "compileMs": 95,
+      "executeMs": 286,
+      "assemblyName": "PipelineRunScript_runtime-check_dd8eb9a435c647fdaf50c8972e24b5bf",
+      "success": true,
+      "result": "Original clean scene setup and audio preference values/key existence restored."
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7801,
+      "projectPath": "E:\\4122Game\\4122_GroupProject"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

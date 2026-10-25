@@ -1,0 +1,19 @@
+{
+  "id": "nate_200a863789e8e33b",
+  "expected": "死讯里写的是父亲，连义肢的旧伤都有记录。我没有认错人。",
+  "recognized": "此讯里写的是父亲,连意志的旧伤都有记录。我没有认错人。",
+  "character_error_rate": 0.125,
+  "pinyin_error_rate": 0.0417,
+  "pinyin_edit_distance": 1,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "a363d546b4aeed09ac4224ecf7912cdbe615448b7de82bd32cbd7ba746813fac",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false,
+  "independent_recheck": {
+    "model": "Systran/faster-whisper-medium",
+    "recognized": "死訊里寫的是父親,連抑制的舊傷都有記錄,我沒有認錯人。",
+    "pinyin_edit_distance": 0
+  }
+}

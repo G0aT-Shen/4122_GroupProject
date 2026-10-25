@@ -1,0 +1,31 @@
+{
+  "id": "sun_6dd26e3ccfaac6b4",
+  "expected": "祂也用了那个“借”字？",
+  "recognized": "他也用了那个戒指",
+  "model": "sherpa-onnx-sensevoice-int8",
+  "source_sha256": "fe5aea162b8f199830ef1e9c5c7a5358298e4d77288d319f9dba2ce889225ccc",
+  "text_prompt": null,
+  "pinyin_edit_distance": 1,
+  "best_catalog_matches": [
+    {
+      "distance": 1,
+      "id": "sun_6dd26e3ccfaac6b4"
+    },
+    {
+      "distance": 7,
+      "id": "sun_13ca69e26d6d3e89"
+    },
+    {
+      "distance": 7,
+      "id": "sun_607a5bad8855fa73"
+    }
+  ],
+  "status": "screen_pass",
+  "listened": false,
+  "independent_recheck": {
+    "model": "Systran/faster-whisper-medium",
+    "recognized": "他也用了那个戒子",
+    "pinyin_edit_distance": 0,
+    "text_prompt": null
+  }
+}

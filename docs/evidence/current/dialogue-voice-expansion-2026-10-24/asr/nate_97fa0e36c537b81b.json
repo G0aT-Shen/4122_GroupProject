@@ -1,0 +1,14 @@
+{
+  "id": "nate_97fa0e36c537b81b",
+  "expected": "他把字留下来。名字却刮得那么干净。",
+  "recognized": "他把字留下來,名字卻刮得那麼乾淨。",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "77502e21f817b41cfe508225816a811ad828a6decd045aeab88cf1ee9c129d31",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

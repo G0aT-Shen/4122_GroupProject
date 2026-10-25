@@ -1,0 +1,14 @@
+{
+  "id": "night_6013b809f3b5933b",
+  "expected": "You made that distinction yourself.",
+  "recognized": "You made that distinction yourself.",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "30473d0992980c0499e6f5eb5bbf47b3a2d2eae7f389c3701b2f59c9f7a0edb3",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

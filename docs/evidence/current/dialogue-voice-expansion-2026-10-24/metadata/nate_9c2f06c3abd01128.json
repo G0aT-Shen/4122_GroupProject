@@ -1,0 +1,57 @@
+{
+  "id": "nate_9c2f06c3abd01128",
+  "speaker": "奈特·沃德",
+  "text": "人门没有开过。我也不会替他坐进去。",
+  "resource": "Audio/Dialogue/nate_9c2f06c3abd01128",
+  "mode": "speech",
+  "locations": [
+    "godConversations/sun_multirun_sealed_02/lines/1"
+  ],
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "reference_audio": "docs/evidence/current/protagonist-voice-trial-2026-10-24/qwen-v1/nate-a-raw.wav",
+  "reference_sha256": "87d6ad4026ffefbcb26ce8e40d487ee4ab1ef6e73722b0ed04eac9f13bf7eb94",
+  "seed": 45984844,
+  "attempt": 0,
+  "batch_ids": [
+    "nate_9c2f06c3abd01128",
+    "nate_28e02c19009d269b"
+  ],
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 180,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 3.74,
+  "raw_duration_seconds": 3.84,
+  "peak_dbfs": -6.011,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.98799,
+  "gain_db": -1.013,
+  "batch_generation_seconds": 6.391,
+  "peak_cuda_mib": 4649.4,
+  "output_sha256": "0e162326fa276f47e54d91078cd56b97690f13830b5a6db6835c403736f0c412",
+  "raw_sha256": "eedd95b50dc2c89fdc510516d8da0687a0506f082221a07581dd627a142c9765",
+  "subjective_review": "Reference voice approved; individual line subjective review pending."
+}

@@ -1,0 +1,46 @@
+{
+  "id": "maw_a91f1457d50fffb7",
+  "number": 37,
+  "text": "这一口气。你倒攥得紧。",
+  "intent": "noticing a tightly held breath",
+  "planned_sfx_duration": 2,
+  "recipe": "single_complete_breath",
+  "segments": [
+    {
+      "source_index": 0,
+      "file": "Charon_from_Hades_(2_#1-1792903222299.wav",
+      "sha256": "1feeca6b627510613f4845a74e5c93fc5ab927b4c1dfbddd6baf19dcb62626cf",
+      "rate": 48000,
+      "channels": 2,
+      "frames": 96000,
+      "start_frame": 5760,
+      "end_frame": 96000,
+      "gain_db": 11.911897871898622,
+      "output_start_frame": 2400,
+      "output_end_frame": 92640,
+      "fade_in_frames": 960,
+      "fade_out_frames": 960
+    }
+  ],
+  "gap_frames": 0,
+  "final_gain_db": 0.04789963924142171,
+  "duration_seconds": 2.01,
+  "sample_rate": 48000,
+  "channels": 2,
+  "peak_dbfs": -9.167387431564675,
+  "true_peak_dbfs_4x": -9.161860056533605,
+  "active_rms_dbfs": -22.000000012474104,
+  "seam_max_step": 0.0,
+  "sha256": "284f3b3ed61911ed5fe452374217e8838dbe62cacba32595d2a458375544bd28",
+  "listened": false,
+  "processing": {
+    "pitch_changed": false,
+    "speed_changed": false,
+    "effects": [],
+    "outer_fades_ms": 20,
+    "pad_ms": [
+      50,
+      80
+    ]
+  }
+}

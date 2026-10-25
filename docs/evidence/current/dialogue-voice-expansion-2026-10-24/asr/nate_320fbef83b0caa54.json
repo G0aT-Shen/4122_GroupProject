@@ -1,0 +1,14 @@
+{
+  "id": "nate_320fbef83b0caa54",
+  "expected": "我看着它合到槽底。",
+  "recognized": "我看着它河到草底",
+  "character_error_rate": 0.25,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "6b8e8b1869fa59c00939356c7c836772e0cd79490a6e3154d2c63686bb3e760a",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

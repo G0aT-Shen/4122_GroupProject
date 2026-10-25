@@ -1,0 +1,14 @@
+{
+  "id": "nate_a0525565ada7c8fb",
+  "expected": "看见，不算你的。",
+  "recognized": "看見,不算你的",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "013031134ff3b201a38bb93f10698f0d5b8378aa0eb58f3a12c23c573970ac1e",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

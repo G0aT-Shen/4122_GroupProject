@@ -56,6 +56,29 @@ namespace Whisper.Tests.PlayMode
 
         private void CountRun() => _runStarts++;
 
+        [UnityTest]
+        public IEnumerator OrdinaryDeparturesUseTheirPreviewAndExplicitSeedsRemainReproducible()
+        {
+            var firstPreview = _campaign.NextDepartureSeed;
+            Assert.That(_campaign.NextDepartureSeed, Is.EqualTo(firstPreview));
+            Assert.That(_campaign.StartNextDeparture(), Is.True);
+            Assert.That(_campaign.Graph.Seed, Is.EqualTo(firstPreview));
+            _bridge.ReturnHome();
+            var nextPreview = _campaign.NextDepartureSeed;
+            Assert.That(nextPreview, Is.Not.EqualTo(firstPreview));
+            Assert.That(_campaign.StartNextDeparture(), Is.True);
+            Assert.That(_campaign.Graph.Seed, Is.EqualTo(nextPreview));
+            var reserved = _campaign.NextDepartureSeed;
+            _campaign.StartSeededRun(-732);
+            var firstCards = _campaign.PreparedBlessingReward.Candidates.Select(card => card.Id).ToArray();
+            var firstRoute = _campaign.Graph.Nodes.Select(node => node.Kind).ToArray();
+            _campaign.StartSeededRun(-732);
+            Assert.That(_campaign.Graph.Nodes.Select(node => node.Kind), Is.EqualTo(firstRoute));
+            Assert.That(_campaign.PreparedBlessingReward.Candidates.Select(card => card.Id), Is.EqualTo(firstCards));
+            Assert.That(_campaign.NextDepartureSeed, Is.EqualTo(reserved), "Explicit replay must not consume the ordinary departure preview.");
+            yield return null;
+        }
+
         [UnityTearDown]
         public IEnumerator Teardown()
         {
@@ -173,6 +196,29 @@ namespace Whisper.Tests.PlayMode
         }
 
         [UnityTest]
+        public IEnumerator DisablingCrossingAfterPlayerDestructionDoesNotAccessItsTransform()
+        {
+            yield return BoardThroughStation();
+            var departure = Departure;
+            Assert.That(departure.AwaitingDeparture, Is.True);
+
+            // Force the scene-unload order that previously threw in RestoreActors:
+            // the native player Transform is gone while the home and bridge still exist.
+            // DestroyImmediate makes that order deterministic without advancing a frame
+            // through gameplay code whose entire player is intentionally being removed.
+            UnityEngine.Object.DestroyImmediate(_campaign.PlayerObject);
+            _bridge.gameObject.SetActive(false);
+            Assert.That(departure.Phase, Is.EqualTo(HomeDepartureSequence.DeparturePhase.Idle));
+            Assert.That(_runStarts, Is.Zero);
+            Assert.That(_bridge.Progress.State.ActiveRunId, Is.Empty);
+
+            // Teardown the rest of the production hierarchy before its next Update.
+            UnityEngine.Object.Destroy(_campaign.gameObject);
+            yield return null;
+            LogAssert.NoUnexpectedReceived();
+        }
+
+        [UnityTest]
         public IEnumerator DepartCommitsOneRunAtArrivalAndReturningHomeResetsTheFerry()
         {
             var home = _bridge.Home;
@@ -195,7 +241,8 @@ namespace Whisper.Tests.PlayMode
 
             yield return Until(() => !_bridge.InHome && !Departure.Busy, 8, "Sailing arrival");
             Assert.That(_campaign.CurrentNodeId, Is.EqualTo(RoomGraph.EntranceId));
-            Assert.That(_campaign.BlessingChoiceOpen, Is.True, "The first blessing still belongs to the courtyard arrival.");
+            Assert.That(_campaign.BlessingRewardReady, Is.True, "The first blessing waits in the courtyard for a world interaction.");
+            Assert.That(_campaign.BlessingChoiceOpen, Is.False);
             Assert.That(_campaign.Graph, Is.Not.Null);
             Assert.That(Body.simulated, Is.True);
             Assert.That(_runStarts, Is.EqualTo(1));
@@ -246,6 +293,12 @@ namespace Whisper.Tests.PlayMode
             Assert.That(_bridge.Home.TryInteract(), Is.False, "Home interactions are suspended during boarding.");
             Assert.That(_bridge.Progress.State.ActiveRunId, Is.Empty);
             yield return Until(() => Departure.AwaitingDeparture && _bridge.Facilities.MenuOpen, 8, "Boarding and seated conversation");
+            Assert.That(_bridge.Facilities.ConversationOpen, Is.True);
+            yield return null;
+            yield return new WaitForSecondsRealtime(.21f);
+            _bridge.Facilities.ConversationView.ContinueButton.onClick.Invoke();
+            yield return Until(() => _bridge.Facilities.View.IsOpen, 3, "Ferryman preparation details after conversation");
+            yield return new WaitForSecondsRealtime(.21f);
         }
 
         private static IEnumerator Until(Func<bool> predicate, float timeout, string operation)

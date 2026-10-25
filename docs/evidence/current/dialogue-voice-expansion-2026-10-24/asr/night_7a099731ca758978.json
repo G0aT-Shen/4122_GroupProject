@@ -1,0 +1,14 @@
+{
+  "id": "night_7a099731ca758978",
+  "expected": "两边都在响。你把那个人的名字压在底下。",
+  "recognized": "兩邊都在想你把那個人的名字壓在底下",
+  "character_error_rate": 0.0588,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "7579cc3ce8f24f8266d744127d5c3feb0f637bf3d611c49ce8ec85f591bd0df9",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

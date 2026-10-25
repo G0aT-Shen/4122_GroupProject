@@ -1,0 +1,14 @@
+{
+  "id": "nate_9263228a9dd7e710",
+  "expected": "还没到求你的时候。",
+  "recognized": "還沒到求你的時候。",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "751b7d9305bbb6e754f079881eb6265ab5d112d750a4a14866b8c599108fd3f5",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

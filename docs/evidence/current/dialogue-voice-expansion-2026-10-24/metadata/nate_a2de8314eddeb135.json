@@ -1,0 +1,57 @@
+{
+  "id": "nate_a2de8314eddeb135",
+  "speaker": "奈特·沃德",
+  "text": "我只听见了。还没答应你什么。",
+  "resource": "Audio/Dialogue/nate_a2de8314eddeb135",
+  "mode": "speech",
+  "locations": [
+    "godConversations/maw_02/lines/1"
+  ],
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "reference_audio": "docs/evidence/current/protagonist-voice-trial-2026-10-24/qwen-v1/nate-a-raw.wav",
+  "reference_sha256": "87d6ad4026ffefbcb26ce8e40d487ee4ab1ef6e73722b0ed04eac9f13bf7eb94",
+  "seed": 50207555,
+  "attempt": 0,
+  "batch_ids": [
+    "nate_b9d26232bce05c31",
+    "nate_a2de8314eddeb135"
+  ],
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 157,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 3.18,
+  "raw_duration_seconds": 3.44,
+  "peak_dbfs": -3.935,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.98779,
+  "gain_db": -0.828,
+  "batch_generation_seconds": 6.156,
+  "peak_cuda_mib": 4649.4,
+  "output_sha256": "cd3a22703a496a1e6b4b310b3436564ba0e784837085eeda6363e3abc90a82d8",
+  "raw_sha256": "ebf471102057220968a9b83643c18134d898d86c671e12b9cf2cf02b9d117a64",
+  "subjective_review": "Reference voice approved; individual line subjective review pending."
+}

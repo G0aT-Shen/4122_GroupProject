@@ -1,0 +1,14 @@
+{
+  "id": "nate_5b167084d0bd7204",
+  "expected": "Father died in the chamber. I won't keep reciting those words for the bishop.",
+  "recognized": "Father died in the chamber. I won't keep reciting those words for the bishop.",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "3d4480befd31ab287332a0b7104d5d73d05df64f3211b9e4af2716588d4956e9",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

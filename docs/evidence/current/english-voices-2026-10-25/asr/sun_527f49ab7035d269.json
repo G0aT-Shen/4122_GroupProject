@@ -1,0 +1,14 @@
+{
+  "id": "sun_527f49ab7035d269",
+  "expected": "You've watched the fire for a long time.",
+  "recognized": "You've watched the fire for a long time.",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "631cbd2bddff24e37391d3139442efda17e2e8c775b49680634e8f71696d8592",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

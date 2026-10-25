@@ -1,0 +1,25 @@
+{
+  "id": "sun_e5be3d6d7e78f629",
+  "expected": "两道痕都还在。你却只盯那张纸。",
+  "recognized": "两道痕都还在你却只定那张纸",
+  "model": "sherpa-onnx-sensevoice-int8",
+  "source_sha256": "045c5b9feece7224637fff6062adc0b56e59ba22649f4df70c9fca46885197fa",
+  "text_prompt": null,
+  "pinyin_edit_distance": 0,
+  "best_catalog_matches": [
+    {
+      "distance": 0,
+      "id": "sun_e5be3d6d7e78f629"
+    },
+    {
+      "distance": 10,
+      "id": "sun_e0ea2d400b468d09"
+    },
+    {
+      "distance": 11,
+      "id": "sun_13ca69e26d6d3e89"
+    }
+  ],
+  "status": "screen_pass",
+  "listened": false
+}

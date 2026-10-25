@@ -1,0 +1,58 @@
+{
+  "id": "bishop_4a5005979424f3cc",
+  "speaker": "潮蚀主教",
+  "text": "别……停下。",
+  "resource": "Audio/Dialogue/bishop_4a5005979424f3cc",
+  "mode": "speech",
+  "locations": [
+    "lines/boss_defeated_01"
+  ],
+  "synthesis_text": "别……停下。",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "reference_audio": "docs/evidence/current/boss-npc-voice-trial-2026-10-25/qwen-v1/bishop-b-raw.wav",
+  "reference_sha256": "f252b7c7cb232cdf02721c05edb327698dd0731620940b05c8625427c9d1e3dc",
+  "seed": 55100598,
+  "attempt": 0,
+  "batch_ids": [
+    "bishop_4a5005979424f3cc"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 100,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 1.36,
+  "raw_duration_seconds": 1.76,
+  "peak_dbfs": -7.153,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.98103,
+  "gain_db": -1.2,
+  "batch_generation_seconds": 3.156,
+  "peak_cuda_mib": 4333.4,
+  "output_sha256": "18c1fe295d473e415f5c6d6eeeaae479f26855111b585db9d1c2f8991c909de9",
+  "raw_sha256": "b8d94e8e016b9ac2b3ff52dfa15ac5ff507cf339e1bf4b9cef924a782d00475f",
+  "subjective_review": "Reference voice approved; individual line subjective review pending."
+}

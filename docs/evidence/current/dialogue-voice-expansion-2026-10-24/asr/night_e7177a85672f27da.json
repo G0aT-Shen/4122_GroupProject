@@ -1,0 +1,14 @@
+{
+  "id": "night_e7177a85672f27da",
+  "expected": "那就别替祂接下去。",
+  "recognized": "那就别替他接下去",
+  "character_error_rate": 0.125,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "ebdb083439c80f065c2f4eba77785dca26013bf486178bc550bf8f90ef1d869f",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

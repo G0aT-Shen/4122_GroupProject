@@ -1,0 +1,14 @@
+{
+  "id": "night_1ecb11fbe77958e9",
+  "expected": "You've spent a long time reading that blurred line.",
+  "recognized": "You've spent a long time reading that blurred line.",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "2116d1ad6bde8bcf4b37eaba53c6fcf0c9515fd5be2efa986a2fb999bdedd806",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

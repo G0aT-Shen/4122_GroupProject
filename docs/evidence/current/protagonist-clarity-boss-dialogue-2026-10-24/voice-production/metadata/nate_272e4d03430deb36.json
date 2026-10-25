@@ -1,0 +1,59 @@
+{
+  "id": "nate_272e4d03430deb36",
+  "speaker": "奈特·沃德",
+  "text": "我借的是缄夜的力量，没答应把自己交给祂。",
+  "resource": "Audio/Dialogue/nate_272e4d03430deb36",
+  "mode": "speech",
+  "locations": [
+    "blessingAcquisitionConversations/sun_after_night/lines/1"
+  ],
+  "synthesis_text": "我借的是坚夜的力量，没答应把自己交给祂。",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "reference_audio": "docs/evidence/current/protagonist-voice-trial-2026-10-24/qwen-v1/nate-a-raw.wav",
+  "reference_sha256": "87d6ad4026ffefbcb26ce8e40d487ee4ab1ef6e73722b0ed04eac9f13bf7eb94",
+  "seed": 45336726,
+  "attempt": 0,
+  "batch_ids": [
+    "nate_4f4743f3048a75c1",
+    "nate_272e4d03430deb36"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 204,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 4.04,
+  "raw_duration_seconds": 3.84,
+  "peak_dbfs": -3.0,
+  "active_rms_dbfs": -22.224,
+  "speaker_reference_cosine": 0.99087,
+  "gain_db": -1.723,
+  "batch_generation_seconds": 10.609,
+  "peak_cuda_mib": 4713.7,
+  "output_sha256": "25ba4e7a8911ea95c9911b124e93fa748596565ff8a93700f4551550d9a194c9",
+  "raw_sha256": "40d90917388282a660cff2b480dca34c8a5a1de92ffa400c8c367c1675b076cb",
+  "subjective_review": "Reference voice approved; individual line subjective review pending."
+}

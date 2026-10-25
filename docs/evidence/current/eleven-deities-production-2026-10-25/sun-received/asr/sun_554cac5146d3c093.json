@@ -1,0 +1,25 @@
+{
+  "id": "sun_554cac5146d3c093",
+  "expected": "你的手背已经热了。",
+  "recognized": "你的手背已经热了",
+  "model": "sherpa-onnx-sensevoice-int8",
+  "source_sha256": "0194ffc6b214481e7a54d62f5172368889e3b02a92c84d4094e9616d1035af1e",
+  "text_prompt": null,
+  "pinyin_edit_distance": 0,
+  "best_catalog_matches": [
+    {
+      "distance": 0,
+      "id": "sun_554cac5146d3c093"
+    },
+    {
+      "distance": 4,
+      "id": "sun_757e80b556d98aa1"
+    },
+    {
+      "distance": 6,
+      "id": "sun_3e17d76efc50be81"
+    }
+  ],
+  "status": "screen_pass",
+  "listened": false
+}

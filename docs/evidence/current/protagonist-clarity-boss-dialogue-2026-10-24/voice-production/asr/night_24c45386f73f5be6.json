@@ -1,0 +1,14 @@
+{
+  "id": "night_24c45386f73f5be6",
+  "expected": "你拒绝的这句话，也有声音。",
+  "recognized": "你拒绝的这句话也有声音",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "ca29db7ef20d856eb7abad6a2b6c9f371839d9d0a707cbaf8b469a388291d22c",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

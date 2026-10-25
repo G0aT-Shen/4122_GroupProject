@@ -1,0 +1,60 @@
+{
+  "id": "sun_a1618bfd30cf8e93",
+  "speaker": "燧日",
+  "text": "You didn't close your eyes when the copper fell.",
+  "resource": "Audio/Dialogue/en/sun_a1618bfd30cf8e93",
+  "mode": "speech",
+  "source_text": "那片铜落下时，你没有闭眼。",
+  "synthesis_text": "You didn't close your eyes when the copper fell.",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "language": "English",
+  "reference_audio": "Assets/_Project/Resources/Audio/Harbor/whisper_sun.wav",
+  "reference_sha256": "f31285d06e9dc7ea2fae82e8f3e172583b3b02d6d5067ce9e5b2960dbc2f9f9a",
+  "seed": 46510366,
+  "attempt": 0,
+  "batch_ids": [
+    "sun_f35d9b9d143f6cac",
+    "sun_a1618bfd30cf8e93"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 140,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 3.2,
+  "raw_duration_seconds": 2.96,
+  "peak_dbfs": -6.657,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.95434,
+  "gain_db": -0.838,
+  "contrast_speaker": null,
+  "contrast_reference_cosine": null,
+  "batch_generation_seconds": 12.25,
+  "peak_cuda_mib": 4864.3,
+  "output_sha256": "744dda428d1414431f27dbbbdbe30b167fb25230a67287e05d9940bbe56168a5",
+  "raw_sha256": "852280102948b2b88c9cb941ac53c500b153ad094b2b394ee2531170f4f837f7",
+  "subjective_review": "Original voice approved; cross-language timbre and individual English performance require subjective review."
+}

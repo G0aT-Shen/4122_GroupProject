@@ -1,0 +1,14 @@
+{
+  "id": "night_daf4342976c4ce07",
+  "expected": "我听见的，是你。",
+  "recognized": "我听见的是你",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "784a1feea6bb24dd6744e62525b06e2036b6ad7da5e843ed19c9d2fb05e562bd",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

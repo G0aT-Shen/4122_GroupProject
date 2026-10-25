@@ -1,0 +1,14 @@
+{
+  "id": "nate_c87d77c11369a234",
+  "expected": "你的声音，也不全从那道窗来。",
+  "recognized": "你的聲音也不全從那道窗來",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "ab5bda11d81ceab4acec14c452826819495ceaaa88a19db0d632e0a3a70f3999",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

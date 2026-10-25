@@ -1,0 +1,25 @@
+{
+  "id": "sun_1e08ed260696ed3c",
+  "expected": "现在，你又望着我。",
+  "recognized": "现在你又望着我",
+  "model": "sherpa-onnx-sensevoice-int8",
+  "source_sha256": "a1c04351593fbd91fb9596e01f9bd01ac8454c3ff16bf279c39422f82dafb63c",
+  "text_prompt": null,
+  "pinyin_edit_distance": 0,
+  "best_catalog_matches": [
+    {
+      "distance": 0,
+      "id": "sun_1e08ed260696ed3c"
+    },
+    {
+      "distance": 6,
+      "id": "sun_668d0c74c6a6c684"
+    },
+    {
+      "distance": 6,
+      "id": "sun_718c6af9dd23a193"
+    }
+  ],
+  "status": "screen_pass",
+  "listened": false
+}

@@ -1,0 +1,14 @@
+{
+  "id": "nate_0d1625c6c103949f",
+  "expected": "我还有地方要去。",
+  "recognized": "我還有地方要去",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "c370db978a0c840f66a3a6783400ede60cbdcbc343b158899e8ccf359cb2cdc2",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

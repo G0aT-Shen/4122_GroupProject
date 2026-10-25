@@ -1,0 +1,27 @@
+{
+  "id": "nate_7e3e73e3f6e8332b",
+  "expected": "I only sealed the chamber's pipe. Kindled Sun and Devouring Maw's voices didn't vanish with it.",
+  "recognized": "I only sealed the chamber's pipe. Kindled Sun and devouring Ma's voices didn't vanish with it.",
+  "word_edit_distance": 1,
+  "word_error_rate": 0.0588,
+  "status": "screen_pass",
+  "sha256": "22993a20eea9ab36180632e709c3099843057642b0fabc5bcc4e384fefc44a70",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false,
+  "limited_lexicon_recheck": {
+    "model": "Systran/faster-whisper-medium",
+    "recognized": "I only sealed the chamber's pipe. Kindled Sun and Devouring Maw's voices didn't vanish with it.",
+    "word_edit_distance": 0,
+    "text_prompt": "Game character names: Kindled Sun; Muted Night; Devouring Maw.",
+    "whole_target_sentence_supplied": false,
+    "eligibility": "At least one unprompted hypothesis matches every word outside the three deity names.",
+    "unprompted_name_only_hypothesis": {
+      "model": "Systran/faster-whisper-small",
+      "recognized": "I only sealed the chamber's pipe. Kindled Sun and devouring Ma's voices didn't vanish with it."
+    },
+    "human_listening": false
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "id": "night_6013b809f3b5933b",
+  "speaker": "缄夜",
+  "text": "这句话，是你自己分开的。",
+  "resource": "Audio/Dialogue/night_6013b809f3b5933b",
+  "mode": "speech",
+  "locations": [
+    "godConversations/night_multirun_sealed_01/lines/2"
+  ],
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "reference_audio": "docs/evidence/current/deity-voice-integration-2026-10-21/sources/night-original-dry.wav",
+  "reference_sha256": "f2b37320adca4ef033d77f540d988de91e4974da24a3a6751c5aaa7c8d253a20",
+  "seed": 57541054,
+  "attempt": 0,
+  "batch_ids": [
+    "night_9b6c0d3f95d48102",
+    "night_6013b809f3b5933b"
+  ],
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 141,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0.12,
+    "rt60": 0.6,
+    "ir_seed": 4122400,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 3.72,
+  "raw_duration_seconds": 3.36,
+  "peak_dbfs": -8.651,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.98718,
+  "gain_db": -0.719,
+  "batch_generation_seconds": 6.313,
+  "peak_cuda_mib": 4649.4,
+  "output_sha256": "1e23007c7ca6ae40430456a90d9f6b5c5e2bba084a5b5f4d5267f7cf41d94e1c",
+  "raw_sha256": "92b1f3d96d4722a6127b7b130c07da4ce8af09b41b78b18b062fdc505c398003",
+  "subjective_review": "Reference voice approved; individual line subjective review pending."
+}

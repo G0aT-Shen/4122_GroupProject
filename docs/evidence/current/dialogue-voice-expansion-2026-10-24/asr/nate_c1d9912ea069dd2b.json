@@ -1,0 +1,14 @@
+{
+  "id": "nate_c1d9912ea069dd2b",
+  "expected": "我借祂的东西，没答应归祂。",
+  "recognized": "我借他的东西没答应归他。",
+  "character_error_rate": 0.1818,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "7eac2224902e9e4c1cfb125bb7b6d78221beb563f1b8300eec90f5a155c1958c",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

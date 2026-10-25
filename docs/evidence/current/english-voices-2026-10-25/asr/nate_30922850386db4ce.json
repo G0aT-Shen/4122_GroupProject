@@ -1,0 +1,14 @@
+{
+  "id": "nate_30922850386db4ce",
+  "expected": "Father really is dead. The register records his name beside the damage to his prosthesis.",
+  "recognized": "Father really is dead. The register records his name beside the damage to his prosthesis.",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "7e8c5fd3fb892bd7529c98b79b14de547a7fe38f7a9084abba7b80bc0983f74b",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

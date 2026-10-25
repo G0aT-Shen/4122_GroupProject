@@ -1,0 +1,14 @@
+{
+  "id": "doctor_a80903ed4a972db6",
+  "expected": "眼底全是血丝。脉倒很稳。",
+  "recognized": "眼底全是血丝脉道很稳",
+  "sha256": "734c654cb899c391fe338e885938c0fad1224b3b5b807f4467b05ce6f938e868",
+  "model": "sherpa-onnx-sense-voice-int8",
+  "device": "cpu",
+  "text_prompt": null,
+  "human_listening": false,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "policy": 1,
+  "pronunciation_policy": "Toneless pinyin screen; contextual 系 in 绳还系着 = ji4. ASR does not establish tone accuracy."
+}

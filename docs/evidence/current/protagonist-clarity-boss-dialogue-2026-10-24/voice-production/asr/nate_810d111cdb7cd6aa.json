@@ -1,0 +1,14 @@
+{
+  "id": "nate_810d111cdb7cd6aa",
+  "expected": "这页写着“把我划掉”。我没动后面的空白。",
+  "recognized": "這頁寫著 把我畫掉 我沒動後面的空白",
+  "character_error_rate": 0.0625,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "ae084ffd78c54aa8feaea55826d51091385e2f7710606af6c65ceaf56da99f36",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

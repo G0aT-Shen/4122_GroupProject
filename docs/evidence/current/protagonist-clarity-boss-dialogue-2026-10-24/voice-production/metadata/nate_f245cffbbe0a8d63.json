@@ -1,0 +1,59 @@
+{
+  "id": "nate_f245cffbbe0a8d63",
+  "speaker": "奈特·沃德",
+  "text": "噬渊的低吟还在耳边，但我没答应替祂开口。",
+  "resource": "Audio/Dialogue/nate_f245cffbbe0a8d63",
+  "mode": "speech",
+  "locations": [
+    "blessingAcquisitionConversations/night_after_maw/lines/1"
+  ],
+  "synthesis_text": "噬渊的低吟还在耳边，但我没答应替祂开口。",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "reference_audio": "docs/evidence/current/protagonist-voice-trial-2026-10-24/qwen-v1/nate-a-raw.wav",
+  "reference_sha256": "87d6ad4026ffefbcb26ce8e40d487ee4ab1ef6e73722b0ed04eac9f13bf7eb94",
+  "seed": 48896552,
+  "attempt": 0,
+  "batch_ids": [
+    "nate_78b8ff3f4acd4848",
+    "nate_f245cffbbe0a8d63"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 258,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 4.04,
+  "raw_duration_seconds": 4.88,
+  "peak_dbfs": -5.532,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.99094,
+  "gain_db": -1.874,
+  "batch_generation_seconds": 13.484,
+  "peak_cuda_mib": 4713.7,
+  "output_sha256": "e3bb74dec491be7553e42d0072bdcd9f6da3e8762a965006cda5c03db585b1c9",
+  "raw_sha256": "0794bcb826ac79632f083f7b92f76ed4731f58bb89f93c3871bee789c56e0f6d",
+  "subjective_review": "Reference voice approved; individual line subjective review pending."
+}

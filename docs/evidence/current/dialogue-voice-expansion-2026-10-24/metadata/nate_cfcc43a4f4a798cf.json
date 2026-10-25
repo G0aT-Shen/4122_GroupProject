@@ -1,0 +1,57 @@
+{
+  "id": "nate_cfcc43a4f4a798cf",
+  "speaker": "奈特·沃德",
+  "text": "擦过了。接缝里一直往外渗。",
+  "resource": "Audio/Dialogue/nate_cfcc43a4f4a798cf",
+  "mode": "speech",
+  "locations": [
+    "godConversations/sun_05/lines/1"
+  ],
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "reference_audio": "docs/evidence/current/protagonist-voice-trial-2026-10-24/qwen-v1/nate-a-raw.wav",
+  "reference_sha256": "87d6ad4026ffefbcb26ce8e40d487ee4ab1ef6e73722b0ed04eac9f13bf7eb94",
+  "seed": 50257491,
+  "attempt": 0,
+  "batch_ids": [
+    "nate_cfcc43a4f4a798cf",
+    "nate_b99674aad1532b04"
+  ],
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 149,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 3.6,
+  "raw_duration_seconds": 3.68,
+  "peak_dbfs": -5.16,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.98871,
+  "gain_db": -1.398,
+  "batch_generation_seconds": 6.469,
+  "peak_cuda_mib": 4649.4,
+  "output_sha256": "727c7744b6fb3e97aeadbdaaaaebc469da8c99b357559298316e456d08fbf780",
+  "raw_sha256": "8affbbfc6ffcb48cc2ad2324d69859e505ccd58fef6e461b8299b0b008e25cea",
+  "subjective_review": "Reference voice approved; individual line subjective review pending."
+}

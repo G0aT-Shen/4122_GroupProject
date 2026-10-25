@@ -1,0 +1,14 @@
+{
+  "id": "nate_9ec588d84a62d536",
+  "expected": "The name on the tag was scraped away. At the end of the register, someone seems to have traced over the words.",
+  "recognized": "The name on the tag was scraped away. At the end of the register, someone seems to have traced over the words.",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "7399cae50567fe5b5a99bb205f03e4ee9e53fc6d4a1d2271e007a1bef18b2c86",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

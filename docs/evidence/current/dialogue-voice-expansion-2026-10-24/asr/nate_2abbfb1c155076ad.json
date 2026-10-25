@@ -1,0 +1,14 @@
+{
+  "id": "nate_2abbfb1c155076ad",
+  "expected": "松开也会响。接缝里的声音。",
+  "recognized": "鬆開也會響,接縫裡的聲音。",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "453c032dff9c78eeff820e8b6c47f019b52140a7cb9f0bd2f8e6af4365f400e6",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

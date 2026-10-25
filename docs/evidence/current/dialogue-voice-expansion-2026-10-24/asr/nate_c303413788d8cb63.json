@@ -1,0 +1,14 @@
+{
+  "id": "nate_c303413788d8cb63",
+  "expected": "这双手还听我的。",
+  "recognized": "這雙手還聽我的",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "ffc726c5657d52b902b1efe5e258364ed423a493d461792b5e079f0ea0af0ca6",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

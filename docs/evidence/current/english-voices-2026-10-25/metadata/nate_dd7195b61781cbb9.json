@@ -1,0 +1,60 @@
+{
+  "id": "nate_dd7195b61781cbb9",
+  "speaker": "奈特·沃德",
+  "text": "It makes that sound even when I let go. It's coming from the prosthesis joint.",
+  "mode": "speech",
+  "resource": "Audio/Dialogue/en/nate_dd7195b61781cbb9",
+  "source_text": "我松开手也会响。那声音是从义肢的接缝里传出来的。",
+  "synthesis_text": "It makes that sound even when I let go. It's coming from the prosthesis joint.",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "language": "English",
+  "reference_audio": "docs/evidence/current/protagonist-voice-trial-2026-10-24/qwen-v1/nate-a-raw.wav",
+  "reference_sha256": "87d6ad4026ffefbcb26ce8e40d487ee4ab1ef6e73722b0ed04eac9f13bf7eb94",
+  "seed": 46812590,
+  "attempt": 0,
+  "batch_ids": [
+    "nate_dd7195b61781cbb9",
+    "nate_4334aa5363cd9da6"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 177,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 5.46,
+  "raw_duration_seconds": 6.08,
+  "peak_dbfs": -3.604,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.98445,
+  "gain_db": -1.196,
+  "contrast_speaker": null,
+  "contrast_reference_cosine": null,
+  "batch_generation_seconds": 12.219,
+  "peak_cuda_mib": 4752.4,
+  "output_sha256": "63b6a6285884d1f0b89174603218eccec5ddefd74ef5cfc48661095f70a3c6e1",
+  "raw_sha256": "ee2ff1b7c3b0f11495d849da8c0a9c698a2c3115c15fe10295819faf996dce0e",
+  "subjective_review": "Original voice approved; cross-language timbre and individual English performance require subjective review."
+}

@@ -83,6 +83,7 @@ namespace Whisper.Tests.PlayMode
 
         private IEnumerator ClaimPending()
         {
+            yield return BlessingFlowTestSupport.ShowCandidates(_campaign);
             var offer = _campaign.Blessings.PendingOffer;
             Assert.That(offer, Is.Not.Null);
             var san = _san.Current;
@@ -93,6 +94,7 @@ namespace Whisper.Tests.PlayMode
             Assert.That(TotalClaims(), Is.EqualTo(claims));
             Assert.That(_san.Current, Is.EqualTo(san));
             yield return Press(Key.Enter);
+            yield return BlessingFlowTestSupport.FinishAcceptance(_campaign);
             Assert.That(_campaign.BlessingChoiceOpen, Is.False);
             Assert.That(_campaign.RoomCleared, Is.True);
             var recovery = _campaign.CurrentRoom == "elite" ? 5 : 0;
@@ -117,6 +119,8 @@ namespace Whisper.Tests.PlayMode
             Physics2D.SyncTransforms();
 #endif
             yield return Press(Key.E);
+            if (_campaign.RoomSupplyOpen)
+                Assert.That(_campaign.TryChooseSupply(_campaign.CanChooseSupply("bandage") ? "bandage" : "leave"), Is.True);
         }
 
         private IEnumerator InteractAtExit()
@@ -187,7 +191,8 @@ namespace Whisper.Tests.PlayMode
         public IEnumerator EntranceAndCombatAwardOnceAndPreviousRoomsCannotBeSelected()
         {
             Assert.That(_campaign.CurrentNodeId, Is.EqualTo(RoomGraph.EntranceId));
-            Assert.That(_campaign.BlessingChoiceOpen, Is.True);
+            Assert.That(_campaign.BlessingRewardReady, Is.True);
+            Assert.That(_campaign.BlessingChoiceOpen, Is.False);
             Assert.That(_campaign.RoomCleared, Is.False);
             Assert.That(_campaign.TryOpenRoomChoice(), Is.False);
             yield return ClaimPending();
@@ -199,6 +204,9 @@ namespace Whisper.Tests.PlayMode
             _campaign.DebugDefeatEncounter();
             yield return null;
             Assert.That(_campaign.ActiveEnemyCount, Is.Zero);
+            Assert.That(_campaign.BlessingRewardReady, Is.True);
+            Assert.That(_campaign.BlessingChoiceOpen, Is.False);
+            yield return BlessingFlowTestSupport.ShowCandidates(_campaign);
             var offer = _campaign.Blessings.PendingOffer;
             Assert.That(offer.RewardId, Is.EqualTo(combatId));
             var san = _san.Current;
@@ -206,6 +214,9 @@ namespace Whisper.Tests.PlayMode
             Assert.That(_campaign.BlessingChoiceOpen, Is.False);
             Assert.That(_campaign.RoomCleared, Is.False);
             Assert.That(_san.Current, Is.EqualTo(san));
+            _player.transform.position = _campaign.RoomInteractionPosition;
+            _player.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
+            Physics2D.SyncTransforms();
             yield return Press(Key.E);
             Assert.That(_campaign.Blessings.PendingOffer, Is.SameAs(offer));
             yield return ClaimPending();
@@ -351,12 +362,15 @@ namespace Whisper.Tests.PlayMode
             var recoveries = 0;
             _san.SanChanged += change => { if (change.Source == SanSource.FallbackRecovery) recoveries++; };
             Assert.That(_campaign.TryOpenRoomChoice(), Is.True);
-            Assert.That(_san.Current, Is.EqualTo(40));
+            Assert.That(_san.Current, Is.EqualTo(39), "Opening the menu reserves recovery without consuming it.");
             Assert.That(_campaign.BossChoiceVisible, Is.True);
             _san.ChangeBy(-1, SanChangeReason.Environment);
             yield return Press(Key.Escape);
             Assert.That(_campaign.TryOpenRoomChoice(), Is.True);
-            Assert.That(_san.Current, Is.EqualTo(39));
+            Assert.That(_san.Current, Is.EqualTo(38));
+            Assert.That(recoveries, Is.Zero);
+            Assert.That(_campaign.TryTravelTo(RoomGraph.BossId), Is.True);
+            Assert.That(_san.Current, Is.EqualTo(40));
             Assert.That(recoveries, Is.EqualTo(1));
             LogAssert.NoUnexpectedReceived();
         }
@@ -368,10 +382,11 @@ namespace Whisper.Tests.PlayMode
             _campaign.RunStarted += () =>
             {
                 runNotifications++;
-                Assert.That(_campaign.Blessings.PendingOffer, Is.Not.Null, "UI can bind to the replacement service and initial offer.");
+                Assert.That(_campaign.PreparedBlessingReward, Is.Not.Null, "The replacement service prepares the initial world reward.");
+                Assert.That(_campaign.Blessings.PendingOffer, Is.Null);
             };
             _campaign.StartSeededRun(-123);
-            var firstIds = _campaign.Blessings.PendingOffer.Candidates.Select(card => card.Id).ToArray();
+            var firstIds = _campaign.PreparedBlessingReward.Candidates.Select(card => card.Id).ToArray();
             _player.GetComponent<Health>().ApplyDamage(int.MaxValue);
             yield return Press(Key.R);
             Assert.That(_campaign.Graph.Seed, Is.EqualTo(-123));
@@ -379,8 +394,9 @@ namespace Whisper.Tests.PlayMode
             Assert.That(_san.Current, Is.EqualTo(100));
             Assert.That(_campaign.ClearedNormalRooms, Is.Zero);
             Assert.That(runNotifications, Is.EqualTo(2));
-            Assert.That(_campaign.BlessingChoiceOpen, Is.True);
-            CollectionAssert.AreEqual(firstIds, _campaign.Blessings.PendingOffer.Candidates.Select(card => card.Id));
+            Assert.That(_campaign.BlessingChoiceOpen, Is.False);
+            Assert.That(_campaign.BlessingRewardReady, Is.True);
+            CollectionAssert.AreEqual(firstIds, _campaign.PreparedBlessingReward.Candidates.Select(card => card.Id));
             Assert.That(_player.GetComponent<PlayerAttack>().IsAttacking, Is.False);
             yield return ClaimPending();
             Assert.That(_player.GetComponent<PrototypeInput>().GameplayActive, Is.True);

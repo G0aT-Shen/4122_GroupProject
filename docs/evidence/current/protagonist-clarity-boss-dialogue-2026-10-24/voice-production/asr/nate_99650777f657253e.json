@@ -1,0 +1,14 @@
+{
+  "id": "nate_99650777f657253e",
+  "expected": "你说的是水下那个东西？我刚才听见那里有动静。",
+  "recognized": "你說的是水下那個東西,我剛才聽見那裡有動靜。",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "112e3b3f85190eec941715b6bf26b3d96d5eb10203616b5027c3f8bf6a89b86e",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

@@ -1,0 +1,60 @@
+{
+  "id": "bishop_b8c5d8e3626ea50e",
+  "speaker": "潮蚀主教",
+  "text": "You kept the names.",
+  "resource": "Audio/Dialogue/en/bishop_b8c5d8e3626ea50e",
+  "mode": "speech",
+  "source_text": "你把名字留住了。",
+  "synthesis_text": "You kept the names.",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "language": "English",
+  "reference_audio": "docs/evidence/current/english-voices-2026-10-25/bishop-revision/bishop-b-english-hollow-preacher-raw.wav",
+  "reference_sha256": "cf754c08564ce8e25361101e0885f80bcfcf347a159c90f885d84542521b9d46",
+  "seed": 45283530,
+  "attempt": 0,
+  "batch_ids": [
+    "bishop_b8c5d8e3626ea50e",
+    "bishop_446d44024605a5cf"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 140,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 1.86,
+  "raw_duration_seconds": 1.68,
+  "peak_dbfs": -6.908,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.98152,
+  "gain_db": -0.399,
+  "contrast_speaker": "骸",
+  "contrast_reference_cosine": 0.95866,
+  "batch_generation_seconds": 7.047,
+  "peak_cuda_mib": 4735.9,
+  "output_sha256": "b1febd6528d7f70927fd2b55f3ff557640dd52f61ab5a471810151f4b232a1b9",
+  "raw_sha256": "9ba873582f63c346c6b0b5c3711339b3fd576ea44676a3b99fc86c3bb159750b",
+  "subjective_review": "Original voice approved; cross-language timbre and individual English performance require subjective review."
+}

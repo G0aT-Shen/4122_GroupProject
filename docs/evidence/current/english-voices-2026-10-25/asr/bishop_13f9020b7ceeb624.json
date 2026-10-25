@@ -1,0 +1,14 @@
+{
+  "id": "bishop_13f9020b7ceeb624",
+  "expected": "You will... return.",
+  "recognized": "You will. Return.",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "5b4e5cc568400a60ca075eadc492a0a023e97a0b45d11eb0a0efb7e3d7b3bd79",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

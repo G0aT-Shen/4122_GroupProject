@@ -1,0 +1,14 @@
+{
+  "id": "nate_e8ba932e062c6914",
+  "expected": "The bishop has stopped speaking, but the voices continue. I need to find their real source.",
+  "recognized": "The bishop has stopped speaking, but the voices continue. I need to find their real source.",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "d0368c7d3c6f61c0ec4bb886ef57cc8b420f49ac3989dae6c03e395109db7aae",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

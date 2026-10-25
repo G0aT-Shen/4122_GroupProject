@@ -36,7 +36,7 @@ namespace Whisper.Presentation
             EnsureInitialized();
             var band = SanFeedbackModel.Band(san);
             var audible = band != SanBand.Clear && !paused && PresentationSettings.EffectsVolume > 0;
-            _heart.volume = .13f * PresentationSettings.EffectsVolume;
+            _heart.volume = (band == SanBand.Anxious ? .08f : band == SanBand.Hallucinating ? .12f : .18f) * PresentationSettings.EffectsVolume;
             _heart.pitch = band == SanBand.Anxious ? .85f : band == SanBand.Hallucinating ? 1f : 1.2f;
             if (audible && !_heart.isPlaying) _heart.Play();
             else if (!audible && _heart.isPlaying) _heart.Stop();

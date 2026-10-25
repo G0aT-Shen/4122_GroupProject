@@ -1,0 +1,25 @@
+{
+  "id": "nate_0d1d4c9558f1d2b7",
+  "expected": "缄夜给我的是名字。你却一直盯着我的手，想做什么？",
+  "recognized": "今夜給我的是名字,你卻一直盯著我的手,想做什麼?",
+  "character_error_rate": 0.0476,
+  "pinyin_error_rate": 0.0476,
+  "pinyin_edit_distance": 1,
+  "status": "review",
+  "quality_policy": 2,
+  "sha256": "f075522fd05aa02861da5c59af371e4acc9c4304c83068608ccc45e04023ad7e",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false,
+  "independent_recheck": {
+    "model": "Systran/faster-whisper-medium",
+    "recognized": "今夜給我的是名字,你卻一直盯著我的手,想做什麼?",
+    "pinyin_edit_distance": 1
+  },
+  "sensevoice_recheck": {
+    "model": "sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17-int8",
+    "recognized": "今夜给我的是名字你却一直盯着我的手想做什么",
+    "pinyin_edit_distance": 1,
+    "text_prompt": null
+  }
+}

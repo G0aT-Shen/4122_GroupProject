@@ -1,0 +1,14 @@
+{
+  "id": "nate_7781cf95a378be84",
+  "expected": "I've wiped it down already. Water keeps seeping out of the joint.",
+  "recognized": "I've wiped it down already. Water keeps seeping out of the joint.",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "8467be6aa608c0fca3308a030dfcbae966189495dce3d67727ac60f6ebe91edf",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

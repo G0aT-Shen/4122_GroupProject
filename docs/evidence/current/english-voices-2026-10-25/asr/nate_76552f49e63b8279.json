@@ -1,0 +1,14 @@
+{
+  "id": "nate_76552f49e63b8279",
+  "expected": "Did you bring the missing people from the harbor here?",
+  "recognized": "Did you bring the missing people from the harbor here?",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "4ac687966190c397e54ed233d2e89079874d96d5369dcd728a590b30bf71ed9f",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

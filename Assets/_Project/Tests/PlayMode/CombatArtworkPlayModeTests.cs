@@ -17,6 +17,7 @@ namespace Whisper.Tests.PlayMode
             yield return null;
             var scene = SceneManager.GetActiveScene();
             var campaign = Object.FindAnyObjectByType<DrownedPortCampaign>();
+            BlessingFlowTestSupport.OpenReward(campaign);
             Assert.That(campaign.TryChooseBlessing(0), Is.True);
             Assert.That(campaign.TryOpenRoomChoice(), Is.True);
             Assert.That(campaign.TryTravelTo(campaign.Graph.MainPath[0]), Is.True);
@@ -34,8 +35,10 @@ namespace Whisper.Tests.PlayMode
             Assert.That(gate.sprite.name, Is.EqualTo("gate_closed"));
             campaign.DebugDefeatEncounter();
             yield return null;
-            Assert.That(campaign.BlessingChoiceOpen, Is.True);
+            Assert.That(campaign.BlessingRewardReady, Is.True);
+            Assert.That(campaign.BlessingChoiceOpen, Is.False);
             Assert.That(artwork.ExitOpen, Is.False, "Unclaimed reward must keep the exit closed.");
+            BlessingFlowTestSupport.OpenReward(campaign);
             Assert.That(campaign.TryChooseBlessing(0), Is.True);
             yield return null;
             Assert.That(artwork.ExitOpen, Is.True);

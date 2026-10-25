@@ -106,7 +106,7 @@ namespace Whisper.Presentation
             SetFade(1);SetPhase(DeparturePhase.Arriving);
             RestoreActors(false);
             // BeginRun writes the run ID before destroying the home. A failed save returns to the dock.
-            _bridge.Campaign.StartSeededRun(_bridge.Campaign.RunSeed);
+            _bridge.Campaign.StartNextDeparture();
             if(_bridge.InHome)
             {
                 if(_home!=null){_home.ResetFerry();_player.position=_home.BoardingPoint;}
@@ -145,7 +145,8 @@ namespace Whisper.Presentation
             if(_visuals!=null)foreach(var v in _visuals)if(v!=null)v.ClearCinematicPose();
             if(_sorters!=null)for(int i=0;i<_sorters.Length;i++)if(_sorters[i]!=null)_sorters[i].enabled=_sortEnabled[i];
             if(_ferrySort!=null)_ferrySort.enabled=true;
-            if(placeOnDock && _home!=null)_player.position=_home.BoardingPoint;
+            // Scene unload can destroy the player before this bridge receives OnDisable.
+            if(placeOnDock && _home!=null && _player!=null)_player.position=_home.BoardingPoint;
         }
         public void Cancel()
         {

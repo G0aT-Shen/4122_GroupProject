@@ -1,0 +1,58 @@
+{
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+  "model_directory": "E:/4122Game/tmp/qwen-voice-trial/models/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+  "language": "Chinese",
+  "text": "是他的笔迹。最后一页，停在钟楼下。字在你座前。写字的人呢？听见，不算答应。",
+  "source_lines": [
+    "home_arrival",
+    "boss_arrival_02",
+    "boss_trueform_04"
+  ],
+  "generation": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 420,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.9,
+    "repetition_penalty": 1.05,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "model_load_seconds": 4.313,
+  "package_versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3",
+    "soundfile": "0.14.0",
+    "numpy": "2.5.4"
+  },
+  "review_status": "Technical validation only; subjective listening and text accuracy pending.",
+  "offline": true,
+  "label": "清冷克制的调查员",
+  "seed": 41222401,
+  "instruct": "原创成年男性游戏角色，三十岁上下的自然男中音，音高适中偏低，清楚、沉稳，轻微干燥颗粒，保留年轻成年人的清晰和反应速度。经历过危险的调查员，习惯先观察再判断，正在面对眼前的一个人说话。声音贴近，气息稳定，情绪收着，警觉里有执拗，不故作老成。自然普通话，正常会话速度，词组连贯，句内有细小的轻重和语调变化。第一句像低声辨认熟悉的笔迹，第二句问写字的人在哪里，克制但确实要得到回答；最后一句短而坚定地收住。句号只做短暂自然停顿，不把每个词拆开，不朗诵。保持同一位演员的音色和年龄。单人近讲录音棚干声，完整准确地说出另附台词，不添加字句。避免播音主持腔、预告片腔、刻意压低嗓音、老人声、气泡音、耳语、喊叫、戏剧化长拖音、背景音乐、环境声、混响和电子变声。",
+  "take": "a",
+  "sample_rate": 24000,
+  "generation_seconds": 14.906,
+  "raw_duration_seconds": 9.36,
+  "listening_duration_seconds": 9.74,
+  "raw_peak_dbfs": -2.636,
+  "raw_active_rms_dbfs": -21.405,
+  "listening_gain_db": -0.595,
+  "listening_peak_dbfs": -3.231,
+  "listening_active_rms_dbfs": -22.0,
+  "trim_source_seconds": [
+    0.0,
+    9.34
+  ],
+  "processing": "Constant gain and silence margins only. No EQ, pitch, speed, reverb or layering.",
+  "raw_sha256": "87d6ad4026ffefbcb26ce8e40d487ee4ab1ef6e73722b0ed04eac9f13bf7eb94",
+  "listening_sha256": "bcad1e66e15546f230e663254c89c520950ee2a01606c49752afa357ab2c8f70",
+  "peak_cuda_allocated_mib": 4189.3
+}

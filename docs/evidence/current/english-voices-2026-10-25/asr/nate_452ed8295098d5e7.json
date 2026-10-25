@@ -1,0 +1,38 @@
+{
+  "id": "nate_452ed8295098d5e7",
+  "expected": "Was that low groan calling me?",
+  "recognized": "Was that low-grown calling me?",
+  "word_edit_distance": 1,
+  "word_error_rate": 0.1667,
+  "status": "screen_pass",
+  "sha256": "e33c380c4946e787557f75117cee9253c4ed657cd88a1d496d26768a2c793b41",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false,
+  "independent_recheck": {
+    "model": "Systran/faster-whisper-medium",
+    "recognized": "Was that low-grown calling me?",
+    "word_edit_distance": 1,
+    "word_error_rate": 0.1667,
+    "text_prompt": null
+  },
+  "homophone_recheck": {
+    "policy": "Exact standard-English homophones welled/weld, grown/groan, son/sun; contractions expanded.",
+    "matching_hypotheses": [
+      {
+        "model": "Systran/faster-whisper-small",
+        "recognized": "Was that low-grown calling me?"
+      },
+      {
+        "model": "Systran/faster-whisper-medium",
+        "recognized": "Was that low-grown calling me?",
+        "word_edit_distance": 1,
+        "word_error_rate": 0.1667,
+        "text_prompt": null
+      }
+    ],
+    "human_listening": false
+  }
+}

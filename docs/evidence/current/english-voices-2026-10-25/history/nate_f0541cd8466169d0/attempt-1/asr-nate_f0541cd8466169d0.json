@@ -1,0 +1,21 @@
+{
+  "id": "nate_f0541cd8466169d0",
+  "expected": "Devouring Maw calls it a debt just because I heard. I never agreed to give myself away.",
+  "recognized": "Devouring more caused it a debt, just because I heard. I never agreed to give myself away.",
+  "word_edit_distance": 2,
+  "word_error_rate": 0.1176,
+  "status": "review",
+  "sha256": "1716535ef8575710bf5cb6ad2dbebac40893e27bdd50a79ec598fb1c56e07fea",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false,
+  "independent_recheck": {
+    "model": "Systran/faster-whisper-medium",
+    "recognized": "Devouring more calls it a debt, just because I hurt, I never agree to give myself away.",
+    "word_edit_distance": 3,
+    "word_error_rate": 0.1765,
+    "text_prompt": null
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "nate_062b6b69b73cdb34",
+  "expected": "Father's name will stay in the records. But I won't recite to the chamber for anyone again.",
+  "recognized": "Father's name will stay in the records, but I won't recite to the chamber for anyone again.",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "32874add5c6fdbc161acd06f4ecd24cbed2670a9189025090910a19d2ea78753",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

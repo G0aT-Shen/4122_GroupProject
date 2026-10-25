@@ -1,0 +1,62 @@
+{
+  "id": "night_f2ebd033252883e9",
+  "speaker": "缄夜",
+  "text": "You haven't read the words that remain.",
+  "mode": "speech",
+  "resource": "Audio/Dialogue/en/night_f2ebd033252883e9",
+  "source_text": "剩下那些字，你倒没念。",
+  "synthesis_text": "You haven't read the words that remain.",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "language": "English",
+  "reference_audio": "docs/evidence/current/deity-voice-integration-2026-10-21/sources/night-original-dry.wav",
+  "reference_sha256": "f2b37320adca4ef033d77f540d988de91e4974da24a3a6751c5aaa7c8d253a20",
+  "seed": 41667206,
+  "attempt": 0,
+  "batch_ids": [
+    "night_f2ebd033252883e9",
+    "night_bf3ab070fa8a646b"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 140,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0.12,
+    "rt60": 0.6,
+    "ir_seed": 4122400,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 2.88,
+  "raw_duration_seconds": 2.56,
+  "peak_dbfs": -11.114,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.97585,
+  "gain_db": -4.201,
+  "contrast_speaker": null,
+  "contrast_reference_cosine": null,
+  "batch_generation_seconds": 9.953,
+  "peak_cuda_mib": 4735.9,
+  "output_sha256": "148ea0e83e3965edbace749ab424eae82a5f1075eec2f4ce72456e2cfb97cf50",
+  "raw_sha256": "e18373e56e5605e69ddb91876dfba11c89032726ef794c5edd94ead19dcb8826",
+  "subjective_review": "Original voice approved; cross-language timbre and individual English performance require subjective review."
+}

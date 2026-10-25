@@ -1,0 +1,14 @@
+{
+  "id": "nate_94980f3b96d20fe3",
+  "expected": "听见，不是替你接下去。",
+  "recognized": "听见 不是替你接下去",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "819481cb9f615c836f58b6e12d4b3468bad9a8f53ac473c9468749df4882a14a",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

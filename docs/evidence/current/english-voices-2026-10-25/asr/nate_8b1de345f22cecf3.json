@@ -1,0 +1,14 @@
+{
+  "id": "nate_8b1de345f22cecf3",
+  "expected": "The label says Father damaged the register. This broken blade matches the scrape marks on the paper.",
+  "recognized": "The label says father damaged the register. This broken blade matches the scrape marks on the paper.",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "8d42200e1062d16d1803febd4021562207a380a743dcf4f1efff84ad8f6d66f6",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

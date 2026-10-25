@@ -1,0 +1,41 @@
+{
+  "source": "E:\\4122Game\\XSXB-Band\\exports\\boss-sacred-full-vocal-lift-20261021-v1\\mix-loop.wav",
+  "source_sha256": "788e9bb17402260d3520f9a4ed987d5352d8c085c1a1503426c728df0301304b",
+  "delivery": "E:\\4122Game\\XSXB-Band\\exports\\boss-sacred-full-vocal-lift-20261021-v1\\mix-loop-game-48k24.wav",
+  "delivery_sha256": "27fb94a7faab8246a12e7f7a137fa3e9f3372e279c92c6ebbf830a4c854d0a93",
+  "game_asset": "E:\\4122Game\\4122_GroupProject\\Assets\\_Project\\Resources\\Audio\\Music\\boss_initial.wav",
+  "game_sha256": "27fb94a7faab8246a12e7f7a137fa3e9f3372e279c92c6ebbf830a4c854d0a93",
+  "previous_game_sha256": "038939de8a21ee86fb966d430772a878fe940a5b273041f7dadfdfd1bc34e055",
+  "guid": "5971fce115034e5c8c961c3a045199c0",
+  "meta_sha256_before_and_after": "6f031f748bb58a45294277f18ad736bf1152773fb7d605f8b8b87693eb907adc",
+  "audio": {
+    "sample_rate": 48000,
+    "channels": 2,
+    "sample_width_bytes": 3,
+    "frames": 5760000,
+    "duration_seconds": 120.0
+  },
+  "conversion": "Periodic Fourier band-limited resampling 44100->48000 Hz; 16->24-bit PCM; no gain, fade, time stretch or composition change; bit depth conversion does not recover original resolution.",
+  "peak_dbfs": -3.02321265574085,
+  "rms_dbfs": -18.31232979988788,
+  "clipped_samples": 0,
+  "aligned_sample_max_error": 0.0,
+  "loop_seam_step_max": 0.00684201717376709,
+  "near_seam_derivative_p999": 0.035306782126426677,
+  "other_music_and_all_existing_meta_unchanged": true,
+  "original_hashes": {
+    "boss_initial.wav": "038939de8a21ee86fb966d430772a878fe940a5b273041f7dadfdfd1bc34e055",
+    "boss_initial.wav.meta": "6f031f748bb58a45294277f18ad736bf1152773fb7d605f8b8b87693eb907adc",
+    "boss_transformed.wav": "6b84ed44bef21318759513c664dd66c3b2b243f285002bb52412d0d2b921cc7e",
+    "boss_transformed.wav.meta": "a319a451041ab26633e9044d88ebff11ad6e9e6b92e9676f3df0ae7a0b749dbc",
+    "combat.wav": "d0e4ce40ed2d180a247fdf899694df8a9e39db3c4a9a2df1b99cee50f6d9b4d9",
+    "combat.wav.meta": "0d644d7a17102f0742deb172c9e14a1f459617965760958f6df88535138055b2",
+    "exploration.wav": "cf45c23d48fd7881028844213f42ee08238e2d62b76c36e940942724c30bbb85",
+    "exploration.wav.meta": "263a4a034fa0d72cae6a7b1e08017a9ee4f735248facab8bbae946dbc4cd30e8",
+    "manifest.json": "aa967e1b25995c3913d84adcd5a9bd4555b639b92a8b4ec53fa4b5e157305e0c",
+    "manifest.json.meta": "993a184cb889eca33063f455f9478463ec16ea48e8b4fe9fe54c266b27e40b38",
+    "README.md": "ee1ea29fc32f1147acadeb7e146d735fc086b1aa3d32d7b9f195a5f8fcf9762a",
+    "README.md.meta": "b141340f06805bc205b966d6333491da6980df90f6dd673933e5e244b592e7ef"
+  },
+  "listening": "No subjective listening judgment performed by agent."
+}

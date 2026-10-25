@@ -1,0 +1,14 @@
+{
+  "id": "nate_ec9910cd0b7cd478",
+  "expected": "这两处刮痕很像，但还不能断定是同一个人留下的。",
+  "recognized": "這兩處刮痕很像,但還不能斷定是同一個人留下的。",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "9ad4a4e4a2cfbf2df8a2cd2d864ebfff6cd29408a4f56e8a949ca76e2827aebb",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

@@ -1,0 +1,14 @@
+{
+  "id": "nate_3d95bb978b8a1bd9",
+  "expected": "I've been listening, but I haven't heard a single thing I can trust.",
+  "recognized": "I've been listening, but I haven't heard a single thing I can trust.",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "26cd9f76d166a419ba2252d57e30410c296225e71552b093e4119e7388643bec",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

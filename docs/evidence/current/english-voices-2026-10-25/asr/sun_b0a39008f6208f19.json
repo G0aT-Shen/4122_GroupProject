@@ -1,0 +1,14 @@
+{
+  "id": "sun_b0a39008f6208f19",
+  "expected": "Did you hear what it called?",
+  "recognized": "Did you hear what it called?",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "6714c97b9179029957157bc812ddaad4169a71cf8b90a9e0d1381e46363038ea",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

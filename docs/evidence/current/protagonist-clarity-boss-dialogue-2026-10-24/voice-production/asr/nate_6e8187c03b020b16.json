@@ -1,0 +1,14 @@
+{
+  "id": "nate_6e8187c03b020b16",
+  "expected": "我还没问出口，你怎么像是已经知道我要问什么？",
+  "recognized": "我還沒問出口,你怎麼像是已經知道我要問什麼?",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "5b97771c0d3c9bad0548e8280a686fa5f6131102f4405dbcc640c725c676cf88",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

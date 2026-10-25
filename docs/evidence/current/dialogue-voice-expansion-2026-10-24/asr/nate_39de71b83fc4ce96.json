@@ -1,0 +1,14 @@
+{
+  "id": "nate_39de71b83fc4ce96",
+  "expected": "验视册上有他的名字。别再让我等他开口。",
+  "recognized": "驗士冊上有他的名字,別再讓我等他開口。",
+  "character_error_rate": 0.0588,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "40d8685e145e4facde819766127b206c00f6ede06f768aae056939b11b4efb0e",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

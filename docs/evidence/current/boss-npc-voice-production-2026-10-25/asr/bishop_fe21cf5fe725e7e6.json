@@ -1,0 +1,20 @@
+{
+  "id": "bishop_fe21cf5fe725e7e6",
+  "expected": "你听得见，便还在席上。",
+  "recognized": "你听得见便还在牺牲",
+  "sha256": "0dbac83dd3a3c921dcd3dba40bf12957d8058b84c6d7309584396edcf3f4040b",
+  "model": "sherpa-onnx-sense-voice-int8",
+  "device": "cpu",
+  "text_prompt": null,
+  "human_listening": false,
+  "pinyin_edit_distance": 1,
+  "status": "screen_pass",
+  "policy": 1,
+  "pronunciation_policy": "Toneless pinyin screen; contextual 系 in 绳还系着 = ji4. ASR does not establish tone accuracy.",
+  "independent_recheck": {
+    "model": "Systran/faster-whisper-medium",
+    "recognized": "你聽得見 便還在戲上",
+    "pinyin_edit_distance": 0,
+    "text_prompt": null
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "id": "night_8a238bfc7a9c80ba",
+  "speaker": "缄夜",
+  "text": "There seems to be a low groan caught in your throat.",
+  "mode": "speech",
+  "resource": "Audio/Dialogue/en/night_8a238bfc7a9c80ba",
+  "source_text": "你喉咙里，像是还压着一声低吟。",
+  "synthesis_text": "There seems to be a low groan caught in your throat.",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "language": "English",
+  "reference_audio": "docs/evidence/current/deity-voice-integration-2026-10-21/sources/night-original-dry.wav",
+  "reference_sha256": "f2b37320adca4ef033d77f540d988de91e4974da24a3a6751c5aaa7c8d253a20",
+  "seed": 57559909,
+  "attempt": 0,
+  "batch_ids": [
+    "night_5c7ce3b8677862fb",
+    "night_8a238bfc7a9c80ba"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 145,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0.12,
+    "rt60": 0.6,
+    "ir_seed": 4122400,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 3.68,
+  "raw_duration_seconds": 3.28,
+  "peak_dbfs": -10.277,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.97771,
+  "gain_db": -3.291,
+  "contrast_speaker": null,
+  "contrast_reference_cosine": null,
+  "batch_generation_seconds": 6.656,
+  "peak_cuda_mib": 4735.9,
+  "output_sha256": "0bf23a09e120771801ed6202809b5d83bcb0e34ba63fa56c471d64a450d77972",
+  "raw_sha256": "e61451bf409921be34c5f13d1c98ed1056bfc52cb2be040df262e70acb4b02bc",
+  "subjective_review": "Original voice approved; cross-language timbre and individual English performance require subjective review."
+}

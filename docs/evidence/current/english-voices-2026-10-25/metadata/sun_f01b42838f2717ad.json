@@ -1,0 +1,60 @@
+{
+  "id": "sun_f01b42838f2717ad",
+  "speaker": "燧日",
+  "text": "Your breathing is quieter than before.",
+  "resource": "Audio/Dialogue/en/sun_f01b42838f2717ad",
+  "mode": "speech",
+  "source_text": "你的呼吸比刚才轻。",
+  "synthesis_text": "Your breathing is quieter than before.",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "language": "English",
+  "reference_audio": "Assets/_Project/Resources/Audio/Harbor/whisper_sun.wav",
+  "reference_sha256": "f31285d06e9dc7ea2fae82e8f3e172583b3b02d6d5067ce9e5b2960dbc2f9f9a",
+  "seed": 43036380,
+  "attempt": 0,
+  "batch_ids": [
+    "sun_f01b42838f2717ad",
+    "sun_8eae64a4c4fbc4f3"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 140,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 3.28,
+  "raw_duration_seconds": 3.52,
+  "peak_dbfs": -7.626,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.97329,
+  "gain_db": 2.752,
+  "contrast_speaker": null,
+  "contrast_reference_cosine": null,
+  "batch_generation_seconds": 11.109,
+  "peak_cuda_mib": 4864.3,
+  "output_sha256": "35f8e09b1819a2c32ea96270ea654e43aa80568b22b5325f555276e3fa623e9e",
+  "raw_sha256": "e87ea881ff6e72c2b2544a9fb9af2807464c2c6cce3f3dbb7dbdf3f025bd412b",
+  "subjective_review": "Original voice approved; cross-language timbre and individual English performance require subjective review."
+}

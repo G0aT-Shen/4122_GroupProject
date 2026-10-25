@@ -1,0 +1,34 @@
+{
+  "id": "night_19ac2ad1aaeabe54",
+  "expected": "Kindled Sun gave you a name.",
+  "recognized": "Kindle's son gave you a name.",
+  "word_edit_distance": 1,
+  "word_error_rate": 0.1667,
+  "status": "screen_pass",
+  "sha256": "3161096976c30a800601ebca5426f3da2f271df52656abbea3c643972b01ee0b",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false,
+  "independent_recheck": {
+    "model": "Systran/faster-whisper-medium",
+    "recognized": "Kindle's son gave you a name.",
+    "word_edit_distance": 1,
+    "word_error_rate": 0.1667,
+    "text_prompt": null
+  },
+  "limited_lexicon_recheck": {
+    "model": "Systran/faster-whisper-medium",
+    "recognized": "Kindled Sun gave you a name.",
+    "word_edit_distance": 0,
+    "text_prompt": "Game character names: Kindled Sun; Muted Night; Devouring Maw.",
+    "whole_target_sentence_supplied": false,
+    "eligibility": "At least one unprompted hypothesis matches every word outside the three deity names.",
+    "unprompted_name_only_hypothesis": {
+      "model": "Systran/faster-whisper-small",
+      "recognized": "Kindle's son gave you a name."
+    },
+    "human_listening": false
+  }
+}

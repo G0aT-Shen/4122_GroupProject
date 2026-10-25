@@ -1,0 +1,14 @@
+{
+  "id": "nate_bd86d99fbbd367a7",
+  "expected": "我想找的是写这本手记的人。你听过他的声音吗？",
+  "recognized": "我想找的是寫這本手機的人。你聽過他的聲音嗎?",
+  "character_error_rate": 0.05,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "edc7375a4a218cb7182c53b0d57c52030ff967f9285b09a84b72b639c2cb6e65",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

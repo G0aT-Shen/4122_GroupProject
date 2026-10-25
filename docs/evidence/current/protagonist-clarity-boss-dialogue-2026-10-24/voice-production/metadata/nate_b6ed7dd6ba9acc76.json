@@ -1,0 +1,59 @@
+{
+  "id": "nate_b6ed7dd6ba9acc76",
+  "speaker": "奈特·沃德",
+  "text": "名字被删了，手记里的门内门外也写乱了。我还没查清写字人的去向。",
+  "resource": "Audio/Dialogue/nate_b6ed7dd6ba9acc76",
+  "mode": "speech",
+  "locations": [
+    "godConversations/maw_16/lines/1"
+  ],
+  "synthesis_text": "名字被删了，手记里的门内门外也写乱了。我还没查清写字人的去向。",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "reference_audio": "docs/evidence/current/protagonist-voice-trial-2026-10-24/qwen-v1/nate-a-raw.wav",
+  "reference_sha256": "87d6ad4026ffefbcb26ce8e40d487ee4ab1ef6e73722b0ed04eac9f13bf7eb94",
+  "seed": 56054393,
+  "attempt": 0,
+  "batch_ids": [
+    "nate_259271eaacfb9a51",
+    "nate_b6ed7dd6ba9acc76"
+  ],
+  "serial_fallback": true,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 289,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 6.46,
+  "raw_duration_seconds": 7.44,
+  "peak_dbfs": -4.701,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.99215,
+  "gain_db": -1.879,
+  "batch_generation_seconds": 32.109,
+  "peak_cuda_mib": 4675.7,
+  "output_sha256": "5bed8c78638b849282b38fe2a56fd6b6ec9e737e0e3b9ae24ad62f79976f5c03",
+  "raw_sha256": "f66e57fc4e2fa9e17c0a28fd5ed039fb7dd0eaf414efce1913796aaca1b2a41b",
+  "subjective_review": "Reference voice approved; individual line subjective review pending."
+}

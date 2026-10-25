@@ -1,0 +1,14 @@
+{
+  "id": "nate_4b5925bf80666ba8",
+  "expected": "我不是祂们推到你嘴边的东西。",
+  "recognized": "我不是他们推到你嘴边的东西",
+  "character_error_rate": 0.0769,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "6fdc37840e1dbd303ddff2a4fbf3bf4bcf35585b9e31021e1fc363ed49b4805e",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

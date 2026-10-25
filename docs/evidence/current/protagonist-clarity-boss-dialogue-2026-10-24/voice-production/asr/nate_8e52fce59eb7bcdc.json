@@ -1,0 +1,14 @@
+{
+  "id": "nate_8e52fce59eb7bcdc",
+  "expected": "记录的人把纸戳穿了，还把旁边的日期划掉。他当时很不安。",
+  "recognized": "記錄的人把紙戳穿了,還把旁邊的日期劃掉,他當時很不安。",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "1a06fa2003e951b1ebbc7e14813dcc8772f6424f270c81fbf8f767f934bf9863",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

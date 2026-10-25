@@ -7,9 +7,30 @@ namespace Whisper.Presentation
     internal static class SpriteOcclusionProfile
     {
         private static readonly Dictionary<Sprite, Vector2[]> Cache = new();
+        private static readonly Dictionary<Sprite, Bounds> BoundsCache = new();
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        private static void Reset() => Cache.Clear();
+        private static void Reset() { Cache.Clear(); BoundsCache.Clear(); }
+
+        public static Bounds LocalBounds(Sprite sprite)
+        {
+            if (BoundsCache.TryGetValue(sprite, out var cached)) return cached;
+            var vertices = new List<Vector2>();
+            var min = new Vector2(float.PositiveInfinity, float.PositiveInfinity);
+            var max = new Vector2(float.NegativeInfinity, float.NegativeInfinity);
+            var hasOutline = false;
+            for (int i = 0; i < sprite.GetPhysicsShapeCount(); i++)
+            {
+                sprite.GetPhysicsShape(i, vertices);
+                if (vertices.Count < 3) continue;
+                hasOutline = true;
+                foreach (var point in vertices)
+                { min = Vector2.Min(min, point); max = Vector2.Max(max, point); }
+            }
+            cached = hasOutline ? new Bounds((min + max) * .5f, max - min) : sprite.bounds;
+            BoundsCache.Add(sprite, cached);
+            return cached;
+        }
 
         public static Vector2[] Samples(Sprite sprite)
         {

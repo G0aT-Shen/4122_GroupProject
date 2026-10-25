@@ -1,0 +1,14 @@
+{
+  "id": "nate_a1e2478e12a94b2c",
+  "expected": "You sniffed at my flesh last time too. I never agreed to let you bite.",
+  "recognized": "You sniffed at my flesh last time too. I never agreed to let you bite.",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "dfa1115764e9b3538f4b25d8b908d7ecc232ae71c6d9fe5a2f17425e468af5c1",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

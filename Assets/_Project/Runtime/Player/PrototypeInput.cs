@@ -10,9 +10,11 @@ namespace Whisper.Player
         private InputActionAsset _runtimeActions;
         private InputActionMap _gameplay;
         private InputActionMap _ui;
+        private InputActionMap _global;
         private InputAction _move;
         private InputAction _attack;
         private InputAction _restart;
+        private InputAction _interact, _pause, _archives, _mist, _sacrifice, _owned;
         private InputAction _dash, _skill, _prosthetic, _aimPointer, _aimStick;
         private Camera _camera;
 
@@ -26,7 +28,13 @@ namespace Whisper.Player
             !(_attack.activeControl?.device is Mouse && PointerBlocked);
         public bool AttackHeld => AcceptGameplay && _attack.IsPressed() &&
             !(_attack.activeControl?.device is Mouse && PointerBlocked);
-        public bool RestartPressed => UiActive && _restart.WasPressedThisFrame();
+        public bool RestartPressed => GlobalPressed(_restart);
+        public bool InteractPressed => GlobalPressed(_interact);
+        public bool PausePressed => GlobalPressed(_pause);
+        public bool ArchivesPressed => GlobalPressed(_archives);
+        public bool MistPressed => GlobalPressed(_mist);
+        public bool SacrificePressed => GlobalPressed(_sacrifice);
+        public bool OwnedPressed => GlobalPressed(_owned);
         public bool DashPressed => AcceptGameplay && _dash != null && _dash.WasPressedThisFrame();
         public bool SkillPressed => AcceptGameplay && _skill != null && _skill.WasPressedThisFrame();
         public bool SkillHeld => AcceptGameplay && _skill != null && _skill.IsPressed();
@@ -37,6 +45,7 @@ namespace Whisper.Player
 
         private void Awake()
         {
+            if (_runtimeActions != null) return;
             if (actions == null)
             {
                 Debug.LogError("PrototypeInput requires a WhisperActions asset.", this);
@@ -49,7 +58,17 @@ namespace Whisper.Player
             _ui = _runtimeActions.FindActionMap("UI", true);
             _move = _gameplay.FindAction("Move", true);
             _attack = _gameplay.FindAction("Attack", true);
-            _restart = _ui.FindAction("Restart", true);
+            // These commands remain available while either gameplay or a modal owns the active map.
+            // The campaign/presenter decides whether a command is legal and consumes it for that frame.
+            _global = new InputActionMap("GlobalCommands");
+            _runtimeActions.AddActionMap(_global);
+            _restart = GlobalButton("Restart", "r");
+            _interact = GlobalButton("Interact", "e", "buttonWest");
+            _pause = GlobalButton("Pause", "escape", "start");
+            _archives = GlobalButton("Archives", "tab", "select");
+            _mist = GlobalButton("Mist", "z", "dpad/left");
+            _sacrifice = GlobalButton("Sacrifice", "x", "dpad/right");
+            _owned = GlobalButton("Owned", "i", "dpad/up");
             _dash = _gameplay.FindAction("Dash");
             _skill = _gameplay.FindAction("Skill");
             // Q remains the approved charge. Free LB for the separately unlocked prosthetic action.
@@ -70,6 +89,7 @@ namespace Whisper.Player
 
         private void OnEnable()
         {
+            _global?.Enable();
             _gameplay?.Enable();
         }
 
@@ -77,6 +97,7 @@ namespace Whisper.Player
         {
             _gameplay?.Disable();
             _ui?.Disable();
+            _global?.Disable();
         }
 
         private void OnDestroy()
@@ -107,6 +128,15 @@ namespace Whisper.Player
             _ui?.Disable();
             _gameplay?.Enable();
         }
+
+        private InputAction GlobalButton(string name, string keyboard, string gamepad = null)
+        {
+            var action = _global.AddAction(name, InputActionType.Button, "<Keyboard>/" + keyboard);
+            if (!string.IsNullOrEmpty(gamepad)) action.AddBinding("<Gamepad>/" + gamepad);
+            return action;
+        }
+
+        private bool GlobalPressed(InputAction action) => isActiveAndEnabled && action != null && action.enabled && action.WasPressedThisFrame();
 
         public Vector2 AimDirection(Vector2 origin, Vector2 fallback)
         {

@@ -1,0 +1,58 @@
+{
+  "id": "bishop_065c9d929d5bfdf8",
+  "speaker": "潮蚀主教",
+  "text": "管道不会认错声音。",
+  "resource": "Audio/Dialogue/bishop_065c9d929d5bfdf8",
+  "mode": "speech",
+  "locations": [
+    "lines/boss_multirun_repeattrueform_03"
+  ],
+  "synthesis_text": "管道不会认错声音。",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "reference_audio": "docs/evidence/current/boss-npc-voice-trial-2026-10-25/qwen-v1/bishop-b-raw.wav",
+  "reference_sha256": "f252b7c7cb232cdf02721c05edb327698dd0731620940b05c8625427c9d1e3dc",
+  "seed": 48681866,
+  "attempt": 0,
+  "batch_ids": [
+    "bishop_065c9d929d5bfdf8"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 118,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 2.06,
+  "raw_duration_seconds": 2.48,
+  "peak_dbfs": -8.527,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.98217,
+  "gain_db": -3.768,
+  "batch_generation_seconds": 4.438,
+  "peak_cuda_mib": 4343.3,
+  "output_sha256": "a6ab6a5f55f88ea8484326a4345ca1766a3c4d4fd0eb315ac21e284233d8a098",
+  "raw_sha256": "a70ad9a6314f68fe55e78d63c01cdaf2c046f5c63379bc267e8273a80baf8ea5",
+  "subjective_review": "Reference voice approved; individual line subjective review pending."
+}

@@ -1,0 +1,14 @@
+{
+  "id": "nate_e848272daa4478ab",
+  "expected": "But you can still speak. That window clearly wasn't your only source of sound.",
+  "recognized": "But you can still speak, that window clearly wasn't your only source of sound.",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "7d5b1b09f0cd1b62a33d5a986e7d5703ba2d18cc0b73339b24f662bb29ff7f48",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

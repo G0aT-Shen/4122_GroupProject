@@ -19,7 +19,7 @@ namespace Whisper.Presentation
     public sealed class HomeCanvasPanel : MonoBehaviour
     {
         private RectTransform _shade, _panel, _content;
-        private UnityEngine.UI.Image _backdrop;
+        private UnityEngine.UI.Image _backdrop, _headerIcon;
         private TextMeshProUGUI _title, _summary, _message;
         private UnityEngine.UI.ScrollRect _scroll;
         private readonly List<UnityEngine.UI.Button> _buttons = new();
@@ -29,14 +29,16 @@ namespace Whisper.Presentation
         public bool IsOpen => _shade != null && _shade.gameObject.activeSelf;
         public RectTransform Root => _shade;
         public IReadOnlyList<UnityEngine.UI.Button> Buttons => _buttons;
+        public UnityEngine.UI.Button CloseButton => _close;
+        public bool ExternalNavigation { get; set; }
 
-        public void Initialize(Action close)
+        public void Initialize(Action close, int sortingOrder = 250)
         {
             if (_built) return;
             _built = true;
             var canvas = gameObject.AddComponent<Canvas>();
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-            canvas.sortingOrder = 250;
+            canvas.sortingOrder = sortingOrder;
             var scaler = gameObject.AddComponent<UnityEngine.UI.CanvasScaler>();
             scaler.uiScaleMode = UnityEngine.UI.CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1920, 1080);
@@ -53,6 +55,10 @@ namespace Whisper.Presentation
             CanvasUi.Place(rule.rectTransform, new Vector2(0, 1), Vector2.one, new Vector2(0, -3), Vector2.zero);
             _title = CanvasUi.Text("Title", panel.transform, "", 39, CanvasUi.Paper, true);
             TopRect(_title.rectTransform, new Vector2(36, -86), new Vector2(-36, -20));
+            _headerIcon = CanvasUi.Image("HeaderIcon", panel.transform, Color.white);
+            CanvasUi.Place(_headerIcon.rectTransform, new Vector2(0, 1), new Vector2(0, 1),
+                new Vector2(36, -84), new Vector2(100, -20));
+            _headerIcon.enabled = false;
             _summary = CanvasUi.Text("Summary", panel.transform, "", 23, CanvasUi.Muted);
             _summary.alignment = TextAlignmentOptions.TopLeft;
             TopRect(_summary.rectTransform, new Vector2(36, -165), new Vector2(-36, -91));
@@ -76,7 +82,7 @@ namespace Whisper.Presentation
             _scroll.viewport = viewport.rectTransform; _scroll.content = _content;
             _scroll.horizontal = false; _scroll.scrollSensitivity = 40;
             _scroll.movementType = UnityEngine.UI.ScrollRect.MovementType.Clamped;
-            _close = CanvasUi.Button("CloseFacility", panel.transform, "Esc  /  返回家", close);
+            _close = CanvasUi.Button("CloseFacility", panel.transform, "Esc  /  返回“家”", close);
             CanvasUi.Place((RectTransform)_close.transform, Vector2.zero, new Vector2(.31f, 0), new Vector2(36, 28), new Vector2(0, 82));
             var hint = CanvasUi.Text("NavigationHint", panel.transform, "滚轮翻阅 · ↑ ↓ 切换 · Enter 确认", 21, CanvasUi.Muted);
             hint.alignment = TextAlignmentOptions.Right;
@@ -102,6 +108,7 @@ namespace Whisper.Presentation
                 Destroy(child);
             }
             _title.text = title;
+            SetHeaderIcon(null);
             _summary.text = summary;
             _message.text = message ?? "";
             _shade.gameObject.SetActive(true);
@@ -109,14 +116,45 @@ namespace Whisper.Presentation
         }
 
         public void Section(string title, string body, params HomeFacilityAction[] actions)
+            => SectionWithIcon(null, title, body, actions);
+
+        public void SetHeaderIcon(Sprite icon)
+        {
+            ContentIconCatalog.Apply(_headerIcon, icon);
+            if (_title != null)
+                TopRect(_title.rectTransform, new Vector2(icon != null ? 116 : 36, -86), new Vector2(-36, -20));
+        }
+
+        public void SectionWithIcon(Sprite icon, string title, string body, params HomeFacilityAction[] actions)
         {
             var panel = CanvasUi.Image("FacilityEntry", _content, new Color32(27, 38, 44, 255));
             var layout = panel.gameObject.AddComponent<UnityEngine.UI.VerticalLayoutGroup>();
             layout.padding = new RectOffset(24, 24, 20, 20); layout.spacing = 13;
             layout.childControlWidth = layout.childControlHeight = layout.childForceExpandWidth = true;
             layout.childForceExpandHeight = false;
-            var heading = CanvasUi.Text("EntryTitle", panel.transform, title, 29, CanvasUi.Paper, true);
-            heading.alignment = TextAlignmentOptions.TopLeft;
+            if (!string.IsNullOrEmpty(title))
+            {
+                Transform headingParent = panel.transform;
+                if (icon != null)
+                {
+                    var headingRow = CanvasUi.Rect("EntryHeading", panel.transform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
+                    headingRow.gameObject.AddComponent<UnityEngine.UI.LayoutElement>().minHeight = 72;
+                    var headingLayout = headingRow.gameObject.AddComponent<UnityEngine.UI.HorizontalLayoutGroup>();
+                    headingLayout.spacing = 18;
+                    headingLayout.childControlWidth = headingLayout.childControlHeight = true;
+                    headingLayout.childForceExpandWidth = false;
+                    headingLayout.childForceExpandHeight = true;
+                    var image = CanvasUi.Image("EntryIcon", headingRow, Color.white);
+                    ContentIconCatalog.Apply(image, icon);
+                    var imageLayout = image.gameObject.AddComponent<UnityEngine.UI.LayoutElement>();
+                    imageLayout.minWidth = imageLayout.preferredWidth = 72;
+                    imageLayout.minHeight = imageLayout.preferredHeight = 72;
+                    headingParent = headingRow;
+                }
+                var heading = CanvasUi.Text("EntryTitle", headingParent, title, 29, CanvasUi.Paper, true);
+                heading.alignment = icon != null ? TextAlignmentOptions.MidlineLeft : TextAlignmentOptions.TopLeft;
+                if (icon != null) heading.gameObject.AddComponent<UnityEngine.UI.LayoutElement>().flexibleWidth = 1;
+            }
             if (!string.IsNullOrEmpty(body))
             {
                 var text = CanvasUi.Text("EntryBody", panel.transform, body, 24, CanvasUi.Muted);
@@ -163,6 +201,17 @@ namespace Whisper.Presentation
             }
         }
 
+        private void LateUpdate()
+        {
+            if (ExternalNavigation) return;
+            if (IsOpen && (_focused < 0 || _focused >= _buttons.Count)) MoveFocus(1);
+            else if (IsOpen && _buttons.Count > 0 && EventSystem.current != null && EventSystem.current.currentSelectedGameObject == null)
+            {
+                if (_buttons[_focused].interactable) EventSystem.current.SetSelectedGameObject(_buttons[_focused].gameObject);
+                else MoveFocus(1);
+            }
+        }
+
         public void SubmitFocused()
         {
             if (_focused >= 0 && _focused < _buttons.Count && _buttons[_focused].interactable)
@@ -174,6 +223,30 @@ namespace Whisper.Presentation
             _generation++;
             if (_shade != null) _shade.gameObject.SetActive(false);
             EventSystem.current?.SetSelectedGameObject(null);
+        }
+
+        public void SetCloseLabel(string value)
+        { if (_close != null) _close.GetComponentInChildren<TMP_Text>().text = value ?? ""; }
+
+        public void ScrollTo(RectTransform target)
+        {
+            if (!IsOpen || target == null || !target.IsChildOf(_content)) return;
+            Canvas.ForceUpdateCanvases();
+            var bounds = RectTransformUtility.CalculateRelativeRectTransformBounds(_scroll.viewport, target);
+            var viewport = _scroll.viewport.rect;
+            var delta = bounds.min.y < viewport.yMin ? viewport.yMin - bounds.min.y :
+                bounds.max.y > viewport.yMax ? viewport.yMax - bounds.max.y : 0;
+            _content.anchoredPosition += new Vector2(0, delta);
+        }
+
+        public void ScrollBy(float delta)
+        {
+            if (!IsOpen) return;
+            Canvas.ForceUpdateCanvases();
+            var maximum = Mathf.Max(0, _content.rect.height - _scroll.viewport.rect.height);
+            var point = _content.anchoredPosition;
+            point.y = Mathf.Clamp(point.y + delta, 0, maximum);
+            _content.anchoredPosition = point;
         }
 
         private static void TopRect(RectTransform rect, Vector2 lower, Vector2 upper)

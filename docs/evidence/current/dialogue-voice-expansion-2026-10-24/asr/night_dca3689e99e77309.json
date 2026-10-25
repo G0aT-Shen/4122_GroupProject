@@ -1,0 +1,14 @@
+{
+  "id": "night_dca3689e99e77309",
+  "expected": "还有你的呼吸。",
+  "recognized": "還有你的呼吸",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "4d356cf5c710fc7b11048d1a665b7e1cb819130e60e0c4961024888ccdb1ebd5",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

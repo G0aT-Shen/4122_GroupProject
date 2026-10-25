@@ -1,0 +1,14 @@
+{
+  "id": "night_bc6225b76b73a6cf",
+  "expected": "Your collar is wet.",
+  "recognized": "Your collar is wet.",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "4ec719a1f6a4132207f51a479eba0f208c252e35a47309ec933e785a94472b03",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

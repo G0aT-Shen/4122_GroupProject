@@ -1,0 +1,14 @@
+{
+  "id": "doctor_ffc7ecd83efe8600",
+  "expected": "I remember the order of the dressings. I can't match it to how many times the bell rang.",
+  "recognized": "I remember the order of the dressings. I can't match it to how many times the bell rang.",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "e100d1da0383827cb5d63837f63edb7943a835acfedbc1915cee00f88e0ab920",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

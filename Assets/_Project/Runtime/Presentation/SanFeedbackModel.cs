@@ -24,5 +24,17 @@ namespace Whisper.Presentation
             };
             return intensity == SanEffectIntensity.Low ? strength * .45f : strength;
         }
+
+        public static string ObscureHint(string hint, int san, SanEffectIntensity intensity, bool suppressed)
+        {
+            if (suppressed || san >= 50 || intensity != SanEffectIntensity.Medium || string.IsNullOrEmpty(hint)) return hint;
+            var chars = hint.ToCharArray();
+            // Stable missing strokes, never flashing; preserve key names, punctuation and the readable majority.
+            for (var i = 4; i < chars.Length; i += 7)
+                if ((chars[i] >= '\u4e00' && chars[i] <= '\u9fff') ||
+                    (i + 1 < chars.Length && char.IsLower(chars[i]) && char.IsLetter(chars[i - 1]) && char.IsLetter(chars[i + 1])))
+                    chars[i] = '░';
+            return new string(chars);
+        }
     }
 }

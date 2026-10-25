@@ -1,0 +1,14 @@
+{
+  "id": "nate_6d608f8e79d8689e",
+  "expected": "那道光没把我交给你。",
+  "recognized": "那道光沒把我交給你",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "34deeace85682144b259fcadabb76cef364a640f8840f56216d0bf12c97b0fb7",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

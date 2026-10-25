@@ -1,0 +1,25 @@
+{
+  "id": "sun_506e5326e9870466",
+  "expected": "你的手指，也掐进肉里了。",
+  "recognized": "你的手指也掐进肉里了",
+  "model": "sherpa-onnx-sensevoice-int8",
+  "source_sha256": "b50115fa1f07529a87d68ddc28b3bb0f4c13e3f95417bfbcf1eb9f9a7c37bd24",
+  "text_prompt": null,
+  "pinyin_edit_distance": 0,
+  "best_catalog_matches": [
+    {
+      "distance": 0,
+      "id": "sun_506e5326e9870466"
+    },
+    {
+      "distance": 6,
+      "id": "sun_554cac5146d3c093"
+    },
+    {
+      "distance": 7,
+      "id": "sun_757e80b556d98aa1"
+    }
+  ],
+  "status": "screen_pass",
+  "listened": false
+}

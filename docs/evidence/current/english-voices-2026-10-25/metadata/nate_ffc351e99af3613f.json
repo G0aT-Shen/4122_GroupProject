@@ -1,0 +1,60 @@
+{
+  "id": "nate_ffc351e99af3613f",
+  "speaker": "奈特·沃德",
+  "text": "Then we'll investigate the symptoms and the bell separately. This page can't establish a pattern.",
+  "mode": "speech",
+  "resource": "Audio/Dialogue/en/nate_ffc351e99af3613f",
+  "source_text": "那就把症候和钟声分开查，不能拿这页算出什么规律。",
+  "synthesis_text": "Then we'll investigate the symptoms and the bell separately. This page can't establish a pattern.",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "language": "English",
+  "reference_audio": "docs/evidence/current/protagonist-voice-trial-2026-10-24/qwen-v1/nate-a-raw.wav",
+  "reference_sha256": "87d6ad4026ffefbcb26ce8e40d487ee4ab1ef6e73722b0ed04eac9f13bf7eb94",
+  "seed": 47258782,
+  "attempt": 0,
+  "batch_ids": [
+    "nate_198ddbbb8062513b",
+    "nate_ffc351e99af3613f"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 192,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 6.6,
+  "raw_duration_seconds": 6.72,
+  "peak_dbfs": -4.436,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.98085,
+  "gain_db": -1.182,
+  "contrast_speaker": null,
+  "contrast_reference_cosine": null,
+  "batch_generation_seconds": 14.172,
+  "peak_cuda_mib": 4735.9,
+  "output_sha256": "122ecd5d0392fdf3eb38e132ed87bdda7fcf78e144f31e5d0ddcb6b4e734714b",
+  "raw_sha256": "a03bd33ad0c3c32071b22cddb4627be07848d81d418d18d8968b5b81ebd840df",
+  "subjective_review": "Original voice approved; cross-language timbre and individual English performance require subjective review."
+}

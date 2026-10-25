@@ -2,6 +2,7 @@ using UnityEngine;
 using Whisper.Combat;
 using Whisper.Core;
 using Whisper.Player;
+using Whisper.Presentation;
 
 namespace Whisper.Prosthetics
 {
@@ -31,6 +32,7 @@ namespace Whisper.Prosthetics
             _health = GetComponent<Health>(); _san = GetComponent<SanState>();
             _attack = GetComponent<PlayerAttack>(); _controller = GetComponent<PlayerController>();
             _attack.SetProstheticRuntime(this); _controller.SetProstheticRuntime(this);
+            if (GetComponent<ProstheticStrikeEffects>() == null) gameObject.AddComponent<ProstheticStrikeEffects>();
         }
 
         public void Bind(int armLevel, int legLevel, int heartLevel)

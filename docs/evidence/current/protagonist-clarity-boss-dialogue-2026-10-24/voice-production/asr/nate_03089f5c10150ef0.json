@@ -1,0 +1,14 @@
+{
+  "id": "nate_03089f5c10150ef0",
+  "expected": "验视册已经写明父亲死了。我再叫他，也不会有回答。",
+  "recognized": "宴侍冊已經寫明父親死了, 我再叫他也不會有回答。",
+  "character_error_rate": 0.0952,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "f766ae549957545cbe879555d54c5507b8d31d8700449d11eb91923d4f769cc4",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

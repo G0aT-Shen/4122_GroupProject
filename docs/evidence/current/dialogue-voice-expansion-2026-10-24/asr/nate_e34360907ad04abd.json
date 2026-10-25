@@ -1,0 +1,14 @@
+{
+  "id": "nate_e34360907ad04abd",
+  "expected": "主教的口型停了。声音还在继续。",
+  "recognized": "主教的口型停了,聲音還在繼續。",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "76b90f4175b682833f93b8d5c601d2d111a082a2b6eedb59f4abc6f193ceb813",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

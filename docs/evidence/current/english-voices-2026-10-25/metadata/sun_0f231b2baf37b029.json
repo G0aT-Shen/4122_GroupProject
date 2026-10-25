@@ -1,0 +1,60 @@
+{
+  "id": "sun_0f231b2baf37b029",
+  "speaker": "燧日",
+  "text": "How much room have you left for your own gaze?",
+  "resource": "Audio/Dialogue/en/sun_0f231b2baf37b029",
+  "mode": "speech",
+  "source_text": "你替自己的目光，留了多少地方。",
+  "synthesis_text": "How much room have you left for your own gaze?",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "language": "English",
+  "reference_audio": "Assets/_Project/Resources/Audio/Harbor/whisper_sun.wav",
+  "reference_sha256": "f31285d06e9dc7ea2fae82e8f3e172583b3b02d6d5067ce9e5b2960dbc2f9f9a",
+  "seed": 44319453,
+  "attempt": 0,
+  "batch_ids": [
+    "sun_0f231b2baf37b029",
+    "sun_fdcfa5a0c3ffc049"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 140,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 3.12,
+  "raw_duration_seconds": 2.96,
+  "peak_dbfs": -11.221,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.97061,
+  "gain_db": -0.673,
+  "contrast_speaker": null,
+  "contrast_reference_cosine": null,
+  "batch_generation_seconds": 9.688,
+  "peak_cuda_mib": 4864.3,
+  "output_sha256": "355309c00e7267474980c7a1ce8a315f7f7407b6af6f00edd603fe313aef3a1f",
+  "raw_sha256": "c4ef828451918b0167e8f1b0cbcdd2ba625c66d1b7ee454cb6203a97ae2b53c5",
+  "subjective_review": "Original voice approved; cross-language timbre and individual English performance require subjective review."
+}

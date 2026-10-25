@@ -1,0 +1,58 @@
+{
+  "id": "ferryman_a02153f2ede1a422",
+  "speaker": "鸦",
+  "text": "这一趟，船上少了一个等着回来的人。",
+  "resource": "Audio/Dialogue/ferryman_a02153f2ede1a422",
+  "mode": "speech",
+  "locations": [
+    "Assets/_Project/Runtime/Presentation/HomeFacilityController.NpcConversation.cs#NpcDialogue/3"
+  ],
+  "synthesis_text": "这一趟，船上少了一个等着回来的人。",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "reference_audio": "docs/evidence/current/boss-npc-voice-trial-2026-10-25/qwen-v1/ferryman-a-raw.wav",
+  "reference_sha256": "10c5f02b7d54e671875e409de30bd13ac7e4c9efa1bea294cc22bb7a1423c8c9",
+  "seed": 52625902,
+  "attempt": 0,
+  "batch_ids": [
+    "ferryman_a02153f2ede1a422"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 180,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 3.56,
+  "raw_duration_seconds": 3.68,
+  "peak_dbfs": -3.023,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.99086,
+  "gain_db": 3.595,
+  "batch_generation_seconds": 7.297,
+  "peak_cuda_mib": 4369.7,
+  "output_sha256": "6c76b1dc32308c66e575c1f1702617be15e17088d89c221348962fa72006383b",
+  "raw_sha256": "9637f040b861b193204a3696c62a8a39f8a7ef622a3490101892bfc60e514363",
+  "subjective_review": "Reference voice approved; individual line subjective review pending."
+}

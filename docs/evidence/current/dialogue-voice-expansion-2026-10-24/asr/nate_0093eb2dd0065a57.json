@@ -1,0 +1,19 @@
+{
+  "id": "nate_0093eb2dd0065a57",
+  "expected": "接缝在疼。指头没知觉。",
+  "recognized": "皆奉在藤,尺頭沒知覺",
+  "character_error_rate": 0.4444,
+  "pinyin_error_rate": 0.1111,
+  "pinyin_edit_distance": 1,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "b57e46e89b3489093d40f9898b5fdac131ddff4520ac52e119f4c77989560a98",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false,
+  "independent_recheck": {
+    "model": "Systran/faster-whisper-medium",
+    "recognized": "接縫在疼 指頭沒知覺",
+    "pinyin_edit_distance": 0
+  }
+}

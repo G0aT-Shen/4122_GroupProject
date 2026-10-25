@@ -1,5 +1,5 @@
 {
-  "date": "2026-10-18",
+  "date": "2026-10-21",
   "import_settings": {
     "load_type": "Streaming",
     "compression_format": "Vorbis",
@@ -51,10 +51,10 @@
     {
       "asset": "boss_initial.wav",
       "resource_key": "Audio/Music/boss_initial",
-      "title": "潮蚀主教 · 沉没圣座（初相）",
+      "title": "潮蚀主教 · 圣裁逼近（女高音增强版）",
       "role": "Boss 变身前持续战斗",
-      "source": "E:\\4122Game\\XSXB-Band\\exports\\whisper-harbor-boss-20261018-final\\whisper_harbor_boss_initial_96_D_loop.wav",
-      "sha256": "038939de8a21ee86fb966d430772a878fe940a5b273041f7dadfdfd1bc34e055",
+      "source": "E:\\4122Game\\XSXB-Band\\exports\\boss-sacred-full-vocal-lift-20261021-v1\\mix-loop-game-48k24.wav",
+      "sha256": "27fb94a7faab8246a12e7f7a137fa3e9f3372e279c92c6ebbf830a4c854d0a93",
       "copy_hash_matches": true,
       "guid": "5971fce115034e5c8c961c3a045199c0",
       "audio": {
@@ -64,7 +64,11 @@
         "frames": 5760000,
         "duration_seconds": 120.0
       },
-      "authored_seamless_loop": true
+      "authored_seamless_loop": true,
+      "original_render_source": "E:\\4122Game\\XSXB-Band\\exports\\boss-sacred-full-vocal-lift-20261021-v1\\mix-loop.wav",
+      "original_render_sha256": "788e9bb17402260d3520f9a4ed987d5352d8c085c1a1503426c728df0301304b",
+      "updated": "2026-10-21",
+      "conversion": "Periodic Fourier band-limited resampling 44100->48000 Hz; 16->24-bit PCM; no gain, fade, time stretch or composition change; bit depth conversion does not recover original resolution."
     },
     {
       "asset": "boss_transformed.wav",

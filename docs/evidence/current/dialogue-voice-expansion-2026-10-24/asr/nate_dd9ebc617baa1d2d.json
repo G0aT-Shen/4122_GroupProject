@@ -1,0 +1,14 @@
+{
+  "id": "nate_dd9ebc617baa1d2d",
+  "expected": "背面还有印。不是船上的记号。",
+  "recognized": "背面還有印,不是船上的記號",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "f86078eeb96e9255036f9211c60bae81fb6eb40d3987959de8caaf8e99557000",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

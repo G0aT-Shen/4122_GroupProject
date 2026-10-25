@@ -1,0 +1,14 @@
+{
+  "id": "doctor_7f3e8a0a75fd9b71",
+  "expected": "先把原纸收好。纸会坏，别替它多写一句。",
+  "recognized": "先把原纸收好只会坏别替他多写一句",
+  "sha256": "be607cb4c8541f9d7799458a1d6b62391d30a6914e0336d45b916300a024e3c8",
+  "model": "sherpa-onnx-sense-voice-int8",
+  "device": "cpu",
+  "text_prompt": null,
+  "human_listening": false,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "policy": 1,
+  "pronunciation_policy": "Toneless pinyin screen; contextual 系 in 绳还系着 = ji4. ASR does not establish tone accuracy."
+}

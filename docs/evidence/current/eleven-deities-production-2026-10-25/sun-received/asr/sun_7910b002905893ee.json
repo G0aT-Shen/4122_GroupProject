@@ -1,0 +1,25 @@
+{
+  "id": "sun_7910b002905893ee",
+  "expected": "笔尖从这里穿过去了。",
+  "recognized": "笔尖从这里穿过去了",
+  "model": "sherpa-onnx-sensevoice-int8",
+  "source_sha256": "f23bbaa0f55468b270e365426ad49239550bf434dad807367bdac144dfd10251",
+  "text_prompt": null,
+  "pinyin_edit_distance": 0,
+  "best_catalog_matches": [
+    {
+      "distance": 0,
+      "id": "sun_7910b002905893ee"
+    },
+    {
+      "distance": 8,
+      "id": "sun_18941194d86f928c"
+    },
+    {
+      "distance": 8,
+      "id": "sun_3e17d76efc50be81"
+    }
+  ],
+  "status": "screen_pass",
+  "listened": false
+}

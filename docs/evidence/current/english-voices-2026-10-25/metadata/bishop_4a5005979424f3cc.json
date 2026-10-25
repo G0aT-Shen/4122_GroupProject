@@ -1,0 +1,60 @@
+{
+  "id": "bishop_4a5005979424f3cc",
+  "speaker": "潮蚀主教",
+  "text": "Don't... stop.",
+  "resource": "Audio/Dialogue/en/bishop_4a5005979424f3cc",
+  "mode": "speech",
+  "source_text": "别……停下。",
+  "synthesis_text": "Don't... stop.",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "language": "English",
+  "reference_audio": "docs/evidence/current/english-voices-2026-10-25/bishop-revision/bishop-b-english-hollow-preacher-raw.wav",
+  "reference_sha256": "cf754c08564ce8e25361101e0885f80bcfcf347a159c90f885d84542521b9d46",
+  "seed": 54901862,
+  "attempt": 0,
+  "batch_ids": [
+    "bishop_707eb241968b026a",
+    "bishop_4a5005979424f3cc"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 140,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 1.92,
+  "raw_duration_seconds": 1.84,
+  "peak_dbfs": -6.439,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.97662,
+  "gain_db": -0.281,
+  "contrast_speaker": "骸",
+  "contrast_reference_cosine": 0.95198,
+  "batch_generation_seconds": 4.297,
+  "peak_cuda_mib": 4735.9,
+  "output_sha256": "9ac18ff28974ac21d4b185f2b9017d15b4d87a1ebd1f5f7b5c83f0550b6a877c",
+  "raw_sha256": "32b5061de008d7c09e4eb57b2190d77181051c99c7ec8b79fd2cde67664e9baf",
+  "subjective_review": "Original voice approved; cross-language timbre and individual English performance require subjective review."
+}

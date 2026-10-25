@@ -1,0 +1,57 @@
+{
+  "id": "ferryman_3536199cce28c310",
+  "speaker": "鸦",
+  "text": "That copper pipe on shore has gone quiet. The fog is still here.",
+  "resource": "Audio/Dialogue/en/ferryman_3536199cce28c310",
+  "mode": "speech",
+  "source_text": "岸上那根铜管不响了。雾还在。",
+  "synthesis_text": "That copper pipe on shore has gone quiet. The fog is still here.",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "language": "English",
+  "reference_audio": "docs/evidence/current/boss-npc-voice-trial-2026-10-25/qwen-v1/ferryman-a-raw.wav",
+  "reference_sha256": "10c5f02b7d54e671875e409de30bd13ac7e4c9efa1bea294cc22bb7a1423c8c9",
+  "seed": 56632927,
+  "attempt": 0,
+  "batch_ids": [
+    "ferryman_3536199cce28c310"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 161,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 5.42,
+  "raw_duration_seconds": 5.36,
+  "peak_dbfs": -4.196,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.9819,
+  "gain_db": 2.349,
+  "batch_generation_seconds": 9.157,
+  "peak_cuda_mib": 4395.3,
+  "output_sha256": "b03d5b58d65fd6b2c5fce27db092538148b2eb61ed40f77c4a3e64a619a74bea",
+  "raw_sha256": "046fc408694f1b1276a764ab0d9f8934d1100564faeca8a64e45c09696ac6c41",
+  "subjective_review": "Original voice approved; cross-language timbre and individual English performance require subjective review."
+}

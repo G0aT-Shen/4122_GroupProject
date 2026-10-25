@@ -1,0 +1,14 @@
+{
+  "id": "nate_f4ee756589ba7a50",
+  "expected": "父亲死在听室。肉上的印痕也对得上。",
+  "recognized": "父親死在廳室,肉上的印痕也對得上。",
+  "character_error_rate": 0.0667,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "1bfe0ae290f8da6cee56a635eb21a7619d8b2814bd9ee92aa2692144e759a51b",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

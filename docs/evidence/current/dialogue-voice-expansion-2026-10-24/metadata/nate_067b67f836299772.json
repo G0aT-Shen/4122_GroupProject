@@ -1,0 +1,57 @@
+{
+  "id": "nate_067b67f836299772",
+  "speaker": "奈特·沃德",
+  "text": "我没藏。也没打算给你。",
+  "resource": "Audio/Dialogue/nate_067b67f836299772",
+  "mode": "speech",
+  "locations": [
+    "blessingAcquisitionConversations/maw_after_night/lines/1"
+  ],
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "reference_audio": "docs/evidence/current/protagonist-voice-trial-2026-10-24/qwen-v1/nate-a-raw.wav",
+  "reference_sha256": "87d6ad4026ffefbcb26ce8e40d487ee4ab1ef6e73722b0ed04eac9f13bf7eb94",
+  "seed": 46563725,
+  "attempt": 0,
+  "batch_ids": [
+    "nate_ffefd732f01423bb",
+    "nate_067b67f836299772"
+  ],
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 149,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 2.34,
+  "raw_duration_seconds": 2.4,
+  "peak_dbfs": -5.804,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.9858,
+  "gain_db": 0.082,
+  "batch_generation_seconds": 5.547,
+  "peak_cuda_mib": 4649.4,
+  "output_sha256": "f4afaf30316dc911ebf883691e48e991b0142221a83fa079e33752d47f411bc7",
+  "raw_sha256": "eaaa6497d4725538690be86ded96a5d25e182e057f115ad071965fe03dd8ea44",
+  "subjective_review": "Reference voice approved; individual line subjective review pending."
+}

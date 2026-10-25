@@ -1,0 +1,14 @@
+{
+  "id": "nate_ea32a3b2deacdc36",
+  "expected": "你不是管道的尽头。",
+  "recognized": "你不是管道的盡頭",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "cbbd6e9fb9b469803da404bb9ecfd107ae13f06c9441d75902981e2003c8a5b0",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

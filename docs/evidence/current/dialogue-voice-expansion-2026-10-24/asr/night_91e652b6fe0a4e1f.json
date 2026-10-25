@@ -1,0 +1,14 @@
+{
+  "id": "night_91e652b6fe0a4e1f",
+  "expected": "我听的是你，不是祂的火。",
+  "recognized": "我听的是你,不是他的火",
+  "character_error_rate": 0.1,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "c03abf896dba77c805790b3b01e9dd532da970c23e9c1f1eb7dc172ac0cb2e25",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

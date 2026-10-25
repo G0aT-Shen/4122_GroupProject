@@ -1,0 +1,59 @@
+{
+  "id": "nate_272aa4fcc43464ee",
+  "speaker": "奈特·沃德",
+  "text": "你的身体下面也连着铜管。声音还经过那里。",
+  "resource": "Audio/Dialogue/nate_272aa4fcc43464ee",
+  "mode": "speech",
+  "locations": [
+    "lines/boss_multirun_repeattrueform_02"
+  ],
+  "synthesis_text": "你的身体下面也连着铜管。声音还经过那里。",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "reference_audio": "docs/evidence/current/protagonist-voice-trial-2026-10-24/qwen-v1/nate-a-raw.wav",
+  "reference_sha256": "87d6ad4026ffefbcb26ce8e40d487ee4ab1ef6e73722b0ed04eac9f13bf7eb94",
+  "seed": 52574409,
+  "attempt": 0,
+  "batch_ids": [
+    "nate_8d3fc2e857307da3",
+    "nate_272aa4fcc43464ee"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 204,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 3.88,
+  "raw_duration_seconds": 4.24,
+  "peak_dbfs": -4.416,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.99186,
+  "gain_db": -1.26,
+  "batch_generation_seconds": 7.734,
+  "peak_cuda_mib": 4696.4,
+  "output_sha256": "9daeb614b321f6c96176bf422fdbacf11f9a1198a86c6d28e2ecac7fd7688425",
+  "raw_sha256": "dede1ee38c849825d62e17859ce877d6cfdfdcc4ccec94c4dc30aa52b4e0c552",
+  "subjective_review": "Reference voice approved; individual line subjective review pending."
+}

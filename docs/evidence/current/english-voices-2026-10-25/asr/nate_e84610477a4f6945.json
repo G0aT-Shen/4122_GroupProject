@@ -1,0 +1,14 @@
+{
+  "id": "nate_e84610477a4f6945",
+  "expected": "It's too bright. I can see the light, but not your face.",
+  "recognized": "It's too bright. I can see the light but not your face.",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "cc0a4b22ec119c34817cd90973b68eb1299bd433f31bab88d87f969e6c70ed24",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

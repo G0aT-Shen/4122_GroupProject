@@ -1,0 +1,60 @@
+{
+  "id": "nate_bcc58f2dba0c3c1b",
+  "speaker": "奈特·沃德",
+  "text": "Similar marks aren't enough to prove the same person scraped them.",
+  "mode": "speech",
+  "resource": "Audio/Dialogue/en/nate_bcc58f2dba0c3c1b",
+  "source_text": "刮痕看着相似，还不足以证明是同一个人刮的。",
+  "synthesis_text": "Similar marks aren't enough to prove the same person scraped them.",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "language": "English",
+  "reference_audio": "docs/evidence/current/protagonist-voice-trial-2026-10-24/qwen-v1/nate-a-raw.wav",
+  "reference_sha256": "87d6ad4026ffefbcb26ce8e40d487ee4ab1ef6e73722b0ed04eac9f13bf7eb94",
+  "seed": 49756152,
+  "attempt": 0,
+  "batch_ids": [
+    "nate_46eef9255e7610d1",
+    "nate_bcc58f2dba0c3c1b"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 192,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 3.84,
+  "raw_duration_seconds": 4.16,
+  "peak_dbfs": -5.911,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.98294,
+  "gain_db": -1.44,
+  "contrast_speaker": null,
+  "contrast_reference_cosine": null,
+  "batch_generation_seconds": 15.109,
+  "peak_cuda_mib": 4752.4,
+  "output_sha256": "0a703aa27ecf8ff8b04fe5235c4e66bb3ec8ce5521d1811c7ff2bf42991cce0b",
+  "raw_sha256": "a7848149782cd3401f1b3b36fb24343e8b65674da82650a900556bc39bc8fac8",
+  "subjective_review": "Original voice approved; cross-language timbre and individual English performance require subjective review."
+}

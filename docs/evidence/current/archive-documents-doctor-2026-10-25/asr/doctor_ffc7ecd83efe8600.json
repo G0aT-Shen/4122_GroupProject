@@ -1,0 +1,14 @@
+{
+  "id": "doctor_ffc7ecd83efe8600",
+  "expected": "换药的先后还记得，钟响过几回，我对不上。",
+  "recognized": "换药的先后还记得钟想过几回我对不上",
+  "sha256": "79a68042662ca58f14f616cc0b07ef783e5efd4bdb7449c95920156cda3116fd",
+  "model": "sherpa-onnx-sense-voice-int8",
+  "device": "cpu",
+  "text_prompt": null,
+  "human_listening": false,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "policy": 1,
+  "pronunciation_policy": "Toneless pinyin screen; contextual 系 in 绳还系着 = ji4. ASR does not establish tone accuracy."
+}

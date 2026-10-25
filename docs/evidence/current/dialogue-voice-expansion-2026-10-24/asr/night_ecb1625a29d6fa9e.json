@@ -1,0 +1,14 @@
+{
+  "id": "night_ecb1625a29d6fa9e",
+  "expected": "那道热还在。",
+  "recognized": "那刀热还在",
+  "character_error_rate": 0.2,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "f0c0139d6481ac79881bbcb846eca7c78395b7917c1d306fdb6c5801ee06b54c",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

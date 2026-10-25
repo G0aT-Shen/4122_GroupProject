@@ -21,7 +21,7 @@
 ## 源稿、导出与生成记录
 
 - `generated/`：内置生图工具的原始PNG，包含整图、去除直立物件的地面稿、透明结构/物件稿。原始文件保留，不把目标尺寸当成工具实际返回尺寸。
-- `prompts/`：逐图逐次完整工具请求。档案馆第一稿被用户明确退回；`rejected/combat_04_tide_archive_v1.png` 仅作退稿证据，整图使用重做后的v2。Unity尺度复核后又生成v3低柜结构稿，旧高柜稿保留在`revisions/`，最终合成使用v3；这次是Codex主动修正，不混写为用户退回v2。新入口稿已被最新授权排除，不计入新增数量。
+- `prompts/`：逐图逐次工具请求保留作溯源。档案馆v1退稿、v2高柜稿及被排除的新入口原图已于2026-10-25移出活动目录；档案馆仍采用现有v2整图与v3低柜结构稿。旧Boss的三张生成原图、ORA及provenance同步退役，新座堂唯一制作源为 [2026-10-25选定新图与配件](../boss_cathedral_rebuild_2026_10_25/README.md)。完整旧版清单及恢复方式见 [清理记录](../../../../../docs/evidence/current/retired-content-cleanup-2026-10-25/README.md)。
 - `rooms/<id>/<id>.ora`：可编辑OpenRaster四层源稿，自下而上为ground、architecture、props、foreground；可用支持ORA的像素/图像编辑器打开。
 - [Unity资源目录](../../../../../Assets/_Project/Art/Environment/RoomExpansion48/)：每房四层、合成图、原始整图的目标尺寸参考稿、manifest及独立玩法`room.json`；`Prefabs/`为纯美术预览，`GameplaySprites/`为派生遮挡切片，`PlayablePrefabs/`为正式玩法预制体。
 - [预览场景目录](../../../../../Assets/_Project/Scenes/RoomExpansion48/)：独立预览，包含CA-01静态Sprite作尺度参考，不包含角色控制器或战斗逻辑。

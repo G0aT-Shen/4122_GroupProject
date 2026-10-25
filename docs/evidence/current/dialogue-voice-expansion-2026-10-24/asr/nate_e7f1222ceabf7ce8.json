@@ -1,0 +1,14 @@
+{
+  "id": "nate_e7f1222ceabf7ce8",
+  "expected": "你都认得。我也没把自己许给谁。",
+  "recognized": "你都認得,我也沒把自己許給誰。",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "3b2cad115a6f5fce449eae6f27df0a9b13576cdb4126e6988e83f8e590a572b3",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

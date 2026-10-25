@@ -1,0 +1,237 @@
+{
+  "canvasPx": [
+    2496,
+    1632
+  ],
+  "sourceSizes": {
+    "bell-junction-atlas.png": [
+      1448,
+      1086
+    ],
+    "ground-clean-v2.png": [
+      1550,
+      1014
+    ],
+    "ground-v2.png": [
+      1550,
+      1014
+    ],
+    "mechanism-atlas-v2.png": [
+      1536,
+      1024
+    ],
+    "objects-v2.png": [
+      1551,
+      1014
+    ],
+    "plate-v2.png": [
+      1550,
+      1014
+    ],
+    "wall-window-patch.png": [
+      1551,
+      1014
+    ]
+  },
+  "exactOverlayReconstruction": true,
+  "exactSelectedPlateOutsideWindowPatch": true,
+  "windowPatchOnly": [
+    1041,
+    309,
+    1116,
+    364
+  ],
+  "mechanism": [
+    {
+      "name": "frame",
+      "cell": [
+        0,
+        0
+      ],
+      "sourceCell": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "crop": [
+        139,
+        116,
+        441,
+        456
+      ],
+      "size": [
+        72,
+        81
+      ],
+      "sha256": "26a5e39b800c2157ce990bb5c81bc4a970ad67264f8ee3ea37984b531ae56c3b"
+    },
+    {
+      "name": "door",
+      "cell": [
+        1,
+        0
+      ],
+      "sourceCell": [
+        512,
+        0,
+        1024,
+        524
+      ],
+      "crop": [
+        149,
+        23,
+        365,
+        518
+      ],
+      "size": [
+        72,
+        165
+      ],
+      "sha256": "ed80eb9304300e15527d696b6c48c7cbb1e655794fe95339c9737c07151ae3ac"
+    },
+    {
+      "name": "plate",
+      "cell": [
+        2,
+        0
+      ],
+      "sourceCell": [
+        1024,
+        0,
+        1536,
+        512
+      ],
+      "crop": [
+        97,
+        162,
+        404,
+        481
+      ],
+      "size": [
+        64,
+        67
+      ],
+      "sha256": "a92c83900485df8958fad8c2af3c9ddfa0cf05f4a103654a9443d9be05d4fd39"
+    },
+    {
+      "name": "weight",
+      "cell": [
+        0,
+        1
+      ],
+      "sourceCell": [
+        0,
+        512,
+        512,
+        1024
+      ],
+      "crop": [
+        208,
+        12,
+        339,
+        456
+      ],
+      "size": [
+        24,
+        81
+      ],
+      "sha256": "401919e9073ca1967c427621495706a82ad116d06b4ef79f1a08fd666c90398a"
+    },
+    {
+      "name": "pin",
+      "cell": [
+        1,
+        1
+      ],
+      "sourceCell": [
+        512,
+        600,
+        1024,
+        1024
+      ],
+      "crop": [
+        149,
+        30,
+        384,
+        277
+      ],
+      "size": [
+        24,
+        25
+      ],
+      "sha256": "cafcfbcfd953a5ffdf0cca321ebeb4f65a8e73ac90b56169b828896499e8d40b"
+    },
+    {
+      "name": "chain",
+      "cell": [
+        2,
+        1
+      ],
+      "sourceCell": [
+        1024,
+        512,
+        1536,
+        1024
+      ],
+      "crop": [
+        216,
+        32,
+        279,
+        464
+      ],
+      "size": [
+        8,
+        55
+      ],
+      "sha256": "731ef9b367c5ee24e03376d88002c6255be5fea03c41c654ea2a5044f87fac0f"
+    }
+  ],
+  "bellParts": [
+    {
+      "name": "bell",
+      "cell": [
+        0,
+        0,
+        782,
+        1086
+      ],
+      "crop": [
+        123,
+        72,
+        744,
+        1020
+      ],
+      "size": [
+        112,
+        171
+      ],
+      "sha256": "149bf3fed2bc9f56a33061c894fc717e17fb6960221f652adf8cf2d7ed06e6b6"
+    },
+    {
+      "name": "manifold",
+      "cell": [
+        811,
+        0,
+        1448,
+        1086
+      ],
+      "crop": [
+        87,
+        537,
+        571,
+        969
+      ],
+      "size": [
+        48,
+        43
+      ],
+      "sha256": "e19648532fcb7496feea0eb75a9d2294d676f97982f12d46ba8ed9b8e6888c99"
+    }
+  ],
+  "files": {
+    "Assets\\_Project\\Art\\Environment\\RoomExpansion48\\boss_01_drowned_cathedral\\ground.png": "2e9be89026d668574540d422fac425f549b38c5e60883b0a7a8cd512c4ed463c",
+    "Assets\\_Project\\Art\\Environment\\RoomExpansion48\\boss_01_drowned_cathedral\\room.json": "8baf3b7af55822941a13007ff3e697c17483247b5c29887f88b2a2adf496696d",
+    "Assets\\_Project\\Art\\Environment\\RoomExpansion48\\GameplaySprites\\boss_01_drowned_cathedral\\slices.json": "f5aa2697c58b4382c4293c8998ba40a93cc8c8555600741c1632198531bde0bd"
+  }
+}

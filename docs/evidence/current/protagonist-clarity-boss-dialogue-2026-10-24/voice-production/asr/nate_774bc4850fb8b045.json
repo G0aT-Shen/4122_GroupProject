@@ -1,0 +1,14 @@
+{
+  "id": "nate_774bc4850fb8b045",
+  "expected": "主教已经不说话了，管道里却还在传人声。我得找到声音的来处。",
+  "recognized": "主教已經不說話了,管道理卻還在傳人聲,我得找到聲音的來處。",
+  "character_error_rate": 0.0385,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "15abbf0213a3ba84b37e25f3b8fd5c0a66d7598233998fb7c062aef955a28dbf",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

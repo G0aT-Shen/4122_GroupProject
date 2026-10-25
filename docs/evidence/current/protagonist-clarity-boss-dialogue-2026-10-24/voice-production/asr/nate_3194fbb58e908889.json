@@ -1,0 +1,14 @@
+{
+  "id": "nate_3194fbb58e908889",
+  "expected": "响的是义肢接缝。我还能分清，不是骨头里的声音。",
+  "recognized": "想的是意志皆奉,我還能分清,不是骨頭裡的聲音。",
+  "character_error_rate": 0.25,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "b87464220fea84aee52caf1629d74b8bb74a0d528fd121613d659ee11231d87c",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

@@ -1,0 +1,60 @@
+{
+  "id": "doctor_e7a91e48dfbb4ebf",
+  "speaker": "骸",
+  "text": "Different origins, the same symptoms. That doesn't make them the same family.",
+  "mode": "speech",
+  "resource": "Audio/Dialogue/en/doctor_e7a91e48dfbb4ebf",
+  "source_text": "来处不同，伤处一样。不能因此说是同一家系。",
+  "synthesis_text": "Different origins, the same symptoms. That doesn't make them the same family.",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "language": "English",
+  "reference_audio": "docs/evidence/current/boss-npc-voice-trial-2026-10-25/qwen-v1/doctor-b-raw.wav",
+  "reference_sha256": "81d8eb76b76cace989adc342cd49d94a19635a99679fabe20338a57f6f905fe0",
+  "seed": 47051355,
+  "attempt": 0,
+  "batch_ids": [
+    "doctor_e7a91e48dfbb4ebf",
+    "doctor_9a4775599affef16"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 208,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 4.86,
+  "raw_duration_seconds": 4.88,
+  "peak_dbfs": -6.766,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.98011,
+  "gain_db": 0.975,
+  "contrast_speaker": null,
+  "contrast_reference_cosine": null,
+  "batch_generation_seconds": 15.735,
+  "peak_cuda_mib": 4864.3,
+  "output_sha256": "d735ffb4da0390898f6414f7053289240b5ea6215d5634c24baf54cb65af8cc7",
+  "raw_sha256": "6d3cc8592bb7a710b9d57e4e59b4e971d0b1e1eeebff1e49727647a6328eea3c",
+  "subjective_review": "Original voice approved; cross-language timbre and individual English performance require subjective review."
+}

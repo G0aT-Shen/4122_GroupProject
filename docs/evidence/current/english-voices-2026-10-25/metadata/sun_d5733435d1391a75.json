@@ -1,0 +1,60 @@
+{
+  "id": "sun_d5733435d1391a75",
+  "speaker": "燧日",
+  "text": "The ink on the back is fainter than on the front.",
+  "resource": "Audio/Dialogue/en/sun_d5733435d1391a75",
+  "mode": "speech",
+  "source_text": "纸背的墨痕，比正面淡。",
+  "synthesis_text": "The ink on the back is fainter than on the front.",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "language": "English",
+  "reference_audio": "Assets/_Project/Resources/Audio/Harbor/whisper_sun.wav",
+  "reference_sha256": "f31285d06e9dc7ea2fae82e8f3e172583b3b02d6d5067ce9e5b2960dbc2f9f9a",
+  "seed": 52385971,
+  "attempt": 0,
+  "batch_ids": [
+    "sun_fe291f16772e7d1d",
+    "sun_d5733435d1391a75"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 145,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 3.08,
+  "raw_duration_seconds": 3.12,
+  "peak_dbfs": -8.539,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.96613,
+  "gain_db": 1.456,
+  "contrast_speaker": null,
+  "contrast_reference_cosine": null,
+  "batch_generation_seconds": 10.328,
+  "peak_cuda_mib": 4864.3,
+  "output_sha256": "0389cdbed842f8dfeddc65d767a3553d342e904f887d459b54d129daf3df96a1",
+  "raw_sha256": "39542cc06986cdcb9dc5f4d54338add323208fd14701d4c1b3c53add56e2029d",
+  "subjective_review": "Original voice approved; cross-language timbre and individual English performance require subjective review."
+}

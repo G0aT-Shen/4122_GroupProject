@@ -1,0 +1,60 @@
+{
+  "id": "nate_fad5a548ec2d57d0",
+  "speaker": "奈特·沃德",
+  "text": "So these case notes can't tell us that they're dead.",
+  "mode": "speech",
+  "resource": "Audio/Dialogue/en/nate_fad5a548ec2d57d0",
+  "source_text": "所以，不能凭这份病案说他们已经死了。",
+  "synthesis_text": "So these case notes cannot tell us that they are dead.",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "language": "English",
+  "reference_audio": "docs/evidence/current/protagonist-voice-trial-2026-10-24/qwen-v1/nate-a-raw.wav",
+  "reference_sha256": "87d6ad4026ffefbcb26ce8e40d487ee4ab1ef6e73722b0ed04eac9f13bf7eb94",
+  "synthesis_override_reason": "Make the negative explicit in synthesis after the first take was transcribed as can; keep the subtitle unchanged.",
+  "seed": 150147081,
+  "attempt": 1,
+  "batch_ids": [
+    "nate_fad5a548ec2d57d0"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 140,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 3.26,
+  "raw_duration_seconds": 3.92,
+  "peak_dbfs": -5.926,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.98237,
+  "gain_db": -2.472,
+  "contrast_speaker": null,
+  "contrast_reference_cosine": null,
+  "batch_generation_seconds": 8.843,
+  "peak_cuda_mib": 4379.7,
+  "output_sha256": "70a0b2cbc4c7e87655aa8034479b7f9fe7f2cee809f02157f6b8d829eb49dd90",
+  "raw_sha256": "b9773f98ceb06be9c75fd1944fee3f078c9b353eb99e4c64df9a850740dfe5f9",
+  "subjective_review": "Original voice approved; cross-language timbre and individual English performance require subjective review."
+}

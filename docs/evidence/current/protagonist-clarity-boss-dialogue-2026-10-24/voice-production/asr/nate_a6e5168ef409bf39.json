@@ -1,0 +1,14 @@
+{
+  "id": "nate_a6e5168ef409bf39",
+  "expected": "验视册上是父亲的名字，义肢的伤痕也对得上。他确实已经死了。",
+  "recognized": "艳势冊上是父親的名字,已知的傷痕也對得上,他確實已經死了",
+  "character_error_rate": 0.1538,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "0681a56cb01bf5671611f23ad7a8b493c1d1a37236ade46be3b7bfa4a6e9ac00",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

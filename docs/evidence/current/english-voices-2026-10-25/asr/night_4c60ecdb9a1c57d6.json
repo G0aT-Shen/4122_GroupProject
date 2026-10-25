@@ -1,0 +1,14 @@
+{
+  "id": "night_4c60ecdb9a1c57d6",
+  "expected": "Has the finger stopped?",
+  "recognized": "Has the finger stopped?",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "5c89b9103ef3c54539254e9aba5f2cfdf9556b1211426b020698586565c0a337",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

@@ -1,0 +1,60 @@
+{
+  "id": "sun_13ca69e26d6d3e89",
+  "speaker": "燧日",
+  "text": "The paper is damp. Still you clutch it.",
+  "resource": "Audio/Dialogue/en/sun_13ca69e26d6d3e89",
+  "mode": "speech",
+  "source_text": "纸都潮了。你还攥着。",
+  "synthesis_text": "The paper is damp. Still you clutch it.",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "language": "English",
+  "reference_audio": "Assets/_Project/Resources/Audio/Harbor/whisper_sun.wav",
+  "reference_sha256": "f31285d06e9dc7ea2fae82e8f3e172583b3b02d6d5067ce9e5b2960dbc2f9f9a",
+  "seed": 57767242,
+  "attempt": 0,
+  "batch_ids": [
+    "sun_ecb6649521ba02bc",
+    "sun_13ca69e26d6d3e89"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 140,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 2.96,
+  "raw_duration_seconds": 2.64,
+  "peak_dbfs": -8.433,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.95172,
+  "gain_db": -0.048,
+  "contrast_speaker": null,
+  "contrast_reference_cosine": null,
+  "batch_generation_seconds": 10.625,
+  "peak_cuda_mib": 4864.3,
+  "output_sha256": "f2d982218d3f70a324038fe624182bb6d929bab153947886770ab64d24398a63",
+  "raw_sha256": "819707d701e7a4d0634cafc0c28c9e047ef5ab0da646201575939adbffb3afde",
+  "subjective_review": "Original voice approved; cross-language timbre and individual English performance require subjective review."
+}

@@ -1,0 +1,23 @@
+{
+  "status": "complete",
+  "date": "2026-10-24",
+  "unique_dialogue_mappings": 265,
+  "dialogue_locations": 267,
+  "new_recordings": 264,
+  "editmode": {
+    "passed": 4,
+    "failed": 0,
+    "scope": "DialogueVoiceCatalogTests"
+  },
+  "playmode": {
+    "passed": 15,
+    "failed": 0,
+    "scope": [
+      "DialogueVoicePlayModeTests",
+      "HarborAudioPlayModeTests"
+    ]
+  },
+  "full_project_test_suite_rerun": false,
+  "independent_review": "Runtime and generation pipeline reviewed by separate authors; coverage, original audio protection and Night IR independently checked.",
+  "human_listening": "Original reference voices approved; no claim of individual generated lines or game mix listening approval."
+}

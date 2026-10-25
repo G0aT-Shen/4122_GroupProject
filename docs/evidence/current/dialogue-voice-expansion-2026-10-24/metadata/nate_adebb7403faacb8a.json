@@ -1,0 +1,57 @@
+{
+  "id": "nate_adebb7403faacb8a",
+  "speaker": "奈特·沃德",
+  "text": "潮气进不去。你的声音却能。",
+  "resource": "Audio/Dialogue/nate_adebb7403faacb8a",
+  "mode": "speech",
+  "locations": [
+    "godConversations/night_ambient_06/lines/1"
+  ],
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "reference_audio": "docs/evidence/current/protagonist-voice-trial-2026-10-24/qwen-v1/nate-a-raw.wav",
+  "reference_sha256": "87d6ad4026ffefbcb26ce8e40d487ee4ab1ef6e73722b0ed04eac9f13bf7eb94",
+  "seed": 52588787,
+  "attempt": 0,
+  "batch_ids": [
+    "nate_ad0775ec5cb72f5e",
+    "nate_adebb7403faacb8a"
+  ],
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 149,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 3.6,
+  "raw_duration_seconds": 3.28,
+  "peak_dbfs": -3.76,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.98901,
+  "gain_db": -0.604,
+  "batch_generation_seconds": 5.812,
+  "peak_cuda_mib": 4649.4,
+  "output_sha256": "08053583a1f9ddff6fd71bfeab21cbd80ab4fb76129fa9b55e4b47ad8d685c25",
+  "raw_sha256": "eed969a9fff76a27f070154c539a55b233815f82a52d7f3f2863a84220859c19",
+  "subjective_review": "Reference voice approved; individual line subjective review pending."
+}

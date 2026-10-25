@@ -1,0 +1,19 @@
+{
+  "id": "nate_0b4456f000edeae5",
+  "expected": "我把呼吸放轻了，想听清地板下面的声音。",
+  "recognized": "我把呼吸放清了,想聽聽地板下面的聲音。",
+  "character_error_rate": 0.1176,
+  "pinyin_error_rate": 0.0588,
+  "pinyin_edit_distance": 1,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "fcd9cc67c262f67e5ae1bbbb9e04fcf7c9ed3acf9c2542e78b538689fc970622",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false,
+  "independent_recheck": {
+    "model": "Systran/faster-whisper-medium",
+    "recognized": "我把呼吸放轻了,想听清地板下面的声音。",
+    "pinyin_edit_distance": 0
+  }
+}

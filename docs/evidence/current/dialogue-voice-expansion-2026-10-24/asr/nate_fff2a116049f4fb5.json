@@ -1,0 +1,14 @@
+{
+  "id": "nate_fff2a116049f4fb5",
+  "expected": "名牌刮过。簿子末尾又像描过。",
+  "recognized": "名牌刮過,布子末尾又想描過。",
+  "character_error_rate": 0.1667,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "3c69ab0df37dd7c3d0307060e61e6fbfcad12c4aae0889f663e8d000672479f4",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

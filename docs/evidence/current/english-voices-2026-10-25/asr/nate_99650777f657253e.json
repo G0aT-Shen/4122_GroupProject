@@ -1,0 +1,14 @@
+{
+  "id": "nate_99650777f657253e",
+  "expected": "Do you mean that thing underwater? I heard something moving there.",
+  "recognized": "Do you mean that thing underwater? I heard something moving there.",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "e31bddd0276ea2e7a9c323297bdf4517a8ebe6c59677feeae3b7e404e1b0ac22",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

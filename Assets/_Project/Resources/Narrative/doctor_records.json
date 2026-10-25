@@ -1,0 +1,30 @@
+{
+  "conversations": [
+    {
+      "id": "doctor_medical_notes",
+      "requiresArchives": ["evidence_medical_notes"],
+      "lines": [
+        {"speaker": "奈特·沃德", "text": "我在休整处找到你的病案。指缝的变化，你圈了几遍。"},
+        {"speaker": "骸", "text": "送来的人呼吸很慢，掌心还暖着。我得把看见的留住。"},
+        {"speaker": "奈特·沃德", "text": "这些人后来回来复诊了吗？"},
+        {"speaker": "骸", "text": "没有。名牌号码还在纸上，转归那一栏我没填。"},
+        {"speaker": "奈特·沃德", "text": "日期为什么划掉了？"},
+        {"speaker": "骸", "text": "换药的先后还记得，钟响过几回，我对不上。"},
+        {"speaker": "奈特·沃德", "text": "所以，不能凭这份病案说他们已经死了。"},
+        {"speaker": "骸", "text": "不能。我只写亲手检查过的。"}
+      ]
+    },
+    {
+      "id": "doctor_medical_impression",
+      "requiresArchives": ["evidence_medical_notes", "evidence_bell_case_sheet"],
+      "lines": [
+        {"speaker": "奈特·沃德", "text": "纸背还有一个港外木匠的病案，指间也是同样的变化。"},
+        {"speaker": "骸", "text": "来处不同，伤处一样。不能因此说是同一家系。"},
+        {"speaker": "奈特·沃德", "text": "旁边压着“闻钟时”。你是照钟声记时间？"},
+        {"speaker": "骸", "text": "那时只能拿它作记号。日期已经涂过，算不出间隔。"},
+        {"speaker": "奈特·沃德", "text": "那就把症候和钟声分开查，不能拿这页算出什么规律。"},
+        {"speaker": "骸", "text": "先把原纸收好。纸会坏，别替它多写一句。"}
+      ]
+    }
+  ]
+}

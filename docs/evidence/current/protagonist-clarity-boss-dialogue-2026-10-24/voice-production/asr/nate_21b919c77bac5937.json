@@ -1,0 +1,14 @@
+{
+  "id": "nate_21b919c77bac5937",
+  "expected": "他们的名字会留在记录里。我不会再替你念给谁听。",
+  "recognized": "他們的名字會留在記錄裡, 我不會再替你念給誰聽。",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "dba1b5159ab58f0eac55497a3fe8d5a70a82f59898d9214394c1d4151671e772",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

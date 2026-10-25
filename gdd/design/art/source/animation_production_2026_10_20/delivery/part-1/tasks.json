@@ -1,0 +1,593 @@
+[
+  {
+    "id": "H-walk-e",
+    "category": "主角八向",
+    "title": "右向行走循环",
+    "priority": "P0",
+    "current": "有旧三方向动作可复用节奏，但八向独立素材与接入尚未完成",
+    "references": [
+      "hero-s-upload.png",
+      "weapon-folded.png"
+    ],
+    "output": "walk_e独立RGBA序列；最终时长服从玩法",
+    "prompt": "prompts/H-walk-e.txt",
+    "acceptance": "八向同速、无滑步/跳脚；帽檐/衣摆/武器不漂移，进入、循环、停止、受击与攻击衔接自然；攻击有效帧对齐真实判定。",
+    "dependency": "先完成并认可H01-e的keyframe_e.png；包内是当前身份参考，尚无该新方向定帧。",
+    "mode": "video"
+  },
+  {
+    "id": "H-walk-ne",
+    "category": "主角八向",
+    "title": "右上向行走循环",
+    "priority": "P0",
+    "current": "有旧三方向动作可复用节奏，但八向独立素材与接入尚未完成",
+    "references": [
+      "hero-b-upload.png",
+      "weapon-folded.png"
+    ],
+    "output": "walk_ne独立RGBA序列；最终时长服从玩法",
+    "prompt": "prompts/H-walk-ne.txt",
+    "acceptance": "八向同速、无滑步/跳脚；帽檐/衣摆/武器不漂移，进入、循环、停止、受击与攻击衔接自然；攻击有效帧对齐真实判定。",
+    "dependency": "先完成并认可H01-ne的keyframe_ne.png；包内是当前身份参考，尚无该新方向定帧。",
+    "mode": "video"
+  },
+  {
+    "id": "H-walk-n",
+    "category": "主角八向",
+    "title": "上向行走循环",
+    "priority": "P0",
+    "current": "有旧三方向动作可复用节奏，但八向独立素材与接入尚未完成",
+    "references": [
+      "hero-b-upload.png",
+      "weapon-folded.png"
+    ],
+    "output": "walk_n独立RGBA序列；最终时长服从玩法",
+    "prompt": "prompts/H-walk-n.txt",
+    "acceptance": "八向同速、无滑步/跳脚；帽檐/衣摆/武器不漂移，进入、循环、停止、受击与攻击衔接自然；攻击有效帧对齐真实判定。",
+    "dependency": "先完成并认可H01-n的keyframe_n.png；包内是当前身份参考，尚无该新方向定帧。",
+    "mode": "video"
+  },
+  {
+    "id": "H-walk-nw",
+    "category": "主角八向",
+    "title": "左上向行走循环",
+    "priority": "P0",
+    "current": "有旧三方向动作可复用节奏，但八向独立素材与接入尚未完成",
+    "references": [
+      "hero-b-upload.png",
+      "weapon-folded.png"
+    ],
+    "output": "walk_nw独立RGBA序列；最终时长服从玩法",
+    "prompt": "prompts/H-walk-nw.txt",
+    "acceptance": "八向同速、无滑步/跳脚；帽檐/衣摆/武器不漂移，进入、循环、停止、受击与攻击衔接自然；攻击有效帧对齐真实判定。",
+    "dependency": "先完成并认可H01-nw的keyframe_nw.png；包内是当前身份参考，尚无该新方向定帧。",
+    "mode": "video"
+  },
+  {
+    "id": "H-walk-w",
+    "category": "主角八向",
+    "title": "左向行走循环",
+    "priority": "P0",
+    "current": "有旧三方向动作可复用节奏，但八向独立素材与接入尚未完成",
+    "references": [
+      "hero-s-upload.png",
+      "weapon-folded.png"
+    ],
+    "output": "walk_w独立RGBA序列；最终时长服从玩法",
+    "prompt": "prompts/H-walk-w.txt",
+    "acceptance": "八向同速、无滑步/跳脚；帽檐/衣摆/武器不漂移，进入、循环、停止、受击与攻击衔接自然；攻击有效帧对齐真实判定。",
+    "dependency": "先完成并认可H01-w的keyframe_w.png；包内是当前身份参考，尚无该新方向定帧。",
+    "mode": "video"
+  },
+  {
+    "id": "H-walk-sw",
+    "category": "主角八向",
+    "title": "左下向行走循环",
+    "priority": "P0",
+    "current": "有旧三方向动作可复用节奏，但八向独立素材与接入尚未完成",
+    "references": [
+      "hero-f-upload.png",
+      "weapon-folded.png"
+    ],
+    "output": "walk_sw独立RGBA序列；最终时长服从玩法",
+    "prompt": "prompts/H-walk-sw.txt",
+    "acceptance": "八向同速、无滑步/跳脚；帽檐/衣摆/武器不漂移，进入、循环、停止、受击与攻击衔接自然；攻击有效帧对齐真实判定。",
+    "dependency": "先完成并认可H01-sw的keyframe_sw.png；包内是当前身份参考，尚无该新方向定帧。",
+    "mode": "video"
+  },
+  {
+    "id": "H-walk-s",
+    "category": "主角八向",
+    "title": "下向行走循环",
+    "priority": "P0",
+    "current": "有旧三方向动作可复用节奏，但八向独立素材与接入尚未完成",
+    "references": [
+      "hero-f-upload.png",
+      "weapon-folded.png"
+    ],
+    "output": "walk_s独立RGBA序列；最终时长服从玩法",
+    "prompt": "prompts/H-walk-s.txt",
+    "acceptance": "八向同速、无滑步/跳脚；帽檐/衣摆/武器不漂移，进入、循环、停止、受击与攻击衔接自然；攻击有效帧对齐真实判定。",
+    "dependency": "先完成并认可H01-s的keyframe_s.png；包内是当前身份参考，尚无该新方向定帧。",
+    "mode": "video"
+  },
+  {
+    "id": "H-walk-se",
+    "category": "主角八向",
+    "title": "右下向行走循环",
+    "priority": "P0",
+    "current": "有旧三方向动作可复用节奏，但八向独立素材与接入尚未完成",
+    "references": [
+      "hero-f-upload.png",
+      "weapon-folded.png"
+    ],
+    "output": "walk_se独立RGBA序列；最终时长服从玩法",
+    "prompt": "prompts/H-walk-se.txt",
+    "acceptance": "八向同速、无滑步/跳脚；帽檐/衣摆/武器不漂移，进入、循环、停止、受击与攻击衔接自然；攻击有效帧对齐真实判定。",
+    "dependency": "先完成并认可H01-se的keyframe_se.png；包内是当前身份参考，尚无该新方向定帧。",
+    "mode": "video"
+  },
+  {
+    "id": "H-run-e",
+    "category": "主角八向",
+    "title": "右向跑步循环",
+    "priority": "P0",
+    "current": "有旧三方向动作可复用节奏，但八向独立素材与接入尚未完成",
+    "references": [
+      "hero-s-upload.png",
+      "weapon-folded.png"
+    ],
+    "output": "run_e独立RGBA序列；最终时长服从玩法",
+    "prompt": "prompts/H-run-e.txt",
+    "acceptance": "八向同速、无滑步/跳脚；帽檐/衣摆/武器不漂移，进入、循环、停止、受击与攻击衔接自然；攻击有效帧对齐真实判定。",
+    "dependency": "先完成并认可H01-e的keyframe_e.png；包内是当前身份参考，尚无该新方向定帧。",
+    "mode": "video"
+  },
+  {
+    "id": "H-run-ne",
+    "category": "主角八向",
+    "title": "右上向跑步循环",
+    "priority": "P0",
+    "current": "有旧三方向动作可复用节奏，但八向独立素材与接入尚未完成",
+    "references": [
+      "hero-b-upload.png",
+      "weapon-folded.png"
+    ],
+    "output": "run_ne独立RGBA序列；最终时长服从玩法",
+    "prompt": "prompts/H-run-ne.txt",
+    "acceptance": "八向同速、无滑步/跳脚；帽檐/衣摆/武器不漂移，进入、循环、停止、受击与攻击衔接自然；攻击有效帧对齐真实判定。",
+    "dependency": "先完成并认可H01-ne的keyframe_ne.png；包内是当前身份参考，尚无该新方向定帧。",
+    "mode": "video"
+  },
+  {
+    "id": "H-run-n",
+    "category": "主角八向",
+    "title": "上向跑步循环",
+    "priority": "P0",
+    "current": "有旧三方向动作可复用节奏，但八向独立素材与接入尚未完成",
+    "references": [
+      "hero-b-upload.png",
+      "weapon-folded.png"
+    ],
+    "output": "run_n独立RGBA序列；最终时长服从玩法",
+    "prompt": "prompts/H-run-n.txt",
+    "acceptance": "八向同速、无滑步/跳脚；帽檐/衣摆/武器不漂移，进入、循环、停止、受击与攻击衔接自然；攻击有效帧对齐真实判定。",
+    "dependency": "先完成并认可H01-n的keyframe_n.png；包内是当前身份参考，尚无该新方向定帧。",
+    "mode": "video"
+  },
+  {
+    "id": "H-run-nw",
+    "category": "主角八向",
+    "title": "左上向跑步循环",
+    "priority": "P0",
+    "current": "有旧三方向动作可复用节奏，但八向独立素材与接入尚未完成",
+    "references": [
+      "hero-b-upload.png",
+      "weapon-folded.png"
+    ],
+    "output": "run_nw独立RGBA序列；最终时长服从玩法",
+    "prompt": "prompts/H-run-nw.txt",
+    "acceptance": "八向同速、无滑步/跳脚；帽檐/衣摆/武器不漂移，进入、循环、停止、受击与攻击衔接自然；攻击有效帧对齐真实判定。",
+    "dependency": "先完成并认可H01-nw的keyframe_nw.png；包内是当前身份参考，尚无该新方向定帧。",
+    "mode": "video"
+  },
+  {
+    "id": "H-run-w",
+    "category": "主角八向",
+    "title": "左向跑步循环",
+    "priority": "P0",
+    "current": "有旧三方向动作可复用节奏，但八向独立素材与接入尚未完成",
+    "references": [
+      "hero-s-upload.png",
+      "weapon-folded.png"
+    ],
+    "output": "run_w独立RGBA序列；最终时长服从玩法",
+    "prompt": "prompts/H-run-w.txt",
+    "acceptance": "八向同速、无滑步/跳脚；帽檐/衣摆/武器不漂移，进入、循环、停止、受击与攻击衔接自然；攻击有效帧对齐真实判定。",
+    "dependency": "先完成并认可H01-w的keyframe_w.png；包内是当前身份参考，尚无该新方向定帧。",
+    "mode": "video"
+  },
+  {
+    "id": "H-run-sw",
+    "category": "主角八向",
+    "title": "左下向跑步循环",
+    "priority": "P0",
+    "current": "有旧三方向动作可复用节奏，但八向独立素材与接入尚未完成",
+    "references": [
+      "hero-f-upload.png",
+      "weapon-folded.png"
+    ],
+    "output": "run_sw独立RGBA序列；最终时长服从玩法",
+    "prompt": "prompts/H-run-sw.txt",
+    "acceptance": "八向同速、无滑步/跳脚；帽檐/衣摆/武器不漂移，进入、循环、停止、受击与攻击衔接自然；攻击有效帧对齐真实判定。",
+    "dependency": "先完成并认可H01-sw的keyframe_sw.png；包内是当前身份参考，尚无该新方向定帧。",
+    "mode": "video"
+  },
+  {
+    "id": "H-run-s",
+    "category": "主角八向",
+    "title": "下向跑步循环",
+    "priority": "P0",
+    "current": "有旧三方向动作可复用节奏，但八向独立素材与接入尚未完成",
+    "references": [
+      "hero-f-upload.png",
+      "weapon-folded.png"
+    ],
+    "output": "run_s独立RGBA序列；最终时长服从玩法",
+    "prompt": "prompts/H-run-s.txt",
+    "acceptance": "八向同速、无滑步/跳脚；帽檐/衣摆/武器不漂移，进入、循环、停止、受击与攻击衔接自然；攻击有效帧对齐真实判定。",
+    "dependency": "先完成并认可H01-s的keyframe_s.png；包内是当前身份参考，尚无该新方向定帧。",
+    "mode": "video"
+  },
+  {
+    "id": "H-run-se",
+    "category": "主角八向",
+    "title": "右下向跑步循环",
+    "priority": "P0",
+    "current": "有旧三方向动作可复用节奏，但八向独立素材与接入尚未完成",
+    "references": [
+      "hero-f-upload.png",
+      "weapon-folded.png"
+    ],
+    "output": "run_se独立RGBA序列；最终时长服从玩法",
+    "prompt": "prompts/H-run-se.txt",
+    "acceptance": "八向同速、无滑步/跳脚；帽檐/衣摆/武器不漂移，进入、循环、停止、受击与攻击衔接自然；攻击有效帧对齐真实判定。",
+    "dependency": "先完成并认可H01-se的keyframe_se.png；包内是当前身份参考，尚无该新方向定帧。",
+    "mode": "video"
+  },
+  {
+    "id": "H-dash-e",
+    "category": "主角八向",
+    "title": "右向冲刺闪避",
+    "priority": "P0",
+    "current": "有旧三方向动作可复用节奏，但八向独立素材与接入尚未完成",
+    "references": [
+      "hero-s-upload.png",
+      "weapon-folded.png"
+    ],
+    "output": "dash_e独立RGBA序列；最终时长服从玩法",
+    "prompt": "prompts/H-dash-e.txt",
+    "acceptance": "八向同速、无滑步/跳脚；帽檐/衣摆/武器不漂移，进入、循环、停止、受击与攻击衔接自然；攻击有效帧对齐真实判定。",
+    "dependency": "先完成并认可H01-e的keyframe_e.png；包内是当前身份参考，尚无该新方向定帧。",
+    "mode": "video"
+  },
+  {
+    "id": "H-dash-ne",
+    "category": "主角八向",
+    "title": "右上向冲刺闪避",
+    "priority": "P0",
+    "current": "有旧三方向动作可复用节奏，但八向独立素材与接入尚未完成",
+    "references": [
+      "hero-b-upload.png",
+      "weapon-folded.png"
+    ],
+    "output": "dash_ne独立RGBA序列；最终时长服从玩法",
+    "prompt": "prompts/H-dash-ne.txt",
+    "acceptance": "八向同速、无滑步/跳脚；帽檐/衣摆/武器不漂移，进入、循环、停止、受击与攻击衔接自然；攻击有效帧对齐真实判定。",
+    "dependency": "先完成并认可H01-ne的keyframe_ne.png；包内是当前身份参考，尚无该新方向定帧。",
+    "mode": "video"
+  },
+  {
+    "id": "H-dash-n",
+    "category": "主角八向",
+    "title": "上向冲刺闪避",
+    "priority": "P0",
+    "current": "有旧三方向动作可复用节奏，但八向独立素材与接入尚未完成",
+    "references": [
+      "hero-b-upload.png",
+      "weapon-folded.png"
+    ],
+    "output": "dash_n独立RGBA序列；最终时长服从玩法",
+    "prompt": "prompts/H-dash-n.txt",
+    "acceptance": "八向同速、无滑步/跳脚；帽檐/衣摆/武器不漂移，进入、循环、停止、受击与攻击衔接自然；攻击有效帧对齐真实判定。",
+    "dependency": "先完成并认可H01-n的keyframe_n.png；包内是当前身份参考，尚无该新方向定帧。",
+    "mode": "video"
+  },
+  {
+    "id": "H-dash-nw",
+    "category": "主角八向",
+    "title": "左上向冲刺闪避",
+    "priority": "P0",
+    "current": "有旧三方向动作可复用节奏，但八向独立素材与接入尚未完成",
+    "references": [
+      "hero-b-upload.png",
+      "weapon-folded.png"
+    ],
+    "output": "dash_nw独立RGBA序列；最终时长服从玩法",
+    "prompt": "prompts/H-dash-nw.txt",
+    "acceptance": "八向同速、无滑步/跳脚；帽檐/衣摆/武器不漂移，进入、循环、停止、受击与攻击衔接自然；攻击有效帧对齐真实判定。",
+    "dependency": "先完成并认可H01-nw的keyframe_nw.png；包内是当前身份参考，尚无该新方向定帧。",
+    "mode": "video"
+  },
+  {
+    "id": "H-dash-w",
+    "category": "主角八向",
+    "title": "左向冲刺闪避",
+    "priority": "P0",
+    "current": "有旧三方向动作可复用节奏，但八向独立素材与接入尚未完成",
+    "references": [
+      "hero-s-upload.png",
+      "weapon-folded.png"
+    ],
+    "output": "dash_w独立RGBA序列；最终时长服从玩法",
+    "prompt": "prompts/H-dash-w.txt",
+    "acceptance": "八向同速、无滑步/跳脚；帽檐/衣摆/武器不漂移，进入、循环、停止、受击与攻击衔接自然；攻击有效帧对齐真实判定。",
+    "dependency": "先完成并认可H01-w的keyframe_w.png；包内是当前身份参考，尚无该新方向定帧。",
+    "mode": "video"
+  },
+  {
+    "id": "H-dash-sw",
+    "category": "主角八向",
+    "title": "左下向冲刺闪避",
+    "priority": "P0",
+    "current": "有旧三方向动作可复用节奏，但八向独立素材与接入尚未完成",
+    "references": [
+      "hero-f-upload.png",
+      "weapon-folded.png"
+    ],
+    "output": "dash_sw独立RGBA序列；最终时长服从玩法",
+    "prompt": "prompts/H-dash-sw.txt",
+    "acceptance": "八向同速、无滑步/跳脚；帽檐/衣摆/武器不漂移，进入、循环、停止、受击与攻击衔接自然；攻击有效帧对齐真实判定。",
+    "dependency": "先完成并认可H01-sw的keyframe_sw.png；包内是当前身份参考，尚无该新方向定帧。",
+    "mode": "video"
+  },
+  {
+    "id": "H-dash-s",
+    "category": "主角八向",
+    "title": "下向冲刺闪避",
+    "priority": "P0",
+    "current": "有旧三方向动作可复用节奏，但八向独立素材与接入尚未完成",
+    "references": [
+      "hero-f-upload.png",
+      "weapon-folded.png"
+    ],
+    "output": "dash_s独立RGBA序列；最终时长服从玩法",
+    "prompt": "prompts/H-dash-s.txt",
+    "acceptance": "八向同速、无滑步/跳脚；帽檐/衣摆/武器不漂移，进入、循环、停止、受击与攻击衔接自然；攻击有效帧对齐真实判定。",
+    "dependency": "先完成并认可H01-s的keyframe_s.png；包内是当前身份参考，尚无该新方向定帧。",
+    "mode": "video"
+  },
+  {
+    "id": "H-dash-se",
+    "category": "主角八向",
+    "title": "右下向冲刺闪避",
+    "priority": "P0",
+    "current": "有旧三方向动作可复用节奏，但八向独立素材与接入尚未完成",
+    "references": [
+      "hero-f-upload.png",
+      "weapon-folded.png"
+    ],
+    "output": "dash_se独立RGBA序列；最终时长服从玩法",
+    "prompt": "prompts/H-dash-se.txt",
+    "acceptance": "八向同速、无滑步/跳脚；帽檐/衣摆/武器不漂移，进入、循环、停止、受击与攻击衔接自然；攻击有效帧对齐真实判定。",
+    "dependency": "先完成并认可H01-se的keyframe_se.png；包内是当前身份参考，尚无该新方向定帧。",
+    "mode": "video"
+  },
+  {
+    "id": "C01",
+    "category": "剧情与据点过场",
+    "title": "归家苏醒",
+    "priority": "P1",
+    "current": "已可归家，缺专门苏醒/起身镜头",
+    "references": [
+      "home-environment.png",
+      "hero-f-upload.png"
+    ],
+    "output": "4–6秒；16:9镜头小样＋分层/角色序列交付",
+    "prompt": "prompts/C01.txt",
+    "acceptance": "可跳过、可重入、首次与重复播放有区别；退出/死亡/载入中断后恢复正确控制、相机、音量与碰撞；不重复结算或提前暴露神名。",
+    "dependency": "主角方向定帧、相应交互动作和NPC动作完成后，再做最终镜头；可先做镜头节奏小样。",
+    "mode": "video"
+  },
+  {
+    "id": "C02",
+    "category": "剧情与据点过场",
+    "title": "调查桌与钟楼草图",
+    "priority": "P1",
+    "current": "已有调查与档案文字，缺短调查演出",
+    "references": [
+      "home-environment.png",
+      "hero-f-upload.png"
+    ],
+    "output": "3–4秒；16:9镜头小样＋分层/角色序列交付",
+    "prompt": "prompts/C02.txt",
+    "acceptance": "可跳过、可重入、首次与重复播放有区别；退出/死亡/载入中断后恢复正确控制、相机、音量与碰撞；不重复结算或提前暴露神名。",
+    "dependency": "主角方向定帧、相应交互动作和NPC动作完成后，再做最终镜头；可先做镜头节奏小样。",
+    "mode": "video"
+  },
+  {
+    "id": "C03",
+    "category": "剧情与据点过场",
+    "title": "走向船舷并登船",
+    "priority": "P1",
+    "current": "有程序位移，主角仍复用行走/交互",
+    "references": [
+      "boarding-current.png",
+      "hero-s-upload.png",
+      "ferryman-current.png"
+    ],
+    "output": "3–4秒；16:9镜头小样＋分层/角色序列交付",
+    "prompt": "prompts/C03.txt",
+    "acceptance": "可跳过、可重入、首次与重复播放有区别；退出/死亡/载入中断后恢复正确控制、相机、音量与碰撞；不重复结算或提前暴露神名。",
+    "dependency": "主角方向定帧、相应交互动作和NPC动作完成后，再做最终镜头；可先做镜头节奏小样。",
+    "mode": "video"
+  },
+  {
+    "id": "C04",
+    "category": "剧情与据点过场",
+    "title": "落座与船上回应",
+    "priority": "P1",
+    "current": "船上交谈已存在，缺专用落座与回应动作",
+    "references": [
+      "boarding-current.png",
+      "hero-s-upload.png",
+      "ferryman-current.png"
+    ],
+    "output": "3秒；16:9镜头小样＋分层/角色序列交付",
+    "prompt": "prompts/C04.txt",
+    "acceptance": "可跳过、可重入、首次与重复播放有区别；退出/死亡/载入中断后恢复正确控制、相机、音量与碰撞；不重复结算或提前暴露神名。",
+    "dependency": "主角方向定帧、相应交互动作和NPC动作完成后，再做最终镜头；可先做镜头节奏小样。",
+    "mode": "video"
+  },
+  {
+    "id": "C05",
+    "category": "剧情与据点过场",
+    "title": "撑离码头并驶入雾中",
+    "priority": "P1",
+    "current": "已有3.6秒程序离岸，桨为分件绕握点摆动",
+    "references": [
+      "sailing-current.png",
+      "home-environment.png",
+      "ferryman-current.png"
+    ],
+    "output": "4–5秒；16:9镜头小样＋分层/角色序列交付",
+    "prompt": "prompts/C05.txt",
+    "acceptance": "可跳过、可重入、首次与重复播放有区别；退出/死亡/载入中断后恢复正确控制、相机、音量与碰撞；不重复结算或提前暴露神名。",
+    "dependency": "主角方向定帧、相应交互动作和NPC动作完成后，再做最终镜头；可先做镜头节奏小样。",
+    "mode": "video"
+  },
+  {
+    "id": "C06",
+    "category": "剧情与据点过场",
+    "title": "抵达潮蚀庭院并交还控制",
+    "priority": "P1",
+    "current": "已有黑场抵达，缺抵达动作与入场节奏",
+    "references": [
+      "courtyard-current.png",
+      "hero-b-upload.png"
+    ],
+    "output": "2–3秒；16:9镜头小样＋分层/角色序列交付",
+    "prompt": "prompts/C06.txt",
+    "acceptance": "可跳过、可重入、首次与重复播放有区别；退出/死亡/载入中断后恢复正确控制、相机、音量与碰撞；不重复结算或提前暴露神名。",
+    "dependency": "主角方向定帧、相应交互动作和NPC动作完成后，再做最终镜头；可先做镜头节奏小样。",
+    "mode": "video"
+  },
+  {
+    "id": "C10",
+    "category": "剧情与据点过场",
+    "title": "死亡至归家",
+    "priority": "P1",
+    "current": "死亡帧与回家流程存在，缺连续镜头连接",
+    "references": [
+      "hero-f-upload.png",
+      "home-environment.png"
+    ],
+    "output": "两个镜头各2–3秒；16:9镜头小样＋分层/角色序列交付",
+    "prompt": "prompts/C10.txt",
+    "acceptance": "可跳过、可重入、首次与重复播放有区别；退出/死亡/载入中断后恢复正确控制、相机、音量与碰撞；不重复结算或提前暴露神名。",
+    "dependency": "主角方向定帧、相应交互动作和NPC动作完成后，再做最终镜头；可先做镜头节奏小样。",
+    "mode": "video"
+  },
+  {
+    "id": "N03",
+    "category": "过场角色动作",
+    "title": "船夫招呼与让位",
+    "priority": "P1",
+    "current": "当前医生静态、船夫分件摆动、主角复用行走/交互；这些专用片段未完成",
+    "references": [
+      "ferryman-current.png"
+    ],
+    "output": "透明角色序列，NPC沿160×192/PPU48基准，主角256×160/PPU48",
+    "prompt": "prompts/N03.txt",
+    "acceptance": "接触点、脚底和握点稳定；原地角色帧与世界路径分开；动作结束定住，不能无限重复手势。",
+    "dependency": "",
+    "mode": "video"
+  },
+  {
+    "id": "N04",
+    "category": "过场角色动作",
+    "title": "船夫撑桨完整循环",
+    "priority": "P1",
+    "current": "当前医生静态、船夫分件摆动、主角复用行走/交互；这些专用片段未完成",
+    "references": [
+      "ferryman-current.png"
+    ],
+    "output": "透明角色序列，NPC沿160×192/PPU48基准，主角256×160/PPU48",
+    "prompt": "prompts/N04.txt",
+    "acceptance": "接触点、脚底和握点稳定；原地角色帧与世界路径分开；动作结束定住，不能无限重复手势。",
+    "dependency": "",
+    "mode": "video"
+  },
+  {
+    "id": "N05",
+    "category": "过场角色动作",
+    "title": "主角扶船登船",
+    "priority": "P1",
+    "current": "当前医生静态、船夫分件摆动、主角复用行走/交互；这些专用片段未完成",
+    "references": [
+      "hero-s-upload.png"
+    ],
+    "output": "透明角色序列，NPC沿160×192/PPU48基准，主角256×160/PPU48",
+    "prompt": "prompts/N05.txt",
+    "acceptance": "接触点、脚底和握点稳定；原地角色帧与世界路径分开；动作结束定住，不能无限重复手势。",
+    "dependency": "",
+    "mode": "video"
+  },
+  {
+    "id": "N06",
+    "category": "过场角色动作",
+    "title": "主角落座与起身",
+    "priority": "P1",
+    "current": "当前医生静态、船夫分件摆动、主角复用行走/交互；这些专用片段未完成",
+    "references": [
+      "hero-s-upload.png"
+    ],
+    "output": "透明角色序列，NPC沿160×192/PPU48基准，主角256×160/PPU48",
+    "prompt": "prompts/N06.txt",
+    "acceptance": "接触点、脚底和握点稳定；原地角色帧与世界路径分开；动作结束定住，不能无限重复手势。",
+    "dependency": "",
+    "mode": "video"
+  },
+  {
+    "id": "T01",
+    "category": "关卡与系统过渡",
+    "title": "出口提示与目的地预览",
+    "priority": "P0",
+    "current": "现有出口标志/文字和选房页；缺统一靠近/可用/拒绝动效",
+    "references": [
+      "navigation-current.png",
+      "combat-room.png"
+    ],
+    "output": "0.12–0.25秒；世界Sprite＋Canvas焦点",
+    "prompt": "prompts/T01.txt",
+    "acceptance": "门的位置、图标与实际目的地一致；不挡玩家与门口敌人。；运行时中断、重复调用和ReducedMotion均有明确最终状态。",
+    "dependency": "",
+    "mode": "video"
+  },
+  {
+    "id": "T02",
+    "category": "关卡与系统过渡",
+    "title": "房间离场→遮罩→下一房入场",
+    "priority": "P0",
+    "current": "TryTravelTo直接EnterRoom，缺完整换房过渡",
+    "references": [
+      "combat-room.png",
+      "courtyard-current.png"
+    ],
+    "output": "离场0.18秒＋遮罩0.12秒＋入场0.22秒；可随加载延长中间持帧；方向遮罩/实机时序",
+    "prompt": "prompts/T02.txt",
+    "acceptance": "快慢加载都无闪出旧房、重复输入、镜头瞬移露馅；世界坐标在全遮罩处切换。；运行时中断、重复调用和ReducedMotion均有明确最终状态。",
+    "dependency": "",
+    "mode": "video"
+  }
+]

@@ -1,0 +1,25 @@
+{
+
+  "failed": false,
+
+  "npcSources": [
+
+    "Assets/_Project/Runtime/Presentation/NpcConversationCanvasView.cs",
+
+    "Assets/_Project/Runtime/Presentation/HomeFacilityController.NpcConversation.cs",
+
+    "Assets/_Project/Tests/PlayMode/HomeNpcConversationPlayModeTests.cs"
+
+  ],
+
+  "imported": true,
+
+  "method": true,
+
+  "testApi": [
+
+    "Boolean CancelTestRun(System.String)"
+
+  ]
+
+}

@@ -1,0 +1,60 @@
+{
+  "id": "night_313a565c2c820b00",
+  "speaker": "缄夜",
+  "text": "有点烫。那位把光留得太近。",
+  "resource": "Audio/Dialogue/night_313a565c2c820b00",
+  "mode": "speech",
+  "locations": [
+    "blessingAcquisitionConversations/night_after_sun/lines/0"
+  ],
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "reference_audio": "docs/evidence/current/deity-voice-integration-2026-10-21/sources/night-original-dry.wav",
+  "reference_sha256": "f2b37320adca4ef033d77f540d988de91e4974da24a3a6751c5aaa7c8d253a20",
+  "seed": 54837002,
+  "attempt": 0,
+  "batch_ids": [
+    "night_313a565c2c820b00",
+    "night_91e652b6fe0a4e1f"
+  ],
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 149,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0.12,
+    "rt60": 0.6,
+    "ir_seed": 4122400,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 4.14,
+  "raw_duration_seconds": 3.76,
+  "peak_dbfs": -11.352,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.98481,
+  "gain_db": -3.153,
+  "batch_generation_seconds": 6.172,
+  "peak_cuda_mib": 4649.4,
+  "output_sha256": "4be5974927b8743bc972d33ff6d1b5ef0ac50ca864fcf103c4854f5ff257a5e1",
+  "raw_sha256": "1ba8f31c43502c75a1dbd9e3232c15960620df33daa0474219c28408fd66c42b",
+  "subjective_review": "Reference voice approved; individual line subjective review pending.",
+  "reused_from_previous_production": "docs\\evidence\\current\\dialogue-voice-expansion-2026-10-24"
+}

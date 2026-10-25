@@ -87,6 +87,11 @@ namespace Whisper.Tests.PlayMode
             Physics2D.SyncTransforms();
             Assert.That(_bridge.Home.TryInteract(), Is.True);
             yield return null;
+            Assert.That(_facilities.ConversationOpen, Is.True);
+            yield return ReadyToClick();
+            _facilities.ConversationView.ContinueButton.onClick.Invoke();
+            yield return null;
+            Assert.That(_facilities.ClinicView.IsOpen, Is.True);
             Assert.That(_facilities.MenuOpen, Is.True);
             Assert.That(_bridge.MenuOpen, Is.True);
             Assert.That(Time.timeScale, Is.Zero);
@@ -155,7 +160,7 @@ namespace Whisper.Tests.PlayMode
         [UnityTest] public IEnumerator RealCanvasButtonsUnlockMakeAndEquipWithoutDuplicateCosts()
         {
             Earn("materials", true);
-            _facilities.Open("surgery_chair");
+            yield return OpenDoctor();
             yield return ReadyToClick();
             var unlock = Button("解锁模板 · 1 残页");
             unlock.onClick.Invoke(); unlock.onClick.Invoke();
@@ -179,7 +184,7 @@ namespace Whisper.Tests.PlayMode
         [UnityTest] public IEnumerator FailedDiskWriteKeepsCurrencyAndShowsRetryFeedback()
         {
             Earn("purchase", false);
-            _facilities.Open("clinic");
+            yield return OpenDoctor();
             yield return ReadyToClick();
             Directory.CreateDirectory(_path + ".tmp");
             Button("解锁模板 · 1 残页").onClick.Invoke();
@@ -222,18 +227,73 @@ namespace Whisper.Tests.PlayMode
             _facilities.Open("study");
             yield return ReadyToClick();
             Assert.That(_bridge.Progress.HasArchive(NarrativeCatalog.ClocktowerSketch), Is.True);
-            Button("钟楼草图").onClick.Invoke();
-            Assert.That(Text(), Does.Contain("是他的笔迹"));
+            _bridge.Presenter.Archives.RecordButton(NarrativeCatalog.ClocktowerSketch).onClick.Invoke();
+            Assert.That(_bridge.Presenter.Archives.ReadingBody.text, Does.Contain("是他的笔迹"));
             Assert.That(new NarrativeProgressStore(_path).Load().ReadArchives, Does.Contain(NarrativeCatalog.ClocktowerSketch));
-            _facilities.Open("study");
             yield return ReadyToClick();
-            Button("整理航路 · 1 残页").onClick.Invoke();
+            _bridge.Presenter.FilterArchives("route");
+            yield return ReadyToClick();
+            _bridge.Presenter.Archives.RecordButton(CampaignNarrativeBridge.RouteArchiveId).onClick.Invoke();
+            yield return ReadyToClick();
+            ArchiveButton("整理航路 · 1 残页").onClick.Invoke();
             Assert.That(_bridge.Progress.State.RouteResearchUnlocked, Is.True);
             yield return ReadyToClick();
-            Button("阅读下次航路").onClick.Invoke();
-            Assert.That(Text(), Does.Contain("第 4 层：休整"));
-            Assert.That(Text(), Does.Contain("理智 ≥40"));
+            Assert.That(_facilities.View.IsOpen, Is.False);
+            Assert.That(_bridge.Presenter.Archives.ReadingBody.text, Does.Contain("第 4 层：休整"));
+            Assert.That(_bridge.Presenter.Archives.ReadingBody.text, Does.Contain("理智 ≥40"));
             Assert.That(new NarrativeProgressStore(_path).Load().OraclePages, Is.Zero);
+            LogAssert.NoUnexpectedReceived();
+        }
+
+        [UnityTest] public IEnumerator ClinicFiltersKeepFocusOnTheTabAndOnlyModifyTheSelectedBodyPart()
+        {
+            Earn("selected-part-a", true); Earn("selected-part-b", true);
+            yield return OpenDoctor(); yield return ReadyToClick();
+            var view = _facilities.ClinicView;
+            var heartTab = view.Buttons.Single(b => b.name == "ArchiveFilterheart");
+            for (var i = 0; i < view.Buttons.Count && EventSystem.current.currentSelectedGameObject != heartTab.gameObject; i++) view.MoveFocus(1);
+            Assert.That(EventSystem.current.currentSelectedGameObject, Is.EqualTo(heartTab.gameObject));
+            view.SubmitFocused(); yield return ReadyToClick();
+            Assert.That(view.SelectedId, Is.EqualTo(ProstheticSlot.Heart.ToString()));
+            Assert.That(view.RecordButton(ProstheticSlot.Arm.ToString()), Is.Null);
+            Assert.That(view.ReadingBody.text, Does.Contain("最大生命 +20%"));
+            Assert.That(EventSystem.current.currentSelectedGameObject, Is.EqualTo(heartTab.gameObject));
+            view.SubmitFocused(); yield return ReadyToClick();
+            Assert.That(_bridge.Progress.State.OraclePages, Is.EqualTo(2), "Confirming a filter twice must never purchase a template.");
+            Button("解锁模板 · 1 残页").onClick.Invoke(); yield return ReadyToClick();
+            Button("制作 Lv1 · 2 残渣").onClick.Invoke(); yield return ReadyToClick();
+            Button("装配").onClick.Invoke(); yield return ReadyToClick();
+            Assert.That(_bridge.Progress.State.ProstheticHeartLevel, Is.EqualTo(1));
+            Assert.That(_bridge.Progress.State.ProstheticArmLevel, Is.Zero);
+            Assert.That(_bridge.Progress.NextRunSanMaximum, Is.EqualTo(90));
+            Button("卸下").onClick.Invoke(); yield return ReadyToClick();
+            Assert.That(new NarrativeProgressService(new NarrativeProgressStore(_path)).NextRunSanMaximum, Is.EqualTo(100));
+            LogAssert.NoUnexpectedReceived();
+        }
+
+        [UnityTest] public IEnumerator RouteRequiresEvidenceAndSaveFailureKeepsPagesUntilSuccessfulRetry()
+        {
+            Earn("route-retry", false);
+            _facilities.Open("study"); yield return ReadyToClick();
+            _bridge.Presenter.Archives.RecordButton(CampaignNarrativeBridge.RouteArchiveId).onClick.Invoke(); yield return ReadyToClick();
+            var button = _bridge.Presenter.Archives.Buttons.Single(b => b.name == "DetailAction");
+            Assert.That(button.interactable, Is.False, "A sketch alone cannot unlock the route.");
+            Assert.That(_bridge.Progress.CollectArchive(NarrativeCatalog.MissingRegister), Is.True);
+            _bridge.OpenArchives("route", CampaignNarrativeBridge.RouteArchiveId); yield return ReadyToClick();
+            Directory.CreateDirectory(_path + ".tmp");
+            ArchiveButton("整理航路 · 1 残页").onClick.Invoke(); yield return ReadyToClick();
+            Assert.That(_bridge.Progress.State.OraclePages, Is.EqualTo(1));
+            Assert.That(_bridge.Progress.State.RouteResearchUnlocked, Is.False);
+            Assert.That(_bridge.Presenter.Archives.ReadingBody.text, Does.Contain("保存未完成"));
+            Directory.Delete(_path + ".tmp");
+            ArchiveButton("整理航路 · 1 残页").onClick.Invoke(); yield return ReadyToClick();
+            Assert.That(new NarrativeProgressStore(_path).Load().RouteResearchUnlocked, Is.True);
+            Assert.That(_bridge.Progress.State.OraclePages, Is.Zero);
+            Assert.That(_bridge.Presenter.Archives.Buttons.Any(b => b.name == "DetailAction"), Is.False, "Unlocked route cannot be purchased again.");
+            Assert.That(_bridge.Presenter.Archives.ReadingBody.text, Does.Contain("第 4 层：休整"));
+            _bridge.Presenter.CloseButton.onClick.Invoke(); yield return ReadyToClick();
+            Assert.That(_bridge.MenuOpen, Is.False);
+            Assert.That(_facilities.View.IsOpen, Is.False);
             LogAssert.NoUnexpectedReceived();
         }
 
@@ -258,7 +318,7 @@ namespace Whisper.Tests.PlayMode
 
         [UnityTest] public IEnumerator EscapeAndHeldAttackDoNotPassThroughFurnitureClose()
         {
-            _facilities.Open("clinic");
+            yield return OpenDoctor();
             yield return ReadyToClick();
             InputSystem.QueueStateEvent(_keyboard, new KeyboardState(Key.J, Key.Space));
             yield return null;
@@ -280,7 +340,7 @@ namespace Whisper.Tests.PlayMode
         [UnityTest] public IEnumerator FacilityCanvasScrollsAt720pAndFourByThreeWithoutClippingClose()
         {
             Earn("layout", true);
-            _facilities.Open("clinic");
+            yield return OpenDoctor();
             yield return ReadyToClick();
             var canvas = _facilities.GetComponent<Canvas>();
             var cameraObject = new GameObject("Facility layout camera");
@@ -300,24 +360,26 @@ namespace Whisper.Tests.PlayMode
                     Canvas.ForceUpdateCanvases();
                     Assert.That(camera.pixelWidth, Is.EqualTo(size.x));
                     Assert.That(camera.pixelHeight, Is.EqualTo(size.y));
-                    var root = _facilities.View.Root;
-                    var scroll = root.GetComponentInChildren<ScrollRect>();
-                    Assert.That(scroll.content.rect.height, Is.GreaterThan(scroll.viewport.rect.height), size.ToString());
-                    var close = root.GetComponentsInChildren<UnityEngine.UI.Button>().Single(b => b.name == "CloseFacility");
+                    var root = _facilities.ClinicView.Root;
+                    var scroll = root.GetComponentsInChildren<ScrollRect>().Single(r => r.name == "ArchiveReadingScroll");
+                    Assert.That(scroll.viewport.rect.height, Is.GreaterThan(0), size.ToString());
+                    Assert.That(_facilities.ClinicView.ReadingBody.rectTransform.rect.height,
+                        Is.GreaterThanOrEqualTo(_facilities.ClinicView.ReadingBody.preferredHeight - 2));
+                    var close = _facilities.ClinicView.CloseButton;
                     var closeBounds = RectTransformUtility.CalculateRelativeRectTransformBounds(root, close.transform);
                     Assert.That(closeBounds.min.x, Is.GreaterThanOrEqualTo(root.rect.xMin - 1));
                     Assert.That(closeBounds.max.x, Is.LessThanOrEqualTo(root.rect.xMax + 1));
                     Assert.That(closeBounds.min.y, Is.GreaterThanOrEqualTo(root.rect.yMin - 1));
                     Assert.That(closeBounds.max.y, Is.LessThanOrEqualTo(root.rect.yMax + 1));
-                    _facilities.View.MoveFocus(1);
-                    Canvas.ForceUpdateCanvases();
-                    var selected = EventSystem.current.currentSelectedGameObject;
-                    Assert.That(selected, Is.Not.Null);
-                    var selectedBounds = RectTransformUtility.CalculateRelativeRectTransformBounds(scroll.viewport, selected.transform);
-                    Assert.That(selectedBounds.min.y, Is.GreaterThanOrEqualTo(scroll.viewport.rect.yMin - 2));
-                    Assert.That(selectedBounds.max.y, Is.LessThanOrEqualTo(scroll.viewport.rect.yMax + 2));
+                    _facilities.ClinicView.MoveFocus(1);
+                    Assert.That(EventSystem.current.currentSelectedGameObject, Is.Not.Null);
                     foreach (var label in root.GetComponentsInChildren<TMP_Text>())
+                    {
+                        label.ForceMeshUpdate();
                         Assert.That(label.font, Is.Not.Null, label.name);
+                        Assert.That(label.isTextOverflowing, Is.False, label.name + " / " + size);
+                    }
+                    SaveImage(camera, target, "clinic-" + size.x + ".png");
                     camera.targetTexture = null;
                     UnityEngine.Object.Destroy(target); target = null;
                 }
@@ -332,6 +394,36 @@ namespace Whisper.Tests.PlayMode
             LogAssert.NoUnexpectedReceived();
         }
 
+        [UnityTest] public IEnumerator ArchivesShowCollectedArtworkWithoutRevealingFutureClues()
+        {
+            Assert.That(_bridge.Progress.CollectArchive(NarrativeCatalog.MissingRegister), Is.True);
+            var known = ContentIconCatalog.Clue(NarrativeCatalog.MissingRegister);
+            var hidden = ContentIconCatalog.Clue(InvestigationCatalog.FatherDeathRecord);
+            Assert.That(known, Is.Not.Null);
+            Assert.That(hidden, Is.Not.Null);
+            Assert.That(_bridge.Progress.HasArchive(InvestigationCatalog.FatherDeathRecord), Is.False);
+            _facilities.Open("bookshelf");
+            yield return ReadyToClick();
+            var browser = _bridge.Presenter.Archives;
+            Assert.That(_facilities.MenuOpen, Is.False);
+            var images = browser.Root.GetComponentsInChildren<UnityEngine.UI.Image>();
+            Assert.That(images.Any(image => image.sprite == known && image.enabled), Is.True);
+            Assert.That(images.Any(image => image.sprite == hidden && image.enabled), Is.False);
+            browser.RecordButton(NarrativeCatalog.MissingRegister).onClick.Invoke();
+            yield return null;
+            Assert.That(browser.SelectedId, Is.EqualTo(NarrativeCatalog.MissingRegister));
+            Assert.That(browser.Root.GetComponentsInChildren<UnityEngine.UI.Image>()
+                .Any(image => image.sprite == known && image.enabled), Is.True);
+            Assert.That(_bridge.Progress.IsRead(NarrativeCatalog.MissingRegister), Is.True);
+            _bridge.Presenter.CloseButton.onClick.Invoke();
+            yield return null;
+            _bridge.OpenArchives();
+            yield return null;
+            Assert.That(_bridge.Presenter.Archives, Is.SameAs(browser));
+            Assert.That(browser.SelectedId, Is.EqualTo(NarrativeCatalog.MissingRegister));
+            LogAssert.NoUnexpectedReceived();
+        }
+
         // Test arrange goes through the production income and settlement ledger, never a player profile.
         private void Earn(string id, bool elite)
         {
@@ -340,9 +432,31 @@ namespace Whisper.Tests.PlayMode
             if (elite) Assert.That(_bridge.Progress.RecordDeepResidue(3, "test-elite", id), Is.True);
             Assert.That(_bridge.Progress.EndRun(NarrativeRunEndReason.Interrupted, id), Is.True);
         }
+        private IEnumerator OpenDoctor()
+        {
+            _facilities.Open("doctor");
+            yield return ReadyToClick();
+            Assert.That(_facilities.ConversationOpen, Is.True);
+            _facilities.ConversationView.ContinueButton.onClick.Invoke();
+            yield return null;
+        }
         private IEnumerator ReadyToClick() { yield return null; yield return new WaitForSecondsRealtime(.21f); }
-        private UnityEngine.UI.Button Button(string label) => _facilities.View.Buttons.First(b => b.interactable &&
+        private UnityEngine.UI.Button Button(string label) => (_facilities.ClinicView?.IsOpen == true ? _facilities.ClinicView.Buttons : _facilities.View.Buttons).First(b => b.interactable &&
             b.GetComponentInChildren<TMP_Text>(true).text == label);
-        private string Text() => string.Join("\n", _facilities.View.Root.GetComponentsInChildren<TMP_Text>().Select(label => label.text));
+        private string Text() => string.Join("\n", (_facilities.ClinicView?.IsOpen == true ? _facilities.ClinicView.Root : _facilities.View.Root).GetComponentsInChildren<TMP_Text>().Select(label => label.text));
+        private UnityEngine.UI.Button ArchiveButton(string label) => _bridge.Presenter.Archives.Buttons.Single(b => b.interactable && b.GetComponentInChildren<TMP_Text>().text == label);
+        private static void SaveImage(Camera camera, RenderTexture target, string name)
+        {
+            var previous = RenderTexture.active;
+            var image = new Texture2D(target.width, target.height, TextureFormat.RGB24, false);
+            try
+            {
+                camera.Render(); RenderTexture.active = target;
+                image.ReadPixels(new Rect(0, 0, target.width, target.height), 0, 0); image.Apply();
+                var directory = Path.GetFullPath("docs/evidence/current/home-directory-refactor-2026-10-25");
+                Directory.CreateDirectory(directory); File.WriteAllBytes(Path.Combine(directory, name), image.EncodeToPNG());
+            }
+            finally { RenderTexture.active = previous; UnityEngine.Object.Destroy(image); }
+        }
     }
 }

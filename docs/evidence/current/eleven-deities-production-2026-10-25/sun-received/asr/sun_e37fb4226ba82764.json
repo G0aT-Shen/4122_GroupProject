@@ -1,0 +1,25 @@
+{
+  "id": "sun_e37fb4226ba82764",
+  "expected": "你擦的是铁，还是那点肉？",
+  "recognized": "你擦的是铁还是那点肉",
+  "model": "sherpa-onnx-sensevoice-int8",
+  "source_sha256": "cf11c2c162b6d748811781073675ab71d994e47160db758499879b176fb1c70b",
+  "text_prompt": null,
+  "pinyin_edit_distance": 0,
+  "best_catalog_matches": [
+    {
+      "distance": 0,
+      "id": "sun_e37fb4226ba82764"
+    },
+    {
+      "distance": 6,
+      "id": "sun_f9e7ec109503181c"
+    },
+    {
+      "distance": 7,
+      "id": "sun_757e80b556d98aa1"
+    }
+  ],
+  "status": "screen_pass",
+  "listened": false
+}

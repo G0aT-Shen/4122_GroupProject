@@ -1,0 +1,14 @@
+{
+  "id": "nate_cf785b0181094dfd",
+  "expected": "纸背还留着压痕。我把它带回岸上，借灯光仔细看看。",
+  "recognized": "紙背還留著壓痕,我把它帶回暗上,借燈光仔細看看。",
+  "character_error_rate": 0.0476,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "b9f37ccf0e7fc63232ac96b6925d1dab39a65c7ab9e2f7186059707eb593338b",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

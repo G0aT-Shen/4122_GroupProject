@@ -1,0 +1,60 @@
+{
+  "id": "bishop_44554bec9847eedc",
+  "speaker": "潮蚀主教",
+  "text": "We no longer call the names of those who sat here.",
+  "resource": "Audio/Dialogue/en/bishop_44554bec9847eedc",
+  "mode": "speech",
+  "source_text": "这里坐过的人，不再点名。",
+  "synthesis_text": "We no longer call the names of those who sat here.",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "language": "English",
+  "reference_audio": "docs/evidence/current/english-voices-2026-10-25/bishop-revision/bishop-b-english-hollow-preacher-raw.wav",
+  "reference_sha256": "cf754c08564ce8e25361101e0885f80bcfcf347a159c90f885d84542521b9d46",
+  "seed": 43423314,
+  "attempt": 0,
+  "batch_ids": [
+    "bishop_44554bec9847eedc",
+    "bishop_170e97ff35870cb0"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 145,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 3.26,
+  "raw_duration_seconds": 3.52,
+  "peak_dbfs": -8.01,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.99024,
+  "gain_db": -3.763,
+  "contrast_speaker": "骸",
+  "contrast_reference_cosine": 0.95622,
+  "batch_generation_seconds": 7.64,
+  "peak_cuda_mib": 4735.9,
+  "output_sha256": "6849a4bdbe3ee38ae4c26d8e051af460bb0dd65b012a8941488004572e173c5f",
+  "raw_sha256": "d49d2005807126f9a06b8e6c73fb89f693b70269b742c208a78125fbe722ef5f",
+  "subjective_review": "Original voice approved; cross-language timbre and individual English performance require subjective review."
+}

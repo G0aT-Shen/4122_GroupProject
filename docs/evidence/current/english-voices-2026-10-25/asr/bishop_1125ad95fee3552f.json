@@ -1,0 +1,14 @@
+{
+  "id": "bishop_1125ad95fee3552f",
+  "expected": "You have read their names aloud.",
+  "recognized": "You have read their names aloud.",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "b672b5bd73e2c0bf703f951b0d05cfeab9ec0a857d791b9e035a12332b695153",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

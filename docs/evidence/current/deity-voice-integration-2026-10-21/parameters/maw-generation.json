@@ -1,0 +1,54 @@
+{
+  "date_local": "2026-10-21",
+  "voice_role": "噬渊",
+  "reference": {
+    "title": "Hades voice line-Charon",
+    "url": "https://www.youtube.com/watch?v=crwvoORl7Vo",
+    "use": "User-specified timbre direction; text description only, no reference audio uploaded or cloned",
+    "subjective_reference_listening_by_agent": false
+  },
+  "user_constraints": [
+    "慢速、强嘶哑、非人怪物",
+    "不要压嗓和气泡音",
+    "本轮怪物低吟，配中文字幕",
+    "保留声线参数，后续剧情它要说话"
+  ],
+  "subtitle": "献出理智，换取力量。",
+  "tool": "ElevenLabs Sound Effects web UI",
+  "prompt": "Charon from Hades (2020) as a timbre reference: an ancient inhuman boatman gives two slow, hollow, breath-driven groans: Hhhrrraaaah ... hhhrrrruuuh. Vast dark resonance with a continuous dry sandpaper rasp. Weary, intelligent, uncanny, restrained. Open flowing rasp, no vocal-fry pops, bubbles, gurgling or squeezed human bass. Isolated creature vocal, no words, music, ambience or echo.",
+  "prompt_length": 388,
+  "ui_settings": {
+    "duration_seconds": 6,
+    "prompt_influence": 0.6,
+    "loop": false,
+    "prompt_auto_enhance": false,
+    "explore_sharing": false
+  },
+  "model_version": "Not displayed by inspected UI",
+  "tts_voice_id": null,
+  "seed": "Not exposed by inspected UI",
+  "identity_continuity_for_future_chinese_speech": "Not yet verified; preserve chosen original audio as identity reference and validate speech before claiming a reusable speaking voice",
+  "credits_before": 9759,
+  "credits_expected": 240,
+  "user_approved": true,
+  "integrated_into_game": false,
+  "approved_candidate": 1,
+  "approval_quote": "#1不错",
+  "approval_scope": "Nonverbal monster groan timbre; future Chinese speech identity not yet verified",
+  "credits_after": 9519,
+  "credits_used": 240,
+  "cloud_original": {
+    "folder_name": "雾港低语·噬渊声线基准",
+    "folder_url": "https://elevenlabs.io/app/files?folder=Cj4Mc67pPnperquGN02D",
+    "filename": "噬渊_认可低吟1_20261021.opus",
+    "asset_id": "cDwKXVmZPr5qJjfEj21L",
+    "displayed_media_type": "audio/opus",
+    "displayed_size_kb": 120.9,
+    "media_duration_seconds": 6.013,
+    "local_export_completed": false,
+    "export_block": "Microsoft Edge ERR_BLOCKED_BY_CLIENT for storage domain; no bypass attempted",
+    "sha256": null
+  },
+  "parameters_preserved": true,
+  "previous_voice_design_candidates_rejected": true
+}

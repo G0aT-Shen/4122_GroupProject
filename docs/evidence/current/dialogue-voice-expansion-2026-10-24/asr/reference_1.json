@@ -1,0 +1,13 @@
+{
+  "id": "reference_1",
+  "expected": "别出声，它在听。",
+  "recognized": "別出聲 她在聽",
+  "character_error_rate": 0.6667,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "sha256": "f2b37320adca4ef033d77f540d988de91e4974da24a3a6751c5aaa7c8d253a20",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

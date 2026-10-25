@@ -177,6 +177,33 @@ namespace Whisper.Tests.PlayMode
         }
 
         [UnityTest]
+        public IEnumerator HomePierQuayFadesForTheRealScaledHeroSouthOfItsPivot()
+        {
+            RemovePart();
+            SetSource("CA01VideoTrial", "idle_f", 0);
+            _hero.transform.localScale = Vector3.one * .8f;
+            var home = HomeWhitebox.Create(_fixture.transform, _player.transform);
+            _part = home.transform.Find("quay_east").gameObject;
+            BindPart();
+            Assert.That(_foreground.sprite.texture.isReadable, Is.True,
+                "The home cutout needs its own alpha silhouette, while hero textures stay non-readable.");
+            _player.transform.position = home.ToWorld(new Vector2(1205, 640));
+            yield return NextRenderedFrame();
+            Assert.That(_player.transform.position.y, Is.LessThan(_part.transform.position.y),
+                "This pier approach was missed by the old player.y > cutout pivot.y condition.");
+            Assert.That(_foreground.sortingOrder, Is.GreaterThan(_group.sortingOrder));
+            Assert.That(_occlusion.Covers(_player.transform.position + Vector3.up * 1.3f), Is.False,
+                "A single head-height point also misses the actual shoulder and torso overlap.");
+            AssertFadedThisFrame();
+
+            _player.transform.position = home.ArrivalPoint;
+            yield return NextRenderedFrame();
+            Assert.That(_fade.IsOccluded, Is.False);
+            yield return new WaitForSeconds(.15f);
+            Assert.That(_foreground.color.a, Is.EqualTo(1).Within(.001f));
+        }
+
+        [UnityTest]
         public IEnumerator CoverageFollowsActualSpriteFlipAndVisualOffsetWithoutMovingThePlayer()
         {
             SetSource("CA01VideoTrial", "dash_s", 6);

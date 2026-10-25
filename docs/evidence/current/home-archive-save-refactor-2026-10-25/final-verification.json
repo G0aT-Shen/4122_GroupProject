@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "date": "2026-10-25",
+  "editmode_full_passed": 275,
+  "playmode_distinct_finally_passed": 71,
+  "playmode_is_full_project_suite": false,
+  "playmode_scope": "65 initial passes + 4 repaired passes + 2 additional passes in final fixture; its other 5 overlap initial passes.",
+  "final_new_feature_fixture_passed": 7,
+  "fresh_test_save_selected": "从头测试 2026-10-25",
+  "original_save_and_backup_hashes_unchanged": true,
+  "temporary_overrides_restored_and_scene_clean": true,
+  "dialogue_manifest_unchanged": true,
+  "screens_checked": [
+    "1280x720",
+    "1024x768"
+  ],
+  "manual_full_playthrough": false,
+  "new_player_build": false,
+  "new_source_sha256": {
+    "Runtime/Narrative/SaveSlotStore.cs": "26988b0cc5fcee82689779028767240a88a87fb5c14c45c2ab0a8e945cf78840",
+    "Runtime/Presentation/ArchiveCanvasView.cs": "0f75c92ecff43dcd54b853dfc8a35c42cfd518e5d4d9140734b67c6985d6f13a",
+    "Runtime/Presentation/SaveManagementController.cs": "9a0f9aaf58dca62cd05b91432b3e238917c3ed806fec1599bffb666d185d9d93",
+    "Tests/EditMode/SaveSlotStoreTests.cs": "6627810c592e84f0017f0c4a2a86f6ec7053641fa41a448e83a4183a598fd169",
+    "Tests/PlayMode/HomeStreamliningPlayModeTests.cs": "12e82457160accbe1352ac36921f23d4cd8c6cb3f7b3ac428592d707c69a35e2"
+  }
+}

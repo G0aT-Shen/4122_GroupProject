@@ -1,0 +1,19 @@
+{
+  "id": "night_9ab4be16e81316b1",
+  "expected": "你身边还有低吟。那条管子已经静了。",
+  "recognized": "你身边还有狄银那条管子已经进了",
+  "character_error_rate": 0.2,
+  "pinyin_error_rate": 0.0667,
+  "pinyin_edit_distance": 1,
+  "status": "review",
+  "quality_policy": 2,
+  "sha256": "8f73dc9554e3b265b74efd2cb67a62885047fc1ceddce28c8b4720f182e06a2e",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false,
+  "independent_recheck": {
+    "model": "Systran/faster-whisper-medium",
+    "recognized": "你身邊還有低銀那條管子已經盡了",
+    "pinyin_edit_distance": 1
+  }
+}

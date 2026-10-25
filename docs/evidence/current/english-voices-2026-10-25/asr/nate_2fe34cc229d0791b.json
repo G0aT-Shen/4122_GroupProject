@@ -1,0 +1,14 @@
+{
+  "id": "nate_2fe34cc229d0791b",
+  "expected": "I understand. The copper plate only blocked this one passage. The other voices still need investigating.",
+  "recognized": "I understand the copper plate only blocked this one passage. The other voices still need investigating.",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "f7c4f49c45b55d5c474657a889cb61330798e08f89f8581b724acd4b7397ab75",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

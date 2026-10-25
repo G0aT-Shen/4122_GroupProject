@@ -1,0 +1,14 @@
+{
+  "id": "nate_93261006c9f7f3d1",
+  "expected": "嘴停了。声音还在。",
+  "recognized": "嘴停了,聲音還在",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "016efa352fad54c2ba2d2f2446b430698b94945d68b44d3e22dd0b33d97a10c3",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

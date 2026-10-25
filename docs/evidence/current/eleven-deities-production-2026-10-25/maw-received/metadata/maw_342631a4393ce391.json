@@ -1,0 +1,46 @@
+{
+  "id": "maw_342631a4393ce391",
+  "number": 50,
+  "text": "那张死人的纸，你还攥着。",
+  "intent": "an unsentimental low observation of grief",
+  "planned_sfx_duration": 2,
+  "recipe": "single_complete_breath",
+  "segments": [
+    {
+      "source_index": 2,
+      "file": "Charon_from_Hades_(2_#1-1792903302631.wav",
+      "sha256": "48e020bdd9a6dcacf6f9496d4245ab2ea899183fff82349dcc1c39ca5f5437b6",
+      "rate": 48000,
+      "channels": 2,
+      "frames": 96000,
+      "start_frame": 2400,
+      "end_frame": 96000,
+      "gain_db": 14.269794259436008,
+      "output_start_frame": 2400,
+      "output_end_frame": 96000,
+      "fade_in_frames": 960,
+      "fade_out_frames": 960
+    }
+  ],
+  "gap_frames": 0,
+  "final_gain_db": 0.04689176697745937,
+  "duration_seconds": 2.08,
+  "sample_rate": 48000,
+  "channels": 2,
+  "peak_dbfs": -7.770025291103204,
+  "true_peak_dbfs_4x": -7.764497916072135,
+  "active_rms_dbfs": -21.999999989050885,
+  "seam_max_step": 0.0,
+  "sha256": "5cf102b9dd2d47c5a6decc99c0ce652f3560f433dea88a28bde41d0cee8ea4ac",
+  "listened": false,
+  "processing": {
+    "pitch_changed": false,
+    "speed_changed": false,
+    "effects": [],
+    "outer_fades_ms": 20,
+    "pad_ms": [
+      50,
+      80
+    ]
+  }
+}

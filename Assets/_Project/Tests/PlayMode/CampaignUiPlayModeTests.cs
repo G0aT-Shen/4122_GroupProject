@@ -9,7 +9,10 @@ using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 using UnityEngine.UI;
 using TMPro;
+using Whisper.Blessings;
 using Whisper.Levels;
+using Whisper.Core;
+using Whisper.Player;
 using Whisper.Presentation;
 
 namespace Whisper.Tests.PlayMode
@@ -22,6 +25,8 @@ namespace Whisper.Tests.PlayMode
         private Keyboard _keyboard;
         private Mouse _mouse;
         private Gamepad _gamepad;
+        private float _musicBeforeTest;
+        private bool _shakeBeforeTest;
         private InputSettings.BackgroundBehavior _background;
 #if UNITY_EDITOR
         private InputSettings.EditorInputBehaviorInPlayMode _editorInput;
@@ -29,6 +34,8 @@ namespace Whisper.Tests.PlayMode
         [UnitySetUp] public IEnumerator Setup()
         {
             Time.timeScale = 1;
+            _musicBeforeTest = PresentationSettings.MusicVolume;
+            _shakeBeforeTest = PresentationSettings.ScreenShake;
             _background = InputSystem.settings.backgroundBehavior;
             InputSystem.settings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
 #if UNITY_EDITOR
@@ -44,6 +51,7 @@ namespace Whisper.Tests.PlayMode
             _hud = _campaign.GetComponentInChildren<CampaignHudController>();
             Assert.That(_hud, Is.Not.Null);
             Assert.That(_hud.Ready, Is.True);
+            yield return BlessingFlowTestSupport.ShowCandidates(_campaign);
         }
         [UnityTearDown] public IEnumerator Cleanup()
         {
@@ -57,30 +65,56 @@ namespace Whisper.Tests.PlayMode
             if (_keyboard != null) InputSystem.RemoveDevice(_keyboard);
             if (_mouse != null) InputSystem.RemoveDevice(_mouse);
             if (_gamepad != null) InputSystem.RemoveDevice(_gamepad);
+            PresentationSettings.SetMusicVolume(_musicBeforeTest);
+            PresentationSettings.SetScreenShake(_shakeBeforeTest);
             InputSystem.settings.backgroundBehavior = _background;
 #if UNITY_EDITOR
             InputSystem.settings.editorInputBehaviorInPlayMode = _editorInput;
 #endif
         }
-        [UnityTest] public IEnumerator BrowsingDoesNotChargeAndExplicitAcceptanceChargesExactlyOnce()
+        [UnityTest] public IEnumerator BrowsingDoesNotChargeAndCardClickAcceptsExactlyOnceWithAProtectedAcquisition()
         {
             var offer = _campaign.Blessings.PendingOffer;
             var view = _hud.BlessingView;
             Assert.That(view.CardButtons.Count(button => button.gameObject.activeInHierarchy), Is.EqualTo(offer.Candidates.Count));
+            for (var i = 0; i < offer.Candidates.Count; i++)
+            {
+                var icon = view.CardButtons[i].transform.Find("BlessingIcon").GetComponent<UnityEngine.UI.Image>();
+                Assert.That(icon.sprite, Is.SameAs(ContentIconCatalog.Blessing(offer.Candidates[i].Id)));
+                Assert.That(icon.enabled && icon.preserveAspect, Is.True);
+                Assert.That(icon.color, Is.EqualTo(Color.white), "Authored colors must not inherit the former square tint.");
+            }
             var before = _campaign.PlayerSan.Current;
-            view.CardButtons[1].onClick.Invoke();
+            _hud.SelectBlessing(1);
             yield return null;
             Assert.That(_hud.SelectedBlessing, Is.EqualTo(1));
             Assert.That(_campaign.Blessings.Owned, Is.Empty);
             Assert.That(_campaign.PlayerSan.Current, Is.EqualTo(before));
-            view.AcceptButton.onClick.Invoke();
+            view.CardButtons[1].onClick.Invoke();
+            view.CardButtons[1].onClick.Invoke();
             view.AcceptButton.onClick.Invoke();
             Assert.That(_campaign.TryChooseBlessing(0), Is.False);
             Assert.That(_campaign.Blessings.Owned.Single().Id, Is.EqualTo(offer.Candidates[1].Id));
             Assert.That(_campaign.PlayerSan.Current, Is.EqualTo(Mathf.Max(0, before - offer.Candidates[1].SelectionSanCost)));
+            Assert.That(_hud.BlessingTransitionBusy, Is.True);
+            Assert.That(_campaign.BlessingPresentationActive, Is.True);
+            Assert.That(Time.timeScale, Is.Zero, "The acquisition feedback keeps the world paused after the transaction.");
+            Assert.That(_campaign.TryOpenRoomChoice(), Is.False, "The confirming click cannot immediately enter a door.");
             yield return null;
+            Assert.That(view.Root.Find("BlessingAcquired/BlessingIcon").GetComponent<UnityEngine.UI.Image>().sprite,
+                Is.SameAs(ContentIconCatalog.Blessing(offer.Candidates[1].Id)));
+            Assert.That(_campaign.GetComponentInChildren<CampaignInteractionMarkers>().VisibleCount, Is.Zero,
+                "World interaction prompts stay hidden throughout the acquisition feedback.");
+            yield return BlessingFlowTestSupport.FinishAcceptance(_campaign);
             Assert.That(view.IsVisible, Is.False);
+            Assert.That(_campaign.BlessingPresentationActive, Is.False);
             Assert.That(Time.timeScale, Is.EqualTo(1));
+            // Allow the restored gameplay HUD to render after the acquisition coroutine ends.
+            yield return null;
+            var held = _hud.Root.GetComponentsInChildren<UnityEngine.UI.Image>()
+                .Where(image => image.name.StartsWith("HeldDeity") && image.enabled).ToArray();
+            Assert.That(held.Length, Is.EqualTo(1));
+            Assert.That(held[0].sprite, Is.SameAs(ContentIconCatalog.Deity(offer.God)));
             LogAssert.NoUnexpectedReceived();
         }
         [UnityTest] public IEnumerator CanvasHasOneEventSystemAndReadableFontsWithControlsInsideViewport()
@@ -125,7 +159,7 @@ namespace Whisper.Tests.PlayMode
             Assert.That(_campaign.Blessings.PendingOffer, Is.SameAs(offer));
             _campaign.StartSeededRun(42);
             _campaign.StartSeededRun(43);
-            yield return null;
+            yield return BlessingFlowTestSupport.ShowCandidates(_campaign);
             Assert.That(_hud.Binding.Service, Is.SameAs(_campaign.Blessings));
             Assert.That(_hud.Binding.Confirm(oldService, offer, offer.Candidates[0].Id), Is.False);
             Assert.That(_campaign.Blessings.Owned, Is.Empty);
@@ -165,25 +199,157 @@ namespace Whisper.Tests.PlayMode
             yield return null;
             yield return null;
             _hud.BlessingView.AcceptButton.onClick.Invoke();
+            Assert.That(_campaign.BlessingPresentationActive, Is.True);
+            Assert.That(Time.timeScale, Is.Zero);
             Assert.That(_campaign.PlayerInput.AttackPressed, Is.False);
             Assert.That(_campaign.PlayerInput.DashPressed, Is.False);
             Assert.That(_campaign.Blessings.Owned.Count, Is.EqualTo(1));
-            yield return null;
+            yield return BlessingFlowTestSupport.FinishAcceptance(_campaign);
             LogAssert.NoUnexpectedReceived();
         }
-        [UnityTest] public IEnumerator ZeroSanStillAllowsThePricedRewardAndChargesOnlyToZero()
+        [UnityTest] public IEnumerator ZeroSanInterruptsTheRewardWithoutClaimingItAndReturnsToRest()
         {
-            var offer = _campaign.Blessings.PendingOffer;
             _campaign.PlayerSan.Initialize(100, 0);
             _hud.SelectBlessing(0);
             yield return null;
-            Assert.That(_hud.BlessingView.AcceptButton.interactable, Is.True);
-            _hud.BlessingView.AcceptButton.onClick.Invoke();
-            Assert.That(_campaign.PlayerSan.Current, Is.Zero);
-            Assert.That(_campaign.Blessings.Owned.Count, Is.EqualTo(1));
             yield return null;
+            Assert.That(_campaign.SanCollapseActive, Is.True);
+            Assert.That(_campaign.CurrentRoom, Is.EqualTo("rest"));
+            Assert.That(_campaign.PlayerSan.Current, Is.EqualTo(20));
+            _hud.BlessingView.AcceptButton.onClick.Invoke();
+            Assert.That(_campaign.Blessings.Owned, Is.Empty, "Collapse input cannot accept a suspended offer.");
+            Assert.That(_campaign.BlessingChoiceOpen, Is.False);
             LogAssert.NoUnexpectedReceived();
         }
+
+        [UnityTest] public IEnumerator CrossGodAcceptanceKeepsItsOpeningAndClosingTheExtraExchangeKeepsTheGift()
+        {
+            var firstGod = _campaign.Blessings.PendingOffer.God;
+            _hud.BlessingView.AcceptButton.onClick.Invoke();
+            yield return BlessingFlowTestSupport.FinishAcceptance(_campaign);
+            var joiningGod = System.Enum.GetValues(typeof(BlessingGod)).Cast<BlessingGod>().First(god => god != firstGod);
+            var joining = _campaign.Blessings.OpenOffer("cross-god-ui", 20261022, joiningGod);
+            yield return null;
+            Assert.That(_hud.BlessingPhase, Is.EqualTo(BlessingEncounterPhase.Dialogue), "The normal first/second encounter still comes before card selection.");
+            var opening = _hud.CurrentGodConversation;
+            Assert.That(Whisper.Narrative.NarrativeCatalog.LoadDefault().GodConversations.Any(value => value.Id == opening.Id), Is.True);
+            Assert.That(_campaign.Blessings.AcquisitionInteractions, Is.Empty, "Talking and browsing do not accept the second god.");
+            yield return BlessingFlowTestSupport.ShowCandidates(_campaign);
+            var narrative = EncounterProgress();
+            var completedStory = narrative.State.CompletedGodConversations.ToArray();
+            _hud.BlessingView.AcceptButton.onClick.Invoke();
+            Assert.That(_campaign.Blessings.IsClaimed(joining.RewardId), Is.True);
+            Assert.That(_campaign.Blessings.AcquisitionInteractions.Count, Is.EqualTo(1));
+            yield return WaitForAcquisitionDialogue();
+            var expected = Whisper.Narrative.NarrativeCatalog.LoadDefault()
+                .FindBlessingAcquisitionConversation(_campaign.Blessings.LastAcquisitionContext);
+            Assert.That(_hud.CurrentGodConversation.Id, Is.EqualTo(expected.Dialogue.Id));
+            Assert.That(_campaign.BlessingPresentationActive, Is.True);
+            Assert.That(Time.timeScale, Is.Zero);
+            Assert.That(_hud.BlessingView.DialogueCancelButton.GetComponentInChildren<TMP_Text>().text, Does.Contain("收起"));
+            _hud.BlessingView.DialogueCancelButton.onClick.Invoke();
+            yield return null;
+            Assert.That(_hud.BlessingView.IsVisible, Is.False);
+            Assert.That(_campaign.Blessings.Owned.Count, Is.EqualTo(2));
+            Assert.That(_campaign.Blessings.AcquisitionInteractions.Count, Is.EqualTo(1));
+            CollectionAssert.AreEqual(completedStory, narrative.State.CompletedGodConversations,
+                "Run-specific acquisition exchanges must not advance the permanent story sequence.");
+            _hud.AcceptBlessing();
+            yield return null;
+            Assert.That(_campaign.Blessings.AcquisitionInteractions.Count, Is.EqualTo(1));
+            Assert.That(_hud.BlessingView.IsVisible, Is.False, "A queued accept cannot reopen a claimed interaction.");
+            Assert.That(_campaign.BlessingPresentationActive, Is.False);
+            Assert.That(Time.timeScale, Is.EqualTo(1));
+            LogAssert.NoUnexpectedReceived();
+        }
+
+        [UnityTest] public IEnumerator ThirdGodExchangeUsesBothHeldGodsAndNewRunDiscardsItsReceiptAndPresentation()
+        {
+            var firstGod = _campaign.Blessings.PendingOffer.God;
+            Assert.That(_campaign.TryChooseBlessing(0), Is.True);
+            yield return null;
+            var remaining = System.Enum.GetValues(typeof(BlessingGod)).Cast<BlessingGod>().Where(god => god != firstGod).ToArray();
+            var second = _campaign.Blessings.OpenOffer("third-god-setup", 110, remaining[0]);
+            Assert.That(_campaign.Blessings.TryConfirm(second.RewardId, second.Candidates[0].Id), Is.True);
+            yield return null;
+            _campaign.Blessings.OpenOffer("third-god-ui", 111, remaining[1]);
+            yield return BlessingFlowTestSupport.ShowCandidates(_campaign);
+            var narrative = EncounterProgress();
+            var completedStory = narrative.State.CompletedGodConversations.ToArray();
+            var incomingNameKnown = narrative.IsGodKnown(remaining[1]);
+            _hud.BlessingView.AcceptButton.onClick.Invoke();
+            Assert.That(_campaign.Blessings.AcquisitionInteractions.Count, Is.EqualTo(2));
+            CollectionAssert.AreEquivalent(new[] { firstGod, remaining[0] }, _campaign.Blessings.LastAcquisitionContext.PreviouslyHeldGods);
+            yield return WaitForAcquisitionDialogue();
+            var expected = Whisper.Narrative.NarrativeCatalog.LoadDefault()
+                .FindBlessingAcquisitionConversation(_campaign.Blessings.LastAcquisitionContext);
+            Assert.That(expected.RequiresHeldGods.Count, Is.EqualTo(2));
+            Assert.That(_hud.CurrentGodConversation.Id, Is.EqualTo(expected.Dialogue.Id));
+            yield return BlessingFlowTestSupport.FinishAcceptance(_campaign);
+            CollectionAssert.AreEqual(completedStory, narrative.State.CompletedGodConversations);
+            Assert.That(narrative.IsGodKnown(remaining[1]), Is.EqualTo(incomingNameKnown), "Extra exchanges do not reveal a name early.");
+            Assert.That(_campaign.Blessings.Owned.Count, Is.EqualTo(3));
+            _campaign.StartSeededRun(81222);
+            yield return null;
+            Assert.That(_campaign.Blessings.AcquisitionInteractions, Is.Empty);
+            Assert.That(_campaign.Blessings.LastAcquisitionContext, Is.Null);
+            Assert.That(_hud.AcquisitionDialogue, Is.False);
+            Assert.That(_campaign.BlessingPresentationActive, Is.False);
+            LogAssert.NoUnexpectedReceived();
+        }
+
+        [UnityTest] public IEnumerator SelectionCostReachingZeroSanDiscardsAcquisitionDialogueWithoutBlockingRestTransfer()
+        {
+            var firstGod = _campaign.Blessings.PendingOffer.God;
+            Assert.That(_campaign.TryChooseBlessing(0), Is.True);
+            yield return null;
+            var joiningGod = System.Enum.GetValues(typeof(BlessingGod)).Cast<BlessingGod>().First(god => god != firstGod);
+            var paidIndex = -1;
+            for (var seed = 0; seed < 100; seed++)
+            {
+                var offer = _campaign.Blessings.OpenOffer("zero-san-acquisition-" + seed, seed, joiningGod);
+                paidIndex = offer.Candidates.ToList().FindIndex(card => card.SelectionSanCost > 0);
+                if (paidIndex >= 0) break;
+                _campaign.Blessings.CancelPending();
+            }
+            Assert.That(paidIndex, Is.GreaterThanOrEqualTo(0));
+            yield return BlessingFlowTestSupport.ShowCandidates(_campaign);
+            _campaign.PlayerSan.Initialize(100, 5);
+            yield return null;
+            _hud.CommitBlessingCard(paidIndex);
+            Assert.That(_campaign.Blessings.Owned.Count, Is.EqualTo(2), "The existing clamped-cost transaction still succeeds.");
+            Assert.That(_campaign.Blessings.AcquisitionInteractions.Count, Is.EqualTo(1));
+            Assert.That(_campaign.SanCollapseActive, Is.True);
+            Assert.That(_hud.BlessingPhase, Is.EqualTo(BlessingEncounterPhase.Hidden));
+            Assert.That(_campaign.BlessingPresentationActive, Is.False);
+            yield return null;
+            yield return null;
+            Assert.That(_campaign.CurrentRoom, Is.EqualTo("rest"));
+            Assert.That(_campaign.PlayerSan.Current, Is.EqualTo(20));
+            Assert.That(_hud.AcquisitionDialogue, Is.False);
+            Assert.That(_hud.BlessingView.IsVisible, Is.False);
+            _campaign.StartSeededRun(81223);
+            yield return null;
+            Assert.That(_campaign.Blessings.AcquisitionInteractions, Is.Empty);
+            Assert.That(_hud.AcquisitionDialogue, Is.False);
+            Assert.That(_campaign.BlessingPresentationActive, Is.False);
+            LogAssert.NoUnexpectedReceived();
+        }
+
+        private Whisper.Narrative.NarrativeProgressService EncounterProgress() => _campaign.Narrative?.CurrentGodProgress ??
+            (Whisper.Narrative.NarrativeProgressService)typeof(CampaignHudController)
+                .GetField("_localGodProgress", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)
+                .GetValue(_hud);
+
+        private IEnumerator WaitForAcquisitionDialogue()
+        {
+            var deadline = Time.realtimeSinceStartup + 3f;
+            while ((!_hud.AcquisitionDialogue || !_hud.BlessingView.AdvanceButton.interactable) && Time.realtimeSinceStartup < deadline)
+                yield return null;
+            Assert.That(_hud.AcquisitionDialogue, Is.True);
+            Assert.That(_hud.BlessingView.AdvanceButton.interactable, Is.True);
+        }
+
         [UnityTest] public IEnumerator HeldEscapeDoesNotOpenSettingsAfterCancellingReward()
         {
             InputSystem.QueueStateEvent(_keyboard, new KeyboardState(Key.Escape));
@@ -195,33 +361,31 @@ namespace Whisper.Tests.PlayMode
             yield return null;
             LogAssert.NoUnexpectedReceived();
         }
-        [UnityTest] public IEnumerator MouseRaycastsBrowseThenAcceptThroughTheInputModule()
+        [UnityTest] public IEnumerator MouseHoverBrowsesAndOneClickAcceptsThroughTheInputModule()
         {
             _mouse = InputSystem.AddDevice<Mouse>();
             var view = _hud.BlessingView;
             var before = _campaign.PlayerSan.Current;
             var offer = _campaign.Blessings.PendingOffer;
+            Canvas.ForceUpdateCanvases();
             var target = (RectTransform)view.CardButtons[1].transform;
             var point = (Vector2)target.TransformPoint(target.rect.center);
             InputSystem.QueueStateEvent(_mouse, new MouseState { position = point });
             yield return null;
-            InputSystem.QueueStateEvent(_mouse, new MouseState { position = point }.WithButton(MouseButton.Left));
             yield return null;
-            InputSystem.QueueStateEvent(_mouse, new MouseState { position = point });
-            yield return null;
-            Assert.That(_hud.SelectedBlessing, Is.EqualTo(1));
+            Assert.That(_hud.SelectedBlessing, Is.EqualTo(1), "Hover moves the focus without claiming the card.");
             Assert.That(_campaign.Blessings.Owned, Is.Empty);
             Assert.That(_campaign.PlayerSan.Current, Is.EqualTo(before));
-            target = (RectTransform)view.AcceptButton.transform;
-            point = target.TransformPoint(target.rect.center);
-            InputSystem.QueueStateEvent(_mouse, new MouseState { position = point });
-            yield return null;
             InputSystem.QueueStateEvent(_mouse, new MouseState { position = point }.WithButton(MouseButton.Left));
             yield return null;
             InputSystem.QueueStateEvent(_mouse, new MouseState { position = point });
             yield return null;
             Assert.That(_campaign.Blessings.Owned.Single().Id, Is.EqualTo(offer.Candidates[1].Id));
             Assert.That(_campaign.PlayerSan.Current, Is.EqualTo(Mathf.Max(0, before - offer.Candidates[1].SelectionSanCost)));
+            Assert.That(_campaign.PlayerInput.AttackPressed, Is.False);
+            Assert.That(_campaign.PlayerInput.DashPressed, Is.False);
+            yield return BlessingFlowTestSupport.FinishAcceptance(_campaign);
+            Assert.That(Time.timeScale, Is.EqualTo(1));
             LogAssert.NoUnexpectedReceived();
         }
         [UnityTest] public IEnumerator GamepadDirectionBrowsesAndSouthButtonConfirmsOnce()
@@ -238,6 +402,72 @@ namespace Whisper.Tests.PlayMode
             yield return null;
             yield return null;
             Assert.That(_campaign.Blessings.Owned.Count, Is.EqualTo(1));
+            LogAssert.NoUnexpectedReceived();
+        }
+        [UnityTest] public IEnumerator ASecondGiftFromTheSameGodStillBeginsWithDialogue()
+        {
+            var first = _campaign.Blessings.PendingOffer;
+            Assert.That(_campaign.TryChooseBlessing(0), Is.True);
+            yield return BlessingFlowTestSupport.FinishAcceptance(_campaign);
+            var next = _campaign.Blessings.OpenOffer("second-gift-same-god", 20261021, first.God);
+            yield return null;
+            yield return null;
+            Assert.That(next.God, Is.EqualTo(first.God));
+            Assert.That(_hud.Binding.Offer, Is.SameAs(next));
+            Assert.That(_hud.BlessingDialogue, Is.True, "Recognising a god does not skip the next encounter's speech.");
+            Assert.That(_hud.BlessingPhase, Is.EqualTo(BlessingEncounterPhase.Dialogue));
+            Assert.That(_hud.CurrentGodConversation, Is.Not.Null);
+            Assert.That(_hud.CurrentGodConversation.Lines.Any(line => line.IsPlayer), Is.True,
+                "The protagonist must respond within the divine exchange.");
+            Assert.That(_campaign.Blessings.Owned.Count, Is.EqualTo(1));
+            LogAssert.NoUnexpectedReceived();
+        }
+
+        [UnityTest] public IEnumerator DialogueWaitsForConfirmationAndHeldEnterCannotSkipTheProtagonistReply()
+        {
+            var god = _campaign.Blessings.PendingOffer.God;
+            _campaign.Blessings.CancelPending();
+            yield return null;
+            _campaign.Blessings.OpenOffer("manual-divine-exchange", 20261021, god);
+            yield return null;
+            yield return new WaitForSecondsRealtime(DivineBlessingCanvasView.ChoiceTransitionDuration + .05f);
+            var conversation = _hud.CurrentGodConversation;
+            Assert.That(conversation.Lines.Count, Is.GreaterThan(1));
+            Assert.That(_hud.CurrentGodDialogueIndex, Is.Zero);
+            var firstText = _hud.CurrentGodDialogueLine.Text;
+            yield return new WaitForSecondsRealtime(.4f);
+            Assert.That(_hud.CurrentGodDialogueIndex, Is.Zero, "Dialogue must remain readable until the player confirms.");
+            Assert.That(_hud.CurrentGodDialogueLine.Text, Is.EqualTo(firstText));
+
+            InputSystem.QueueStateEvent(_keyboard, new KeyboardState(Key.Enter));
+            yield return null;
+            yield return null;
+            yield return new WaitForSecondsRealtime(.4f);
+            Assert.That(_hud.BlessingDialogue, Is.True);
+            Assert.That(_hud.CurrentGodDialogueIndex, Is.EqualTo(1), "A held confirm advances only one conversational line.");
+            Assert.That(_hud.CurrentGodDialogueLine.Text, Is.EqualTo(conversation.Lines[1].Text));
+            Assert.That(_campaign.Blessings.Owned, Is.Empty);
+            Assert.That(_hud.BlessingView.CardButtons.Any(button => button.gameObject.activeInHierarchy), Is.False);
+            Assert.That(Time.timeScale, Is.Zero);
+            InputSystem.QueueStateEvent(_keyboard, new KeyboardState());
+            yield return null;
+            yield return BlessingFlowTestSupport.ShowCandidates(_campaign);
+            LogAssert.NoUnexpectedReceived();
+        }
+
+        [UnityTest] public IEnumerator EveryGodNameplateOmitsTheFormerDecorativeQuote()
+        {
+            foreach (BlessingGod god in System.Enum.GetValues(typeof(BlessingGod)))
+            {
+                _campaign.Blessings.CancelPending();
+                yield return null;
+                var offer = _campaign.Blessings.OpenOffer("nameplate-without-quote-" + god, 20261021, god);
+                Assert.That(offer.God, Is.EqualTo(god));
+                yield return BlessingFlowTestSupport.ShowCandidates(_campaign);
+                Assert.That(_hud.BlessingView.Root.GetComponentsInChildren<TMP_Text>(true)
+                    .Any(text => text.name == "DeityQuote" && text.gameObject.activeInHierarchy && !string.IsNullOrEmpty(text.text)),
+                    Is.False, "The nameplate must not expose a later conversation as a decorative quote for " + god + ".");
+            }
             LogAssert.NoUnexpectedReceived();
         }
         [UnityTest] public IEnumerator ExhaustedPoolCompletesEntranceWithoutInvisibleModal()
@@ -257,6 +487,166 @@ namespace Whisper.Tests.PlayMode
             Assert.That(_hud.BlessingView.IsVisible, Is.False);
             Assert.That(Time.timeScale, Is.EqualTo(1));
             LogAssert.NoUnexpectedReceived();
+        }
+
+        [UnityTest] public IEnumerator GamepadSettingsAdjustsValuesNavigatesAndReturnsWithoutDoubleSubmit()
+        {
+            _gamepad = InputSystem.AddDevice<Gamepad>();
+            var musicBefore = PresentationSettings.MusicVolume;
+            var shakeBefore = PresentationSettings.ScreenShake;
+            _hud.OpenSettings();
+            yield return null; yield return null;
+            Assert.That(_hud.FocusedControlName, Is.EqualTo("masterVolume"));
+            yield return TapPad(GamepadButton.DpadDown);
+            Assert.That(_hud.FocusedControlName, Is.EqualTo("musicVolume"));
+            yield return TapPad(musicBefore >= .05f ? GamepadButton.DpadLeft : GamepadButton.DpadRight);
+            Assert.That(PresentationSettings.MusicVolume, Is.EqualTo(musicBefore + (musicBefore >= .05f ? -.05f : .05f)).Within(.001f));
+            for (var i = 0; i < 4; i++) yield return TapPad(GamepadButton.DpadDown);
+            Assert.That(_hud.FocusedControlName, Is.EqualTo("screenShake"));
+            InputSystem.QueueStateEvent(_gamepad, new GamepadState().WithButton(GamepadButton.South));
+            yield return null; yield return null; yield return null;
+            Assert.That(PresentationSettings.ScreenShake, Is.EqualTo(!shakeBefore), "Holding confirm must toggle only once, including the native UI module.");
+            InputSystem.QueueStateEvent(_gamepad, new GamepadState());
+            yield return null;
+            yield return TapPad(GamepadButton.East);
+            Assert.That(_campaign.PresentationMenuOpen, Is.False);
+            Assert.That(_campaign.BlessingChoiceOpen, Is.True, "Closing settings must return to the pending reward.");
+            Assert.That(Time.timeScale, Is.Zero);
+            PresentationSettings.SetMusicVolume(musicBefore);
+            PresentationSettings.SetScreenShake(shakeBefore);
+            LogAssert.NoUnexpectedReceived();
+        }
+
+        [UnityTest] public IEnumerator GamepadSelectsRoomAndRestartsAfterDeathWithoutKeyboard()
+        {
+            _gamepad = InputSystem.AddDevice<Gamepad>();
+            Assert.That(_campaign.TryChooseBlessing(0), Is.True);
+            yield return null;
+            Assert.That(_campaign.TryOpenRoomChoice(), Is.True);
+            var destination = _campaign.RoomChoices[0];
+            yield return null; yield return null;
+            yield return TapPad(GamepadButton.South);
+            Assert.That(_campaign.CurrentNodeId, Is.EqualTo(destination));
+            Assert.That(_campaign.RoomChoiceOpen, Is.False);
+            Assert.That(_campaign.PlayerInput.DashPressed, Is.False, "Room confirmation cannot become a dash.");
+            _campaign.PlayerHealth.ApplyDamage(9999);
+            yield return null; yield return null;
+            Assert.That(_campaign.PlayerHealth.IsDead, Is.True);
+            yield return TapPad(GamepadButton.South);
+            Assert.That(_campaign.PlayerHealth.IsDead, Is.False);
+            Assert.That(_campaign.CurrentRoom, Is.EqualTo("entrance"));
+            LogAssert.NoUnexpectedReceived();
+        }
+
+        [UnityTest] public IEnumerator HudReflectsActualDashChargeSkillAndProstheticCooldowns()
+        {
+            Assert.That(_campaign.TryChooseBlessing(0), Is.True);
+            yield return null;
+            var controller = _campaign.PlayerObject.GetComponent<PlayerController>();
+            var attack = _campaign.PlayerObject.GetComponent<PlayerAttack>();
+            Assert.That(controller.TryDash(Vector2.right), Is.True);
+            yield return null;
+            Assert.That(_hud.Root.Q<TMP_Text>("dashState").text, Does.Contain("1 / 2").And.Contain("回充"));
+            yield return new WaitForSeconds(.25f);
+            Assert.That(controller.TryDash(Vector2.left), Is.True);
+            yield return null;
+            Assert.That(_hud.Root.Q<TMP_Text>("dashState").text, Does.Contain("0 / 2"));
+            controller.ResetForRun();
+            Assert.That(attack.BeginSkillCharge(), Is.True);
+            yield return null;
+            Assert.That(_hud.Root.Q<TMP_Text>("skillState").text, Does.Contain("蓄力").And.Contain("%"));
+            Assert.That(attack.ReleaseSkillCharge(), Is.True);
+            yield return null;
+            Assert.That(_hud.Root.Q<TMP_Text>("skillState").text, Does.Contain("冷却"));
+            attack.CancelAttack();
+            _campaign.Prosthetics.Bind(2, 0, 0);
+            Assert.That(attack.TryProstheticSkill(), Is.True);
+            yield return null;
+            var rend = _hud.Root.Q<TMP_Text>("prostheticState");
+            Assert.That(rend.gameObject.activeInHierarchy, Is.True);
+            Assert.That(rend.text, Does.Contain("撕裂").And.Contain("冷却"));
+            LogAssert.NoUnexpectedReceived();
+        }
+
+        [UnityTest] public IEnumerator BossHudTracksHealthAndLatchedTrueFormAfterHealing()
+        {
+            _campaign.DebugPrepareBossBoundary(100);
+            Assert.That(_campaign.TryTravelTo(RoomGraph.BossId), Is.True);
+            _campaign.PlayerHealth.GrantInvulnerability(20);
+            yield return null;
+            var bossHealth = _campaign.ActiveBoss.GetComponent<Health>();
+            Assert.That(_hud.Root.Q<RectTransform>("bossProgress").gameObject.activeInHierarchy, Is.True);
+            Assert.That(_hud.Root.Q<TMP_Text>("bossState").text, Does.Contain("720 / 720"));
+            bossHealth.ApplyDamage(490);
+            yield return null;
+            Assert.That(_campaign.ActiveBoss.Phase, Is.EqualTo(3));
+            Assert.That(_hud.Root.Q<TMP_Text>("bossName").text, Does.Contain("真身").And.Contain("回血已触发"));
+            Assert.That(_hud.Root.Q<TMP_Text>("bossState").text, Does.Contain("480 / 720"));
+            var fill = _hud.Root.Q<RectTransform>("bossHealthBar").Find("Fill") as RectTransform;
+            Assert.That(fill.anchorMax.x, Is.EqualTo(2f / 3f).Within(.001f));
+            bossHealth.ApplyDamage(9999);
+            yield return null;
+            Assert.That(_hud.Root.Q<RectTransform>("bossProgress").gameObject.activeInHierarchy, Is.False);
+            LogAssert.NoUnexpectedReceived();
+        }
+
+        [UnityTest] public IEnumerator GlobalCommandsSurviveMapChangesAndDisableWithTheComponent()
+        {
+            _gamepad = InputSystem.AddDevice<Gamepad>();
+            var input = _campaign.PlayerInput;
+            try
+            {
+                input.SwitchToGameplay();
+                // These edge queries require a player update; Editor updates intentionally ignore InputActions.
+                // Process each state synchronously so campaign UI consumers cannot change maps between assertions.
+                InputSystem.QueueStateEvent(_gamepad, new GamepadState().WithButton(GamepadButton.Start));
+                InputSystem.Update();
+                Assert.That(input.PausePressed, Is.True, "Start remains available during gameplay.");
+                input.SwitchToUi();
+                InputSystem.QueueStateEvent(_gamepad, new GamepadState().WithButton(GamepadButton.Select));
+                InputSystem.Update();
+                Assert.That(input.ArchivesPressed, Is.True, "Select remains available while UI owns the active map.");
+                Assert.That(input.AttackPressed, Is.False);
+                Assert.That(input.Move, Is.EqualTo(Vector2.zero));
+                InputSystem.QueueStateEvent(_keyboard, new KeyboardState(Key.E, Key.Z, Key.X, Key.I, Key.R));
+                InputSystem.Update();
+                Assert.That(input.InteractPressed, Is.True, "E interaction");
+                Assert.That(input.MistPressed, Is.True, "Z mist command");
+                Assert.That(input.SacrificePressed, Is.True, "X sacrifice command");
+                Assert.That(input.OwnedPressed, Is.True, "I owned-blessings command");
+                Assert.That(input.RestartPressed, Is.True, "R restart command");
+                InputSystem.QueueStateEvent(_keyboard, new KeyboardState());
+                InputSystem.QueueStateEvent(_gamepad, new GamepadState());
+                InputSystem.Update();
+                input.SwitchToGameplay();
+                InputSystem.QueueStateEvent(_gamepad, new GamepadState().WithButton(GamepadButton.West).WithButton(GamepadButton.DpadLeft));
+                InputSystem.Update();
+                Assert.That(input.InteractPressed, Is.True, "West interaction after returning to gameplay");
+                Assert.That(input.MistPressed, Is.True, "D-pad left mist command after returning to gameplay");
+                input.SuppressGameplayThisFrame();
+                Assert.That(input.AttackPressed, Is.False, "A UI interaction consumes the overlapping West attack.");
+                input.enabled = false;
+                Assert.That(input.GameplayActive || input.UiActive, Is.False);
+                Assert.That(input.InteractPressed || input.PausePressed || input.MistPressed, Is.False,
+                    "A disabled component cannot expose a previously pressed global command.");
+            }
+            finally
+            {
+                InputSystem.QueueStateEvent(_keyboard, new KeyboardState());
+                InputSystem.QueueStateEvent(_gamepad, new GamepadState());
+                InputSystem.Update();
+                input.enabled = true;
+            }
+            yield return null;
+            LogAssert.NoUnexpectedReceived();
+        }
+
+        private IEnumerator TapPad(GamepadButton button)
+        {
+            InputSystem.QueueStateEvent(_gamepad, new GamepadState().WithButton(button));
+            yield return null;
+            InputSystem.QueueStateEvent(_gamepad, new GamepadState());
+            yield return null; yield return null;
         }
     }
 }

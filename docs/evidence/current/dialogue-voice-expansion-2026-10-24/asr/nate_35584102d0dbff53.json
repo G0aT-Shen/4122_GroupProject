@@ -1,0 +1,14 @@
+{
+  "id": "nate_35584102d0dbff53",
+  "expected": "那道窗，我会查。",
+  "recognized": "那道窗 我會查",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "64afd811ee58751bb77152748510e404d4e271dc5916757ac9996f29e1798432",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

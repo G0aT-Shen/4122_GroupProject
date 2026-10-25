@@ -1,0 +1,14 @@
+{
+  "id": "night_6061247995414fcf",
+  "expected": "你已经伸手了。",
+  "recognized": "你已經伸手了",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "eea640cb8c6faef5d39ae0cfbc35a4fc8e55564306639474bc7bf13151d78388",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

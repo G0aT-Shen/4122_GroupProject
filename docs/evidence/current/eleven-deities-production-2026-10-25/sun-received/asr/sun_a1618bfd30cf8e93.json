@@ -1,0 +1,25 @@
+{
+  "id": "sun_a1618bfd30cf8e93",
+  "expected": "那片铜落下时，你没有闭眼。",
+  "recognized": "那片铜落下时你没有闭眼",
+  "model": "sherpa-onnx-sensevoice-int8",
+  "source_sha256": "fd0ca279fba347c5aef34fd00c834fa2568d3505f3336276bd0c49d8ad24f79e",
+  "text_prompt": null,
+  "pinyin_edit_distance": 0,
+  "best_catalog_matches": [
+    {
+      "distance": 0,
+      "id": "sun_a1618bfd30cf8e93"
+    },
+    {
+      "distance": 9,
+      "id": "sun_6c671fe590adb44b"
+    },
+    {
+      "distance": 9,
+      "id": "sun_718c6af9dd23a193"
+    }
+  ],
+  "status": "screen_pass",
+  "listened": false
+}

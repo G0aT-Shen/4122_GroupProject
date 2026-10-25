@@ -1,0 +1,50 @@
+[
+  {
+    "id": "BOSS-p1",
+    "category": "正式Boss前置",
+    "title": "正式Boss P1定帧",
+    "priority": "P1",
+    "current": "旧bishop仅40×56/PPU24占位；正式分层造型未完成",
+    "references": [
+      "boss-room.png",
+      "boss-placeholder.png"
+    ],
+    "output": "每层256×256 RGBA，PPU48，共用Pivot(0.5,0.08)",
+    "prompt": "prompts/BOSS-p1.txt",
+    "acceptance": "三形态一眼可分而身份连续；心核不漂移，肢体连接自然，待机无无限触须摆动/辉光。",
+    "dependency": "P1先作为造型样本，确认后做同身份P2、P3。",
+    "mode": "image"
+  },
+  {
+    "id": "BOSS-p2",
+    "category": "正式Boss前置",
+    "title": "正式Boss P2定帧",
+    "priority": "P1",
+    "current": "旧bishop仅40×56/PPU24占位；正式分层造型未完成",
+    "references": [
+      "boss-room.png",
+      "boss-placeholder.png"
+    ],
+    "output": "每层256×256 RGBA，PPU48，共用Pivot(0.5,0.08)",
+    "prompt": "prompts/BOSS-p2.txt",
+    "acceptance": "三形态一眼可分而身份连续；心核不漂移，肢体连接自然，待机无无限触须摆动/辉光。",
+    "dependency": "P1先作为造型样本，确认后做同身份P2、P3。",
+    "mode": "image"
+  },
+  {
+    "id": "BOSS-p3",
+    "category": "正式Boss前置",
+    "title": "正式Boss P3定帧",
+    "priority": "P1",
+    "current": "旧bishop仅40×56/PPU24占位；正式分层造型未完成",
+    "references": [
+      "boss-room.png",
+      "boss-placeholder.png"
+    ],
+    "output": "每层256×256 RGBA，PPU48，共用Pivot(0.5,0.08)",
+    "prompt": "prompts/BOSS-p3.txt",
+    "acceptance": "三形态一眼可分而身份连续；心核不漂移，肢体连接自然，待机无无限触须摆动/辉光。",
+    "dependency": "P1先作为造型样本，确认后做同身份P2、P3。",
+    "mode": "image"
+  }
+]

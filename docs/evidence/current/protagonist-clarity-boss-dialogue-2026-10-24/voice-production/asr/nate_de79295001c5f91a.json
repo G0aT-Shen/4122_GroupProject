@@ -1,0 +1,14 @@
+{
+  "id": "nate_de79295001c5f91a",
+  "expected": "他写主教的嘴已经合上，自己却还听得见话。那句话是什么？",
+  "recognized": "她寫主教的嘴已經和尚,自己卻還聽得見話,那句話是什麼?",
+  "character_error_rate": 0.125,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "71b3c4a592002304cc639611bf2426775dce41f5c5c966fc96eb08889f9edc2f",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

@@ -1,0 +1,25 @@
+{
+  "id": "sun_1ea5876515dc5855",
+  "expected": "冷与腥都没散。那扇小窗倒合严了。",
+  "recognized": "冷与星都没散那扇小窗到何沿了",
+  "model": "sherpa-onnx-sensevoice-int8",
+  "source_sha256": "6c1794dd0465e217eba3b3d325153427f553363e77ac0b6cfdccf979dea11ee9",
+  "text_prompt": null,
+  "pinyin_edit_distance": 0,
+  "best_catalog_matches": [
+    {
+      "distance": 0,
+      "id": "sun_1ea5876515dc5855"
+    },
+    {
+      "distance": 11,
+      "id": "sun_6c671fe590adb44b"
+    },
+    {
+      "distance": 11,
+      "id": "sun_bb390783d48c2532"
+    }
+  ],
+  "status": "screen_pass",
+  "listened": false
+}

@@ -1,0 +1,14 @@
+{
+  "id": "nate_44b106b1d3e33218",
+  "expected": "声音是从管口传来的。我去那里查。",
+  "recognized": "聲音是從管口傳來的我去那裡查",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "49d498ec1ca8066348006f96aa3e1fea2cb48d7f59a7e78a54d9a68e2282d557",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

@@ -1,0 +1,25 @@
+{
+  "id": "sun_574c12a79059bf04",
+  "expected": "你连欠的是什么，都没听见。",
+  "recognized": "你连欠的是什么都没听见",
+  "model": "sherpa-onnx-sensevoice-int8",
+  "source_sha256": "48ab574fffe0ad6036073d75906168ab831a2549797fbc1b975690e51f4e17d3",
+  "text_prompt": null,
+  "pinyin_edit_distance": 0,
+  "best_catalog_matches": [
+    {
+      "distance": 0,
+      "id": "sun_574c12a79059bf04"
+    },
+    {
+      "distance": 8,
+      "id": "sun_7b6881055edb6c82"
+    },
+    {
+      "distance": 8,
+      "id": "sun_b0a39008f6208f19"
+    }
+  ],
+  "status": "screen_pass",
+  "listened": false
+}

@@ -5,6 +5,7 @@ using NUnit.Framework;
 using UnityEngine;
 using Whisper.Blessings;
 using Whisper.Core;
+using Whisper.Narrative;
 using Object = UnityEngine.Object;
 
 namespace Whisper.Tests.EditMode
@@ -65,6 +66,53 @@ namespace Whisper.Tests.EditMode
         }
 
         [Test]
+        public void PreparedRewardFreezesOneGodWithoutOpeningChargingOrNotifyingUi()
+        {
+            var notifications = new List<BlessingOffer>();
+            _service.OfferChanged += notifications.Add;
+            var beforeTimeScale = Time.timeScale;
+
+            var prepared = _service.PrepareOffer("world-reward", 20261021, BlessingGod.MutedNight);
+
+            Assert.That(prepared.God, Is.EqualTo(BlessingGod.MutedNight));
+            Assert.That(prepared.Candidates.Count, Is.EqualTo(3));
+            Assert.That(prepared.Candidates.All(card => card.God == prepared.God), Is.True);
+            Assert.That(_service.PendingOffer, Is.Null);
+            Assert.That(_service.Owned, Is.Empty);
+            Assert.That(_san.Current, Is.EqualTo(100));
+            Assert.That(Time.timeScale, Is.EqualTo(beforeTimeScale));
+            Assert.That(notifications, Is.Empty);
+            Assert.That(_service.TryConfirm(prepared.RewardId, prepared.Candidates[0].Id), Is.False,
+                "A world reward cannot be confirmed before its interaction opens the offer.");
+
+            _san.Initialize(100, 12);
+            Assert.That(_service.PrepareOffer("world-reward", 20261021, BlessingGod.KindledSun), Is.SameAs(prepared));
+            Assert.That(prepared.SanAtOpen, Is.EqualTo(100), "Approaching the reward must not redraw after a San change.");
+            Assert.That(_service.OpenOffer("world-reward", 20261021), Is.SameAs(prepared));
+            Assert.That(_service.PendingOffer, Is.SameAs(prepared));
+            CollectionAssert.AreEqual(new[] { prepared }, notifications);
+            Assert.That(_san.Current, Is.EqualTo(12));
+            Assert.That(_service.OpenOffer("world-reward", 20261021), Is.SameAs(prepared));
+            Assert.That(notifications.Count, Is.EqualTo(1), "An already open offer must not restart presentation.");
+        }
+
+        [Test]
+        public void PreparingAnotherRewardDoesNotReplaceTheOpenOfferOrChargeForEither()
+        {
+            var open = _service.OpenOffer("open", 7);
+            var notifications = 0;
+            _service.OfferChanged += _ => notifications++;
+            var prepared = _service.PrepareOffer("next-world-reward", 8);
+            Assert.That(prepared, Is.Not.Null);
+            Assert.That(_service.PendingOffer, Is.SameAs(open));
+            Assert.That(notifications, Is.Zero);
+            Assert.That(_san.Current, Is.EqualTo(100));
+            Assert.Throws<ArgumentException>(() => _service.PrepareOffer("next-world-reward", 9));
+            Assert.That(_service.CancelPending(), Is.True);
+            Assert.That(_service.OpenOffer("next-world-reward", 8), Is.SameAs(prepared));
+        }
+
+        [Test]
         public void CancelReopensTheSameOfferAndWrongStaleOrRepeatedConfirmDoesNotCharge()
         {
             var offer = _service.OpenOffer("entrance", 20261005);
@@ -108,6 +156,113 @@ namespace Whisper.Tests.EditMode
                 Claim(card => card.God == god, god + "-");
             Assert.That(_service.HeldGods.Count, Is.EqualTo(3));
             Assert.That(_service.Owned.Select(card => card.God).Distinct().Count(), Is.EqualTo(3));
+        }
+
+        [TestCase(BlessingGod.KindledSun, BlessingGod.MutedNight)]
+        [TestCase(BlessingGod.KindledSun, BlessingGod.DevouringMaw)]
+        [TestCase(BlessingGod.MutedNight, BlessingGod.KindledSun)]
+        [TestCase(BlessingGod.MutedNight, BlessingGod.DevouringMaw)]
+        [TestCase(BlessingGod.DevouringMaw, BlessingGod.KindledSun)]
+        [TestCase(BlessingGod.DevouringMaw, BlessingGod.MutedNight)]
+        public void CrossGodAcquisitionReceiptsRequireARealSuccessfulNewGodClaim(BlessingGod firstGod, BlessingGod joiningGod)
+        {
+            var catalog = AcquisitionCatalog();
+            var events = new List<BlessingSelection>();
+            _service.SelectionConfirmed += events.Add;
+            var first = _service.OpenOffer("first-god", 100, firstGod);
+            Assert.That(_service.TryConfirm(first.RewardId, first.Candidates[0].Id), Is.True);
+            Assert.That(events[0].AcquisitionContext, Is.Null);
+            Assert.That(_service.AcquisitionInteractions, Is.Empty, "The first god has no previously held counterpart.");
+
+            var joining = _service.OpenOffer("joining-god", 101, joiningGod);
+            Assert.That(_service.AcquisitionInteractions, Is.Empty, "Drawing an offer is not accepting it.");
+            Assert.That(_service.CancelPending(), Is.True);
+            Assert.That(_service.TryConfirm(joining.RewardId, joining.Candidates[0].Id), Is.False);
+            Assert.That(_service.AcquisitionInteractions, Is.Empty);
+            Assert.That(_service.OpenOffer(joining.RewardId, 101), Is.SameAs(joining));
+            Assert.That(_service.TryConfirm(joining.RewardId, "not-a-candidate"), Is.False);
+            Assert.That(_service.AcquisitionInteractions, Is.Empty);
+            Assert.That(_service.TryConfirm(joining.RewardId, joining.Candidates[0].Id), Is.True);
+
+            var receipt = _service.LastAcquisitionContext;
+            Assert.That(receipt, Is.SameAs(events[1].AcquisitionContext));
+            Assert.That(receipt.RewardId, Is.EqualTo(joining.RewardId));
+            Assert.That(receipt.God, Is.EqualTo(joiningGod));
+            CollectionAssert.AreEqual(new[] { firstGod }, receipt.PreviouslyHeldGods);
+            var exchange = catalog.FindBlessingAcquisitionConversation(receipt);
+            Assert.That(exchange.Dialogue.God, Is.EqualTo(joiningGod));
+            CollectionAssert.AreEqual(new[] { firstGod }, exchange.RequiresHeldGods);
+            Assert.That(_service.TryConfirm(joining.RewardId, joining.Candidates[0].Id), Is.False);
+            Assert.That(_service.AcquisitionInteractions.Count, Is.EqualTo(1));
+
+            var sameGod = _service.OpenOffer("same-god-again", 102, joiningGod);
+            Assert.That(_service.TryConfirm(sameGod.RewardId, sameGod.Candidates[0].Id), Is.True);
+            Assert.That(events[2].AcquisitionContext, Is.Null, "A further card is not a newly joining god.");
+            Assert.That(_service.LastAcquisitionContext, Is.Null, "A previous successful context must not leak into another card.");
+            Assert.That(_service.AcquisitionInteractions.Count, Is.EqualTo(1));
+            CollectionAssert.AreEqual(new[] { firstGod }, receipt.PreviouslyHeldGods, "The receipt snapshots the pre-claim set.");
+        }
+
+        [TestCase(BlessingGod.KindledSun, false)]
+        [TestCase(BlessingGod.KindledSun, true)]
+        [TestCase(BlessingGod.MutedNight, false)]
+        [TestCase(BlessingGod.MutedNight, true)]
+        [TestCase(BlessingGod.DevouringMaw, false)]
+        [TestCase(BlessingGod.DevouringMaw, true)]
+        public void ThirdGodMatchesBothHeldGodsRegardlessOfTheirAcquisitionOrderAndResetsWithTheRun(BlessingGod lastGod, bool reverse)
+        {
+            var previousGods = Enum.GetValues(typeof(BlessingGod)).Cast<BlessingGod>().Where(god => god != lastGod).ToArray();
+            if (reverse) Array.Reverse(previousGods);
+            foreach (var god in previousGods)
+            {
+                var offer = _service.OpenOffer("before-" + god, 200 + (int)god, god);
+                Assert.That(_service.TryConfirm(offer.RewardId, offer.Candidates[0].Id), Is.True);
+            }
+            var joining = _service.OpenOffer("last-god", 210, lastGod);
+            Assert.That(_service.TryConfirm(joining.RewardId, joining.Candidates[0].Id), Is.True);
+            var receipt = _service.LastAcquisitionContext;
+            CollectionAssert.AreEqual(previousGods, receipt.PreviouslyHeldGods);
+            var selected = AcquisitionCatalog().FindBlessingAcquisitionConversation(receipt);
+            Assert.That(selected, Is.Not.Null);
+            Assert.That(selected.RequiresHeldGods.Count, Is.EqualTo(2), "A pair exchange must not match a three-god context.");
+            CollectionAssert.AreEquivalent(previousGods, selected.RequiresHeldGods);
+            Assert.That(_service.AcquisitionInteractions.Count, Is.EqualTo(2));
+            var replacement = new BlessingService(_catalog, _san);
+            Assert.That(replacement.HeldGods, Is.Empty);
+            Assert.That(replacement.AcquisitionInteractions, Is.Empty);
+            Assert.That(replacement.LastAcquisitionContext, Is.Null);
+        }
+
+        [Test]
+        public void AcquisitionCatalogRejectsMissingRepeatedSelfOrUnknownGodsAndNameRevelations()
+        {
+            var json = AcquisitionCatalogJson();
+            var marker = "\"requiresHeldGods\":[\"MutedNight\"]";
+            foreach (var invalid in new[] { "[]", "[\"FutureGod\"]", "[\"KindledSun\"]", "[\"MutedNight\",\"MutedNight\"]" })
+                Assert.Throws<ArgumentException>(() => NarrativeCatalog.Parse(json.Replace(marker, "\"requiresHeldGods\":" + invalid)), invalid);
+            Assert.Throws<ArgumentException>(() => NarrativeCatalog.Parse(json.Replace("\"speaker\":\"god\",", "\"speaker\":\"god\",\"revealsName\":true,")));
+            Assert.That(AcquisitionCatalog().BlessingAcquisitionConversations.Count, Is.EqualTo(9));
+            Assert.That(AcquisitionCatalog().FindBlessingAcquisitionConversation(null), Is.Null);
+        }
+
+        private static NarrativeCatalog AcquisitionCatalog() => NarrativeCatalog.Parse(AcquisitionCatalogJson());
+
+        private static string AcquisitionCatalogJson()
+        {
+            var entries = new List<string>();
+            foreach (BlessingGod joining in Enum.GetValues(typeof(BlessingGod)))
+            {
+                var previous = Enum.GetValues(typeof(BlessingGod)).Cast<BlessingGod>().Where(god => god != joining).ToArray();
+                foreach (var held in previous)
+                    entries.Add("{\"id\":\"pair_" + joining + "_" + held + "\",\"god\":\"" + joining +
+                        "\",\"requiresHeldGods\":[\"" + held + "\"],\"lines\":[{\"speaker\":\"god\",\"text\":\"A different mark.\"}]}");
+                entries.Add("{\"id\":\"third_" + joining + "\",\"god\":\"" + joining +
+                    "\",\"requiresHeldGods\":[\"" + previous[0] + "\",\"" + previous[1] +
+                    "\"],\"lines\":[{\"speaker\":\"god\",\"text\":\"Both marks remain.\"}]}");
+            }
+            return "{\"archives\":[],\"lines\":[{\"id\":\"god_kindled_sun\",\"text\":\"sun\"}," +
+                "{\"id\":\"god_muted_night\",\"text\":\"night\"},{\"id\":\"god_devouring_maw\",\"text\":\"maw\"}]," +
+                "\"blessingAcquisitionConversations\":[" + string.Join(",", entries) + "]}";
         }
 
         [Test]

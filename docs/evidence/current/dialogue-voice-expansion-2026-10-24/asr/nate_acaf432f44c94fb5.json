@@ -1,0 +1,14 @@
+{
+  "id": "nate_acaf432f44c94fb5",
+  "expected": "刮痕像。还不能认作同一只手。",
+  "recognized": "刮痕像,還不能認作同一隻手。",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "04a74e8f86e7f3e5b2c176e12addd50475c286fae33b84d303f41e9b7f5947ef",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

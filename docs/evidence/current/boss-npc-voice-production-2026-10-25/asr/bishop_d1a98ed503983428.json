@@ -1,0 +1,14 @@
+{
+  "id": "bishop_d1a98ed503983428",
+  "expected": "他们有过自己的声音。",
+  "recognized": "他们有过自己的声音",
+  "sha256": "c98620a8f5098aaa24c0c9b59318e1d180266bb300253b26840bd92d76e13cb2",
+  "model": "sherpa-onnx-sense-voice-int8",
+  "device": "cpu",
+  "text_prompt": null,
+  "human_listening": false,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "policy": 1,
+  "pronunciation_policy": "Toneless pinyin screen; contextual 系 in 绳还系着 = ji4. ASR does not establish tone accuracy."
+}

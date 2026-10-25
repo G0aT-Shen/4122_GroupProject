@@ -1,0 +1,60 @@
+{
+  "id": "sun_c4cb6f9c7a3d7da1",
+  "speaker": "燧日",
+  "text": "Yet your eyes remain on me.",
+  "resource": "Audio/Dialogue/en/sun_c4cb6f9c7a3d7da1",
+  "mode": "speech",
+  "source_text": "你的眼睛倒一直望着我。",
+  "synthesis_text": "Yet your eyes remain on me.",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "language": "English",
+  "reference_audio": "Assets/_Project/Resources/Audio/Harbor/whisper_sun.wav",
+  "reference_sha256": "f31285d06e9dc7ea2fae82e8f3e172583b3b02d6d5067ce9e5b2960dbc2f9f9a",
+  "seed": 50270378,
+  "attempt": 0,
+  "batch_ids": [
+    "sun_c4cb6f9c7a3d7da1",
+    "sun_9a4b2423eb5b7d62"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 140,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 2.3,
+  "raw_duration_seconds": 2.64,
+  "peak_dbfs": -8.328,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.95827,
+  "gain_db": 3.816,
+  "contrast_speaker": null,
+  "contrast_reference_cosine": null,
+  "batch_generation_seconds": 10.906,
+  "peak_cuda_mib": 4864.3,
+  "output_sha256": "76bad2b95d068093e95c65cef2a808c0b2ed9e856ca84012644dff013e407a74",
+  "raw_sha256": "40098cf6e74431fae89438deb012dbf99d6217da07975797488e3c5e730285a4",
+  "subjective_review": "Original voice approved; cross-language timbre and individual English performance require subjective review."
+}

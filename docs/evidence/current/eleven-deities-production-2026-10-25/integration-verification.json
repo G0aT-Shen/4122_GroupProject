@@ -1,0 +1,90 @@
+{
+  "status": "technical_checks_passed_subjective_listening_pending",
+  "manifest_entries": 480,
+  "previous_mappings_preserved": 321,
+  "protected_audio_hashes_preserved": 323,
+  "new_sun_recordings": 79,
+  "new_maw_mappings": 78,
+  "distinct_maw_audio_hashes": 15,
+  "editmode": {
+    "phase": "finished",
+    "runId": "fe8f8b76-d7aa-42cc-80d1-2e7328aa5d3f",
+    "mode": "editMode",
+    "startedUtc": "2026-10-25T04:50:05.8451311Z",
+    "finishedUtc": "2026-10-25T04:50:06.8835103Z",
+    "durationSeconds": 0.207017,
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0,
+    "inconclusive": 0,
+    "failures": [],
+    "message": "All tests passed"
+  },
+  "playmode": {
+    "phase": "finished",
+    "runId": "",
+    "mode": "",
+    "startedUtc": "2026-10-25T04:52:52.6443325Z",
+    "finishedUtc": "2026-10-25T04:53:13.5769180Z",
+    "durationSeconds": 20.9021755,
+    "passed": 10,
+    "failed": 0,
+    "skipped": 0,
+    "inconclusive": 0,
+    "failures": [],
+    "message": "All tests passed"
+  },
+  "runtime_output": {
+    "method": "Production HarborSoundscape divine dialogue API; isolated test profile; other sources temporarily muted and restored in finally. No subjective listening.",
+    "windows": [
+      {
+        "speaker": "燧日",
+        "text": "你的手背已经热了。",
+        "clip": "sun_554cac5146d3c093",
+        "voiceSetting": 1.0,
+        "sourceGain": 0.7079457640647888,
+        "listenerGain": 1.0,
+        "listenerRmsMax": 0.07551391792995649,
+        "sourceRmsMax": 0.07551391792995649,
+        "firstSample": 0,
+        "lastSample": 36691,
+        "muted": false,
+        "subtitleVisible": true
+      },
+      {
+        "speaker": "噬渊",
+        "text": "噬渊。你听见了。",
+        "clip": "maw_fa734d412b93b258",
+        "voiceSetting": 1.0,
+        "sourceGain": 0.7079457640647888,
+        "listenerGain": 1.0,
+        "listenerRmsMax": 0.11152309058011538,
+        "sourceRmsMax": 0.11152309058011538,
+        "firstSample": 0,
+        "lastSample": 38912,
+        "muted": false,
+        "subtitleVisible": true
+      },
+      {
+        "speaker": "噬渊",
+        "text": "噬渊。你听见了。",
+        "clip": "maw_fa734d412b93b258",
+        "voiceSetting": 0.0,
+        "sourceGain": 0.0,
+        "listenerGain": 1.0,
+        "listenerRmsMax": 0.0,
+        "sourceRmsMax": 0.0,
+        "firstSample": 0,
+        "lastSample": 39936,
+        "muted": true,
+        "subtitleVisible": true
+      }
+    ]
+  },
+  "editor_state_and_volume_restored": true,
+  "independent_review": "/root/review_deity_voice_integration: no technical blockers; coverage, protected hashes, reconstruction <PCM24 1LSB, true peaks, seams, tests and listener output independently reviewed.",
+  "listened": false,
+  "sun_review_ids": [
+    "sun_8339d0f8b36ea864"
+  ]
+}

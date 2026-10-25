@@ -1,0 +1,14 @@
+{
+  "id": "sun_13ca69e26d6d3e89",
+  "expected": "The paper is damp. Still you clutch it.",
+  "recognized": "The paper is damp. Still you clutch it.",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "f2d982218d3f70a324038fe624182bb6d929bab153947886770ab64d24398a63",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

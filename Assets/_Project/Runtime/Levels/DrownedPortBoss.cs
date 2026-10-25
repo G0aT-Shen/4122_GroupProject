@@ -1,6 +1,8 @@
 using UnityEngine;
 using Whisper.Core;
 using Whisper.Blessings;
+using Whisper.Player;
+using System.Collections.Generic;
 
 namespace Whisper.Levels
 {
@@ -15,6 +17,14 @@ namespace Whisper.Levels
         private bool _telegraphing;
         private bool _trueForm;
         private BlessingCombatRuntime _targetBlessings;
+        private SanState _targetSan;
+        private PlayerController _targetController;
+        private LineRenderer _gaze;
+        private readonly List<RaycastHit2D> _gazeObstructions = new();
+        private float _nextGaze, _gazeTickAt;
+        private int _gazeTicks;
+        public bool IsGazing => _gazeTicks > 0;
+        public const float GazeRange = 12f;
 
         public int Phase => _trueForm ? 3 : _self.Current > _self.Max * 2 / 3 ? 1 : 2;
 
@@ -23,7 +33,11 @@ namespace Whisper.Levels
             _target = target;
             _targetBlessings=target!=null?target.GetComponent<BlessingCombatRuntime>():null;
             if (target != null && target.TryGetComponent<SanState>(out var san))
+            {
+                _targetSan = san;
                 _sanTransactions = new SanTransactions(san);
+            }
+            _targetController = target != null ? target.GetComponent<PlayerController>() : null;
         }
 
         private void Awake()
@@ -42,6 +56,15 @@ namespace Whisper.Levels
             _ring.material = _ringMaterial;
             _ring.enabled = false;
             _nextAttack = Time.time + 2f;
+            var gazeObject = new GameObject("True form gaze - turn away or break line of sight");
+            gazeObject.transform.SetParent(transform, false);
+            _gaze = gazeObject.AddComponent<LineRenderer>();
+            _gaze.useWorldSpace = true; _gaze.positionCount = 2;
+            _gaze.startWidth = .055f; _gaze.endWidth = .025f;
+            _gaze.sortingOrder = 1901; _gaze.sharedMaterial = _ringMaterial;
+            _gaze.startColor = new Color(.61f, .34f, .37f, .55f);
+            _gaze.endColor = new Color(.61f, .34f, .37f, .22f);
+            _gaze.enabled = false;
         }
 
         private void OnEnable()
@@ -54,6 +77,7 @@ namespace Whisper.Levels
         {
             _self.DamageResolving -= PreserveTrueFormThreshold;
             _self.Damaged -= RevealTrueForm;
+            StopGaze();
         }
 
         private void PreserveTrueFormThreshold(DamageRequest request)
@@ -71,14 +95,19 @@ namespace Whisper.Levels
             _telegraphing = false;
             _ring.enabled = false;
             _nextAttack = Time.time + 1.2f;
+            _nextGaze = Time.time + 2f;
             _self.HealExact(_self.Max * 2f / 3f - _self.ExactCurrent);
         }
 
         private void Update()
         {
-            if (_self.IsDead || _target == null || _target.IsDead) return;
+            if (_self.IsDead || _target == null || _target.IsDead) { StopGaze(); return; }
+            if (_targetSan != null && _targetSan.Current == 0) { StopGaze(); return; }
+            if (Time.timeScale <= 0) return;
             if(_targetBlessings!=null && _targetBlessings.IsHidden)
-            { _telegraphing=false; _ring.enabled=false; _nextAttack=Time.time+1; return; }
+            { StopGaze(); _telegraphing=false; _ring.enabled=false; _nextAttack=Time.time+1; return; }
+            UpdateGaze();
+            if (_targetSan != null && _targetSan.Current == 0) return;
             if (_telegraphing)
             {
                 if (Time.time >= _strikeAt) Strike();
@@ -96,6 +125,56 @@ namespace Whisper.Levels
             }
             _ring.startColor = _ring.endColor = new Color(.93f, .42f, .28f, .9f);
             _ring.enabled = true;
+        }
+
+        public bool PlayerExposedToGaze()
+        {
+            if (_target == null || _targetController == null || _target.IsDead) return false;
+            var towardBoss = (Vector2)(transform.position - _target.transform.position);
+            if (towardBoss.sqrMagnitude > GazeRange * GazeRange ||
+                Vector2.Dot(_targetController.Facing, towardBoss.normalized) <= .15f) return false;
+            var origin = (Vector2)transform.position;
+            var delta = (Vector2)_target.transform.position - origin;
+            Physics2D.Raycast(origin, delta.normalized, new ContactFilter2D { useTriggers = false }, _gazeObstructions, delta.magnitude);
+            foreach (var hit in _gazeObstructions)
+                if (hit.collider != null && hit.collider.GetComponentInParent<Health>() == null) return false;
+            return true;
+        }
+
+        private void UpdateGaze()
+        {
+            if (!_trueForm || _targetSan == null) return;
+            if (IsGazing)
+            {
+                if (!PlayerExposedToGaze()) { StopGaze(); return; }
+                _gaze.SetPosition(0, transform.position + Vector3.up * 1.4f);
+                _gaze.SetPosition(1, _target.transform.position + Vector3.up * .8f);
+                while (_gazeTicks > 0 && Time.time >= _gazeTickAt)
+                {
+                    _gazeTicks--;
+                    _gazeTickAt += 1f;
+                    _targetSan.ApplyEnvironmentLoss(10, SanSource.Anomaly);
+                    if (_targetSan.Current == 0) { StopGaze(); return; }
+                }
+                if (_gazeTicks == 0) StopGaze();
+            }
+            else if (Time.time >= _nextGaze && PlayerExposedToGaze())
+            {
+                _gazeTicks = 3;
+                _gazeTickAt = Time.time + 1f;
+                _nextGaze = Time.time + 8f;
+                _gaze.SetPosition(0, transform.position + Vector3.up * 1.4f);
+                _gaze.SetPosition(1, _target.transform.position + Vector3.up * .8f);
+                _gaze.enabled = true;
+            }
+        }
+
+        private void StopGaze() { _gazeTicks = 0; if (_gaze != null) _gaze.enabled = false; }
+
+        public void ResumeAfterSanCollapse()
+        {
+            StopGaze(); _telegraphing = false; _ring.enabled = false;
+            _nextAttack = Time.time + 1.2f; _nextGaze = Time.time + 2f;
         }
 
         private void Strike()

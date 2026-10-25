@@ -1,0 +1,14 @@
+{
+  "id": "nate_e88a9445cca5279a",
+  "expected": "写那句话的是他，不是我。",
+  "recognized": "寫那句話的是他,不是我。",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "e965b2ce4cb6aab41f16882196f8c674a4b8130e380e360eb4f42ff261f4b02b",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

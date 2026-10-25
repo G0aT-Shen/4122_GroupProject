@@ -1,0 +1,14 @@
+{
+  "id": "doctor_2fc135caba9f112a",
+  "expected": "验视纸放远些。你一直攥着它。",
+  "recognized": "燕氏只放远些你一直攥着他",
+  "sha256": "905419267376640c38b56b3531b307bcb07a90bf53051df5ad41d6a469299537",
+  "model": "sherpa-onnx-sense-voice-int8",
+  "device": "cpu",
+  "text_prompt": null,
+  "human_listening": false,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "policy": 1,
+  "pronunciation_policy": "Toneless pinyin screen; contextual 系 in 绳还系着 = ji4. ASR does not establish tone accuracy."
+}

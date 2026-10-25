@@ -35,7 +35,7 @@ namespace Whisper.Tests.EditMode
             Assert.That(migrated.State.UnlockedProstheticTemplates, Is.Empty);
             Assert.That(migrated.HasArchive("future_archive"), Is.True);
             Assert.That(migrated.TryUnlockProstheticTemplate(ProstheticSlot.Arm), Is.True);
-            Assert.That(File.ReadAllText(_path), Does.Contain("\"schemaVersion\": 2"));
+            Assert.That(File.ReadAllText(_path), Does.Contain("\"schemaVersion\": " + NarrativeProgressStore.CurrentSchemaVersion));
             Assert.That(Service().State.IsTemplateUnlocked(ProstheticSlot.Arm), Is.True);
         }
 

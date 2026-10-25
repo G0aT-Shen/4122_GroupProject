@@ -1,0 +1,14 @@
+{
+  "id": "nate_1a8d4fc5449d5a1f",
+  "expected": "上次没把手交出去。这次也一样。",
+  "recognized": "上次没把手交出去,这次也一样。",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "7553ebb26f795d9937c33a36f9f2c8527094e3c46ed32937e62b8eb927c4bda4",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

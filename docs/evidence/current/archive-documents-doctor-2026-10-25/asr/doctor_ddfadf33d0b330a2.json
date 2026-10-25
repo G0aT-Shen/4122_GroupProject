@@ -1,0 +1,14 @@
+{
+  "id": "doctor_ddfadf33d0b330a2",
+  "expected": "不能。我只写亲手检查过的。",
+  "recognized": "不能我只写亲手检查过的",
+  "sha256": "f97bb1476a1b4f1ffb1584ffe21fb1f4d94a220affdabf2a366e486c9c03bb08",
+  "model": "sherpa-onnx-sense-voice-int8",
+  "device": "cpu",
+  "text_prompt": null,
+  "human_listening": false,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "policy": 1,
+  "pronunciation_policy": "Toneless pinyin screen; contextual 系 in 绳还系着 = ji4. ASR does not establish tone accuracy."
+}

@@ -1,0 +1,25 @@
+{
+  "id": "sun_50b04487ec47a8a3",
+  "expected": "缄夜的名字，也到了你嘴里。",
+  "recognized": "尖叶的名字也到了你嘴里",
+  "model": "sherpa-onnx-sensevoice-int8",
+  "source_sha256": "332fd2161809063f26b60f35df117a6084e557aa92e7a84f980b4f0b0247977c",
+  "text_prompt": null,
+  "pinyin_edit_distance": 0,
+  "best_catalog_matches": [
+    {
+      "distance": 0,
+      "id": "sun_50b04487ec47a8a3"
+    },
+    {
+      "distance": 9,
+      "id": "sun_506e5326e9870466"
+    },
+    {
+      "distance": 9,
+      "id": "sun_607a5bad8855fa73"
+    }
+  ],
+  "status": "screen_pass",
+  "listened": false
+}

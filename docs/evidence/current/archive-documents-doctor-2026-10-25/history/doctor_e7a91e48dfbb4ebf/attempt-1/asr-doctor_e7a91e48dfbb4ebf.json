@@ -1,0 +1,20 @@
+{
+  "id": "doctor_e7a91e48dfbb4ebf",
+  "expected": "来处不同，伤处一样。不能因此说是同一家系。",
+  "recognized": "来处不同商处一样不能因此说是同一家祭",
+  "sha256": "714e93ad93ebc1178713be1036b8472c31d9bf1299faa88330f093cfc97173bf",
+  "model": "sherpa-onnx-sense-voice-int8",
+  "device": "cpu",
+  "text_prompt": null,
+  "human_listening": false,
+  "pinyin_edit_distance": 1,
+  "status": "review",
+  "policy": 1,
+  "pronunciation_policy": "Toneless pinyin screen; contextual 系 in 绳还系着 = ji4. ASR does not establish tone accuracy.",
+  "independent_recheck": {
+    "model": "Systran/faster-whisper-medium",
+    "recognized": "来处不同,商处一样, 不能因此说是同一家计。",
+    "pinyin_edit_distance": 1,
+    "text_prompt": null
+  }
+}

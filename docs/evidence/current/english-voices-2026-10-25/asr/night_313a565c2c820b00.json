@@ -1,0 +1,14 @@
+{
+  "id": "night_313a565c2c820b00",
+  "expected": "A little hot. That one left the light too close.",
+  "recognized": "A little hot, that one left the light too close.",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "31d821297079b88401e7df53150df706c78a49d2468a9cb7ed6c703dee778329",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

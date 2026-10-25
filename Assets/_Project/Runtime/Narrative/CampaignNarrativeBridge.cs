@@ -6,6 +6,7 @@ using UnityEngine.InputSystem;
 using Whisper.Blessings;
 using Whisper.Levels;
 using Whisper.Presentation;
+using Whisper.Core;
 
 namespace Whisper.Narrative
 {
@@ -13,11 +14,13 @@ namespace Whisper.Narrative
     public static class NarrativeRuntimeOptions
     {
         public static bool Enabled = true;
+        public static bool ShowStartMenu = true;
         public static string ProfilePathOverride;
+        public static string SaveRootOverride;
     }
 
     [DefaultExecutionOrder(-190)]
-    public sealed class CampaignNarrativeBridge : MonoBehaviour
+    public sealed partial class CampaignNarrativeBridge : MonoBehaviour
     {
         private sealed class PendingLine
         {
@@ -31,6 +34,16 @@ namespace Whisper.Narrative
         private readonly HashSet<string> _seenThisRun = new();
         private readonly HashSet<string> _pendingArchives = new();
         private readonly HashSet<BlessingGod> _pendingGods = new();
+        private NarrativeProgressService _debugGodProgress;
+
+        private sealed class SessionProgressStore : INarrativeProgressStore
+        {
+            private NarrativeProgress _state;
+            public SessionProgressStore(NarrativeProgress state) => _state = state;
+            public NarrativeProgress Load() => _state;
+            public bool TrySave(NarrativeProgress progress, out string error)
+            { _state = progress; error = ""; return true; }
+        }
         private readonly List<HomeStationLabel> _labels = new();
         private DrownedPortCampaign _campaign;
         private NarrativeCatalog _catalog;
@@ -42,11 +55,13 @@ namespace Whisper.Narrative
         private GameObject _clueMarker;
         private Vector3 _cluePoint;
         private bool _quitting;
+        private string _archiveReturnPage;
         private bool _bossPhaseSeen;
         private bool _debugRun;
         private NarrativeRunEndReason? _pendingEndReason;
         private bool _pendingCombatClear, _pendingBossDefeat;
         private readonly Dictionary<string, int> _pendingResidue = new();
+        private readonly Queue<int> _pendingSanCollapseLosses = new();
         private Transform[] _playerVisuals;
         private Vector3[] _playerVisualScales;
         public const float HomePlayerVisualScale = .8f;
@@ -54,18 +69,25 @@ namespace Whisper.Narrative
         public DrownedPortCampaign Campaign => _campaign;
         public NarrativeCatalog Catalog => _catalog;
         public NarrativeProgressService Progress { get; private set; }
+        public NarrativeProgressService CurrentGodProgress => _debugRun ?
+            (_debugGodProgress ??= new NarrativeProgressService(new SessionProgressStore(Progress.State))) : Progress;
         public NarrativePresenter Presenter { get; private set; }
         public HomeFacilityController Facilities { get; private set; }
+        public SaveManagementController Saves { get; private set; }
         public HomeDepartureSequence Departure { get; private set; }
         public HomeWhitebox Home { get; private set; }
         public bool InHome { get; private set; }
-        public bool MenuOpen => isActiveAndEnabled && gameObject.activeInHierarchy && ((Presenter?.MenuOpen ?? false) || (Facilities?.MenuOpen ?? false));
+        public bool MenuOpen => isActiveAndEnabled && gameObject.activeInHierarchy && ((Presenter?.MenuOpen ?? false) || (Facilities?.MenuOpen ?? false) || (Saves?.IsOpen ?? false));
         public bool Travelling => Departure != null && Departure.Busy;
-        public bool StoryOccupiesVoice => _current != null || MenuOpen || InHome || _campaign.BlessingChoiceOpen;
+        public bool StoryOccupiesVoice => _current != null || MenuOpen || InHome || _campaign.BlessingChoiceOpen ||
+            _campaign.BlessingPresentationActive;
         public string CurrentLineId => _current?.Entry.Id;
+        public float CurrentLineRemainingSeconds => _current != null ? UnityEngine.Mathf.Max(0, _remaining) : 0;
         public bool IsDebugRun => _debugRun;
+        public bool HasRoomClue => !_campaign.SanRecoveryVisit && !string.IsNullOrEmpty(_roomClue);
+        public Vector3 CluePosition => _cluePoint;
         public string ClueInteractionHint => !string.IsNullOrEmpty(_roomClue) &&
-            Vector2.Distance(_campaign.PlayerObject.transform.position, _cluePoint) <= 1.9f ? "E · 调查遗留记录" : "";
+            Vector2.Distance(_campaign.PlayerObject.transform.position, _cluePoint) <= 1.9f ? "E · 调查遗留记录" : InvestigationInteractionHint;
 
         public static CampaignNarrativeBridge Install(DrownedPortCampaign campaign)
         {
@@ -92,6 +114,8 @@ namespace Whisper.Narrative
             Facilities = HomeFacilityController.Install(this);
             Facilities.MenuChanged += HomeMenuChanged;
             Facilities.ActionRequested += OnAction;
+            Saves = SaveManagementController.Install(this);
+            Saves.MenuChanged += MenuChanged;
             Departure = gameObject.AddComponent<HomeDepartureSequence>();
             Departure.Initialize(this);
             if (InHome) Presenter.SetStationLabels(_labels, _campaign.RoomCamera);
@@ -99,15 +123,25 @@ namespace Whisper.Narrative
             if (!string.IsNullOrEmpty(Progress.LastError)) _campaign.ShowNotice("进度暂未写入，稍后可重试。", 5);
         }
 
+        private void OnEnable() => GameLocalization.Changed += RefreshCaptionLanguage;
+
+        private void RefreshCaptionLanguage()
+        {
+            if (_current == null || IsBossLine(_current)) return;
+            _remaining = Mathf.Max(4, GameLocalization.Translate(_current.Entry.Text).Length *
+                (GameLocalization.IsEnglish ? .055f : .12f));
+        }
+
         public bool BeginRun(bool debugRun = false)
         {
             if (!SettleRun(_pendingEndReason ?? NarrativeRunEndReason.Interrupted)) return false;
             if (!debugRun && !Progress.BeginRun()) { ShowSaveError(); return false; }
             _debugRun = debugRun;
+            _debugGodProgress = debugRun ? new NarrativeProgressService(new SessionProgressStore(Progress.State)) : null;
             Facilities?.Close();
             InHome = false; Home = null;
             SetHomePlayerScale(false);
-            _seenThisRun.Clear(); _bossPhaseSeen = false;
+            _seenThisRun.Clear(); _bossPhaseSeen = false; _bossDialoguePhase = 0;
             ClearLines();
             Presenter?.ClosePanel();
             Presenter?.ShowHomeStatus("", false);
@@ -120,6 +154,7 @@ namespace Whisper.Narrative
         public void SuppressDebugProgress()
         {
             SettleRun(_pendingEndReason ?? NarrativeRunEndReason.Interrupted);
+            _debugGodProgress ??= new NarrativeProgressService(new SessionProgressStore(Progress.State));
             _debugRun = true;
         }
 
@@ -161,7 +196,25 @@ namespace Whisper.Narrative
                     !Progress.RecordDeepResidue(entry.Value, entry.Key)) { ShowSaveError(); return false; }
                 _pendingResidue.Remove(entry.Key);
             }
+            while (_pendingSanCollapseLosses.Count > 0)
+            {
+                if (!Progress.ApplySanCollapseLoss(_pendingSanCollapseLosses.Peek())) { ShowSaveError(); return false; }
+                _pendingSanCollapseLosses.Dequeue();
+            }
             return true;
+        }
+
+        public void ApplySanCollapseLoss()
+        {
+            if (_debugRun || string.IsNullOrEmpty(Progress.State.ActiveRunId)) return;
+            var available = (long)Progress.State.ActiveRunDeepResidue;
+            foreach (var entry in _pendingResidue)
+                if (!Progress.State.ActiveRunResidueSources.Contains(entry.Key)) available += entry.Value;
+            foreach (var loss in _pendingSanCollapseLosses) available = Math.Max(0, available - loss);
+            var snapshot = (int)Math.Min(int.MaxValue, available);
+            _pendingSanCollapseLosses.Enqueue(snapshot - SanGameplayRules.ResourcesAfterCollapse(snapshot));
+            // Snapshot loss now so a failed write cannot tax a reward earned after this collapse.
+            FlushEarnedProgress();
         }
 
         public void BindBlessings(BlessingService service)
@@ -178,6 +231,19 @@ namespace Whisper.Narrative
 
         public string GodIntroductionText(BlessingGod god) => _catalog.GodIntroduction(god)?.Text ?? "";
 
+        public GodConversation NextGodConversation(BlessingGod god)
+        {
+            return _catalog.NextGodConversation(god, CurrentGodProgress.State);
+        }
+
+        public bool CompleteGodConversation(GodConversation conversation)
+        {
+            var service = CurrentGodProgress;
+            if (service.CompleteGodConversation(conversation)) return true;
+            if (!string.IsNullOrEmpty(service.LastError)) ShowSaveError();
+            return false;
+        }
+
         public void CompleteGodIntroduction(BlessingGod god)
         {
             if (_debugRun || Progress.IsGodKnown(god)) return;
@@ -185,55 +251,65 @@ namespace Whisper.Narrative
             FlushEarnedProgress();
         }
 
-        public string DisplayGodName(BlessingGod god) => Progress.IsGodKnown(god) ? NarrativeCatalog.GodName(god) : "？？？";
+        public string DisplayGodName(BlessingGod god) => CurrentGodProgress.IsGodKnown(god) ? NarrativeCatalog.GodName(god) : "？？？";
 
         public bool HandleInput(Keyboard keyboard)
         {
             if (Presenter == null) return InHome;
             if (_campaign.PresentationInputConsumed) return true;
+            if (_campaign.RoomSupplyOpen) return false;
+            if (Saves?.IsOpen == true) return true;
             if (Facilities?.MenuOpen == true) { Facilities.HandleInput(keyboard); return true; }
             if (Travelling) return true;
             if (Presenter.MenuOpen)
             {
-                if ((keyboard?.escapeKey.wasPressedThisFrame ?? false) || (Gamepad.current?.buttonEast.wasPressedThisFrame ?? false)) OnAction("close");
+                Presenter.HandleMenuInput(keyboard);
                 return true;
             }
             if (_campaign.PresentationMenuOpen || _campaign.DebugPanelOpen) return false;
-            if (_campaign.BlessingChoiceOpen) return false;
-            if ((keyboard?.tabKey.wasPressedThisFrame ?? false) || (Gamepad.current?.selectButton.wasPressedThisFrame ?? false))
+            if (_campaign.BlessingChoiceOpen || _campaign.BlessingPresentationActive) return false;
+            if (_campaign.PlayerInput.ArchivesPressed)
             {
                 OpenArchives(); return true;
             }
+            if (BossDialogueActive) { HandleBossDialogueInput(keyboard); return true; }
             if (!InHome) return false;
-            if ((keyboard?.escapeKey.wasPressedThisFrame ?? false) || (Gamepad.current?.startButton.wasPressedThisFrame ?? false)) { OpenHomeMenu(); return true; }
-            if ((keyboard?.eKey.wasPressedThisFrame ?? false) || (Gamepad.current?.buttonWest.wasPressedThisFrame ?? false)) { Home?.TryInteract(); _campaign.ConsumePresentationInput(); }
+            if (_campaign.PlayerInput.PausePressed) { OpenHomeMenu(); return true; }
+            if (_campaign.PlayerInput.InteractPressed) { Home?.TryInteract(); _campaign.ConsumePresentationInput(); }
             return true;
         }
 
         private void Update()
         {
             if (_campaign == null || Presenter == null) return;
+            UpdateInvestigationAvailability();
+            UpdateBossExchange();
             if (InHome) RefreshHome();
             if (!InHome && _campaign.ActiveBoss != null && _campaign.ActiveBoss.Phase >= 3 && !_bossPhaseSeen)
             {
-                _bossPhaseSeen = true; Queue("boss_phase3", true);
+                _bossPhaseSeen = true;
             }
             var ended = !InHome && (_campaign.PlayerHealth.IsDead || _campaign.Victory);
             Presenter.SetReturnAvailable(ended && !Presenter.MenuOpen);
-            if (_campaign.BlessingChoiceOpen || (InHome && (MenuOpen || Travelling)))
+            var hidden = _campaign.SanRecoveryVisit || _campaign.BlessingChoiceOpen || _campaign.BlessingPresentationActive ||
+                (InHome && (MenuOpen || Travelling));
+            var frozen = _campaign.SanCollapseActive || Presenter.MenuOpen || _campaign.PresentationMenuOpen || _campaign.DebugPanelOpen;
+            _campaign.Soundscape?.SetStoryDialoguePaused(hidden || frozen || (_campaign.RoomChoiceOpen && _current?.Important != true));
+            if (hidden)
             {
                 Presenter.SetSubtitle("", "", false);
                 return;
             }
             if (_current != null && !Presenter.SubtitleVisible)
-                Presenter.SetSubtitle(_current.Entry.Speaker, _current.Entry.Text, true);
-            var frozen = Presenter.MenuOpen || _campaign.PresentationMenuOpen || _campaign.DebugPanelOpen;
-            if (_current != null && !frozen && (_current.Important || (!_campaign.BlessingChoiceOpen && !_campaign.RoomChoiceOpen)))
+                PresentStoryLine(_current);
+            if (_current != null && !IsBossLine(_current) && !frozen && (_current.Important || (!_campaign.BlessingChoiceOpen && !_campaign.RoomChoiceOpen)))
                 _remaining -= Time.unscaledDeltaTime;
+            var voiceRemaining = _campaign.Soundscape?.StoryDialogueRemainingSeconds ?? 0;
+            if (_current != null && voiceRemaining > 0)
+                _remaining = Mathf.Max(_remaining, voiceRemaining + .05f);
             if (_current != null && _remaining <= 0)
             {
-                _current = null;
-                Presenter.SetSubtitle("", "", false);
+                ClearCurrent();
             }
             if (_current == null && !frozen)
             {
@@ -243,13 +319,17 @@ namespace Whisper.Narrative
                     if (!next.Important && (_campaign.BlessingChoiceOpen || _campaign.RoomChoiceOpen)) break;
                     _queue.RemoveAt(0);
                     if (!next.Important && next.Node != _campaign.CurrentNodeId) continue;
-                    _current = next; _remaining = Mathf.Max(4, next.Entry.Text.Length * .12f);
-                    Presenter.SetSubtitle(next.Introduction.HasValue ? "？？？" : next.Entry.Speaker, next.Entry.Text, true);
+                    _current = next; _remaining = Mathf.Max(4, GameLocalization.Translate(next.Entry.Text).Length * (GameLocalization.IsEnglish ? .055f : .12f));
+                    PresentStoryLine(next);
+                    StartStoryVoice(next);
                     if (!_debugRun && next.Introduction.HasValue)
                     { _pendingGods.Add(next.Introduction.Value); FlushEarnedProgress(); }
                     break;
                 }
             }
+            if (IsBossLine(_current) && Presenter.BossDialogueVisible)
+                Presenter.BossDialogueView.SetInteractionEnabled(Time.unscaledTime >= _bossReadyAt);
+            RefreshBossDialoguePause();
         }
 
         private void LateUpdate()
@@ -268,6 +348,8 @@ namespace Whisper.Narrative
         public void RoomEntered(string kind, string node)
         {
             _roomClue = null; _clueMarker = null;
+            ResetInvestigationRoom();
+            ClearBossWords();
             // Ambient lines belong to their scene; important queued lines survive modal screens only.
             _queue.RemoveAll(line => !line.Important && line.Node != node);
             if (_current != null && !_current.Important && _current.Node != node) ClearCurrent();
@@ -275,9 +357,12 @@ namespace Whisper.Narrative
             {
                 Collect("evidence_chapel_margin");
                 SetRoomClue("evidence_chapel_margin");
-                Queue("boss_arrival", true);
+                _bossDialoguePhase = System.Math.Max(1, _bossDialoguePhase);
+                _bossExchangeStage = Progress.State.StoryStage;
+                QueueBossBeat("Arrival");
             }
             else if (kind == "rest") SetRoomClue("evidence_medical_notes");
+            RefreshInvestigationClues();
         }
 
         public void CombatCleared(string kind)
@@ -293,6 +378,7 @@ namespace Whisper.Narrative
                     SetRoomClue("evidence_missing_register");
                 }
             }
+            RefreshInvestigationClues();
         }
 
         public void RoomCleared(string kind, string node)
@@ -301,12 +387,16 @@ namespace Whisper.Narrative
             if (kind == "boss")
             {
                 if (!_debugRun) SettleRun(NarrativeRunEndReason.Victory);
-                Queue("boss_victory", true);
+                Queue(_bossExchangeStage == NarrativeStoryStage.Sealed ? "boss_victory_sealed" :
+                    _bossExchangeStage == NarrativeStoryStage.FatherDeath ? "boss_victory_father_death" :
+                    _bossExchangeStage == NarrativeStoryStage.FirstVictory ? "boss_victory_repeat" : "boss_victory", true);
             }
+            RefreshInvestigationClues();
         }
 
         public void BossDefeated()
         {
+            QueueBossBeat("Defeated");
             if (_debugRun) return;
             var first = !Progress.State.BossDefeated;
             _pendingBossDefeat = true;
@@ -330,13 +420,21 @@ namespace Whisper.Narrative
             if (_debugRun) return false;
             if (Progress.HasArchive(id)) return false;
             var added = Progress.CollectArchive(id);
-            if (added) _pendingArchives.Remove(id); else _pendingArchives.Add(id);
+            if (added) _pendingArchives.Remove(id);
+            // The final entry is a receipt for a physical action. A failed attempt must
+            // be retried at the mechanism, never silently granted by a later flush.
+            else if (id != InvestigationCatalog.FinalSeal) _pendingArchives.Add(id);
             if (!added && !string.IsNullOrEmpty(Progress.LastError)) ShowSaveError();
             return added;
         }
 
+        public void ReportAcquisitionSaveError() => ShowSaveError();
+
         public bool ExamineEvidence(string id)
         {
+            // The closing entry describes a completed physical action. Only its world
+            // interaction can commit it; ordinary evidence callbacks cannot pre-collect it.
+            if (id == InvestigationCatalog.FinalSeal || (_investigations?.Get(id)?.RequiresPreparedInvestigation ?? false)) return false;
             var entry = _catalog.GetArchive(id);
             if (entry == null) return false;
             var added = Collect(id);
@@ -352,16 +450,13 @@ namespace Whisper.Narrative
             _clueMarker = new GameObject("调查物 · " + id);
             _clueMarker.transform.SetParent(_campaign.CurrentRoomObject.transform, false);
             _clueMarker.transform.position = _cluePoint;
-            var renderer = _clueMarker.AddComponent<SpriteRenderer>();
-            renderer.sprite = Resources.Load<Sprite>("Courtyard/interact");
-            renderer.color = new Color(.9f, .83f, .62f);
-            renderer.sortingOrder = 1800;
-            _clueMarker.transform.localScale = Vector3.one * .7f;
+            InvestigationArtifactView.Install(_clueMarker, "paper", false, _campaign, id);
         }
 
         public bool TryRoomClueInteraction()
         {
-            if (string.IsNullOrEmpty(_roomClue) || Vector2.Distance(_campaign.PlayerObject.transform.position, _cluePoint) > 1.9f) return false;
+            if (string.IsNullOrEmpty(_roomClue) || Vector2.Distance(_campaign.PlayerObject.transform.position, _cluePoint) > 1.9f)
+                return TryInvestigationInteraction();
             ExamineEvidence(_roomClue);
             OpenArchive(_roomClue);
             if (Progress.HasArchive(_roomClue))
@@ -380,6 +475,7 @@ namespace Whisper.Narrative
             if (!SettleRun(_pendingEndReason ?? NarrativeRunEndReason.Interrupted) && !starting) return;
             _debugRun = false;
             InHome = true;
+            ResetInvestigationRoom();
             ClearLines();
             Presenter?.ClosePanel();
             var parent = _campaign.PrepareHomeWorld();
@@ -420,7 +516,7 @@ namespace Whisper.Narrative
         {
             if (!isActiveAndEnabled || !gameObject.activeInHierarchy) return;
             MenuChanged();
-            if (InHome && Departure != null && Departure.AwaitingDeparture && Facilities?.MenuOpen == false)
+            if (InHome && Departure != null && Departure.AwaitingDeparture && Facilities?.MenuOpen == false && Presenter?.MenuOpen != true)
                 Departure.Disembark();
             RefreshHome();
         }
@@ -431,14 +527,15 @@ namespace Whisper.Narrative
             if (id == "study" || id == "pier") Collect("home_clocktower_sketch");
             if (id == "pier")
             {
-                Departure?.Board(() => Facilities.Open("pier"));
+                Departure?.Board(() => Facilities.OpenNpc("ferryman"));
                 return;
             }
+            if (id == "clinic" || id == "doctor") { Facilities?.OpenNpc("doctor"); return; }
             Facilities?.Open(id);
         }
 
-        private void OpenHomeMenu() => OpenPanel("家", "灯还亮着。船系在原来的地方。",
-            new NarrativeAction("archive", "调查档案"), new NarrativeAction("settings", "设置"));
+        private void OpenHomeMenu() => OpenPanel(DrownedPortCampaign.HomeTitle, "灯还亮着。船系在原来的地方。",
+            new NarrativeAction("archive", "调查档案"), new NarrativeAction("settings", "设置"), new NarrativeAction("saves", "存档管理"));
 
         private void OpenLamp()
         {
@@ -451,26 +548,43 @@ namespace Whisper.Narrative
         private void OpenDeparture()
         {
             if (Collect("home_clocktower_sketch")) Queue("home_arrival", true);
-            OpenPanel("鸦的渡口", "是他的笔迹。最后一页，停在钟楼下。\n\n" +
+            OpenPanel("鸦的渡口", (_catalog.GetLine("home_arrival")?.Text ?? "") + "\n\n" +
                 $"奈特·沃德 · 传奇调查员\n下次出发：生命 {_campaign.PlayerHealth.Max} · 理智 {Progress.NextRunSanMaximum}\n路线：潮蚀庭院 → 潮蚀教区",
                 new NarrativeAction("depart", "出发"), new NarrativeAction("read:home_clocktower_sketch", "查看钟楼草图"));
         }
 
-        public void OpenArchives()
+        public void OpenArchives(string filter = null, string selectedId = null)
         {
+            if (Presenter.Archives?.IsOpen != true)
+            {
+                _archiveReturnPage = Facilities?.MenuOpen == true ? Facilities.CurrentPage : null;
+                _archiveMessage = null;
+            }
             var views = _catalog.Archives.Where(entry => Progress.HasArchive(entry.Id))
-                .Select(entry => new NarrativeArchiveView(entry.Id, entry.Title,
-                    Progress.State.ReadArchives.Contains(entry.Id) ? entry.Category : entry.Category + " · 未读")).ToList();
-            Presenter.ShowArchives(views);
+                .Select(entry => new NarrativeArchiveView(entry.Id, entry.Title, entry.Category, entry.Text,
+                    Progress.IsRead(entry.Id))).ToList();
+            AddHomeArchiveEntries(views);
+            Presenter.ShowArchives(views, filter, selectedId);
+            Facilities?.Close();
+            if (selectedId != null) OpenArchive(selectedId);
+            else RefreshArchiveActions();
             MenuChanged();
         }
 
         private void OpenArchive(string id)
         {
+            if (id == RouteArchiveId || id == ReviewArchiveId)
+            {
+                if (!InHome || (id == ReviewArchiveId && !Progress.State.BossDefeated)) return;
+                if (Presenter.Archives?.IsOpen != true) { OpenArchives(id == RouteArchiveId ? "route" : "evidence", id); return; }
+                Presenter.SelectArchive(id, true); RefreshArchiveActions(); return;
+            }
             var entry = _catalog.GetArchive(id);
             if (entry == null || !Progress.HasArchive(id)) return;
-            if (!_debugRun && !Progress.MarkRead(id) && !string.IsNullOrEmpty(Progress.LastError)) ShowSaveError();
-            OpenPanel(entry.Title, entry.Text, new NarrativeAction("archive", "返回档案"));
+            if (Presenter.Archives?.IsOpen != true) { OpenArchives(null, id); return; }
+            if (!_debugRun && !Progress.IsRead(id) && !Progress.MarkRead(id) && !string.IsNullOrEmpty(Progress.LastError)) ShowSaveError();
+            Presenter.SelectArchive(id, Progress.IsRead(id));
+            RefreshArchiveActions();
         }
 
         private void OpenPanel(string title, string body, params NarrativeAction[] actions)
@@ -490,10 +604,31 @@ namespace Whisper.Narrative
             if (_lastInputFrame == Time.frameCount) return;
             _lastInputFrame = Time.frameCount;
             if (action.StartsWith("read:", StringComparison.Ordinal)) { OpenArchive(action.Substring(5)); return; }
+            if (action.StartsWith("archive_filter:", StringComparison.Ordinal))
+            {
+                var filter = action.Substring(15);
+                if (Presenter.Archives?.IsOpen == true) Presenter.FilterArchives(filter);
+                else OpenArchives(filter);
+                if (filter == "route" && InHome) OpenArchive(RouteArchiveId);
+                else RefreshArchiveActions();
+                return;
+            }
             switch (action)
             {
-                case "close": Presenter.ClosePanel(); MenuChanged(); break;
+                case "archive_route": OpenArchives("route", RouteArchiveId); break;
+                case "research_route": ResearchRoute(); break;
+                case "review_investigation": ReviewInvestigationInArchives(); break;
+                case "boss_next":
+                    AdvanceBossDialogue();
+                    break;
+                case "close":
+                    var returnPage = Presenter.Archives?.IsOpen == true ? _archiveReturnPage : null;
+                    _archiveReturnPage = null;
+                    Presenter.ClosePanel();
+                    if (returnPage != null && InHome) Facilities.Open(returnPage);
+                    MenuChanged(); break;
                 case "archive": OpenArchives(); break;
+                case "saves": Saves.Open(); break;
                 case "depart":
                     if (!InHome) break;
                     Presenter.ClosePanel();
@@ -502,7 +637,7 @@ namespace Whisper.Narrative
                         Departure.Depart();
                         Facilities?.Close();
                     }
-                    else Departure?.Board(() => Facilities.Open("pier"));
+                    else Departure?.Board(() => Facilities.OpenNpc("ferryman"));
                     MenuChanged(); break;
                 case "buy_san":
                     if (!InHome) break;
@@ -520,10 +655,21 @@ namespace Whisper.Narrative
             var entry = _catalog.GetLine(id);
             if (entry == null || !_seenThisRun.Add("line:" + id)) return;
             var pending = new PendingLine { Entry = entry, Node = _campaign.CurrentNodeId, Important = important };
-            if (important) _queue.Insert(0, pending); else _queue.Add(pending);
+            if (important)
+            {
+                var index = _queue.FindIndex(line => line.Entry.Category != BossDialogueCategory);
+                _queue.Insert(index < 0 ? _queue.Count : index, pending);
+            }
+            else _queue.Add(pending);
         }
 
-        private void ClearCurrent() { _current = null; Presenter?.SetSubtitle("", "", false); }
+        private void ClearCurrent()
+        {
+            _current = null;
+            _campaign?.Soundscape?.EndStoryDialogue();
+            Presenter?.SetSubtitle("", "", false);
+            RefreshBossDialoguePause();
+        }
         private void ClearLines() { _queue.Clear(); ClearCurrent(); }
         private void ShowSaveError() => _campaign.ShowNotice("进度暂未写入，请保留游戏并稍后重试。", 5);
 
@@ -535,11 +681,20 @@ namespace Whisper.Narrative
 
         private void OnDestroy()
         {
+            _campaign?.Soundscape?.EndStoryDialogue();
             SetHomePlayerScale(false);
             if (_blessings != null) _blessings.OfferChanged -= OfferChanged;
             if (Presenter != null) Presenter.ActionRequested -= OnAction;
             if (Facilities != null) { Facilities.MenuChanged -= HomeMenuChanged; Facilities.ActionRequested -= OnAction; }
             if (!_quitting && Progress != null) SettleRun(_pendingEndReason ?? NarrativeRunEndReason.Interrupted);
+        }
+
+        private void OnDisable()
+        {
+            GameLocalization.Changed -= RefreshCaptionLanguage;
+            ClearBossWords();
+            _campaign?.Soundscape?.EndStoryDialogue();
+            _campaign?.RefreshNarrativeControls();
         }
     }
 }

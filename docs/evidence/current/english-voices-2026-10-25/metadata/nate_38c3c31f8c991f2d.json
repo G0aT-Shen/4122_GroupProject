@@ -1,0 +1,58 @@
+{
+  "id": "nate_38c3c31f8c991f2d",
+  "speaker": "奈特·沃德",
+  "text": "There's no exit behind the lamp. Just a narrow listening window connected to a copper pipe.",
+  "mode": "speech",
+  "resource": "Audio/Dialogue/en/nate_38c3c31f8c991f2d",
+  "source_text": "灯后并没有出口，只有一道连着铜管的窄听窗。",
+  "synthesis_text": "There's no exit behind the lamp. Just a narrow listening window connected to a copper pipe.",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "language": "English",
+  "reference_audio": "docs/evidence/current/protagonist-voice-trial-2026-10-24/qwen-v1/nate-a-raw.wav",
+  "reference_sha256": "87d6ad4026ffefbcb26ce8e40d487ee4ab1ef6e73722b0ed04eac9f13bf7eb94",
+  "seed": 57678784,
+  "attempt": 0,
+  "batch_ids": [
+    "nate_38c3c31f8c991f2d",
+    "nate_54ba7a4af36c6317"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 184,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 5.34,
+  "raw_duration_seconds": 5.84,
+  "peak_dbfs": -4.464,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.98304,
+  "gain_db": -0.05,
+  "batch_generation_seconds": 11.954,
+  "peak_cuda_mib": 4760.1,
+  "output_sha256": "abb966c4d9f2f7cac6cf8d74016559d451dd09c7633c6438f7083d30e4106f87",
+  "raw_sha256": "c8cbbccd03897f5ea06e138340f82cc98808cfcf1068324ec0492e65e829655b",
+  "subjective_review": "Original voice approved; cross-language timbre and individual English performance require subjective review."
+}

@@ -1,0 +1,60 @@
+{
+  "id": "doctor_baa128fa813fc675",
+  "speaker": "骸",
+  "text": "They were breathing slowly when they arrived, but their palms were warm. I had to preserve what I saw.",
+  "mode": "speech",
+  "resource": "Audio/Dialogue/en/doctor_baa128fa813fc675",
+  "source_text": "送来的人呼吸很慢，掌心还暖着。我得把看见的留住。",
+  "synthesis_text": "They were breathing slowly when they arrived, but their palms were warm. I had to preserve what I saw.",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "language": "English",
+  "reference_audio": "docs/evidence/current/boss-npc-voice-trial-2026-10-25/qwen-v1/doctor-b-raw.wav",
+  "reference_sha256": "81d8eb76b76cace989adc342cd49d94a19635a99679fabe20338a57f6f905fe0",
+  "seed": 47082233,
+  "attempt": 0,
+  "batch_ids": [
+    "doctor_baa128fa813fc675",
+    "doctor_bb216b895e82251e"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 208,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 6.54,
+  "raw_duration_seconds": 6.4,
+  "peak_dbfs": -7.015,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.9834,
+  "gain_db": -0.214,
+  "contrast_speaker": null,
+  "contrast_reference_cosine": null,
+  "batch_generation_seconds": 13.922,
+  "peak_cuda_mib": 4818.5,
+  "output_sha256": "adbf0c9437556ff99e3562725ef50fd091f0966e7b6b914bea50d9f02dc4baa1",
+  "raw_sha256": "a8b45697ec9b3a1cd46d9e97fefd25fd4cd924cc4d2a46625fcf2ebdb4d758bd",
+  "subjective_review": "Original voice approved; cross-language timbre and individual English performance require subjective review."
+}

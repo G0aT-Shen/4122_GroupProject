@@ -1,0 +1,14 @@
+{
+  "id": "nate_8dd5a60d62bd0c33",
+  "expected": "父亲的名字不该再进席簿。我的也不该。",
+  "recognized": "父亲的名字不该再进习部,我的也不该。",
+  "character_error_rate": 0.125,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "01bb26a0104ad35a3bdac0cb56f8c57e309da4e403be5b8e05ada53e258e0325",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

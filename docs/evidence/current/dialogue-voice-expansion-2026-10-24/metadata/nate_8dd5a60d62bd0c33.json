@@ -1,0 +1,57 @@
+{
+  "id": "nate_8dd5a60d62bd0c33",
+  "speaker": "奈特·沃德",
+  "text": "父亲的名字不该再进席簿。我的也不该。",
+  "resource": "Audio/Dialogue/nate_8dd5a60d62bd0c33",
+  "mode": "speech",
+  "locations": [
+    "blessingAcquisitionConversations/maw_after_both/fatherDeathLines/1"
+  ],
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "reference_audio": "docs/evidence/current/protagonist-voice-trial-2026-10-24/qwen-v1/nate-a-raw.wav",
+  "reference_sha256": "87d6ad4026ffefbcb26ce8e40d487ee4ab1ef6e73722b0ed04eac9f13bf7eb94",
+  "seed": 42094898,
+  "attempt": 0,
+  "batch_ids": [
+    "nate_705af6b7a04d9eb2",
+    "nate_8dd5a60d62bd0c33"
+  ],
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 188,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 3.48,
+  "raw_duration_seconds": 3.84,
+  "peak_dbfs": -4.252,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.99079,
+  "gain_db": -0.277,
+  "batch_generation_seconds": 6.485,
+  "peak_cuda_mib": 4649.4,
+  "output_sha256": "01bb26a0104ad35a3bdac0cb56f8c57e309da4e403be5b8e05ada53e258e0325",
+  "raw_sha256": "010759d48924aa275238169c16b22589ede42a9cfd4f57213e63546aca673e87",
+  "subjective_review": "Reference voice approved; individual line subjective review pending."
+}

@@ -1,0 +1,59 @@
+{
+  "id": "nate_292501cb51eea087",
+  "speaker": "奈特·沃德",
+  "text": "下一步，我要去查听室外面的那道窄窗。",
+  "resource": "Audio/Dialogue/nate_292501cb51eea087",
+  "mode": "speech",
+  "locations": [
+    "lines/boss_multirun_knowndeathdefeated_04"
+  ],
+  "synthesis_text": "下一步，我要去查听室外面的那道窄窗。",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "reference_audio": "docs/evidence/current/protagonist-voice-trial-2026-10-24/qwen-v1/nate-a-raw.wav",
+  "reference_sha256": "87d6ad4026ffefbcb26ce8e40d487ee4ab1ef6e73722b0ed04eac9f13bf7eb94",
+  "seed": 41527223,
+  "attempt": 0,
+  "batch_ids": [
+    "nate_292501cb51eea087",
+    "nate_c7952b2cf49ca9d5"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 243,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 3.56,
+  "raw_duration_seconds": 3.68,
+  "peak_dbfs": -3.352,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.98999,
+  "gain_db": -1.836,
+  "batch_generation_seconds": 9.578,
+  "peak_cuda_mib": 4704.0,
+  "output_sha256": "9ea848213d06337a2a6a75ea514e841de1e2b75a204638a862321d4ef757b6d9",
+  "raw_sha256": "3a3cd6b0a4b66d5aea31e5114155c4d03a06803365c5c3be8c0db3a89974dffc",
+  "subjective_review": "Reference voice approved; individual line subjective review pending."
+}

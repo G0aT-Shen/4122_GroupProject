@@ -1,0 +1,14 @@
+{
+  "id": "nate_71338b1e76bd05c5",
+  "expected": "退开也一样烫。",
+  "recognized": "退開也一樣燙",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "2ab5ea4ae932fb81305d57bbc4985e2f4f2ff65b83d903d6d339a72a7ea96f29",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

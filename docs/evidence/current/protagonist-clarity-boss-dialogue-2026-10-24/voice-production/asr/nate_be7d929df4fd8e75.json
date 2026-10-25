@@ -1,0 +1,14 @@
+{
+  "id": "nate_be7d929df4fd8e75",
+  "expected": "手腕里面一直有摩擦声，我却摸不到卡住的地方。",
+  "recognized": "手腕里面一直有摩擦声,我却摸不到卡住的地方。",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "49a07ae2818f9fc915a39d3fcaa04db8bf44d58ad130630dff96e7591b544857",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

@@ -12,7 +12,7 @@ namespace Whisper.Presentation
         [Serializable] private sealed class Layout { public Cutout[] occluders; public Vector2[] lamps, water; }
         private sealed class Occlusion { public SpriteRenderer renderer; public ForegroundOccluder2D fade; public float footY; public bool fixedOrder; }
         private sealed class Animation { public SpriteRenderer renderer; public Sprite[] frames; public float interval, phase; }
-        private sealed class Place { public string id, hint; public Vector2 point; public float radius; public SpriteRenderer marker; public bool used; }
+        private sealed class Place { public string id, hint; public Vector2 point; public float radius; public bool used; }
         private readonly List<Occlusion> _occluders = new();
         private readonly List<Animation> _animations = new();
         private readonly List<Place> _places = new();
@@ -25,6 +25,23 @@ namespace Whisper.Presentation
         private float _artScale;
         private PhysicsMaterial2D _stone;
         public string InteractionHint => _nearest?.hint;
+        public readonly struct InteractionPoint
+        {
+            public readonly string Id, Label;
+            public readonly Vector2 Position;
+            public readonly float Radius;
+            public readonly bool Used;
+            public InteractionPoint(string id, string label, Vector2 point, float radius, bool used)
+            { Id = id; Label = label; Position = point; Radius = radius; Used = used; }
+        }
+        public IEnumerable<InteractionPoint> InteractionPoints
+        {
+            get
+            {
+                foreach (var place in _places)
+                    yield return new InteractionPoint(place.id, place.hint, transform.TransformPoint(place.point), place.radius, place.used);
+            }
+        }
 
         public void Initialize(DrownedPortCampaign campaign, GameObject player, float artScale)
         {
@@ -101,8 +118,7 @@ namespace Whisper.Presentation
         private void AddPlace(string id, Vector2 pixel, float radius, string hint)
         {
             var point = ToWorld(pixel);
-            _places.Add(new Place { id = id, point = point, radius = radius, hint = hint,
-                marker = Create("interact", point + Vector2.up * .6f, Vector3.one * .62f, new Color(1, 1, 1, .65f), 1800) });
+            _places.Add(new Place { id = id, point = point, radius = radius, hint = hint });
         }
         private void ResolveNearest()
         {
@@ -127,12 +143,6 @@ namespace Whisper.Presentation
             }
             foreach (var animation in _animations)
                 animation.renderer.sprite = animation.frames[(int)((Time.time + animation.phase) / animation.interval) % animation.frames.Length];
-            foreach (var place in _places)
-            {
-                var selected = place == _nearest && _controller.ControlsEnabled;
-                place.marker.color = place.used ? new Color(.4f, .65f, .54f, .5f) : new Color(1, 1, 1, selected ? 1 : .5f);
-                place.marker.transform.localScale = Vector3.one * (selected ? .78f : .62f);
-            }
             _exit.color = _campaign.RoomCleared ? new Color(.58f, .85f, .72f, 1) : new Color(.75f, .52f, .34f, .55f);
             foreach (var place in _places)
                 if (place.id == "exit") place.hint = _campaign.RoomCleared ? "E · 选择下一间房" : "后门封闭 · 先调查中央祭印";

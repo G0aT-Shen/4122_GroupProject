@@ -1,0 +1,58 @@
+{
+  "id": "nate_457659336604dfe3",
+  "speaker": "奈特·沃德",
+  "text": "My father is dead. You still count him among those who can hear you.",
+  "mode": "speech",
+  "resource": "Audio/Dialogue/en/nate_457659336604dfe3",
+  "source_text": "父亲已经死了。你却还把他算成会听你说话的人。",
+  "synthesis_text": "My father is dead. You still count him among those who can hear you.",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "language": "English",
+  "reference_audio": "docs/evidence/current/protagonist-voice-trial-2026-10-24/qwen-v1/nate-a-raw.wav",
+  "reference_sha256": "87d6ad4026ffefbcb26ce8e40d487ee4ab1ef6e73722b0ed04eac9f13bf7eb94",
+  "seed": 44039535,
+  "attempt": 0,
+  "batch_ids": [
+    "nate_457659336604dfe3",
+    "nate_1a61054409e6144d"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 169,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 4.5,
+  "raw_duration_seconds": 4.56,
+  "peak_dbfs": -4.462,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.98938,
+  "gain_db": -1.403,
+  "batch_generation_seconds": 9.656,
+  "peak_cuda_mib": 4715.6,
+  "output_sha256": "7c6639913ac3756d11065c93f77755d6c4cdb7e832ea0b3ca49469b4cd14ad6f",
+  "raw_sha256": "2ded1e540f42cf6116a238ded09aba53072deca826a832a44831734f193a6fa3",
+  "subjective_review": "Original voice approved; cross-language timbre and individual English performance require subjective review."
+}

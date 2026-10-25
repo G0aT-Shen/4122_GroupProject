@@ -1,0 +1,14 @@
+{
+  "id": "nate_4f4743f3048a75c1",
+  "expected": "I'm alive. For now, this breath is still mine. Stop coveting it.",
+  "recognized": "I'm alive, for now. This breath is still mine, stop coveting it.",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "3b4c4a8d7200febeedb2e467e0de6fd7c242e2e471194638ec63425fd00c23f4",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

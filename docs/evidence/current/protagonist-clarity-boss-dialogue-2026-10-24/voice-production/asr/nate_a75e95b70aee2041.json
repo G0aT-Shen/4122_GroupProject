@@ -1,0 +1,14 @@
+{
+  "id": "nate_a75e95b70aee2041",
+  "expected": "刚才火里传出了人声，听起来像是在叫我。",
+  "recognized": "剛才火裡傳出了人聲,聽起來像是在叫我。",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "2e4c839cf2bc9c63aabd56b9ac6bd96e331af9778a323ca5f813092cb8c98b94",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

@@ -1,0 +1,14 @@
+{
+  "id": "nate_1593440c86512d59",
+  "expected": "纸背还有一个港外木匠的病案，指间也是同样的变化。",
+  "recognized": "纸被还有一个港外木匠的病案指尖也是同样的变化",
+  "sha256": "a75d19183ebe11ea0d74a647526d3d1553b2b5126b516b3483d167e15e44ffe9",
+  "model": "sherpa-onnx-sense-voice-int8",
+  "device": "cpu",
+  "text_prompt": null,
+  "human_listening": false,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "policy": 1,
+  "pronunciation_policy": "Toneless pinyin screen; contextual 系 in 绳还系着 = ji4. ASR does not establish tone accuracy."
+}

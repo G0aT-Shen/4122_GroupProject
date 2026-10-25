@@ -1,0 +1,14 @@
+{
+  "id": "sun_e5be3d6d7e78f629",
+  "expected": "Both marks remain. Yet you stare only at the paper.",
+  "recognized": "Both marks remain, yet you stare only at the paper.",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "8f8d6148c604d868b27cebabb1aaef3c1ab033310809096b6bf5928b323593f8",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

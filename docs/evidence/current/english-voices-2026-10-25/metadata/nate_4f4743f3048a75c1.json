@@ -1,0 +1,60 @@
+{
+  "id": "nate_4f4743f3048a75c1",
+  "speaker": "奈特·沃德",
+  "text": "I'm alive. For now, this breath is still mine. Stop coveting it.",
+  "mode": "speech",
+  "resource": "Audio/Dialogue/en/nate_4f4743f3048a75c1",
+  "source_text": "我还活着，这口气暂时还归我。你别惦记了。",
+  "synthesis_text": "I'm alive. For now, this breath is still mine. Stop coveting it.",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "language": "English",
+  "reference_audio": "docs/evidence/current/protagonist-voice-trial-2026-10-24/qwen-v1/nate-a-raw.wav",
+  "reference_sha256": "87d6ad4026ffefbcb26ce8e40d487ee4ab1ef6e73722b0ed04eac9f13bf7eb94",
+  "seed": 45336726,
+  "attempt": 0,
+  "batch_ids": [
+    "nate_4f4743f3048a75c1",
+    "nate_272e4d03430deb36"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 153,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 4.58,
+  "raw_duration_seconds": 4.72,
+  "peak_dbfs": -5.434,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.94715,
+  "gain_db": 1.256,
+  "contrast_speaker": null,
+  "contrast_reference_cosine": null,
+  "batch_generation_seconds": 11.0,
+  "peak_cuda_mib": 4666.6,
+  "output_sha256": "3b4c4a8d7200febeedb2e467e0de6fd7c242e2e471194638ec63425fd00c23f4",
+  "raw_sha256": "24978362d8fb47b66b664123692e3bbeaf1c950cd1a58e9ab7a5d070bdb1943f",
+  "subjective_review": "Original voice approved; cross-language timbre and individual English performance require subjective review."
+}

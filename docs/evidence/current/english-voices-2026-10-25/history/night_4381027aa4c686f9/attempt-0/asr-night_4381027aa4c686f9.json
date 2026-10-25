@@ -1,0 +1,30 @@
+{
+  "id": "night_4381027aa4c686f9",
+  "expected": "Devouring Maw has already charged the debt to you.",
+  "recognized": "Devouring Maul has already charged the debt to you.",
+  "word_edit_distance": 1,
+  "word_error_rate": 0.1111,
+  "status": "review",
+  "sha256": "d67f5e0f8bd436250eeabfddbed03fdd4a25f839613ce45f58fd1ed13149527b",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false,
+  "independent_recheck": {
+    "model": "Systran/faster-whisper-medium",
+    "recognized": "Devouring Ma has already charged the debt to you.",
+    "word_edit_distance": 1,
+    "word_error_rate": 0.1111,
+    "text_prompt": null
+  },
+  "additional_rechecks": [
+    {
+      "model": "sherpa-onnx-sense-voice-int8",
+      "recognized": "douring ma has already charged the debt to you",
+      "word_edit_distance": 2,
+      "word_error_rate": 0.2222,
+      "text_prompt": null
+    }
+  ]
+}

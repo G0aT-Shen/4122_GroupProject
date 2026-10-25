@@ -1,0 +1,60 @@
+{
+  "id": "sun_b0a39008f6208f19",
+  "speaker": "燧日",
+  "text": "Did you hear what it called?",
+  "resource": "Audio/Dialogue/en/sun_b0a39008f6208f19",
+  "mode": "speech",
+  "source_text": "听清叫的什么了？",
+  "synthesis_text": "Did you hear what it called?",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "language": "English",
+  "reference_audio": "Assets/_Project/Resources/Audio/Harbor/whisper_sun.wav",
+  "reference_sha256": "f31285d06e9dc7ea2fae82e8f3e172583b3b02d6d5067ce9e5b2960dbc2f9f9a",
+  "seed": 43511721,
+  "attempt": 0,
+  "batch_ids": [
+    "sun_b0a39008f6208f19",
+    "sun_50b04487ec47a8a3"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 140,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 1.68,
+  "raw_duration_seconds": 1.36,
+  "peak_dbfs": -7.452,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.94474,
+  "gain_db": -2.022,
+  "contrast_speaker": null,
+  "contrast_reference_cosine": null,
+  "batch_generation_seconds": 6.187,
+  "peak_cuda_mib": 4864.3,
+  "output_sha256": "6714c97b9179029957157bc812ddaad4169a71cf8b90a9e0d1381e46363038ea",
+  "raw_sha256": "23ef95cd6e43f13ab84a4216c8c0e653b0eab8147bfb0779fc4854d9b915db93",
+  "subjective_review": "Original voice approved; cross-language timbre and individual English performance require subjective review."
+}

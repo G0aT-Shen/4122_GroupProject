@@ -1,0 +1,59 @@
+{
+  "id": "nate_b8d2eb9679a83323",
+  "speaker": "奈特·沃德",
+  "text": "写手记的人留下了这些话，却又把名字刮掉。他在防着谁？",
+  "resource": "Audio/Dialogue/nate_b8d2eb9679a83323",
+  "mode": "speech",
+  "locations": [
+    "godConversations/sun_16/lines/1"
+  ],
+  "synthesis_text": "写手记的人留下了这些话，却又把名字刮掉。他在防着谁？",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "reference_audio": "docs/evidence/current/protagonist-voice-trial-2026-10-24/qwen-v1/nate-a-raw.wav",
+  "reference_sha256": "87d6ad4026ffefbcb26ce8e40d487ee4ab1ef6e73722b0ed04eac9f13bf7eb94",
+  "seed": 55833838,
+  "attempt": 0,
+  "batch_ids": [
+    "nate_ba0fc1867e8551fa",
+    "nate_b8d2eb9679a83323"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 258,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 5.26,
+  "raw_duration_seconds": 5.52,
+  "peak_dbfs": -4.455,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.99223,
+  "gain_db": -0.153,
+  "batch_generation_seconds": 12.766,
+  "peak_cuda_mib": 4704.0,
+  "output_sha256": "b0e576890a5a46cb6ef1566c78fe18a70cde330732926e7b10875df1ff974886",
+  "raw_sha256": "283cc6d2f4cc52529d7b3a2e00d5a8ca2eb86112578a5a7db40d4e878bffa647",
+  "subjective_review": "Reference voice approved; individual line subjective review pending."
+}

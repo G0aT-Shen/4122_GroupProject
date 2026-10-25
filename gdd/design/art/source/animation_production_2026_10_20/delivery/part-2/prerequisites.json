@@ -1,0 +1,175 @@
+[
+  {
+    "id": "H01-e",
+    "category": "主角八向",
+    "title": "右向定帧",
+    "priority": "P0",
+    "current": "现有正面/背面/右侧可作身份参考，缺独立八向映射；不能沿用水平镜像冒充机械左臂正确的左向动作",
+    "references": [
+      "hero-s-upload.png",
+      "weapon-folded.png"
+    ],
+    "output": "keyframe_e.png；256×160",
+    "prompt": "prompts/H01-e.txt",
+    "acceptance": "八向一圈轮廓连贯；45°斜向不是正/背/侧图替代；脚底、身高、握持和机械左臂一致。",
+    "dependency": "",
+    "mode": "image"
+  },
+  {
+    "id": "H01-ne",
+    "category": "主角八向",
+    "title": "右上向定帧",
+    "priority": "P0",
+    "current": "现有正面/背面/右侧可作身份参考，缺独立八向映射；不能沿用水平镜像冒充机械左臂正确的左向动作",
+    "references": [
+      "hero-b-upload.png",
+      "weapon-folded.png"
+    ],
+    "output": "keyframe_ne.png；256×160",
+    "prompt": "prompts/H01-ne.txt",
+    "acceptance": "八向一圈轮廓连贯；45°斜向不是正/背/侧图替代；脚底、身高、握持和机械左臂一致。",
+    "dependency": "",
+    "mode": "image"
+  },
+  {
+    "id": "H01-n",
+    "category": "主角八向",
+    "title": "上向定帧",
+    "priority": "P0",
+    "current": "现有正面/背面/右侧可作身份参考，缺独立八向映射；不能沿用水平镜像冒充机械左臂正确的左向动作",
+    "references": [
+      "hero-b-upload.png",
+      "weapon-folded.png"
+    ],
+    "output": "keyframe_n.png；256×160",
+    "prompt": "prompts/H01-n.txt",
+    "acceptance": "八向一圈轮廓连贯；45°斜向不是正/背/侧图替代；脚底、身高、握持和机械左臂一致。",
+    "dependency": "",
+    "mode": "image"
+  },
+  {
+    "id": "H01-nw",
+    "category": "主角八向",
+    "title": "左上向定帧",
+    "priority": "P0",
+    "current": "现有正面/背面/右侧可作身份参考，缺独立八向映射；不能沿用水平镜像冒充机械左臂正确的左向动作",
+    "references": [
+      "hero-b-upload.png",
+      "weapon-folded.png"
+    ],
+    "output": "keyframe_nw.png；256×160",
+    "prompt": "prompts/H01-nw.txt",
+    "acceptance": "八向一圈轮廓连贯；45°斜向不是正/背/侧图替代；脚底、身高、握持和机械左臂一致。",
+    "dependency": "",
+    "mode": "image"
+  },
+  {
+    "id": "H01-w",
+    "category": "主角八向",
+    "title": "左向定帧",
+    "priority": "P0",
+    "current": "现有正面/背面/右侧可作身份参考，缺独立八向映射；不能沿用水平镜像冒充机械左臂正确的左向动作",
+    "references": [
+      "hero-s-upload.png",
+      "weapon-folded.png"
+    ],
+    "output": "keyframe_w.png；256×160",
+    "prompt": "prompts/H01-w.txt",
+    "acceptance": "八向一圈轮廓连贯；45°斜向不是正/背/侧图替代；脚底、身高、握持和机械左臂一致。",
+    "dependency": "",
+    "mode": "image"
+  },
+  {
+    "id": "H01-sw",
+    "category": "主角八向",
+    "title": "左下向定帧",
+    "priority": "P0",
+    "current": "现有正面/背面/右侧可作身份参考，缺独立八向映射；不能沿用水平镜像冒充机械左臂正确的左向动作",
+    "references": [
+      "hero-f-upload.png",
+      "weapon-folded.png"
+    ],
+    "output": "keyframe_sw.png；256×160",
+    "prompt": "prompts/H01-sw.txt",
+    "acceptance": "八向一圈轮廓连贯；45°斜向不是正/背/侧图替代；脚底、身高、握持和机械左臂一致。",
+    "dependency": "",
+    "mode": "image"
+  },
+  {
+    "id": "H01-s",
+    "category": "主角八向",
+    "title": "下向定帧",
+    "priority": "P0",
+    "current": "现有正面/背面/右侧可作身份参考，缺独立八向映射；不能沿用水平镜像冒充机械左臂正确的左向动作",
+    "references": [
+      "hero-f-upload.png",
+      "weapon-folded.png"
+    ],
+    "output": "keyframe_s.png；256×160",
+    "prompt": "prompts/H01-s.txt",
+    "acceptance": "八向一圈轮廓连贯；45°斜向不是正/背/侧图替代；脚底、身高、握持和机械左臂一致。",
+    "dependency": "",
+    "mode": "image"
+  },
+  {
+    "id": "H01-se",
+    "category": "主角八向",
+    "title": "右下向定帧",
+    "priority": "P0",
+    "current": "现有正面/背面/右侧可作身份参考，缺独立八向映射；不能沿用水平镜像冒充机械左臂正确的左向动作",
+    "references": [
+      "hero-f-upload.png",
+      "weapon-folded.png"
+    ],
+    "output": "keyframe_se.png；256×160",
+    "prompt": "prompts/H01-se.txt",
+    "acceptance": "八向一圈轮廓连贯；45°斜向不是正/背/侧图替代；脚底、身高、握持和机械左臂一致。",
+    "dependency": "",
+    "mode": "image"
+  },
+  {
+    "id": "I-sun",
+    "category": "神明徽记与UI",
+    "title": "燧日徽记设计",
+    "priority": "P0",
+    "current": "立绘已有；目前卡面神徽主要用文字符号，本包仅提供设计提示词与立绘参考，不生成徽记",
+    "references": [
+      "sun-portrait.png"
+    ],
+    "output": "后续制作目标：分层SVG/透明PNG；静态/显现/选中/确认状态，本包仅交付提示词",
+    "prompt": "prompts/I-sun.txt",
+    "acceptance": "单色剪影可区分三神；小尺寸不糊成一团；标志和立绘母题对应；不同状态不改变身份轮廓。",
+    "dependency": "",
+    "mode": "image"
+  },
+  {
+    "id": "I-night",
+    "category": "神明徽记与UI",
+    "title": "缄夜徽记设计",
+    "priority": "P0",
+    "current": "立绘已有；目前卡面神徽主要用文字符号，本包仅提供设计提示词与立绘参考，不生成徽记",
+    "references": [
+      "night-portrait.png"
+    ],
+    "output": "后续制作目标：分层SVG/透明PNG；静态/显现/选中/确认状态，本包仅交付提示词",
+    "prompt": "prompts/I-night.txt",
+    "acceptance": "单色剪影可区分三神；小尺寸不糊成一团；标志和立绘母题对应；不同状态不改变身份轮廓。",
+    "dependency": "",
+    "mode": "image"
+  },
+  {
+    "id": "I-maw",
+    "category": "神明徽记与UI",
+    "title": "噬渊徽记设计",
+    "priority": "P0",
+    "current": "立绘已有；目前卡面神徽主要用文字符号，本包仅提供设计提示词与立绘参考，不生成徽记",
+    "references": [
+      "maw-portrait.png"
+    ],
+    "output": "后续制作目标：分层SVG/透明PNG；静态/显现/选中/确认状态，本包仅交付提示词",
+    "prompt": "prompts/I-maw.txt",
+    "acceptance": "单色剪影可区分三神；小尺寸不糊成一团；标志和立绘母题对应；不同状态不改变身份轮廓。",
+    "dependency": "",
+    "mode": "image"
+  }
+]

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "C08",
+    "category": "剧情与据点过场",
+    "title": "Boss入场",
+    "priority": "P1",
+    "current": "有出场文字，正式Boss造型与登场镜头未完成",
+    "references": [
+      "boss-room.png",
+      "boss-placeholder.png"
+    ],
+    "output": "4–5秒；16:9镜头小样＋分层/角色序列交付",
+    "prompt": "prompts/C08.txt",
+    "acceptance": "可跳过、可重入、首次与重复播放有区别；退出/死亡/载入中断后恢复正确控制、相机、音量与碰撞；不重复结算或提前暴露神名。",
+    "dependency": "先完成并认可正式P1/P2/P3造型与关键姿态；现有占位图仅作尺寸证据，不能当正式Boss首帧。",
+    "mode": "video"
+  },
+  {
+    "id": "C09",
+    "category": "剧情与据点过场",
+    "title": "Boss真身转化",
+    "priority": "P1",
+    "current": "已有一次240→480回血、P3锁定和音乐切换，缺正式形态转化",
+    "references": [
+      "boss-room.png",
+      "boss-placeholder.png"
+    ],
+    "output": "2–3秒；16:9镜头小样＋分层/角色序列交付",
+    "prompt": "prompts/C09.txt",
+    "acceptance": "可跳过、可重入、首次与重复播放有区别；退出/死亡/载入中断后恢复正确控制、相机、音量与碰撞；不重复结算或提前暴露神名。",
+    "dependency": "先完成并认可正式P1/P2/P3造型与关键姿态；现有占位图仅作尺寸证据，不能当正式Boss首帧。",
+    "mode": "video"
+  },
+  {
+    "id": "C11",
+    "category": "剧情与据点过场",
+    "title": "Boss落幕与胜利归程",
+    "priority": "P1",
+    "current": "已有胜利文字和回家，缺落幕视觉",
+    "references": [
+      "boss-room.png",
+      "home-environment.png"
+    ],
+    "output": "4–5秒；16:9镜头小样＋分层/角色序列交付",
+    "prompt": "prompts/C11.txt",
+    "acceptance": "可跳过、可重入、首次与重复播放有区别；退出/死亡/载入中断后恢复正确控制、相机、音量与碰撞；不重复结算或提前暴露神名。",
+    "dependency": "先完成并认可正式P1/P2/P3造型与关键姿态；现有占位图仅作尺寸证据，不能当正式Boss首帧。",
+    "mode": "video"
+  }
+]

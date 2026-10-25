@@ -1,0 +1,25 @@
+{
+  "id": "sun_4f2076c3a473e5f0",
+  "expected": "你认得底下的字？",
+  "recognized": "你认得底下的字",
+  "model": "sherpa-onnx-sensevoice-int8",
+  "source_sha256": "7d8acb6a4f0c3704aa936261a860e9fe4f6af4b3aa2b5a8e143277ee51fe7a14",
+  "text_prompt": null,
+  "pinyin_edit_distance": 0,
+  "best_catalog_matches": [
+    {
+      "distance": 0,
+      "id": "sun_4f2076c3a473e5f0"
+    },
+    {
+      "distance": 4,
+      "id": "sun_3a351d2d47c3bd1f"
+    },
+    {
+      "distance": 6,
+      "id": "sun_668d0c74c6a6c684"
+    }
+  ],
+  "status": "screen_pass",
+  "listened": false
+}

@@ -1,0 +1,60 @@
+{
+  "id": "nate_5b167084d0bd7204",
+  "speaker": "奈特·沃德",
+  "text": "Father died in the chamber. I won't keep reciting those words for the bishop.",
+  "mode": "speech",
+  "resource": "Audio/Dialogue/en/nate_5b167084d0bd7204",
+  "source_text": "父亲已经死在听室里。我不会再替主教把那些话接着念。",
+  "synthesis_text": "Father died in the chamber. I won't keep reciting those words for the bishop.",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "language": "English",
+  "reference_audio": "docs/evidence/current/protagonist-voice-trial-2026-10-24/qwen-v1/nate-a-raw.wav",
+  "reference_sha256": "87d6ad4026ffefbcb26ce8e40d487ee4ab1ef6e73722b0ed04eac9f13bf7eb94",
+  "seed": 45516411,
+  "attempt": 0,
+  "batch_ids": [
+    "nate_58862cb28686023e",
+    "nate_5b167084d0bd7204"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 169,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 5.04,
+  "raw_duration_seconds": 5.52,
+  "peak_dbfs": -3.036,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.98664,
+  "gain_db": -1.357,
+  "contrast_speaker": null,
+  "contrast_reference_cosine": null,
+  "batch_generation_seconds": 11.844,
+  "peak_cuda_mib": 4734.0,
+  "output_sha256": "3d4480befd31ab287332a0b7104d5d73d05df64f3211b9e4af2716588d4956e9",
+  "raw_sha256": "d4d830fa712a1a515ada40a62f15cbee773ae2e027ebef30ac7a67749279d599",
+  "subjective_review": "Original voice approved; cross-language timbre and individual English performance require subjective review."
+}

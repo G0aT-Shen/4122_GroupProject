@@ -1,0 +1,14 @@
+{
+  "id": "nate_e4cd4a53fd99347e",
+  "expected": "现在只有你在替他们说话。我想听他们自己的回答。",
+  "recognized": "現在只有你再替他們說話我想聽他們自己的回答",
+  "character_error_rate": 0.0476,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "275f26742df76617d8175185c4ae0994b32d520ce96a655d1e6dbc8c3db8500f",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

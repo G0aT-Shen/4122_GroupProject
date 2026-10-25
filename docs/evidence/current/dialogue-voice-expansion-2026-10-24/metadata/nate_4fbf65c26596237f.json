@@ -1,0 +1,57 @@
+{
+  "id": "nate_4fbf65c26596237f",
+  "speaker": "奈特·沃德",
+  "text": "我还留着他的草图。那一页没有写完。",
+  "resource": "Audio/Dialogue/nate_4fbf65c26596237f",
+  "mode": "speech",
+  "locations": [
+    "godConversations/sun_multirun_fatherdeath_02/lines/1"
+  ],
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "reference_audio": "docs/evidence/current/protagonist-voice-trial-2026-10-24/qwen-v1/nate-a-raw.wav",
+  "reference_sha256": "87d6ad4026ffefbcb26ce8e40d487ee4ab1ef6e73722b0ed04eac9f13bf7eb94",
+  "seed": 43239771,
+  "attempt": 0,
+  "batch_ids": [
+    "nate_4fbf65c26596237f",
+    "nate_320fbef83b0caa54"
+  ],
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 180,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 3.72,
+  "raw_duration_seconds": 3.6,
+  "peak_dbfs": -3.077,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.98984,
+  "gain_db": -1.02,
+  "batch_generation_seconds": 6.625,
+  "peak_cuda_mib": 4649.4,
+  "output_sha256": "474a2792e5671eeabb9746a26978fefcf959ff03bb86e8e16d732c984f3b637e",
+  "raw_sha256": "21ae830c3a18d762071d2b573a68d3cf7b7b572edd988dcf096761bd1f9bdc92",
+  "subjective_review": "Reference voice approved; individual line subjective review pending."
+}

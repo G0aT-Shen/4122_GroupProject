@@ -1,0 +1,14 @@
+{
+  "id": "night_19ac2ad1aaeabe54",
+  "expected": "燧日把名字给了你。",
+  "recognized": "岁日把名字给了你",
+  "character_error_rate": 0.125,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "d95f13b38ec4c22012443a6f45a69fdba64be3646f4b849c9b4b176e02d9eb7d",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

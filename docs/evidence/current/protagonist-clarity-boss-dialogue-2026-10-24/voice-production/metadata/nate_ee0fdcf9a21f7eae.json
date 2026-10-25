@@ -1,0 +1,59 @@
+{
+  "id": "nate_ee0fdcf9a21f7eae",
+  "speaker": "奈特·沃德",
+  "text": "我听见的是管道里的人声。主教的嘴已经不动了。",
+  "resource": "Audio/Dialogue/nate_ee0fdcf9a21f7eae",
+  "mode": "speech",
+  "locations": [
+    "godConversations/night_multirun_firstvictory_01/lines/1"
+  ],
+  "synthesis_text": "我听见的是管道里的人声。主教的嘴已经不动了。",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "reference_audio": "docs/evidence/current/protagonist-voice-trial-2026-10-24/qwen-v1/nate-a-raw.wav",
+  "reference_sha256": "87d6ad4026ffefbcb26ce8e40d487ee4ab1ef6e73722b0ed04eac9f13bf7eb94",
+  "seed": 52761272,
+  "attempt": 0,
+  "batch_ids": [
+    "nate_12f394eff9f1e3b5",
+    "nate_ee0fdcf9a21f7eae"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 258,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 4.12,
+  "raw_duration_seconds": 4.64,
+  "peak_dbfs": -4.212,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.99214,
+  "gain_db": -0.502,
+  "batch_generation_seconds": 11.063,
+  "peak_cuda_mib": 4713.7,
+  "output_sha256": "dd03156db7831b6d184d80aa3c5b5a839fb724e1b8c8c9fa11696f105f953831",
+  "raw_sha256": "de91b2ec76aa016b86bb01f633c3abe97d320825b69cac6f381d076c446f2f2e",
+  "subjective_review": "Reference voice approved; individual line subjective review pending."
+}

@@ -1,0 +1,14 @@
+{
+  "id": "nate_e5212548c64e1987",
+  "expected": "失踪船员的名字都在座席簿上。他们被编进了礼拜堂的留听座席。",
+  "recognized": "失蹤船員的名字都在作息部上, 他們被編進了李拜堂的流廳作息。",
+  "character_error_rate": 0.2963,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "e2061e6615c70a64d8f42f5e8f8e6fc53db28e11f8ea63811ffcd522cb3a2a28",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

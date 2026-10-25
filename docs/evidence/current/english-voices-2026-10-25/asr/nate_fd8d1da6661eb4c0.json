@@ -1,0 +1,27 @@
+{
+  "id": "nate_fd8d1da6661eb4c0",
+  "expected": "Devouring Maw decided that debt alone. I never agreed. Will you count it the same way?",
+  "recognized": "Devary Ma decided that debt alone. I never agreed. Will you count it the same way?",
+  "word_edit_distance": 2,
+  "word_error_rate": 0.125,
+  "status": "screen_pass",
+  "sha256": "7fe84234b189a0ff5169afa661b27333329a4b83fe477ba5b29163a785d5673b",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false,
+  "limited_lexicon_recheck": {
+    "model": "Systran/faster-whisper-medium",
+    "recognized": "Devouring Maw decided that debt alone, I never agreed, will you count it the same way?",
+    "word_edit_distance": 0,
+    "text_prompt": "Game character names: Kindled Sun; Muted Night; Devouring Maw.",
+    "whole_target_sentence_supplied": false,
+    "eligibility": "At least one unprompted hypothesis matches every word outside the three deity names.",
+    "unprompted_name_only_hypothesis": {
+      "model": "Systran/faster-whisper-small",
+      "recognized": "Devary Ma decided that debt alone. I never agreed. Will you count it the same way?"
+    },
+    "human_listening": false
+  }
+}

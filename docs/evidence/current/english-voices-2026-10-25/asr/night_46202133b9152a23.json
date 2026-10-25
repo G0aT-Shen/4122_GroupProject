@@ -1,0 +1,14 @@
+{
+  "id": "night_46202133b9152a23",
+  "expected": "You know his footsteps. Do you know the sound of his door?",
+  "recognized": "You know his footsteps. Do you know the sound of his door?",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "767aa2f69d2f88f8d0128a375f4d40ef02309a016d962c34adf3c4189d8e6911",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

@@ -1,0 +1,14 @@
+{
+  "id": "nate_adebb7403faacb8a",
+  "expected": "潮气进不去。你的声音却能。",
+  "recognized": "朝期进不去,你的声音却能……",
+  "character_error_rate": 0.1818,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "08053583a1f9ddff6fd71bfeab21cbd80ab4fb76129fa9b55e4b47ad8d685c25",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

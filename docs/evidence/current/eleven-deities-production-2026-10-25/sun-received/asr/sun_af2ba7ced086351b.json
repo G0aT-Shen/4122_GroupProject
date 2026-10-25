@@ -1,0 +1,25 @@
+{
+  "id": "sun_af2ba7ced086351b",
+  "expected": "纸又翻回这一页。",
+  "recognized": "只又翻回这一页",
+  "model": "sherpa-onnx-sensevoice-int8",
+  "source_sha256": "d765f56594f38af179796280f6b2ab5858fb3586362a16869ec2381f461ed185",
+  "text_prompt": null,
+  "pinyin_edit_distance": 0,
+  "best_catalog_matches": [
+    {
+      "distance": 0,
+      "id": "sun_af2ba7ced086351b"
+    },
+    {
+      "distance": 6,
+      "id": "sun_2b520995f87c6076"
+    },
+    {
+      "distance": 7,
+      "id": "sun_13ca69e26d6d3e89"
+    }
+  ],
+  "status": "screen_pass",
+  "listened": false
+}

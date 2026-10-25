@@ -1,0 +1,14 @@
+{
+  "id": "nate_38572d1b7b60932f",
+  "expected": "燧日。我只是念了你的名字，这就算答应你了？",
+  "recognized": "岁日,我只是念了你的名字,这就算答应你了。",
+  "character_error_rate": 0.0556,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "0075ed3178aa6a648f9d23af83ea0f748e2af8e0f049a985ad39aeaf11c17388",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

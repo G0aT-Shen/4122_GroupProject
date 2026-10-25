@@ -1,0 +1,14 @@
+{
+  "id": "nate_1fdb630ccaa960f5",
+  "expected": "我回来是为了查管道，不是替你把那些话接着念下去。",
+  "recognized": "我回來是為了茶館道,不是替你把那些話接著念下去。",
+  "character_error_rate": 0.0909,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "04c7f4e378a568dbaa6f6442f76cbf498f3135d60598f9d07c32e320f247458e",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

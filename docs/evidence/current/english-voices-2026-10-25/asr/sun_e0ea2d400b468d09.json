@@ -1,0 +1,14 @@
+{
+  "id": "sun_e0ea2d400b468d09",
+  "expected": "You're still staring at those few lines.",
+  "recognized": "You're still staring at those few lines?",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "b89bf31ae280decdd0b7a23ba36dbc65e23067eb2b25e4bd045a2c703a4d9c8f",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

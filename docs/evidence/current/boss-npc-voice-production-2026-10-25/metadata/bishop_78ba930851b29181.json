@@ -1,0 +1,58 @@
+{
+  "id": "bishop_78ba930851b29181",
+  "speaker": "潮蚀主教",
+  "text": "他的名字……你还攥着。",
+  "resource": "Audio/Dialogue/bishop_78ba930851b29181",
+  "mode": "speech",
+  "locations": [
+    "lines/boss_multirun_knowndeathdefeated_01"
+  ],
+  "synthesis_text": "他的名字……你还攥着。",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "reference_audio": "docs/evidence/current/boss-npc-voice-trial-2026-10-25/qwen-v1/bishop-b-raw.wav",
+  "reference_sha256": "f252b7c7cb232cdf02721c05edb327698dd0731620940b05c8625427c9d1e3dc",
+  "seed": 46086536,
+  "attempt": 0,
+  "batch_ids": [
+    "bishop_78ba930851b29181"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 133,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 2.52,
+  "raw_duration_seconds": 2.48,
+  "peak_dbfs": -5.965,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.98669,
+  "gain_db": 0.836,
+  "batch_generation_seconds": 4.453,
+  "peak_cuda_mib": 4355.9,
+  "output_sha256": "088539c8ec0f46706a8d270ef66f2cb82fad22ed2ba5d094255e6a035a8c89de",
+  "raw_sha256": "8712f37fa706889a64cbced8e17fafa3ce0cc46438b1ef4bec1b9cbf99963dd2",
+  "subjective_review": "Reference voice approved; individual line subjective review pending."
+}

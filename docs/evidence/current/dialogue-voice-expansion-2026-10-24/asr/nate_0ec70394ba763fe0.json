@@ -1,0 +1,14 @@
+{
+  "id": "nate_0ec70394ba763fe0",
+  "expected": "这道回笔，他从前就这么写。",
+  "recognized": "这道回笔他从前就这么写",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "c919df04398651a1a810c447eb7107a6c926cb19f7fe86229175ba9721e7eeef",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

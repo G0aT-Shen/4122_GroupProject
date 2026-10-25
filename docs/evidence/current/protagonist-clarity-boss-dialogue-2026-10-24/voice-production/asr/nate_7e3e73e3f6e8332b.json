@@ -1,0 +1,14 @@
+{
+  "id": "nate_7e3e73e3f6e8332b",
+  "expected": "我只封住了听室的管道。燧日和噬渊的声音并没有一起消失。",
+  "recognized": "我只封住了聽室的管道, 歲日和室淵的聲音並沒有一起消失。",
+  "character_error_rate": 0.08,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "1544138a5bdfafe73d50fab970620d1cbca613a56f5010fc45b1723dcb7555ca",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

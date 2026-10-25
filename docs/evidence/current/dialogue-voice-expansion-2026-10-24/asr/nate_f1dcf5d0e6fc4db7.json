@@ -1,0 +1,14 @@
+{
+  "id": "nate_f1dcf5d0e6fc4db7",
+  "expected": "验视册上，名字后面都是亡字。",
+  "recognized": "宴侍冊上,名字后面都是王字。",
+  "character_error_rate": 0.25,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "e7c37ab42eb621f00214b35592e839057026d613eb892793c3e18afe2878a196",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

@@ -1,0 +1,25 @@
+{
+  "id": "sun_f35d9b9d143f6cac",
+  "expected": "这次，你知道写字的人不会回来了。",
+  "recognized": "这次你知道写字的人不会回来了",
+  "model": "sherpa-onnx-sensevoice-int8",
+  "source_sha256": "390d14aa8651f23054384450cf9cc0c78d5a697dd0bb3cda369e1c6c1f2f3e8c",
+  "text_prompt": null,
+  "pinyin_edit_distance": 0,
+  "best_catalog_matches": [
+    {
+      "distance": 0,
+      "id": "sun_f35d9b9d143f6cac"
+    },
+    {
+      "distance": 11,
+      "id": "sun_554cac5146d3c093"
+    },
+    {
+      "distance": 11,
+      "id": "sun_757e80b556d98aa1"
+    }
+  ],
+  "status": "screen_pass",
+  "listened": false
+}

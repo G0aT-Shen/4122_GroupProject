@@ -1,0 +1,14 @@
+{
+  "id": "nate_e1df487885a6caaa",
+  "expected": "我盯着这根手指时，它没有动。我不知道没看着的时候会怎样。",
+  "recognized": "我盯著這根手指時 它沒有動 我不知道沒看著的時候會怎樣",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "6bdcd3aca7a1bbc3b64f908e560c52203522e364877c4881b6c4a0a714e1d934",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

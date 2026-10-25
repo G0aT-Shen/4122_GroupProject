@@ -1,0 +1,58 @@
+{
+  "id": "nate_4150381e971a0a7e",
+  "speaker": "奈特·沃德",
+  "text": "Your mouth has stopped moving, but the voice hasn't. Where is it really coming from?",
+  "mode": "speech",
+  "resource": "Audio/Dialogue/en/nate_4150381e971a0a7e",
+  "source_text": "你的嘴已经不动了，声音却还在。那声音到底从哪儿来的？",
+  "synthesis_text": "Your mouth has stopped moving, but the voice hasn't. Where is it really coming from?",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "language": "English",
+  "reference_audio": "docs/evidence/current/protagonist-voice-trial-2026-10-24/qwen-v1/nate-a-raw.wav",
+  "reference_sha256": "87d6ad4026ffefbcb26ce8e40d487ee4ab1ef6e73722b0ed04eac9f13bf7eb94",
+  "seed": 46723445,
+  "attempt": 0,
+  "batch_ids": [
+    "nate_4150381e971a0a7e",
+    "nate_1d3c3999464d9694"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 177,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 4.98,
+  "raw_duration_seconds": 5.44,
+  "peak_dbfs": -4.919,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.95586,
+  "gain_db": -0.561,
+  "batch_generation_seconds": 10.922,
+  "peak_cuda_mib": 4658.6,
+  "output_sha256": "ad21db538ab43e4a3207a2d1f6f0c1648fcaa80aa116aae6145abad6f00493cd",
+  "raw_sha256": "96ed69ba8a410998771ae09c5adab5bb4acbc1d1b4123992e41a17978e8f55c9",
+  "subjective_review": "Original voice approved; cross-language timbre and individual English performance require subjective review."
+}

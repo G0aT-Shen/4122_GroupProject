@@ -15,6 +15,15 @@ namespace Whisper.Presentation
         private ForegroundOccluder2D _fade;
         private SpriteRenderer _playerRenderer;
         private SortingGroup _playerGroup;
+        public bool FadeEnabled { get; private set; } = true;
+
+        public void SetFadeEnabled(bool value)
+        {
+            FadeEnabled = value;
+            if (_fade == null) _fade = GetComponent<ForegroundOccluder2D>();
+            _fade.Configure(1, value ? .42f : 1f, 6);
+            if (!value) _fade.SetOccluded(false, true);
+        }
 
         private void Awake()
         {
@@ -43,7 +52,7 @@ namespace Whisper.Presentation
 
         private void LateUpdate()
         {
-            bool occluded = _player != null && IsInFrontOfPlayer() && CoversPlayer();
+            bool occluded = FadeEnabled && _player != null && IsInFrontOfPlayer() && CoversPlayer();
             // A fast dash must not spend its first covered frame fully hidden.
             // Uncovering still uses the normal smooth restoration in the fade component.
             _fade.SetOccluded(occluded, occluded && !_fade.IsOccluded);

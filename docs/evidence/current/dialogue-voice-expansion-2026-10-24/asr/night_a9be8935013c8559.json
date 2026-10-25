@@ -1,0 +1,19 @@
+{
+  "id": "night_a9be8935013c8559",
+  "expected": "铁擦着衣料。很响。",
+  "recognized": "铁叉这衣料很小",
+  "character_error_rate": 0.4286,
+  "pinyin_error_rate": 0.2857,
+  "pinyin_edit_distance": 2,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "44cab93f31b6c7bb2f058f5cfa7dfb7e7edbc157a879b74d84a9dac3d3f31df2",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false,
+  "independent_recheck": {
+    "model": "Systran/faster-whisper-medium",
+    "recognized": "铁擦着衣料,很响",
+    "pinyin_edit_distance": 0
+  }
+}

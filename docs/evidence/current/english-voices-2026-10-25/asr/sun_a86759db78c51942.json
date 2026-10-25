@@ -1,0 +1,14 @@
+{
+  "id": "sun_a86759db78c51942",
+  "expected": "The names remain on the paper. The light beyond the window is cut off.",
+  "recognized": "The names remain on the paper. The light beyond the window is cut off.",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "4ea7428ce3d48e31b62ea55fa423401497d13118320ab956ba2730292afbca2a",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

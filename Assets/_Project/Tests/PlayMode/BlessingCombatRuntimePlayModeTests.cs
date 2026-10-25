@@ -24,6 +24,7 @@ namespace Whisper.Tests.PlayMode
         private BlessingService _service;
         private InputActionAsset _actions;
         private CombatProfile _profile;
+        private Sprite _mistTestSprite;
         private readonly List<GameObject> _targets = new();
         private static void Set(object owner, string name, object value) => owner.GetType().GetField(name, BindingFlags.Instance | BindingFlags.NonPublic).SetValue(owner, value);
 
@@ -56,6 +57,7 @@ namespace Whisper.Tests.PlayMode
             Object.Destroy(_player); Object.Destroy(_room);
             foreach (var target in _targets) if (target != null) Object.Destroy(target);
             _targets.Clear(); Object.Destroy(_actions); Object.Destroy(_profile);
+            if (_mistTestSprite != null) Object.Destroy(_mistTestSprite);
             Time.timeScale = 1; yield return null;
         }
         private void Acquire(string id)
@@ -106,6 +108,150 @@ namespace Whisper.Tests.PlayMode
             Assert.That(_runtime.RoomRevealed, Is.True); Assert.That(_san.Current, Is.EqualTo(86));
             yield return null;
         }
+
+        private Health MistTarget(Vector2 offset, float moveSpeed = 0f)
+        {
+            var go = new GameObject("Real mist encounter target"); go.SetActive(false);
+            _targets.Add(go); go.transform.SetParent(_room.transform);
+            go.transform.position = _player.transform.position + (Vector3)offset;
+            var renderer = go.AddComponent<SpriteRenderer>();
+            if (_mistTestSprite == null)
+                _mistTestSprite = Sprite.Create(Texture2D.whiteTexture,
+                    new Rect(0, 0, Texture2D.whiteTexture.width, Texture2D.whiteTexture.height), new Vector2(.5f, .5f), 2);
+            renderer.sprite = _mistTestSprite;
+            var health = go.AddComponent<Health>();
+            go.AddComponent<Rigidbody2D>().gravityScale = 0;
+            go.AddComponent<CircleCollider2D>().radius = .3f;
+            var chase = go.AddComponent<EnemyChaser>(); Set(chase, "target", _player.transform);
+            Set(chase, "targetHealth", _health); Set(chase, "moveSpeed", moveSpeed);
+            var contact = go.AddComponent<ContactDamage>(); Set(contact, "targetHealth", _health);
+            go.SetActive(true); health.Initialize(100);
+            return health;
+        }
+
+        [UnityTest] public IEnumerator MistHasAReadableHarmlessSilhouetteAndCyclesThroughWarnedReveals()
+        {
+            var enemy = MistTarget(Vector2.right * 6);
+            var mist = MistRevealRoomContent.ConfigureEnemy(_room.transform, enemy, _health, 1, 2, true, "combat");
+            Assert.That(mist.IsConcealed, Is.True); Assert.That(mist.FogVisible, Is.True);
+            Assert.That(mist.SilhouetteRenderer.enabled, Is.True);
+            Assert.That(mist.SilhouetteRenderer.sprite, Is.Not.Null);
+            Assert.That(mist.SilhouetteRenderer.color.a, Is.GreaterThan(.5f), "Latent must not mean invisible");
+            Assert.That(enemy.GetComponent<CircleCollider2D>().enabled, Is.True, "The visible silhouette remains hittable");
+            Assert.That(enemy.GetComponent<ContactDamage>().enabled, Is.False);
+            yield return new WaitForSeconds(MistRevealRoomContent.ConcealSeconds + .1f);
+            Assert.That(mist.IsConcealed, Is.False); Assert.That(mist.ThreatsActive, Is.False, "Emergence grants reaction time");
+            Assert.That(enemy.GetComponent<SpriteRenderer>().enabled, Is.True);
+            yield return new WaitForSeconds(MistRevealRoomContent.RevealGraceSeconds + .1f);
+            Assert.That(mist.ThreatsActive, Is.True);
+            yield return new WaitForSeconds(MistRevealRoomContent.ExposedSeconds - MistRevealRoomContent.RevealGraceSeconds);
+            Assert.That(mist.IsConcealed, Is.True); Assert.That(mist.ThreatsActive, Is.False);
+            Assert.That(mist.SilhouetteRenderer.enabled, Is.True);
+        }
+
+        [UnityTest] public IEnumerator BreakingMistAtFullSanPermanentlyRevealsAndNeverReconceals()
+        {
+            Acquire("sun_break_mist"); _san.Initialize(100, 100);
+            var enemy = MistTarget(Vector2.right * 6);
+            var mist = MistRevealRoomContent.ConfigureEnemy(_room.transform, enemy, _health, 1, 2, true, "combat");
+            _runtime.RegisterEnemy(enemy);
+            Assert.That(_runtime.TryActivate("sun_break_mist"), Is.True);
+            Assert.That(_san.Current, Is.EqualTo(100));
+            Assert.That(mist.PermanentlyRevealed, Is.True); Assert.That(mist.IsConcealed, Is.False);
+            Assert.That(mist.FogVisible, Is.False); Assert.That(mist.ThreatsActive, Is.False);
+            yield return new WaitForSeconds(MistRevealRoomContent.ConcealSeconds + MistRevealRoomContent.ExposedSeconds + .1f);
+            Assert.That(mist.PermanentlyRevealed, Is.True); Assert.That(mist.IsConcealed, Is.False);
+            Assert.That(mist.FogVisible, Is.False); Assert.That(mist.ThreatsActive, Is.True);
+            Assert.That(_runtime.TryActivate("sun_break_mist"), Is.False);
+        }
+
+        [UnityTest] public IEnumerator MistPursuesWhileConcealedAndPausesOnlyDuringItsRevealWarning()
+        {
+            var enemy = MistTarget(Vector2.right * 6, 2.25f);
+            var body = enemy.GetComponent<Rigidbody2D>();
+            var chase = enemy.GetComponent<EnemyChaser>();
+            var contact = enemy.GetComponent<ContactDamage>();
+            var mist = MistRevealRoomContent.ConfigureEnemy(_room.transform, enemy, _health, 1, 2, true, "combat");
+            var concealedStart = body.position;
+            yield return new WaitForSeconds(.25f);
+            Assert.That(mist.IsConcealed, Is.True);
+            Assert.That(chase.enabled, Is.True, "Concealment must keep the ordinary pursuit running");
+            Assert.That(body.position.x, Is.LessThan(concealedStart.x - .2f), "The concealed silhouette must move toward the player");
+            Assert.That(contact.enabled, Is.False);
+
+            // A first close approach reveals naturally and starts the same safety window as a hit.
+            _player.transform.position = body.position + Vector2.left * 2.3f;
+            Physics2D.SyncTransforms();
+            var revealDeadline = Time.time + 1f;
+            while (mist.IsConcealed && Time.time < revealDeadline) yield return null;
+            Assert.That(mist.IsConcealed, Is.False);
+            var warningStart = body.position;
+            yield return new WaitForSeconds(MistRevealRoomContent.RevealGraceSeconds * .5f);
+            Assert.That(Vector2.Distance(body.position, warningStart), Is.LessThan(.01f), "Pursuit pauses throughout the reveal warning");
+            Assert.That(chase.enabled, Is.False); Assert.That(contact.enabled, Is.False);
+            yield return new WaitForSeconds(MistRevealRoomContent.RevealGraceSeconds * .5f + .15f);
+            Assert.That(mist.ThreatsActive, Is.True);
+            Assert.That(body.position.x, Is.LessThan(warningStart.x - .1f), "Pursuit resumes after the warning");
+
+            var concealDeadline = Time.time + MistRevealRoomContent.ExposedSeconds + 1f;
+            while (!mist.IsConcealed && Time.time < concealDeadline) yield return null;
+            Assert.That(mist.IsConcealed, Is.True);
+            Assert.That(chase.enabled, Is.True, "The next concealment must also retain pursuit");
+            Assert.That(contact.enabled, Is.False);
+            var nextConcealedStart = body.position;
+            _player.transform.position = body.position + Vector2.left * 3f;
+            Physics2D.SyncTransforms();
+            yield return new WaitForSeconds(.2f);
+            Assert.That(mist.IsConcealed, Is.True);
+            Assert.That(body.position.x, Is.LessThan(nextConcealedStart.x - .2f), "Pursuit also continues in later concealment cycles");
+            _player.transform.position = body.position + Vector2.left * .4f;
+            Physics2D.SyncTransforms();
+            yield return new WaitForSeconds(.2f);
+            Assert.That(mist.IsConcealed, Is.True, "The first approach reveal has already been consumed");
+            Assert.That(_health.Current, Is.EqualTo(100), "Touching a moving concealed enemy must not deal contact damage");
+            Assert.That(enemy.GetComponent<Collider2D>().enabled, Is.True);
+            Assert.That(enemy.TryApplyDamage(2, _health, DamageKind.Direct), Is.True);
+            Assert.That(enemy.Current, Is.EqualTo(98), "The moving concealed body remains hittable");
+            Assert.That(mist.IsConcealed, Is.False); Assert.That(mist.ThreatsActive, Is.False);
+            yield return new WaitForSeconds(.2f);
+            Assert.That(_health.Current, Is.EqualTo(100), "A hit reveal also retains the contact safety window");
+        }
+
+        [UnityTest] public IEnumerator MistSkipsSafeRoomsAndInteractionPointsAndHitsExposeItWithoutAContactAmbush()
+        {
+            var enemy = MistTarget(Vector2.right * 6);
+            Assert.That(MistRevealRoomContent.ConfigureEnemy(_room.transform, enemy, _health, 1, 2, false, "rest"), Is.Null);
+            Assert.That(MistRevealRoomContent.ConfigureEnemy(_room.transform, enemy, _health, 1, 2, true, "combat",
+                new[] { (Vector2)enemy.transform.position + Vector2.right }), Is.Null);
+            var mist = MistRevealRoomContent.ConfigureEnemy(_room.transform, enemy, _health, 1, 2, true, "combat");
+            Assert.That(enemy.TryApplyDamage(2, _health, DamageKind.Direct), Is.True);
+            Assert.That(mist.IsConcealed, Is.False); Assert.That(mist.PermanentlyRevealed, Is.False);
+            Assert.That(mist.ThreatsActive, Is.False);
+            _player.transform.position = enemy.transform.position;
+            Physics2D.SyncTransforms();
+            yield return new WaitForSeconds(.2f);
+            Assert.That(_health.Current, Is.EqualTo(100), "The revealed body must not deal surprise contact damage during its warning");
+        }
+
+        [UnityTest] public IEnumerator MistChoosesAnEligibleSpawnAndNeverDuplicatesWithinTheRoom()
+        {
+            var nearInteraction = MistTarget(Vector2.right * 3);
+            // Campaign interaction markers and enemy transforms are both world-space.
+            // This fixture deliberately starts the player at (100,100), not the origin.
+            var clearPoints = new[] { (Vector2)_player.transform.position };
+            Assert.That(MistRevealRoomContent.ConfigureEnemy(_room.transform, nearInteraction, _health,
+                1, 0, true, "combat", clearPoints), Is.Null, "A spawn within 3.2 world units of the interaction is ineligible");
+            var safeEnemy = MistTarget(Vector2.right * 6);
+            var mist = MistRevealRoomContent.ConfigureEnemy(_room.transform, safeEnemy, _health,
+                1, 1, true, "combat", clearPoints);
+            Assert.That(mist, Is.Not.Null, "A safe spawn must be eligible even when it is not the third enemy");
+            safeEnemy.gameObject.SetActive(false);
+            var laterEnemy = MistTarget(Vector2.left * 6);
+            Assert.That(MistRevealRoomContent.ConfigureEnemy(_room.transform, laterEnemy, _health,
+                1, 2, true, "combat", clearPoints), Is.Null, "A defeated mist enemy must not permit another placement");
+            yield return null;
+        }
+
         [UnityTest] public IEnumerator ShieldAbsorbsActualDamageAndDoesNotRefreshDuringCooldown()
         {
             Acquire("sun_ember_shield");

@@ -1,0 +1,19 @@
+{
+  "id": "nate_29dc4c34f5a5f399",
+  "expected": "门闩没动。窗里的声音断了。",
+  "recognized": "門山沒洞,窗裡的聲音斷了。",
+  "character_error_rate": 0.1818,
+  "pinyin_error_rate": 0.0909,
+  "pinyin_edit_distance": 1,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "04892dd3662967c72be94645bea802c629bb74024da7b34f2822c69aeedbc6ed",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false,
+  "independent_recheck": {
+    "model": "Systran/faster-whisper-medium",
+    "recognized": "门栓没动 窗里的声音断了",
+    "pinyin_edit_distance": 0
+  }
+}

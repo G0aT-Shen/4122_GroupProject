@@ -1,0 +1,60 @@
+{
+  "id": "nate_be7d929df4fd8e75",
+  "speaker": "奈特·沃德",
+  "text": "Something keeps scraping inside my wrist, but I can't feel where it's caught.",
+  "mode": "speech",
+  "resource": "Audio/Dialogue/en/nate_be7d929df4fd8e75",
+  "source_text": "手腕里面一直有摩擦声，我却摸不到卡住的地方。",
+  "synthesis_text": "Something keeps scraping inside my wrist, but I can't feel where it's caught.",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "language": "English",
+  "reference_audio": "docs/evidence/current/protagonist-voice-trial-2026-10-24/qwen-v1/nate-a-raw.wav",
+  "reference_sha256": "87d6ad4026ffefbcb26ce8e40d487ee4ab1ef6e73722b0ed04eac9f13bf7eb94",
+  "seed": 49071397,
+  "attempt": 0,
+  "batch_ids": [
+    "nate_bc4aff21a5fc1785",
+    "nate_be7d929df4fd8e75"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 161,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 5.1,
+  "raw_duration_seconds": 5.12,
+  "peak_dbfs": -3.0,
+  "active_rms_dbfs": -22.458,
+  "speaker_reference_cosine": 0.98372,
+  "gain_db": -1.155,
+  "contrast_speaker": null,
+  "contrast_reference_cosine": null,
+  "batch_generation_seconds": 10.468,
+  "peak_cuda_mib": 4752.4,
+  "output_sha256": "45ad3a45f497030103950dac409111b35566f574b9c3e650b3aff1b4c04448e5",
+  "raw_sha256": "c650d3e35bbf382a6c4317ebc6523e8d0462633570a1f38e572ff8506b9a0643",
+  "subjective_review": "Original voice approved; cross-language timbre and individual English performance require subjective review."
+}

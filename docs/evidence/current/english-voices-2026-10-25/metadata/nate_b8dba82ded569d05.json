@@ -1,0 +1,60 @@
+{
+  "id": "nate_b8dba82ded569d05",
+  "speaker": "奈特·沃德",
+  "text": "Why did you cross out the dates?",
+  "mode": "speech",
+  "resource": "Audio/Dialogue/en/nate_b8dba82ded569d05",
+  "source_text": "日期为什么划掉了？",
+  "synthesis_text": "Why did you cross out the dates?",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "language": "English",
+  "reference_audio": "docs/evidence/current/protagonist-voice-trial-2026-10-24/qwen-v1/nate-a-raw.wav",
+  "reference_sha256": "87d6ad4026ffefbcb26ce8e40d487ee4ab1ef6e73722b0ed04eac9f13bf7eb94",
+  "seed": 51075469,
+  "attempt": 0,
+  "batch_ids": [
+    "nate_0b574d96eb0ddc89",
+    "nate_b8dba82ded569d05"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 140,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 2.08,
+  "raw_duration_seconds": 2.16,
+  "peak_dbfs": -5.589,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.9813,
+  "gain_db": -0.83,
+  "contrast_speaker": null,
+  "contrast_reference_cosine": null,
+  "batch_generation_seconds": 5.5,
+  "peak_cuda_mib": 4735.9,
+  "output_sha256": "d9150ea6bb1eaa5c10eda09e3f8901fed5676e7b6d9b61c3a0576a27df8103b0",
+  "raw_sha256": "b397e0a074943e658e457befb324f96fa4b0d2f049edce7da3cbcafa8b5b404a",
+  "subjective_review": "Original voice approved; cross-language timbre and individual English performance require subjective review."
+}

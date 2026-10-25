@@ -1,0 +1,14 @@
+{
+  "id": "nate_12540e86f3f781e6",
+  "expected": "这声跟着赐福来。我分得清。",
+  "recognized": "這聲跟著伺服來 我分得清",
+  "character_error_rate": 0.2727,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "f36f2b90fbdc3545c04fd866f7686003b59cd8ed3243f2e960f9b9dc2bf13c9c",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

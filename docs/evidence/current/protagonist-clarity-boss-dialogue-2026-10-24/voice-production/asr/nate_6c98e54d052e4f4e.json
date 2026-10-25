@@ -1,0 +1,14 @@
+{
+  "id": "nate_6c98e54d052e4f4e",
+  "expected": "渔获的数目记得很清楚，偏偏船员的名字被删掉了。",
+  "recognized": "余霍的樹木記得很清楚,偏偏船員的名字被刪掉了。",
+  "character_error_rate": 0.1905,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "c8d51281f42840f9bbb553c7a473271245722f3a64c36f14b7c758aa0ebb20af",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

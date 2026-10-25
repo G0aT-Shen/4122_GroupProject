@@ -7,9 +7,11 @@ namespace Whisper.Blessings
     {
         public enum RevealKind { FogLayer, HiddenEnemy }
         [SerializeField] private RevealKind kind;
+        public void Configure(RevealKind value) => kind = value;
         public void Reveal()
         {
             if(kind==RevealKind.FogLayer) { gameObject.SetActive(false); return; }
+            if (TryGetComponent<MistRevealRoomContent>(out var mist)) { mist.Reveal(); return; }
             gameObject.SetActive(true);
             foreach(var sprite in GetComponentsInChildren<SpriteRenderer>(true)) sprite.enabled=true;
         }

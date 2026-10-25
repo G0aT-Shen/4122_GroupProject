@@ -1,0 +1,14 @@
+{
+  "id": "nate_627056a71f2e9cf0",
+  "expected": "验视册上，那些人的名字后面都写着死讯。你还在叫他们听。",
+  "recognized": "燕氏冊上,那些人的名字後面都寫著死訊。你還在叫他們聽。",
+  "character_error_rate": 0.0833,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "73fa2402b571068ff82fe4da3d3d7eec339735bfcfcccc9284b839cd32f6473f",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

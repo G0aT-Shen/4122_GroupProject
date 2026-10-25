@@ -1,0 +1,14 @@
+{
+  "id": "night_c52bcdcb460bbb68",
+  "expected": "你倒把他的字念熟了。",
+  "recognized": "你倒把他的自念熟了",
+  "character_error_rate": 0.1111,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "20038f8d2a35d689f1268f414e112a7098abf265a7d8327adb31412ef228363a",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

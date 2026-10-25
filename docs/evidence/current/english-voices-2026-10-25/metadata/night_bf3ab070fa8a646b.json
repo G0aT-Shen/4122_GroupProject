@@ -1,0 +1,62 @@
+{
+  "id": "night_bf3ab070fa8a646b",
+  "speaker": "缄夜",
+  "text": "Salt has rubbed onto your fingertips.",
+  "mode": "speech",
+  "resource": "Audio/Dialogue/en/night_bf3ab070fa8a646b",
+  "source_text": "盐蹭在指尖上了。",
+  "synthesis_text": "Salt has rubbed onto your fingertips.",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "language": "English",
+  "reference_audio": "docs/evidence/current/deity-voice-integration-2026-10-21/sources/night-original-dry.wav",
+  "reference_sha256": "f2b37320adca4ef033d77f540d988de91e4974da24a3a6751c5aaa7c8d253a20",
+  "seed": 41667206,
+  "attempt": 0,
+  "batch_ids": [
+    "night_f2ebd033252883e9",
+    "night_bf3ab070fa8a646b"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 140,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0.12,
+    "rt60": 0.6,
+    "ir_seed": 4122400,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 3.56,
+  "raw_duration_seconds": 4.16,
+  "peak_dbfs": -8.66,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.97482,
+  "gain_db": -0.853,
+  "contrast_speaker": null,
+  "contrast_reference_cosine": null,
+  "batch_generation_seconds": 10.0,
+  "peak_cuda_mib": 4735.9,
+  "output_sha256": "58cf93d528f5b60c6093d71f23df951b95449319f90f9cd18c142eef2477565b",
+  "raw_sha256": "a59ca97bdc40baf3892c851fc5beb3bf28ff84c5d28f162171624ad244b82770",
+  "subjective_review": "Original voice approved; cross-language timbre and individual English performance require subjective review."
+}

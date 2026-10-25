@@ -1,0 +1,14 @@
+{
+  "id": "sun_6c671fe590adb44b",
+  "expected": "That smell of blood arrived before you.",
+  "recognized": "That smell of blood arrived before you.",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "9221c7807ec3ce3ee5d6ed83f43c62e5e203a6dcdb6e4424b4a1748fb6b20ba6",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

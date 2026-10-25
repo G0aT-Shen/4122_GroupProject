@@ -1,0 +1,14 @@
+{
+  "id": "nate_7068b9277e99609a",
+  "expected": "管道已经安静了。这声低吟是跟着赐福来的，我分得清。",
+  "recognized": "管道已經安靜了,這聲低音是跟著伺服來的,我分得清",
+  "character_error_rate": 0.1364,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "94440a8e1aec2b4a73e2f3ea543b1cd3e31c8a1eaf748b5578817c43aa2e89dd",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

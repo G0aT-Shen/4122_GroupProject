@@ -1,0 +1,14 @@
+{
+  "id": "nate_76328390d57a2814",
+  "expected": "写到钟声时，笔尖把纸都戳穿了。记录的人当时怎么了？",
+  "recognized": "寫到終生時,筆箭把紙都戳穿了。記錄的人當時怎麼了?",
+  "character_error_rate": 0.1364,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "e8b7dcb01274dccba97983a4fe89b0f1b5d4a64c82e4a3990ecbb095f604f4f2",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

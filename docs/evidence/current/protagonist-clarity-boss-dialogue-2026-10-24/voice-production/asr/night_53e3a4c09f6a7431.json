@@ -1,0 +1,14 @@
+{
+  "id": "night_53e3a4c09f6a7431",
+  "expected": "那你还握着手腕做什么？",
+  "recognized": "那你還握著手腕做什麼",
+  "character_error_rate": 0.1,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "c95ad110af83387c62f1400865d5faefc142c9a95442eac9f7d78343e88f7cf1",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

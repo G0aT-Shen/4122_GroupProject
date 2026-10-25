@@ -1,0 +1,14 @@
+{
+  "id": "nate_38c3c31f8c991f2d",
+  "expected": "There's no exit behind the lamp. Just a narrow listening window connected to a copper pipe.",
+  "recognized": "There is no exit behind the lamp, just a narrow listening window connected to a copper pipe.",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "abb966c4d9f2f7cac6cf8d74016559d451dd09c7633c6438f7083d30e4106f87",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

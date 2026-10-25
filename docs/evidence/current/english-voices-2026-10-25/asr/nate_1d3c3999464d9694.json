@@ -1,0 +1,14 @@
+{
+  "id": "nate_1d3c3999464d9694",
+  "expected": "I hear you. That doesn't mean I've agreed to speak for you.",
+  "recognized": "I hear you. That doesn't mean I've agreed to speak for you.",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "84fb118baf1610689d96ad33b0e3ad73b36d3e7231bc9030e0cf302ff5286014",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

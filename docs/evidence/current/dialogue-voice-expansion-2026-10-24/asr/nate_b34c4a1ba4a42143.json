@@ -1,0 +1,14 @@
+{
+  "id": "nate_b34c4a1ba4a42143",
+  "expected": "上页刮掉的名字，这里还留着。",
+  "recognized": "上頁刮掉的名字 這裡還留著",
+  "character_error_rate": 0.0833,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "8c9be1dd5fceea9c48208b97253db837e1b8422428b3fa85c3fef3379051f015",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

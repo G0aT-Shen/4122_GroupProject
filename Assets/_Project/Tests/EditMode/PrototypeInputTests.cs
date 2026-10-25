@@ -70,6 +70,44 @@ namespace Whisper.Tests.EditMode
             }
         }
 
+        [Test]
+        public void GlobalCommandMapKeepsBindingsAndEnabledStateAcrossGameplayAndUi()
+        {
+            var owner = new GameObject("Global input owner");
+            owner.SetActive(false);
+            try
+            {
+                var input = PrototypeInputBuilder.Add(owner);
+                owner.SetActive(true);
+                InvokeLifecycle(input, "Awake");
+                InvokeLifecycle(input, "OnEnable");
+                var global = (InputActionMap)typeof(PrototypeInput)
+                    .GetField("_global", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(input);
+                Assert.That(global.enabled, Is.True, "Global commands start alongside gameplay.");
+                AssertBindings(global.FindAction("Pause", true), "<Keyboard>/escape", "<Gamepad>/start");
+                AssertBindings(global.FindAction("Archives", true), "<Keyboard>/tab", "<Gamepad>/select");
+                AssertBindings(global.FindAction("Interact", true), "<Keyboard>/e", "<Gamepad>/buttonWest");
+                AssertBindings(global.FindAction("Mist", true), "<Keyboard>/z", "<Gamepad>/dpad/left");
+                AssertBindings(global.FindAction("Sacrifice", true), "<Keyboard>/x", "<Gamepad>/dpad/right");
+                AssertBindings(global.FindAction("Owned", true), "<Keyboard>/i", "<Gamepad>/dpad/up");
+                AssertBindings(global.FindAction("Restart", true), "<Keyboard>/r");
+                input.SwitchToUi();
+                Assert.That(global.enabled, Is.True, "UI must not disable global commands.");
+                Assert.That(input.AttackPressed, Is.False);
+                Assert.That(input.Move, Is.EqualTo(Vector2.zero));
+                input.SwitchToGameplay();
+                Assert.That(global.enabled, Is.True, "Returning to gameplay keeps global commands available.");
+                InvokeLifecycle(input, "OnDisable");
+                Assert.That(global.enabled, Is.False, "Disabling the component disables every global action.");
+                Assert.That(input.GameplayActive || input.UiActive, Is.False);
+                Assert.That(input.InteractPressed || input.PausePressed || input.MistPressed, Is.False);
+            }
+            finally
+            {
+                Object.DestroyImmediate(owner);
+            }
+        }
+
         private static void InvokeLifecycle(PrototypeInput input, string methodName)
         {
             typeof(PrototypeInput)

@@ -1,0 +1,25 @@
+{
+  "id": "nate_33cfce52d681c1b3",
+  "expected": "缄夜……我该朝哪边说话？",
+  "recognized": "今夜 我該吵哪邊說話",
+  "character_error_rate": 0.2222,
+  "pinyin_error_rate": 0.1111,
+  "pinyin_edit_distance": 1,
+  "status": "review",
+  "quality_policy": 2,
+  "sha256": "fa70238c34b4531e8cba59a60e2036f1e6c367ae57f554f3e519ba5296846d13",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false,
+  "independent_recheck": {
+    "model": "Systran/faster-whisper-medium",
+    "recognized": "監獄,我該朝哪邊說話?",
+    "pinyin_edit_distance": 1
+  },
+  "sensevoice_recheck": {
+    "model": "sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17-int8",
+    "recognized": "今夜我该朝哪边说话",
+    "pinyin_edit_distance": 1,
+    "text_prompt": null
+  }
+}

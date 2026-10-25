@@ -1,0 +1,51 @@
+{
+  "ghost": {
+    "frames": 56,
+    "states": [
+      "Approach",
+      "Recover",
+      "Strike",
+      "Windup"
+    ],
+    "attacks": 2,
+    "alpha": 1,
+    "hpBeforeAfter": [
+      20,
+      20
+    ],
+    "sanBeforeAfter": [
+      49,
+      49
+    ],
+    "deformedEverySample": true,
+    "durationSeconds": 4.6823
+  },
+  "witness": {
+    "frames": 56,
+    "states": [
+      "Approach",
+      "Recover",
+      "Strike",
+      "Windup"
+    ],
+    "attacks": 2,
+    "alpha": 1,
+    "hpBeforeAfter": [
+      20,
+      20
+    ],
+    "sanBeforeAfter": [
+      49,
+      49
+    ],
+    "deformedEverySample": true,
+    "durationSeconds": 4.683400000000001
+  },
+  "sourceSha256": {
+    "Assets/_Project/Runtime/Presentation/SanApparitionAnimation.cs": "a642d74e9d11b2e488d7e5fcde6a40c0a4cc680ce18cd863d6cc010f426b59e7",
+    "Assets/_Project/Runtime/Presentation/SanApparitionActor.cs": "95735a32d4b77394336e968eba532a1ef3693b3c71d0cd944ed1795b6f3659c7",
+    "Assets/_Project/Runtime/Presentation/SanVisualFeedback.cs": "cb2b24ac57d1a15677f6ebdf74f047d3d8054515cf3c717972a71cdb702d3988",
+    "Assets/_Project/Tests/PlayMode/SanVisualFeedbackPlayModeTests.cs": "85e474b657c76a845271da6c7b7cd6f9d46e65af581277eb202170165810584e",
+    "Assets/_Project/Tests/PlayMode/SanApparitionActorPlayModeTests.cs": "3e9ccec978d5c3b4995dd736ee5fcc3b1c4bc0977d009254806e0f1917025c40"
+  }
+}

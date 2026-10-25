@@ -1,0 +1,14 @@
+{
+  "id": "nate_1752d9ac2b36e45d",
+  "expected": "接受过两位的赐福，这双手也还听我的。",
+  "recognized": "接受過兩位的伺服,這雙手也還聽我的。",
+  "character_error_rate": 0.125,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "93fb68ec3db4cb48a719afdb4dc535ecde3cd7b6b54e3d08b6aa6c494f75f14f",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

@@ -1,0 +1,14 @@
+{
+  "id": "bishop_b8c5d8e3626ea50e",
+  "expected": "你把名字留住了。",
+  "recognized": "你把名字留住了",
+  "sha256": "648cda8ffdb07df6c1a087c903b5a7f4397728c01f4ff7d9000bc7cd21b7a9a9",
+  "model": "sherpa-onnx-sense-voice-int8",
+  "device": "cpu",
+  "text_prompt": null,
+  "human_listening": false,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "policy": 1,
+  "pronunciation_policy": "Toneless pinyin screen; contextual 系 in 绳还系着 = ji4. ASR does not establish tone accuracy."
+}

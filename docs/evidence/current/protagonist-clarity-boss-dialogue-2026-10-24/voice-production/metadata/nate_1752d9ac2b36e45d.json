@@ -1,0 +1,59 @@
+{
+  "id": "nate_1752d9ac2b36e45d",
+  "speaker": "奈特·沃德",
+  "text": "接受过两位的赐福，这双手也还听我的。",
+  "resource": "Audio/Dialogue/nate_1752d9ac2b36e45d",
+  "mode": "speech",
+  "locations": [
+    "blessingAcquisitionConversations/sun_after_both/repeatLines/1"
+  ],
+  "synthesis_text": "接受过两位的赐福，这双手也还听我的。",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "reference_audio": "docs/evidence/current/protagonist-voice-trial-2026-10-24/qwen-v1/nate-a-raw.wav",
+  "reference_sha256": "87d6ad4026ffefbcb26ce8e40d487ee4ab1ef6e73722b0ed04eac9f13bf7eb94",
+  "seed": 43747372,
+  "attempt": 0,
+  "batch_ids": [
+    "nate_1752d9ac2b36e45d",
+    "nate_30922850386db4ce"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 250,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 3.56,
+  "raw_duration_seconds": 4.0,
+  "peak_dbfs": -4.807,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.99057,
+  "gain_db": -1.552,
+  "batch_generation_seconds": 10.187,
+  "peak_cuda_mib": 4713.7,
+  "output_sha256": "93fb68ec3db4cb48a719afdb4dc535ecde3cd7b6b54e3d08b6aa6c494f75f14f",
+  "raw_sha256": "901b8e4af9091ba4cbae8419195ce1bca986d17e0bd60548e14823c87c888ca3",
+  "subjective_review": "Reference voice approved; individual line subjective review pending."
+}

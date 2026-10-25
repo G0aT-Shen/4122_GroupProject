@@ -1,0 +1,59 @@
+{
+  "id": "nate_bfb5e6b555bec47e",
+  "speaker": "奈特·沃德",
+  "text": "我退开过了，可那股热还是贴着我。",
+  "resource": "Audio/Dialogue/nate_bfb5e6b555bec47e",
+  "mode": "speech",
+  "locations": [
+    "godConversations/sun_ambient_02/lines/1"
+  ],
+  "synthesis_text": "我退开过了，可那股热还是贴着我。",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "reference_audio": "docs/evidence/current/protagonist-voice-trial-2026-10-24/qwen-v1/nate-a-raw.wav",
+  "reference_sha256": "87d6ad4026ffefbcb26ce8e40d487ee4ab1ef6e73722b0ed04eac9f13bf7eb94",
+  "seed": 43732176,
+  "attempt": 0,
+  "batch_ids": [
+    "nate_6c875bd98d46e2f2",
+    "nate_bfb5e6b555bec47e"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 172,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 3.26,
+  "raw_duration_seconds": 3.92,
+  "peak_dbfs": -5.321,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.98719,
+  "gain_db": -0.907,
+  "batch_generation_seconds": 8.453,
+  "peak_cuda_mib": 4704.0,
+  "output_sha256": "34ef5ab9dc21db83a7a9e12da8ee33d4fd5bde21a290fc462fb561b8a96ea55b",
+  "raw_sha256": "ebf64df0d38000e4969a0c374647d864e79022d4b53bae0c09dc5e0109c993ae",
+  "subjective_review": "Reference voice approved; individual line subjective review pending."
+}

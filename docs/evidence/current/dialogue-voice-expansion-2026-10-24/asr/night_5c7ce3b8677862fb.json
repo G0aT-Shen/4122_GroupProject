@@ -1,0 +1,14 @@
+{
+  "id": "night_5c7ce3b8677862fb",
+  "expected": "我说的是你身边的声音。",
+  "recognized": "我说的是你身边的声音",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "3c5e0ecef8d2cbe2959323938e4df3e7ddcc443753a2e8f5bf86c5e890110cea",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

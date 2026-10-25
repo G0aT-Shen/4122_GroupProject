@@ -1,0 +1,14 @@
+{
+  "id": "nate_1a4aeafd1ca3df4c",
+  "expected": "里面还是冷的。",
+  "recognized": "里面还是冷的",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "10a197036e3062b53f39ce653ed84771cbaa33a8ac12d5b449c2e06a024cd56b",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

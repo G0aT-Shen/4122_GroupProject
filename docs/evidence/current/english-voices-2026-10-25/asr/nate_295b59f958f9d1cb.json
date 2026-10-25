@@ -1,0 +1,14 @@
+{
+  "id": "nate_295b59f958f9d1cb",
+  "expected": "I watched the plate reach the bottom of the groove. The listening window is sealed.",
+  "recognized": "I watched the plate reach the bottom of the groove. The listening window is sealed.",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "3879ea6f672dae810d1d5325f48cfd2e8285282c988677374853302343064b42",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

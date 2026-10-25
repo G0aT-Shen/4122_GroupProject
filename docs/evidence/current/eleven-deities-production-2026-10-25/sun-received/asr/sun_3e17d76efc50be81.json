@@ -1,0 +1,25 @@
+{
+  "id": "sun_3e17d76efc50be81",
+  "expected": "我已经听见了。",
+  "recognized": "我已经听见了",
+  "model": "sherpa-onnx-sensevoice-int8",
+  "source_sha256": "ffc7ff2fdd17d2cf0ef8c2f8c98a86129f14f713558a7c18631c7c384612beaa",
+  "text_prompt": null,
+  "pinyin_edit_distance": 0,
+  "best_catalog_matches": [
+    {
+      "distance": 0,
+      "id": "sun_3e17d76efc50be81"
+    },
+    {
+      "distance": 5,
+      "id": "sun_18941194d86f928c"
+    },
+    {
+      "distance": 5,
+      "id": "sun_8eae64a4c4fbc4f3"
+    }
+  ],
+  "status": "screen_pass",
+  "listened": false
+}

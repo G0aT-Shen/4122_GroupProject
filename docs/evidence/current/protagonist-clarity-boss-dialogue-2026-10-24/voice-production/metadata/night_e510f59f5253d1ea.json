@@ -1,0 +1,60 @@
+{
+  "id": "night_e510f59f5253d1ea",
+  "speaker": "缄夜",
+  "text": "你不念，我也听得见你喘气。",
+  "resource": "Audio/Dialogue/night_e510f59f5253d1ea",
+  "mode": "speech",
+  "locations": [
+    "blessingAcquisitionConversations/night_after_sun/fatherDeathLines/2"
+  ],
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "reference_audio": "docs/evidence/current/deity-voice-integration-2026-10-21/sources/night-original-dry.wav",
+  "reference_sha256": "f2b37320adca4ef033d77f540d988de91e4974da24a3a6751c5aaa7c8d253a20",
+  "seed": 47985243,
+  "attempt": 0,
+  "batch_ids": [
+    "night_1f86cef38ed90222",
+    "night_e510f59f5253d1ea"
+  ],
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 165,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0.12,
+    "rt60": 0.6,
+    "ir_seed": 4122400,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 3.94,
+  "raw_duration_seconds": 3.52,
+  "peak_dbfs": -9.915,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.98395,
+  "gain_db": -3.417,
+  "batch_generation_seconds": 7.547,
+  "peak_cuda_mib": 4649.4,
+  "output_sha256": "ef4300bc798a3d8424aaae2f5559d3ccf3cb402bc2e0547fdfa319ac4690d18e",
+  "raw_sha256": "31c7f534d2da4d1dd30c4405b8d77b1cd0b2629b50a4ad34ba8a2838a009054a",
+  "subjective_review": "Reference voice approved; individual line subjective review pending.",
+  "reused_from_previous_production": "docs\\evidence\\current\\dialogue-voice-expansion-2026-10-24"
+}

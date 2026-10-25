@@ -1,0 +1,14 @@
+{
+  "id": "nate_f09143a29a1976ce",
+  "expected": "你看得见我的手，也不代表这只手就归你。",
+  "recognized": "你看得見我的手也不代表這隻手就歸你",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "a2fdbc49be378f9fe86de37e9be703a62fd157907255b7680f3f398baf8800ba",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

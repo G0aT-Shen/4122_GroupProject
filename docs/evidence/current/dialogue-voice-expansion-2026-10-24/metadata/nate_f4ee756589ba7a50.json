@@ -1,0 +1,57 @@
+{
+  "id": "nate_f4ee756589ba7a50",
+  "speaker": "奈特·沃德",
+  "text": "父亲死在听室。肉上的印痕也对得上。",
+  "resource": "Audio/Dialogue/nate_f4ee756589ba7a50",
+  "mode": "speech",
+  "locations": [
+    "blessingAcquisitionConversations/sun_after_maw/fatherDeathLines/1"
+  ],
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "reference_audio": "docs/evidence/current/protagonist-voice-trial-2026-10-24/qwen-v1/nate-a-raw.wav",
+  "reference_sha256": "87d6ad4026ffefbcb26ce8e40d487ee4ab1ef6e73722b0ed04eac9f13bf7eb94",
+  "seed": 47552139,
+  "attempt": 0,
+  "batch_ids": [
+    "nate_e3ecc1dc8a9681bb",
+    "nate_f4ee756589ba7a50"
+  ],
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 180,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 3.6,
+  "raw_duration_seconds": 4.24,
+  "peak_dbfs": -3.313,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.99162,
+  "gain_db": -0.859,
+  "batch_generation_seconds": 7.281,
+  "peak_cuda_mib": 4649.4,
+  "output_sha256": "1bfe0ae290f8da6cee56a635eb21a7619d8b2814bd9ee92aa2692144e759a51b",
+  "raw_sha256": "6a771f3b42b151d6cc0f1a2c3113ddc6362fd2fd0db937f7a7fec02b7e772e3d",
+  "subjective_review": "Reference voice approved; individual line subjective review pending."
+}

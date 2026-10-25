@@ -1,0 +1,14 @@
+{
+  "id": "nate_5c60f8e84d874bac",
+  "expected": "钟已经不响了。声音在管里面。",
+  "recognized": "終已經不響了,聲音在管裏面",
+  "character_error_rate": 0.0833,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "01781e4d2b8e262a4c1ef6dfd93d96594cc4f80cb389bda65abb6ac23fb26c49",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

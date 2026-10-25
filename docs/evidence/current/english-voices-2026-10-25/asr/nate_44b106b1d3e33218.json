@@ -1,0 +1,14 @@
+{
+  "id": "nate_44b106b1d3e33218",
+  "expected": "The voices are coming from the pipe opening. I'll look there.",
+  "recognized": "The voices are coming from the pipe opening. I'll look there.",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "4511088a19cd56ba70fb7e44b35e4a1ce0ea8d58f1b50a76b5c47abfa50445d5",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

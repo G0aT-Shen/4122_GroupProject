@@ -1,0 +1,60 @@
+{
+  "id": "nate_63cab542de1a0c5b",
+  "speaker": "奈特·沃德",
+  "text": "The falling plate only sealed the listening window. I didn't trade my body for it.",
+  "mode": "speech",
+  "resource": "Audio/Dialogue/en/nate_63cab542de1a0c5b",
+  "source_text": "铜片落下只是封住听窗，不是拿我的身体跟谁做交易。",
+  "synthesis_text": "The falling plate only sealed the listening window. I didn't trade my body for it.",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "language": "English",
+  "reference_audio": "docs/evidence/current/protagonist-voice-trial-2026-10-24/qwen-v1/nate-a-raw.wav",
+  "reference_sha256": "87d6ad4026ffefbcb26ce8e40d487ee4ab1ef6e73722b0ed04eac9f13bf7eb94",
+  "seed": 44128638,
+  "attempt": 0,
+  "batch_ids": [
+    "nate_63cab542de1a0c5b",
+    "nate_1b99c710293ed272"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 177,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 6.1,
+  "raw_duration_seconds": 6.16,
+  "peak_dbfs": -5.297,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.98274,
+  "gain_db": -1.481,
+  "contrast_speaker": null,
+  "contrast_reference_cosine": null,
+  "batch_generation_seconds": 12.515,
+  "peak_cuda_mib": 4734.0,
+  "output_sha256": "844008cefc5127b2a6e581b9fb31a33efa033cce1960e2e9da16597f63146fd4",
+  "raw_sha256": "8b41353452f451656fd43678ed6154d4a0ab39c0fa8dbf94c4ccd5c917f68b3f",
+  "subjective_review": "Original voice approved; cross-language timbre and individual English performance require subjective review."
+}

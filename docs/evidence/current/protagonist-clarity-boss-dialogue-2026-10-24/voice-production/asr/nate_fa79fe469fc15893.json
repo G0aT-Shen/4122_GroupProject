@@ -1,0 +1,14 @@
+{
+  "id": "nate_fa79fe469fc15893",
+  "expected": "上次接受赐福，也没把这只手交给谁。这次也一样。",
+  "recognized": "上次接受賜福,也沒把這隻手交給誰。這次也一樣。",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "2bf053a8894803a72d8c08c29144bb052c0502ee0cea9d98e4cc1184cadd333e",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

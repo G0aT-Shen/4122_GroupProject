@@ -1,0 +1,14 @@
+{
+  "id": "nate_974faede3cf4d60c",
+  "expected": "我知道自己说过什么。",
+  "recognized": "我知道自己說過什麼",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "fa0d79767382a4549bc3805db5ece732d6a70636ce8a6b7dd846a83c1f118a40",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

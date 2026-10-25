@@ -1,0 +1,59 @@
+{
+  "id": "night_a7620b95315711e3",
+  "speaker": "缄夜",
+  "text": "腥味盖着纸。你的声音倒稳了。",
+  "resource": "Audio/Dialogue/night_a7620b95315711e3",
+  "mode": "speech",
+  "locations": [
+    "blessingAcquisitionConversations/night_after_maw/fatherDeathLines/0"
+  ],
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "reference_audio": "docs/evidence/current/deity-voice-integration-2026-10-21/sources/night-original-dry.wav",
+  "reference_sha256": "f2b37320adca4ef033d77f540d988de91e4974da24a3a6751c5aaa7c8d253a20",
+  "seed": 53650446,
+  "attempt": 0,
+  "batch_ids": [
+    "night_a7620b95315711e3",
+    "night_c881ebd0a6fb062c"
+  ],
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 165,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0.12,
+    "rt60": 0.6,
+    "ir_seed": 4122400,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 4.4,
+  "raw_duration_seconds": 4.48,
+  "peak_dbfs": -11.174,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.98373,
+  "gain_db": -3.324,
+  "batch_generation_seconds": 7.406,
+  "peak_cuda_mib": 4649.4,
+  "output_sha256": "5f02644d7d8c54400eb6abd6d24539a568a7cc712f7f0aa67acd6597f373fea4",
+  "raw_sha256": "e27c73eb3ef539605f15f53fb3dec6d60f9349288e80d54b77028821e77f555f",
+  "subjective_review": "Reference voice approved; individual line subjective review pending."
+}

@@ -1,0 +1,59 @@
+{
+  "id": "nate_12f394eff9f1e3b5",
+  "speaker": "奈特·沃德",
+  "text": "那扇门始终没有打开。我也不会进去，替父亲坐上那个位置。",
+  "resource": "Audio/Dialogue/nate_12f394eff9f1e3b5",
+  "mode": "speech",
+  "locations": [
+    "godConversations/sun_multirun_sealed_02/lines/1"
+  ],
+  "synthesis_text": "那扇门始终没有打开。我也不会进去，替父亲坐上那个位置。",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "reference_audio": "docs/evidence/current/protagonist-voice-trial-2026-10-24/qwen-v1/nate-a-raw.wav",
+  "reference_sha256": "87d6ad4026ffefbcb26ce8e40d487ee4ab1ef6e73722b0ed04eac9f13bf7eb94",
+  "seed": 52761272,
+  "attempt": 0,
+  "batch_ids": [
+    "nate_12f394eff9f1e3b5",
+    "nate_ee0fdcf9a21f7eae"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 258,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 5.9,
+  "raw_duration_seconds": 5.84,
+  "peak_dbfs": -4.43,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.99082,
+  "gain_db": -0.771,
+  "batch_generation_seconds": 11.032,
+  "peak_cuda_mib": 4713.7,
+  "output_sha256": "731b4d9341a23b363ca2dd87e67c9cf9854e80d43ce347c1f587226ded69768f",
+  "raw_sha256": "47291e4c95619680e58e5b40feecc89507ae40f5f6c223d32ca12181939b0fbb",
+  "subjective_review": "Reference voice approved; individual line subjective review pending."
+}

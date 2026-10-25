@@ -1,0 +1,14 @@
+{
+  "id": "nate_3e72eb0872ca108a",
+  "expected": "那道听窗不该继续敞着，让里面的声音传出来。",
+  "recognized": "那道听窗不该继续唱着,让里面的声音传出来。",
+  "character_error_rate": 0.0526,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "f497b64b7a966caa604a0cb30a1db46374f1a99064ddec60bbb58e788bf491a8",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

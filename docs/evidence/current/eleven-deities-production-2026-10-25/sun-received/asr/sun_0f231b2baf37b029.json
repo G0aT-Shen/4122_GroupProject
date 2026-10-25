@@ -1,0 +1,25 @@
+{
+  "id": "sun_0f231b2baf37b029",
+  "expected": "你替自己的目光，留了多少地方。",
+  "recognized": "你替自己的目光留了多少地方",
+  "model": "sherpa-onnx-sensevoice-int8",
+  "source_sha256": "0c746cab22d4877652f1d04e62496cadb4b59b9b47405602f3d01faeb7137091",
+  "text_prompt": null,
+  "pinyin_edit_distance": 0,
+  "best_catalog_matches": [
+    {
+      "distance": 0,
+      "id": "sun_0f231b2baf37b029"
+    },
+    {
+      "distance": 10,
+      "id": "sun_9d91361c20c763d5"
+    },
+    {
+      "distance": 11,
+      "id": "sun_4565dfea16dd6d59"
+    }
+  ],
+  "status": "screen_pass",
+  "listened": false
+}

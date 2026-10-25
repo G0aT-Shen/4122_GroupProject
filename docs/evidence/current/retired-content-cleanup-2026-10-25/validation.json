@@ -1,0 +1,188 @@
+{
+  "retiredFiles": 1904,
+  "retiredBytes": 603051175,
+  "allRetiredFilesAbsent": true,
+  "survivingRetiredFiles": [],
+  "removedAssetGuids": 9,
+  "remainingRemovedGuidReferences": [],
+  "preservedUnityProjectFilesChecked": 3156,
+  "changedPreservedUnityFiles": [],
+  "scenePrefabAnimationDependencyCount": 604,
+  "scenePrefabAnimationDependenciesUnchanged": true,
+  "unityImport": {
+    "editorVersion": "6000.6.2f1",
+    "isCompiling": false,
+    "isUpdating": false,
+    "scriptCompilationFailed": false,
+    "staleRemovedAssets": [],
+    "missingRequiredSprites": []
+  },
+  "approvedVoiceSourcesAndParameters": [
+    {
+      "voice": "whisper_maw",
+      "field": "source_file",
+      "exists": true,
+      "hashMatches": true
+    },
+    {
+      "voice": "whisper_maw",
+      "field": "reference_dry",
+      "exists": true,
+      "hashMatches": true
+    },
+    {
+      "voice": "whisper_maw",
+      "field": "processing_metadata",
+      "exists": true
+    },
+    {
+      "voice": "whisper_maw",
+      "field": "generation_metadata",
+      "exists": true
+    },
+    {
+      "voice": "whisper_sun",
+      "field": "source_file",
+      "exists": true,
+      "hashMatches": true
+    },
+    {
+      "voice": "whisper_sun",
+      "field": "reference_dry",
+      "exists": true,
+      "hashMatches": true
+    },
+    {
+      "voice": "whisper_sun",
+      "field": "processing_metadata",
+      "exists": true
+    },
+    {
+      "voice": "whisper_sun",
+      "field": "generation_metadata",
+      "exists": true
+    },
+    {
+      "voice": "whisper_sun",
+      "field": "tts_metadata",
+      "exists": true
+    },
+    {
+      "voice": "whisper_night",
+      "field": "source_file",
+      "exists": true,
+      "hashMatches": true
+    },
+    {
+      "voice": "whisper_night",
+      "field": "reference_dry",
+      "exists": true,
+      "hashMatches": true
+    },
+    {
+      "voice": "whisper_night",
+      "field": "processing_metadata",
+      "exists": true
+    },
+    {
+      "voice": "whisper_night",
+      "field": "generation_metadata",
+      "exists": true
+    },
+    {
+      "voice": "whisper_night",
+      "field": "spatial_metadata",
+      "exists": true
+    },
+    {
+      "voice": "whisper_night",
+      "field": "spatial_recipe",
+      "exists": true
+    }
+  ],
+  "playerSaveFilesChecked": 6,
+  "changedPlayerSaveFiles": [],
+  "unexpectedOtherChanges": [],
+  "layoutCheck": {
+    "ok": true,
+    "files_checked": 8775,
+    "markdown_documents": 177,
+    "development_documents_credited": 132,
+    "local_links_checked": 1938,
+    "retired_paths_checked": 50,
+    "errors": []
+  },
+  "backup": {
+    "ok": true,
+    "archive": "E:\\4122Game\\4122_GroupProject\\tmp\\retired-2026-10-25\\retired-files.zip",
+    "sha256": "65c640d9d76cf864ae6537166ff8f7c2a3b8159fe08fc9a0bac4da077e4dc055",
+    "files": 1904,
+    "originalBytes": 603051175,
+    "archiveBytes": 573027048
+  },
+  "independentReview": "Read-only second-agent review confirmed removed sources, GUIDs, selected audio hashes and active tmp inputs.",
+  "limitations": [
+    "No subjective audio listening, manual full run, or new standalone build.",
+    "With domain reload disabled, PlayMode returned zero cases. Temporarily restoring normal domain reload ran all six selected tests. The CLI lost its status across domain reload; results are verified from the new native Unity XML and all six test-case nodes. Original EditorSettings and preview scene were restored.",
+    "CLI readiness helper expects Unity 2022 and rejects this Unity 6000.6.2f1 project; actual ready/import/compile state was checked inside the running Editor."
+  ],
+  "visualInspection": [
+    "Reviewed captured cathedral-1280x720.png and hardware-open.png: current map, built-in pipes, separate bell/manifold, lamp and window hardware remain visible. This is a runtime render check, not aesthetic approval."
+  ],
+  "playmodeTests": {
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0,
+    "durationSeconds": 26.4313341,
+    "source": "Unity native TestResults.xml",
+    "startUtc": "2026-10-24 20:19:16Z",
+    "endUtc": "2026-10-24 20:19:42Z",
+    "tests": [
+      {
+        "name": "Whisper.Tests.PlayMode.BossCathedralRebuildPlayModeTests.RegisteredCoverAndWallHardwareRemainReachableAndRenderAtTwoAspects",
+        "result": "Passed",
+        "duration": "2.560956"
+      },
+      {
+        "name": "Whisper.Tests.PlayMode.RoomExpansionGameplayPlayModeTests.DrydockCargoSortsAndFadesAgainstTheActualPlayerSilhouette",
+        "result": "Passed",
+        "duration": "0.873308"
+      },
+      {
+        "name": "Whisper.Tests.PlayMode.RoomExpansionGameplayPlayModeTests.DrydockUpperAndLowerBridgesCarryTheRealPlayerBodyInBothDirections",
+        "result": "Passed",
+        "duration": "2.248673"
+      },
+      {
+        "name": "Whisper.Tests.PlayMode.RoomExpansionGameplayPlayModeTests.EveryNewArtworkHasLiveCollisionReachableContentAndOneSettlement",
+        "result": "Passed",
+        "duration": "13.250385"
+      },
+      {
+        "name": "Whisper.Tests.PlayMode.RoomExpansionGameplayPlayModeTests.MainAndAlternativeRoutesCompleteSixToEightRoomsWithoutReturning",
+        "result": "Passed",
+        "duration": "6.673184"
+      },
+      {
+        "name": "Whisper.Tests.PlayMode.RoomExpansionGameplayPlayModeTests.RigidbodyEnemyRoundsAnObstacleInsteadOfStickingToItsFront",
+        "result": "Passed",
+        "duration": "0.758785"
+      }
+    ]
+  },
+  "audioEditmodeTests": {
+    "phase": "finished",
+    "runId": "66aad046-5997-49a4-83fb-dd9861e6d43e",
+    "mode": "editMode",
+    "startedUtc": "2026-10-24T20:17:48.4542533Z",
+    "finishedUtc": "2026-10-24T20:17:51.9371395Z",
+    "durationSeconds": 0.331954,
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "inconclusive": 0,
+    "failures": [],
+    "message": "All tests passed"
+  },
+  "ok": true
+}

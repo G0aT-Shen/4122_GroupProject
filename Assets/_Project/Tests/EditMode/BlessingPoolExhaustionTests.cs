@@ -83,5 +83,23 @@ namespace Whisper.Tests.EditMode
             CollectionAssert.AreEqual(survivors, reopened.Candidates.Select(card => card.Id));
             Assert.That(_service.TryConfirm("cached", acquired), Is.False);
         }
+
+        [Test] public void PreparedWorldRewardDropsAnAcquiredCardWithoutChangingItsGodOrSurvivors()
+        {
+            var prepared = _service.PrepareOffer("ground-gift", 20261021, BlessingGod.DevouringMaw);
+            var acquired = prepared.Candidates[0].Id;
+            var survivors = prepared.Candidates.Skip(1).Select(card => card.Id).ToArray();
+            Acquire(acquired);
+            var changes = 0;
+            _service.OfferChanged += _ => changes++;
+            var filtered = _service.PrepareOffer("ground-gift", 20261021);
+            Assert.That(filtered.God, Is.EqualTo(prepared.God));
+            Assert.That(filtered.SanAtOpen, Is.EqualTo(prepared.SanAtOpen));
+            CollectionAssert.AreEqual(survivors, filtered.Candidates.Select(card => card.Id));
+            Assert.That(_service.PendingOffer, Is.Null);
+            Assert.That(changes, Is.Zero);
+            Assert.That(_service.OpenOffer("ground-gift", 20261021), Is.SameAs(filtered));
+            Assert.That(_service.TryConfirm("ground-gift", acquired), Is.False);
+        }
     }
 }

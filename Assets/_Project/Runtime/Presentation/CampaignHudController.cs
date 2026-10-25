@@ -24,6 +24,7 @@ namespace Whisper.Presentation
         private RectTransform _root, _safeArea, _shade, _modalPanel, _modalBody, _settings, _statsPanel;
         private UnityEngine.UI.Image _tint, _healthBar, _sanBar;
         private readonly List<UnityEngine.UI.Image> _sanEdges = new();
+        private readonly List<UnityEngine.UI.Image> _heldGodIcons = new();
         private TextMeshProUGUI _room, _health, _san, _held, _hint, _notice, _status, _modalTitle, _godWhisper, _controlsHint;
         private UnityEngine.UI.Button _cancel, _mist, _sacrifice, _openOwned;
         private readonly BlessingUiBinding _binding = new();
@@ -130,17 +131,28 @@ namespace Whisper.Presentation
             _san = LabelAt("sanValue", stats.transform, "", 23, CanvasUi.Paper, new Vector2(22, -126), new Vector2(-20, -86));
             _sanBar = Bar("sanBar", stats.transform, new Vector2(22, -146), new Vector2(-22, -136), new Color32(96, 158, 162, 255));
             _status = LabelAt("combatStatus", stats.transform, "", 19, CanvasUi.Muted, new Vector2(22, -211), new Vector2(-20, -151));
+            BuildCombatReadouts();
 
             _room = CanvasUi.Text("roomName", _safeArea, "", 29, CanvasUi.Paper, true);
             Place(_room.rectTransform, new Vector2(.3f, 1), new Vector2(.7f, 1), new Vector2(10, -78), new Vector2(-10, -22));
             _room.alignment = TextAlignmentOptions.Center;
             var settingsButton = CanvasUi.Button("openSettings", _safeArea, "Esc  /  设置", OpenSettings);
+            _settingsButton = settingsButton;
             Place((RectTransform)settingsButton.transform, Vector2.one, Vector2.one, new Vector2(-238, -82), new Vector2(-28, -28));
             _openOwned = CanvasUi.Button("openOwned", _safeArea, "已获赐福", OpenOwned);
             Place((RectTransform)_openOwned.transform, Vector2.one, Vector2.one, new Vector2(-464, -82), new Vector2(-254, -28));
             _held = CanvasUi.Text("heldGods", _safeArea, "", 21, CanvasUi.Muted);
             _held.alignment = TextAlignmentOptions.TopRight;
             Place(_held.rectTransform, Vector2.one, Vector2.one, new Vector2(-600, -162), new Vector2(-28, -96));
+            _held.margin = new Vector4(168, 0, 0, 0);
+            for (var i = 0; i < 3; i++)
+            {
+                var icon = CanvasUi.Image("HeldDeity" + i, _held.transform, Color.white);
+                Place(icon.rectTransform, new Vector2(0, .5f), new Vector2(0, .5f),
+                    new Vector2(i * 54, -24), new Vector2(i * 54 + 48, 24));
+                icon.gameObject.SetActive(false);
+                _heldGodIcons.Add(icon);
+            }
             var bottom = CanvasUi.Image("bottomPanel", _safeArea, new Color32(13, 22, 29, 220));
             Place(bottom.rectTransform, Vector2.zero, new Vector2(.74f, 0), new Vector2(28, 26), new Vector2(-18, 151));
             _hint = LabelAt("interactionHint", bottom.transform, "", 24, CanvasUi.Paper, new Vector2(20, -45), new Vector2(-16, -6));
@@ -205,6 +217,7 @@ namespace Whisper.Presentation
             var fitter = _modalBody.gameObject.AddComponent<UnityEngine.UI.ContentSizeFitter>();
             fitter.verticalFit = UnityEngine.UI.ContentSizeFitter.FitMode.PreferredSize;
             var scroll = scrollRoot.gameObject.AddComponent<UnityEngine.UI.ScrollRect>();
+            _modalScroll = scroll;
             scroll.viewport = viewport.rectTransform;
             scroll.content = _modalBody;
             scroll.horizontal = false;
@@ -236,12 +249,14 @@ namespace Whisper.Presentation
             if (_audio != null) _audio.enabled = false;
             PresentationSettings.Changed -= SettingsChanged;
             _menu = Menu.None;
+            ClearModalFocus();
             PresentationSettings.Save();
         }
         private void MarkDirty() => _dirty = true;
         private void RunStarted()
         {
             _menu = Menu.None;
+            ClearModalFocus();
             HideBlessingView();
             _binding.Bind(_campaign.Blessings);
             _audio.Bind(_campaign.Blessings);
@@ -255,9 +270,18 @@ namespace Whisper.Presentation
         {
             if (!Ready) TryInitialize();
             if (!Ready || _campaign == null) return;
+            if (_campaign.SanCollapseActive) { _campaign.ConsumePresentationInput(); return; }
+            if (_campaign.StartMenu?.IsOpen == true)
+            {
+                _campaign.ConsumePresentationInput();
+                if (_campaign.PlayerInput != null) _campaign.PlayerInput.PointerBlocked = true;
+                return;
+            }
+            UpdateInputHints();
+            if (_campaign.RoomSupplyOpen) return;
             // Query before player Update, including the first pointer-down frame.
             var blocked = _campaign.DebugPanelOpen || (_campaign.Narrative?.Presenter?.PointerOverUi ?? false) ||
-                _menu != Menu.None || _binding.Offer != null || _campaign.RoomChoiceOpen;
+                _menu != Menu.None || _binding.Offer != null || BlessingTransitionBusy || AcquisitionDialogue || _campaign.RoomChoiceOpen;
             if (!blocked && Mouse.current != null && EventSystem.current != null)
             {
                 if (_pointerSystem != EventSystem.current)
@@ -269,8 +293,7 @@ namespace Whisper.Presentation
                 blocked = _pointerHits.Count > 0;
             }
             if (_campaign.PlayerInput != null) _campaign.PlayerInput.PointerBlocked = blocked;
-            if (_menu != Menu.None && Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame) CancelModal();
-            else OnBlessingInput();
+            if (!HandleModalInput()) OnBlessingInput();
         }
         private void LateUpdate() { if (Ready && _campaign != null) Refresh(); }
 
@@ -282,17 +305,21 @@ namespace Whisper.Presentation
                 _safeArea.anchorMin = new Vector2(safe.xMin / Screen.width, safe.yMin / Screen.height);
                 _safeArea.anchorMax = new Vector2(safe.xMax / Screen.width, safe.yMax / Screen.height);
             }
-            _visibility.alpha = _campaign.DebugPanelOpen ? 0 : 1;
-            _visibility.blocksRaycasts = _visibility.interactable = !_campaign.DebugPanelOpen;
+            var titleOpen = _campaign.StartMenu?.IsOpen == true;
+            _visibility.alpha = _campaign.DebugPanelOpen || titleOpen ? 0 : 1;
+            _visibility.blocksRaycasts = _visibility.interactable = !_campaign.DebugPanelOpen && !titleOpen;
             var san = _campaign.PlayerSan;
             var health = _campaign.PlayerHealth;
             var home = _campaign.InHome;
             var narrativeMenu = _campaign.Narrative?.MenuOpen ?? false;
             // The encounter has its own information hierarchy; avoid HUD text behind the portrait/cards.
-            Show(_safeArea, !_campaign.BlessingChoiceOpen && !(_campaign.Narrative?.Travelling ?? false) && !(_campaign.Narrative?.Facilities?.MenuOpen ?? false));
+            Show(_safeArea, !_campaign.RoomSupplyOpen && !_campaign.BossDialogueActive && !_campaign.BlessingChoiceOpen && !BlessingTransitionBusy && !AcquisitionDialogue && !(_campaign.Narrative?.Travelling ?? false) && !(_campaign.Narrative?.Facilities?.MenuOpen ?? false));
             Show(_statsPanel, !home); Show(_tint, !home); Show(_openOwned, !home); Show(_held, !home);
-            SetText(_controlsHint, home ? "WASD 移动 · E 调查 / 交谈 · Tab 档案 · Esc 家的菜单"
-                : "WASD 移动 · J / 左键连击 · 空格闪避 · Q 蓄力" + (_campaign.Prosthetics?.HasRend == true ? " · C 撕裂" : "") + " · Tab 档案 · Esc 设置");
+            SetText(_controlsHint, _campaign.PostVictoryInvestigation
+                ? (_usingGamepad ? "左摇杆 移动 · X 调查 · Select 档案 · R 归岸" : "WASD 移动 · E 调查 · Tab 档案 · R 归岸")
+                : ControlsHint(home));
+            ButtonText(_settingsButton, _usingGamepad ? "Start  /  设置" : "Esc  /  设置");
+            ButtonText(_openOwned, _usingGamepad ? "十字键 ↑  /  赐福" : "I  /  已获赐福");
             SetText(_room, _campaign.RoomTitle);
             if (_statsDirty)
             {
@@ -303,27 +330,37 @@ namespace Whisper.Presentation
                 SetBar(_sanBar, _sanModel.Percent * .01f);
                 ApplySanAppearance(_sanModel.Current);
             }
-            SetText(_hint, _campaign.InteractionHint);
+            SetText(_hint, SanFeedbackModel.ObscureHint(GameLocalization.Translate(_campaign.InteractionHint), san.Current,
+                PresentationSettings.SanIntensity, home || _campaign.SanCollapseActive));
             SetText(_notice, _campaign.Notice);
             SetText(_godWhisper, _campaign.Soundscape != null && !(_campaign.Narrative?.StoryOccupiesVoice ?? false) ? _campaign.Soundscape.Subtitle : "");
             Show(_godWhisper, !string.IsNullOrEmpty(_godWhisper.text));
-            SetText(_held, $"赐福 {_binding.Owned.Count}   ·   " + string.Join(" / ", _binding.HeldGods.Select(_campaign.DisplayGodName)));
+            SetText(_held, $"打捞铜币 {_campaign.RunCoins}   ·   赐福 {_binding.Owned.Count}\n" + string.Join(" / ", _binding.HeldGods.Select(_campaign.DisplayGodName)));
+            for (var i = 0; i < _heldGodIcons.Count; i++)
+            {
+                var visible = i < _binding.HeldGods.Count;
+                _heldGodIcons[i].gameObject.SetActive(visible);
+                if (visible) ContentIconCatalog.Apply(_heldGodIcons[i], ContentIconCatalog.Deity(_binding.HeldGods[i]));
+            }
             var runtime = _campaign.BlessingRuntime;
             var status = runtime == null ? "" : $"护盾 {runtime.Shield:0.#}" + (runtime.IsHidden ? " · 潜行" : "") +
                 (runtime.NextCriticalReady ? " · 下击必暴击" : "") + (runtime.DashDefenseActive ? " · 闪避减伤" : "");
             if (_campaign.Wave > 0 && !_campaign.RoomCleared)
                 status = $"第 {_campaign.Wave} 波 · 敌人 {_campaign.ActiveEnemyCount}" + (string.IsNullOrEmpty(status) ? "" : " · " + status);
             SetText(_status, status);
-            var active = !home && !narrativeMenu && !_campaign.PresentationMenuOpen && !_campaign.BlessingChoiceOpen && !_campaign.RoomChoiceOpen &&
+            RefreshCombatReadouts(home);
+            var active = !_campaign.SanCollapseActive && !_campaign.BossDialogueActive && !home && !narrativeMenu && !_campaign.PresentationMenuOpen && !_campaign.BlessingChoiceOpen && !_campaign.RoomChoiceOpen &&
                 !_campaign.DebugPanelOpen && !health.IsDead && !_campaign.Victory;
             Show(_mist, runtime != null && runtime.Has("sun_break_mist"));
             Show(_sacrifice, runtime != null && runtime.Has("maw_sacrifice"));
             _mist.interactable = active && runtime != null && !runtime.RoomRevealed;
             _sacrifice.interactable = active && runtime != null && san.Current >= 10 && runtime.SacrificeStacks < 3;
-            ButtonText(_mist, runtime != null && runtime.RoomRevealed ? "Z · 破雾之光 · 本房已用" : "Z · 破雾之光 · 回复 6 理智");
-            ButtonText(_sacrifice, $"X · 献祭 · 10 理智 · {runtime?.SacrificeStacks ?? 0} / 3");
+            var mistKey = _usingGamepad ? "十字键 ←" : "Z";
+            var sacrificeKey = _usingGamepad ? "十字键 →" : "X";
+            ButtonText(_mist, runtime != null && runtime.RoomRevealed ? mistKey + " · 本房迷雾已破" : mistKey + " · 清雾显形 +6 理智");
+            ButtonText(_sacrifice, $"{sacrificeKey} · 献祭 · 10 理智 · {runtime?.SacrificeStacks ?? 0} / 3");
             _audio.Refresh(san.Current, home || Time.timeScale == 0 || health.IsDead || _campaign.Victory);
-            var end = !home && (health.IsDead || _campaign.Victory);
+            var end = !home && (health.IsDead || (_campaign.Victory && !_campaign.PostVictoryInvestigation && !BlessingAcquisitionActive));
             if (_dirty || !ReferenceEquals(_renderedOffer, _binding.Offer) || _renderedNode != _campaign.CurrentNodeId ||
                 _renderedChoice != _campaign.RoomChoiceOpen || _renderedEnd != end)
             {
@@ -331,7 +368,7 @@ namespace Whisper.Presentation
                 _renderedChoice = _campaign.RoomChoiceOpen; _renderedEnd = end;
                 RenderModal(end);
             }
-            RefreshBlessingView(_menu == Menu.None && !home && !end && !narrativeMenu && !_campaign.DebugPanelOpen);
+            RefreshBlessingView(!_campaign.SanCollapseActive && _menu == Menu.None && !home && !end && !narrativeMenu && !_campaign.DebugPanelOpen && !_campaign.RoomSupplyOpen);
         }
 
         private void ApplySanAppearance(int san)
@@ -352,6 +389,7 @@ namespace Whisper.Presentation
         { if (element != null && element.gameObject.activeSelf != visible) element.gameObject.SetActive(visible); }
         private bool Command()
         {
+            if (_campaign.SanCollapseActive) return false;
             if (_lastCommandFrame == Time.frameCount) return false;
             _lastCommandFrame = Time.frameCount;
             _campaign.ConsumePresentationInput();
@@ -359,14 +397,14 @@ namespace Whisper.Presentation
         }
         public void OpenSettings()
         {
-            if (!Ready || _campaign.DebugPanelOpen || !Command()) return;
+            if (!Ready || _campaign.StartMenu?.IsOpen == true || BlessingTransitionBusy || AcquisitionDialogue || _campaign.DebugPanelOpen || !Command()) return;
             _menu = Menu.Settings;
             foreach (var refresh in _settingRefreshers) refresh();
             _campaign.SetPresentationMenu(true); _dirty = true;
         }
-        private void OpenOwned()
+        public void OpenOwned()
         {
-            if (!Ready || !Command()) return;
+            if (!Ready || _campaign.StartMenu?.IsOpen == true || BlessingTransitionBusy || AcquisitionDialogue || !Command()) return;
             _menu = Menu.Owned; _campaign.SetPresentationMenu(true); _dirty = true;
         }
         private void CancelModal()
@@ -391,24 +429,28 @@ namespace Whisper.Presentation
         private void RenderModal(bool end)
         {
             ClearModalBody();
-            var visible = _menu != Menu.None || (!_campaign.InHome && (end || (_binding.Offer == null && _campaign.RoomChoiceOpen)));
+            var visible = !_campaign.RoomSupplyOpen && (_menu != Menu.None || (!_campaign.InHome && (end || (_binding.Offer == null && _campaign.RoomChoiceOpen))));
             Show(_shade, visible); Show(_settings, _menu == Menu.Settings);
             Show(_modalBody.parent.parent, _menu != Menu.Settings); Show(_cancel, !end || _menu != Menu.None);
-            if (!visible) return;
+            if (!visible) { ClearModalFocus(); return; }
             SetModalBottomReserve(_modalBottomReserve);
             ButtonText(_cancel, _menu != Menu.None ? "Esc  /  返回" : "Esc  /  返回房间");
-            if (_menu == Menu.Settings) { SetText(_modalTitle, "暂停与设置"); return; }
+            if (_menu == Menu.Settings) { SetText(_modalTitle, "暂停与设置"); RefreshModalFocus("settings"); return; }
             if (_menu == Menu.Owned)
             {
                 SetText(_modalTitle, "已获得的赐福");
                 foreach (var card in _binding.Owned) AddDescription(card);
                 if (_binding.Owned.Count == 0) AddParagraph("尚未获得赐福。", 26, CanvasUi.Muted);
+                RefreshModalFocus("owned");
                 return;
             }
             if (end)
             {
                 SetText(_modalTitle, _campaign.Victory ? "潮蚀主教已被击败" : "缄默者倒下了");
-                AddButton(_campaign.Narrative != null ? "R  /  回家" : "R  /  重新开始", () => { if (Command()) _campaign.RestartRun(); });
+                AddButton(_campaign.Narrative != null ? "R  /  回“家”" : "R  /  重新开始", () => { if (Command()) _campaign.RestartRun(); });
+                if (_campaign.Victory && !_campaign.PlayerHealth.IsDead)
+                    AddButton("调查遗留物", () => { if (Command() && _campaign.BeginPostVictoryInvestigation()) _dirty = true; });
+                RefreshModalFocus("end");
                 return;
             }
             SetText(_modalTitle, "选择下一间房");
@@ -420,6 +462,7 @@ namespace Whisper.Presentation
                 AddButton($"{++index}  /  {_campaign.ChoiceName(id)}", () =>
                 { if (Command() && node == _campaign.CurrentNodeId && _campaign.TryTravelTo(destination)) _audio.Confirm(); });
             }
+            RefreshModalFocus("rooms:" + node);
         }
         private void ClearModalBody()
         {
@@ -442,8 +485,20 @@ namespace Whisper.Presentation
             layout.padding = new RectOffset(24, 24, 20, 20); layout.spacing = 12;
             layout.childControlWidth = layout.childControlHeight = layout.childForceExpandWidth = true;
             layout.childForceExpandHeight = false;
-            var title = CanvasUi.Text("Name", panel.transform, $"{_campaign.DisplayGodName(card.God)}  /  {card.Name}  ·  {Rarity(card.Rarity)}", 27, CanvasUi.Paper, true);
-            title.alignment = TextAlignmentOptions.TopLeft;
+            var heading = CanvasUi.Rect("Heading", panel.transform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
+            heading.gameObject.AddComponent<UnityEngine.UI.LayoutElement>().minHeight = 72;
+            var horizontal = heading.gameObject.AddComponent<UnityEngine.UI.HorizontalLayoutGroup>();
+            horizontal.spacing = 18;
+            horizontal.childControlWidth = horizontal.childControlHeight = true;
+            horizontal.childForceExpandWidth = false; horizontal.childForceExpandHeight = true;
+            var icon = CanvasUi.Image("BlessingIcon", heading, Color.white);
+            ContentIconCatalog.Apply(icon, ContentIconCatalog.Blessing(card.Id));
+            var iconLayout = icon.gameObject.AddComponent<UnityEngine.UI.LayoutElement>();
+            iconLayout.minWidth = iconLayout.preferredWidth = 72;
+            iconLayout.minHeight = iconLayout.preferredHeight = 72;
+            var title = CanvasUi.Text("Name", heading, $"{_campaign.DisplayGodName(card.God)}  /  {card.Name}  ·  {Rarity(card.Rarity)}", 27, CanvasUi.Paper, true);
+            title.alignment = TextAlignmentOptions.MidlineLeft;
+            title.gameObject.AddComponent<UnityEngine.UI.LayoutElement>().flexibleWidth = 1;
             var body = CanvasUi.Text("Description", panel.transform, card.Description + (card.IsActive ? $"\n主动消耗：{card.ActiveSanCost} 理智 / 次" : ""), 23, CanvasUi.Muted);
             body.alignment = TextAlignmentOptions.TopLeft;
         }
@@ -471,10 +526,20 @@ namespace Whisper.Presentation
             { PresentationSettings.SetSanIntensity((SanEffectIntensity)(((int)PresentationSettings.SanIntensity + 1) % 3)); refresh(); });
             Place((RectTransform)intensity.transform, new Vector2(.52f, 0), Vector2.one, new Vector2(0, 7), new Vector2(0, -7));
             _settingRefreshers.Add(refresh); refresh();
+            var languageRow = SettingsRow(8, "languageRow", "语言 / Language");
+            UnityEngine.UI.Button language = null;
+            Action refreshLanguage = () => ButtonText(language, GameLocalization.LanguageName);
+            language = CanvasUi.Button("language", languageRow, "", () =>
+            {
+                PresentationSettings.SetLanguage(GameLocalization.IsEnglish ? GameLanguage.SimplifiedChinese : GameLanguage.English);
+                refreshLanguage();
+            });
+            Place((RectTransform)language.transform, new Vector2(.52f, 0), Vector2.one, new Vector2(0, 7), new Vector2(0, -7));
+            _settingRefreshers.Add(refreshLanguage); refreshLanguage();
         }
         private RectTransform SettingsRow(int index, string name, string label)
         {
-            var row = CanvasUi.Rect(name, _settings, new Vector2(0, 1 - (index + 1) / 8f), new Vector2(1, 1 - index / 8f), Vector2.zero, Vector2.zero);
+            var row = CanvasUi.Rect(name, _settings, new Vector2(0, 1 - (index + 1) / 9f), new Vector2(1, 1 - index / 9f), Vector2.zero, Vector2.zero);
             var title = CanvasUi.Text("Title", row, label, 24, CanvasUi.Paper);
             Place(title.rectTransform, Vector2.zero, new Vector2(.48f, 1), new Vector2(0, 4), new Vector2(-16, -4));
             return row;

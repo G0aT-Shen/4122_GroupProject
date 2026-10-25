@@ -1,0 +1,25 @@
+{
+  "id": "sun_668d0c74c6a6c684",
+  "expected": "你在攥那只手。",
+  "recognized": "你在攥那只手",
+  "model": "sherpa-onnx-sensevoice-int8",
+  "source_sha256": "f4596ff02cb5391c02082ff208d7bb7a1d323948d0e002e3686b0b167b29f9eb",
+  "text_prompt": null,
+  "pinyin_edit_distance": 0,
+  "best_catalog_matches": [
+    {
+      "distance": 0,
+      "id": "sun_668d0c74c6a6c684"
+    },
+    {
+      "distance": 4,
+      "id": "sun_d64269747291cc13"
+    },
+    {
+      "distance": 5,
+      "id": "sun_bf90f8fd87e597bf"
+    }
+  ],
+  "status": "screen_pass",
+  "listened": false
+}

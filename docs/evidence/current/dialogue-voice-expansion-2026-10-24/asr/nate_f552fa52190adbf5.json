@@ -1,0 +1,14 @@
+{
+  "id": "nate_f552fa52190adbf5",
+  "expected": "接缝。还没响到骨头里。",
+  "recognized": "杰凤 还没想到骨头里",
+  "character_error_rate": 0.3333,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "20dc3459d75fd67eb2228135ed04496650d8d906e1ced530b096e552eb04beeb",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

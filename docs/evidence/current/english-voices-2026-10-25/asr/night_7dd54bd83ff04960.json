@@ -1,0 +1,14 @@
+{
+  "id": "night_7dd54bd83ff04960",
+  "expected": "But when you read it, the voice is yours.",
+  "recognized": "But when you read it, the voice is yours.",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "5c3206279eba3ce81d3aede3ce6c00816a2d7a2e6343742a4fafff5700acff7d",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

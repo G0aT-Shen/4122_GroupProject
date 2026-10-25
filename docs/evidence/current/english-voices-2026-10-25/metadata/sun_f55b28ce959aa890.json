@@ -1,0 +1,59 @@
+{
+  "id": "sun_f55b28ce959aa890",
+  "speaker": "燧日",
+  "text": "You are still willing to borrow this light.",
+  "resource": "Audio/Dialogue/en/sun_f55b28ce959aa890",
+  "mode": "speech",
+  "source_text": "你仍愿意借这道光。",
+  "synthesis_text": "You are still willing to borrow this light.",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "language": "English",
+  "reference_audio": "Assets/_Project/Resources/Audio/Harbor/whisper_sun.wav",
+  "reference_sha256": "f31285d06e9dc7ea2fae82e8f3e172583b3b02d6d5067ce9e5b2960dbc2f9f9a",
+  "seed": 46145969,
+  "attempt": 0,
+  "batch_ids": [
+    "sun_f55b28ce959aa890"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 140,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 2.48,
+  "raw_duration_seconds": 2.16,
+  "peak_dbfs": -9.634,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.93965,
+  "gain_db": 3.685,
+  "contrast_speaker": null,
+  "contrast_reference_cosine": null,
+  "batch_generation_seconds": 7.343,
+  "peak_cuda_mib": 4864.3,
+  "output_sha256": "762ee5a826cf4a35de83ddc920968d14ecc0236d759a34dc8f5cb5fd27a108ae",
+  "raw_sha256": "b45540c868b87c210d73438ea7280705edfabdd06b2d5ccaa4d7aa1ea60199cf",
+  "subjective_review": "Original voice approved; cross-language timbre and individual English performance require subjective review."
+}

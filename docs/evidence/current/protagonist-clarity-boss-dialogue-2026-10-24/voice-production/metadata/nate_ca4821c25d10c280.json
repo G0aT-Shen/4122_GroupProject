@@ -1,0 +1,59 @@
+{
+  "id": "nate_ca4821c25d10c280",
+  "speaker": "奈特·沃德",
+  "text": "主教倒下的时候，我听见远处有门合上的声音。",
+  "resource": "Audio/Dialogue/nate_ca4821c25d10c280",
+  "mode": "speech",
+  "locations": [
+    "godConversations/sun_14/lines/1"
+  ],
+  "synthesis_text": "主教倒下的时候，我听见远处有门合上的声音。",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "reference_audio": "docs/evidence/current/protagonist-voice-trial-2026-10-24/qwen-v1/nate-a-raw.wav",
+  "reference_sha256": "87d6ad4026ffefbcb26ce8e40d487ee4ab1ef6e73722b0ed04eac9f13bf7eb94",
+  "seed": 47602642,
+  "attempt": 0,
+  "batch_ids": [
+    "nate_1e61f40d56014605",
+    "nate_ca4821c25d10c280"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 227,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 3.84,
+  "raw_duration_seconds": 4.0,
+  "peak_dbfs": -4.592,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.99087,
+  "gain_db": -0.121,
+  "batch_generation_seconds": 14.766,
+  "peak_cuda_mib": 4704.0,
+  "output_sha256": "95a0a7ccc00ad341c8300c594820c838fa2a78d6075b270125481fee5b17c2bc",
+  "raw_sha256": "d33b9defa3690875ae8981696826866d399641744d7b6415ef2d7437057bc699",
+  "subjective_review": "Reference voice approved; individual line subjective review pending."
+}

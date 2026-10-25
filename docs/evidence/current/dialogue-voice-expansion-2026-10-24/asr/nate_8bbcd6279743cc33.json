@@ -1,0 +1,19 @@
+{
+  "id": "nate_8bbcd6279743cc33",
+  "expected": "验视册写的是父亲。他已经死了。",
+  "recognized": "燕氏冊冊的是父親,他已經死了。",
+  "character_error_rate": 0.2308,
+  "pinyin_error_rate": 0.0769,
+  "pinyin_edit_distance": 1,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "244e285974c6cf349bfb0b9243cb89358d690aaf03511f1b9d9e14a3ba4859a4",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false,
+  "independent_recheck": {
+    "model": "Systran/faster-whisper-medium",
+    "recognized": "艷詩冊寫的是父親,他已經死了。",
+    "pinyin_edit_distance": 0
+  }
+}

@@ -21,234 +21,149 @@
     {
       "name": "north_column",
       "rectPx": [
-        362,
-        136,
-        31,
-        55
+        360.0,
+        133.0,
+        34.67,
+        66.0
       ],
-      "footYPx": 185,
+      "footYPx": 193.0,
       "layer": "all"
     },
     {
       "name": "west_column",
       "rectPx": [
-        174,
-        196,
-        31,
-        58
+        171.0,
+        196.33,
+        34.33,
+        67.67
       ],
-      "footYPx": 249,
+      "footYPx": 259.0,
       "layer": "all"
     },
     {
       "name": "south_west_column",
       "rectPx": [
-        248,
-        256,
-        32,
-        55
+        245.0,
+        256.33,
+        35.67,
+        64.33
       ],
-      "footYPx": 304,
+      "footYPx": 317.0,
       "layer": "all"
     },
     {
       "name": "south_column",
       "rectPx": [
-        387,
-        309,
-        38,
-        60
+        389.0,
+        302.67,
+        37.0,
+        71.33
       ],
-      "footYPx": 362,
+      "footYPx": 371.0,
       "layer": "all"
     },
     {
       "name": "east_column",
       "rectPx": [
-        602,
-        225,
-        37,
-        65
+        596.67,
+        221.0,
+        39.33,
+        71.33
       ],
-      "footYPx": 282,
+      "footYPx": 289.0,
       "layer": "all"
     },
     {
-      "name": "west_pews",
+      "name": "west_listening_pews",
       "rectPx": [
-        187,
-        152,
-        120,
-        60
+        138.33,
+        157.67,
+        165.67,
+        75.67
       ],
-      "footYPx": 204,
+      "footYPx": 231.0,
       "layer": "all"
     },
     {
-      "name": "organ_cargo",
+      "name": "east_listening_pews",
       "rectPx": [
-        124,
-        95,
-        124,
-        109
+        656.67,
+        230.67,
+        132.33,
+        73.33
       ],
-      "footYPx": 197,
+      "footYPx": 300.0,
       "layer": "all"
     },
     {
-      "name": "east_pews",
+      "name": "listening_lamp",
       "rectPx": [
-        672,
-        237,
-        108,
-        69
+        573.0,
+        141.67,
+        12.0,
+        27.0
       ],
-      "footYPx": 297,
-      "layer": "all"
-    },
-    {
-      "name": "front_cargo",
-      "rectPx": [
-        509,
-        355,
-        79,
-        72
-      ],
-      "footYPx": 418,
+      "footYPx": 222.0,
       "layer": "all"
     }
   ],
   "walkablePolygonPx": [
     {
-      "x": 389,
-      "y": 133
-    },
-    {
-      "x": 802,
-      "y": 255
+      "x": 405,
+      "y": 137
     },
     {
       "x": 803,
-      "y": 270
+      "y": 285
     },
     {
-      "x": 737,
-      "y": 313
+      "x": 803,
+      "y": 301
     },
     {
-      "x": 737,
-      "y": 359
+      "x": 744,
+      "y": 337
     },
     {
-      "x": 699,
-      "y": 384
+      "x": 744,
+      "y": 371
     },
     {
-      "x": 676,
-      "y": 361
+      "x": 709,
+      "y": 390
     },
     {
-      "x": 450,
-      "y": 434
+      "x": 687,
+      "y": 367
     },
     {
-      "x": 45,
-      "y": 234
+      "x": 440,
+      "y": 451
+    },
+    {
+      "x": 48,
+      "y": 248
     }
   ],
   "obstaclePolygonsPx": [
-    {
-      "name": "altar_step_and_rear_rubble",
-      "points": [
-        {
-          "x": 361,
-          "y": 137
-        },
-        {
-          "x": 398,
-          "y": 128
-        },
-        {
-          "x": 469,
-          "y": 143
-        },
-        {
-          "x": 566,
-          "y": 178
-        },
-        {
-          "x": 617,
-          "y": 198
-        },
-        {
-          "x": 615,
-          "y": 213
-        },
-        {
-          "x": 590,
-          "y": 220
-        },
-        {
-          "x": 566,
-          "y": 208
-        },
-        {
-          "x": 446,
-          "y": 168
-        },
-        {
-          "x": 390,
-          "y": 155
-        }
-      ]
-    },
-    {
-      "name": "left_fallen_column_rubble",
-      "points": [
-        {
-          "x": 343,
-          "y": 133
-        },
-        {
-          "x": 360,
-          "y": 126
-        },
-        {
-          "x": 405,
-          "y": 141
-        },
-        {
-          "x": 408,
-          "y": 153
-        },
-        {
-          "x": 393,
-          "y": 159
-        },
-        {
-          "x": 361,
-          "y": 148
-        }
-      ]
-    },
     {
       "name": "north_column",
       "points": [
         {
           "x": 378,
-          "y": 173
+          "y": 179
         },
         {
-          "x": 392,
-          "y": 181
+          "x": 394,
+          "y": 188
         },
         {
           "x": 378,
-          "y": 189
+          "y": 197
         },
         {
-          "x": 364,
-          "y": 181
+          "x": 362,
+          "y": 188
         }
       ]
     },
@@ -256,20 +171,20 @@
       "name": "west_column",
       "points": [
         {
-          "x": 188,
-          "y": 235
-        },
-        {
-          "x": 203,
+          "x": 189,
           "y": 244
         },
         {
-          "x": 188,
-          "y": 253
+          "x": 207,
+          "y": 254
         },
         {
-          "x": 173,
-          "y": 244
+          "x": 189,
+          "y": 264
+        },
+        {
+          "x": 171,
+          "y": 254
         }
       ]
     },
@@ -277,20 +192,20 @@
       "name": "south_west_column",
       "points": [
         {
-          "x": 264,
-          "y": 291
+          "x": 263,
+          "y": 302
         },
         {
-          "x": 280,
-          "y": 300
+          "x": 281,
+          "y": 312
         },
         {
-          "x": 264,
-          "y": 309
+          "x": 263,
+          "y": 322
         },
         {
-          "x": 248,
-          "y": 300
+          "x": 245,
+          "y": 312
         }
       ]
     },
@@ -298,20 +213,20 @@
       "name": "south_column",
       "points": [
         {
-          "x": 405,
-          "y": 347
+          "x": 407,
+          "y": 355
         },
         {
-          "x": 422,
-          "y": 357
+          "x": 426,
+          "y": 366
         },
         {
-          "x": 405,
-          "y": 367
+          "x": 407,
+          "y": 377
         },
         {
           "x": 388,
-          "y": 357
+          "y": 366
         }
       ]
     },
@@ -319,165 +234,111 @@
       "name": "east_column",
       "points": [
         {
-          "x": 620,
-          "y": 268
+          "x": 615,
+          "y": 273
         },
         {
-          "x": 637,
-          "y": 278
+          "x": 634,
+          "y": 284
         },
         {
-          "x": 620,
-          "y": 288
-        },
-        {
-          "x": 603,
-          "y": 278
-        }
-      ]
-    },
-    {
-      "name": "left_pews_and_organ_base",
-      "points": [
-        {
-          "x": 143,
-          "y": 187
-        },
-        {
-          "x": 166,
-          "y": 177
-        },
-        {
-          "x": 209,
-          "y": 184
-        },
-        {
-          "x": 245,
-          "y": 190
-        },
-        {
-          "x": 284,
-          "y": 179
-        },
-        {
-          "x": 305,
-          "y": 187
-        },
-        {
-          "x": 300,
-          "y": 199
-        },
-        {
-          "x": 264,
-          "y": 210
-        },
-        {
-          "x": 211,
-          "y": 198
-        },
-        {
-          "x": 177,
-          "y": 200
-        }
-      ]
-    },
-    {
-      "name": "left_candle_stand",
-      "points": [
-        {
-          "x": 150,
-          "y": 220
-        },
-        {
-          "x": 158,
-          "y": 225
-        },
-        {
-          "x": 150,
-          "y": 230
-        },
-        {
-          "x": 142,
-          "y": 225
-        }
-      ]
-    },
-    {
-      "name": "right_candle_stand",
-      "points": [
-        {
-          "x": 677,
-          "y": 230
-        },
-        {
-          "x": 685,
-          "y": 235
-        },
-        {
-          "x": 677,
-          "y": 240
-        },
-        {
-          "x": 669,
-          "y": 235
-        }
-      ]
-    },
-    {
-      "name": "right_pews_base",
-      "points": [
-        {
-          "x": 676,
-          "y": 267
-        },
-        {
-          "x": 695,
-          "y": 258
-        },
-        {
-          "x": 774,
-          "y": 283
-        },
-        {
-          "x": 777,
+          "x": 615,
           "y": 295
         },
         {
-          "x": 761,
-          "y": 303
-        },
-        {
-          "x": 705,
-          "y": 289
+          "x": 596,
+          "y": 284
         }
       ]
     },
     {
-      "name": "front_cargo_rope_base",
+      "name": "west_listening_pews",
       "points": [
         {
-          "x": 513,
-          "y": 414
+          "x": 142,
+          "y": 211
         },
         {
-          "x": 534,
-          "y": 399
+          "x": 258,
+          "y": 166
         },
         {
-          "x": 551,
-          "y": 396
+          "x": 303,
+          "y": 185
         },
         {
-          "x": 581,
-          "y": 402
+          "x": 303,
+          "y": 212
         },
         {
-          "x": 582,
-          "y": 411
+          "x": 224,
+          "y": 240
         },
         {
-          "x": 551,
-          "y": 425
+          "x": 176,
+          "y": 226
+        }
+      ]
+    },
+    {
+      "name": "east_listening_pews",
+      "points": [
+        {
+          "x": 658,
+          "y": 251
+        },
+        {
+          "x": 708,
+          "y": 239
+        },
+        {
+          "x": 781,
+          "y": 270
+        },
+        {
+          "x": 778,
+          "y": 293
+        },
+        {
+          "x": 743,
+          "y": 306
+        },
+        {
+          "x": 664,
+          "y": 276
+        }
+      ]
+    },
+    {
+      "name": "rear_apse_and_service_wall",
+      "points": [
+        {
+          "x": 397,
+          "y": 113
+        },
+        {
+          "x": 806,
+          "y": 249
+        },
+        {
+          "x": 806,
+          "y": 280
+        },
+        {
+          "x": 593,
+          "y": 208
+        },
+        {
+          "x": 508,
+          "y": 181
+        },
+        {
+          "x": 405,
+          "y": 147
+        },
+        {
+          "x": 357,
+          "y": 139
         }
       ]
     }
@@ -531,12 +392,12 @@
   },
   "layoutAuthoring": {
     "author": "Shen Hanyang",
-    "date": "2026-10-20",
+    "date": "2026-10-25",
     "coordinateSpace": "logical image pixels; visual pixels / 3; y down",
     "navigation": "forward only; entry never returns to a visited node",
     "playerClearanceRadiusPx": 8,
     "requiredLocalRoutes": {},
-    "notes": "Large cathedral climax arena. Four small pillars, pew feet, altar rubble and foreground cargo are solid. The central compass mosaic is entirely walkable; no navigation exit is presented before victory.",
+    "notes": "Rebuilt listening cathedral. Five independent cover columns, two acoustic pew banks and solid rear wall. Flush copper pipes are passable; permanent bell, sealed human door and moving window are runtime fixtures.",
     "reviewScope": "Authored art registration plus deterministic clearance/connectivity QA. Runtime playthrough is a separate check."
   }
 }

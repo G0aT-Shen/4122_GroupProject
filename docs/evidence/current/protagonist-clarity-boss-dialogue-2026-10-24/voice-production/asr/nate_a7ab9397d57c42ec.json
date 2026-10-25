@@ -1,0 +1,14 @@
+{
+  "id": "nate_a7ab9397d57c42ec",
+  "expected": "手记上的字还能看清，我不能就这么把它扔掉。",
+  "recognized": "手機上的字還能看清,我不能就這麼把它扔掉。",
+  "character_error_rate": 0.0526,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "1a2e0a5641ee805402285d01c87ff6e6a81ae18b9a89b4f0d32803aa30fe9aea",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

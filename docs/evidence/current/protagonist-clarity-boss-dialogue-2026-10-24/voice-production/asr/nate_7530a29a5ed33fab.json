@@ -1,0 +1,14 @@
+{
+  "id": "nate_7530a29a5ed33fab",
+  "expected": "你认得噬渊。祂一直惦记我的身体，你也想拿走它吗？",
+  "recognized": "你认得是冤,他一直惦记我的身体,你也想拿走他吗?",
+  "character_error_rate": 0.1905,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "b2307e4e1407237feb8c106e50a79996d3fbd788839a97af009aac35ec3e48c7",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

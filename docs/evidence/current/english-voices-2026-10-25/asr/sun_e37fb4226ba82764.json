@@ -1,0 +1,14 @@
+{
+  "id": "sun_e37fb4226ba82764",
+  "expected": "Are you wiping the iron, or that little bit of flesh?",
+  "recognized": "Are you wiping the iron or that little bit of flesh?",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "e2bf8d00ecba97402a32abe3b91fa470ebca8d6c6bb6536ddc5d6709377b2468",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

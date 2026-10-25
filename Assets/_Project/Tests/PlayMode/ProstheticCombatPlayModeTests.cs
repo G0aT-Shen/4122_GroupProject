@@ -11,6 +11,7 @@ using Whisper.Combat;
 using Whisper.Core;
 using Whisper.Player;
 using Whisper.Prosthetics;
+using Whisper.Presentation;
 using Object = UnityEngine.Object;
 
 namespace Whisper.Tests.PlayMode
@@ -147,6 +148,67 @@ namespace Whisper.Tests.PlayMode
             Assert.That(_attack.IsWhirlFinisher, Is.True);
             yield return Until(() => !_attack.IsAttacking);
             Assert.That(back.ExactCurrent, Is.EqualTo(95.4f).Within(.001f));
+        }
+
+        private static bool MarkedNear(Sprite sprite, Vector2 localPoint)
+        {
+            var x = Mathf.RoundToInt(sprite.pivot.x + localPoint.x * sprite.pixelsPerUnit);
+            var y = Mathf.RoundToInt(sprite.pivot.y + localPoint.y * sprite.pixelsPerUnit);
+            for (var dy = -2; dy <= 2; dy++)
+            for (var dx = -2; dx <= 2; dx++)
+                if (sprite.texture.GetPixel(x + dx, y + dy).a > .5f) return true;
+            return false;
+        }
+
+        [UnityTest]
+        public IEnumerator WhirlMarksEverySideOnTheFrameItDamagesBehindAndClearsAfterAttack()
+        {
+            _runtime.Bind(3, 0, 0);
+            var back = Target(Vector2.left * 1.2f);
+            var effects = _player.GetComponent<ProstheticStrikeEffects>();
+            Assert.That(effects.Visible, Is.False, "No idle glow");
+            var observed = false;
+            _attack.DamageConfirmed += (target, point, amount) =>
+            {
+                if (target != back) return;
+                observed = true;
+                Assert.That(effects.Visible, Is.True, "Back damage must already have a visible circular footprint");
+                Assert.That(effects.IsWhirl, Is.True);
+                var sprite = effects.EffectRenderer.sprite;
+                Assert.That(sprite.pixelsPerUnit, Is.GreaterThanOrEqualTo(128));
+                Assert.That(sprite.texture.filterMode, Is.EqualTo(FilterMode.Bilinear));
+                foreach (var direction in new[] { Vector2.left, Vector2.right, Vector2.up, Vector2.down })
+                    Assert.That(MarkedNear(sprite, direction * (effects.OuterRadius - .035f)), Is.True);
+            };
+            _attack.TryAttack(Time.time);
+            yield return Until(() => _attack.Phase == "RECOVERY"); _attack.TryAttack(Time.time);
+            yield return Until(() => _attack.ComboIndex == 1 && _attack.Phase == "RECOVERY"); _attack.TryAttack(Time.time);
+            yield return Until(() => !_attack.IsAttacking);
+            Assert.That(observed, Is.True); Assert.That(effects.Visible, Is.False);
+            _runtime.Unbind(); _attack.TryAttack(Time.time);
+            yield return Until(() => _attack.Phase == "RECOVERY");
+            Assert.That(effects.Visible, Is.False, "A plain strike must not retain the upgrade's circle");
+        }
+
+        [UnityTest]
+        public IEnumerator RendMarksOnlyItsForwardFanAndCancellationRemovesTheEffect()
+        {
+            _runtime.Bind(2, 0, 0);
+            var front = Target(Vector2.right * 1.2f); var back = Target(Vector2.left * 1.2f);
+            var effects = _player.GetComponent<ProstheticStrikeEffects>();
+            var observed = false;
+            _attack.DamageConfirmed += (target, point, amount) =>
+            {
+                observed = true;
+                Assert.That(effects.Visible, Is.True); Assert.That(effects.IsWhirl, Is.False);
+                Assert.That(MarkedNear(effects.EffectRenderer.sprite, Vector2.right * (effects.OuterRadius - .035f)), Is.True);
+                Assert.That(MarkedNear(effects.EffectRenderer.sprite, Vector2.left * 1.2f), Is.False);
+            };
+            Assert.That(_attack.TryProstheticSkill(), Is.True);
+            yield return Until(() => observed);
+            Assert.That(front.Current, Is.EqualTo(96)); Assert.That(back.Current, Is.EqualTo(100));
+            _attack.CancelAttack();
+            Assert.That(effects.Visible, Is.False, "Cancel, hurt and switching rooms share this cleanup path");
         }
 
         [UnityTest]

@@ -1,0 +1,90 @@
+{
+  "status": "completed",
+  "duration": 25.29,
+  "summary": {
+    "total": 11,
+    "passed": 9,
+    "failed": 2,
+    "skipped": 0,
+    "inconclusive": 0
+  },
+  "results": [
+    {
+      "FullName": "Whisper.Tests.PlayMode.LocalizationContentFitPlayModeTests.EveryArchiveBodyFitsItsScrollContentAndCanReachTheBottom",
+      "Status": "Passed",
+      "Duration": 1.1030455,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.LocalizationContentFitPlayModeTests.EveryBoonAndEveryRecordedSubtitleFitProductionViews",
+      "Status": "Failed",
+      "Duration": 1.8103821,
+      "Message": "  1280x720 boon/sun_break_mist ContentFit_1280x720/DivineBlessing/BlessingChoices/ContractDetails/Name overflow font=38 rect=365.108x61 preferredH=109.6 Light Through the Fog\n1280x720 boon/maw_sacrifice ContentFit_1280x720/DivineBlessing/BlessingChoices/ContractDetails/Conditions overflow font=22 rect=365.108x120 preferredH=192.24 Requires at least 10 SAN for each activation.\nUp to 3 stacks; cleared when you leave the room.\nClaiming and activation have separate costs.\n1280x720 boon/maw_echo ContentFit_1280x720/DivineBlessing/BlessingChoices/ContractDetails/Conditions overflow font=22 rect=365.108x120 preferredH=128.09 Based on your current SAN as a share of its current maximum.\nActive only when strictly below 30%.\n1280x720 boon/maw_shell ContentFit_1280x720/DivineBlessing/BlessingChoices/ContractDetails/Name overflow font=38 rect=365.108x61 preferredH=109.6 Tide-Devouring Shell\n1280x720 dialogue/nate_4814020fdcadb4db ContentFit_1280x720/DivineBlessing/DivineIntroduction/Speaker/Identity overflow font=20 rect=258x30 preferredH=58.12 THE LEGENDARY INVESTIGATOR\n1280x720 dialogue/nate_259271eaacfb9a51 ContentFit_1280x720/DivineBlessing/DivineIntroduction/Speaker/Identity overflow font=20 rect=258x30 preferredH=58.12 THE LEGENDARY INVESTIGATOR\n1280x720 dialogue/nate_0ade6cd6271742ac ContentFit_1280x720/DivineBlessing/DivineIntroduction/Speaker/Identity overflow font=20 rect=258x30 preferredH=58.12 THE LEGENDARY INVESTIGATOR\n1280x720 dialogue/nate_c8e4435e032f7036 ContentFit_1280x720/DivineBlessing/DivineIntroduction/Speaker/Identity overflow font=20 rect=258x30 preferredH=58.12 THE LEGENDARY INVESTIGATOR\n1280x720 dialogue/nate_a42a5857a3f57902 ContentFit_1280x720/DivineBlessing/DivineIntroduction/Speaker/Identity overflow font=20 rect=258x30 preferredH=58.12 THE LEGENDARY INVESTIGATOR\n1280x720 dialogue/nate_e4cd4a53fd99347e ContentFit_1280x720/DivineBlessing/DivineIntroduction/Speaker/Identity overflow font=20 rect=258x30 preferredH=58.12 THE LEGENDARY INVESTIGATOR\n1280x720 dialogue/nate_4150381e971a0a7e ContentFit_1280x720/DivineBlessing/DivineIntroduction/Speaker/Identity overflow font=20 rect=258x30 preferredH=58.12 THE LEGENDARY INVESTIGATOR\n1280x720 dialogue/nate_1d3c3999464d9694 ContentFit_1280x720/DivineBlessing/DivineIntroduction/Speaker/Identity overflow font=20 rect=258x30 preferredH=58.12 THE LEGENDARY INVESTIGATOR\n1280x720 dialogue/nate_6126ad4c85ed967d ContentFit_1280x720/DivineBlessing/DivineIntroduction/Speaker/Identity overflow font=20 rect=258x30 preferredH=58.12 THE LEGENDARY INVESTIGATOR\n1280x720 dialogue/nate_44b106b1d3e33218 ContentFit_1280x720/DivineBlessing/DivineIntroduction/Speaker/Identity overflow font=20 rect=258x30 preferredH=58.12 THE LEGENDARY INVESTIGATOR\n1280x720 dialogue/nate_91963b79fb56baf4 ContentFit_1280x720/DivineBlessing/DivineIntroduction/Speaker/Identity overflow font=20 rect=258x30 preferredH=58.12 THE LEGENDARY INVESTIGATOR\n1280x720 dialogue/nate_5e4e2620d12fddcb ContentFit_1280x720/DivineBlessing/DivineIntroduction/Speaker/Identity overflow font=20 rect=258x30 preferredH=58.12 THE LEGENDARY INVESTIGATOR\n1280x720 dialogue/nate_ff8c5d0f6aee6f71 ContentFit_1280x720/DivineBlessing/DivineIntroduction/Speaker/Identity overflow font=20 rect=258x30 preferredH=58.12 THE LEGENDARY INVESTIGATOR\n1280x720 dialogue/nate_76328390d57a2814 ContentFit_1280x720/DivineBlessing/DivineIntroduction/Speaker/Identity overflow font=20 rect=258x30 preferredH=58.12 THE LEGENDARY INVESTIGATOR\n1280x720 dialogue/nate_28fa5940184d3f88 ContentFit_1280x720/DivineBlessing/DivineIntroduction/Speaker/Identity overflow font=20 rect=258x30 preferredH=58.12 THE LEGENDARY INVESTIGATOR\n1280x720 dialogue/nate_e8ba932e062c6914 ContentFit_1280x720/DivineBlessing/DivineIntroduction/Speaker/Identity overflow font=20 rect=258x30 preferredH=58.12 THE LEGENDARY INVESTIGATOR\n1280x720 dialogue/nate_72759c2a85b9a6dd ContentFit_1280x720/DivineBlessing/DivineIntroduction/Speaker/Identity overflow font=20 rect=258x30 preferredH=58.12 THE LEGENDARY INVESTIGATOR\n1280x720 dialogue/nate_aa7fabe8e34f68b4 ContentFit_1280x720/DivineBlessing/DivineIntroduction/Speaker/Identity overflow font=20 rect=258x30 preferredH=58.12 THE LEGENDARY INVESTIGATOR\n1280x720 dialogue/nate_96493441462abfc7 ContentFit_1280x720/DivineBlessing/DivineIntroduction/Speaker/Identity overflow font=20 rect=258x30 preferredH=58.12 THE LEGENDARY INVESTIGATOR\n1280x720 dialogue/nate_7f5f57f472520832 ContentFit_1280x720/DivineBlessing/DivineIntroduction/Speaker/Identity overflow font=20 rect=258x30 preferredH=58.12 THE LEGENDARY INVESTIGATOR\n1280x720 dialogue/nate_ceba388ef527f2e8 ContentFit_1280x720/DivineBlessing/DivineIntroduction/Speaker/Identity overflow font=20 rect=258x30 preferredH=58.12 THE LEGENDARY INVESTIGATOR\n1280x720 dialogue/nate_e5212548c64e1987 ContentFit_1280x720/DivineBlessing/DivineIntroduction/Speaker/Identity overflow font=20 rect=258x30 preferredH=58.12 THE LEGENDARY INVESTIGATOR\n1280x720 dialogue/nate_942c6cfb0a2aecd3 ContentFit_1280x720/DivineBlessing/DivineIntroduction/Speaker/Identity overflow font=20 rect=258x30 preferredH=58.12 THE LEGENDARY INVESTIGATOR\n1280x720 dialogue/nate_8b1de345f22cecf3 ContentFit_1280x720/DivineBlessing/DivineIntroduction/Speaker/Identity overflow font=20 rect=258x30 preferredH=58.12 THE LEGENDARY INVESTIGATOR\n1280x720 dialogue/nate_38c3c31f8c991f2d ContentFit_1280x720/DivineBlessing/DivineIntroduction/Speaker/Identity overflow font=20 rect=258x30 preferredH=58.12 THE LEGENDARY INVESTIGATOR\n1280x720 dialogue/nate_54ba7a4af36c6317 ContentFit_1280x720/DivineBlessing/DivineIntroduction/Speaker/Identity overflow font=20 rect=258x30 preferredH=58.12 THE LEGENDARY INVESTIGATOR\n1280x720 dialogue/nate_ad1b8da5aa795ee6 ContentFit_1280x720/DivineBlessing/DivineIntroduction/Speaker/Identity overflow font=20 rect=258x30 preferredH=58.12 THE LEGENDARY INVESTIGATOR\n1280x720 dialogue/nate_0cd0264d2c80ec48 ContentFit_1280x720/DivineBlessing/DivineIntroduction/Speaker/Identity overflow font=20 rect=258x30 preferredH=58.12 THE LEGENDARY INVESTIGATOR\n1280x720 dialogue/nate_cc4c80fc48eeb33b ContentFit_1280x720/DivineBlessing/DivineIntroduction/Speaker/Identity overflow font=20 rect=258x30 preferredH=58.12 THE LEGENDARY INVESTIGATOR\n1280x720 dialogue/nate_1fdb630ccaa960f5 ContentFit_1280x720/DivineBlessing/DivineIntroduction/Speaker/Identity overflow font=20 rect=258x30 preferredH=58.12 THE LEGENDARY INVESTIGATOR\n1280x720 dialogue/nate_76552f49e63b8279 ContentFit_1280x720/DivineBlessing/DivineIntroduction/Speaker/Identity overflow font=20 rect=258x30 preferredH=58.12 THE LEGENDARY INVESTIGATOR\n1280x720 dialogue/nate_8d3fc2e857307da3 ContentFit_1280x720/DivineBlessing/DivineIntroduction/Speaker/Identity overflow font=20 rect=258x30 preferredH=58.12 THE LEGENDARY INVESTIGATOR\n1280x720 dialogue/nate_272aa4fcc43464ee ContentFit_1280x720/DivineBlessing/DivineIntroduction/Speaker/Identity overflow font=20 rect=258x30 preferredH=58.12 THE LEGENDARY INVESTIGATOR\n1280x720 dialogue/nate_5ec84e225c3e07cc ContentFit_1280x720/DivineBlessing/DivineIntroduction/Speaker/Identity overflow font=20 rect=258x30 preferredH=58.12 THE LEGENDARY INVESTIGATOR\n1280x720 dialogue/nate_5a347ca691f40a0f ContentFit_1280x720/DivineBlessing/DivineIntroduction/Speaker/Identity overflow font=20 rect=258x30 preferredH=58.12 THE LEGENDARY INVESTIGATOR\n1280x720 dialogue/nate_c914c41581298c4f ContentFit_1280x720/DivineBlessing/DivineIntroduction/Speaker/Identity overflow font=20 rect=258x30 preferredH=58.12 THE LEGENDARY INVESTIGATOR\n1280x720 dialogue/nate_627056a71f2e9cf0 ContentFit_1280x720/DivineBlessing/DivineIntroduction/Speaker/Identity overflow font=20 rect=258x30 preferredH=58.12 THE LEGENDARY INVESTIGATOR\n1280x720 dialogue/nate_d8dacc43e72f1313 ContentFit_1280x720/DivineBlessing/DivineIntroduction/Speaker/Identity overflow font=20 rect=258x30 preferredH=58.12 THE LEGENDARY INVESTIGATOR\n1280x720 dialogue/nate_457659336604dfe3 ContentFit_1280x720/DivineBlessing/DivineIntroduction/Speaker/Identity overflow font=20 rect=258x30 preferredH=58.12 THE LEGENDARY INVESTIGATOR\n1280x720 dialogue/nate_1a61054409e6144d ContentFit_1280x720/DivineBlessing/DivineIntroduction/Speaker/Identity overflow font=20 rect=258x30 preferredH=58.12 THE LEGENDARY INVESTIGATOR\n1280x720 dialogue/nate_6c2544c06255582a ContentFit_1280x720/DivineBlessing/DivineIntroduction/Speaker/Identity overflow font=20 rect=258x30 preferredH=58.12 THE LEGENDARY INVESTIGATOR\n1280x720 dialogue/nate_292501cb51eea087 ContentFit_1280x720/DivineBlessing/DivineIntroduction/Speaker/Identity overflow font=20 rect=258x30 preferredH=58.12 THE LEGENDARY INVESTIGATOR\n1280x720 dialogue/nate_c7952b2cf49ca9d5 ContentFit_1280x720/DivineBlessing/DivineIntroduction/Speaker/Identity overflow font=20 rect=258x30 preferredH=58.12 THE LEGENDARY INVESTIGATOR\n1280x720 dialogue/nate_c0da7fb56d15701c ContentFit_1280x720/DivineBlessing/DivineIntroduction/Speaker/Identity overflow font=20 rect=258x30 preferredH=58.12 THE LEGENDARY INVESTIGATOR\n1280x720 dialogue/nate_c117bf77be97599c ContentFit_1280x720/DivineBlessing/DivineIntroduction/Speaker/Identity overflow font=20 rect=258x30 preferredH=58.12 THE LEGENDARY INVESTIGATOR\n1280x720 dialogue/nate_21b919c77bac5937 ContentFit_1280x720/DivineBlessing/DivineIntroduction/Speaker/Identity overflow font=20 rect=258x30 preferredH=58.12 THE LEGENDARY INVESTIGATOR\r\n  Expected: <empty>\r\n  But was:  < <Whisper.Tests.PlayMode.LocalizationContentFitPlayModeTests+FitRecord>, <Whisper.Tests.PlayMode.LocalizationContentFitPlayModeTests+FitRecord>, <Whisper.Tests.PlayMode.LocalizationContentFitPlayModeTests+FitRecord>, <Whisper.Tests.PlayMode.LocalizationContentFitPlayModeTests+FitRecord>, <Whisper.Tests.PlayMode.LocalizationContentFitPlayModeTests+FitRecord>, <Whisper.Tests.PlayMode.LocalizationContentFitPlayModeTests+FitRecord>, <Whisper.Tests.PlayMode.LocalizationContentFitPlayModeTests+FitRecord>, <Whisper.Tests.PlayMode.LocalizationContentFitPlayModeTests+FitRecord>, <Whisper.Tests.PlayMode.Localizat\n... (truncated)",
+      "StackTrace": "at Whisper.Tests.PlayMode.LocalizationContentFitPlayModeTests+<EveryBoonAndEveryRecordedSubtitleFitProductionViews>d__21.MoveNext () [0x007ce] in E:\\4122Game\\4122_GroupProject\\Assets\\_Project\\Tests\\PlayMode\\LocalizationContentFitPlayModeTests.cs:161\r\nat UnityEngine.TestTools.TestEnumerator+<Execute>d__8.MoveNext () [0x0003a] in .\\Library\\PackageCache\\com.unity.test-framework@7a3849e09bd0\\UnityEngine.TestRunner\\NUnitExtensions\\Attributes\\TestEnumerator.cs:52\r\n"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.LocalizationLayoutPlayModeTests.EnglishScreensAtWideAndStandardAspectRemainReadable",
+      "Status": "Failed",
+      "Duration": 3.1260943,
+      "Message": "  combat-hud-1280/Label overflow: I  /  Acquired Boons\ncombat-hud-1024/Label overflow: I  /  Acquired Boons\r\n  Expected: <empty>\r\n  But was:  < \"combat-hud-1280/Label overflow: I  /  Acquired Boons\", \"combat-hud-1024/Label overflow: I  /  Acquired Boons\" >\r\n",
+      "StackTrace": "at Whisper.Tests.PlayMode.LocalizationLayoutPlayModeTests+<EnglishScreensAtWideAndStandardAspectRemainReadable>d__19.MoveNext () [0x00833] in E:\\4122Game\\4122_GroupProject\\Assets\\_Project\\Tests\\PlayMode\\LocalizationLayoutPlayModeTests.cs:122\r\nat UnityEngine.TestTools.TestEnumerator+<Execute>d__8.MoveNext () [0x0003a] in .\\Library\\PackageCache\\com.unity.test-framework@7a3849e09bd0\\UnityEngine.TestRunner\\NUnitExtensions\\Attributes\\TestEnumerator.cs:52\r\n"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.LocalizationVoicePlayModeTests.AmbientNightEncounterKeepsItsRecordingAcrossPunctuationAndLanguageChanges",
+      "Status": "Passed",
+      "Duration": 0.3864226,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.LocalizationVoicePlayModeTests.DivineInterruptionSwitchesLanguageAndRestoresTheSuspendedStoryInThatLanguage",
+      "Status": "Passed",
+      "Duration": 0.8491148,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.LocalizationVoicePlayModeTests.MissingEnglishClipStaysSilentAndCurrentIdentityRecoversWhenSwitchingBack",
+      "Status": "Passed",
+      "Duration": 0.4842379,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.LocalizationVoicePlayModeTests.NonverbalMawUsesTheSameExactTakeAndEditedEnglishLinesNeverPlayChineseFallbacks",
+      "Status": "Passed",
+      "Duration": 0.3627931,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.LocalizationVoicePlayModeTests.NpcInterruptionChangesItsOwnVoiceAndResumesTheTranslatedInvestigation",
+      "Status": "Passed",
+      "Duration": 0.785329,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.LocalizationVoicePlayModeTests.PausedStorySwitchesToExactEnglishAndBackWithoutChangingMuteOrAddingSources",
+      "Status": "Passed",
+      "Duration": 0.8813889,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.LocalizationVoicePlayModeTests.UnvoicedCaptionGetsFreshReadingTimeWhenItsLanguageChanges",
+      "Status": "Passed",
+      "Duration": 4.560117,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.LocalizationVoicePlayModeTests.VisibleCaptionSurvivesTheFullReplacementRecordingIncludingMutedPlayback",
+      "Status": "Passed",
+      "Duration": 10.795701,
+      "Message": null,
+      "StackTrace": null
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "id": "nate_5ec84e225c3e07cc",
+  "speaker": "奈特·沃德",
+  "text": "那我就沿着铜管，找到声音传来的地方。",
+  "resource": "Audio/Dialogue/nate_5ec84e225c3e07cc",
+  "mode": "speech",
+  "locations": [
+    "lines/boss_multirun_repeattrueform_04"
+  ],
+  "synthesis_text": "那我就沿着铜管，找到声音传来的地方。",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "reference_audio": "docs/evidence/current/protagonist-voice-trial-2026-10-24/qwen-v1/nate-a-raw.wav",
+  "reference_sha256": "87d6ad4026ffefbcb26ce8e40d487ee4ab1ef6e73722b0ed04eac9f13bf7eb94",
+  "seed": 56887898,
+  "attempt": 0,
+  "batch_ids": [
+    "nate_5ec84e225c3e07cc",
+    "nate_5a347ca691f40a0f"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 227,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 3.3,
+  "raw_duration_seconds": 3.36,
+  "peak_dbfs": -3.161,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.98872,
+  "gain_db": -0.571,
+  "batch_generation_seconds": 8.547,
+  "peak_cuda_mib": 4696.4,
+  "output_sha256": "e89577a578ff4f08f09f61d84f70828526c9a3d4f9e3b3999c9679d21a363dba",
+  "raw_sha256": "4dce5c63cd8c531b4c10cc9565dd59628b46e5f433637922cf70cda53ea84cc1",
+  "subjective_review": "Reference voice approved; individual line subjective review pending."
+}

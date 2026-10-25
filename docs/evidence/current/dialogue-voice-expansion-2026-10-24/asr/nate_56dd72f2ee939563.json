@@ -1,0 +1,14 @@
+{
+  "id": "nate_56dd72f2ee939563",
+  "expected": "这页也圈着指缝。旁边写着港外。",
+  "recognized": "這頁也圈著指縫,旁邊寫著港外。",
+  "character_error_rate": 0.1538,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "e509d69f79ec171eca6519d814371aa942b38fc932acc7147fada6f70b1e7a67",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

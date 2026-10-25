@@ -1,0 +1,61 @@
+{
+  "id": "maw_f7b576dcdca77bd7",
+  "number": 78,
+  "text": "窗闭了。冷的烫的还在肉上。",
+  "intent": "a settled observation after a final closure",
+  "planned_sfx_duration": 2,
+  "recipe": "two_complete_breaths",
+  "segments": [
+    {
+      "source_index": 4,
+      "file": "Charon_from_Hades_(2_#4-1792903261937.wav",
+      "sha256": "3b7392742ab6318099e0198ea4d9fcfa5e1f7284b49dfe623dd9dc5814852716",
+      "rate": 48000,
+      "channels": 2,
+      "frames": 71040,
+      "start_frame": 0,
+      "end_frame": 71040,
+      "gain_db": 4.250529098172705,
+      "output_start_frame": 2400,
+      "output_end_frame": 73440,
+      "fade_in_frames": 960,
+      "fade_out_frames": 960
+    },
+    {
+      "source_index": 1,
+      "file": "Charon_from_Hades_(2_#1-1792903239850.wav",
+      "sha256": "bc3bce989ade7a038598953760e4ba395e2b426997f4e818141f22d6fca58d8b",
+      "rate": 48000,
+      "channels": 2,
+      "frames": 96000,
+      "start_frame": 0,
+      "end_frame": 96000,
+      "gain_db": 9.889475968733253,
+      "output_start_frame": 78240,
+      "output_end_frame": 174240,
+      "fade_in_frames": 960,
+      "fade_out_frames": 960
+    }
+  ],
+  "gap_frames": 4800,
+  "final_gain_db": 0.025162626721230257,
+  "duration_seconds": 3.71,
+  "sample_rate": 48000,
+  "channels": 2,
+  "peak_dbfs": -6.421910255658573,
+  "true_peak_dbfs_4x": -5.58456955130782,
+  "active_rms_dbfs": -22.000000002813277,
+  "seam_max_step": 0.0,
+  "sha256": "795935b0674a00fc287dcbb2b31575a66f6f013e82eb771dcf9e9f4c5085406c",
+  "listened": false,
+  "processing": {
+    "pitch_changed": false,
+    "speed_changed": false,
+    "effects": [],
+    "outer_fades_ms": 20,
+    "pad_ms": [
+      50,
+      80
+    ]
+  }
+}

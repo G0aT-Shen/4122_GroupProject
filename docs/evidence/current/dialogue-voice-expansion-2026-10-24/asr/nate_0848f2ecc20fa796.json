@@ -1,0 +1,14 @@
+{
+  "id": "nate_0848f2ecc20fa796",
+  "expected": "渔获记得清楚，刮的是船员姓名。",
+  "recognized": "余霍記的清楚,刮的是傳媛性命。",
+  "character_error_rate": 0.5385,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "e671afb50fd2080677b6abbb7325b146c21e22ffa6082d207636fa50e01f33d1",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

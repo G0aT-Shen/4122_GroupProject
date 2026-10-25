@@ -1,0 +1,14 @@
+{
+  "id": "night_eb4644ad1e2600c7",
+  "expected": "你又把那两页并在一起。",
+  "recognized": "你又把那兩頁併在一起",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "8f1e416102d228b316f2016045adaf07db605e8ae8563bcacca8933c3fe83ab6",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

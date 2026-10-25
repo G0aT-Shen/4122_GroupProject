@@ -1,0 +1,14 @@
+{
+  "id": "night_fb35d4906c414343",
+  "expected": "That groan still lies beneath the fire's voice.",
+  "recognized": "That groan still lies beneath the fire's voice.",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "c457253b96870e9a7279d43a87bb1404a12749839c3d356732b11fe5c2eabe9e",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

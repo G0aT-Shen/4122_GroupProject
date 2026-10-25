@@ -1,0 +1,60 @@
+{
+  "id": "doctor_2fc135caba9f112a",
+  "speaker": "骸",
+  "text": "Put the examination paper farther away. You've been clutching it all this time.",
+  "resource": "Audio/Dialogue/en/doctor_2fc135caba9f112a",
+  "mode": "speech",
+  "source_text": "验视纸放远些。你一直攥着它。",
+  "synthesis_text": "Put the examination paper farther away. You've been clutching it all this time.",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "language": "English",
+  "reference_audio": "docs/evidence/current/boss-npc-voice-trial-2026-10-25/qwen-v1/doctor-b-raw.wav",
+  "reference_sha256": "81d8eb76b76cace989adc342cd49d94a19635a99679fabe20338a57f6f905fe0",
+  "seed": 43344370,
+  "attempt": 0,
+  "batch_ids": [
+    "doctor_2fc135caba9f112a",
+    "doctor_6ceabc489ba9b58f"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 161,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 4.86,
+  "raw_duration_seconds": 4.56,
+  "peak_dbfs": -6.378,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.98389,
+  "gain_db": -0.046,
+  "contrast_speaker": null,
+  "contrast_reference_cosine": null,
+  "batch_generation_seconds": 9.547,
+  "peak_cuda_mib": 4742.4,
+  "output_sha256": "d33cff85d03711bcc00f93015f21f70c094123dcc253ddab11c0f029f1f5f0e3",
+  "raw_sha256": "b6ce6782526202ea3b66ef5eb98beba54c99d104a5d6be4a81e8a3ee3d54bec0",
+  "subjective_review": "Original voice approved; cross-language timbre and individual English performance require subjective review."
+}

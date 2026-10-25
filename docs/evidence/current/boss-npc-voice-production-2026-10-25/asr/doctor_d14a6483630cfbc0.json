@@ -1,0 +1,14 @@
+{
+  "id": "doctor_d14a6483630cfbc0",
+  "expected": "铜屑卡在指缝里。先把手摊开。",
+  "recognized": "铜屑卡在指缝里先把手摊开",
+  "sha256": "16de90c1b536446308808cbddd70fe522c5e0ff070197c8cc24fd3aae704e5eb",
+  "model": "sherpa-onnx-sense-voice-int8",
+  "device": "cpu",
+  "text_prompt": null,
+  "human_listening": false,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "policy": 1,
+  "pronunciation_policy": "Toneless pinyin screen; contextual 系 in 绳还系着 = ji4. ASR does not establish tone accuracy."
+}

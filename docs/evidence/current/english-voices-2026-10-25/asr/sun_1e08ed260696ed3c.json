@@ -1,0 +1,14 @@
+{
+  "id": "sun_1e08ed260696ed3c",
+  "expected": "Now you're looking at me again.",
+  "recognized": "Now you're looking at me again.",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "23bea7c2b2ea9476879aec3a8826792a28f58649d4cfe1a57f8f33664d290b12",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

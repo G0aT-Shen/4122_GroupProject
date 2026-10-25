@@ -1,0 +1,14 @@
+{
+  "id": "nate_ec0498a16f98bed2",
+  "expected": "纸背被水洇过，字很淡。我得找个办法把它看清。",
+  "recognized": "紙背背水陰果,字很淡,我得找個辦法把它看清。",
+  "character_error_rate": 0.1579,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "966ea1435e276a0db35d01a45a880dd19e2140455656cff8bd377c6e12980149",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

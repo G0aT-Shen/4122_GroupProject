@@ -1,0 +1,54 @@
+{
+  "date": "2026-10-25",
+  "user_statement": "bba",
+  "status": "approved_voice_identities",
+  "selection_order": ["bishop", "doctor", "ferryman"],
+  "approval_scope": "User selected the three auditioned voice identities in the displayed order. This does not claim approval of future generated lines or completion of production/integration.",
+  "reference_method": "Retain the approved original dry audio and its exact text as local Qwen3-TTS Base ICL speaker references. A prompt or seed alone is not a fixed voice identity.",
+  "voices": {
+    "bishop": {
+      "character": "潮蚀主教·葛哈斯特",
+      "approved_take": "b",
+      "label": "溺水后的空壳",
+      "reference_dry": "docs/evidence/current/boss-npc-voice-trial-2026-10-25/qwen-v1/bishop-b-raw.wav",
+      "reference_dry_sha256": "f252b7c7cb232cdf02721c05edb327698dd0731620940b05c8625427c9d1e3dc",
+      "approved_listening_file": "docs/evidence/current/boss-npc-voice-trial-2026-10-25/qwen-v1/bishop-b-listen.wav",
+      "approved_listening_sha256": "7513874bffbce3be09ab3077d16f7bcfc5c836a56da90df46567a242a16931a0",
+      "reference_text": "手记带来了。人没有回来。这里坐过的人，不再点名。别看我的嘴。你不是也在听。",
+      "generation_metadata": "docs/evidence/current/boss-npc-voice-trial-2026-10-25/qwen-v1/bishop-b-listen.json",
+      "sample_rate": 24000,
+      "channels": 1,
+      "seed": 41222502
+    },
+    "doctor": {
+      "character": "骸 · 鸟嘴医师",
+      "approved_take": "b",
+      "label": "疲惫而温和的医师",
+      "reference_dry": "docs/evidence/current/boss-npc-voice-trial-2026-10-25/qwen-v1/doctor-b-raw.wav",
+      "reference_dry_sha256": "81d8eb76b76cace989adc342cd49d94a19635a99679fabe20338a57f6f905fe0",
+      "approved_listening_file": "docs/evidence/current/boss-npc-voice-trial-2026-10-25/qwen-v1/doctor-b-listen.wav",
+      "approved_listening_sha256": "68485e3f02d381c0dee877df95ddb8bfc441143657d71e8489c3da20b41f0e67",
+      "reference_text": "肉还是热的。铁已经凉了。眼底全是血丝。脉倒很稳。铜屑卡在指缝里。先把手摊开。",
+      "generation_metadata": "docs/evidence/current/boss-npc-voice-trial-2026-10-25/qwen-v1/doctor-b-listen.json",
+      "sample_rate": 24000,
+      "channels": 1,
+      "seed": 41222504
+    },
+    "ferryman": {
+      "character": "鸦 · 摆渡人",
+      "approved_take": "a",
+      "label": "粗粝的老船夫",
+      "reference_dry": "docs/evidence/current/boss-npc-voice-trial-2026-10-25/qwen-v1/ferryman-a-raw.wav",
+      "reference_dry_sha256": "10c5f02b7d54e671875e409de30bd13ac7e4c9efa1bea294cc22bb7a1423c8c9",
+      "approved_listening_file": "docs/evidence/current/boss-npc-voice-trial-2026-10-25/qwen-v1/ferryman-a-listen.wav",
+      "approved_listening_sha256": "d5bc9fe2ccaeba9338f83044bd87186f348ce97d6575b2153269757a475430f1",
+      "reference_text": "绳还系着。雾里像有人等你。水退了。底下好像还有钟声。这一趟，船上少了一个等着回来的人。",
+      "generation_metadata": "docs/evidence/current/boss-npc-voice-trial-2026-10-25/qwen-v1/ferryman-a-listen.json",
+      "sample_rate": 24000,
+      "channels": 1,
+      "seed": 41222505,
+      "pronunciation_note": "绳还系着中的系读 ji4。"
+    }
+  },
+  "production_status": "references_registered; full dialogue generation and game integration not performed in this selection step"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "nate_509e7e5a8c1ebc8a",
+  "expected": "骑缝印没断。这张拓片也跟着他。",
+  "recognized": "齊奉義沒斷,這張踏片也跟著他。",
+  "character_error_rate": 0.3077,
+  "pinyin_error_rate": 0.0769,
+  "pinyin_edit_distance": 1,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "5b912b706788dd3a48733a1fecabaecf6253e324d37ab9b43566fa916700c234",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false,
+  "independent_recheck": {
+    "model": "Systran/faster-whisper-medium",
+    "recognized": "其缝印没断,这张踏片也跟着它。",
+    "pinyin_edit_distance": 0
+  }
+}

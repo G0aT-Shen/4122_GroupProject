@@ -1,0 +1,14 @@
+{
+  "id": "nate_200a863789e8e33b",
+  "expected": "The death record names Father. It even describes the old damage to his prosthesis. I haven't mistaken him for someone else.",
+  "recognized": "The death record names father. It even describes the old damage to his prosthesis. I haven't mistaken him for someone else.",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "5d64594070962660f35727894448b82a272e31ba139262006825a10fc89600a0",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

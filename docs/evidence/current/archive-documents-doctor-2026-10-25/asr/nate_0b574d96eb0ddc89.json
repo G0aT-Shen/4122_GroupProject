@@ -1,0 +1,14 @@
+{
+  "id": "nate_0b574d96eb0ddc89",
+  "expected": "这些人后来回来复诊了吗？",
+  "recognized": "这些人后来回来复诊了吗",
+  "sha256": "f8265f0fb123e8affbbaf99d637b9274a62546b486d1619f724f0932dc2e0398",
+  "model": "sherpa-onnx-sense-voice-int8",
+  "device": "cpu",
+  "text_prompt": null,
+  "human_listening": false,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "policy": 1,
+  "pronunciation_policy": "Toneless pinyin screen; contextual 系 in 绳还系着 = ji4. ASR does not establish tone accuracy."
+}

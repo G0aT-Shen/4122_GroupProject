@@ -1,0 +1,14 @@
+{
+  "id": "nate_b81c5360bc75f529",
+  "expected": "他写过那盏灯。没写看见了什么。",
+  "recognized": "他寫過那盞燈,沒寫看見了什麼。",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "0512282461fb384aa5379b575c745254e196817396c8405b1c3fac40be08f1be",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

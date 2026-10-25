@@ -1,0 +1,14 @@
+{
+  "id": "night_b1c9b7d7e409cfdc",
+  "expected": "You made no sound when you turned.",
+  "recognized": "You made no sound when you turned.",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "85be777f6639a99a6f914e406b0c326288a288f868acdf3698deceefe602e05b",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

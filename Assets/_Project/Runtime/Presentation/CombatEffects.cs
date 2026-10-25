@@ -215,6 +215,13 @@ namespace Whisper.Presentation
             _tidehookAudio?.PlayAttack(_attack.ComboIndex,_attack.IsSkill,_attack.ReleasedCharge);
             var direction=_attack.AttackDirection;
             bool tracked=_weaponTrail!=null && _weaponTrail.isActiveAndEnabled && _weaponTrail.Available;
+            // Rend has a forward fan and three short ground cuts, supplied by ProstheticStrikeEffects.
+            // Do not give it Q's circular ground explosion, which promises the wrong hit shape.
+            if (_attack.IsProstheticSkill)
+            {
+                Play(Profile.swingSound,1.1f);
+                return;
+            }
             if (_attack.IsSkill)
             {
                 if(tracked)_weaponTrail.QueueGroundImpact(SpawnTrackedSkillImpact);

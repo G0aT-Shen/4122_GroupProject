@@ -1,0 +1,14 @@
+{
+  "id": "nate_c8edf75f95d4642e",
+  "expected": "Father's death has been confirmed. My body still belongs to me alone.",
+  "recognized": "Father's death has been confirmed. My body still belongs to me alone.",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "98140d2f02c2b4daecbc3b9bd99e6b99b25d2fe2eb603ab0e0204ac7e3306969",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

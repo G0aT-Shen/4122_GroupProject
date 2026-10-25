@@ -1,0 +1,14 @@
+{
+  "id": "ferryman_3536199cce28c310",
+  "expected": "岸上那根铜管不响了。雾还在。",
+  "recognized": "岸上那根铜管不响了雾还在",
+  "sha256": "d16296a06f4a1a5b6443d808200ef5ba453bdee0998e0ec9d732cc2e6682ecf1",
+  "model": "sherpa-onnx-sense-voice-int8",
+  "device": "cpu",
+  "text_prompt": null,
+  "human_listening": false,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "policy": 1,
+  "pronunciation_policy": "Toneless pinyin screen; contextual 系 in 绳还系着 = ji4. ASR does not establish tone accuracy."
+}

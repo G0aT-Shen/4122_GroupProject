@@ -1,0 +1,59 @@
+{
+  "id": "nate_0b87916ceb420ecb",
+  "speaker": "奈特·沃德",
+  "text": "听窗既然封住了，我不会为了谁的赐福再把它打开。",
+  "resource": "Audio/Dialogue/nate_0b87916ceb420ecb",
+  "mode": "speech",
+  "locations": [
+    "blessingAcquisitionConversations/maw_after_night/sealedLines/1"
+  ],
+  "synthesis_text": "听窗既然封住了，我不会为了谁的赐福再把它打开。",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "reference_audio": "docs/evidence/current/protagonist-voice-trial-2026-10-24/qwen-v1/nate-a-raw.wav",
+  "reference_sha256": "87d6ad4026ffefbcb26ce8e40d487ee4ab1ef6e73722b0ed04eac9f13bf7eb94",
+  "seed": 41623714,
+  "attempt": 0,
+  "batch_ids": [
+    "nate_0b87916ceb420ecb",
+    "nate_01f62e68fb6b110a"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 258,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 4.28,
+  "raw_duration_seconds": 4.56,
+  "peak_dbfs": -4.75,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.99034,
+  "gain_db": -1.69,
+  "batch_generation_seconds": 11.453,
+  "peak_cuda_mib": 4713.7,
+  "output_sha256": "8d0ce9c4362882aeb0689adaad02163b9daf9e30e150d70392bb808e26c916ce",
+  "raw_sha256": "c46c5a9c30d043546b6997cb17a549a0ab0825d8d0b1d49713556ba20ee112db",
+  "subjective_review": "Reference voice approved; individual line subjective review pending."
+}

@@ -1,0 +1,14 @@
+{
+  "id": "nate_06b27dd1fc344cfa",
+  "expected": "父亲已经死了。别想让我到听室里接替他。",
+  "recognized": "父親已經死了,別想讓我到廳室裡接替他。",
+  "character_error_rate": 0.0588,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "2cda50115aee48446d6ffa3530275f7a3fb083834eeaeaf53262670e7ce43f96",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

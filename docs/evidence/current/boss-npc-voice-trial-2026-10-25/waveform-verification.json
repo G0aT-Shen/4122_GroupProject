@@ -1,0 +1,74 @@
+[
+  {
+    "id": "bishop-a",
+    "duration_seconds": 10.08,
+    "sample_rate": 24000,
+    "channels": 1,
+    "format": "PCM_24",
+    "sample_peak_dbfs": -5.949,
+    "estimated_true_peak_dbfs_4x": -5.784,
+    "active_rms_dbfs": -22.0,
+    "sha256": "6e54086dc4784f6e2d9070a46a6a03275fc6ae25801a8a86eb6fa69cb1791f83",
+    "waveform_pass": true
+  },
+  {
+    "id": "bishop-b",
+    "duration_seconds": 11.02,
+    "sample_rate": 24000,
+    "channels": 1,
+    "format": "PCM_24",
+    "sample_peak_dbfs": -6.465,
+    "estimated_true_peak_dbfs_4x": -6.301,
+    "active_rms_dbfs": -22.0,
+    "sha256": "7513874bffbce3be09ab3077d16f7bcfc5c836a56da90df46567a242a16931a0",
+    "waveform_pass": true
+  },
+  {
+    "id": "doctor-a",
+    "duration_seconds": 10.16,
+    "sample_rate": 24000,
+    "channels": 1,
+    "format": "PCM_24",
+    "sample_peak_dbfs": -4.877,
+    "estimated_true_peak_dbfs_4x": -4.769,
+    "active_rms_dbfs": -22.0,
+    "sha256": "6c5e2c55622e49db175d3c4af43d7b4547d1f80a109b2c5b5ebb2a2934fbdd1c",
+    "waveform_pass": true
+  },
+  {
+    "id": "doctor-b",
+    "duration_seconds": 12.52,
+    "sample_rate": 24000,
+    "channels": 1,
+    "format": "PCM_24",
+    "sample_peak_dbfs": -4.128,
+    "estimated_true_peak_dbfs_4x": -4.122,
+    "active_rms_dbfs": -22.0,
+    "sha256": "68485e3f02d381c0dee877df95ddb8bfc441143657d71e8489c3da20b41f0e67",
+    "waveform_pass": true
+  },
+  {
+    "id": "ferryman-a",
+    "duration_seconds": 11.8,
+    "sample_rate": 24000,
+    "channels": 1,
+    "format": "PCM_24",
+    "sample_peak_dbfs": -3.308,
+    "estimated_true_peak_dbfs_4x": -2.914,
+    "active_rms_dbfs": -22.0,
+    "sha256": "d5bc9fe2ccaeba9338f83044bd87186f348ce97d6575b2153269757a475430f1",
+    "waveform_pass": true
+  },
+  {
+    "id": "ferryman-b",
+    "duration_seconds": 9.84,
+    "sample_rate": 24000,
+    "channels": 1,
+    "format": "PCM_24",
+    "sample_peak_dbfs": -5.0,
+    "estimated_true_peak_dbfs_4x": -4.97,
+    "active_rms_dbfs": -22.0,
+    "sha256": "b52114c1c098d96959b80f805c0e62862b75ac197fa71ecb59b828c1a745636d",
+    "waveform_pass": true
+  }
+]

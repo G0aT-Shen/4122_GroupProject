@@ -1,0 +1,60 @@
+{
+  "id": "nate_198ddbbb8062513b",
+  "speaker": "奈特·沃德",
+  "text": "The impression beside it says, \"When the bell sounded.\" Were you using the bell to keep time?",
+  "mode": "speech",
+  "resource": "Audio/Dialogue/en/nate_198ddbbb8062513b",
+  "source_text": "旁边压着“闻钟时”。你是照钟声记时间？",
+  "synthesis_text": "The impression beside it says, \"When the bell sounded.\" Were you using the bell to keep time?",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "language": "English",
+  "reference_audio": "docs/evidence/current/protagonist-voice-trial-2026-10-24/qwen-v1/nate-a-raw.wav",
+  "reference_sha256": "87d6ad4026ffefbcb26ce8e40d487ee4ab1ef6e73722b0ed04eac9f13bf7eb94",
+  "seed": 47258782,
+  "attempt": 0,
+  "batch_ids": [
+    "nate_198ddbbb8062513b",
+    "nate_ffc351e99af3613f"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 192,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 5.84,
+  "raw_duration_seconds": 6.48,
+  "peak_dbfs": -4.285,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.98697,
+  "gain_db": -1.696,
+  "contrast_speaker": null,
+  "contrast_reference_cosine": null,
+  "batch_generation_seconds": 14.125,
+  "peak_cuda_mib": 4735.9,
+  "output_sha256": "ab5fccb6d5dcba0233a04b185fb06f82aab2ea0d5219ff19818f756ce63890df",
+  "raw_sha256": "e745122fe4a409bffa31a044b235579d99be0e3a7beafde8c5609196263b50f0",
+  "subjective_review": "Original voice approved; cross-language timbre and individual English performance require subjective review."
+}

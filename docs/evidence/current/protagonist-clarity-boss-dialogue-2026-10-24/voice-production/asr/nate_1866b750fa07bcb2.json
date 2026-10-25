@@ -1,0 +1,14 @@
+{
+  "id": "nate_1866b750fa07bcb2",
+  "expected": "义肢接缝很疼，手指却一点感觉也没有。",
+  "recognized": "一支接縫很疼,手指卻一點感覺也沒有。",
+  "character_error_rate": 0.125,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "b918e5202309a4b5f11e12a854b515c185570ecd879fd5a4fa545a6e1b2847a7",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

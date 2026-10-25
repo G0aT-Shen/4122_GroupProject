@@ -1,0 +1,58 @@
+{
+  "id": "doctor_baa128fa813fc675",
+  "speaker": "骸",
+  "text": "送来的人呼吸很慢，掌心还暖着。我得把看见的留住。",
+  "resource": "Audio/Dialogue/doctor_baa128fa813fc675",
+  "mode": "speech",
+  "locations": [
+    "doctor_medical_notes/1"
+  ],
+  "synthesis_text": "送来的人呼吸很慢，掌心还暖着。我得把看见的留住。",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "reference_audio": "docs/evidence/current/boss-npc-voice-trial-2026-10-25/qwen-v1/doctor-b-raw.wav",
+  "reference_sha256": "81d8eb76b76cace989adc342cd49d94a19635a99679fabe20338a57f6f905fe0",
+  "seed": 42864248,
+  "attempt": 0,
+  "batch_ids": [
+    "doctor_baa128fa813fc675"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 235,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 5.68,
+  "raw_duration_seconds": 5.36,
+  "peak_dbfs": -6.101,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.99204,
+  "gain_db": 1.315,
+  "batch_generation_seconds": 8.891,
+  "peak_cuda_mib": 4411.4,
+  "output_sha256": "b2e7f91764d623329420a8e2a7d2d2e62e496f7c89020e1c097e4049e70145fc",
+  "raw_sha256": "941357dbaf2a9a98de800122473f249ca20231bbad99983de25d7c56aa6c42ac",
+  "subjective_review": "Reference voice approved; individual line subjective review pending."
+}

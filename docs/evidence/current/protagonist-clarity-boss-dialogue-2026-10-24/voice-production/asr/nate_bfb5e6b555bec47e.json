@@ -1,0 +1,14 @@
+{
+  "id": "nate_bfb5e6b555bec47e",
+  "expected": "我退开过了，可那股热还是贴着我。",
+  "recognized": "我退開過了,可那股熱還是貼著我。",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "34ef5ab9dc21db83a7a9e12da8ee33d4fd5bde21a290fc462fb561b8a96ea55b",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

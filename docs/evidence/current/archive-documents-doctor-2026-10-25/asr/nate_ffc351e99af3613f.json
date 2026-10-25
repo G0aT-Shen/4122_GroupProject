@@ -1,0 +1,14 @@
+{
+  "id": "nate_ffc351e99af3613f",
+  "expected": "那就把症候和钟声分开查，不能拿这页算出什么规律。",
+  "recognized": "那就把正候和钟生分开查不能拿这页算出什么规律",
+  "sha256": "e6d9110f55954999d5b9378b63fa909fd9de47c8aece77c64f31c0867703bf7a",
+  "model": "sherpa-onnx-sense-voice-int8",
+  "device": "cpu",
+  "text_prompt": null,
+  "human_listening": false,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "policy": 1,
+  "pronunciation_policy": "Toneless pinyin screen; contextual 系 in 绳还系着 = ji4. ASR does not establish tone accuracy."
+}

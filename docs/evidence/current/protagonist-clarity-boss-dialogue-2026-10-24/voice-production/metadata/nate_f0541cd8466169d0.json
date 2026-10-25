@@ -1,0 +1,59 @@
+{
+  "id": "nate_f0541cd8466169d0",
+  "speaker": "奈特·沃德",
+  "text": "噬渊把听见也算成欠债。我可没答应把自己交给祂。",
+  "resource": "Audio/Dialogue/nate_f0541cd8466169d0",
+  "mode": "speech",
+  "locations": [
+    "godConversations/sun_cross_maw/lines/1"
+  ],
+  "synthesis_text": "噬渊把听见也算成欠债。我可没答应把自己交给祂。",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "reference_audio": "docs/evidence/current/protagonist-voice-trial-2026-10-24/qwen-v1/nate-a-raw.wav",
+  "reference_sha256": "87d6ad4026ffefbcb26ce8e40d487ee4ab1ef6e73722b0ed04eac9f13bf7eb94",
+  "seed": 41716771,
+  "attempt": 0,
+  "batch_ids": [
+    "nate_a457512c47e0eeea",
+    "nate_f0541cd8466169d0"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 227,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 4.74,
+  "raw_duration_seconds": 4.8,
+  "peak_dbfs": -3.159,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.9932,
+  "gain_db": -1.562,
+  "batch_generation_seconds": 9.531,
+  "peak_cuda_mib": 4704.0,
+  "output_sha256": "fbfec809b13b7f186372dd97027fd1de447372e781ffa9fbf0d2cf228e5d7c28",
+  "raw_sha256": "897bd40425dd24aa80c052299509e264d4e0df2faf3232e62b6cb1fdda460ce9",
+  "subjective_review": "Reference voice approved; individual line subjective review pending."
+}

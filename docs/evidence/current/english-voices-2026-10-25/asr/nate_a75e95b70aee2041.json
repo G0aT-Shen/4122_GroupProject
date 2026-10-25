@@ -1,0 +1,14 @@
+{
+  "id": "nate_a75e95b70aee2041",
+  "expected": "I heard a voice in the fire just now. It sounded like it was calling me.",
+  "recognized": "I heard a voice in the fire just now. It sounded like it was calling me.",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "fecee37ff80489b9fef19b16586da69c6fe295ca642d1ded06b916b0fdb60bf4",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

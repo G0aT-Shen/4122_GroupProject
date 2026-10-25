@@ -1,0 +1,14 @@
+{
+  "id": "nate_aaf9dd184398bf8e",
+  "expected": "父亲已经死了。别拿我的身子补那张凳子。",
+  "recognized": "父親已經死了,別拿我的身子補那張凳子。",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "2680d7d76438700d72baeafad5a8ce535c4066f0650da678feb44b42f118a564",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

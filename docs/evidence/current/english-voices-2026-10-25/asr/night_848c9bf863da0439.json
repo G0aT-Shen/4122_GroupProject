@@ -1,0 +1,14 @@
+{
+  "id": "night_848c9bf863da0439",
+  "expected": "You touched your own hand first.",
+  "recognized": "You touched your own hand first.",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "0358561839d9abae9be2d610ed4d30466714cdc8e60bce1ba4ef87124b83ce35",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

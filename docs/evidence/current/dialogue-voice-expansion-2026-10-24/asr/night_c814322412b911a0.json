@@ -1,0 +1,14 @@
+{
+  "id": "night_c814322412b911a0",
+  "expected": "你要听谁的声音？",
+  "recognized": "你要聽誰的聲音",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "0f2106aa8984571efc1f7537eb5ed0d7d1ce82b5657d5453b43e5e3dd08df37c",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

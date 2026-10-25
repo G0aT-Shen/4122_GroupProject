@@ -1,0 +1,14 @@
+{
+  "id": "nate_829a74551dad87fe",
+  "expected": "不是我答应祂的。",
+  "recognized": "不是我答应她的",
+  "character_error_rate": 0.1429,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "6ad72f4f0aaa0695f2cd322317b58c2e1cd9043f3f400de22cf09290c7bef1f1",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

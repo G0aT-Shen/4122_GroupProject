@@ -1,0 +1,14 @@
+{
+  "id": "nate_d75d1811e278e81a",
+  "expected": "主教倒下，管道却没停。",
+  "recognized": "主教倒下,管道卻沒停。",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "1275de9eb8a2933674b0cd2c1bdec50d1caed8ec837cf9ae849d7da55bb85112",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

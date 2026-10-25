@@ -1,0 +1,14 @@
+{
+  "id": "nate_ab43c57d7efdecce",
+  "expected": "管子静着。人门的铆钉没有松。",
+  "recognized": "管子靜著 人們的毛丁沒有鬆",
+  "character_error_rate": 0.3333,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "0750c34a8c3c85d1a989f4d2fb5e0c8e6f6891e2b7ca9e4c37ce165889f08c6e",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

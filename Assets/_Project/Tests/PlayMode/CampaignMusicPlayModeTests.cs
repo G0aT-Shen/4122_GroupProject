@@ -99,10 +99,11 @@ namespace Whisper.Tests.PlayMode
             _campaign.DebugDefeatEncounter();
             yield return null;
             Assert.That(_campaign.ActiveEnemyCount, Is.Zero);
-            Assert.That(_campaign.BlessingChoiceOpen, Is.True);
+            Assert.That(_campaign.BlessingRewardReady, Is.True);
+            Assert.That(_campaign.BlessingChoiceOpen, Is.False);
             AssertCue(CampaignMusicCue.Exploration, "exploration");
             yield return new WaitForSecondsRealtime(1.5f);
-            Assert.That(_music.ActiveSource.volume, Is.GreaterThan(0), "Reward selection keeps exploration audible at its reduced gain.");
+            Assert.That(_music.ActiveSource.volume, Is.GreaterThan(0), "The cleared encounter keeps exploration audible while its world reward waits.");
             LogAssert.NoUnexpectedReceived();
         }
 
@@ -169,6 +170,7 @@ namespace Whisper.Tests.PlayMode
             Assert.That(_music.CurrentCue, Is.EqualTo(CampaignMusicCue.None));
             yield return new WaitForSecondsRealtime(1.5f);
             Assert.That(MusicSources().All(source => source.volume <= .0001f), Is.True);
+            BlessingFlowTestSupport.OpenReward(_campaign);
             Assert.That(_campaign.TryChooseBlessing(0), Is.True);
             yield return null;
             Assert.That(_campaign.Victory, Is.True);
@@ -202,8 +204,10 @@ namespace Whisper.Tests.PlayMode
             Assert.That(health.IsDead, Is.True, "The one-time transformation protection must not prevent a later lethal hit.");
             Assert.That(deathNotifications, Is.EqualTo(1));
             Assert.That(_campaign.ActiveEnemyCount, Is.Zero);
-            Assert.That(_campaign.BlessingChoiceOpen, Is.True);
+            Assert.That(_campaign.BlessingRewardReady, Is.True);
+            Assert.That(_campaign.BlessingChoiceOpen, Is.False);
             Assert.That(_music.CurrentCue, Is.EqualTo(CampaignMusicCue.None));
+            BlessingFlowTestSupport.OpenReward(_campaign);
             Assert.That(_campaign.TryChooseBlessing(0), Is.True);
             yield return null;
             Assert.That(_campaign.Victory, Is.True);
@@ -231,6 +235,7 @@ namespace Whisper.Tests.PlayMode
                 yield return new WaitForSecondsRealtime(1.5f);
                 Assert.That(MusicSources().Any(source => source.clip == combatClip), Is.False,
                     "Wait until the old combat deck is actually released; immediate fade reversal does not test saved position.");
+                BlessingFlowTestSupport.OpenReward(_campaign);
                 Assert.That(_campaign.TryChooseBlessing(0), Is.True);
                 Assert.That(_campaign.TryOpenRoomChoice(), Is.True);
                 Assert.That(_campaign.TryTravelTo(nextRoom), Is.True);
@@ -260,6 +265,7 @@ namespace Whisper.Tests.PlayMode
         [UnityTest]
         public IEnumerator MusicSliderControlsBothCrossfadeSourcesAndMenuKeepsTheCueRunningAtLowerGain()
         {
+            BlessingFlowTestSupport.OpenReward(_campaign);
             Assert.That(_campaign.TryChooseBlessing(0), Is.True);
             var voice = _campaign.Soundscape.VoiceSource;
             // Let the initial spoken reward finish before measuring the menu's independent duck.
@@ -337,7 +343,11 @@ namespace Whisper.Tests.PlayMode
 
         private IEnumerator EnterFirstCombat(bool claimEntrance = true)
         {
-            if (claimEntrance) Assert.That(_campaign.TryChooseBlessing(0), Is.True);
+            if (claimEntrance)
+            {
+                BlessingFlowTestSupport.OpenReward(_campaign);
+                Assert.That(_campaign.TryChooseBlessing(0), Is.True);
+            }
             _campaign.PlayerHealth.GrantInvulnerability(60);
             Assert.That(_campaign.TryOpenRoomChoice(), Is.True);
             Assert.That(_campaign.TryTravelTo(_campaign.Graph.MainPath[0]), Is.True);

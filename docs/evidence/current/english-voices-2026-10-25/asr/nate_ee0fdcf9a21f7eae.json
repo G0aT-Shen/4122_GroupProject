@@ -1,0 +1,14 @@
+{
+  "id": "nate_ee0fdcf9a21f7eae",
+  "expected": "I'm hearing voices in the pipes. The bishop's mouth has stopped moving.",
+  "recognized": "I'm hearing voices in the pipes. The bishop's mouth has stopped moving.",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "c0b8437162e4bfe4a56db4418717c8af7f704ff00466be3f2fd800b633c5ae99",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

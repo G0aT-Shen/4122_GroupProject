@@ -1,0 +1,14 @@
+{
+  "id": "nate_45ae8b29bd70a8fb",
+  "expected": "名字和义肢伤痕都核对过了。那份死讯确实是父亲的。",
+  "recognized": "名字和意志傷痕都核對過了。那份死訊確實是父親的。",
+  "character_error_rate": 0.0909,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "561e90e6cf2ff94e142f901cea0dbf32f41b972f70662bd3258b0b03cba77508",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

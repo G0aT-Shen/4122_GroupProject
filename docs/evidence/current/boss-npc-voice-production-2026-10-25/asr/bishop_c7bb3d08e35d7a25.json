@@ -1,0 +1,14 @@
+{
+  "id": "bishop_c7bb3d08e35d7a25",
+  "expected": "手记带来了。人没有回来。",
+  "recognized": "手机带来了人没有回来",
+  "sha256": "455035a93b2b32ef1ee1a7a63a519c4123f6b53f3822aa9cb785c65bfba79e22",
+  "model": "sherpa-onnx-sense-voice-int8",
+  "device": "cpu",
+  "text_prompt": null,
+  "human_listening": false,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "policy": 1,
+  "pronunciation_policy": "Toneless pinyin screen; contextual 系 in 绳还系着 = ji4. ASR does not establish tone accuracy."
+}

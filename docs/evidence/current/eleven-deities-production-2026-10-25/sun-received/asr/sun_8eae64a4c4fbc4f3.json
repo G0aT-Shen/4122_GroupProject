@@ -1,0 +1,25 @@
+{
+  "id": "sun_8eae64a4c4fbc4f3",
+  "expected": "你把眼睛闭上了。",
+  "recognized": "你把眼睛闭上了",
+  "model": "sherpa-onnx-sensevoice-int8",
+  "source_sha256": "2e8814375a13f8c4c29af9b1a63e14e478816e8cadc57f047788592532cd571a",
+  "text_prompt": null,
+  "pinyin_edit_distance": 0,
+  "best_catalog_matches": [
+    {
+      "distance": 0,
+      "id": "sun_8eae64a4c4fbc4f3"
+    },
+    {
+      "distance": 5,
+      "id": "sun_3e17d76efc50be81"
+    },
+    {
+      "distance": 5,
+      "id": "sun_757e80b556d98aa1"
+    }
+  ],
+  "status": "screen_pass",
+  "listened": false
+}

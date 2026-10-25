@@ -1,0 +1,14 @@
+{
+  "id": "nate_31de926cf9cfca84",
+  "expected": "谁的赐福都不能把窗重新撑开。",
+  "recognized": "誰的伺服都不能把窗重新撐開。",
+  "character_error_rate": 0.1538,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "3c8128d392f661ed75e8403f01b3b9c77491d1f3eda6c11d458deb439d59ca1b",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

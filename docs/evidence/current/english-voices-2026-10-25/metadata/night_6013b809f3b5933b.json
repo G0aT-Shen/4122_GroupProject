@@ -1,0 +1,62 @@
+{
+  "id": "night_6013b809f3b5933b",
+  "speaker": "缄夜",
+  "text": "You made that distinction yourself.",
+  "mode": "speech",
+  "resource": "Audio/Dialogue/en/night_6013b809f3b5933b",
+  "source_text": "这句话，是你自己分开的。",
+  "synthesis_text": "You made that distinction yourself.",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "language": "English",
+  "reference_audio": "docs/evidence/current/deity-voice-integration-2026-10-21/sources/night-original-dry.wav",
+  "reference_sha256": "f2b37320adca4ef033d77f540d988de91e4974da24a3a6751c5aaa7c8d253a20",
+  "seed": 49308666,
+  "attempt": 0,
+  "batch_ids": [
+    "night_6013b809f3b5933b",
+    "night_5913775302e39abe"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 140,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0.12,
+    "rt60": 0.6,
+    "ir_seed": 4122400,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 3.0,
+  "raw_duration_seconds": 3.04,
+  "peak_dbfs": -10.334,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.98286,
+  "gain_db": -3.016,
+  "contrast_speaker": null,
+  "contrast_reference_cosine": null,
+  "batch_generation_seconds": 6.157,
+  "peak_cuda_mib": 4735.9,
+  "output_sha256": "30473d0992980c0499e6f5eb5bbf47b3a2d2eae7f389c3701b2f59c9f7a0edb3",
+  "raw_sha256": "f7edf25364ec9d93e07854168721b39a5e89258c5746ea13332f086ed160bbbe",
+  "subjective_review": "Original voice approved; cross-language timbre and individual English performance require subjective review."
+}

@@ -10,6 +10,16 @@ namespace Whisper.Presentation
     {
         public const string Prefix = "Whisper.Presentation.";
         public static event Action Changed;
+        public static GameLanguage Language => (GameLanguage)Mathf.Clamp(PlayerPrefs.GetInt(Prefix + "Language", 0), 0, 1);
+        public static void SetLanguage(GameLanguage language)
+        {
+            var next = (GameLanguage)Mathf.Clamp((int)language, 0, 1);
+            if (Language == next) return;
+            PlayerPrefs.SetInt(Prefix + "Language", (int)next);
+            PlayerPrefs.Save();
+            GameLocalization.NotifyChanged();
+            Changed?.Invoke();
+        }
         public static float MasterVolume => ReadVolume("Master", 1f);
         public static float MusicVolume => ReadVolume("Music", .85f);
         public static float EffectsVolume => ReadVolume("Effects", .8f);

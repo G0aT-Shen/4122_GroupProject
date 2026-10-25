@@ -1,0 +1,14 @@
+{
+  "id": "doctor_2fc135caba9f112a",
+  "expected": "Put the examination paper farther away. You've been clutching it all this time.",
+  "recognized": "Put the examination paper farther away. You've been clutching it all this time.",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "d33cff85d03711bcc00f93015f21f70c094123dcc253ddab11c0f029f1f5f0e3",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

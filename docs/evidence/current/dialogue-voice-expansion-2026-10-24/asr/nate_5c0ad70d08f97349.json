@@ -1,0 +1,14 @@
+{
+  "id": "nate_5c0ad70d08f97349",
+  "expected": "父亲死了。那张纸把名字和义肢伤痕写在一起。",
+  "recognized": "父亲死了,那张纸把名字和义之伤痕写在一起。",
+  "character_error_rate": 0.0526,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "aa8d513a8c95199282af19a093bf88ecfa2831f88501ee92f529861d9e627951",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

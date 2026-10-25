@@ -1,0 +1,19 @@
+{
+  "id": "nate_01f62e68fb6b110a",
+  "expected": "缄夜和噬渊的痕迹，你都认得。但我没把自己许给任何一位。",
+  "recognized": "今夜和誓言的痕跡,你都認得但我沒把自己虛給任何一位",
+  "character_error_rate": 0.1667,
+  "pinyin_error_rate": 0.0833,
+  "pinyin_edit_distance": 2,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "c0f1024fef305cb348d334c06c77614ba30e0a3e64b83395a5d39cfa040195fd",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false,
+  "independent_recheck": {
+    "model": "Systran/faster-whisper-medium",
+    "recognized": "奸业和失缘的痕迹你都认得但我没把自己许给任何一位",
+    "pinyin_edit_distance": 0
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "night_1f86cef38ed90222",
+  "expected": "纸在那道光里响。你一直没有念。",
+  "recognized": "只在那道光里想,你一直没有念",
+  "character_error_rate": 0.1538,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "02e538325eb71797f4cda453cfee5e4c9048d58341e0fe5e5588bb26badf13b5",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

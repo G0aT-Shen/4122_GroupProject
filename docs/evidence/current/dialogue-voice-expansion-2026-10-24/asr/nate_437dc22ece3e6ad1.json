@@ -1,0 +1,14 @@
+{
+  "id": "nate_437dc22ece3e6ad1",
+  "expected": "那道窗不该替任何人敞着。",
+  "recognized": "那道窗不该提任何人常着。",
+  "character_error_rate": 0.1818,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "d13d1df8f1f1a700ee3a59b0ed095626055f74d77449a4045829af9a74879abb",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

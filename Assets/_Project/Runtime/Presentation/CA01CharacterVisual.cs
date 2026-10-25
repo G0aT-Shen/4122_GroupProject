@@ -30,6 +30,8 @@ namespace Whisper.Presentation
         private void Awake()
         {
             _animator=GetComponent<Animator>(); _renderer=GetComponent<SpriteRenderer>(); _restPosition=transform.localPosition;
+            var readableMaterial=Resources.Load<Material>("Presentation/player_readable");
+            if(readableMaterial!=null) _renderer.sharedMaterial=readableMaterial;
             if(GetComponent<CA01VideoMotionTrial>()==null) gameObject.AddComponent<CA01VideoMotionTrial>();
         }
         private void OnEnable()

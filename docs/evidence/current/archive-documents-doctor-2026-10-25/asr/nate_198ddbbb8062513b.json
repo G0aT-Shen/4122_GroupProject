@@ -1,0 +1,14 @@
+{
+  "id": "nate_198ddbbb8062513b",
+  "expected": "旁边压着“闻钟时”。你是照钟声记时间？",
+  "recognized": "旁边压着文钟时你是照钟生计时间",
+  "sha256": "bf343d1d3585354783604b00acfe3b5edcb9858a40ddd148f5223ca41f4011be",
+  "model": "sherpa-onnx-sense-voice-int8",
+  "device": "cpu",
+  "text_prompt": null,
+  "human_listening": false,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "policy": 1,
+  "pronunciation_policy": "Toneless pinyin screen; contextual 系 in 绳还系着 = ji4. ASR does not establish tone accuracy."
+}

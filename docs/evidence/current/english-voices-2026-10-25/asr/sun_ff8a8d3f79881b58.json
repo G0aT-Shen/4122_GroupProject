@@ -1,0 +1,14 @@
+{
+  "id": "sun_ff8a8d3f79881b58",
+  "expected": "The water on the iron has not dried.",
+  "recognized": "The water on the iron has not dried.",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "def35ba4e74e7a9706d758885f0bb0ac054d457f1f1c9e223034773c24af99a7",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

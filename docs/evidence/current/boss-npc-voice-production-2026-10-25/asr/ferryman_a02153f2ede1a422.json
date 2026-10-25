@@ -1,0 +1,14 @@
+{
+  "id": "ferryman_a02153f2ede1a422",
+  "expected": "这一趟，船上少了一个等着回来的人。",
+  "recognized": "这一趟船上少了一个等着回来的人",
+  "sha256": "6c76b1dc32308c66e575c1f1702617be15e17088d89c221348962fa72006383b",
+  "model": "sherpa-onnx-sense-voice-int8",
+  "device": "cpu",
+  "text_prompt": null,
+  "human_listening": false,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "policy": 1,
+  "pronunciation_policy": "Toneless pinyin screen; contextual 系 in 绳还系着 = ji4. ASR does not establish tone accuracy."
+}

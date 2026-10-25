@@ -1,0 +1,62 @@
+{
+  "id": "night_a9b4de4eb8662f54",
+  "speaker": "缄夜",
+  "text": "Fold the paper, and it grows quieter.",
+  "mode": "speech",
+  "resource": "Audio/Dialogue/en/night_a9b4de4eb8662f54",
+  "source_text": "纸折起来，声音就小了。",
+  "synthesis_text": "Fold the paper, and it grows quieter.",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "language": "English",
+  "reference_audio": "docs/evidence/current/deity-voice-integration-2026-10-21/sources/night-original-dry.wav",
+  "reference_sha256": "f2b37320adca4ef033d77f540d988de91e4974da24a3a6751c5aaa7c8d253a20",
+  "seed": 56667350,
+  "attempt": 0,
+  "batch_ids": [
+    "night_a9b4de4eb8662f54",
+    "night_04da180886cd0f40"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 140,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0.12,
+    "rt60": 0.6,
+    "ir_seed": 4122400,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 4.1,
+  "raw_duration_seconds": 4.24,
+  "peak_dbfs": -9.703,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.98378,
+  "gain_db": -2.323,
+  "contrast_speaker": null,
+  "contrast_reference_cosine": null,
+  "batch_generation_seconds": 8.5,
+  "peak_cuda_mib": 4735.9,
+  "output_sha256": "5e9062bd7bad3be38246eab11c665c9aa5b2d391667672d61b7262c2ae347498",
+  "raw_sha256": "7f72111ad4a9198f38de3d1c702536b92f350f72512adc1f5c2eef25563420f2",
+  "subjective_review": "Original voice approved; cross-language timbre and individual English performance require subjective review."
+}

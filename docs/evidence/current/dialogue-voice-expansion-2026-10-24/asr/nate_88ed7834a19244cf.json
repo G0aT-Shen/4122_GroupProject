@@ -1,0 +1,14 @@
+{
+  "id": "nate_88ed7834a19244cf",
+  "expected": "低吟在耳边。喉咙还是我的。",
+  "recognized": "低音在耳邊,喉嚨還是我的。",
+  "character_error_rate": 0.0909,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "4e1737b590b8753ed63a0e54af1ad78ddb3896d1be693b2f5c3706a12e0874b2",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

@@ -1,0 +1,14 @@
+{
+  "id": "nate_6c98e54d052e4f4e",
+  "expected": "They recorded the catch precisely, but erased the crew's names.",
+  "recognized": "They recorded the catch precisely, but erased the crew's names.",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "1a4ac38c8a2fe3755d025e86202d22f1850d607cea4837ec95864161217c5261",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

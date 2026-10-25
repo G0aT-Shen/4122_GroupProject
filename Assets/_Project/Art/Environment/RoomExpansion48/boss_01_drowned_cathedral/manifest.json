@@ -31,43 +31,33 @@
     10,
     2000
   ],
-  "palette": [
-    "#0E1420",
-    "#1C2637",
-    "#2E3B4E",
-    "#4A6070",
-    "#3E6B5E",
-    "#D9D2C0",
-    "#C9A86A",
-    "#E8933C",
-    "#8C3B3B",
-    "#F2C879",
-    "#6B4A78",
-    "#C4306B",
-    "#16232D",
-    "#253747",
-    "#394E58",
-    "#62717B",
-    "#899093",
-    "#A9A899",
-    "#6B6849",
-    "#8D754F",
-    "#AB875A",
-    "#735F47",
-    "#284C4B",
-    "#4A5140"
-  ],
   "alpha": "binary, >=128 becomes255",
   "sourceSizes": {
-    "plate": [
+    "bell-junction-atlas.png": [
+      1448,
+      1086
+    ],
+    "ground-clean-v2.png": [
+      1550,
+      1014
+    ],
+    "ground-v2.png": [
+      1550,
+      1014
+    ],
+    "mechanism-atlas-v2.png": [
+      1536,
+      1024
+    ],
+    "objects-v2.png": [
       1551,
       1014
     ],
-    "ground": [
-      1551,
+    "plate-v2.png": [
+      1550,
       1014
     ],
-    "objects": [
+    "wall-window-patch.png": [
       1551,
       1014
     ]
@@ -78,11 +68,11 @@
     "objects": "a0b1d41f02f257153d7234086caf6cb2c0ebf385fb6d7f0273fd4eff73268c2e"
   },
   "sourceTool": "built-in image_gen; model not exposed by tool",
-  "normalization": "nearest-neighbor canvas normalization, fixed project24color palette without dithering, binary alpha, recorded object group slicing",
+  "normalization": "nearest-neighbor scaling, binary alpha, exact source pixel cropping; selected new plate and its baked pipework preserved per latest user direction",
   "nativeHandPixelArt": false,
-  "approval": "technical checks only; user visual approval pending",
-  "runtimeIntegrated": false,
-  "layoutStatus": "New art preview; old JSON/collision/room graph not changed. Pixel coordinate transform is defined; visual landmark/door/collision registration still requires dedicated gameplay work.",
+  "approval": "User selected existing generated new plate; accessory appearance review pending",
+  "runtimeIntegrated": true,
+  "layoutStatus": "Registered five-column cathedral, independently moving listening hardware; runtime checks recorded in current evidence.",
   "groupMasks": {
     "front": [
       [
@@ -126,8 +116,12 @@
     "props": "props.png",
     "foreground": "foreground.png"
   },
-  "editableSource": "gdd/design/art/source/room_expansion_2026_10_20/rooms/boss_01_drowned_cathedral/boss_01_drowned_cathedral.ora",
+  "editableSource": "gdd\\design\\art\\source\\boss_cathedral_rebuild_2026_10_25\\boss-cathedral.ora",
   "authorRecord": "Shen Hanyang",
-  "date": "2026-10-20",
-  "navigationStandard": "Forward-only; never return to visited nodes (ADR-0018). Single-door art advances to a new room."
+  "date": "2026-10-25",
+  "navigationStandard": "Forward-only; never return to visited nodes (ADR-0018). Single-door art advances to a new room.",
+  "revision": "2026-10-25-selected-plate-accessories",
+  "source": "gdd\\design\\art\\source\\boss_cathedral_rebuild_2026_10_25",
+  "generationTool": "built-in image_gen",
+  "exactOverlayReconstruction": true
 }

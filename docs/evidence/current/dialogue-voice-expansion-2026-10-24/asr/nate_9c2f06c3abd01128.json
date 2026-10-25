@@ -1,0 +1,14 @@
+{
+  "id": "nate_9c2f06c3abd01128",
+  "expected": "人门没有开过。我也不会替他坐进去。",
+  "recognized": "人們沒有開過我也不會替他做進去",
+  "character_error_rate": 0.1333,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "0e162326fa276f47e54d91078cd56b97690f13830b5a6db6835c403736f0c412",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

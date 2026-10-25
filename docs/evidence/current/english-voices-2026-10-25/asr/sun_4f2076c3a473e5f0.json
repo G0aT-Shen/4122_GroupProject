@@ -1,0 +1,14 @@
+{
+  "id": "sun_4f2076c3a473e5f0",
+  "expected": "Do you recognize the words beneath?",
+  "recognized": "Do you recognize the words beneath?",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "e09df475adb3c1bfe0e3273854edd8560c132a91b61d49c3dc6f1069b5339893",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

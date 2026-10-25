@@ -15,7 +15,7 @@
 - 入口实际选择成功，原主角的 `FreeBlessingEffects.PreparedCount` 为 18，获得燧日赐福时播放日环 / 火焰反馈。
 - 画面见[原主角关键帧](../screenshots/ca01-crowbar-motion-transfer.png)、[庭院运行画面](../screenshots/ca01-crowbar-courtyard.png)与[三神特效序列](../screenshots/free-vfx-families.png)。当前 Game View 截图为 731×678，随窗口布局变化；没有改动窗口分辨率配置。
 
-下载与适配详见[资源记录](../../../Vendor/FreeVisuals/README.md)和[接入说明](../../development/免费角色与赐福特效.md)。两份原件免费 / CC0；原 CA-01 的 ASE 与部件源图保留，动作适配为三方向 30 clips / 339 帧；特效为 18 组 / 206 帧。
+下载与适配详见[资源记录](../../../Vendor/FreeVisuals/README.md)和[接入说明](../../development/赐福战斗表现接口.md)。两份原件免费 / CC0；原 CA-01 的 ASE 与部件源图保留，动作适配为三方向 30 clips / 339 帧；特效为 18 组 / 206 帧。
 
 ## 防重修复与验证边界
 

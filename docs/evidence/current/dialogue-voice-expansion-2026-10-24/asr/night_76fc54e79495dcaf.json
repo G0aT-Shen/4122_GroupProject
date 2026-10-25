@@ -1,0 +1,19 @@
+{
+  "id": "night_76fc54e79495dcaf",
+  "expected": "祂留的痕迹，比你说话还响。",
+  "recognized": "他留的痕迹比你说话还小",
+  "character_error_rate": 0.1818,
+  "pinyin_error_rate": 0.0909,
+  "pinyin_edit_distance": 1,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "d0a5505244bc6f51815f9ce1717fd2acc3e1897ddcef6c14c5f7720e3785dc6b",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false,
+  "independent_recheck": {
+    "model": "Systran/faster-whisper-medium",
+    "recognized": "他留的痕跡比你说话还像",
+    "pinyin_edit_distance": 0
+  }
+}

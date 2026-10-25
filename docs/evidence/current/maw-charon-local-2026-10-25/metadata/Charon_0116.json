@@ -1,0 +1,33 @@
+{
+  "subsound_index": 1915,
+  "name": "Charon_0116",
+  "sample_rate": 32000,
+  "channels": 1,
+  "bits": 32,
+  "fmod_format": 5,
+  "fmod_type": 5,
+  "pcm_bytes": 380928,
+  "frames": 95232,
+  "duration_seconds": 2.976,
+  "file": "E:\\4122Game\\4122_GroupProject\\docs\\evidence\\current\\maw-charon-local-2026-10-25\\prepared\\Charon_0116.wav",
+  "sha256": "141c46bfab6fec4345ff0e503e6dbbfce1a3101804ce1aa7125468ae4a616999",
+  "processing": "constant gain and PCM24 export only; native rate, full original timing; no trim, pitch, stretch, repeated segments or effects",
+  "origin": "Hades 1 / Supergiant Games, extracted from local installed bank",
+  "scope": "local reference and audition; not an original generated asset",
+  "published_to_game": true,
+  "listened_by_assistant": false,
+  "original_file": "E:\\4122Game\\ReferenceAudio\\Hades1_Charon_2026-10-25\\originals\\Charon_0116.wav",
+  "original_sha256": "5d90f378ce977ef3cddf8c818869f8c41bfe5cbc4879286ee25b143618d195fd",
+  "gain_db": -4.630691218649238,
+  "true_peak_dbfs_4x": -5.327990725996266,
+  "active_rms_dbfs": -22.0,
+  "original_peak_dbfs": -0.7452328934935686,
+  "active_duration_seconds": 2.24,
+  "dialogue_candidate": true,
+  "rights": "Third-party Hades 1 / Supergiant Games recording; no redistribution license recorded",
+  "integration_scope": "local prototype only; no public release performed",
+  "mapped_dialogue_ids": [
+    "maw_d2cca02373a5e525",
+    "maw_f5048f697f3f6d06"
+  ]
+}

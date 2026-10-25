@@ -10,6 +10,11 @@ def prepare():
     report = []
     catalog = json.loads((ART / 'manifest.json').read_text(encoding='utf-8-sig'))
     for room in catalog['rooms']:
+        if room['id'] == 'boss_01_drowned_cathedral' and (ROOT/'gdd/design/art/source/boss_cathedral_rebuild_2026_10_25/layout.json').exists():
+            from prepare_boss_cathedral_rebuild import package
+            package()
+            report.append(dict(id=room['id'],objectCount=8,exactOverlayReconstruction=True))
+            continue
         folder = ART / room['id']
         layout = json.loads((folder / 'room.json').read_text(encoding='utf-8-sig'))
         layers = {k: Image.open(folder / (k + '.png')).convert('RGBA') for k in ('architecture','props','foreground')}

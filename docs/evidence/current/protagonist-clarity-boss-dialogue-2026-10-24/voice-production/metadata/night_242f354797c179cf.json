@@ -1,0 +1,60 @@
+{
+  "id": "night_242f354797c179cf",
+  "speaker": "缄夜",
+  "text": "祂很会让人先开口。",
+  "resource": "Audio/Dialogue/night_242f354797c179cf",
+  "mode": "speech",
+  "locations": [
+    "godConversations/night_cross_sun/lines/2"
+  ],
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "reference_audio": "docs/evidence/current/deity-voice-integration-2026-10-21/sources/night-original-dry.wav",
+  "reference_sha256": "f2b37320adca4ef033d77f540d988de91e4974da24a3a6751c5aaa7c8d253a20",
+  "seed": 57714356,
+  "attempt": 0,
+  "batch_ids": [
+    "night_19ac2ad1aaeabe54",
+    "night_242f354797c179cf"
+  ],
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 118,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0.12,
+    "rt60": 0.6,
+    "ir_seed": 4122400,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 2.7,
+  "raw_duration_seconds": 2.56,
+  "peak_dbfs": -10.858,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.9802,
+  "gain_db": -2.161,
+  "batch_generation_seconds": 4.234,
+  "peak_cuda_mib": 4649.4,
+  "output_sha256": "a3d80e7e87b05f339aea66d08f59af26c1a33a85623b5c4ce6ab73bfa04f91d2",
+  "raw_sha256": "b0177acb4d625b5ac189a501888c2daa9a6fd06d2e1ff52046aece05029343b6",
+  "subjective_review": "Reference voice approved; individual line subjective review pending.",
+  "reused_from_previous_production": "docs\\evidence\\current\\dialogue-voice-expansion-2026-10-24"
+}

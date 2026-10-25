@@ -1,0 +1,63 @@
+{
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+  "model_directory": "E:/4122Game/tmp/qwen-voice-trial/models/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+  "language": "Chinese",
+  "generation": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 480,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.9,
+    "repetition_penalty": 1.05,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "spec_sha256": "2561f461a7f18e9b71d849a3f69d40929bf5049e19112311a9294d1a946fe5db",
+  "generator_sha256": "97537e0a685069c0fab49b41f4ed978627c546357213dc025c8f9f8649688dff",
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "model_load_seconds": 4.828,
+  "package_versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3",
+    "soundfile": "0.14.0",
+    "numpy": "2.5.4"
+  },
+  "review_status": "Audition only; human listening approval pending.",
+  "offline": true,
+  "label": "溺水后的空壳",
+  "seed": 41222502,
+  "instruct": "成熟男性，偏低而薄的沙哑男中音，声带有自然粗粝的裂纹和轻微漏气，仍有清晰可懂的实声。像长期在潮湿石室里说话、身体已经衰败的布道者，气息短，声线空冷，但意识异常清醒。正在近处平静地跟一个人交谈，前两句带漠然的遗憾，不再点名收得干脆，别看我的嘴略微急切，最后一句恢复平静并轻轻追问。短句间可自然换气，句内保持连贯。用自然演员表演身体衰败，不做水下音效，不咕噜、不咳嗽、不呻吟、不咆哮，不气泡音，不做怪物电子低音。原创单人游戏配音。自然普通话，字词连贯清楚，按句意自然停连，完整准确地说出另附台词，不添加字句。所有句子保持同一演员的声纹和年龄。近讲录音棚干声，不带音乐、环境声、回声、混响或电子变声。避免主持播报、预告片、朗诵、机械逐字停顿、夸张反派笑声和故意挤喉。",
+  "id": "bishop-b",
+  "character": "潮蚀主教·葛哈斯特",
+  "text": "手记带来了。人没有回来。这里坐过的人，不再点名。别看我的嘴。你不是也在听。",
+  "source_file": "Assets/_Project/Resources/Narrative/catalog.json",
+  "source_sha256": "c9f14eb371045bf7fd5c0c3697985faa2dcb94a8e44f428a2fe5d366760bf7ab",
+  "source_lines": [
+    "boss_arrival_01",
+    "boss_arrival_03",
+    "boss_trueform_01",
+    "boss_trueform_03"
+  ],
+  "source_fragments": null,
+  "sample_rate": 24000,
+  "raw_duration_seconds": 10.64,
+  "listening_duration_seconds": 11.02,
+  "generation_seconds": 17.954,
+  "raw_peak_dbfs": -3.815,
+  "listening_gain_db": -2.65,
+  "listening_active_rms_dbfs": -22.0,
+  "trim_source_seconds": [
+    0.0,
+    10.62
+  ],
+  "processing": "Constant gain and silence margins only; no EQ, pitch, speed, reverb or layering.",
+  "raw_sha256": "f252b7c7cb232cdf02721c05edb327698dd0731620940b05c8625427c9d1e3dc",
+  "listening_sha256": "7513874bffbce3be09ab3077d16f7bcfc5c836a56da90df46567a242a16931a0",
+  "peak_cuda_allocated_mib": 4214.0
+}

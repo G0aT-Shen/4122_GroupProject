@@ -1,0 +1,14 @@
+{
+  "id": "nate_2fe1c326503e6a1a",
+  "expected": "名字刮了，门里门外也写乱了。我还少他一句话。",
+  "recognized": "名字刮了 門裡門外也寫亂了 我還少他一句話",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "793366f6a7a8de3c220b21f12e7fa3348a2a2900141cf4983d5f153f50fa1fda",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

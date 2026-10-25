@@ -27,6 +27,13 @@ namespace Whisper.Enemy
         public Vector2 Facing { get; private set; } = Vector2.down;
         private Vector2 _knockback;
         private float _staggerUntil;
+        private SanState _targetSan;
+        private bool _usesAwareness, _alerted;
+        public float AlertRadius => 12f * SanGameplayRules.AlertRadiusMultiplier(_targetSan != null ? _targetSan.Current : 100);
+        public bool IsAlerted => _alerted;
+
+        public void ConfigureSanAwareness(SanState san, bool enabled)
+        { _targetSan = san; _usesAwareness = enabled; _alerted = false; }
 
         public void ReceiveImpact(Vector2 direction, float force, float stagger)
         {
@@ -150,8 +157,13 @@ namespace Whisper.Enemy
 
         private bool CanPursue()
         {
-            return target != null && targetHealth != null && !_health.IsDead && !targetHealth.IsDead &&
-                (_targetBlessings==null || !_targetBlessings.IsHidden);
+            if (target == null || targetHealth == null || _health.IsDead || targetHealth.IsDead ||
+                (_targetBlessings != null && _targetBlessings.IsHidden)) return false;
+            if (!_usesAwareness || _alerted) return true;
+            // Once combat starts the enemy keeps pursuing; low San only broadens initial detection.
+            if (_health.Current < _health.Max || Vector2.Distance(transform.position, target.position) <= AlertRadius)
+                _alerted = true;
+            return _alerted;
         }
     }
 }

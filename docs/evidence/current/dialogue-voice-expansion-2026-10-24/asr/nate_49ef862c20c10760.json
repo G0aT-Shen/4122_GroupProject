@@ -1,0 +1,14 @@
+{
+  "id": "nate_49ef862c20c10760",
+  "expected": "听窗已经闭上。",
+  "recognized": "聽窗已經閉上",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "3fcc715d8a98bfba4db7cd766d811397b9430472d5ed1db8e692a19e15dbf006",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

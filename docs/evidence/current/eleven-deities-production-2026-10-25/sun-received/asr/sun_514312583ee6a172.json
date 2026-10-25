@@ -1,0 +1,25 @@
+{
+  "id": "sun_514312583ee6a172",
+  "expected": "这股腥气，我见过。",
+  "recognized": "这股腥气我见过",
+  "model": "sherpa-onnx-sensevoice-int8",
+  "source_sha256": "8e99ce3d23c796adc70d6cabc98f7fcb764906b5872fed30dba315d899c874e4",
+  "text_prompt": null,
+  "pinyin_edit_distance": 0,
+  "best_catalog_matches": [
+    {
+      "distance": 0,
+      "id": "sun_514312583ee6a172"
+    },
+    {
+      "distance": 6,
+      "id": "sun_3e17d76efc50be81"
+    },
+    {
+      "distance": 6,
+      "id": "sun_7ae2be961f229c71"
+    }
+  ],
+  "status": "screen_pass",
+  "listened": false
+}

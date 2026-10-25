@@ -1,0 +1,30 @@
+{
+  "id": "nate_f245cffbbe0a8d63",
+  "expected": "Devouring Maw's groan still lingers in my ears. I never agreed to speak for them.",
+  "recognized": "Devouring moss grown still lingers in my ears. I never agreed to speak for them.",
+  "word_edit_distance": 1,
+  "word_error_rate": 0.0667,
+  "status": "review",
+  "sha256": "f30eae2698323295d0c75897f1c3eb1149ad207fd8bf32fae5ae73f58bee5f12",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false,
+  "independent_recheck": {
+    "model": "sherpa-onnx-sense-voice-int8",
+    "recognized": "douring moss groan still lingers in my ears i never agreed to speak for them",
+    "word_edit_distance": 2,
+    "word_error_rate": 0.1333,
+    "text_prompt": null
+  },
+  "additional_rechecks": [
+    {
+      "model": "Systran/faster-whisper-medium",
+      "recognized": "Devouring moss-grown steel lingers in my ears. I never agreed to speak for them.",
+      "word_edit_distance": 2,
+      "word_error_rate": 0.1333,
+      "text_prompt": null
+    }
+  ]
+}

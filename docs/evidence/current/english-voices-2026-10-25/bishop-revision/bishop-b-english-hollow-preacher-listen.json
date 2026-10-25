@@ -1,0 +1,38 @@
+{
+  "id": "bishop-b-english-hollow-preacher",
+  "model": "VoiceDesign",
+  "seed": 41222592,
+  "label": "English performance based on the original hollow, physically decayed preacher direction.",
+  "instruct": "An original mature male voice for a dying cathedral bishop. A thin, hollow, dry and distinctly raspy baritone, with a pale, reedy edge rather than a warm rounded chest resonance. The voice is physically worn and slightly breath-leaking, but the mind is intensely lucid. Cold, remote, severe, never kindly or reassuring. He speaks with precise English consonants and the measured, pointed stresses of an accustomed preacher. He is addressing one intruder nearby. The first two sentences are a detached final verdict. Those who sat here are no longer named is clipped and dismissive. Do not look at my mouth is more urgent, then the final question becomes unnervingly calm. Short natural breaths between sentences, fluent within each sentence. Human actor performance with intelligible full voice. No booming bass, no grandfather warmth, no friendly bedside tone, no announcer delivery, no singing, no growling, no whisper-only performance. One voice, close dry studio recording. No music, reverb, echo, doubling, water filter or electronic effects. Read exactly the supplied English text, adding no words.",
+  "text": "The journal has returned. Its keeper has not. We no longer call the names of those who sat here. Don't watch my mouth. Aren't you listening too?",
+  "source_line_ids": [
+    "boss_arrival_01",
+    "boss_arrival_03",
+    "boss_trueform_01",
+    "boss_trueform_03"
+  ],
+  "language": "English",
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 480,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.9,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "reference": null,
+  "generation_seconds": 20.859,
+  "seconds": 11.12,
+  "sample_rate": 24000,
+  "raw_sha256": "cf754c08564ce8e25361101e0885f80bcfcf347a159c90f885d84542521b9d46",
+  "sha256": "5a82128cd0f1cdd429d091339cc40bdd81a9a64b93682fa4a5654195ff3e6963",
+  "gain_db": -3.4582479569287736,
+  "processing": "Silence margins and constant gain only. No pitch, speed, EQ, reverb or layering.",
+  "status": "User audition required; unapproved English candidate.",
+  "human_listening": false
+}

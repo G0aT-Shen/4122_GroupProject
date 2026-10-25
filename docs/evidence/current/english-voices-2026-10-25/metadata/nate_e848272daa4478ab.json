@@ -1,0 +1,58 @@
+{
+  "id": "nate_e848272daa4478ab",
+  "speaker": "奈特·沃德",
+  "text": "But you can still speak. That window clearly wasn't your only source of sound.",
+  "mode": "speech",
+  "resource": "Audio/Dialogue/en/nate_e848272daa4478ab",
+  "source_text": "可你还能出声。看来那道听窗不是你唯一的声音来源。",
+  "synthesis_text": "But you can still speak. That window clearly wasn't your only source of sound.",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "language": "English",
+  "reference_audio": "docs/evidence/current/protagonist-voice-trial-2026-10-24/qwen-v1/nate-a-raw.wav",
+  "reference_sha256": "87d6ad4026ffefbcb26ce8e40d487ee4ab1ef6e73722b0ed04eac9f13bf7eb94",
+  "seed": 42543177,
+  "attempt": 0,
+  "batch_ids": [
+    "nate_ef44bc145b419655",
+    "nate_e848272daa4478ab"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 177,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 5.1,
+  "raw_duration_seconds": 5.2,
+  "peak_dbfs": -4.77,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.98605,
+  "gain_db": -2.406,
+  "batch_generation_seconds": 10.969,
+  "peak_cuda_mib": 4715.6,
+  "output_sha256": "7d5b1b09f0cd1b62a33d5a986e7d5703ba2d18cc0b73339b24f662bb29ff7f48",
+  "raw_sha256": "c97e8de39177f5f638dd4acf1ca27c1fddca89f496176b01695b47bb59c5aa8a",
+  "subjective_review": "Original voice approved; cross-language timbre and individual English performance require subjective review."
+}

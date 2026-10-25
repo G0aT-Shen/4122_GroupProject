@@ -1,0 +1,27 @@
+{
+  "id": "nate_38572d1b7b60932f",
+  "expected": "Kindled Sun. All I did was say your name. Does that count as agreeing?",
+  "recognized": "Kindle the Sun. All I did was say your name. Does that count as agreeing?",
+  "word_edit_distance": 2,
+  "word_error_rate": 0.1429,
+  "status": "screen_pass",
+  "sha256": "2407e24d7ac2418fa8bf9596581ab17fbe0a571b94fa165ad0be35c72b92fe99",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false,
+  "limited_lexicon_recheck": {
+    "model": "Systran/faster-whisper-medium",
+    "recognized": "Kindled Sun. All I did was say your name. Does that count as agreeing?",
+    "word_edit_distance": 0,
+    "text_prompt": "Game character names: Kindled Sun; Muted Night; Devouring Maw.",
+    "whole_target_sentence_supplied": false,
+    "eligibility": "At least one unprompted hypothesis matches every word outside the three deity names.",
+    "unprompted_name_only_hypothesis": {
+      "model": "Systran/faster-whisper-small",
+      "recognized": "Kindle the Sun. All I did was say your name. Does that count as agreeing?"
+    },
+    "human_listening": false
+  }
+}

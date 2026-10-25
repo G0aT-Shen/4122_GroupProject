@@ -1,0 +1,14 @@
+{
+  "id": "nate_4150381e971a0a7e",
+  "expected": "Your mouth has stopped moving, but the voice hasn't. Where is it really coming from?",
+  "recognized": "Your mouth has stopped moving, but the voice hasn't. Where is it really coming from?",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "ad21db538ab43e4a3207a2d1f6f0c1648fcaa80aa116aae6145abad6f00493cd",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

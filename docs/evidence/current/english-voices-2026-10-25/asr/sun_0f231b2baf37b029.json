@@ -1,0 +1,14 @@
+{
+  "id": "sun_0f231b2baf37b029",
+  "expected": "How much room have you left for your own gaze?",
+  "recognized": "How much room have you left for your own gaze?",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "355309c00e7267474980c7a1ce8a315f7f7407b6af6f00edd603fe313aef3a1f",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

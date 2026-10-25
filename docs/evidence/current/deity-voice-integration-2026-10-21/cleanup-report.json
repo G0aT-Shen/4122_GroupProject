@@ -1,0 +1,60 @@
+{
+  "date_local": "2026-10-21",
+  "authorization": "清理废案然后接入新语音",
+  "method": "Superseded trials moved into docs/evidence/archive; selected sources/parameters consolidated in current/deity-voice-integration-2026-10-21. No permanent deletion or unrelated asset cleanup.",
+  "moved": [
+    {
+      "from": "E:\\4122Game\\4122_GroupProject\\docs\\evidence\\current\\harbor-voice-trial-2026-10-18",
+      "to": "E:\\4122Game\\4122_GroupProject\\docs\\evidence\\archive\\harbor-voice-trial-2026-10-18",
+      "files": 14,
+      "bytes": 1211620
+    },
+    {
+      "from": "E:\\4122Game\\4122_GroupProject\\docs\\evidence\\current\\harbor-voice-trial-2026-10-20",
+      "to": "E:\\4122Game\\4122_GroupProject\\docs\\evidence\\archive\\harbor-voice-trial-2026-10-20",
+      "files": 37,
+      "bytes": 3085824
+    },
+    {
+      "from": "E:\\4122Game\\4122_GroupProject\\docs\\evidence\\current\\sun-voice-trial-2026-10-20",
+      "to": "E:\\4122Game\\4122_GroupProject\\docs\\evidence\\archive\\sun-voice-trial-2026-10-20",
+      "files": 31,
+      "bytes": 2997263
+    },
+    {
+      "from": "E:\\4122Game\\4122_GroupProject\\docs\\evidence\\current\\night-voice-trial-2026-10-20",
+      "to": "E:\\4122Game\\4122_GroupProject\\docs\\evidence\\archive\\night-voice-trial-2026-10-20",
+      "files": 37,
+      "bytes": 2364013
+    },
+    {
+      "from": "E:\\4122Game\\4122_GroupProject\\docs\\evidence\\current\\elevenlabs-deity-trial-2026-10-21",
+      "to": "E:\\4122Game\\4122_GroupProject\\docs\\evidence\\archive\\elevenlabs-deity-trial-2026-10-21",
+      "files": 16,
+      "bytes": 3511078
+    },
+    {
+      "from": "E:\\4122Game\\4122_GroupProject\\docs\\evidence\\current\\elevenlabs-sun-trial-2026-10-21",
+      "to": "E:\\4122Game\\4122_GroupProject\\docs\\evidence\\archive\\elevenlabs-sun-trial-2026-10-21",
+      "files": 21,
+      "bytes": 2204560
+    },
+    {
+      "from": "E:\\4122Game\\4122_GroupProject\\docs\\evidence\\current\\elevenlabs-night-trial-2026-10-21",
+      "to": "E:\\4122Game\\4122_GroupProject\\docs\\evidence\\archive\\elevenlabs-night-trial-2026-10-21",
+      "files": 199,
+      "bytes": 114334997
+    }
+  ],
+  "total_files": 355,
+  "total_bytes": 129709355,
+  "updated_markdown_links": [
+    "docs/README.md",
+    "docs/development/雾港低语_AI神明语音提示词.md",
+    "docs/handoffs/development-history-index.md",
+    "docs/handoffs/DEVELOPMENT.md",
+    "docs/evidence/current/README.md",
+    "docs/evidence/current/harbor-audio-2026-10-18/README.md"
+  ],
+  "runtime_manifest": "tools/approved_harbor_voices.json"
+}

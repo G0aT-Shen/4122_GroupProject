@@ -1,0 +1,14 @@
+{
+  "id": "nate_58862cb28686023e",
+  "expected": "我记得自己答应过什么，也记得哪些条件从没答应。",
+  "recognized": "我記得自己答應過什麼,也記得那些條件從沒答應。",
+  "character_error_rate": 0.0476,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "93a6dc4d2b42a895c8a6eb0ab4a233985a5a204782338d9f556139ab9c6fc869",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

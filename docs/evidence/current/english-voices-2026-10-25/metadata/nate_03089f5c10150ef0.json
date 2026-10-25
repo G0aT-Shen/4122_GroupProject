@@ -1,0 +1,60 @@
+{
+  "id": "nate_03089f5c10150ef0",
+  "speaker": "奈特·沃德",
+  "text": "The register says plainly that Father is dead. Calling him again won't bring an answer.",
+  "mode": "speech",
+  "resource": "Audio/Dialogue/en/nate_03089f5c10150ef0",
+  "source_text": "验视册已经写明父亲死了。我再叫他，也不会有回答。",
+  "synthesis_text": "The register says plainly that Father is dead. Calling him again won't bring an answer.",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "language": "English",
+  "reference_audio": "docs/evidence/current/protagonist-voice-trial-2026-10-24/qwen-v1/nate-a-raw.wav",
+  "reference_sha256": "87d6ad4026ffefbcb26ce8e40d487ee4ab1ef6e73722b0ed04eac9f13bf7eb94",
+  "seed": 53031886,
+  "attempt": 0,
+  "batch_ids": [
+    "nate_4994c4983b8db8a8",
+    "nate_03089f5c10150ef0"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 177,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 5.42,
+  "raw_duration_seconds": 5.68,
+  "peak_dbfs": -3.658,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.98557,
+  "gain_db": -2.142,
+  "contrast_speaker": null,
+  "contrast_reference_cosine": null,
+  "batch_generation_seconds": 12.234,
+  "peak_cuda_mib": 4704.0,
+  "output_sha256": "448fee6cf8654c855a30986864a42ff1f6c80169f17e33d451b76ba0244d0b48",
+  "raw_sha256": "8f7fce186731e08b2695a4d4dacc8afb12c513a5e0352bf412c43c63a1bd74f6",
+  "subjective_review": "Original voice approved; cross-language timbre and individual English performance require subjective review."
+}

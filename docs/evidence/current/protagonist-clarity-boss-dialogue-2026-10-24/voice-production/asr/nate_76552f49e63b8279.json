@@ -1,0 +1,14 @@
+{
+  "id": "nate_76552f49e63b8279",
+  "expected": "港口失踪的那些人，是被你们带到这里来的吗？",
+  "recognized": "港口失踪的那些人是被你們帶到這裡來的嗎?",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "80871f4ad209611210610e147aca24287f513e5109f400fc749b3dd855221be8",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

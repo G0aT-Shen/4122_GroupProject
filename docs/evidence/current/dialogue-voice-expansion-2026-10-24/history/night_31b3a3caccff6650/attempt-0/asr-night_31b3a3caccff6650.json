@@ -1,0 +1,19 @@
+{
+  "id": "night_31b3a3caccff6650",
+  "expected": "这一回，你没有朝门里喊。",
+  "recognized": "这一回 你没有超门厉害",
+  "character_error_rate": 0.3,
+  "pinyin_error_rate": 0.1,
+  "pinyin_edit_distance": 1,
+  "status": "review",
+  "quality_policy": 2,
+  "sha256": "60ee60588e964bf6203b95804d6ccf2c18ddb06ac6e475a540f8d00256a05d59",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false,
+  "independent_recheck": {
+    "model": "Systran/faster-whisper-medium",
+    "recognized": "这一回你没有超门厉害",
+    "pinyin_edit_distance": 1
+  }
+}

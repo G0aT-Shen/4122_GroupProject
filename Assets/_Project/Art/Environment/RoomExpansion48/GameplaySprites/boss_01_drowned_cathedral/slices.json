@@ -9,100 +9,89 @@
       "file": "object_00.png",
       "name": "north_column",
       "rect": [
-        1086,
-        408,
-        1179,
-        570
+        1080,
+        399,
+        1184,
+        597
       ],
-      "footYPx": 555
+      "footYPx": 579
     },
     {
       "file": "object_01.png",
       "name": "west_column",
       "rect": [
-        522,
-        588,
-        612,
-        760
+        513,
+        589,
+        616,
+        792
       ],
-      "footYPx": 747
+      "footYPx": 777
     },
     {
       "file": "object_02.png",
       "name": "south_west_column",
       "rect": [
-        748,
+        735,
         769,
-        835,
-        930
+        842,
+        962
       ],
-      "footYPx": 912
+      "footYPx": 951
     },
     {
       "file": "object_03.png",
       "name": "south_column",
       "rect": [
-        1173,
-        927,
-        1267,
-        1098
+        1167,
+        908,
+        1278,
+        1122
       ],
-      "footYPx": 1086
+      "footYPx": 1113
     },
     {
       "file": "object_04.png",
       "name": "east_column",
       "rect": [
-        1818,
-        678,
-        1905,
-        843
+        1790,
+        663,
+        1908,
+        877
       ],
-      "footYPx": 846
+      "footYPx": 867
     },
     {
       "file": "object_05.png",
-      "name": "west_pews",
+      "name": "west_listening_pews",
       "rect": [
-        561,
-        456,
-        921,
-        626
+        415,
+        473,
+        912,
+        700
       ],
-      "footYPx": 612
+      "footYPx": 693
     },
     {
       "file": "object_06.png",
-      "name": "organ_cargo",
+      "name": "east_listening_pews",
       "rect": [
-        372,
-        285,
-        744,
-        612
+        1970,
+        692,
+        2367,
+        912
       ],
-      "footYPx": 591
+      "footYPx": 900
     },
     {
       "file": "object_07.png",
-      "name": "east_pews",
+      "name": "listening_lamp",
       "rect": [
-        2016,
-        711,
-        2340,
-        918
+        1719,
+        425,
+        1755,
+        506
       ],
-      "footYPx": 891
-    },
-    {
-      "file": "object_08.png",
-      "name": "front_cargo",
-      "rect": [
-        1527,
-        1067,
-        1764,
-        1281
-      ],
-      "footYPx": 1254
+      "footYPx": 666
     }
   ],
   "exactOverlayReconstruction": true

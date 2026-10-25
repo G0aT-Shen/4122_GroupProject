@@ -1,0 +1,59 @@
+{
+  "id": "nate_1593440c86512d59",
+  "speaker": "奈特·沃德",
+  "text": "纸背还有一个港外木匠的病案，指间也是同样的变化。",
+  "resource": "Audio/Dialogue/nate_1593440c86512d59",
+  "mode": "speech",
+  "locations": [
+    "doctor_medical_impression/0"
+  ],
+  "synthesis_text": "纸背还有一个港外木匠的病案，指间也是同样的变化。",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "reference_audio": "docs/evidence/current/protagonist-voice-trial-2026-10-24/qwen-v1/nate-a-raw.wav",
+  "reference_sha256": "87d6ad4026ffefbcb26ce8e40d487ee4ab1ef6e73722b0ed04eac9f13bf7eb94",
+  "seed": 45539592,
+  "attempt": 0,
+  "batch_ids": [
+    "nate_fad5a548ec2d57d0",
+    "nate_1593440c86512d59"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 235,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 4.72,
+  "raw_duration_seconds": 5.04,
+  "peak_dbfs": -3.433,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.98983,
+  "gain_db": -1.375,
+  "batch_generation_seconds": 8.282,
+  "peak_cuda_mib": 4642.1,
+  "output_sha256": "a75d19183ebe11ea0d74a647526d3d1553b2b5126b516b3483d167e15e44ffe9",
+  "raw_sha256": "c396e9f21ac1e09669d6795c6c7f2dda8c0ffcee63d5252cc22506f46a01dc0d",
+  "subjective_review": "Reference voice approved; individual line subjective review pending."
+}

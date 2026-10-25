@@ -1,0 +1,19 @@
+{
+  "id": "nate_01b6ad152581e9a5",
+  "expected": "那扇窗通向听室。你在别处。",
+  "recognized": "內扇窗通向聽事,你在別處。",
+  "character_error_rate": 0.1818,
+  "pinyin_error_rate": 0.0909,
+  "pinyin_edit_distance": 1,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "eac4154593331e164637a14ff98dc8017f6aea32c51a9bc85190d557b3cd40b1",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false,
+  "independent_recheck": {
+    "model": "Systran/faster-whisper-medium",
+    "recognized": "那扇窗通向廳室,你在別處。",
+    "pinyin_edit_distance": 0
+  }
+}

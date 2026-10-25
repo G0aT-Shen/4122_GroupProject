@@ -6,6 +6,7 @@ using UnityEngine.InputSystem.LowLevel;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 using Whisper.Levels;
+using Whisper.Player;
 using Whisper.Presentation;
 
 namespace Whisper.Tests.PlayMode
@@ -67,6 +68,7 @@ namespace Whisper.Tests.PlayMode
         }
         private IEnumerator AcceptFirstReward()
         {
+            yield return BlessingFlowTestSupport.ShowCandidates(_campaign);
             var offer = _campaign.Blessings.PendingOffer;
             Assert.That(offer, Is.Not.Null);
             var san = _campaign.PlayerSan.Current;
@@ -77,12 +79,61 @@ namespace Whisper.Tests.PlayMode
             Assert.That(_campaign.Blessings.Owned.Count, Is.EqualTo(owned));
             Assert.That(_campaign.PlayerSan.Current, Is.EqualTo(san));
             yield return Press(Key.Enter);
+            yield return BlessingFlowTestSupport.FinishAcceptance(_campaign);
             Assert.That(_campaign.BlessingChoiceOpen, Is.False);
             Assert.That(_campaign.RoomCleared, Is.True);
         }
         [UnityTest]
+        public IEnumerator ArrivalIsWalkableAndTheSameWorldGiftOnlyOpensWhenENearbyIsPressed()
+        {
+            var offer = _campaign.PreparedBlessingReward;
+            Assert.That(offer, Is.Not.Null);
+            Assert.That(_campaign.BlessingRewardReady, Is.True);
+            Assert.That(_campaign.Blessings.PendingOffer, Is.Null);
+            Assert.That(_campaign.BlessingChoiceOpen, Is.False);
+            Assert.That(Time.timeScale, Is.EqualTo(1));
+            Assert.That(_player.GetComponent<PlayerController>().ControlsEnabled, Is.True);
+            Assert.That(_campaign.PlayerInput.GameplayActive, Is.True);
+            var position = _player.transform.position;
+            InputSystem.QueueStateEvent(_keyboard, new KeyboardState(Key.D));
+            yield return new WaitForSeconds(.15f);
+            InputSystem.QueueStateEvent(_keyboard, new KeyboardState());
+            yield return null;
+            Assert.That(Vector2.Distance(position, _player.transform.position), Is.GreaterThan(.05f),
+                "A prepared reward must leave actual movement enabled.");
+            _player.transform.position = _campaign.RoomInteractionPosition + Vector3.left * 4f;
+            _player.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
+            Physics2D.SyncTransforms();
+            yield return Press(Key.E);
+            Assert.That(_campaign.Blessings.PendingOffer, Is.Null, "A distant interaction cannot collect the ground reward.");
+            _campaign.PlayerSan.Initialize(100, 32);
+            _player.transform.position = _campaign.RoomInteractionPosition;
+            Physics2D.SyncTransforms();
+            yield return Press(Key.E);
+            Assert.That(_campaign.Blessings.PendingOffer, Is.SameAs(offer));
+            Assert.That(Time.timeScale, Is.Zero);
+            Assert.That(_campaign.PlayerInput.GameplayActive, Is.False);
+            var hud = _campaign.GetComponentInChildren<CampaignHudController>();
+            Assert.That(hud.BlessingDialogue, Is.True, "Interacting enters divine dialogue before the candidates.");
+            Assert.That(_campaign.Blessings.Owned, Is.Empty, "The opening E press cannot also confirm a card.");
+            yield return BlessingFlowTestSupport.ShowCandidates(_campaign);
+            Assert.That(hud.BlessingPhase, Is.EqualTo(BlessingEncounterPhase.Choosing));
+            yield return Press(Key.Escape);
+            Assert.That(_campaign.Blessings.PendingOffer, Is.Null);
+            Assert.That(_campaign.BlessingRewardReady, Is.True);
+            Assert.That(_campaign.PreparedBlessingReward, Is.SameAs(offer));
+            Assert.That(Time.timeScale, Is.EqualTo(1));
+            yield return Press(Key.E);
+            Assert.That(_campaign.Blessings.PendingOffer, Is.SameAs(offer));
+            Assert.That(hud.BlessingDialogue, Is.False, "An already heard gift resumes its choices without replaying speech.");
+            Assert.That(_campaign.PlayerSan.Current, Is.EqualTo(32));
+            LogAssert.NoUnexpectedReceived();
+        }
+
+        [UnityTest]
         public IEnumerator CanceledRewardRequiresAltarAndLockedGateCannotTravel()
         {
+            _campaign.OpenBlessingReward();
             _campaign.Blessings.CancelPending();
             yield return Press(Key.E);
             Assert.That(_campaign.BlessingChoiceOpen, Is.False, "E in empty space must not claim a distant altar.");

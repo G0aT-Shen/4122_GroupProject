@@ -1,0 +1,46 @@
+{
+  "id": "maw_2f79819a4d128902",
+  "number": 39,
+  "text": "骨头里，那块铁又响了。",
+  "intent": "an alert low response to a distant vibration",
+  "planned_sfx_duration": 2,
+  "recipe": "single_complete_breath",
+  "segments": [
+    {
+      "source_index": 5,
+      "file": "Charon_from_Hades_(2_#4-1792903328323.wav",
+      "sha256": "d100ecaa2b0cfd3bb85f811121312d574f379d4aaa5425441564229daf9d4f26",
+      "rate": 48000,
+      "channels": 2,
+      "frames": 96000,
+      "start_frame": 0,
+      "end_frame": 96000,
+      "gain_db": 6.927826228571661,
+      "output_start_frame": 2400,
+      "output_end_frame": 98400,
+      "fade_in_frames": 960,
+      "fade_out_frames": 960
+    }
+  ],
+  "gap_frames": 0,
+  "final_gain_db": 0.04451302535616118,
+  "duration_seconds": 2.13,
+  "sample_rate": 48000,
+  "channels": 2,
+  "peak_dbfs": -10.477482958526519,
+  "true_peak_dbfs_4x": -10.471955583495449,
+  "active_rms_dbfs": -22.000000000777252,
+  "seam_max_step": 0.0,
+  "sha256": "15f39b928d9f4f0dcd77b68f0cb99f717defd886c7b1a34a83a65fe0fd7d4120",
+  "listened": false,
+  "processing": {
+    "pitch_changed": false,
+    "speed_changed": false,
+    "effects": [],
+    "outer_fades_ms": 20,
+    "pad_ms": [
+      50,
+      80
+    ]
+  }
+}

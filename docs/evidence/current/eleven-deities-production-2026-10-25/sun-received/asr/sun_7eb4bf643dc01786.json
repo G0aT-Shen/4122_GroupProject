@@ -1,0 +1,25 @@
+{
+  "id": "sun_7eb4bf643dc01786",
+  "expected": "衣摆还在滴水。",
+  "recognized": "一百还在滴水",
+  "model": "sherpa-onnx-sensevoice-int8",
+  "source_sha256": "e8d57d121328460f796250583e72a0e67bc43b0bc3e038563f29d24e0a7a5ae0",
+  "text_prompt": null,
+  "pinyin_edit_distance": 0,
+  "best_catalog_matches": [
+    {
+      "distance": 0,
+      "id": "sun_7eb4bf643dc01786"
+    },
+    {
+      "distance": 5,
+      "id": "sun_d64269747291cc13"
+    },
+    {
+      "distance": 6,
+      "id": "sun_18941194d86f928c"
+    }
+  ],
+  "status": "screen_pass",
+  "listened": false
+}

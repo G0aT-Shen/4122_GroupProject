@@ -1,0 +1,59 @@
+{
+  "id": "nate_1861f62e0d6495c4",
+  "speaker": "奈特·沃德",
+  "text": "我自己都没留意到。你连铁擦过衣服的声音也听得见？",
+  "resource": "Audio/Dialogue/nate_1861f62e0d6495c4",
+  "mode": "speech",
+  "locations": [
+    "godConversations/night_ambient_05/lines/1"
+  ],
+  "synthesis_text": "我自己都没留意到。你连铁擦过衣服的声音也听得见？",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "reference_audio": "docs/evidence/current/protagonist-voice-trial-2026-10-24/qwen-v1/nate-a-raw.wav",
+  "reference_sha256": "87d6ad4026ffefbcb26ce8e40d487ee4ab1ef6e73722b0ed04eac9f13bf7eb94",
+  "seed": 48871668,
+  "attempt": 0,
+  "batch_ids": [
+    "nate_1861f62e0d6495c4",
+    "nate_0a4ec0c919de1585"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 243,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 4.34,
+  "raw_duration_seconds": 4.32,
+  "peak_dbfs": -4.276,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.99269,
+  "gain_db": -0.972,
+  "batch_generation_seconds": 11.969,
+  "peak_cuda_mib": 4704.0,
+  "output_sha256": "72cfcc115ee6608ac5783195dac75d901dcca5e3e1c55fad4ed493e0f90ae7dd",
+  "raw_sha256": "21f8e277ad0d4c0663b456dbab723bfd4fe5084a03c1b923c81b6aba6782a706",
+  "subjective_review": "Reference voice approved; individual line subjective review pending."
+}

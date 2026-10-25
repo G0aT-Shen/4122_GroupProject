@@ -1,0 +1,14 @@
+{
+  "id": "nate_2b2532cfdc9cc0c8",
+  "expected": "父亲的死讯已经记下了。我还得查清听室外面的机关。",
+  "recognized": "父親的死訊已經記下了,我還得查清廳室外面的機關。",
+  "character_error_rate": 0.0455,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "7f8e8ff439b6e156ef200856aa2a98f7f7cbbd04bb2ec3c78861c5299e9adda8",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

@@ -1,0 +1,14 @@
+{
+  "id": "doctor_bb216b895e82251e",
+  "expected": "没有。名牌号码还在纸上，转归那一栏我没填。",
+  "recognized": "没有名牌号码还在纸上转归那一栏我没填",
+  "sha256": "3f3895b3bb50272430e01bd39dd679f6abf5c0eca8f3c703f19324b72bbf2847",
+  "model": "sherpa-onnx-sense-voice-int8",
+  "device": "cpu",
+  "text_prompt": null,
+  "human_listening": false,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "policy": 1,
+  "pronunciation_policy": "Toneless pinyin screen; contextual 系 in 绳还系着 = ji4. ASR does not establish tone accuracy."
+}

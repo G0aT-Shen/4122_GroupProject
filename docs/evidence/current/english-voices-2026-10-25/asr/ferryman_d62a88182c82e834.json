@@ -1,0 +1,14 @@
+{
+  "id": "ferryman_d62a88182c82e834",
+  "expected": "The rope is still tied. Seems there's someone in the fog waiting for you.",
+  "recognized": "The rope is still tied. Seems there's someone in the fog waiting for you.",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "37946d9c489d99cf0f224de59246105e13b43a05dfa7f377c5cb51101fef2438",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

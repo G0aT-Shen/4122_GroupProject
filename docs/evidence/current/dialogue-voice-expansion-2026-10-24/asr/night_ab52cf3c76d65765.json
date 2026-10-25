@@ -1,0 +1,14 @@
+{
+  "id": "night_ab52cf3c76d65765",
+  "expected": "你念那个“嘴”字，倒很清楚。",
+  "recognized": "你念那个嘴字倒很清楚",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "707941fed48af623e1aca3b20227be494a4f287dab834d6d9c887139230ac0d8",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

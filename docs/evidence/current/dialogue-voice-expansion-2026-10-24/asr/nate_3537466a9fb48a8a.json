@@ -1,0 +1,14 @@
+{
+  "id": "nate_3537466a9fb48a8a",
+  "expected": "我封了听窗，没有把身子押给你们。",
+  "recognized": "我封了停窗,沒有把身子壓給你們。",
+  "character_error_rate": 0.1429,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "d788274efe7334073fb4131b970a97e446b47648c3fd7472e2ea2a8acb01469c",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

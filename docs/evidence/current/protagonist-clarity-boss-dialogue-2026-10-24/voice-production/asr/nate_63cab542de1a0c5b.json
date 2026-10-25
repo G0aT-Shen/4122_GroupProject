@@ -1,0 +1,14 @@
+{
+  "id": "nate_63cab542de1a0c5b",
+  "expected": "铜片落下只是封住听窗，不是拿我的身体跟谁做交易。",
+  "recognized": "童篇落下只是封住聽窗,不是拿我的身體跟誰做交易。",
+  "character_error_rate": 0.0909,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "8e1b0491199c476844642961e61399d0549a9672c0393689cd2ed4e3801a66e8",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

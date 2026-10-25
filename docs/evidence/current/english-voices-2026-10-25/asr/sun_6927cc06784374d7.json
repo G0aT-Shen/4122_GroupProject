@@ -1,0 +1,14 @@
+{
+  "id": "sun_6927cc06784374d7",
+  "expected": "You've finally taken your eyes off the door.",
+  "recognized": "you've finally taken your eyes off the door.",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "46db254f01e79dcca40ebcc3e652e2e61727e4e9efb386b9168533e0e3d058c2",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

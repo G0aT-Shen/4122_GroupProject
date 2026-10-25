@@ -1,0 +1,14 @@
+{
+  "id": "nate_6ae9c3c5eee97bb1",
+  "expected": "I can hear both Kindled Sun and Devouring Maw. But this mouth still isn't theirs.",
+  "recognized": "I can hear both kindled sun and devouring maw, but this mouth still isn't theirs.",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "b62d4804ec1a73b6a3f6dd250bd1360e96ec1f236710ac5d6904b2290af85630",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

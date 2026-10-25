@@ -1,0 +1,761 @@
+{
+  "name": "impossible_witness",
+  "source": "gdd/design/art/source/san_visions_2026_10_20/impossible_witness_turnaround_sunburst_source.png",
+  "source_sha256": "685d1b4422fd2b67c786b045218c26dc801887bef7bef85eb66af2d7916b441a",
+  "source_dimensions": [
+    1536,
+    1024
+  ],
+  "grid": [
+    4,
+    2
+  ],
+  "direction_order": [
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne",
+    "e",
+    "se"
+  ],
+  "alpha_mode": "preserved_source_cutout",
+  "source_alpha_cleanup_threshold": 3,
+  "original_alpha": {
+    "extrema": [
+      0,
+      254
+    ],
+    "transparent_pixels": 806296,
+    "fully_opaque_pixels": 0,
+    "soft_pixels": 766568,
+    "nonzero_bbox": [
+      0,
+      0,
+      1536,
+      1024
+    ],
+    "substantial_bbox": [
+      49,
+      17,
+      1505,
+      992
+    ]
+  },
+  "output_dimensions": [
+    512,
+    768
+  ],
+  "shared_scale": 1.5397489539748954,
+  "foot_anchor": [
+    256,
+    752
+  ],
+  "importer": {
+    "pixels_per_unit": 256,
+    "filter": "bilinear",
+    "mipmaps": false,
+    "compression": "none",
+    "pivot": [
+      0.5,
+      0.020833333333333332
+    ]
+  },
+  "contactsheet": "gdd/design/art/source/san_visions_2026_10_20/impossible_witness_turnaround_contactsheet.png",
+  "annotated_source_grid": "gdd/design/art/source/san_visions_2026_10_20/impossible_witness_turnaround_source_grid.png",
+  "outputs_unique": true,
+  "warnings": [],
+  "technical_checks_pass": true,
+  "visual_direction_review": "2026-10-20 root visually inspected both checkerboard contact sheets: front/profile/back present, asymmetry not mirrored, no background blocks or cut limbs",
+  "frames": [
+    {
+      "direction": "s",
+      "grid_index": 0,
+      "source_cell": [
+        0,
+        0,
+        384,
+        512
+      ],
+      "source_cell_dimensions": [
+        384,
+        512
+      ],
+      "source_alpha": {
+        "extrema": [
+          0,
+          254
+        ],
+        "transparent_pixels": 120730,
+        "fully_opaque_pixels": 0,
+        "soft_pixels": 75878,
+        "nonzero_bbox": [
+          48,
+          17,
+          352,
+          485
+        ],
+        "substantial_bbox": [
+          49,
+          18,
+          351,
+          484
+        ]
+      },
+      "source_border_contacts": [],
+      "soft_border_contacts": [],
+      "crop_bbox": [
+        48,
+        17,
+        352,
+        485
+      ],
+      "output": "Assets/_Project/Resources/SanVisions/impossible_witness_s.png",
+      "output_sha256": "0474a9e7dc00daefa11ed6c4d14adcb9559ffd98a4ca10c6be12c125345517fc",
+      "dimensions": [
+        512,
+        768
+      ],
+      "scaled_size": [
+        468,
+        721
+      ],
+      "placement": [
+        22,
+        31
+      ],
+      "foot_anchor": [
+        256,
+        752
+      ],
+      "shared_scale": 1.5397489539748954,
+      "output_alpha": {
+        "extrema": [
+          0,
+          255
+        ],
+        "transparent_pixels": 209898,
+        "fully_opaque_pixels": 53,
+        "soft_pixels": 183265,
+        "nonzero_bbox": [
+          22,
+          31,
+          490,
+          752
+        ],
+        "substantial_bbox": [
+          24,
+          32,
+          489,
+          751
+        ]
+      },
+      "output_border_contacts": [],
+      "mirrored": false,
+      "rotated": false
+    },
+    {
+      "direction": "sw",
+      "grid_index": 1,
+      "source_cell": [
+        384,
+        0,
+        768,
+        512
+      ],
+      "source_cell_dimensions": [
+        384,
+        512
+      ],
+      "source_alpha": {
+        "extrema": [
+          0,
+          254
+        ],
+        "transparent_pixels": 121477,
+        "fully_opaque_pixels": 0,
+        "soft_pixels": 75131,
+        "nonzero_bbox": [
+          34,
+          16,
+          316,
+          494
+        ],
+        "substantial_bbox": [
+          39,
+          18,
+          311,
+          492
+        ]
+      },
+      "source_border_contacts": [],
+      "soft_border_contacts": [],
+      "crop_bbox": [
+        34,
+        16,
+        316,
+        494
+      ],
+      "output": "Assets/_Project/Resources/SanVisions/impossible_witness_sw.png",
+      "output_sha256": "c54fd6f4b39ded581639d47278f27519f7922a8805830e82b2394c75159991e6",
+      "dimensions": [
+        512,
+        768
+      ],
+      "scaled_size": [
+        434,
+        736
+      ],
+      "placement": [
+        39,
+        16
+      ],
+      "foot_anchor": [
+        256,
+        752
+      ],
+      "shared_scale": 1.5397489539748954,
+      "output_alpha": {
+        "extrema": [
+          0,
+          255
+        ],
+        "transparent_pixels": 212662,
+        "fully_opaque_pixels": 23,
+        "soft_pixels": 180531,
+        "nonzero_bbox": [
+          39,
+          16,
+          473,
+          752
+        ],
+        "substantial_bbox": [
+          47,
+          19,
+          465,
+          750
+        ]
+      },
+      "output_border_contacts": [],
+      "mirrored": false,
+      "rotated": false
+    },
+    {
+      "direction": "w",
+      "grid_index": 2,
+      "source_cell": [
+        768,
+        0,
+        1152,
+        512
+      ],
+      "source_cell_dimensions": [
+        384,
+        512
+      ],
+      "source_alpha": {
+        "extrema": [
+          0,
+          254
+        ],
+        "transparent_pixels": 132385,
+        "fully_opaque_pixels": 0,
+        "soft_pixels": 64223,
+        "nonzero_bbox": [
+          76,
+          15,
+          314,
+          493
+        ],
+        "substantial_bbox": [
+          78,
+          17,
+          309,
+          491
+        ]
+      },
+      "source_border_contacts": [],
+      "soft_border_contacts": [],
+      "crop_bbox": [
+        76,
+        15,
+        314,
+        493
+      ],
+      "output": "Assets/_Project/Resources/SanVisions/impossible_witness_w.png",
+      "output_sha256": "38dc93ee2704742a7d56c41b712a79c5a9eb16ce17f1c974fc96e6fdbafd3d3f",
+      "dimensions": [
+        512,
+        768
+      ],
+      "scaled_size": [
+        366,
+        736
+      ],
+      "placement": [
+        73,
+        16
+      ],
+      "foot_anchor": [
+        256,
+        752
+      ],
+      "shared_scale": 1.5397489539748954,
+      "output_alpha": {
+        "extrema": [
+          0,
+          255
+        ],
+        "transparent_pixels": 238783,
+        "fully_opaque_pixels": 56,
+        "soft_pixels": 154377,
+        "nonzero_bbox": [
+          73,
+          16,
+          439,
+          752
+        ],
+        "substantial_bbox": [
+          76,
+          20,
+          432,
+          749
+        ]
+      },
+      "output_border_contacts": [],
+      "mirrored": false,
+      "rotated": false
+    },
+    {
+      "direction": "nw",
+      "grid_index": 3,
+      "source_cell": [
+        1152,
+        0,
+        1536,
+        512
+      ],
+      "source_cell_dimensions": [
+        384,
+        512
+      ],
+      "source_alpha": {
+        "extrema": [
+          0,
+          253
+        ],
+        "transparent_pixels": 118955,
+        "fully_opaque_pixels": 0,
+        "soft_pixels": 77653,
+        "nonzero_bbox": [
+          26,
+          16,
+          334,
+          484
+        ],
+        "substantial_bbox": [
+          30,
+          17,
+          332,
+          484
+        ]
+      },
+      "source_border_contacts": [],
+      "soft_border_contacts": [],
+      "crop_bbox": [
+        26,
+        16,
+        334,
+        484
+      ],
+      "output": "Assets/_Project/Resources/SanVisions/impossible_witness_nw.png",
+      "output_sha256": "b5b4f722692eb0f4f153391d72259dc887e8ee2d022d558ab4806a421fe66353",
+      "dimensions": [
+        512,
+        768
+      ],
+      "scaled_size": [
+        474,
+        721
+      ],
+      "placement": [
+        19,
+        31
+      ],
+      "foot_anchor": [
+        256,
+        752
+      ],
+      "shared_scale": 1.5397489539748954,
+      "output_alpha": {
+        "extrema": [
+          0,
+          255
+        ],
+        "transparent_pixels": 205865,
+        "fully_opaque_pixels": 60,
+        "soft_pixels": 187291,
+        "nonzero_bbox": [
+          19,
+          31,
+          493,
+          752
+        ],
+        "substantial_bbox": [
+          25,
+          32,
+          489,
+          751
+        ]
+      },
+      "output_border_contacts": [],
+      "mirrored": false,
+      "rotated": false
+    },
+    {
+      "direction": "n",
+      "grid_index": 4,
+      "source_cell": [
+        0,
+        512,
+        384,
+        1024
+      ],
+      "source_cell_dimensions": [
+        384,
+        512
+      ],
+      "source_alpha": {
+        "extrema": [
+          0,
+          253
+        ],
+        "transparent_pixels": 119806,
+        "fully_opaque_pixels": 0,
+        "soft_pixels": 76802,
+        "nonzero_bbox": [
+          48,
+          12,
+          355,
+          479
+        ],
+        "substantial_bbox": [
+          49,
+          12,
+          353,
+          478
+        ]
+      },
+      "source_border_contacts": [],
+      "soft_border_contacts": [],
+      "crop_bbox": [
+        48,
+        12,
+        355,
+        479
+      ],
+      "output": "Assets/_Project/Resources/SanVisions/impossible_witness_n.png",
+      "output_sha256": "f71ccb32adf3ce74aeac46edab5035c31356d4f70dcf9358493d2d6d9b708a7e",
+      "dimensions": [
+        512,
+        768
+      ],
+      "scaled_size": [
+        473,
+        719
+      ],
+      "placement": [
+        20,
+        33
+      ],
+      "foot_anchor": [
+        256,
+        752
+      ],
+      "shared_scale": 1.5397489539748954,
+      "output_alpha": {
+        "extrema": [
+          0,
+          255
+        ],
+        "transparent_pixels": 207604,
+        "fully_opaque_pixels": 98,
+        "soft_pixels": 185514,
+        "nonzero_bbox": [
+          20,
+          33,
+          493,
+          752
+        ],
+        "substantial_bbox": [
+          21,
+          33,
+          490,
+          750
+        ]
+      },
+      "output_border_contacts": [],
+      "mirrored": false,
+      "rotated": false
+    },
+    {
+      "direction": "ne",
+      "grid_index": 5,
+      "source_cell": [
+        384,
+        512,
+        768,
+        1024
+      ],
+      "source_cell_dimensions": [
+        384,
+        512
+      ],
+      "source_alpha": {
+        "extrema": [
+          0,
+          254
+        ],
+        "transparent_pixels": 127747,
+        "fully_opaque_pixels": 0,
+        "soft_pixels": 68861,
+        "nonzero_bbox": [
+          56,
+          10,
+          330,
+          480
+        ],
+        "substantial_bbox": [
+          58,
+          12,
+          328,
+          480
+        ]
+      },
+      "source_border_contacts": [],
+      "soft_border_contacts": [],
+      "crop_bbox": [
+        56,
+        10,
+        330,
+        480
+      ],
+      "output": "Assets/_Project/Resources/SanVisions/impossible_witness_ne.png",
+      "output_sha256": "8680945c37fadc6e567544286ed3dc338e011e278d27524473f80d04c8b04075",
+      "dimensions": [
+        512,
+        768
+      ],
+      "scaled_size": [
+        422,
+        724
+      ],
+      "placement": [
+        45,
+        28
+      ],
+      "foot_anchor": [
+        256,
+        752
+      ],
+      "shared_scale": 1.5397489539748954,
+      "output_alpha": {
+        "extrema": [
+          0,
+          255
+        ],
+        "transparent_pixels": 227158,
+        "fully_opaque_pixels": 71,
+        "soft_pixels": 165987,
+        "nonzero_bbox": [
+          45,
+          28,
+          467,
+          752
+        ],
+        "substantial_bbox": [
+          48,
+          31,
+          464,
+          752
+        ]
+      },
+      "output_border_contacts": [],
+      "mirrored": false,
+      "rotated": false
+    },
+    {
+      "direction": "e",
+      "grid_index": 6,
+      "source_cell": [
+        768,
+        512,
+        1152,
+        1024
+      ],
+      "source_cell_dimensions": [
+        384,
+        512
+      ],
+      "source_alpha": {
+        "extrema": [
+          0,
+          254
+        ],
+        "transparent_pixels": 131183,
+        "fully_opaque_pixels": 0,
+        "soft_pixels": 65425,
+        "nonzero_bbox": [
+          46,
+          10,
+          303,
+          479
+        ],
+        "substantial_bbox": [
+          48,
+          12,
+          302,
+          479
+        ]
+      },
+      "source_border_contacts": [],
+      "soft_border_contacts": [],
+      "crop_bbox": [
+        46,
+        10,
+        303,
+        479
+      ],
+      "output": "Assets/_Project/Resources/SanVisions/impossible_witness_e.png",
+      "output_sha256": "fe4c41378c47b12775865ea9a06ece5e47ba626b9e3af6c5ae51881b42d95187",
+      "dimensions": [
+        512,
+        768
+      ],
+      "scaled_size": [
+        396,
+        722
+      ],
+      "placement": [
+        58,
+        30
+      ],
+      "foot_anchor": [
+        256,
+        752
+      ],
+      "shared_scale": 1.5397489539748954,
+      "output_alpha": {
+        "extrema": [
+          0,
+          255
+        ],
+        "transparent_pixels": 235421,
+        "fully_opaque_pixels": 43,
+        "soft_pixels": 157752,
+        "nonzero_bbox": [
+          58,
+          30,
+          454,
+          752
+        ],
+        "substantial_bbox": [
+          61,
+          33,
+          452,
+          752
+        ]
+      },
+      "output_border_contacts": [],
+      "mirrored": false,
+      "rotated": false
+    },
+    {
+      "direction": "se",
+      "grid_index": 7,
+      "source_cell": [
+        1152,
+        512,
+        1536,
+        1024
+      ],
+      "source_cell_dimensions": [
+        384,
+        512
+      ],
+      "source_alpha": {
+        "extrema": [
+          0,
+          254
+        ],
+        "transparent_pixels": 121723,
+        "fully_opaque_pixels": 0,
+        "soft_pixels": 74885,
+        "nonzero_bbox": [
+          50,
+          10,
+          353,
+          480
+        ],
+        "substantial_bbox": [
+          52,
+          12,
+          353,
+          479
+        ]
+      },
+      "source_border_contacts": [],
+      "soft_border_contacts": [],
+      "crop_bbox": [
+        50,
+        10,
+        353,
+        480
+      ],
+      "output": "Assets/_Project/Resources/SanVisions/impossible_witness_se.png",
+      "output_sha256": "cbf6c30c0970bbd58993c888f7e013a0dd77c55bb59ffc245057300ea330c291",
+      "dimensions": [
+        512,
+        768
+      ],
+      "scaled_size": [
+        467,
+        724
+      ],
+      "placement": [
+        23,
+        28
+      ],
+      "foot_anchor": [
+        256,
+        752
+      ],
+      "shared_scale": 1.5397489539748954,
+      "output_alpha": {
+        "extrema": [
+          0,
+          255
+        ],
+        "transparent_pixels": 212416,
+        "fully_opaque_pixels": 76,
+        "soft_pixels": 180724,
+        "nonzero_bbox": [
+          23,
+          28,
+          490,
+          751
+        ],
+        "substantial_bbox": [
+          26,
+          31,
+          490,
+          751
+        ]
+      },
+      "output_border_contacts": [],
+      "mirrored": false,
+      "rotated": false
+    }
+  ]
+}

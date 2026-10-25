@@ -273,6 +273,10 @@ OCCLUDERS = {
 
 
 def authored_metadata(room_id, spec):
+    if room_id == 'boss_01_drowned_cathedral':
+        revised = ROOT / 'gdd/design/art/source/boss_cathedral_rebuild_2026_10_25/layout.json'
+        if revised.exists():
+            return json.loads(revised.read_text(encoding='utf-8-sig'))
     visual = Image.open(ASSETS / room_id / 'composite.png').size
     assert visual[0] % 3 == visual[1] % 3 == 0
     w, h = (n // 3 for n in visual)

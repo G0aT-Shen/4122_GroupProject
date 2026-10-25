@@ -1,0 +1,19 @@
+{
+  "id": "nate_f650fb6ec75506b4",
+  "expected": "苦味压着。盐还算轻的。",
+  "recognized": "苦味壓著,鹽還算清淡",
+  "character_error_rate": 0.3333,
+  "pinyin_error_rate": 0.1111,
+  "pinyin_edit_distance": 1,
+  "status": "review",
+  "quality_policy": 2,
+  "sha256": "c8f66c2544357df8d845de40a43944525077d2bea02c81768069374b549a3fd0",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false,
+  "independent_recheck": {
+    "model": "Systran/faster-whisper-medium",
+    "recognized": "苦味压着,言还算清淡。",
+    "pinyin_edit_distance": 1
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "nate_bfbd218f43f8b936",
+  "expected": "他合上嘴以后，管子里还有声音。",
+  "recognized": "它合上嘴以後,管子裡還有聲音。",
+  "character_error_rate": 0.0769,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "4a00608a05a30d8e24dc3c121b177400e875272150228a461edaaf483b9824a3",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

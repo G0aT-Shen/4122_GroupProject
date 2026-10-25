@@ -1,0 +1,22 @@
+{
+  "model": "cvssp/audioldm-s-full-v2",
+  "revision": "feeb3d14203495a4b6ac0893cbdedb2159b4819c",
+  "prompt": "A huge ancient creature slowly groans twice, a hollow low rumbling voice with coarse dry rasp and heavy breathing, isolated clean sound effect.",
+  "negative_prompt": "cat, meow, purring, kitten, lion, tiger, dog, bark, high pitched, squealing, speech, words, talking, singing, music, instruments, water, bubbling, background noise, echo, reverberation",
+  "seed": 41222521,
+  "inference_steps": 100,
+  "guidance_scale": 3.5,
+  "generation_seconds": 3.811999999990803,
+  "model_license": "cc-by-nc-sa-4.0",
+  "scope": "local research audition only; not published to game",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_seconds": 6.0,
+  "gain_db": -12.836004127114645,
+  "raw_sha256": "a034ae4ecec6856fdfc1d61a54d12c4768124e44dfbd17f4321b7a44e7902116",
+  "output_sha256": "2c42131e31003d454c153a6bf1e91c150a7dd302fbb5715b95a5ce3bc0b92ea9",
+  "true_peak_dbfs_4x": -13.216387078264711,
+  "processing": "constant gain only; no trim, pitch, time stretch, layering or effects",
+  "listened": false,
+  "status": "audition_not_approved"
+}

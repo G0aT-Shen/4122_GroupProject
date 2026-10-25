@@ -1,0 +1,14 @@
+{
+  "id": "nate_4385b17f52f67b11",
+  "expected": "燧日。这样就算应了你？",
+  "recognized": "岁日,这样就算硬了你。",
+  "character_error_rate": 0.2222,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "1eb37b72e612be37bbfd1a1f5453c5af5fdaf397bec52f18741fef9a39a94eba",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

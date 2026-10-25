@@ -1,0 +1,14 @@
+{
+  "id": "night_4c60ecdb9a1c57d6",
+  "expected": "手指停了吗？",
+  "recognized": "手指停了嗎?",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "e41b77f75c3f89bc8f729d1932cd2a7ea896bb0d9a6c544cdd7e8b58cbd5c2d2",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

@@ -1,0 +1,62 @@
+{
+  "id": "night_c852706f45f2e180",
+  "speaker": "缄夜",
+  "text": "Fire. A groan. Still you stand between them.",
+  "mode": "speech",
+  "resource": "Audio/Dialogue/en/night_c852706f45f2e180",
+  "source_text": "火声，低吟。还是你夹在中间。",
+  "synthesis_text": "Fire. A groan. Still you stand between them.",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "language": "English",
+  "reference_audio": "docs/evidence/current/deity-voice-integration-2026-10-21/sources/night-original-dry.wav",
+  "reference_sha256": "f2b37320adca4ef033d77f540d988de91e4974da24a3a6751c5aaa7c8d253a20",
+  "seed": 42177397,
+  "attempt": 0,
+  "batch_ids": [
+    "night_3a0ba1e8b45e3d8d",
+    "night_c852706f45f2e180"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 140,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0.12,
+    "rt60": 0.6,
+    "ir_seed": 4122400,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 5.48,
+  "raw_duration_seconds": 4.72,
+  "peak_dbfs": -11.182,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.98415,
+  "gain_db": -2.992,
+  "contrast_speaker": null,
+  "contrast_reference_cosine": null,
+  "batch_generation_seconds": 10.36,
+  "peak_cuda_mib": 4735.9,
+  "output_sha256": "ba63447bec9d23653982a3b2d7c8db37637069258d9514439872cf1cfb6088e3",
+  "raw_sha256": "490a2eaf26c6a45f02ca7d000149fb2fa58295848bc9af26c45d9fa35e42c121",
+  "subjective_review": "Original voice approved; cross-language timbre and individual English performance require subjective review."
+}

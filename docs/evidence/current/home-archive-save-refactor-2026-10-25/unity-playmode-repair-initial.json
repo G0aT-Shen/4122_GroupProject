@@ -1,0 +1,28 @@
+{
+  "ok": true,
+  "summary": "Test run finished: 4 passed, 2 failed, 0 skipped",
+  "data": {
+    "phase": "finished",
+    "runId": "7a33145e-0864-4bc1-8bda-5a63b2514932",
+    "mode": "playMode",
+    "startedUtc": "2026-10-24T17:09:31.4570489Z",
+    "finishedUtc": "2026-10-24T17:09:42.2099864Z",
+    "durationSeconds": 6.7392705,
+    "passed": 4,
+    "failed": 2,
+    "skipped": 0,
+    "inconclusive": 0,
+    "failures": [
+      {
+        "testName": "Whisper.Tests.PlayMode.HomeStreamliningPlayModeTests.SaveManagerAtTheTitleFitsTwoAspectRatiosAndReturnsWithoutStartingTheGame",
+        "message": "  Expected: False\r\n  But was:  True\r\n"
+      },
+      {
+        "testName": "Whisper.Tests.PlayMode.HomeStreamliningPlayModeTests.ReadingReusesRowsAndAllRecordsFitTheScrollableBodyAtTwoAspectRatios",
+        "message": "  Expected: 126\r\n  But was:  128\r\n"
+      }
+    ],
+    "message": "2 test(s) failed"
+  },
+  "id": "editor/test.status"
+}

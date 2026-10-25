@@ -1,0 +1,14 @@
+{
+  "id": "nate_c0da7fb56d15701c",
+  "expected": "我听得见你的声音，但不会替你把话传下去。",
+  "recognized": "我听得见你的声音,但不会替你把话传下去。",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "b1ad7a8db89d64d95f2fab322cdef4499605c976e17b3e47a2c4562d36bad2f6",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

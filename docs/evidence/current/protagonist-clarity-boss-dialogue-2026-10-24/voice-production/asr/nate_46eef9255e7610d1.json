@@ -1,0 +1,14 @@
+{
+  "id": "nate_46eef9255e7610d1",
+  "expected": "我摸到的刮痕，跟失踪登记簿上的很像。两件东西可能有关。",
+  "recognized": "我摸到的刮痕跟失蹤登基部上的很像,兩件東西可能有關。",
+  "character_error_rate": 0.0833,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "509223308ee8c6020fb399617767ef5eb1ff435d8f28e778514f7c33640894ec",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

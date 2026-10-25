@@ -1,0 +1,14 @@
+{
+  "id": "nate_942c6cfb0a2aecd3",
+  "expected": "钟已经不响了，铜管里却还在传人声。声音不只是钟发出来的。",
+  "recognized": "終已經不響了 同管理卻還在傳人聲 聲音不只是中發出來的",
+  "character_error_rate": 0.16,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "35382084d310e4cbb55381d2f34cb50ea352ffd874ab673825e3e26d8d2de655",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

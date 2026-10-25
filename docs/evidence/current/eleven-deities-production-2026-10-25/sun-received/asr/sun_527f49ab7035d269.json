@@ -1,0 +1,25 @@
+{
+  "id": "sun_527f49ab7035d269",
+  "expected": "你盯着火，看了很久。",
+  "recognized": "你盯着火看了很久",
+  "model": "sherpa-onnx-sensevoice-int8",
+  "source_sha256": "60407463fed4e36f2674d6b0f1f4c7b451819d27f4f468629bdc66abfa6d8627",
+  "text_prompt": null,
+  "pinyin_edit_distance": 0,
+  "best_catalog_matches": [
+    {
+      "distance": 0,
+      "id": "sun_527f49ab7035d269"
+    },
+    {
+      "distance": 6,
+      "id": "sun_fa0d84b2e74530dc"
+    },
+    {
+      "distance": 7,
+      "id": "sun_18941194d86f928c"
+    }
+  ],
+  "status": "screen_pass",
+  "listened": false
+}

@@ -1,0 +1,14 @@
+{
+  "id": "nate_a4c75105177e8ab2",
+  "expected": "他写的是“我已经试过”，可没说那盏灯后面到底有什么。",
+  "recognized": "它寫的是我已經試過,可沒說那盞燈後面到底有什麼。",
+  "character_error_rate": 0.0455,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "5a1dc51a04fb379f928de87803f57dc2f807dcbf8f627df46172fa6c0c3499c9",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

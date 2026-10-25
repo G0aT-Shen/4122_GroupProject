@@ -1,0 +1,14 @@
+{
+  "id": "night_6013b809f3b5933b",
+  "expected": "这句话，是你自己分开的。",
+  "recognized": "这句话是你自己分开的",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "1e23007c7ca6ae40430456a90d9f6b5c5e2bba084a5b5f4d5267f7cf41d94e1c",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

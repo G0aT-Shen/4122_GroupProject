@@ -1,0 +1,60 @@
+{
+  "id": "nate_7068b9277e99609a",
+  "speaker": "奈特·沃德",
+  "text": "The pipe is quiet. This groan came with the boon. I can tell them apart.",
+  "mode": "speech",
+  "resource": "Audio/Dialogue/en/nate_7068b9277e99609a",
+  "source_text": "管道已经安静了。这声低吟是跟着赐福来的，我分得清。",
+  "synthesis_text": "The pipe is quiet. This groan came with the boon. I can tell them apart.",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "language": "English",
+  "reference_audio": "docs/evidence/current/protagonist-voice-trial-2026-10-24/qwen-v1/nate-a-raw.wav",
+  "reference_sha256": "87d6ad4026ffefbcb26ce8e40d487ee4ab1ef6e73722b0ed04eac9f13bf7eb94",
+  "seed": 55945143,
+  "attempt": 0,
+  "batch_ids": [
+    "nate_7068b9277e99609a",
+    "nate_38c3617af48b1ef0"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 177,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 6.04,
+  "raw_duration_seconds": 6.8,
+  "peak_dbfs": -3.78,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.98389,
+  "gain_db": -1.549,
+  "contrast_speaker": null,
+  "contrast_reference_cosine": null,
+  "batch_generation_seconds": 13.625,
+  "peak_cuda_mib": 4734.0,
+  "output_sha256": "b8534acac494d23a0e12f52bdddd54ef26c47ba56134998b0aa79b09fe2ce7a9",
+  "raw_sha256": "cd3f9c52889bcd3dd8a3e61c463a6a402d179b55acc50d877d8efc1a11f5bb30",
+  "subjective_review": "Original voice approved; cross-language timbre and individual English performance require subjective review."
+}

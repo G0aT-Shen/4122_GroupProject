@@ -1,0 +1,57 @@
+{
+  "id": "nate_256f9436e1d361cf",
+  "speaker": "奈特·沃德",
+  "text": "灯后没有路。只有这道窄窗。",
+  "resource": "Audio/Dialogue/nate_256f9436e1d361cf",
+  "mode": "speech",
+  "locations": [
+    "lines/evidence_listening_lamp"
+  ],
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "reference_audio": "docs/evidence/current/protagonist-voice-trial-2026-10-24/qwen-v1/nate-a-raw.wav",
+  "reference_sha256": "87d6ad4026ffefbcb26ce8e40d487ee4ab1ef6e73722b0ed04eac9f13bf7eb94",
+  "seed": 53650156,
+  "attempt": 0,
+  "batch_ids": [
+    "nate_0b532d3bc4b12d5a",
+    "nate_256f9436e1d361cf"
+  ],
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 157,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 3.12,
+  "raw_duration_seconds": 3.28,
+  "peak_dbfs": -5.882,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.9888,
+  "gain_db": -2.014,
+  "batch_generation_seconds": 6.172,
+  "peak_cuda_mib": 4622.7,
+  "output_sha256": "ec8d536ac87b504a26950a50c6dd8fb0c677f1adf4706eda98df7061b2c32424",
+  "raw_sha256": "e07e5dd9bffda12b01fb0a1a1fbd4fcdee78c3daac3e20ba231fc249b96ff5a5",
+  "subjective_review": "Reference voice approved; individual line subjective review pending."
+}

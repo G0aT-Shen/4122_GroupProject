@@ -1,0 +1,59 @@
+{
+  "id": "nate_76328390d57a2814",
+  "speaker": "奈特·沃德",
+  "text": "写到钟声时，笔尖把纸都戳穿了。记录的人当时怎么了？",
+  "resource": "Audio/Dialogue/nate_76328390d57a2814",
+  "mode": "speech",
+  "locations": [
+    "lines/evidence_medical_notes"
+  ],
+  "synthesis_text": "写到钟声时，笔尖把纸都戳穿了。记录的人当时怎么了？",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "reference_audio": "docs/evidence/current/protagonist-voice-trial-2026-10-24/qwen-v1/nate-a-raw.wav",
+  "reference_sha256": "87d6ad4026ffefbcb26ce8e40d487ee4ab1ef6e73722b0ed04eac9f13bf7eb94",
+  "seed": 57530891,
+  "attempt": 0,
+  "batch_ids": [
+    "nate_76328390d57a2814",
+    "nate_28fa5940184d3f88"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 243,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 4.92,
+  "raw_duration_seconds": 5.36,
+  "peak_dbfs": -5.131,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.99139,
+  "gain_db": -1.677,
+  "batch_generation_seconds": 9.453,
+  "peak_cuda_mib": 4684.7,
+  "output_sha256": "e8b7dcb01274dccba97983a4fe89b0f1b5d4a64c82e4a3990ecbb095f604f4f2",
+  "raw_sha256": "2b5eada47419edaf8654ad962ec3e2803bc9de456229ed3abb8c7edb48f825c3",
+  "subjective_review": "Reference voice approved; individual line subjective review pending."
+}

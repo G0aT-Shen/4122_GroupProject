@@ -1,0 +1,21 @@
+{
+  "id": "nate_e5212548c64e1987",
+  "expected": "The missing sailors' names are all in the seating register. They were assigned to the chapel's listening seats.",
+  "recognized": "The missing sailor's names are all in the seating register. They were assigned to the chapel's listening seats.",
+  "word_edit_distance": 1,
+  "word_error_rate": 0.0556,
+  "status": "screen_pass",
+  "sha256": "6fa0b07d38ba1d58c156711e416924a623fede9094e1b117970ab2bec60b4f1f",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false,
+  "independent_recheck": {
+    "model": "Systran/faster-whisper-medium",
+    "recognized": "The missing sailors' names are all in the seating register. They were assigned to the chapel's listening seats.",
+    "word_edit_distance": 0,
+    "word_error_rate": 0.0,
+    "text_prompt": null
+  }
+}

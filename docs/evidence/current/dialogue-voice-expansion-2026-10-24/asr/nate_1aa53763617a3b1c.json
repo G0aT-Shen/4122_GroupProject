@@ -1,0 +1,19 @@
+{
+  "id": "nate_1aa53763617a3b1c",
+  "expected": "还轮不到你拿。",
+  "recognized": "還輪不到你呢",
+  "character_error_rate": 0.1667,
+  "pinyin_error_rate": 0.1667,
+  "pinyin_edit_distance": 1,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "474daed5f75e6eeac02c61a93589e3f3a105ffd9b3b79645e9a3e487f3d08b7c",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false,
+  "independent_recheck": {
+    "model": "Systran/faster-whisper-medium",
+    "recognized": "還輪不到你拿。",
+    "pinyin_edit_distance": 0
+  }
+}

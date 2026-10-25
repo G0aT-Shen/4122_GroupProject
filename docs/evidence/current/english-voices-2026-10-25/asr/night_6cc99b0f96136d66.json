@@ -1,0 +1,30 @@
+{
+  "id": "night_6cc99b0f96136d66",
+  "expected": "You finished the rest of the sentence.",
+  "recognized": "you finish the rest of the sentence.",
+  "word_edit_distance": 1,
+  "word_error_rate": 0.1429,
+  "status": "screen_pass",
+  "sha256": "fa496ab8edd3e3c8bdaf8e2da2848ca043cdbff100f9f40f06033707b9b5ea10",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false,
+  "independent_recheck": {
+    "model": "Systran/faster-whisper-medium",
+    "recognized": "You finish the rest of the sentence.",
+    "word_edit_distance": 1,
+    "word_error_rate": 0.1429,
+    "text_prompt": null
+  },
+  "additional_rechecks": [
+    {
+      "model": "sherpa-onnx-sense-voice-int8",
+      "recognized": "you finished the rest of the sentence",
+      "word_edit_distance": 0,
+      "word_error_rate": 0.0,
+      "text_prompt": null
+    }
+  ]
+}

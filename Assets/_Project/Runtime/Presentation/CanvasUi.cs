@@ -71,6 +71,7 @@ namespace Whisper.Presentation
         {
             var rect = Rect(name, parent, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
             var label = rect.gameObject.AddComponent<TextMeshProUGUI>();
+            GameLocalization.Bind(label);
             label.font = Font(title);
             label.text = value;
             label.fontSize = size;

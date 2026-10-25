@@ -1,0 +1,30 @@
+{
+  "id": "nate_38572d1b7b60932f",
+  "expected": "Kindled Sun. All I did was say your name. Does that count as agreeing?",
+  "recognized": "Kindle the Sun, all I did was say your name. Does that count as agreeing?",
+  "word_edit_distance": 2,
+  "word_error_rate": 0.1429,
+  "status": "review",
+  "sha256": "b856023651c1eb8295d59bc8b4ef0cb277a9b94b6651f3f12f799474ebf076f7",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false,
+  "independent_recheck": {
+    "model": "Systran/faster-whisper-medium",
+    "recognized": "Kindle the sun, all I did was say your name. Does that count as agreeing?",
+    "word_edit_distance": 2,
+    "word_error_rate": 0.1429,
+    "text_prompt": null
+  },
+  "additional_rechecks": [
+    {
+      "model": "sherpa-onnx-sense-voice-int8",
+      "recognized": "kindled the son all i did was say your name does that count as agreeing",
+      "word_edit_distance": 2,
+      "word_error_rate": 0.1429,
+      "text_prompt": null
+    }
+  ]
+}

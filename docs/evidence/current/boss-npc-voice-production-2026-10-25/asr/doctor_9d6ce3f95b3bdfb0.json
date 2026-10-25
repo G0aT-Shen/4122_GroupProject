@@ -1,0 +1,14 @@
+{
+  "id": "doctor_9d6ce3f95b3bdfb0",
+  "expected": "肉还是热的。铁已经凉了。",
+  "recognized": "肉还是热的铁已经凉了",
+  "sha256": "f2723a9b251ac497acb1993db67ca91fa26f1c3c841de105d283282ea76e90db",
+  "model": "sherpa-onnx-sense-voice-int8",
+  "device": "cpu",
+  "text_prompt": null,
+  "human_listening": false,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "policy": 1,
+  "pronunciation_policy": "Toneless pinyin screen; contextual 系 in 绳还系着 = ji4. ASR does not establish tone accuracy."
+}

@@ -1,0 +1,60 @@
+{
+  "id": "bishop_234d50d3a2ec0c39",
+  "speaker": "潮蚀主教",
+  "text": "Don't watch my mouth.",
+  "resource": "Audio/Dialogue/en/bishop_234d50d3a2ec0c39",
+  "mode": "speech",
+  "source_text": "别看我的嘴。",
+  "synthesis_text": "Don't watch my mouth.",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "language": "English",
+  "reference_audio": "docs/evidence/current/english-voices-2026-10-25/bishop-revision/bishop-b-english-hollow-preacher-raw.wav",
+  "reference_sha256": "cf754c08564ce8e25361101e0885f80bcfcf347a159c90f885d84542521b9d46",
+  "seed": 57984584,
+  "attempt": 0,
+  "batch_ids": [
+    "bishop_d1a98ed503983428",
+    "bishop_234d50d3a2ec0c39"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 140,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 2.14,
+  "raw_duration_seconds": 2.0,
+  "peak_dbfs": -5.794,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.98524,
+  "gain_db": -1.151,
+  "contrast_speaker": "骸",
+  "contrast_reference_cosine": 0.95865,
+  "batch_generation_seconds": 5.078,
+  "peak_cuda_mib": 4735.9,
+  "output_sha256": "f9bec59a05fb43fb5ffa2f22e68b0063eb815c2023fcb28e9f87e19fc6da5957",
+  "raw_sha256": "684fcd85e3a73a6a1a79063767330d667bb555dcfe35e2c54ae0dede76040ccf",
+  "subjective_review": "Original voice approved; cross-language timbre and individual English performance require subjective review."
+}

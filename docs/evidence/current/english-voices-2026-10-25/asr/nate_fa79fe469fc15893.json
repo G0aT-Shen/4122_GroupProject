@@ -1,0 +1,14 @@
+{
+  "id": "nate_fa79fe469fc15893",
+  "expected": "Accepting a boon last time didn't give anyone this hand. This time is no different.",
+  "recognized": "Accepting a boon last time didn't give anyone this hand. This time is no different.",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "a1dbb6676fc4f5d9638389d51a1bc7a7326520933a34ee78401da69318012eb9",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

@@ -1,0 +1,60 @@
+{
+  "id": "doctor_6ceabc489ba9b58f",
+  "speaker": "骸",
+  "text": "Salt all over your cuffs. Your pulse is steady.",
+  "resource": "Audio/Dialogue/en/doctor_6ceabc489ba9b58f",
+  "mode": "speech",
+  "source_text": "袖口全是盐。脉还稳着。",
+  "synthesis_text": "Salt all over your cuffs. Your pulse is steady.",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "language": "English",
+  "reference_audio": "docs/evidence/current/boss-npc-voice-trial-2026-10-25/qwen-v1/doctor-b-raw.wav",
+  "reference_sha256": "81d8eb76b76cace989adc342cd49d94a19635a99679fabe20338a57f6f905fe0",
+  "seed": 43344370,
+  "attempt": 0,
+  "batch_ids": [
+    "doctor_2fc135caba9f112a",
+    "doctor_6ceabc489ba9b58f"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 161,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 4.34,
+  "raw_duration_seconds": 4.16,
+  "peak_dbfs": -4.965,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.98335,
+  "gain_db": 1.261,
+  "contrast_speaker": null,
+  "contrast_reference_cosine": null,
+  "batch_generation_seconds": 9.594,
+  "peak_cuda_mib": 4742.4,
+  "output_sha256": "e1a9bdce55e178a3b4653771fa625609ac8395e1d1981294def215fb795565cd",
+  "raw_sha256": "5c9a7a71a5e44bed63f588ea39be83b5c54c3b54d086857eae8ef974cd3e93d1",
+  "subjective_review": "Original voice approved; cross-language timbre and individual English performance require subjective review."
+}

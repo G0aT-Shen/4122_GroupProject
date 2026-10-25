@@ -1,0 +1,21 @@
+{
+  "id": "nate_977363226b27c1d0",
+  "expected": "I removed the catch and sealed the listening window. I left the door people could walk through alone.",
+  "recognized": "I removed the catch and sealed the listening window. I left at the door people could walk through alone.",
+  "word_edit_distance": 1,
+  "word_error_rate": 0.0556,
+  "status": "screen_pass",
+  "sha256": "8626d3cbb0166864a2a4370243705f1d33e14aa9d335f794313537ecb14083fe",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false,
+  "independent_recheck": {
+    "model": "Systran/faster-whisper-medium",
+    "recognized": "I removed the catch and sealed the listening window. I left the door people could walk through alone.",
+    "word_edit_distance": 0,
+    "word_error_rate": 0.0,
+    "text_prompt": null
+  }
+}

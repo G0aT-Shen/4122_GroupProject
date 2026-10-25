@@ -1,0 +1,14 @@
+{
+  "id": "nate_3b0f543667b1527a",
+  "expected": "The bishop fell, but the voices in the pipes didn't stop. The investigation isn't finished.",
+  "recognized": "The bishop fell, but the voices in the pipes didn't stop. The investigation isn't finished.",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "a3546fa720fffa96f3364caa9f0c79587102a4d7bea8be86a5a30cf46c21d703",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

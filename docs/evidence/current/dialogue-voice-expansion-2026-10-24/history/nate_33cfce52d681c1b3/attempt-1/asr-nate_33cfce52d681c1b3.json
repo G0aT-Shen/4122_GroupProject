@@ -1,0 +1,19 @@
+{
+  "id": "nate_33cfce52d681c1b3",
+  "expected": "缄夜……我该朝哪边说话？",
+  "recognized": "今夜 我該朝哪邊說話",
+  "character_error_rate": 0.1111,
+  "pinyin_error_rate": 0.1111,
+  "pinyin_edit_distance": 1,
+  "status": "review",
+  "quality_policy": 2,
+  "sha256": "ce8d8456c122756040a8e8327816b72806ed365081ed259dac8d886afaa74ef2",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false,
+  "independent_recheck": {
+    "model": "Systran/faster-whisper-medium",
+    "recognized": "菅義,我該朝哪邊說話?",
+    "pinyin_edit_distance": 1
+  }
+}

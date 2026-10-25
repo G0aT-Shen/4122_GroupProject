@@ -121,7 +121,11 @@ namespace Whisper.Tests.PlayMode
                 var solids = _campaign.CurrentRoomObject.GetComponentsInChildren<Collider2D>()
                     .Where(collider => !collider.isTrigger).ToArray();
                 Assert.That(solids.OfType<EdgeCollider2D>().Count(), Is.EqualTo(1), artwork);
-                Assert.That(solids.OfType<PolygonCollider2D>().Count(), Is.EqualTo(room.obstaclePolygonsPx?.Length ?? 0), artwork);
+                var hardwareFootprints = artwork == ChapelPipeNetwork.RoomId ? 1 : 0;
+                Assert.That(solids.OfType<PolygonCollider2D>().Count(),
+                    Is.EqualTo((room.obstaclePolygonsPx?.Length ?? 0) + hardwareFootprints), artwork);
+                if (hardwareFootprints > 0)
+                    Assert.That(solids.Count(collider => collider.name == "钟座石基碰撞"), Is.EqualTo(1));
 
                 var arrival = ToWorld(room, (room.markers.player ?? room.markers.arrival).screenFootPx);
                 var playerRadius = Radius(_player.GetComponent<CircleCollider2D>());
@@ -140,7 +144,8 @@ namespace Whisper.Tests.PlayMode
                     .Where(enemy => !enemy.GetComponent<Health>().IsDead).ToArray();
                 if (room.type == "combat" || room.type == "elite" || room.type == "boss")
                 {
-                    Assert.That(enemies.Length, Is.EqualTo(room.type == "boss" ? 1 : 3), artwork);
+                    var plan = EncounterPlan.Create(_campaign.RunSeed, _campaign.Graph.GetNode(_campaign.CurrentNodeId));
+                    Assert.That(enemies.Length, Is.EqualTo(plan.Waves[0]), artwork + " must spawn its seeded opening wave");
                     Assert.That(_campaign.ActiveEnemyCount, Is.EqualTo(enemies.Length), artwork);
                     foreach (var enemy in enemies)
                     {
@@ -181,7 +186,7 @@ namespace Whisper.Tests.PlayMode
                     Assert.That(_campaign.PlayerHealth.Current, Is.EqualTo(68), artwork + " rest healing");
                     Assert.That(_campaign.PlayerSan.Current, Is.EqualTo(50), artwork + " rest San recovery");
                 }
-                if (room.type == "shop") Assert.That(_campaign.PlayerHealth.Current, Is.EqualTo(64), artwork + " shop interaction");
+                if (room.type == "shop") Assert.That(_campaign.PlayerHealth.Current, Is.EqualTo(60), artwork + " visiting without coins grants no free medicine");
                 if (room.type == "treasure") Assert.That(_campaign.PlayerHealth.Current, Is.EqualTo(66), artwork + " treasure interaction");
                 var health = _campaign.PlayerHealth.Current;
                 var san = _campaign.PlayerSan.Current;
@@ -199,6 +204,18 @@ namespace Whisper.Tests.PlayMode
                 Assert.That(Claims(), Is.EqualTo(claims), artwork + " repeated reward");
                 Assert.That(_campaign.ClearedNormalRooms, Is.EqualTo(cleared), artwork + " repeated settlement");
                 Assert.That(_campaign.Victory, Is.EqualTo(room.type == "boss"), artwork);
+
+                if (room.type == "boss")
+                {
+                    Assert.That(_campaign.Narrative, Is.Null, "This fixture covers the immediate-run mode.");
+                    Assert.That(_campaign.BeginPostVictoryInvestigation(), Is.True);
+                    var mechanism = _campaign.CurrentRoomObject.GetComponent<ChapelPipeNetwork>().Mechanism;
+                    _player.transform.position = mechanism.transform.position;
+                    _player.GetComponent<Rigidbody2D>().position = mechanism.transform.position;
+                    yield return null; yield return null;
+                    Assert.That(mechanism.PipeSource.isPlaying, Is.True, "Pipe audio also works without the narrative bridge.");
+                    Assert.That(mechanism.PipeSource.volume, Is.GreaterThan(0));
+                }
 
                 foreach (var door in exits)
                     yield return WalkPlayerTo(ToWorld(room, door.screenEdgePx), artwork + " exit");
@@ -540,7 +557,8 @@ namespace Whisper.Tests.PlayMode
                     foreach (var enemy in firstWave) enemy.ApplyDamage(int.MaxValue);
                     yield return null;
                     Assert.That(_campaign.Wave, Is.EqualTo(2));
-                    Assert.That(_campaign.ActiveEnemyCount, Is.EqualTo(4), "The second wave must spawn all four authored enemy markers.");
+                    var plan = EncounterPlan.Create(_campaign.RunSeed, _campaign.Graph.GetNode(_campaign.CurrentNodeId));
+                    Assert.That(_campaign.ActiveEnemyCount, Is.EqualTo(plan.Waves[1]), "The second wave must follow the seeded encounter.");
                     Assert.That(_campaign.BlessingChoiceOpen, Is.False);
                     var nav = _campaign.CurrentRoomObject.GetComponent<RoomNavigation2D>();
                     if (nav != null)
@@ -556,9 +574,10 @@ namespace Whisper.Tests.PlayMode
                 _campaign.DebugDefeatEncounter();
                 yield return null;
                 Assert.That(_campaign.ActiveEnemyCount, Is.Zero);
-                Assert.That(_campaign.Wave, Is.EqualTo(kind == RoomKind.Boss ? 1 : 2));
+                Assert.That(_campaign.Wave, Is.EqualTo(_campaign.TotalWaves));
                 Assert.That(_campaign.RoomCleared, Is.False, "The reward still has to be claimed.");
-                Assert.That(_campaign.BlessingChoiceOpen, Is.True);
+                Assert.That(_campaign.BlessingRewardReady, Is.True);
+                Assert.That(_campaign.BlessingChoiceOpen, Is.False);
             }
             else
             {
@@ -568,7 +587,7 @@ namespace Whisper.Tests.PlayMode
                 {
                     yield return WalkPlayerTo(ToWorld(room, marker.screenFootPx), room.id + " interaction");
                     yield return Press(Key.E);
-                    Assert.That(_campaign.RoomCleared || _campaign.BlessingChoiceOpen, Is.True, room.id + " E interaction");
+                    Assert.That(_campaign.RoomCleared || _campaign.BlessingChoiceOpen || _campaign.RoomSupplyOpen, Is.True, room.id + " E interaction");
                 }
                 else
                 {
@@ -578,7 +597,9 @@ namespace Whisper.Tests.PlayMode
                     Assert.That((bool)RewardInteraction.Invoke(_campaign, null), Is.True, room.id);
                 }
             }
-            if (_campaign.BlessingChoiceOpen)
+            if (_campaign.RoomSupplyOpen)
+                Assert.That(_campaign.TryChooseSupply(_campaign.CanChooseSupply("bandage") ? "bandage" : "leave"), Is.True);
+            if (_campaign.BlessingChoiceOpen || _campaign.BlessingRewardReady)
             {
                 ClaimPending();
                 Assert.That(Claims(), Is.EqualTo(claims + 1));
@@ -589,7 +610,7 @@ namespace Whisper.Tests.PlayMode
 
         private void ClaimPending()
         {
-            var offer = _campaign.Blessings.PendingOffer;
+            var offer = BlessingFlowTestSupport.OpenReward(_campaign);
             Assert.That(offer, Is.Not.Null);
             _campaign.PlayerSan.Initialize(100, 100);
             var index = Enumerable.Range(0, offer.Candidates.Count)

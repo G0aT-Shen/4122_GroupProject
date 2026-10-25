@@ -1,0 +1,30 @@
+{
+  "id": "nate_f967cbc645e6fc07",
+  "expected": "The examination register names my father. I've verified it. Muted Night didn't invent that name.",
+  "recognized": "The examination register names my father. I verified it. Muted Knight didn't invent that name.",
+  "word_edit_distance": 2,
+  "word_error_rate": 0.1176,
+  "status": "review",
+  "sha256": "4a35e9a916d08e686a1963b96c7425a51fad045c6437e3d4f1e6bca2152e0eb0",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false,
+  "independent_recheck": {
+    "model": "Systran/faster-whisper-medium",
+    "recognized": "The examination register names my father. I verified it. Muted Knight didn't invent that name.",
+    "word_edit_distance": 2,
+    "word_error_rate": 0.1176,
+    "text_prompt": null
+  },
+  "additional_rechecks": [
+    {
+      "model": "sherpa-onnx-sense-voice-int8",
+      "recognized": "the examination register names my father i verified it muted knight didn't invent that name",
+      "word_edit_distance": 1,
+      "word_error_rate": 0.0588,
+      "text_prompt": null
+    }
+  ]
+}

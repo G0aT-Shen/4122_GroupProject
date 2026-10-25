@@ -1,0 +1,9 @@
+boundary-after-third:room=room-03;kind=combat;san=9;cleared=True;fallback=False;choiceOpen=True;bossVisible=False;choices=[room-04]
+actual-rest-restored-30-san:room=room-04;kind=rest;san=39;cleared=True;fallback=False;choiceOpen=False;bossVisible=False;choices=[room-04]
+first-fallback:room=room-04;kind=rest;san=40;cleared=True;fallback=True;choiceOpen=True;bossVisible=True;choices=[room-05,boss]
+simulated-one-normal-enemy-hit:room=room-05;kind=combat;san=38;cleared=False;fallback=True;choiceOpen=False;bossVisible=False;choices=[room-05,boss]
+combat pick=maw_feast;cost=0
+after-combat-reward:room=room-05;kind=combat;san=38;cleared=True;fallback=True;choiceOpen=True;bossVisible=False;choices=[room-06]
+final pick=sun_brand;cost=0
+final-navigation:room=room-06;kind=blessing;san=38;cleared=True;fallback=True;choiceOpen=True;bossVisible=False;choices=[]
+profile=E:/4122Game/4122_GroupProject/Temp/GameImprovementAudit/profile.json

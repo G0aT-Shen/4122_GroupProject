@@ -1,0 +1,14 @@
+{
+  "id": "night_0f69243cb5e31886",
+  "expected": "把黑暗叫作缄夜。别把它叫作夜。",
+  "recognized": "把黑暗叫做尖液別把它叫做液",
+  "character_error_rate": 0.3846,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "da625a0d2d72d5f93e900dd789b8494d8475eae7fff0524b4802da86427975e9",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

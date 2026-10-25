@@ -1,0 +1,14 @@
+{
+  "id": "night_1ecb11fbe77958e9",
+  "expected": "洇开的那一行，你读了很久。",
+  "recognized": "阴开的那一行你读了很久",
+  "character_error_rate": 0.0909,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "960a0d315866a379b34b0f3509a3ed37c2b3af5270239252875274ff523b3c3b",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

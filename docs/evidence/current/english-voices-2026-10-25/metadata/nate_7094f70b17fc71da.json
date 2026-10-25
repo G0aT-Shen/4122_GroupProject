@@ -1,0 +1,60 @@
+{
+  "id": "nate_7094f70b17fc71da",
+  "speaker": "奈特·沃德",
+  "text": "I'm looking for the person who wrote this journal. Have you seen him here?",
+  "mode": "speech",
+  "resource": "Audio/Dialogue/en/nate_7094f70b17fc71da",
+  "source_text": "我来找写这本手记的人。你在这里见过他吗？",
+  "synthesis_text": "I'm looking for the person who wrote this journal. Have you seen him here?",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "language": "English",
+  "reference_audio": "docs/evidence/current/protagonist-voice-trial-2026-10-24/qwen-v1/nate-a-raw.wav",
+  "reference_sha256": "87d6ad4026ffefbcb26ce8e40d487ee4ab1ef6e73722b0ed04eac9f13bf7eb94",
+  "seed": 52293134,
+  "attempt": 0,
+  "batch_ids": [
+    "nate_7094f70b17fc71da",
+    "nate_f2d15f4b8d65291c"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 169,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 4.58,
+  "raw_duration_seconds": 4.88,
+  "peak_dbfs": -3.0,
+  "active_rms_dbfs": -22.794,
+  "speaker_reference_cosine": 0.9871,
+  "gain_db": -2.032,
+  "contrast_speaker": null,
+  "contrast_reference_cosine": null,
+  "batch_generation_seconds": 13.297,
+  "peak_cuda_mib": 4752.4,
+  "output_sha256": "f80418f2b36315c4a3c9827fe68257ada8c0016b1a486143ac7aa54bf0de1612",
+  "raw_sha256": "3e964e433c2d70ccf0110f0d11a16e7d9c3459bf51d7604025d3a9458cda2986",
+  "subjective_review": "Original voice approved; cross-language timbre and individual English performance require subjective review."
+}

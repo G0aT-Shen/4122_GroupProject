@@ -1,0 +1,32 @@
+{
+  "status": "passed",
+  "source_text_matches_catalog": true,
+  "subjective_listening": "pending",
+  "spoken_text_accuracy": "not checked with listening or ASR",
+  "takes": {
+    "a": {
+      "duration_seconds": 9.74,
+      "sample_rate": 24000,
+      "channels": 1,
+      "subtype": "PCM_24",
+      "peak_dbfs": -3.231,
+      "estimated_true_peak_dbfs_4x": -3.173,
+      "active_rms_dbfs": -22.0,
+      "longest_near_silence_seconds": 0.92,
+      "raw_not_clipped": true,
+      "hashes_match": true
+    },
+    "b": {
+      "duration_seconds": 12.32,
+      "sample_rate": 24000,
+      "channels": 1,
+      "subtype": "PCM_24",
+      "peak_dbfs": -3.0,
+      "estimated_true_peak_dbfs_4x": -2.821,
+      "active_rms_dbfs": -22.24,
+      "longest_near_silence_seconds": 0.94,
+      "raw_not_clipped": true,
+      "hashes_match": true
+    }
+  }
+}

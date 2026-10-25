@@ -1,0 +1,14 @@
+{
+  "id": "nate_ca4821c25d10c280",
+  "expected": "When the bishop fell, I heard a door close somewhere far away.",
+  "recognized": "When the bishop fell, I heard a door close somewhere far away.",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "77917287c67fa2f36bf3dd471d5a7e5e69b00506fa9d6ff63760a06df495d514",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

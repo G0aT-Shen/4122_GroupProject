@@ -1,0 +1,14 @@
+{
+  "id": "night_a9b4de4eb8662f54",
+  "expected": "Fold the paper, and it grows quieter.",
+  "recognized": "Fold the paper and it grows quieter.",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "5e9062bd7bad3be38246eab11c665c9aa5b2d391667672d61b7262c2ae347498",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

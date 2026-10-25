@@ -10,13 +10,15 @@ namespace Whisper.Tests.PlayMode
     [SetUpFixture]
     public sealed class NarrativeBaselineIsolation
     {
-        private bool _previousEnabled;
+        private bool _previousEnabled, _previousShowStartMenu;
         private string _previousPath;
 
         [OneTimeSetUp]
         public void KeepExistingFixturesIndependentOfPlayerProgress()
         {
             _previousEnabled = NarrativeRuntimeOptions.Enabled;
+            _previousShowStartMenu = NarrativeRuntimeOptions.ShowStartMenu;
+            NarrativeRuntimeOptions.ShowStartMenu = false;
             _previousPath = NarrativeRuntimeOptions.ProfilePathOverride;
             NarrativeRuntimeOptions.Enabled = false;
             NarrativeRuntimeOptions.ProfilePathOverride = null;
@@ -26,6 +28,7 @@ namespace Whisper.Tests.PlayMode
         public void RestoreRuntimeDefaults()
         {
             NarrativeRuntimeOptions.Enabled = _previousEnabled;
+            NarrativeRuntimeOptions.ShowStartMenu = _previousShowStartMenu;
             NarrativeRuntimeOptions.ProfilePathOverride = _previousPath;
         }
     }

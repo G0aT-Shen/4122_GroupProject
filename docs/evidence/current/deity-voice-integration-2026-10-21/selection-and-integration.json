@@ -1,0 +1,41 @@
+{
+  "date_local": "2026-10-21",
+  "decision_quote": "就这样吧，现在敲定的是深渊和遂日，夜幕就还是用现有的本地模型参数吧",
+  "authorization": "清理废案然后接入新语音",
+  "maw_export_resolution": {
+    "user_quote": "我下到桌面了",
+    "user_file": "C:/Users/Lenovo/Desktop/噬渊_认可低吟1_20261021.opus",
+    "canonical_source": "sources/maw-original.opus",
+    "sha256": "543f8884b4b7045b2fa50fe548b8ed3a1d196b0dd29ca955148830d36fe23c8c",
+    "download_complete": true,
+    "previous_browser_block_resolved_by_user_download": true
+  },
+  "integrated": [
+    "whisper_maw",
+    "whisper_sun",
+    "whisper_night"
+  ],
+  "night_audio_unchanged": true,
+  "night_elevenlabs_clone_route": "Abandoned by latest user decision; no final clone voice ID obtained or used",
+  "snapshot_policy": "parameters/*.json preserve generation-time statuses and paths; current selection lives here and in tools/approved_harbor_voices.json",
+  "tests": {
+    "editmode": {
+      "passed": 1,
+      "total": 1,
+      "audio_resources": 12
+    },
+    "playmode": {
+      "passed": 7,
+      "total": 7
+    }
+  },
+  "subjective_game_mix_listening_by_agent": false,
+  "latest_maw_direction_quote": "噬渊以后就别说话了，后续就按卡戎的模式laiba",
+  "maw_future_dialogue_policy": {
+    "mode": "nonverbal_vocalizations_with_chinese_subtitles",
+    "reference": "Hades 1 Charon communication style",
+    "spoken_lines": false,
+    "performance": "Use groan duration, pauses, intensity and restrained creature vocalization to express intent; Chinese subtitles carry the dialogue meaning",
+    "supersedes": "Previous request to make Maw speak in later story scenes"
+  }
+}

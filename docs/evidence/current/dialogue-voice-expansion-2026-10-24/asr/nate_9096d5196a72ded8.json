@@ -1,0 +1,14 @@
+{
+  "id": "nate_9096d5196a72ded8",
+  "expected": "水下那个？",
+  "recognized": "水下那个",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "4699269d23a2fb5927d24056881bac79b637504d3421a92dd4e54ef2d6cf2e9c",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

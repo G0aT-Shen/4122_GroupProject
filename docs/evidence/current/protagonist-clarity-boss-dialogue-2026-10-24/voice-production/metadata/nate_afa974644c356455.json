@@ -1,0 +1,59 @@
+{
+  "id": "nate_afa974644c356455",
+  "speaker": "奈特·沃德",
+  "text": "缄夜。可我连你在哪里都看不见，该朝哪边跟你说话？",
+  "resource": "Audio/Dialogue/nate_afa974644c356455",
+  "mode": "speech",
+  "locations": [
+    "godConversations/night_02/lines/1"
+  ],
+  "synthesis_text": "坚，夜。可我连你在哪里都看不见，该朝哪边跟你说话？",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "reference_audio": "docs/evidence/current/protagonist-voice-trial-2026-10-24/qwen-v1/nate-a-raw.wav",
+  "reference_sha256": "87d6ad4026ffefbcb26ce8e40d487ee4ab1ef6e73722b0ed04eac9f13bf7eb94",
+  "seed": 55145360,
+  "attempt": 0,
+  "batch_ids": [
+    "nate_99650777f657253e",
+    "nate_afa974644c356455"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 235,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 5.38,
+  "raw_duration_seconds": 5.44,
+  "peak_dbfs": -3.672,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.99098,
+  "gain_db": -1.992,
+  "batch_generation_seconds": 11.343,
+  "peak_cuda_mib": 4704.0,
+  "output_sha256": "5a5a6607f3a1a7bdf8f7a90d2be5ceafee503941da8a0f634fff5c38af5a1cae",
+  "raw_sha256": "6f6b4607cf922eb4f8523131b8495e8fd6c1e8e60104b468c41ed939298c32c7",
+  "subjective_review": "Reference voice approved; individual line subjective review pending."
+}

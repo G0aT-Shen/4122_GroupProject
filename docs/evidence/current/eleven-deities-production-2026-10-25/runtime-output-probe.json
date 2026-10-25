@@ -1,0 +1,47 @@
+{
+    "method": "Production HarborSoundscape divine dialogue API; isolated test profile; other sources temporarily muted and restored in finally. No subjective listening.",
+    "windows": [
+        {
+            "speaker": "燧日",
+            "text": "你的手背已经热了。",
+            "clip": "sun_554cac5146d3c093",
+            "voiceSetting": 1.0,
+            "sourceGain": 0.7079457640647888,
+            "listenerGain": 1.0,
+            "listenerRmsMax": 0.07551391792995649,
+            "sourceRmsMax": 0.07551391792995649,
+            "firstSample": 0,
+            "lastSample": 36691,
+            "muted": false,
+            "subtitleVisible": true
+        },
+        {
+            "speaker": "噬渊",
+            "text": "噬渊。你听见了。",
+            "clip": "maw_fa734d412b93b258",
+            "voiceSetting": 1.0,
+            "sourceGain": 0.7079457640647888,
+            "listenerGain": 1.0,
+            "listenerRmsMax": 0.11152309058011538,
+            "sourceRmsMax": 0.11152309058011538,
+            "firstSample": 0,
+            "lastSample": 38912,
+            "muted": false,
+            "subtitleVisible": true
+        },
+        {
+            "speaker": "噬渊",
+            "text": "噬渊。你听见了。",
+            "clip": "maw_fa734d412b93b258",
+            "voiceSetting": 0.0,
+            "sourceGain": 0.0,
+            "listenerGain": 1.0,
+            "listenerRmsMax": 0.0,
+            "sourceRmsMax": 0.0,
+            "firstSample": 0,
+            "lastSample": 39936,
+            "muted": true,
+            "subtitleVisible": true
+        }
+    ]
+}

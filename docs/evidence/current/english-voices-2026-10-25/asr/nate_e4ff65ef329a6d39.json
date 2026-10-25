@@ -1,0 +1,14 @@
+{
+  "id": "nate_e4ff65ef329a6d39",
+  "expected": "There are places I haven't searched. I can't stop now.",
+  "recognized": "There are places I haven't searched. I can't stop now.",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "df0032ece65148aceb19d68ab3baec95fe5b8f4f23d0af92bb137f1c74e5f1b2",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

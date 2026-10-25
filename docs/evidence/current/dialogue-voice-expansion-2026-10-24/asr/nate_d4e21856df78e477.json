@@ -1,0 +1,14 @@
+{
+  "id": "nate_d4e21856df78e477",
+  "expected": "带回来的纸，最薄的地方反而没破。",
+  "recognized": "帶回來的紙最薄的地方反而沒破",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "9ada059282eb65a3f40d03d71db62ca29ae64e0a3fbefd5bc8c722882e350452",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

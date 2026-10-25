@@ -1,0 +1,14 @@
+{
+  "id": "nate_35105e390c50ec8c",
+  "expected": "册上的名字，不归你处置。",
+  "recognized": "册上的名字不归你处置",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "dce08fec37494ac0f46b425912be240221281340c600140068d27489adfc0cef",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

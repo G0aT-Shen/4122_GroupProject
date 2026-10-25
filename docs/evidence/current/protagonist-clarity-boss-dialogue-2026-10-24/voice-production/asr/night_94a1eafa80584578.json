@@ -1,0 +1,14 @@
+{
+  "id": "night_94a1eafa80584578",
+  "expected": "你念的是留下的，还是抹掉的？",
+  "recognized": "你念的是留下的還是抹掉的",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "4c8b34c7ebf30d83c5f1f84244b24c87c099d1f9ec67ccbcb731f8046ec8c21a",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

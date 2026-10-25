@@ -1,0 +1,14 @@
+{
+  "id": "nate_a603e1f4be2a3c15",
+  "expected": "字还认得出来。先收着。",
+  "recognized": "自还认得出来,先收着",
+  "character_error_rate": 0.1111,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "9503922144e87617a4bfb2d90a1dfed68823eff471fb08c0ff6d54cce1cbab79",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

@@ -1,0 +1,14 @@
+{
+  "id": "night_bc6225b76b73a6cf",
+  "expected": "衣领湿了。",
+  "recognized": "依領失了",
+  "character_error_rate": 0.5,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "e7378f8a851d4c96bfbdd592da2f9eccced1c170dee50e42a0444f1d38e00f52",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

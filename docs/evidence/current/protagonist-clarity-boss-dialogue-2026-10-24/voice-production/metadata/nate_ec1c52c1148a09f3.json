@@ -1,0 +1,59 @@
+{
+  "id": "nate_ec1c52c1148a09f3",
+  "speaker": "奈特·沃德",
+  "text": "我要把父亲的死讯带回去，不会留在听室里接替他。",
+  "resource": "Audio/Dialogue/nate_ec1c52c1148a09f3",
+  "mode": "speech",
+  "locations": [
+    "godConversations/maw_multirun_fatherdeath_02/lines/1"
+  ],
+  "synthesis_text": "我要把父亲的死讯带回去，不会留在听室里接替他。",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "reference_audio": "docs/evidence/current/protagonist-voice-trial-2026-10-24/qwen-v1/nate-a-raw.wav",
+  "reference_sha256": "87d6ad4026ffefbcb26ce8e40d487ee4ab1ef6e73722b0ed04eac9f13bf7eb94",
+  "seed": 56813764,
+  "attempt": 0,
+  "batch_ids": [
+    "nate_ec1c52c1148a09f3",
+    "nate_977363226b27c1d0"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 266,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 4.66,
+  "raw_duration_seconds": 4.64,
+  "peak_dbfs": -3.204,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.99141,
+  "gain_db": -1.146,
+  "batch_generation_seconds": 12.344,
+  "peak_cuda_mib": 4713.7,
+  "output_sha256": "3bf338d07ddc45213da4c9f2ea5bd9bae58d61328d233542126193710c01825d",
+  "raw_sha256": "dd97f7174a406991385efff01a059dc7fd9ea6e7ca52f88972b2a42136d4b8e1",
+  "subjective_review": "Reference voice approved; individual line subjective review pending."
+}

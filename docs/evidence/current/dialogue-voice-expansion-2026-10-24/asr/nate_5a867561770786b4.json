@@ -1,0 +1,14 @@
+{
+  "id": "nate_5a867561770786b4",
+  "expected": "他写“把我划掉”。我没在空白处添字。",
+  "recognized": "她卸把我化掉,我沒再空白出天字。",
+  "character_error_rate": 0.4286,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "e5993c463fe4dcea303c92432a4e9842e4e02db7219a3b4cda1f6fa00af58a5c",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

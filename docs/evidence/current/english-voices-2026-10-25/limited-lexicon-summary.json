@@ -1,0 +1,150 @@
+{
+  "count": 9,
+  "records": [
+    {
+      "id": "nate_38572d1b7b60932f",
+      "sha256": "2407e24d7ac2418fa8bf9596581ab17fbe0a571b94fa165ad0be35c72b92fe99",
+      "status": "screen_pass",
+      "model": "Systran/faster-whisper-medium",
+      "recognized": "Kindled Sun. All I did was say your name. Does that count as agreeing?",
+      "word_edit_distance": 0,
+      "text_prompt": "Game character names: Kindled Sun; Muted Night; Devouring Maw.",
+      "whole_target_sentence_supplied": false,
+      "eligibility": "At least one unprompted hypothesis matches every word outside the three deity names.",
+      "unprompted_name_only_hypothesis": {
+        "model": "Systran/faster-whisper-small",
+        "recognized": "Kindle the Sun. All I did was say your name. Does that count as agreeing?"
+      },
+      "human_listening": false
+    },
+    {
+      "id": "nate_7530a29a5ed33fab",
+      "sha256": "67db89cab2673cf46f2d211f90d8ac0c5b9ab214271b9a56af5e07c62ca23865",
+      "status": "screen_pass",
+      "model": "Systran/faster-whisper-medium",
+      "recognized": "You know Devouring Maw. They keep coveting my body. Do you want to take it too?",
+      "word_edit_distance": 0,
+      "text_prompt": "Game character names: Kindled Sun; Muted Night; Devouring Maw.",
+      "whole_target_sentence_supplied": false,
+      "eligibility": "At least one unprompted hypothesis matches every word outside the three deity names.",
+      "unprompted_name_only_hypothesis": {
+        "model": "Systran/faster-whisper-small",
+        "recognized": "You know devouring more, they keep coveting my body. Do you want to take it too?"
+      },
+      "human_listening": false
+    },
+    {
+      "id": "nate_7e3e73e3f6e8332b",
+      "sha256": "22993a20eea9ab36180632e709c3099843057642b0fabc5bcc4e384fefc44a70",
+      "status": "screen_pass",
+      "model": "Systran/faster-whisper-medium",
+      "recognized": "I only sealed the chamber's pipe. Kindled Sun and Devouring Maw's voices didn't vanish with it.",
+      "word_edit_distance": 0,
+      "text_prompt": "Game character names: Kindled Sun; Muted Night; Devouring Maw.",
+      "whole_target_sentence_supplied": false,
+      "eligibility": "At least one unprompted hypothesis matches every word outside the three deity names.",
+      "unprompted_name_only_hypothesis": {
+        "model": "Systran/faster-whisper-small",
+        "recognized": "I only sealed the chamber's pipe. Kindled Sun and devouring Ma's voices didn't vanish with it."
+      },
+      "human_listening": false
+    },
+    {
+      "id": "nate_f0541cd8466169d0",
+      "sha256": "857ae818d9322aa78f78d5741da24df2352b606d4367ebfc6454a0b79d7380bc",
+      "status": "screen_pass",
+      "model": "Systran/faster-whisper-medium",
+      "recognized": "Devouring Maw calls it a debt just because I heard. I never agreed to give myself away.",
+      "word_edit_distance": 0,
+      "text_prompt": "Game character names: Kindled Sun; Muted Night; Devouring Maw.",
+      "whole_target_sentence_supplied": false,
+      "eligibility": "At least one unprompted hypothesis matches every word outside the three deity names.",
+      "unprompted_name_only_hypothesis": {
+        "model": "Systran/faster-whisper-small",
+        "recognized": "Devouring more calls it a debt just because I heard. I never agreed to give myself away."
+      },
+      "human_listening": false
+    },
+    {
+      "id": "nate_f245cffbbe0a8d63",
+      "sha256": "6291321f909f7c20a578fa4b2b3d9d93c093f2b2c788505fe3766a20f8955e9f",
+      "status": "screen_pass",
+      "model": "Systran/faster-whisper-medium",
+      "recognized": "Devouring Maw's groan still lingers in my ears, I never agreed to speak for them.",
+      "word_edit_distance": 0,
+      "text_prompt": "Game character names: Kindled Sun; Muted Night; Devouring Maw.",
+      "whole_target_sentence_supplied": false,
+      "eligibility": "At least one unprompted hypothesis matches every word outside the three deity names.",
+      "unprompted_name_only_hypothesis": {
+        "model": "Systran/faster-whisper-small",
+        "recognized": "Devouring moss grown still lingers in my ears. I never agreed to speak for them."
+      },
+      "human_listening": false
+    },
+    {
+      "id": "nate_fd8d1da6661eb4c0",
+      "sha256": "7fe84234b189a0ff5169afa661b27333329a4b83fe477ba5b29163a785d5673b",
+      "status": "screen_pass",
+      "model": "Systran/faster-whisper-medium",
+      "recognized": "Devouring Maw decided that debt alone, I never agreed, will you count it the same way?",
+      "word_edit_distance": 0,
+      "text_prompt": "Game character names: Kindled Sun; Muted Night; Devouring Maw.",
+      "whole_target_sentence_supplied": false,
+      "eligibility": "At least one unprompted hypothesis matches every word outside the three deity names.",
+      "unprompted_name_only_hypothesis": {
+        "model": "Systran/faster-whisper-small",
+        "recognized": "Devary Ma decided that debt alone. I never agreed. Will you count it the same way?"
+      },
+      "human_listening": false
+    },
+    {
+      "id": "night_19ac2ad1aaeabe54",
+      "sha256": "3161096976c30a800601ebca5426f3da2f271df52656abbea3c643972b01ee0b",
+      "status": "screen_pass",
+      "model": "Systran/faster-whisper-medium",
+      "recognized": "Kindled Sun gave you a name.",
+      "word_edit_distance": 0,
+      "text_prompt": "Game character names: Kindled Sun; Muted Night; Devouring Maw.",
+      "whole_target_sentence_supplied": false,
+      "eligibility": "At least one unprompted hypothesis matches every word outside the three deity names.",
+      "unprompted_name_only_hypothesis": {
+        "model": "Systran/faster-whisper-small",
+        "recognized": "Kindle's son gave you a name."
+      },
+      "human_listening": false
+    },
+    {
+      "id": "night_4381027aa4c686f9",
+      "sha256": "212857e98d1bdea1cf884a102e4fb691b31beee51e4a26b228a23cc92f9f3815",
+      "status": "screen_pass",
+      "model": "Systran/faster-whisper-medium",
+      "recognized": "Devouring Maw has already charged the debt to you.",
+      "word_edit_distance": 0,
+      "text_prompt": "Game character names: Kindled Sun; Muted Night; Devouring Maw.",
+      "whole_target_sentence_supplied": false,
+      "eligibility": "At least one unprompted hypothesis matches every word outside the three deity names.",
+      "unprompted_name_only_hypothesis": {
+        "model": "Systran/faster-whisper-small",
+        "recognized": "Devouring Mall has already charged the debt to you."
+      },
+      "human_listening": false
+    },
+    {
+      "id": "sun_317bb2378b7888fb",
+      "sha256": "516f38a48388929e48b7a742eaa10363c240d9ba65cb5baae717c9d79a19a8f2",
+      "status": "screen_pass",
+      "model": "Systran/faster-whisper-medium",
+      "recognized": "Devouring Maw counts even hearing as a debt.",
+      "word_edit_distance": 0,
+      "text_prompt": "Game character names: Kindled Sun; Muted Night; Devouring Maw.",
+      "whole_target_sentence_supplied": false,
+      "eligibility": "At least one unprompted hypothesis matches every word outside the three deity names.",
+      "unprompted_name_only_hypothesis": {
+        "model": "Systran/faster-whisper-small",
+        "recognized": "Devouring more counts even hearing as a debt."
+      },
+      "human_listening": false
+    }
+  ],
+  "human_listening": false
+}

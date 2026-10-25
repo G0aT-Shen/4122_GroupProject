@@ -1,0 +1,207 @@
+{
+  "preview": "Script-placed production InvestigationArtifactView with isolated close-up camera; normal gameplay closure and reload covered by CampaignPostVictoryPlayModeTests",
+  "parts": [
+    {
+      "name": "Generated content mechanism preview",
+      "sprite": "frame",
+      "scale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0,
+        "normalized": {
+          "x": 0.577350259,
+          "y": 0.577350259,
+          "z": 0.577350259,
+          "magnitude": 1.0,
+          "sqrMagnitude": 0.99999994
+        },
+        "magnitude": 1.73205078,
+        "sqrMagnitude": 3.0
+      },
+      "drawMode": "Simple",
+      "bounds": {
+        "x": 1.8,
+        "y": 1.626087,
+        "z": 0.2,
+        "normalized": {
+          "x": 0.7395357,
+          "y": 0.668083,
+          "z": 0.0821706355,
+          "magnitude": 1.0,
+          "sqrMagnitude": 0.99999994
+        },
+        "magnitude": 2.43395948,
+        "sqrMagnitude": 5.92415857
+      }
+    },
+    {
+      "name": "铆死的人行门",
+      "sprite": "door",
+      "scale": {
+        "x": 1.0666666,
+        "y": 1.0666666,
+        "z": 1.0,
+        "normalized": {
+          "x": 0.589367568,
+          "y": 0.589367568,
+          "z": 0.552532136,
+          "magnitude": 1.0,
+          "sqrMagnitude": 1.0
+        },
+        "magnitude": 1.8098495,
+        "sqrMagnitude": 3.27555537
+      },
+      "drawMode": "Simple",
+      "bounds": {
+        "x": 0.9499999,
+        "y": 1.8166666,
+        "z": 0.2,
+        "normalized": {
+          "x": 0.4612097,
+          "y": 0.8819625,
+          "z": 0.0970967859,
+          "magnitude": 1.0,
+          "sqrMagnitude": 1.0
+        },
+        "magnitude": 2.05980039,
+        "sqrMagnitude": 4.24277735
+      }
+    },
+    {
+      "name": "闭听铜片",
+      "sprite": "plate",
+      "scale": {
+        "x": 0.9445293,
+        "y": 0.9445293,
+        "z": 1.0,
+        "normalized": {
+          "x": 0.5660564,
+          "y": 0.5660564,
+          "z": 0.599299967,
+          "magnitude": 1.0,
+          "sqrMagnitude": 1.00000012
+        },
+        "magnitude": 1.66861355,
+        "sqrMagnitude": 2.78427124
+      },
+      "drawMode": "Simple",
+      "bounds": {
+        "x": 1.45,
+        "y": 1.37251914,
+        "z": 0.2,
+        "normalized": {
+          "x": 0.722627461,
+          "y": 0.6840138,
+          "z": 0.09967275,
+          "magnitude": 1.0,
+          "sqrMagnitude": 0.99999994
+        },
+        "magnitude": 2.00656652,
+        "sqrMagnitude": 4.026309
+      }
+    },
+    {
+      "name": "坠铁",
+      "sprite": "weight",
+      "scale": {
+        "x": 0.3774799,
+        "y": 0.3774799,
+        "z": 1.0,
+        "normalized": {
+          "x": 0.3330008,
+          "y": 0.3330008,
+          "z": 0.8821683,
+          "magnitude": 1.0,
+          "sqrMagnitude": 1.0
+        },
+        "magnitude": 1.13357055,
+        "sqrMagnitude": 1.2849822
+      },
+      "drawMode": "Simple",
+      "bounds": {
+        "x": 0.55,
+        "y": 0.5485255,
+        "z": 0.2,
+        "normalized": {
+          "x": 0.6856916,
+          "y": 0.6838533,
+          "z": 0.2493424,
+          "magnitude": 1.0,
+          "sqrMagnitude": 0.99999994
+        },
+        "magnitude": 0.8021099,
+        "sqrMagnitude": 0.6433802
+      }
+    },
+    {
+      "name": "外侧卡件",
+      "sprite": "pin",
+      "scale": {
+        "x": 0.293577969,
+        "y": 0.293577969,
+        "z": 1.0,
+        "normalized": {
+          "x": 0.271137744,
+          "y": 0.271137744,
+          "z": 0.923563,
+          "magnitude": 1.0,
+          "sqrMagnitude": 1.0
+        },
+        "magnitude": 1.0827632,
+        "sqrMagnitude": 1.172376
+      },
+      "drawMode": "Simple",
+      "bounds": {
+        "x": 0.49999997,
+        "y": 0.204128429,
+        "z": 0.2,
+        "normalized": {
+          "x": 0.8681963,
+          "y": 0.354447126,
+          "z": 0.347278565,
+          "magnitude": 1.0,
+          "sqrMagnitude": 1.0
+        },
+        "magnitude": 0.5759066,
+        "sqrMagnitude": 0.331668377
+      }
+    },
+    {
+      "name": "控制链",
+      "sprite": "chain",
+      "scale": {
+        "x": 0.333913058,
+        "y": 0.333913058,
+        "z": 1.0,
+        "normalized": {
+          "x": 0.301940173,
+          "y": 0.301940173,
+          "z": 0.9042479,
+          "magnitude": 1.0,
+          "sqrMagnitude": 0.99999994
+        },
+        "magnitude": 1.10589147,
+        "sqrMagnitude": 1.22299588
+      },
+      "drawMode": "Tiled",
+      "bounds": {
+        "x": 0.09,
+        "y": 2.02,
+        "z": 0.2,
+        "normalized": {
+          "x": 0.0442941524,
+          "y": 0.994157553,
+          "z": 0.0984314457,
+          "magnitude": 1.0,
+          "sqrMagnitude": 0.99999994
+        },
+        "magnitude": 2.031871,
+        "sqrMagnitude": 4.1285
+      }
+    }
+  ],
+  "fixedDoor": true,
+  "chainUniformScale": true,
+  "width": 1024,
+  "height": 768
+}

@@ -1,0 +1,62 @@
+{
+  "id": "night_9b6c0d3f95d48102",
+  "speaker": "缄夜",
+  "text": "The pipe fell silent. You can still hear me.",
+  "mode": "speech",
+  "resource": "Audio/Dialogue/en/night_9b6c0d3f95d48102",
+  "source_text": "管声断了。你还听得见我。",
+  "synthesis_text": "The pipe fell silent. You can still hear me.",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "language": "English",
+  "reference_audio": "docs/evidence/current/deity-voice-integration-2026-10-21/sources/night-original-dry.wav",
+  "reference_sha256": "f2b37320adca4ef033d77f540d988de91e4974da24a3a6751c5aaa7c8d253a20",
+  "seed": 43103950,
+  "attempt": 0,
+  "batch_ids": [
+    "night_31b3a3caccff6650",
+    "night_9b6c0d3f95d48102"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 140,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0.12,
+    "rt60": 0.6,
+    "ir_seed": 4122400,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 4.36,
+  "raw_duration_seconds": 4.16,
+  "peak_dbfs": -9.776,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.98615,
+  "gain_db": -3.238,
+  "contrast_speaker": null,
+  "contrast_reference_cosine": null,
+  "batch_generation_seconds": 8.391,
+  "peak_cuda_mib": 4735.9,
+  "output_sha256": "dd89f4c4858df6514e8bb1efcace78e2b8ae51d0c982eeb46e3f2afe9beca5f5",
+  "raw_sha256": "86117a181ee65afcf7e149c4e2cb26e5feec69c67c2dfb42448707ad5b97f038",
+  "subjective_review": "Original voice approved; cross-language timbre and individual English performance require subjective review."
+}

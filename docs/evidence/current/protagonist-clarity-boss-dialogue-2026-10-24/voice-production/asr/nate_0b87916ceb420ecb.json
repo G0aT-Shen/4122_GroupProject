@@ -1,0 +1,14 @@
+{
+  "id": "nate_0b87916ceb420ecb",
+  "expected": "听窗既然封住了，我不会为了谁的赐福再把它打开。",
+  "recognized": "聽窗既然封住了 我不會為了誰的伺服再把它打開",
+  "character_error_rate": 0.0952,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "8d0ce9c4362882aeb0689adaad02163b9daf9e30e150d70392bb808e26c916ce",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

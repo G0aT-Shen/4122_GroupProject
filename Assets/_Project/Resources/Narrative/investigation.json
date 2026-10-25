@@ -1,0 +1,273 @@
+{
+  "clues": [
+    {
+      "id": "evidence_father_letter",
+      "artifact": "paper",
+      "roomKinds": [
+        "entrance",
+        "rest"
+      ],
+      "requiresArchives": [
+        "home_clocktower_sketch"
+      ],
+      "x": -7,
+      "y": 2,
+      "requiresRoomClear": false,
+      "postVictoryOnly": false,
+      "closesListeningWindow": false
+    },
+    {
+      "id": "evidence_apprentice_record",
+      "artifact": "paper",
+      "roomKinds": [
+        "entrance",
+        "rest"
+      ],
+      "requiresArchives": [
+        "evidence_father_letter"
+      ],
+      "x": 7,
+      "y": 2,
+      "requiresRoomClear": false,
+      "postVictoryOnly": false,
+      "closesListeningWindow": false
+    },
+    {
+      "id": "evidence_port_carbon",
+      "artifact": "paper",
+      "roomKinds": [
+        "entrance",
+        "combat",
+        "shop"
+      ],
+      "requiresArchives": [
+        "evidence_catch_ledger"
+      ],
+      "x": -6,
+      "y": -4,
+      "requiresRoomClear": false,
+      "postVictoryOnly": false,
+      "closesListeningWindow": false
+    },
+    {
+      "id": "evidence_seat_tag",
+      "artifact": "metal",
+      "roomKinds": [
+        "combat",
+        "elite"
+      ],
+      "requiresArchives": [
+        "evidence_missing_register"
+      ],
+      "x": 6,
+      "y": -4,
+      "requiresRoomClear": true,
+      "postVictoryOnly": false,
+      "closesListeningWindow": false
+    },
+    {
+      "id": "evidence_bell_case_sheet",
+      "artifact": "paper",
+      "roomKinds": [
+        "rest"
+      ],
+      "requiresArchives": [
+        "evidence_medical_notes",
+        "evidence_port_carbon"
+      ],
+      "x": -6,
+      "y": 4,
+      "requiresRoomClear": false,
+      "postVictoryOnly": false,
+      "closesListeningWindow": false
+    },
+    {
+      "id": "evidence_choir_roster",
+      "artifact": "paper",
+      "roomKinds": [
+        "elite",
+        "blessing"
+      ],
+      "requiresArchives": [
+        "evidence_port_carbon",
+        "evidence_seat_tag"
+      ],
+      "x": 6,
+      "y": 4,
+      "requiresRoomClear": true,
+      "postVictoryOnly": false,
+      "closesListeningWindow": false
+    },
+    {
+      "id": "evidence_bell_manifold",
+      "artifact": "metal",
+      "roomKinds": [
+        "boss"
+      ],
+      "requiresArchives": [
+        "evidence_choir_roster"
+      ],
+      "x": -7,
+      "y": -1,
+      "requiresRoomClear": true,
+      "postVictoryOnly": false,
+      "closesListeningWindow": false
+    },
+    {
+      "id": "evidence_confiscated_blade",
+      "artifact": "metal",
+      "roomKinds": [
+        "shop",
+        "treasure"
+      ],
+      "requiresArchives": [
+        "evidence_apprentice_record",
+        "evidence_catch_ledger",
+        "evidence_missing_register",
+        "evidence_choir_roster"
+      ],
+      "x": 7,
+      "y": -1,
+      "requiresRoomClear": false,
+      "postVictoryOnly": false,
+      "closesListeningWindow": false
+    },
+    {
+      "id": "evidence_listening_lamp",
+      "artifact": "metal",
+      "roomKinds": [
+        "boss"
+      ],
+      "requiresArchives": [
+        "evidence_chapel_margin",
+        "evidence_bell_manifold"
+      ],
+      "x": -5,
+      "y": 5,
+      "requiresRoomClear": true,
+      "postVictoryOnly": false,
+      "closesListeningWindow": false
+    },
+    {
+      "id": "evidence_listening_death_register",
+      "artifact": "paper",
+      "roomKinds": [
+        "boss"
+      ],
+      "requiresArchives": [
+        "evidence_father_letter",
+        "evidence_apprentice_record",
+        "evidence_port_carbon",
+        "evidence_bell_case_sheet",
+        "evidence_confiscated_blade"
+      ],
+      "x": 5,
+      "y": 5,
+      "requiresRoomClear": true,
+      "postVictoryOnly": true,
+      "closesListeningWindow": false,
+      "requiresPreparedInvestigation": true
+    },
+    {
+      "id": "evidence_inner_bolt",
+      "artifact": "metal",
+      "roomKinds": [
+        "boss"
+      ],
+      "requiresArchives": [
+        "evidence_apprentice_record",
+        "evidence_listening_death_register",
+        "evidence_listening_lamp"
+      ],
+      "x": -5,
+      "y": -5,
+      "requiresRoomClear": true,
+      "postVictoryOnly": true,
+      "closesListeningWindow": false,
+      "requiresPreparedInvestigation": true
+    },
+    {
+      "id": "evidence_listening_seal",
+      "artifact": "seal",
+      "roomKinds": [
+        "boss"
+      ],
+      "requiresArchives": [
+        "evidence_inner_bolt",
+        "evidence_bell_manifold",
+        "evidence_confiscated_blade"
+      ],
+      "x": 5,
+      "y": -5,
+      "requiresRoomClear": true,
+      "postVictoryOnly": true,
+      "closesListeningWindow": true,
+      "requiresPreparedInvestigation": true
+    },
+    {
+      "id": "home_clocktower_sketch",
+      "artifact": "paper",
+      "roomKinds": [
+        "boss"
+      ],
+      "requiresArchives": [],
+      "x": -9.0,
+      "y": 8,
+      "requiresRoomClear": true,
+      "postVictoryOnly": true,
+      "closesListeningWindow": false
+    },
+    {
+      "id": "evidence_catch_ledger",
+      "artifact": "paper",
+      "roomKinds": [
+        "boss"
+      ],
+      "requiresArchives": [],
+      "x": -4.5,
+      "y": 8,
+      "requiresRoomClear": true,
+      "postVictoryOnly": true,
+      "closesListeningWindow": false
+    },
+    {
+      "id": "evidence_missing_register",
+      "artifact": "paper",
+      "roomKinds": [
+        "boss"
+      ],
+      "requiresArchives": [],
+      "x": 0.0,
+      "y": 8,
+      "requiresRoomClear": true,
+      "postVictoryOnly": true,
+      "closesListeningWindow": false
+    },
+    {
+      "id": "evidence_medical_notes",
+      "artifact": "paper",
+      "roomKinds": [
+        "boss"
+      ],
+      "requiresArchives": [],
+      "x": 4.5,
+      "y": 8,
+      "requiresRoomClear": true,
+      "postVictoryOnly": true,
+      "closesListeningWindow": false
+    },
+    {
+      "id": "evidence_chapel_margin",
+      "artifact": "paper",
+      "roomKinds": [
+        "boss"
+      ],
+      "requiresArchives": [],
+      "x": 9.0,
+      "y": 8,
+      "requiresRoomClear": true,
+      "postVictoryOnly": true,
+      "closesListeningWindow": false
+    }
+  ]
+}

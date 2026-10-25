@@ -1,0 +1,59 @@
+{
+  "id": "nate_44b106b1d3e33218",
+  "speaker": "奈特·沃德",
+  "text": "声音是从管口传来的。我去那里查。",
+  "resource": "Audio/Dialogue/nate_44b106b1d3e33218",
+  "mode": "speech",
+  "locations": [
+    "lines/boss_defeated_04"
+  ],
+  "synthesis_text": "声音是从管口传来的。我去那里查。",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "reference_audio": "docs/evidence/current/protagonist-voice-trial-2026-10-24/qwen-v1/nate-a-raw.wav",
+  "reference_sha256": "87d6ad4026ffefbcb26ce8e40d487ee4ab1ef6e73722b0ed04eac9f13bf7eb94",
+  "seed": 53011684,
+  "attempt": 0,
+  "batch_ids": [
+    "nate_44b106b1d3e33218",
+    "nate_91963b79fb56baf4"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 258,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 3.04,
+  "raw_duration_seconds": 3.28,
+  "peak_dbfs": -4.067,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.98869,
+  "gain_db": -1.198,
+  "batch_generation_seconds": 12.484,
+  "peak_cuda_mib": 4684.7,
+  "output_sha256": "49d498ec1ca8066348006f96aa3e1fea2cb48d7f59a7e78a54d9a68e2282d557",
+  "raw_sha256": "db269f9ad69c84e41eb5ab6cc19806d7a23808d2824bc9756c128230dbf35dac",
+  "subjective_review": "Reference voice approved; individual line subjective review pending."
+}

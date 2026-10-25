@@ -1,0 +1,14 @@
+{
+  "id": "nate_0b532d3bc4b12d5a",
+  "expected": "账页里的刮痕，也在这里岔开。",
+  "recognized": "仗业里的刮痕也在这里插开。",
+  "character_error_rate": 0.25,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "ad67d18089681add5ea427b26f11422ca6bdfd7179358e4151a9cf5d8cd2bc79",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

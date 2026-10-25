@@ -1,0 +1,62 @@
+{
+  "id": "night_1ecb11fbe77958e9",
+  "speaker": "缄夜",
+  "text": "You've spent a long time reading that blurred line.",
+  "mode": "speech",
+  "resource": "Audio/Dialogue/en/night_1ecb11fbe77958e9",
+  "source_text": "洇开的那一行，你读了很久。",
+  "synthesis_text": "You've spent a long time reading that blurred line.",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "language": "English",
+  "reference_audio": "docs/evidence/current/deity-voice-integration-2026-10-21/sources/night-original-dry.wav",
+  "reference_sha256": "f2b37320adca4ef033d77f540d988de91e4974da24a3a6751c5aaa7c8d253a20",
+  "seed": 49019146,
+  "attempt": 0,
+  "batch_ids": [
+    "night_53e3a4c09f6a7431",
+    "night_1ecb11fbe77958e9"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 140,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0.12,
+    "rt60": 0.6,
+    "ir_seed": 4122400,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 3.94,
+  "raw_duration_seconds": 4.16,
+  "peak_dbfs": -11.344,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.9798,
+  "gain_db": -3.133,
+  "contrast_speaker": null,
+  "contrast_reference_cosine": null,
+  "batch_generation_seconds": 9.562,
+  "peak_cuda_mib": 4735.9,
+  "output_sha256": "2116d1ad6bde8bcf4b37eaba53c6fcf0c9515fd5be2efa986a2fb999bdedd806",
+  "raw_sha256": "6320e144bd277449ba63032db9e399a2175014a17274174cd1b6189126d4dd59",
+  "subjective_review": "Original voice approved; cross-language timbre and individual English performance require subjective review."
+}

@@ -1,0 +1,25 @@
+{
+  "id": "sun_ae82d1223de2ed44",
+  "expected": "那块名牌，还硌着你的手。",
+  "recognized": "那块名牌还硌着你的手",
+  "model": "sherpa-onnx-sensevoice-int8",
+  "source_sha256": "9d7269328a6503f89ab4bb326743c68c9f5082d7642b67112abeedb63af3ef62",
+  "text_prompt": null,
+  "pinyin_edit_distance": 0,
+  "best_catalog_matches": [
+    {
+      "distance": 0,
+      "id": "sun_ae82d1223de2ed44"
+    },
+    {
+      "distance": 8,
+      "id": "sun_f9e7ec109503181c"
+    },
+    {
+      "distance": 9,
+      "id": "sun_13ca69e26d6d3e89"
+    }
+  ],
+  "status": "screen_pass",
+  "listened": false
+}

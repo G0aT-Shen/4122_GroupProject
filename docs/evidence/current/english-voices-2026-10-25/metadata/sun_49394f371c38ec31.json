@@ -1,0 +1,60 @@
+{
+  "id": "sun_49394f371c38ec31",
+  "speaker": "燧日",
+  "text": "Which name do you want to hear from me?",
+  "resource": "Audio/Dialogue/en/sun_49394f371c38ec31",
+  "mode": "speech",
+  "source_text": "你想从我这里听见哪个名字？",
+  "synthesis_text": "Which name do you want to hear from me?",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "language": "English",
+  "reference_audio": "Assets/_Project/Resources/Audio/Harbor/whisper_sun.wav",
+  "reference_sha256": "f31285d06e9dc7ea2fae82e8f3e172583b3b02d6d5067ce9e5b2960dbc2f9f9a",
+  "seed": 57972361,
+  "attempt": 0,
+  "batch_ids": [
+    "sun_49394f371c38ec31",
+    "sun_ae82d1223de2ed44"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 140,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 2.2,
+  "raw_duration_seconds": 2.08,
+  "peak_dbfs": -9.529,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.95134,
+  "gain_db": -2.425,
+  "contrast_speaker": null,
+  "contrast_reference_cosine": null,
+  "batch_generation_seconds": 6.469,
+  "peak_cuda_mib": 4864.3,
+  "output_sha256": "76bccdcc1044c968885f07fd565008c763291a069da4897486d3a97b2977a339",
+  "raw_sha256": "667518a0113d07a3e53f00f5953042ae977fd3787959f7e1028f21ebfcdde59c",
+  "subjective_review": "Original voice approved; cross-language timbre and individual English performance require subjective review."
+}

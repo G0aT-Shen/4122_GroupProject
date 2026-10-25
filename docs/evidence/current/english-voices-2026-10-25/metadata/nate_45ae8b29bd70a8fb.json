@@ -1,0 +1,60 @@
+{
+  "id": "nate_45ae8b29bd70a8fb",
+  "speaker": "奈特·沃德",
+  "text": "I've checked both the name and the prosthesis damage. That death record really is Father's.",
+  "mode": "speech",
+  "resource": "Audio/Dialogue/en/nate_45ae8b29bd70a8fb",
+  "source_text": "名字和义肢伤痕都核对过了。那份死讯确实是父亲的。",
+  "synthesis_text": "I've checked both the name and the prosthesis damage. That death record really is Father's.",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "language": "English",
+  "reference_audio": "docs/evidence/current/protagonist-voice-trial-2026-10-24/qwen-v1/nate-a-raw.wav",
+  "reference_sha256": "87d6ad4026ffefbcb26ce8e40d487ee4ab1ef6e73722b0ed04eac9f13bf7eb94",
+  "seed": 56337650,
+  "attempt": 0,
+  "batch_ids": [
+    "nate_45ae8b29bd70a8fb",
+    "nate_d7872277050a1e70"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 184,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 5.14,
+  "raw_duration_seconds": 5.36,
+  "peak_dbfs": -4.322,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.97288,
+  "gain_db": -1.311,
+  "contrast_speaker": null,
+  "contrast_reference_cosine": null,
+  "batch_generation_seconds": 11.61,
+  "peak_cuda_mib": 4775.7,
+  "output_sha256": "c4bc651ff16f7b7fa4c610129a4e06707ac0b474832ebfba04c29c8263da7ded",
+  "raw_sha256": "231ec34e49c94671a8ad1672015dcfd6b58a3d4309521125d9fbdc475a86bd60",
+  "subjective_review": "Original voice approved; cross-language timbre and individual English performance require subjective review."
+}

@@ -1,0 +1,14 @@
+{
+  "id": "night_1f76b4d429475da9",
+  "expected": "还有一声，你没数进去。",
+  "recognized": "還有一生 你沒數進去",
+  "character_error_rate": 0.1111,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "cbdb4896aa38c8aace85522f780b613de376b1f8883663a7295e6094a74d5fd7",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

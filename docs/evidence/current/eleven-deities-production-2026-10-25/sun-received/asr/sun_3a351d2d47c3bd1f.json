@@ -1,0 +1,25 @@
+{
+  "id": "sun_3a351d2d47c3bd1f",
+  "expected": "你倒肯用祂的字。",
+  "recognized": "你倒肯用他的字",
+  "model": "sherpa-onnx-sensevoice-int8",
+  "source_sha256": "5330fc6f36a87ff9e3c31ff1a1657c8b03d94155337f52dd9524e0cc1aefd7b4",
+  "text_prompt": null,
+  "pinyin_edit_distance": 0,
+  "best_catalog_matches": [
+    {
+      "distance": 0,
+      "id": "sun_3a351d2d47c3bd1f"
+    },
+    {
+      "distance": 4,
+      "id": "sun_4f2076c3a473e5f0"
+    },
+    {
+      "distance": 6,
+      "id": "sun_668d0c74c6a6c684"
+    }
+  ],
+  "status": "screen_pass",
+  "listened": false
+}

@@ -1,0 +1,25 @@
+{
+  "id": "sun_d64269747291cc13",
+  "expected": "你在眯眼。",
+  "recognized": "你在眯眼",
+  "model": "sherpa-onnx-sensevoice-int8",
+  "source_sha256": "f67e1cbb1145935642a5bb35be0d6b4c397c5d45f17e0a2aec6e8c14d1e0bc2e",
+  "text_prompt": null,
+  "pinyin_edit_distance": 0,
+  "best_catalog_matches": [
+    {
+      "distance": 0,
+      "id": "sun_d64269747291cc13"
+    },
+    {
+      "distance": 4,
+      "id": "sun_668d0c74c6a6c684"
+    },
+    {
+      "distance": 4,
+      "id": "sun_fa0d84b2e74530dc"
+    }
+  ],
+  "status": "screen_pass",
+  "listened": false
+}

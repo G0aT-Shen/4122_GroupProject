@@ -1,0 +1,14 @@
+{
+  "id": "nate_0e1f5c93ee6c07c3",
+  "expected": "钟声响过的地方，笔尖穿透了纸。",
+  "recognized": "終生想過的地方比肩穿透了紙。",
+  "character_error_rate": 0.3846,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "025d521040e82a988cb69c4e2d993b8afba5db463791c694adb73cced03be9c5",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

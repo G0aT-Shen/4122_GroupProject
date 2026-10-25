@@ -7,7 +7,7 @@ namespace Whisper.Narrative
 {
     public sealed class NarrativeProgressStore : INarrativeProgressStore
     {
-        public const int CurrentSchemaVersion = 2;
+        public const int CurrentSchemaVersion = 4;
         public const string SaveFormat = "Whisper.NarrativeProgress";
         public string FilePath { get; }
         public bool WritesBlocked { get; private set; }
@@ -32,7 +32,7 @@ namespace Whisper.Narrative
 
         public NarrativeProgressStore(string filePath = null)
         {
-            FilePath = Path.GetFullPath(filePath ?? Path.Combine(Application.persistentDataPath, "home-progress.json"));
+            FilePath = Path.GetFullPath(filePath ?? new SaveSlotStore(SaveSlotStore.DefaultRoot).ActiveProgressPath);
         }
 
         public NarrativeProgress Load()
@@ -127,7 +127,8 @@ namespace Whisper.Narrative
                 if (header.schemaVersion > CurrentSchemaVersion)
                 { future = true; error = "永久档案版本较新。"; return false; }
                 var envelope = JsonUtility.FromJson<Envelope>(json);
-                // Version 1 predates facilities. Missing fields migrate to zero / empty, without gifts.
+                // Versions 1/2 predate facilities / conversation history. Additive fields default to empty;
+                // existing names and growth survive, while each god's new dialogue starts at its first encounter.
                 if (envelope.schemaVersion < 1 || envelope.schemaVersion > CurrentSchemaVersion || !Valid(envelope.data))
                 { error = "永久档案版本或进度无效。"; return false; }
                 progress = new NarrativeProgress(envelope.data);
@@ -166,6 +167,14 @@ namespace Whisper.Narrative
                     if (data.knownGodNames == null || !data.knownGodNames.Contains(god)) return false;
             if (!string.IsNullOrEmpty(data.selectedPrayer) &&
                 (data.unlockedPrayers == null || !data.unlockedPrayers.Contains(data.selectedPrayer))) return false;
+            if (data.lastGodConversations != null)
+            {
+                var gods = new System.Collections.Generic.HashSet<string>(StringComparer.Ordinal);
+                foreach (var receipt in data.lastGodConversations)
+                    if (receipt == null || string.IsNullOrWhiteSpace(receipt.god) || string.IsNullOrWhiteSpace(receipt.conversationId) ||
+                        receipt.sequence <= 0 || !gods.Add(receipt.god) || data.completedGodConversations == null ||
+                        !data.completedGodConversations.Contains(receipt.conversationId)) return false;
+            }
             // Unknown archive IDs and future god keys within this schema are intentionally round-tripped.
             return true;
         }

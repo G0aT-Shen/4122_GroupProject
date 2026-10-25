@@ -1,0 +1,60 @@
+{
+  "id": "nate_01f62e68fb6b110a",
+  "speaker": "奈特·沃德",
+  "text": "You recognize the marks of Muted Night and Devouring Maw. I haven't pledged myself to either of them.",
+  "mode": "speech",
+  "resource": "Audio/Dialogue/en/nate_01f62e68fb6b110a",
+  "source_text": "缄夜和噬渊的痕迹，你都认得。但我没把自己许给任何一位。",
+  "synthesis_text": "You recognize the marks of Muted Night and Devouring Maw. I haven't pledged myself to either of them.",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "language": "English",
+  "reference_audio": "docs/evidence/current/protagonist-voice-trial-2026-10-24/qwen-v1/nate-a-raw.wav",
+  "reference_sha256": "87d6ad4026ffefbcb26ce8e40d487ee4ab1ef6e73722b0ed04eac9f13bf7eb94",
+  "seed": 41623714,
+  "attempt": 0,
+  "batch_ids": [
+    "nate_0b87916ceb420ecb",
+    "nate_01f62e68fb6b110a"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 200,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 6.02,
+  "raw_duration_seconds": 6.32,
+  "peak_dbfs": -4.299,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.98376,
+  "gain_db": -1.525,
+  "contrast_speaker": null,
+  "contrast_reference_cosine": null,
+  "batch_generation_seconds": 12.64,
+  "peak_cuda_mib": 4734.0,
+  "output_sha256": "371bb7f4ca967c10922df514d3e7739ab596f23fb7082899ae2f7ccc1260a9e6",
+  "raw_sha256": "17bf34602ba4daa9a332aad5cae76317a867782faa72f2c4a8af8112d9c33a24",
+  "subjective_review": "Original voice approved; cross-language timbre and individual English performance require subjective review."
+}

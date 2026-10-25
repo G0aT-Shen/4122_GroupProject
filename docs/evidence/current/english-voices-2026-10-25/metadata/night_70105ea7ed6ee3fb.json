@@ -1,0 +1,62 @@
+{
+  "id": "night_70105ea7ed6ee3fb",
+  "speaker": "缄夜",
+  "text": "How long will you stand here?",
+  "mode": "speech",
+  "resource": "Audio/Dialogue/en/night_70105ea7ed6ee3fb",
+  "source_text": "你打算在这里站多久？",
+  "synthesis_text": "How long will you stand here?",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "language": "English",
+  "reference_audio": "docs/evidence/current/deity-voice-integration-2026-10-21/sources/night-original-dry.wav",
+  "reference_sha256": "f2b37320adca4ef033d77f540d988de91e4974da24a3a6751c5aaa7c8d253a20",
+  "seed": 49056000,
+  "attempt": 0,
+  "batch_ids": [
+    "night_70105ea7ed6ee3fb",
+    "night_f42f3cccb85fce55"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 140,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0.12,
+    "rt60": 0.6,
+    "ir_seed": 4122400,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 2.72,
+  "raw_duration_seconds": 2.72,
+  "peak_dbfs": -10.761,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.97903,
+  "gain_db": -3.715,
+  "contrast_speaker": null,
+  "contrast_reference_cosine": null,
+  "batch_generation_seconds": 7.391,
+  "peak_cuda_mib": 4735.9,
+  "output_sha256": "178b63b1b74c7efa7e6819a84fe966bda6d63e4662ec6ffba83e74efea632c0a",
+  "raw_sha256": "4c4eb22fcb4deae4bc5729235c0e691d442ed78663a91771cbb5ce0e2927009d",
+  "subjective_review": "Original voice approved; cross-language timbre and individual English performance require subjective review."
+}

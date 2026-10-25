@@ -1,0 +1,14 @@
+{
+  "id": "nate_afa974644c356455",
+  "expected": "缄夜。可我连你在哪里都看不见，该朝哪边跟你说话？",
+  "recognized": "尖、液,可我连你在哪里都看不见,该朝哪边跟你说话。",
+  "character_error_rate": 0.0952,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "5a5a6607f3a1a7bdf8f7a90d2be5ceafee503941da8a0f634fff5c38af5a1cae",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

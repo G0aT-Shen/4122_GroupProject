@@ -1,0 +1,14 @@
+{
+  "id": "night_f2ebd033252883e9",
+  "expected": "剩下那些字，你倒没念。",
+  "recognized": "剩下那些字你倒沒念",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "fabc75cf2c05054e5e4eeb850481636e92fd6c1d216cb337b9fb7c1cd57a76fc",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

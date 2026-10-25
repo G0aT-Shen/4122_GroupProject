@@ -1,0 +1,14 @@
+{
+  "id": "nate_84940142ed08ee90",
+  "expected": "写这些字的人。你听过他吗？",
+  "recognized": "寫這些字的人,你聽過他嗎?",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "8138797041252240b7bdc01ecadc45ee32ed783673138e54d719668a1a471717",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

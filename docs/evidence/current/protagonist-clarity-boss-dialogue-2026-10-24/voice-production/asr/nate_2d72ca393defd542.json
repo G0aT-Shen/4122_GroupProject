@@ -1,0 +1,14 @@
+{
+  "id": "nate_2d72ca393defd542",
+  "expected": "父亲死在听室。验视记录和留下的伤痕，已经能对上了。",
+  "recognized": "父親死在廳室,厭世紀錄和留下的傷痕已經能對上了。",
+  "character_error_rate": 0.1818,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "1c401baf2522e993ca2e17c8d0ce2361571dc23e4d5262dd8555578e9eee201c",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

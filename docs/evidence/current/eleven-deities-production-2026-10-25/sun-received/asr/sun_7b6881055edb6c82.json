@@ -1,0 +1,25 @@
+{
+  "id": "sun_7b6881055edb6c82",
+  "expected": "你念“我”的时候，声音变了。",
+  "recognized": "你念我的时候声音变了",
+  "model": "sherpa-onnx-sensevoice-int8",
+  "source_sha256": "efc9b62147875eeda26be43a93a851f753ab428be76e5b495f17ed64aa1dcaaa",
+  "text_prompt": null,
+  "pinyin_edit_distance": 0,
+  "best_catalog_matches": [
+    {
+      "distance": 0,
+      "id": "sun_7b6881055edb6c82"
+    },
+    {
+      "distance": 7,
+      "id": "sun_554cac5146d3c093"
+    },
+    {
+      "distance": 7,
+      "id": "sun_757e80b556d98aa1"
+    }
+  ],
+  "status": "screen_pass",
+  "listened": false
+}

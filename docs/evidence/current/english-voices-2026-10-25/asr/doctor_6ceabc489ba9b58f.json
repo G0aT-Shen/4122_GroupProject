@@ -1,0 +1,14 @@
+{
+  "id": "doctor_6ceabc489ba9b58f",
+  "expected": "Salt all over your cuffs. Your pulse is steady.",
+  "recognized": "Salt all over your cuffs. Your pulse is steady.",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "e1a9bdce55e178a3b4653771fa625609ac8395e1d1981294def215fb795565cd",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

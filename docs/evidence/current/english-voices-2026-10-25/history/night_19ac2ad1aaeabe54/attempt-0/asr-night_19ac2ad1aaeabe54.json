@@ -1,0 +1,30 @@
+{
+  "id": "night_19ac2ad1aaeabe54",
+  "expected": "Kindled Sun gave you a name.",
+  "recognized": "Kindle Sun gave you a name.",
+  "word_edit_distance": 1,
+  "word_error_rate": 0.1667,
+  "status": "review",
+  "sha256": "80ff379b5a3b2f990ebc31357a5a27bb5b51b7a47bada15fb8f6d4557282ea1a",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false,
+  "independent_recheck": {
+    "model": "Systran/faster-whisper-medium",
+    "recognized": "Kindle's son gave you a name.",
+    "word_edit_distance": 1,
+    "word_error_rate": 0.1667,
+    "text_prompt": null
+  },
+  "additional_rechecks": [
+    {
+      "model": "sherpa-onnx-sense-voice-int8",
+      "recognized": "kindleled son gave you a name",
+      "word_edit_distance": 1,
+      "word_error_rate": 0.1667,
+      "text_prompt": null
+    }
+  ]
+}

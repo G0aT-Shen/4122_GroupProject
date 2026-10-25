@@ -1,0 +1,14 @@
+{
+  "id": "nate_2d72b28de887f53b",
+  "expected": "燧日说祂会听见我叫祂。你也一直在听我说话吗？",
+  "recognized": "岁日说他会听见我叫他,你也一直在听我说话吗?",
+  "character_error_rate": 0.15,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "bb32b44aaa171e0798fe6008c04f6a21b96a4d18e3bff9231e27e981e179688d",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

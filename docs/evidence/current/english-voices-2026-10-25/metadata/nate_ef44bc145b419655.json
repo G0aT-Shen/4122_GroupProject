@@ -1,0 +1,58 @@
+{
+  "id": "nate_ef44bc145b419655",
+  "speaker": "奈特·沃德",
+  "text": "The listening window is sealed. That pipe can no longer carry voices from the chamber.",
+  "mode": "speech",
+  "resource": "Audio/Dialogue/en/nate_ef44bc145b419655",
+  "source_text": "听窗已经封住。那条管道现在传不出听室的声音了。",
+  "synthesis_text": "The listening window is sealed. That pipe can no longer carry voices from the chamber.",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "language": "English",
+  "reference_audio": "docs/evidence/current/protagonist-voice-trial-2026-10-24/qwen-v1/nate-a-raw.wav",
+  "reference_sha256": "87d6ad4026ffefbcb26ce8e40d487ee4ab1ef6e73722b0ed04eac9f13bf7eb94",
+  "seed": 42543177,
+  "attempt": 0,
+  "batch_ids": [
+    "nate_ef44bc145b419655",
+    "nate_e848272daa4478ab"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 177,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 4.94,
+  "raw_duration_seconds": 5.2,
+  "peak_dbfs": -5.709,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.97746,
+  "gain_db": -0.772,
+  "batch_generation_seconds": 10.938,
+  "peak_cuda_mib": 4715.6,
+  "output_sha256": "d2179c73509c7fd4fbb3a0b281f8fa8afe0bcb28f44a154ffbadf0847551b66e",
+  "raw_sha256": "bc05bc4606a02ec3332e2300a9e4101924173d96777d2927053eb15257e6cbca",
+  "subjective_review": "Original voice approved; cross-language timbre and individual English performance require subjective review."
+}

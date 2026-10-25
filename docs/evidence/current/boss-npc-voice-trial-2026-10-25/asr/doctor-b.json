@@ -1,0 +1,13 @@
+{
+  "id": "doctor-b",
+  "expected": "肉还是热的。铁已经凉了。眼底全是血丝。脉倒很稳。铜屑卡在指缝里。先把手摊开。",
+  "recognized": "肉还是热的铁已经凉了眼底全是血丝脉道很稳铜屑卡在指缝里先把手摊开",
+  "sha256": "68485e3f02d381c0dee877df95ddb8bfc441143657d71e8489c3da20b41f0e67",
+  "pinyin_edit_distance": 0,
+  "model": "sherpa-onnx-sense-voice-int8",
+  "device": "cpu",
+  "text_prompt": null,
+  "human_listening": false,
+  "pronunciation_policy": "Contextual 系 in 绳还系着 = ji4 (to tie). Toneless pinyin comparison is only a screening aid.",
+  "status": "screen_pass"
+}

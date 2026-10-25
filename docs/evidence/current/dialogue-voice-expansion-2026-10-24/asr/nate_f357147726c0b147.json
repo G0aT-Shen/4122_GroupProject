@@ -1,0 +1,14 @@
+{
+  "id": "nate_f357147726c0b147",
+  "expected": "那我就沿着它查。",
+  "recognized": "那我就沿着它查",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "6f279f658362ab6038b027c2919ad308700b53d7e6579c06840c2ceda8f7285e",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

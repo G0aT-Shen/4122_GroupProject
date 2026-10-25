@@ -1,0 +1,30 @@
+{
+  "id": "nate_fd8d1da6661eb4c0",
+  "expected": "Devouring Maw decided that debt alone. I never agreed. Will you count it the same way?",
+  "recognized": "Deviring Ma decided that dead alone. I never agreed. Will you count it the same way?",
+  "word_edit_distance": 3,
+  "word_error_rate": 0.1875,
+  "status": "review",
+  "sha256": "a7c58938faa195a44cd27bd78998dcd8f204fbed4aa905e4e7e81e223cc88aa8",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false,
+  "independent_recheck": {
+    "model": "Systran/faster-whisper-medium",
+    "recognized": "Deviring Ma decided that dead alone. I never agreed. Will you count it the same way?",
+    "word_edit_distance": 3,
+    "word_error_rate": 0.1875,
+    "text_prompt": null
+  },
+  "additional_rechecks": [
+    {
+      "model": "sherpa-onnx-sense-voice-int8",
+      "recognized": "deouring ma decided that debt alone i never agreed will you count it the same way",
+      "word_edit_distance": 2,
+      "word_error_rate": 0.125,
+      "text_prompt": null
+    }
+  ]
+}

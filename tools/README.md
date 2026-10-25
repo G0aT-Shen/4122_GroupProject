@@ -28,7 +28,7 @@ Unity实际依赖仍为 `Vendor/com.zh1zh1.csharpconsole/`，由 `Packages/manif
 
 `python tools/polish_courtyard_art.py`（依赖 Pillow）从保留的庭院原图生成锐化底图、前景遮挡切片、水波、灯焰、光池和交互标记。输出位于 `Assets/_Project/Resources/Courtyard/`；随后在 Unity 执行 `Whisper > Levels > Import Courtyard Polish`。战斗特效由当前像素工具生成；`gdd/design/art/tools/generate_combat_feedback.py` 只保留命中、挥击、冲刺及技能音效合成。脚本不下载字体；已随工程交付的 Noto Sans CJK SC 与 OFL 位于 `Resources/UI`。
 
-早期免费素材的[来源与许可](../Vendor/FreeVisuals/README.md)及[接入记录](../docs/development/免费角色与赐福特效.md)继续保存供追溯，旧运行图集和生成入口已停用。
+早期免费素材的[来源与许可](../Vendor/FreeVisuals/README.md)继续保存供追溯，旧运行图集和生成入口已停用；有效事件约定见[当前赐福战斗表现接口](../docs/development/赐福战斗表现接口.md)。
 
 `python tools/check_project_layout.py` 检查工作区；提交前暂存后用 `--tracked-only` 检查实际进入仓库的文件。检查包括材料目录、相对链接、Unity资产与meta配对、开发文档署名、现行规则入口，以及防止已清理废案被重新提交。GitHub的 `Project layout and document authority` 工作流在push和PR时运行同样检查。
 

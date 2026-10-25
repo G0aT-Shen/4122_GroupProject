@@ -1,0 +1,21 @@
+{
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+  "model_path": "E:/4122Game/tmp/qwen-voice-trial/models/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+  "seed": 41222512,
+  "text": "呃啊——呃啊啊——",
+  "language": "Chinese",
+  "instruction": "巨大的深渊怪物用两声缓慢、嘶哑、低沉的非语言吼声回应人类。第一声短而低，稍作停顿，第二声更长更沉。声音像干燥砂纸摩擦，重而空洞，有智慧、耐心和压迫感。开放喉腔，音高保持在低音区，不抬高尾音。只发无词的气息与元音，不说任何台词。不要猫叫，不要咕噜，不要细嗓，不要尖叫，不要水泡音，不要唱歌，不要混响、音乐或背景声。",
+  "max_new_tokens": 130,
+  "generation_seconds": 14.485000000000582,
+  "model_license": "Apache-2.0",
+  "sample_rate": 24000,
+  "channels": 1,
+  "duration_seconds": 8.0,
+  "gain_db": -4.248081458660567,
+  "raw_sha256": "9baa326e48908a3845288a4e3bdbd900dda961c35e65a9b2ff71b362e41eb8b9",
+  "output_sha256": "bcaa7748f16cd759d3a9c46766ddbd047d0f76bab86fa2f15819386837dab631",
+  "true_peak_dbfs_4x": -10.514633404959557,
+  "processing": "constant gain only; no trim, pitch, time stretch, layering or effects",
+  "listened": false,
+  "status": "audition_not_approved"
+}

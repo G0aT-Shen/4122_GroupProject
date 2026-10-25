@@ -1,0 +1,25 @@
+{
+  "id": "sun_e2ba051efd278fa5",
+  "expected": "那张验视纸，沾着你手上的腥气。",
+  "recognized": "那张验尸纸沾着你手上的腥器",
+  "model": "sherpa-onnx-sensevoice-int8",
+  "source_sha256": "55009d7690a3a0447bfd9e0dbe36de189c34ba4187722e0e13b0bf6082dbf43d",
+  "text_prompt": null,
+  "pinyin_edit_distance": 0,
+  "best_catalog_matches": [
+    {
+      "distance": 0,
+      "id": "sun_e2ba051efd278fa5"
+    },
+    {
+      "distance": 9,
+      "id": "sun_ae82d1223de2ed44"
+    },
+    {
+      "distance": 10,
+      "id": "sun_9bcc2bf90c99931e"
+    }
+  ],
+  "status": "screen_pass",
+  "listened": false
+}

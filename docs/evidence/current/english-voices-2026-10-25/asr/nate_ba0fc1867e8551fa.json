@@ -1,0 +1,14 @@
+{
+  "id": "nate_ba0fc1867e8551fa",
+  "expected": "I know this handwriting, but I can't tell who \"I\" and \"you\" refer to in the journal.",
+  "recognized": "I know this handwriting, but I can't tell who I and you refer to in the journal.",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "577b8d5fbd77e817afd40f1b7915c5f08460307c8e8374f3cf08fdbdbb24ed30",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

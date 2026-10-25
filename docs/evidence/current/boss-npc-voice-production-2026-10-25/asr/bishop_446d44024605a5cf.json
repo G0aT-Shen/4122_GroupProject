@@ -1,0 +1,14 @@
+{
+  "id": "bishop_446d44024605a5cf",
+  "expected": "你身上，还有能听的地方。",
+  "recognized": "你身上还有能听的地方",
+  "sha256": "8d4eb082562655f2291bb5c415ec520bd1a535b351362cac144a09a526611ceb",
+  "model": "sherpa-onnx-sense-voice-int8",
+  "device": "cpu",
+  "text_prompt": null,
+  "human_listening": false,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "policy": 1,
+  "pronunciation_policy": "Toneless pinyin screen; contextual 系 in 绳还系着 = ji4. ASR does not establish tone accuracy."
+}

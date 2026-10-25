@@ -1,0 +1,14 @@
+{
+  "id": "nate_8b1de345f22cecf3",
+  "expected": "封签写着父亲毁过名册。这截断刃也正好对得上纸上的刮痕。",
+  "recognized": "封遷寫著,父親悔過名冊。這階段任也正好對得上紙上的刮痕。",
+  "character_error_rate": 0.2,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "085ede27317671aaf1fe53d3e687965296d70f7a437183373d9b0987f11b6632",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

@@ -1,86 +1,102 @@
 using System;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
-using UnityEngine.UIElements;
 using Whisper.Levels;
 
 namespace Whisper.Presentation
 {
     public readonly struct NarrativeAction
     {
-        public readonly string Id;
-        public readonly string Label;
+        public readonly string Id, Label;
         public readonly bool Enabled;
-
         public NarrativeAction(string id, string label, bool enabled = true)
         { Id = id; Label = label; Enabled = enabled; }
     }
 
     public readonly struct NarrativeArchiveView
     {
-        public readonly string Id;
-        public readonly string Title;
-        public readonly string Summary;
-
-        public NarrativeArchiveView(string id, string title, string summary)
-        { Id = id; Title = title; Summary = summary; }
+        public readonly string Id, Title, Category, Text;
+        public readonly bool IsRead;
+        public readonly string Filter;
+        public readonly Sprite Icon;
+        public readonly bool IsUtility;
+        public NarrativeArchiveView(string id, string title, string category, string text, bool isRead,
+            string filter = null, Sprite icon = null, bool isUtility = false)
+        { Id = id; Title = title; Category = category; Text = text; IsRead = isRead;
+            Filter = filter; Icon = icon; IsUtility = isUtility; }
     }
 
     public readonly struct HomeStationLabel
     {
-        public readonly string Id;
-        public readonly string Name;
+        public readonly string Id, Name;
         public readonly Vector3 WorldPosition;
-
         public HomeStationLabel(string id, string name, Vector3 worldPosition)
         { Id = id; Name = name; WorldPosition = worldPosition; }
     }
 
-    /// <summary>Displays narrative data; the campaign owns interaction, pause, and progression.</summary>
-    public sealed class NarrativePresenter : MonoBehaviour
+    /// <summary>Canvas presentation of narrative data; the campaign owns pause and progression.</summary>
+    public sealed partial class NarrativePresenter : MonoBehaviour
     {
-        private const string ResourcePath = "UI/Narrative";
-        private static PanelSettings _sharedPanel;
-        private UIDocument _document;
         private DrownedPortCampaign _campaign;
         private CampaignHudController _campaignHud;
-        private bool _reservedSubtitleSpace;
-        private VisualElement _root, _safeArea, _home, _subtitle, _shade, _entries, _actions, _stationRoot;
-        private Label _homeSummary, _speaker, _subtitleText, _panelTitle, _panelText;
-        private Button _archive, _return, _close;
-        private ScrollView _body;
+        private HomeCanvasPanel _panel;
+        private ArchiveCanvasView _archives;
+        public ArchiveCanvasView Archives => _archives;
+        private Canvas _canvas;
+        private UnityEngine.UI.GraphicRaycaster _raycaster;
+        private RectTransform _root, _safeArea, _home, _subtitle, _stationRoot;
+        private TextMeshProUGUI _homeSummary, _speaker, _subtitleText;
+        private UnityEngine.UI.Button _archive, _return;
         private Camera _stationCamera;
         private readonly List<StationView> _stations = new();
-        private bool _homeVisible;
-        private bool _ready;
-        private bool _returnAvailable;
+        private readonly List<RectTransform> _reservedAreas = new();
+        private readonly List<RaycastResult> _pointerHits = new();
+        private PointerEventData _pointer;
+        private EventSystem _pointerSystem;
+        private bool _homeVisible, _ready, _returnAvailable, _reservedSubtitleSpace;
         private int _lastCommandFrame = -1;
-        private int _screenWidth = -1, _screenHeight = -1;
-        private Rect _safeRect;
-        private bool _layoutDirty = true;
+        private readonly Vector3[] _corners = new Vector3[4];
 
         private sealed class StationView
         {
             public HomeStationLabel Data;
-            public Label Label;
+            public RectTransform Root;
+            public TextMeshProUGUI Text;
+            public bool Nearby;
         }
 
         public event Action<string> ActionRequested;
         public bool MenuOpen { get; private set; }
         public bool SubtitleVisible { get; private set; }
+        public RectTransform Root => _root;
+        public IReadOnlyList<RectTransform> ReservedAreas => _reservedAreas;
+        public UnityEngine.UI.Button ArchiveButton => _archive;
+        public UnityEngine.UI.Button ReturnButton => _return;
+        public UnityEngine.UI.Button CloseButton => _archives?.IsOpen == true ? _archives.CloseButton : _panel?.CloseButton;
+        public UnityEngine.UI.RawImage BossPortraitPlaceholder { get; private set; }
+        public UnityEngine.UI.Button BossContinueButton { get; private set; }
+        public DivineBlessingCanvasView BossDialogueView { get; private set; }
+        public bool BossDialogueVisible => BossDialogueView != null && BossDialogueView.IsVisible;
+        private bool _bossDialogueActive, _bossDialogueLastLine;
+        private string _bossDialogueSpeaker, _bossDialogueText;
 
         public bool PointerOverUi
         {
             get
             {
-                if (!_ready || !isActiveAndEnabled) return false;
+                if (!_ready || !isActiveAndEnabled || !_canvas.enabled) return false;
                 if (MenuOpen) return true;
-                if (Mouse.current == null || _root.panel == null) return false;
-                var pointer = Mouse.current.position.ReadValue();
-                pointer.y = Screen.height - pointer.y;
-                var hit = _root.panel.Pick(RuntimePanelUtils.ScreenToPanel(_root.panel, pointer));
-                return hit != null && hit != _root && _root.Contains(hit);
+                if (Mouse.current == null || EventSystem.current == null) return false;
+                if (_pointerSystem != EventSystem.current)
+                { _pointerSystem = EventSystem.current; _pointer = new PointerEventData(_pointerSystem); }
+                _pointer.Reset();
+                _pointer.position = Mouse.current.position.ReadValue();
+                _pointerHits.Clear();
+                _raycaster.Raycast(_pointer, _pointerHits);
+                return _pointerHits.Count > 0;
             }
         }
 
@@ -89,240 +105,215 @@ namespace Whisper.Presentation
             if (owner == null) throw new ArgumentNullException(nameof(owner));
             var existing = owner.GetComponentInChildren<NarrativePresenter>(true);
             if (existing != null) return existing;
-            var tree = Resources.Load<VisualTreeAsset>(ResourcePath);
-            var theme = Resources.Load<ThemeStyleSheet>("UI/CampaignTheme");
-            if (tree == null || theme == null)
-            {
-                Debug.LogError("Narrative UI resources are unavailable.", owner);
-                return null;
-            }
-            if (_sharedPanel == null)
-            {
-                _sharedPanel = ScriptableObject.CreateInstance<PanelSettings>();
-                _sharedPanel.name = "Whisper narrative panel";
-                _sharedPanel.themeStyleSheet = theme;
-                _sharedPanel.sortingOrder = 150;
-                _sharedPanel.scaleMode = PanelScaleMode.ConstantPixelSize;
-                _sharedPanel.scale = Mathf.Clamp(Screen.height / 900f, .85f, 2f);
-            }
-            var view = new GameObject("Narrative UI Toolkit");
+            var view = new GameObject("Narrative Canvas", typeof(RectTransform));
             view.SetActive(false);
             view.transform.SetParent(owner.transform, false);
-            var document = view.AddComponent<UIDocument>();
-            document.panelSettings = _sharedPanel;
-            document.sortingOrder = 150;
-            document.visualTreeAsset = tree;
             var presenter = view.AddComponent<NarrativePresenter>();
-            presenter._document = document;
             presenter._campaign = owner.GetComponentInParent<DrownedPortCampaign>();
-            presenter._campaignHud = owner.GetComponentInChildren<CampaignHudController>(true);
-            if (presenter._campaignHud == null && owner.transform.parent != null)
-                presenter._campaignHud = owner.transform.parent.GetComponentInChildren<CampaignHudController>(true);
             view.SetActive(true);
             presenter.Initialize();
             return presenter;
         }
 
-        private void OnEnable()
-        {
-            if (_document != null) Initialize();
-        }
+        private void OnEnable() => Initialize();
 
         private void Initialize()
         {
-            if (_ready || _document == null) return;
-            var documentRoot = _document.rootVisualElement;
-            _root = documentRoot?.Q("narrativeRoot");
-            if (_root == null) return;
-            documentRoot.pickingMode = PickingMode.Ignore;
-            _root.style.display = DisplayStyle.Flex;
-            if (CrispHud.Font != null) _root.style.unityFont = CrispHud.Font;
-            _safeArea = _root.Q("narrativeSafeArea");
-            _home = _root.Q("narrativeHomeStatus");
-            _homeSummary = _root.Q<Label>("narrativeHomeSummary");
-            _subtitle = _root.Q("narrativeSubtitle");
-            _speaker = _root.Q<Label>("narrativeSpeaker");
-            _subtitleText = _root.Q<Label>("narrativeSubtitleText");
-            _shade = _root.Q("narrativeShade");
-            _panelTitle = _root.Q<Label>("narrativePanelTitle");
-            _panelText = _root.Q<Label>("narrativePanelText");
-            _entries = _root.Q("narrativePanelEntries");
-            _actions = _root.Q("narrativePanelActions");
-            _body = _root.Q<ScrollView>("narrativePanelBody");
-            _stationRoot = _root.Q("narrativeStationLabels");
-            _archive = _root.Q<Button>("narrativeArchive");
-            _return = _root.Q<Button>("narrativeReturn");
-            _close = _root.Q<Button>("narrativePanelClose");
-            _archive.clicked += ArchiveRequested;
-            _return.clicked += ReturnRequested;
-            _close.clicked += CloseRequested;
-            _shade.RegisterCallback<PointerDownEvent>(StopPointer);
-            _shade.RegisterCallback<PointerUpEvent>(StopPointer);
-            _shade.RegisterCallback<ClickEvent>(StopPointer);
-            _shade.RegisterCallback<WheelEvent>(StopPointer);
+            if (_ready) return;
+            if (_panel == null) BuildView();
+            _canvas.enabled = true;
             _ready = true;
-            _layoutDirty = true;
-            RefreshArchiveVisibility();
+            RefreshVisibility();
         }
 
-        private static void StopPointer<T>(T evt) where T : EventBase<T>, new() => evt.StopPropagation();
-        private void ArchiveRequested() => Request("archive");
-        private void ReturnRequested() => Request("return_home");
-        private void CloseRequested() => Request("close");
+        private void BuildView()
+        {
+            _root = (RectTransform)transform;
+            _panel = gameObject.AddComponent<HomeCanvasPanel>();
+            _panel.Initialize(() => Request("close"), 150);
+            _panel.ExternalNavigation = true;
+            _panel.SetCloseLabel("Esc  /  返回");
+            _canvas = GetComponent<Canvas>();
+            _raycaster = GetComponent<UnityEngine.UI.GraphicRaycaster>();
+            _safeArea = CanvasUi.Rect("NarrativeSafeArea", transform, Vector2.zero, Vector2.one,
+                new Vector2(24, 24), new Vector2(-24, -24));
+            var home = CanvasUi.Image("NarrativeHomeStatus", _safeArea, CanvasUi.Ink);
+            _home = home.rectTransform;
+            CanvasUi.Place(_home, new Vector2(0, 1), new Vector2(0, 1), new Vector2(0, -166), new Vector2(600, 0));
+            _homeSummary = CanvasUi.Text("HomeSummary", _home, "", 26, CanvasUi.Paper);
+            _homeSummary.alignment = TextAlignmentOptions.TopLeft;
+            CanvasUi.Place(_homeSummary.rectTransform, Vector2.zero, Vector2.one, new Vector2(22, 16), new Vector2(-22, -16));
+            var subtitle = CanvasUi.Image("NarrativeSubtitle", _safeArea, new Color32(8, 14, 23, 244));
+            _subtitle = subtitle.rectTransform;
+            CanvasUi.Place(_subtitle, new Vector2(.1f, 0), new Vector2(.9f, 0),
+                new Vector2(0, 220), new Vector2(0, 414));
+            _speaker = CanvasUi.Text("Speaker", _subtitle, "", 26, CanvasUi.Brass, true);
+            _speaker.alignment = TextAlignmentOptions.Top;
+            CanvasUi.Place(_speaker.rectTransform, new Vector2(0, 1), Vector2.one, new Vector2(22, -48), new Vector2(-22, -12));
+            _subtitleText = CanvasUi.Text("SubtitleText", _subtitle, "", 30, CanvasUi.Paper);
+            _subtitleText.alignment = TextAlignmentOptions.Center;
+            CanvasUi.Place(_subtitleText.rectTransform, Vector2.zero, Vector2.one, new Vector2(26, 18), new Vector2(-26, -56));
+            BossDialogueView = gameObject.AddComponent<DivineBlessingCanvasView>();
+            BossDialogueView.Init(_root, null, null, () => Request("settings"), () => Request("boss_next"));
+            BossDialogueView.Root.name = "BossDialogue";
+            BossPortraitPlaceholder = BossDialogueView.ConversationPortrait;
+            BossPortraitPlaceholder.enabled = false;
+            BossContinueButton = BossDialogueView.AdvanceButton;
+            _archive = CanvasUi.Button("NarrativeArchive", _safeArea, "Tab  /  档案", () => Request("archive"));
+            CanvasUi.Place((RectTransform)_archive.transform, new Vector2(1, 1), Vector2.one,
+                new Vector2(-212, -194), new Vector2(0, -132));
+            _return = CanvasUi.Button("NarrativeReturn", _safeArea, "返回“家”", () => Request("return_home"));
+            CanvasUi.Place((RectTransform)_return.transform, new Vector2(1, 0), new Vector2(1, 0),
+                new Vector2(-242, 220), new Vector2(0, 288));
+            _stationRoot = CanvasUi.Rect("NarrativeStationLabels", _safeArea, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
+            _reservedAreas.AddRange(new[] { _home, _subtitle, (RectTransform)_archive.transform, (RectTransform)_return.transform });
+            Show(_home, false); Show(_subtitle, false); Show(_return.transform, false);
+        }
 
         private void Request(string id)
         {
-            if (_lastCommandFrame == Time.frameCount || string.IsNullOrEmpty(id)) return;
+            if (!_ready || !isActiveAndEnabled || _lastCommandFrame == Time.frameCount || string.IsNullOrEmpty(id)) return;
             _lastCommandFrame = Time.frameCount;
+            _campaign?.ConsumePresentationInput();
             ActionRequested?.Invoke(id);
         }
 
         public void ShowHomeStatus(string summary, bool visible)
         {
             Initialize();
-            if (!_ready) return;
             _homeVisible = visible;
             _homeSummary.text = summary ?? "";
-            Show(_home, visible);
-            Show(_stationRoot, visible && !MenuOpen);
+            RefreshVisibility();
         }
 
         public void SetSubtitle(string speaker, string text, bool visible)
         {
             Initialize();
-            if (!_ready) return;
+            _bossDialogueActive = false;
+            BossDialogueView?.Hide();
             _speaker.text = speaker ?? "";
             _subtitleText.text = text ?? "";
-            Show(_speaker, !string.IsNullOrEmpty(speaker));
+            Show(_speaker.transform, !string.IsNullOrEmpty(speaker));
             SubtitleVisible = visible && !string.IsNullOrEmpty(text);
-            Show(_subtitle, SubtitleVisible && !MenuOpen);
+            RefreshVisibility();
             if (!SubtitleVisible) RestoreHudLayout();
+        }
+
+        public void ShowBossDialogue(string speaker, string text, bool lastLine)
+        {
+            Initialize();
+            _bossDialogueActive = true;
+            _bossDialogueSpeaker = speaker ?? "";
+            _bossDialogueText = text ?? "";
+            _bossDialogueLastLine = lastLine;
+            SubtitleVisible = !string.IsNullOrEmpty(text);
+            RestoreHudLayout();
+            RefreshVisibility();
         }
 
         public void OpenPanel(string title, string body, IReadOnlyList<NarrativeAction> actions)
         {
             Initialize();
-            if (!_ready) return;
-            _panelTitle.text = title ?? "";
-            _panelText.text = body ?? "";
-            Show(_panelText, !string.IsNullOrEmpty(body));
-            _entries.Clear();
-            _actions.Clear();
-            Button first = null;
+            _archives?.Close();
+            _panel.Begin(title ?? "", "", "", false);
+            if (!string.IsNullOrEmpty(body)) _panel.Section("", body);
+            _menuCommands.Clear();
             if (actions != null)
-                for (var i = 0; i < actions.Count; i++)
+                foreach (var action in actions)
                 {
-                    var action = actions[i];
-                    var button = MakeButton(action.Label, action.Id, action.Enabled);
-                    if (first == null && action.Enabled) first = button;
-                    _actions.Add(button);
+                    var captured = action;
+                    _panel.Section("", "", new HomeFacilityAction(action.Label,
+                        () => Request(captured.Id), action.Enabled));
+                    _menuCommands[_panel.Buttons[_panel.Buttons.Count - 1]] = action.Id;
                 }
-            Open(first);
+            MenuOpen = true;
+            RestoreHudLayout();
+            RefreshVisibility();
+            ArmMenuNavigation();
         }
 
         public void ClosePanel()
         {
             if (!_ready) return;
             MenuOpen = false;
-            Show(_shade, false);
-            Show(_stationRoot, _homeVisible);
-            Show(_subtitle, SubtitleVisible);
-            Show(_return, _returnAvailable);
-            _archive.SetEnabled(true);
-            if (RefreshArchiveVisibility()) _archive.Focus();
+            _archives?.Close();
+            _panel.Close();
+            ClearMenuNavigation();
+            RefreshVisibility();
         }
 
-        public void ShowArchives(IReadOnlyList<NarrativeArchiveView> entries)
+        public void ShowArchives(IReadOnlyList<NarrativeArchiveView> entries, string filter = null, string selectedId = null)
         {
-            OpenPanel("档案", entries == null || entries.Count == 0
-                ? "还没有带回证据。港口留下的残章与神名，会收在这里。"
-                : "已收录的见闻。即使错过了当时的低语，也可以在这里重读。", null);
-            if (!_ready || entries == null) return;
-            Button first = null;
-            for (var i = 0; i < entries.Count; i++)
+            Initialize();
+            _panel.Close();
+            if (_archives == null)
             {
-                var entry = entries[i];
-                var card = new VisualElement();
-                card.AddToClassList("narrative-archive-entry");
-                var title = new Label(entry.Title ?? "");
-                title.AddToClassList("narrative-title");
-                card.Add(title);
-                if (!string.IsNullOrEmpty(entry.Summary))
-                {
-                    var summary = new Label(entry.Summary);
-                    summary.AddToClassList("narrative-muted");
-                    card.Add(summary);
-                }
-                var button = MakeButton("阅读", "read:" + entry.Id, true);
-                if (first == null) first = button;
-                card.Add(button);
-                _entries.Add(card);
+                _archives = gameObject.AddComponent<ArchiveCanvasView>();
+                _archives.Initialize(Request);
             }
-            FocusSoon(first ?? _close);
-        }
-
-        private Button MakeButton(string label, string command, bool enabled)
-        {
-            var button = new Button(() => Request(command)) { text = label ?? "", focusable = true };
-            button.AddToClassList("narrative-button");
-            button.SetEnabled(enabled);
-            return button;
-        }
-
-        private void Open(Button first)
-        {
+            _archives.Show(entries, filter, selectedId);
             MenuOpen = true;
-            Show(_shade, true);
-            Show(_stationRoot, false);
-            Show(_subtitle, false);
-            Show(_return, false);
             RestoreHudLayout();
-            _archive.SetEnabled(false);
-            RefreshArchiveVisibility();
-            _body.scrollOffset = Vector2.zero;
-            FocusSoon(first ?? _close);
+            RefreshVisibility();
+            ArmArchiveNavigation();
         }
 
-        private void FocusSoon(Button button)
+        public void SelectArchive(string id, bool isRead) => _archives?.Select(id, isRead);
+
+        public void SetArchiveActions(params NarrativeAction[] actions)
         {
-            _root.schedule.Execute(() =>
-            {
-                if (MenuOpen && button.panel != null && button.enabledInHierarchy) button.Focus();
-            });
+            _archives.SetActions(actions);
+            ArmArchiveNavigation();
+        }
+
+        public void FilterArchives(string filter)
+        {
+            if (_archives?.IsOpen != true) return;
+            _archives.Filter(filter);
+            ArmArchiveNavigation();
         }
 
         public void SetReturnAvailable(bool available)
         {
             Initialize();
-            if (!_ready) return;
             _returnAvailable = available;
-            Show(_return, available && !MenuOpen);
-            _root.EnableInClassList("narrative-return-available", available);
+            CanvasUi.Place(_subtitle, new Vector2(.1f, 0), new Vector2(.9f, 0),
+                new Vector2(0, 220), new Vector2(available ? -264 : 0, 414));
+            RefreshVisibility();
         }
 
         public void SetStationLabels(IReadOnlyList<HomeStationLabel> labels, Camera camera)
         {
             Initialize();
-            if (!_ready) return;
             _stationCamera = camera;
             var count = labels?.Count ?? 0;
             while (_stations.Count > count)
             {
                 var last = _stations.Count - 1;
-                _stations[last].Label.RemoveFromHierarchy();
+                var station = _stations[last];
+                _reservedAreas.Remove(station.Root);
+                station.Root.gameObject.SetActive(false);
+                Destroy(station.Root.gameObject);
                 _stations.RemoveAt(last);
             }
             for (var i = 0; i < count; i++)
             {
-                if (i >= _stations.Count)
+                if (i == _stations.Count)
                 {
-                    var label = new Label { pickingMode = PickingMode.Ignore };
-                    label.AddToClassList("narrative-station-label");
-                    _stationRoot.Add(label);
-                    _stations.Add(new StationView { Label = label });
+                    var root = CanvasUi.Rect("StationLabel", _stationRoot, Vector2.zero, Vector2.one,
+                        Vector2.zero, Vector2.zero);
+                    root.anchorMin = root.anchorMax = root.pivot = Vector2.one * .5f;
+                    var text = CanvasUi.Text("Label", root, "", 21, CanvasUi.Paper);
+                    text.alignment = TextAlignmentOptions.Center;
+                    text.outlineColor = new Color32(8, 14, 23, 240);
+                    text.outlineWidth = .26f;
+                    CanvasUi.Place(text.rectTransform, Vector2.zero, Vector2.one, new Vector2(4, 2), new Vector2(-4, -2));
+                    _stations.Add(new StationView { Root = root, Text = text });
+                    _reservedAreas.Add(root);
                 }
                 _stations[i].Data = labels[i];
-                _stations[i].Label.text = labels[i].Name ?? "";
+                _stations[i].Nearby = false;
+                _stations[i].Text.text = labels[i].Name ?? "";
             }
             UpdateStationPositions();
         }
@@ -331,54 +322,54 @@ namespace Whisper.Presentation
         {
             if (!_ready) Initialize();
             if (!_ready) return;
-            if (_layoutDirty || Screen.width != _screenWidth || Screen.height != _screenHeight || Screen.safeArea != _safeRect)
-                RefreshLayout();
+            if (Screen.width > 0 && Screen.height > 0)
+            {
+                var safe = Screen.safeArea;
+                _safeArea.anchorMin = new Vector2(safe.xMin / Screen.width, safe.yMin / Screen.height);
+                _safeArea.anchorMax = new Vector2(safe.xMax / Screen.width, safe.yMax / Screen.height);
+            }
+            RefreshVisibility();
             if (_homeVisible && !MenuOpen) UpdateStationPositions();
-            RefreshArchiveVisibility();
             ReserveHudSubtitleSpace();
         }
 
-        private bool RefreshArchiveVisibility()
+        private void RefreshVisibility()
         {
-            var blocked = MenuOpen;
-            if (_campaign != null)
-                blocked |= (_campaign.Narrative?.MenuOpen ?? false) || (_campaign.Narrative?.Travelling ?? false) || _campaign.BlessingChoiceOpen || _campaign.RoomChoiceOpen || _campaign.PresentationMenuOpen ||
-                    _campaign.DebugPanelOpen || (!_campaign.InHome && (_campaign.PlayerHealth.IsDead || _campaign.Victory));
-            Show(_archive, !blocked);
-            return !blocked;
-        }
-
-        private void RefreshLayout()
-        {
-            if (_root.panel == null) return;
-            _sharedPanel.scale = Mathf.Clamp(Screen.height / 900f, .85f, 2f);
-            _screenWidth = Screen.width;
-            _screenHeight = Screen.height;
-            _safeRect = Screen.safeArea;
-            _root.EnableInClassList("narrative-compact", Screen.width < 1100);
-            var topLeft = RuntimePanelUtils.ScreenToPanel(_root.panel, new Vector2(_safeRect.xMin, Screen.height - _safeRect.yMax));
-            var bottomRight = RuntimePanelUtils.ScreenToPanel(_root.panel, new Vector2(_safeRect.xMax, Screen.height - _safeRect.yMin));
-            var screenBottomRight = RuntimePanelUtils.ScreenToPanel(_root.panel, new Vector2(Screen.width, Screen.height));
-            _safeArea.style.left = topLeft.x + 16;
-            _safeArea.style.top = topLeft.y + 16;
-            _safeArea.style.right = Mathf.Max(16, screenBottomRight.x - bottomRight.x + 16);
-            _safeArea.style.bottom = Mathf.Max(16, screenBottomRight.y - bottomRight.y + 16);
-            _shade.style.paddingLeft = topLeft.x + 16;
-            _shade.style.paddingTop = topLeft.y + 16;
-            _shade.style.paddingRight = Mathf.Max(16, screenBottomRight.x - bottomRight.x + 16);
-            _shade.style.paddingBottom = Mathf.Max(16, screenBottomRight.y - bottomRight.y + 16);
-            _layoutDirty = false;
+            if (_root == null) return;
+            var blocked = MenuOpen || (_campaign != null && ((_campaign.StartMenu?.IsOpen ?? false) ||
+                (_campaign.Narrative?.MenuOpen ?? false) || (_campaign.Narrative?.Travelling ?? false) ||
+                _campaign.BlessingChoiceOpen || _campaign.BlessingPresentationActive || _campaign.RoomChoiceOpen ||
+                _campaign.RoomSupplyOpen || _campaign.PresentationMenuOpen || _campaign.DebugPanelOpen));
+            Show(_home, _homeVisible && !blocked);
+            Show(_stationRoot, _homeVisible && !blocked);
+            var subtitleBlocked = MenuOpen || (_campaign != null && ((_campaign.StartMenu?.IsOpen ?? false) ||
+                (_campaign.Narrative?.Travelling ?? false) || _campaign.BlessingPresentationActive ||
+                (_bossDialogueActive && (_campaign.PresentationMenuOpen || _campaign.DebugPanelOpen))));
+            Show(_subtitle, SubtitleVisible && !_bossDialogueActive && !subtitleBlocked);
+            if (_bossDialogueActive && SubtitleVisible && !blocked && !subtitleBlocked)
+            {
+                BossDialogueView.ShowConversation(_bossDialogueSpeaker,
+                    _bossDialogueSpeaker == "潮蚀主教" ? "潮 蚀 主 教" : "传 奇 调 查 员",
+                    _bossDialogueText, _bossDialogueLastLine, _bossDialogueSpeaker != "潮蚀主教");
+                BossDialogueView.SetGamepadHints(Gamepad.current != null &&
+                    (Keyboard.current == null || Gamepad.current.lastUpdateTime > Keyboard.current.lastUpdateTime));
+            }
+            else BossDialogueView?.Hide();
+            Show(_return.transform, _returnAvailable && !blocked);
+            Show(_archive.transform, !blocked && !_bossDialogueActive && (_campaign == null || _campaign.InHome ||
+                (!_campaign.PlayerHealth.IsDead && !_campaign.Victory)));
         }
 
         private void ReserveHudSubtitleSpace()
         {
-            if (!SubtitleVisible || MenuOpen || _campaignHud == null || !_campaignHud.Ready)
-            { RestoreHudLayout(); return; }
-            if (_campaignHud.Root == null || _root.layout.height <= 0) return;
-            var top = _subtitle.worldBound.yMin;
-            if (float.IsNaN(top) || top <= 0) return;
-            var hudHeight = _campaignHud.Root.rect.height;
-            _campaignHud.SetModalBottomReserve(hudHeight * (1f - top / _root.layout.height) + 20);
+            if (!_subtitle.gameObject.activeInHierarchy || _campaignHud == null || !_campaignHud.Ready)
+            {
+                if (_campaignHud == null && _campaign != null) _campaignHud = _campaign.GetComponentInChildren<CampaignHudController>(true);
+                RestoreHudLayout(); return;
+            }
+            _subtitle.GetWorldCorners(_corners);
+            if (Screen.height <= 0 || _campaignHud.Root == null) return;
+            _campaignHud.SetModalBottomReserve(_campaignHud.Root.rect.height * (_corners[1].y / Screen.height) + 20);
             _reservedSubtitleSpace = true;
         }
 
@@ -391,54 +382,50 @@ namespace Whisper.Presentation
 
         private void UpdateStationPositions()
         {
-            if (_stationCamera == null || _stationRoot.panel == null) return;
-            for (var i = 0; i < _stations.Count; i++)
+            if (_stationCamera == null) return;
+            var player = _campaign != null ? _campaign.PlayerObject : null;
+            foreach (var station in _stations)
             {
-                var station = _stations[i];
-                var screen = _stationCamera.WorldToScreenPoint(station.Data.WorldPosition);
-                var visible = screen.z > 0 && screen.x >= 0 && screen.x <= Screen.width && screen.y >= 0 && screen.y <= Screen.height;
-                Show(station.Label, visible);
+                // A small leave margin prevents flickering when walking along the reveal boundary.
+                var radius = station.Nearby ? 3.8f : 3.5f;
+                station.Nearby = player != null && Vector2.Distance(player.transform.position, station.Data.WorldPosition) <= radius;
+                var screen = _stationCamera.WorldToScreenPoint(station.Data.WorldPosition + Vector3.up * 2.6f);
+                var visible = station.Nearby && screen.z > 0 && screen.x >= 0 && screen.x <= Screen.width && screen.y >= 0 && screen.y <= Screen.height;
+                Show(station.Root, visible);
                 if (!visible) continue;
-                var point = RuntimePanelUtils.ScreenToPanel(_stationRoot.panel, new Vector2(screen.x, Screen.height - screen.y));
-                var width = station.Label.layout.width;
-                var height = station.Label.layout.height;
-                if (float.IsNaN(width)) width = 0;
-                if (float.IsNaN(height)) height = 0;
-                var area = _safeArea.worldBound;
-                var bounds = new Rect(point.x - width * .5f, point.y - height - 8, width, height);
-                if (_homeVisible && bounds.Overlaps(_home.worldBound)) bounds.y = _home.worldBound.yMax + 8;
-                if (SubtitleVisible && !MenuOpen && bounds.Overlaps(_subtitle.worldBound))
-                    bounds.y = _subtitle.worldBound.yMin - height - 8;
+                RectTransformUtility.ScreenPointToLocalPointInRectangle(_safeArea, screen, null, out var point);
+                var translated = GameLocalization.Translate(station.Text.text);
+                var maxWidth = GameLocalization.IsEnglish ? Mathf.Min(460, _safeArea.rect.width * .45f) : 280;
+                var width = Mathf.Clamp(station.Text.GetPreferredValues(translated).x + 12, 120, maxWidth);
+                var height = Mathf.Max(36, station.Text.GetPreferredValues(translated, width - 12, 0).y + 8);
+                var bounds = new Rect(point.x - width * .5f, point.y + 8, width, height);
+                if (_home.gameObject.activeInHierarchy && bounds.Overlaps(LocalRect(_home))) bounds.y = LocalRect(_home).yMin - height - 10;
+                if (_subtitle.gameObject.activeInHierarchy && bounds.Overlaps(LocalRect(_subtitle))) bounds.y = LocalRect(_subtitle).yMax + 10;
+                var area = _safeArea.rect;
                 bounds.x = Mathf.Clamp(bounds.x, area.xMin, Mathf.Max(area.xMin, area.xMax - width));
                 bounds.y = Mathf.Clamp(bounds.y, area.yMin, Mathf.Max(area.yMin, area.yMax - height));
-                station.Label.style.left = bounds.x;
-                station.Label.style.top = bounds.y;
+                station.Root.sizeDelta = new Vector2(width, height);
+                station.Root.anchoredPosition = bounds.center;
             }
+        }
+
+        private Rect LocalRect(RectTransform rect)
+        {
+            var bounds = RectTransformUtility.CalculateRelativeRectTransformBounds(_safeArea, rect);
+            return new Rect(bounds.min, bounds.size);
         }
 
         private void OnDisable()
         {
-            if (!_ready) return;
             RestoreHudLayout();
-            _archive.clicked -= ArchiveRequested;
-            _return.clicked -= ReturnRequested;
-            _close.clicked -= CloseRequested;
-            _shade.UnregisterCallback<PointerDownEvent>(StopPointer);
-            _shade.UnregisterCallback<PointerUpEvent>(StopPointer);
-            _shade.UnregisterCallback<ClickEvent>(StopPointer);
-            _shade.UnregisterCallback<WheelEvent>(StopPointer);
-            _stationRoot.Clear();
-            _stations.Clear();
-            Show(_shade, false);
-            Show(_subtitle, false);
-            _archive.SetEnabled(true);
-            _root.style.display = DisplayStyle.None;
-            MenuOpen = false;
-            SubtitleVisible = false;
-            _ready = false;
+            ClearMenuNavigation();
+            _archives?.Close();
+            if (_panel != null) _panel.Close();
+            if (_canvas != null) _canvas.enabled = false;
+            MenuOpen = false; SubtitleVisible = false; _ready = false;
         }
 
-        private static void Show(VisualElement element, bool visible) =>
-            element.style.display = visible ? DisplayStyle.Flex : DisplayStyle.None;
+        private static void Show(Transform element, bool visible)
+        { if (element != null && element.gameObject.activeSelf != visible) element.gameObject.SetActive(visible); }
     }
 }

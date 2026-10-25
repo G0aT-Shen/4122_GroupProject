@@ -1,0 +1,14 @@
+{
+  "id": "nate_705af6b7a04d9eb2",
+  "expected": "我记得你上次想咬哪里。",
+  "recognized": "我記得你上次想咬哪裡",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "c7263a8b3a8549e383e758bf6fc421c5f3fedcf2dddff6a347a27a5808460fe8",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

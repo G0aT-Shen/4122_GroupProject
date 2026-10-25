@@ -1,0 +1,59 @@
+{
+  "id": "nate_f7f2bf62117793b4",
+  "speaker": "奈特·沃德",
+  "text": "我只听见远处关了门，没听见写手记的人回答。",
+  "resource": "Audio/Dialogue/nate_f7f2bf62117793b4",
+  "mode": "speech",
+  "locations": [
+    "godConversations/maw_15/lines/1"
+  ],
+  "synthesis_text": "我只听见远处关了门，没听见写手记的人回答。",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "reference_audio": "docs/evidence/current/protagonist-voice-trial-2026-10-24/qwen-v1/nate-a-raw.wav",
+  "reference_sha256": "87d6ad4026ffefbcb26ce8e40d487ee4ab1ef6e73722b0ed04eac9f13bf7eb94",
+  "seed": 47896497,
+  "attempt": 0,
+  "batch_ids": [
+    "nate_f7f2bf62117793b4",
+    "nate_06f559018c62b41a"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 211,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 3.84,
+  "raw_duration_seconds": 3.92,
+  "peak_dbfs": -5.575,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.9902,
+  "gain_db": -2.467,
+  "batch_generation_seconds": 10.219,
+  "peak_cuda_mib": 4704.0,
+  "output_sha256": "714e9b50e712b69421aba3eef5da2b3469d4c99a65719f1aed79cd5d25fd75f0",
+  "raw_sha256": "c654a141647bdfa9388c6f65680ce83fbb50300d1e53b5275a97e0b9aef7f70a",
+  "subjective_review": "Reference voice approved; individual line subjective review pending."
+}

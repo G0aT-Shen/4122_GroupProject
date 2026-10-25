@@ -1,0 +1,14 @@
+{
+  "id": "nate_272e4d03430deb36",
+  "expected": "我借的是缄夜的力量，没答应把自己交给祂。",
+  "recognized": "我借的是監業的力量,沒答應把自己交給他。",
+  "character_error_rate": 0.1667,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "25ba4e7a8911ea95c9911b124e93fa748596565ff8a93700f4551550d9a194c9",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

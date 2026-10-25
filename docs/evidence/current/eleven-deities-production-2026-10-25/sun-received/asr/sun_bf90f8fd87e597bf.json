@@ -1,0 +1,25 @@
+{
+  "id": "sun_bf90f8fd87e597bf",
+  "expected": "你一直护着手腕。",
+  "recognized": "你一直护着手腕",
+  "model": "sherpa-onnx-sensevoice-int8",
+  "source_sha256": "688a57c539adbaa9b8240d16f4f23de2b9921efc5aa358699ea8dfd1ab36aff9",
+  "text_prompt": null,
+  "pinyin_edit_distance": 0,
+  "best_catalog_matches": [
+    {
+      "distance": 0,
+      "id": "sun_bf90f8fd87e597bf"
+    },
+    {
+      "distance": 5,
+      "id": "sun_668d0c74c6a6c684"
+    },
+    {
+      "distance": 6,
+      "id": "sun_3a351d2d47c3bd1f"
+    }
+  ],
+  "status": "screen_pass",
+  "listened": false
+}

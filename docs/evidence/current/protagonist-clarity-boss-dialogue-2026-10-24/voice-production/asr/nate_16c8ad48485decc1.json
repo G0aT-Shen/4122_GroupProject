@@ -1,0 +1,19 @@
+{
+  "id": "nate_16c8ad48485decc1",
+  "expected": "渔获的记录还在，只有船员的姓名被刮掉了。有人想藏住这些人。",
+  "recognized": "漁獲的記錄還在,只有船員的姓名被刮掉了。有人想藏出這些人。",
+  "character_error_rate": 0.0385,
+  "pinyin_error_rate": 0.0385,
+  "pinyin_edit_distance": 1,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "8e4dac53f42b3076530f604c065a546f852b06efd13fcf3f8cc8d9e75a9183d5",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false,
+  "independent_recheck": {
+    "model": "Systran/faster-whisper-medium",
+    "recognized": "漁獲的記錄還在,只有船員的性命被刮掉了,有人想藏住這些人。",
+    "pinyin_edit_distance": 0
+  }
+}

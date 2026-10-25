@@ -1,0 +1,60 @@
+{
+  "id": "doctor_ffc7ecd83efe8600",
+  "speaker": "骸",
+  "text": "I remember the order of the dressings. I can't match it to how many times the bell rang.",
+  "mode": "speech",
+  "resource": "Audio/Dialogue/en/doctor_ffc7ecd83efe8600",
+  "source_text": "换药的先后还记得，钟响过几回，我对不上。",
+  "synthesis_text": "I remember the order of the dressings. I can't match it to how many times the bell rang.",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "language": "English",
+  "reference_audio": "docs/evidence/current/boss-npc-voice-trial-2026-10-25/qwen-v1/doctor-b-raw.wav",
+  "reference_sha256": "81d8eb76b76cace989adc342cd49d94a19635a99679fabe20338a57f6f905fe0",
+  "seed": 54901134,
+  "attempt": 0,
+  "batch_ids": [
+    "doctor_ffc7ecd83efe8600",
+    "doctor_ddfadf33d0b330a2"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 200,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 5.62,
+  "raw_duration_seconds": 5.36,
+  "peak_dbfs": -6.468,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.97795,
+  "gain_db": -0.515,
+  "contrast_speaker": null,
+  "contrast_reference_cosine": null,
+  "batch_generation_seconds": 11.406,
+  "peak_cuda_mib": 4818.5,
+  "output_sha256": "e100d1da0383827cb5d63837f63edb7943a835acfedbc1915cee00f88e0ab920",
+  "raw_sha256": "1b78576c42e504350ee31cbc6a0265d7ab11a19358aad3c89c0179029d4c36e6",
+  "subjective_review": "Original voice approved; cross-language timbre and individual English performance require subjective review."
+}

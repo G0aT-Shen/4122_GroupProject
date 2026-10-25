@@ -1,0 +1,30 @@
+{
+  "id": "nate_7530a29a5ed33fab",
+  "expected": "You know Devouring Maw. They keep coveting my body. Do you want to take it too?",
+  "recognized": "You know devouring more, they keep coveting my body, do you want to take it too?",
+  "word_edit_distance": 1,
+  "word_error_rate": 0.0625,
+  "status": "review",
+  "sha256": "4ef6f2889bd5b74c61dcf2a842e8f6f8a05248d2c2a0bce492ae2c5c99e134eb",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false,
+  "independent_recheck": {
+    "model": "Systran/faster-whisper-medium",
+    "recognized": "You know devouring more. They keep coveting my body. Do you want to take it too?",
+    "word_edit_distance": 1,
+    "word_error_rate": 0.0625,
+    "text_prompt": null
+  },
+  "additional_rechecks": [
+    {
+      "model": "sherpa-onnx-sense-voice-int8",
+      "recognized": "you know devouring more they keep coveting my body do you want to take it too",
+      "word_edit_distance": 1,
+      "word_error_rate": 0.0625,
+      "text_prompt": null
+    }
+  ]
+}

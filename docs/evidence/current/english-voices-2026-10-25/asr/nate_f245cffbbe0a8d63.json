@@ -1,0 +1,27 @@
+{
+  "id": "nate_f245cffbbe0a8d63",
+  "expected": "Devouring Maw's groan still lingers in my ears. I never agreed to speak for them.",
+  "recognized": "Devouring moss grown still lingers in my ears. I never agreed to speak for them.",
+  "word_edit_distance": 1,
+  "word_error_rate": 0.0667,
+  "status": "screen_pass",
+  "sha256": "6291321f909f7c20a578fa4b2b3d9d93c093f2b2c788505fe3766a20f8955e9f",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false,
+  "limited_lexicon_recheck": {
+    "model": "Systran/faster-whisper-medium",
+    "recognized": "Devouring Maw's groan still lingers in my ears, I never agreed to speak for them.",
+    "word_edit_distance": 0,
+    "text_prompt": "Game character names: Kindled Sun; Muted Night; Devouring Maw.",
+    "whole_target_sentence_supplied": false,
+    "eligibility": "At least one unprompted hypothesis matches every word outside the three deity names.",
+    "unprompted_name_only_hypothesis": {
+      "model": "Systran/faster-whisper-small",
+      "recognized": "Devouring moss grown still lingers in my ears. I never agreed to speak for them."
+    },
+    "human_listening": false
+  }
+}

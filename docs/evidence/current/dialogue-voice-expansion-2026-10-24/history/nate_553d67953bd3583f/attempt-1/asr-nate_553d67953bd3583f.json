@@ -1,0 +1,19 @@
+{
+  "id": "nate_553d67953bd3583f",
+  "expected": "纸背的压痕仍在。带回岸上，灯下看得清些。",
+  "recognized": "紙背的壓痕仍在 帶回暗上 登下看得清晰",
+  "character_error_rate": 0.1765,
+  "pinyin_error_rate": 0.0588,
+  "pinyin_edit_distance": 1,
+  "status": "review",
+  "quality_policy": 2,
+  "sha256": "4e0c5972339c987aff88d98284a9299cfa69159a320c481c8f57767b0143a50d",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false,
+  "independent_recheck": {
+    "model": "Systran/faster-whisper-medium",
+    "recognized": "紙杯的壓痕仍在,帶回暗上,燈下看得清晰。",
+    "pinyin_edit_distance": 1
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "nate_c2326d02e66e1ea2",
+  "expected": "他的名字，也在这里。",
+  "recognized": "他的名字也在这里",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "42b590b33fc05030b9236f5d2579cf5231bca5bd5992afbca644974023bfb6bc",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

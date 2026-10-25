@@ -1,0 +1,14 @@
+{
+  "id": "nate_592479a5cc21469e",
+  "expected": "那里也像有人。",
+  "recognized": "那裡也像有人",
+  "character_error_rate": 0.0,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "0b2da1c1d940e084a199bf368a32a7e71b0fc47a9d1e3181040917849bc04e80",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

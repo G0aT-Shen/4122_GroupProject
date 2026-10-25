@@ -1,0 +1,14 @@
+{
+  "id": "nate_fad5a548ec2d57d0",
+  "expected": "So these case notes can't tell us that they're dead.",
+  "recognized": "So these case notes cannot tell us that they are dead.",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "70a0b2cbc4c7e87655aa8034479b7f9fe7f2cee809f02157f6b8d829eb49dd90",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

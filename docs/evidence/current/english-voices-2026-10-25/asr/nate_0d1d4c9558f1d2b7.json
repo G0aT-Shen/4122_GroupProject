@@ -1,0 +1,14 @@
+{
+  "id": "nate_0d1d4c9558f1d2b7",
+  "expected": "Muted Night gave me a name. You keep staring at my hand. What do you want with it?",
+  "recognized": "Muted Knight gave me a name. You keep staring at my hand. What do you want with it?",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "e0ef1b86040dcccdc4d27a3c73e07e0dfc6625a71c83c0c5ccbe2573fd9a6de8",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

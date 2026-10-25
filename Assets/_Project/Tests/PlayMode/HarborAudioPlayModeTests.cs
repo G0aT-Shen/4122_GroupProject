@@ -125,9 +125,81 @@ namespace Whisper.Tests.PlayMode
         }
 
         [UnityTest]
+        public IEnumerator DivineDialoguePlaysBeforeTheChoiceAndAcceptanceDoesNotRestartItsVoice()
+        {
+            var offer = BlessingFlowTestSupport.OpenReward(_campaign);
+            yield return null;
+            yield return null;
+            Assert.That(_hud.BlessingDialogue, Is.True);
+            Assert.That(_soundscape.DivineEncounterSpeaking, Is.True);
+            Assert.That(_soundscape.Subtitle, Does.EndWith(_hud.CurrentGodDialogueLine.Text));
+            Assert.That(_soundscape.VoiceSource.clip, Is.SameAs(ExpectedDialogueClip(offer.God, _hud.CurrentGodDialogueLine)));
+            Assert.That(_campaign.Blessings.Owned, Is.Empty);
+            Assert.That(Time.timeScale, Is.Zero, "Dialogue voice progresses while gameplay is paused.");
+            yield return BlessingFlowTestSupport.ShowCandidates(_campaign);
+            Assert.That(_soundscape.DivineEncounterSpeaking, Is.False);
+            Assert.That(_soundscape.Subtitle, Is.Empty);
+            _hud.BlessingView.CardButtons[0].onClick.Invoke();
+            yield return null;
+            Assert.That(_campaign.Blessings.Owned.Single().Id, Is.EqualTo(offer.Candidates[0].Id));
+            Assert.That(_soundscape.DivineEncounterSpeaking, Is.False);
+            Assert.That(_soundscape.Subtitle, Is.Empty, "Claiming this gift must not play the already heard line again.");
+            yield return BlessingFlowTestSupport.FinishAcceptance(_campaign);
+            LogAssert.NoUnexpectedReceived();
+        }
+
+        [UnityTest]
+        public IEnumerator DialogueRecordingsFollowEachSpeakerAndCurrentTextAcrossMeetings()
+        {
+            foreach (BlessingGod god in Enum.GetValues(typeof(BlessingGod)))
+            {
+                _campaign.Blessings.CancelPending();
+                yield return null;
+                _campaign.Blessings.OpenOffer("voiced-first-meeting-" + god, 20261021, god);
+                yield return null;
+                yield return null;
+                var conversation = _hud.CurrentGodConversation;
+                var firstLine = _hud.CurrentGodDialogueLine;
+                Assert.That(firstLine.IsPlayer, Is.False);
+                Assert.That(firstLine.VoiceResource, Is.Not.Empty, "The approved opening recording must be explicitly matched.");
+                var openingClip = _soundscape.VoiceSource.clip;
+                Assert.That(openingClip, Is.SameAs(ExpectedDialogueClip(god, firstLine)));
+                Assert.That(_soundscape.Subtitle, Does.EndWith(firstLine.Text));
+                if (god == BlessingGod.MutedNight) Assert.That(firstLine.Text, Is.EqualTo("别出声，它在听"));
+                if (god == BlessingGod.DevouringMaw) Assert.That(firstLine.Text, Is.EqualTo("呃啊啊啊啊啊"));
+
+                Assert.That(conversation.Lines.Any(line => line.IsPlayer), Is.True);
+                while (!_hud.CurrentGodDialogueLine.IsPlayer)
+                    yield return BlessingFlowTestSupport.AdvanceDialogueLine(_hud);
+                Assert.That(_soundscape.VoiceSource.clip, Is.SameAs(ExpectedDialogueClip(god, _hud.CurrentGodDialogueLine)));
+                Assert.That(_soundscape.VoiceSource.clip, Is.Not.SameAs(openingClip),
+                    "A protagonist reply must replace the god's old line with its own recording.");
+                Assert.That(_hud.BlessingView.Root.Find("DivineIntroduction/Words/Introduction").GetComponent<TMP_Text>().text,
+                    Is.EqualTo(_hud.CurrentGodDialogueLine.Text));
+                yield return BlessingFlowTestSupport.ShowCandidates(_campaign);
+
+                _campaign.Blessings.CancelPending();
+                yield return null;
+                _campaign.Blessings.OpenOffer("unvoiced-second-meeting-" + god, 20261022, god);
+                yield return null;
+                yield return null;
+                Assert.That(_hud.CurrentGodConversation.Id, Is.Not.EqualTo(conversation.Id));
+                Assert.That(_hud.CurrentGodDialogueLine.VoiceResource, Is.Null.Or.Empty);
+                Assert.That(_soundscape.VoiceSource.clip, Is.SameAs(ExpectedDialogueClip(god, _hud.CurrentGodDialogueLine)),
+                    "Later meetings use their exact recording; unvoiced roles retain their explicit fallback.");
+                if (god != BlessingGod.DevouringMaw)
+                    Assert.That(_soundscape.VoiceSource.clip, Is.Not.SameAs(openingClip),
+                        "New spoken story text cannot borrow a recording of the opening line.");
+                yield return BlessingFlowTestSupport.ShowCandidates(_campaign);
+            }
+            LogAssert.NoUnexpectedReceived();
+        }
+
+        [UnityTest]
         public IEnumerator RestartUnsubscribesOldBlessingServiceAndBindsTheNewRun()
         {
             var oldService = _campaign.Blessings;
+            BlessingFlowTestSupport.OpenReward(_campaign);
             Assert.That(_campaign.TryChooseBlessing(0), Is.True);
             Assert.That(_soundscape.Subtitle, Is.Not.Empty);
             _campaign.StartSeededRun(943);
@@ -136,7 +208,7 @@ namespace Whisper.Tests.PlayMode
             Assert.That(oldService.TryConfirm(staleOffer.RewardId, staleOffer.Candidates[0].Id), Is.True);
             Assert.That(_soundscape.Subtitle, Is.Empty, "An obsolete run must not trigger a god's voice.");
 
-            var currentGod = _campaign.Blessings.PendingOffer.God;
+            var currentGod = BlessingFlowTestSupport.OpenReward(_campaign).God;
             Assert.That(_campaign.TryChooseBlessing(0), Is.True);
             Assert.That(_soundscape.Subtitle, Is.EqualTo(HarborSoundscape.WhisperText(currentGod)));
             yield return null;
@@ -146,6 +218,7 @@ namespace Whisper.Tests.PlayMode
         [UnityTest]
         public IEnumerator SettingsSlidersIndependentlyMuteCurrentAmbienceVoiceAndMechanicalEffects()
         {
+            BlessingFlowTestSupport.OpenReward(_campaign);
             Assert.That(_campaign.TryChooseBlessing(0), Is.True);
             _hook.PlayAttack(1, false, 0);
             var hookSource = HookSources().Single();
@@ -204,6 +277,7 @@ namespace Whisper.Tests.PlayMode
         [UnityTest]
         public IEnumerator MechanicalAttacksRouteToPullAndReleaseWithoutGrowingSourcesOrRepeatingVariants()
         {
+            BlessingFlowTestSupport.OpenReward(_campaign);
             Assert.That(_campaign.TryChooseBlessing(0), Is.True);
             var sourceCount = _hook.GetComponents<AudioSource>().Length;
             _hook.StopAll();
@@ -244,6 +318,7 @@ namespace Whisper.Tests.PlayMode
         [UnityTest]
         public IEnumerator SettingsPausePreservesWhisperSubtitleAndResumesItsAudioPosition()
         {
+            BlessingFlowTestSupport.OpenReward(_campaign);
             Assert.That(_campaign.TryChooseBlessing(0), Is.True);
             yield return null;
             var subtitle = _soundscape.Subtitle;
@@ -264,6 +339,13 @@ namespace Whisper.Tests.PlayMode
             if (hadAudioOutput && voice.isPlaying)
                 Assert.That(voice.timeSamples, Is.GreaterThanOrEqualTo(pausedSample));
             LogAssert.NoUnexpectedReceived();
+        }
+
+        private static AudioClip ExpectedDialogueClip(BlessingGod god, Whisper.Narrative.GodDialogueLine line)
+        {
+            var speaker = line.IsPlayer ? DialogueVoiceCatalog.PlayerSpeaker : Whisper.Narrative.NarrativeCatalog.GodName(god);
+            var clip = DialogueVoiceCatalog.LoadDefault().Resolve(speaker, line.Text);
+            return clip != null ? clip : string.IsNullOrEmpty(line.VoiceResource) ? null : Resources.Load<AudioClip>(line.VoiceResource);
         }
 
         private AudioSource[] HookSources() => _hook.GetComponents<AudioSource>()

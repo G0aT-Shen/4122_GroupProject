@@ -1,0 +1,14 @@
+{
+  "id": "nate_626a70844d295ce6",
+  "expected": "我记下他们。不是替你接诵。",
+  "recognized": "我記下他們,不是替你接送",
+  "character_error_rate": 0.0909,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "a11be9271dadf2d65ec968166be4ade1b35e3e77c8cb00f89f9f2a160e6e0231",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

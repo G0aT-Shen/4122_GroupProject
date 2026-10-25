@@ -9,7 +9,6 @@ using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.LowLevel;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
-using UnityEngine.UIElements;
 using Whisper.Blessings;
 using Whisper.Core;
 using Whisper.Levels;
@@ -27,6 +26,7 @@ namespace Whisper.Tests.PlayMode
         private CampaignNarrativeBridge _bridge;
         private Scene _scene;
         private Keyboard _keyboard;
+        private Gamepad _gamepad;
         private string _profileDirectory;
         private string _profilePath;
         private string _blockedProfileBackup;
@@ -41,7 +41,7 @@ namespace Whisper.Tests.PlayMode
         [Serializable] private sealed class Markers { public Marker reward, sanRestore, vendor, chest; }
         [Serializable] private sealed class Room { public int[] canvasPx; public float artScale; public Markers markers; }
 
-        private VisualElement Root => _bridge.Presenter.GetComponent<UIDocument>().rootVisualElement;
+        private RectTransform Root => _bridge.Presenter.Root;
 
         [UnitySetUp]
         public IEnumerator Setup()
@@ -77,6 +77,7 @@ namespace Whisper.Tests.PlayMode
             NarrativeRuntimeOptions.Enabled = _previousEnabled;
             NarrativeRuntimeOptions.ProfilePathOverride = _previousProfilePath;
             if (_keyboard != null) InputSystem.RemoveDevice(_keyboard);
+            if (_gamepad != null) InputSystem.RemoveDevice(_gamepad);
             InputSystem.settings.backgroundBehavior = _background;
 #if UNITY_EDITOR
             InputSystem.settings.editorInputBehaviorInPlayMode = _editorInput;
@@ -97,7 +98,9 @@ namespace Whisper.Tests.PlayMode
             _bridge = _campaign.Narrative;
             Assert.That(_bridge, Is.Not.Null, "This fixture must load the actual narrative-enabled campaign.");
             Assert.That(_bridge.Presenter, Is.Not.Null);
-            Assert.That(Root.Q("narrativeRoot"), Is.Not.Null);
+            Assert.That(Root, Is.Not.Null);
+            Assert.That(_bridge.Presenter.GetComponent<Canvas>().sortingOrder, Is.EqualTo(150));
+            Assert.That(_bridge.Presenter.GetComponent<UnityEngine.UI.GraphicRaycaster>(), Is.Not.Null);
         }
 
         private void BlockProfileWrites()
@@ -127,15 +130,57 @@ namespace Whisper.Tests.PlayMode
             yield return null;
         }
 
-        private static void Submit(Button button)
+        private IEnumerator PressPad(GamepadButton button)
         {
-            Assert.That(button, Is.Not.Null);
-            Assert.That(button.enabledInHierarchy, Is.True);
-            using (var evt = NavigationSubmitEvent.GetPooled())
-            {
-                evt.target = button;
-                button.SendEvent(evt);
-            }
+            InputSystem.QueueStateEvent(_gamepad, new GamepadState().WithButton(button));
+            yield return null; yield return null;
+            InputSystem.QueueStateEvent(_gamepad, new GamepadState());
+            yield return null; yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator GamepadHomeMenuSelectsSettingsAndReturnsWithoutKeyboard()
+        {
+            _gamepad = InputSystem.AddDevice<Gamepad>();
+            yield return PressPad(GamepadButton.Start);
+            Assert.That(_bridge.Presenter.MenuOpen, Is.True);
+            Assert.That(_bridge.Presenter.FocusedMenuCommand, Is.EqualTo("archive"));
+            yield return PressPad(GamepadButton.DpadDown);
+            Assert.That(_bridge.Presenter.FocusedMenuCommand, Is.EqualTo("settings"));
+            InputSystem.QueueStateEvent(_gamepad, new GamepadState().WithButton(GamepadButton.South));
+            yield return null; yield return null; yield return null;
+            Assert.That(_bridge.Presenter.MenuOpen, Is.False);
+            Assert.That(_campaign.PresentationMenuOpen, Is.True);
+            InputSystem.QueueStateEvent(_gamepad, new GamepadState());
+            yield return null;
+            yield return PressPad(GamepadButton.East);
+            Assert.That(_campaign.PresentationMenuOpen, Is.False);
+            Assert.That(_bridge.InHome, Is.True);
+            Assert.That(_campaign.PlayerObject.GetComponent<PlayerController>().ControlsEnabled, Is.True);
+            yield return PressPad(GamepadButton.South);
+            Assert.That(_bridge.Presenter.MenuOpen, Is.False, "A gameplay South press must not submit stale archive focus.");
+            LogAssert.NoUnexpectedReceived();
+        }
+
+        [UnityTest]
+        public IEnumerator GamepadArchiveReadNeedsReleaseBeforeReturningToTheList()
+        {
+            _gamepad = InputSystem.AddDevice<Gamepad>();
+            Assert.That(_bridge.Progress.CollectArchive(NarrativeCatalog.ClocktowerSketch), Is.True);
+            yield return PressPad(GamepadButton.Select);
+            Assert.That(_bridge.Presenter.MenuOpen, Is.True);
+            Assert.That(_bridge.Presenter.FocusedMenuCommand, Does.StartWith("read:"));
+            InputSystem.QueueStateEvent(_gamepad, new GamepadState().WithButton(GamepadButton.South));
+            yield return null; yield return null; yield return null; yield return null;
+            Assert.That(_bridge.Presenter.FocusedMenuCommand, Does.StartWith("read:"), "Reading stays in the same browser while confirm is held.");
+            Assert.That(_bridge.Progress.IsRead(NarrativeCatalog.ClocktowerSketch), Is.True);
+            InputSystem.QueueStateEvent(_gamepad, new GamepadState());
+            yield return null; yield return null;
+            yield return PressPad(GamepadButton.South);
+            Assert.That(_bridge.Presenter.FocusedMenuCommand, Does.StartWith("read:"));
+            yield return PressPad(GamepadButton.East);
+            Assert.That(_bridge.Presenter.MenuOpen, Is.False);
+            LogAssert.NoUnexpectedReceived();
         }
 
         private UnityEngine.UI.Button FacilityButton(string text) => _bridge.Facilities.View.Buttons
@@ -163,14 +208,24 @@ namespace Whisper.Tests.PlayMode
             yield return Press(Key.E);
             if (id == "pier")
                 yield return Until(() => _bridge.Departure.AwaitingDeparture && _bridge.Facilities.MenuOpen, 8, "Boarding before the departure conversation");
-            Assert.That(_bridge.Facilities.MenuOpen, Is.True, "The nearby home fixture should open its Canvas panel.");
+            if (id == "clinic" || id == "pier")
+            {
+                Assert.That(_bridge.Facilities.ConversationOpen, Is.True);
+                yield return null;
+                yield return new WaitForSecondsRealtime(.21f);
+                Submit(_bridge.Facilities.ConversationView.ContinueButton);
+                yield return Until(() => id == "clinic" ? _bridge.Facilities.ClinicView.IsOpen : _bridge.Facilities.View.IsOpen, 3, "NPC information after conversation");
+                yield return new WaitForSecondsRealtime(.21f);
+            }
+            Assert.That(_bridge.Facilities.MenuOpen || _bridge.Presenter.Archives?.IsOpen == true, Is.True, "The fixture opens its shared Canvas view.");
         }
 
         private IEnumerator CloseNarrativePanel()
         {
             if (_bridge.Facilities.MenuOpen) _bridge.Facilities.Close();
-            else Submit(Root.Q<Button>("narrativePanelClose"));
+            else Submit(_bridge.Presenter.CloseButton);
             yield return null;
+            if (_bridge.Facilities.MenuOpen) _bridge.Facilities.Close();
             yield return null;
             Assert.That(_bridge.Presenter.MenuOpen, Is.False);
             Assert.That(_bridge.Facilities.MenuOpen, Is.False);
@@ -189,7 +244,8 @@ namespace Whisper.Tests.PlayMode
             yield return new WaitForSecondsRealtime(.7f);
             Assert.That(_bridge.InHome, Is.False);
             Assert.That(_campaign.CurrentRoom, Is.EqualTo("entrance"));
-            Assert.That(_campaign.BlessingChoiceOpen, Is.True);
+            Assert.That(_campaign.BlessingRewardReady, Is.True);
+            Assert.That(_campaign.BlessingChoiceOpen, Is.False);
             Assert.That(_bridge.Progress.State.ActiveRunId, Is.Not.Empty);
         }
 
@@ -202,7 +258,8 @@ namespace Whisper.Tests.PlayMode
 
         private IEnumerator ClaimPendingReward()
         {
-            var offer = _campaign.Blessings.PendingOffer;
+            yield return BlessingFlowTestSupport.FinishBossDialogue(_campaign);
+            var offer = BlessingFlowTestSupport.OpenReward(_campaign);
             Assert.That(offer, Is.Not.Null);
             // Keep lethal-hit tests independent of the one-time death-prevention blessing.
             var index = Enumerable.Range(0, offer.Candidates.Count)
@@ -244,7 +301,7 @@ namespace Whisper.Tests.PlayMode
         private IEnumerator CompleteCurrentRoom()
         {
             if (_campaign.ActiveEnemyCount > 0) DefeatLiveEncounter();
-            if (_campaign.BlessingChoiceOpen)
+            if (_campaign.BlessingChoiceOpen || _campaign.BlessingRewardReady)
                 yield return ClaimPendingReward();
             else if (!_campaign.RoomCleared)
             {
@@ -266,19 +323,28 @@ namespace Whisper.Tests.PlayMode
                     yield return CloseNarrativePanel();
                     yield return Press(Key.E);
                 }
+                if (_campaign.CurrentRoom == "shop" || _campaign.CurrentRoom == "treasure")
+                {
+                    Assert.That(_campaign.RoomSupplyOpen, Is.True,
+                        "The world interaction must open the real supply choice before this persistence fixture can leave.");
+                    Assert.That(_campaign.TryChooseSupply("leave"), Is.True,
+                        "Continue through the production no-purchase option without changing this persistence test's San budget.");
+                    Assert.That(_campaign.RoomSupplyOpen, Is.False);
+                    yield return null;
+                }
                 if (_campaign.BlessingChoiceOpen) yield return ClaimPendingReward();
             }
-            Assert.That(_campaign.RoomCleared, Is.True);
+            Assert.That(_campaign.RoomCleared, Is.True, "Failed to finish " + _campaign.CurrentRoom + " at " + _campaign.CurrentNodeId);
         }
 
         [UnityTest]
         public IEnumerator NewProfileStartsInWalkableHomeAndRealPanelsDepartExactlyOnce()
         {
-            Assert.That(_campaign.RoomTitle, Is.EqualTo("家"));
+            Assert.That(_campaign.RoomTitle, Is.EqualTo("“家”"));
             Assert.That(_bridge.InHome, Is.True);
             Assert.That(_campaign.BlessingChoiceOpen, Is.False, "The starting offer belongs to the courtyard after departure.");
             Assert.That(_campaign.Graph, Is.Null);
-            Assert.That(_bridge.Home.Stations.Count, Is.EqualTo(10));
+            Assert.That(_bridge.Home.Stations.Count, Is.EqualTo(8));
             Assert.That(Vector2.Distance(_campaign.PlayerObject.transform.position, _bridge.Home.ArrivalPoint), Is.LessThan(.1f));
             Assert.That(_campaign.PlayerObject.GetComponent<PlayerController>().ControlsEnabled, Is.True);
             Assert.That(_campaign.PlayerInput.GameplayActive, Is.True);
@@ -291,12 +357,11 @@ namespace Whisper.Tests.PlayMode
             Assert.That(_bridge.Progress.HasArchive(NarrativeCatalog.ClocktowerSketch), Is.True);
             Assert.That(Time.timeScale, Is.Zero);
             Assert.That(_campaign.PlayerObject.GetComponent<PlayerController>().ControlsEnabled, Is.False);
-            Submit(FacilityButton("钟楼草图"));
+            Submit(_bridge.Presenter.Archives.RecordButton(NarrativeCatalog.ClocktowerSketch));
             yield return null;
             Assert.That(_bridge.Progress.IsRead(NarrativeCatalog.ClocktowerSketch), Is.True);
-            Assert.That(_bridge.Facilities.View.Root.GetComponentsInChildren<TextMeshProUGUI>()
-                    .Select(label => label.text),
-                Does.Contain(NarrativeCatalog.LoadDefault().GetArchive(NarrativeCatalog.ClocktowerSketch).Text));
+            Assert.That(_bridge.Presenter.Archives.ReadingBody.text,
+                Is.EqualTo(NarrativeCatalog.LoadDefault().GetArchive(NarrativeCatalog.ClocktowerSketch).Text));
             yield return CloseNarrativePanel();
             Assert.That(Time.timeScale, Is.EqualTo(1));
             Assert.That(_campaign.PlayerInput.GameplayActive, Is.True);
@@ -312,11 +377,11 @@ namespace Whisper.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator GodIntroductionRevealsNameWithoutChoosingOrChangingTheSeededReward()
+        public IEnumerator CompletedConversationsRevealNamesOnTheSecondMeetingWithoutChangingSeededRewards()
         {
             const int seed = 415;
             _campaign.StartSeededRun(seed);
-            var offer = _campaign.Blessings.PendingOffer;
+            var offer = BlessingFlowTestSupport.OpenReward(_campaign);
             Assert.That(offer, Is.Not.Null);
             Assert.That(_campaign.DisplayGodName(offer.God), Is.EqualTo("？？？"));
             var expectedGraph = RoomGraphGenerator.Generate(seed);
@@ -327,16 +392,25 @@ namespace Whisper.Tests.PlayMode
             yield return null;
             yield return null;
             var hud = _campaign.GetComponentInChildren<CampaignHudController>();
+            yield return new WaitForSecondsRealtime(DivineBlessingCanvasView.ChoiceTransitionDuration + .02f);
             Assert.That(hud.BlessingDialogue, Is.True);
-            Assert.That(_bridge.Progress.IsGodKnown(offer.God), Is.False, "Names are revealed after the introduction is advanced.");
-            hud.BlessingView.AdvanceButton.onClick.Invoke();
-            yield return null;
+            var firstConversation = hud.CurrentGodConversation;
+            Assert.That(firstConversation, Is.Not.Null);
+            Assert.That(firstConversation.Lines.Count, Is.GreaterThan(1), "A god and the protagonist exchange distinct lines.");
+            Assert.That(_bridge.Progress.IsGodKnown(offer.God), Is.False);
+            yield return BlessingFlowTestSupport.AdvanceDialogueLine(hud);
+            Assert.That(hud.BlessingDialogue, Is.True, "One confirmation cannot skip a whole conversation.");
+            Assert.That(_bridge.Progress.State.HasCompletedGodConversation(firstConversation.Id), Is.False,
+                "A partially heard exchange must not become a completed meeting.");
+            Assert.That(_bridge.Progress.IsGodKnown(offer.God), Is.False);
+            yield return BlessingFlowTestSupport.ShowCandidates(_campaign);
 
-            Assert.That(_bridge.Progress.IsGodKnown(offer.God), Is.True);
-            Assert.That(_campaign.DisplayGodName(offer.God), Is.EqualTo(NarrativeCatalog.GodName(offer.God)));
+            Assert.That(_bridge.Progress.State.HasCompletedGodConversation(firstConversation.Id), Is.True);
+            Assert.That(_bridge.Progress.IsGodKnown(offer.God), Is.False, "The first meeting preserves the god's anonymity.");
+            Assert.That(_campaign.DisplayGodName(offer.God), Is.EqualTo("？？？"));
             Assert.That(hud.BlessingDialogue, Is.False);
             Assert.That(_bridge.Presenter.SubtitleVisible, Is.False, "The Canvas owns the encounter subtitle.");
-            Assert.That(Root.Q<Button>("narrativeArchive").resolvedStyle.display, Is.EqualTo(DisplayStyle.None),
+            Assert.That(_bridge.Presenter.ArchiveButton.gameObject.activeInHierarchy, Is.False,
                 "The archive shortcut must leave the blessing candidates unobstructed while its modal is open.");
             Assert.That(_campaign.Blessings.Owned, Is.Empty, "Knowing a name is independent of selecting a card.");
             Assert.That(_campaign.PlayerSan.Current, Is.EqualTo(100));
@@ -347,8 +421,181 @@ namespace Whisper.Tests.PlayMode
             Assert.That(_campaign.OpenBlessingReward(), Is.True);
             yield return null;
             CollectionAssert.AreEqual(offer.Candidates.Select(card => card.Id), _campaign.Blessings.PendingOffer.Candidates.Select(card => card.Id));
-            Assert.That(_bridge.Progress.State.KnownGodNames.Count, Is.EqualTo(1));
+            Assert.That(hud.BlessingDialogue, Is.False, "Reopening the same fully heard gift must go to its candidates.");
+            Assert.That(_bridge.Progress.State.CompletedGodConversations.Count, Is.EqualTo(1));
             Assert.That(_campaign.Blessings.Owned, Is.Empty);
+
+            yield return OpenNextGodOffer(offer.God, "narrative-second-meeting");
+            var secondConversation = hud.CurrentGodConversation;
+            Assert.That(secondConversation.Id, Is.Not.EqualTo(firstConversation.Id));
+            Assert.That(_bridge.Progress.IsGodKnown(offer.God), Is.False);
+            while (hud.CurrentGodDialogueIndex < secondConversation.Lines.Count - 1)
+            {
+                yield return BlessingFlowTestSupport.AdvanceDialogueLine(hud);
+                Assert.That(_bridge.Progress.IsGodKnown(offer.God), Is.False,
+                    "The second encounter must finish before its naming is committed.");
+            }
+            yield return BlessingFlowTestSupport.ShowCandidates(_campaign);
+            Assert.That(_bridge.Progress.IsGodKnown(offer.God), Is.True);
+            Assert.That(_campaign.DisplayGodName(offer.God), Is.EqualTo(NarrativeCatalog.GodName(offer.God)));
+            Assert.That(_bridge.Progress.State.KnownGodNames.Count, Is.EqualTo(1));
+            Assert.That(_bridge.Progress.State.CompletedGodConversations.Count, Is.EqualTo(2));
+            Assert.That(_campaign.Blessings.Owned, Is.Empty);
+
+            yield return LoadPlayable();
+            Assert.That(_bridge.Progress.State.HasCompletedGodConversation(firstConversation.Id), Is.True);
+            Assert.That(_bridge.Progress.State.HasCompletedGodConversation(secondConversation.Id), Is.True);
+            Assert.That(_bridge.Progress.IsGodKnown(offer.God), Is.True);
+            _campaign.StartSeededRun(seed);
+            yield return OpenNextGodOffer(offer.God, "narrative-third-meeting-after-reload");
+            hud = _campaign.GetComponentInChildren<CampaignHudController>();
+            Assert.That(hud.CurrentGodConversation.Id, Is.Not.EqualTo(firstConversation.Id).And.Not.EqualTo(secondConversation.Id),
+                "Reloading must continue after the exchanges already completed on disk.");
+            LogAssert.NoUnexpectedReceived();
+        }
+
+        private IEnumerator OpenNextGodOffer(BlessingGod god, string rewardId)
+        {
+            _campaign.Blessings.CancelPending();
+            yield return null;
+            _campaign.Blessings.OpenOffer(rewardId, 20261021, god);
+            var hud = _campaign.GetComponentInChildren<CampaignHudController>();
+            yield return Until(() => hud.BlessingDialogue, 3, "Opening a new divine conversation");
+            yield return new WaitForSecondsRealtime(DivineBlessingCanvasView.ChoiceTransitionDuration + .02f);
+        }
+
+        [UnityTest]
+        public IEnumerator CancelledConversationResumesItsLineAndOtherGodsKeepTheirOwnFirstMeeting()
+        {
+            _campaign.StartSeededRun(415);
+            var offer = BlessingFlowTestSupport.OpenReward(_campaign);
+            yield return null;
+            yield return null;
+            var hud = _campaign.GetComponentInChildren<CampaignHudController>();
+            var firstConversation = hud.CurrentGodConversation;
+            yield return BlessingFlowTestSupport.AdvanceDialogueLine(hud);
+            var line = hud.CurrentGodDialogueLine;
+            var index = hud.CurrentGodDialogueIndex;
+            yield return new WaitForSecondsRealtime(DivineBlessingCanvasView.ChoiceTransitionDuration + .02f);
+            hud.BlessingView.DialogueCancelButton.onClick.Invoke();
+            yield return null;
+            Assert.That(_campaign.BlessingChoiceOpen, Is.False);
+            Assert.That(_bridge.Progress.State.CompletedGodConversations, Is.Empty);
+            Assert.That(_campaign.OpenBlessingReward(), Is.True);
+            yield return null;
+            yield return null;
+            Assert.That(hud.CurrentGodConversation.Id, Is.EqualTo(firstConversation.Id));
+            Assert.That(hud.CurrentGodDialogueIndex, Is.EqualTo(index));
+            Assert.That(hud.CurrentGodDialogueLine.Text, Is.EqualTo(line.Text));
+            yield return BlessingFlowTestSupport.ShowCandidates(_campaign);
+            Assert.That(_bridge.Progress.State.CompletedGodConversations.Count, Is.EqualTo(1));
+            var otherGod = Enum.GetValues(typeof(BlessingGod)).Cast<BlessingGod>().First(god => god != offer.God);
+            yield return OpenNextGodOffer(otherGod, "narrative-other-god-first-meeting");
+            Assert.That(hud.CurrentGodConversation.God, Is.EqualTo(otherGod));
+            Assert.That(hud.CurrentGodDialogueIndex, Is.Zero);
+            Assert.That(_bridge.Progress.IsGodKnown(otherGod), Is.False);
+            Assert.That(_bridge.Progress.State.HasCompletedGodConversation(hud.CurrentGodConversation.Id), Is.False,
+                "Completing one god's meeting must not advance another god's history.");
+            yield return LoadPlayable();
+            Assert.That(_bridge.Progress.State.CompletedGodConversations.Count, Is.EqualTo(1),
+                "Closing the scene during the other god's exchange must not commit a partial meeting.");
+            LogAssert.NoUnexpectedReceived();
+        }
+
+        [UnityTest]
+        public IEnumerator ReopeningAnOlderGiftRefreshesItsConversationAfterAnotherGiftCompletedThatMeeting()
+        {
+            _campaign.StartSeededRun(415);
+            var firstOffer = BlessingFlowTestSupport.OpenReward(_campaign);
+            yield return null;
+            yield return null;
+            var hud = _campaign.GetComponentInChildren<CampaignHudController>();
+            var firstConversation = hud.CurrentGodConversation;
+            while (hud.CurrentGodDialogueIndex < firstConversation.Lines.Count - 1)
+                yield return BlessingFlowTestSupport.AdvanceDialogueLine(hud);
+            yield return null;
+            hud.BlessingView.DialogueCancelButton.onClick.Invoke();
+            yield return null;
+            Assert.That(_campaign.BlessingChoiceOpen, Is.False);
+            Assert.That(_bridge.Progress.State.CompletedGodConversations, Is.Empty);
+
+            yield return OpenNextGodOffer(firstOffer.God, "same-god-newer-gift-before-cached-offer");
+            Assert.That(hud.CurrentGodConversation.Id, Is.EqualTo(firstConversation.Id),
+                "The newer gift still offers the meeting that was never completed on the older gift.");
+            yield return BlessingFlowTestSupport.ShowCandidates(_campaign);
+            Assert.That(_bridge.Progress.State.CompletedGodConversations.Count, Is.EqualTo(1));
+            Assert.That(_bridge.Progress.State.HasCompletedGodConversation(firstConversation.Id), Is.True);
+
+            _campaign.Blessings.CancelPending();
+            yield return null;
+            Assert.That(_campaign.OpenBlessingReward(), Is.True);
+            yield return null;
+            yield return null;
+            Assert.That(_campaign.Blessings.PendingOffer, Is.SameAs(firstOffer),
+                "The original world reward must keep its cached candidates while refreshing stale dialogue.");
+            Assert.That(hud.BlessingDialogue, Is.True);
+            Assert.That(hud.CurrentGodConversation.Id, Is.Not.EqualTo(firstConversation.Id));
+            Assert.That(hud.CurrentGodDialogueIndex, Is.Zero,
+                "An outdated final-line cursor must not trap a refreshed conversation at its old ending.");
+            var refreshedConversation = hud.CurrentGodConversation;
+            yield return BlessingFlowTestSupport.ShowCandidates(_campaign);
+            Assert.That(hud.BlessingPhase, Is.EqualTo(BlessingEncounterPhase.Choosing));
+            Assert.That(_bridge.Progress.State.CompletedGodConversations.Count, Is.EqualTo(2));
+            Assert.That(_bridge.Progress.State.CompletedGodConversations.Count(id => id == firstConversation.Id), Is.EqualTo(1));
+            Assert.That(_bridge.Progress.State.HasCompletedGodConversation(refreshedConversation.Id), Is.True);
+            Assert.That(_bridge.Progress.IsGodKnown(firstOffer.God), Is.True);
+            Assert.That(_campaign.Blessings.Owned, Is.Empty);
+            LogAssert.NoUnexpectedReceived();
+        }
+
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        [UnityTest]
+        public IEnumerator DebugDivineMeetingsAdvanceLocallyWithoutWritingPermanentProgress()
+        {
+            _campaign.StartSeededRun(415);
+            _bridge.SuppressDebugProgress();
+            var offer = BlessingFlowTestSupport.OpenReward(_campaign);
+            yield return null;
+            yield return null;
+            var hud = _campaign.GetComponentInChildren<CampaignHudController>();
+            var firstId = hud.CurrentGodConversation.Id;
+            yield return BlessingFlowTestSupport.ShowCandidates(_campaign);
+            Assert.That(_bridge.IsDebugRun, Is.True);
+            Assert.That(_bridge.Progress.State.CompletedGodConversations, Is.Empty);
+            Assert.That(_bridge.Progress.State.KnownGodNames, Is.Empty);
+            yield return OpenNextGodOffer(offer.God, "debug-second-divine-meeting");
+            Assert.That(hud.CurrentGodConversation.Id, Is.Not.EqualTo(firstId), "The local debug session can still preview later exchanges.");
+            yield return BlessingFlowTestSupport.ShowCandidates(_campaign);
+            var disk = new NarrativeProgressStore(_profilePath).Load();
+            Assert.That(disk.CompletedGodConversations, Is.Empty);
+            Assert.That(disk.KnownGodNames, Is.Empty);
+            yield return LoadPlayable();
+            Assert.That(_bridge.Progress.State.CompletedGodConversations, Is.Empty);
+            Assert.That(_bridge.Progress.State.KnownGodNames, Is.Empty);
+            LogAssert.NoUnexpectedReceived();
+        }
+#endif
+
+        [UnityTest]
+        public IEnumerator ReturningHomeDuringDivineDialogueClearsTheVoiceModalAndWorldLock()
+        {
+            _campaign.StartSeededRun(415);
+            BlessingFlowTestSupport.OpenReward(_campaign);
+            yield return null;
+            yield return null;
+            var hud = _campaign.GetComponentInChildren<CampaignHudController>();
+            Assert.That(hud.BlessingDialogue, Is.True);
+            Assert.That(_campaign.Soundscape.DivineEncounterSpeaking, Is.True);
+            _bridge.ReturnHome();
+            yield return null;
+            yield return null;
+            Assert.That(_bridge.InHome, Is.True);
+            Assert.That(hud.BlessingView.IsVisible, Is.False);
+            Assert.That(_campaign.Soundscape.DivineEncounterSpeaking, Is.False);
+            Assert.That(_campaign.Soundscape.VoiceSource.isPlaying, Is.False);
+            Assert.That(_campaign.BlessingPresentationActive, Is.False);
+            Assert.That(Time.timeScale, Is.EqualTo(1));
+            Assert.That(_campaign.PlayerInput.GameplayActive, Is.True);
             LogAssert.NoUnexpectedReceived();
         }
 
@@ -429,8 +676,9 @@ namespace Whisper.Tests.PlayMode
             DefeatLiveEncounter();
             Assert.That(_bridge.Progress.State.ActiveRunEarnedPages, Is.Zero);
             Assert.That(_bridge.Progress.LastError, Is.Not.Empty);
-            Assert.That(_campaign.BlessingChoiceOpen, Is.True,
-                "A failed income write must leave the production reward flow intact.");
+            Assert.That(_campaign.BlessingRewardReady, Is.True,
+                "A failed income write must leave the production world reward available.");
+            Assert.That(_campaign.BlessingChoiceOpen, Is.False);
 
             _campaign.PlayerHealth.Initialize(_campaign.PlayerHealth.Max);
             _campaign.PlayerHealth.ApplyDamage(int.MaxValue);
@@ -488,7 +736,8 @@ namespace Whisper.Tests.PlayMode
             Assert.That(_bridge.Progress.LastError, Is.Not.Empty);
             Assert.That(_bridge.Progress.State.BossDefeated, Is.False);
             Assert.That(_bridge.Progress.HasArchive(NarrativeCatalog.Fragment03), Is.False);
-            Assert.That(_campaign.BlessingChoiceOpen, Is.True);
+            Assert.That(_campaign.BlessingRewardReady, Is.True);
+            Assert.That(_campaign.BlessingChoiceOpen, Is.False);
             Assert.That(_campaign.Victory, Is.False);
 
             // Resolve the real reward while writes still fail, so the pending end reason must retain Victory.
@@ -550,11 +799,13 @@ namespace Whisper.Tests.PlayMode
             Assert.That(_bridge.Progress.HasArchive(NarrativeCatalog.Fragment03), Is.True);
             Assert.That(_bridge.Progress.State.ActiveRunId, Is.Not.Empty);
             Assert.That(_campaign.Victory, Is.False, "The existing reward flow remains available after the kill.");
-            Assert.That(_campaign.BlessingChoiceOpen, Is.True);
+            Assert.That(_campaign.BlessingRewardReady, Is.True);
+            Assert.That(_campaign.BlessingChoiceOpen, Is.False);
             var diskAfterKill = new NarrativeProgressStore(_profilePath).Load();
             Assert.That(diskAfterKill.BossDefeated, Is.True);
             Assert.That(diskAfterKill.Archives, Does.Contain(NarrativeCatalog.Fragment03));
 
+            yield return BlessingFlowTestSupport.FinishBossDialogue(_campaign);
             _campaign.Blessings.CancelPending();
             Assert.That(_campaign.Victory, Is.False);
             Assert.That(_campaign.OpenBlessingReward(), Is.True);
@@ -563,8 +814,8 @@ namespace Whisper.Tests.PlayMode
             Assert.That(_bridge.Progress.State.LastRunEndReason, Is.EqualTo(NarrativeRunEndReason.Victory.ToString()));
             Assert.That(_bridge.Progress.State.OraclePages, Is.EqualTo(1));
             yield return null;
-            var returnButton = Root.Q<Button>("narrativeReturn");
-            Assert.That(returnButton.resolvedStyle.display, Is.EqualTo(DisplayStyle.Flex));
+            var returnButton = _bridge.Presenter.ReturnButton;
+            Assert.That(returnButton.gameObject.activeInHierarchy, Is.True);
             Submit(returnButton);
             Submit(returnButton);
             yield return null;

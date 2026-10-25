@@ -1,0 +1,19 @@
+{
+  "id": "night_def85de30c60beb2",
+  "expected": "纸上有人名？",
+  "recognized": "只剩有人名",
+  "character_error_rate": 0.4,
+  "pinyin_error_rate": 0.2,
+  "pinyin_edit_distance": 1,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "e1c0044920eefd8bac1578f446f262f7f816f524b2e3bb91081145d9c3324c59",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false,
+  "independent_recheck": {
+    "model": "Systran/faster-whisper-medium",
+    "recognized": "纸上有人鸣",
+    "pinyin_edit_distance": 0
+  }
+}

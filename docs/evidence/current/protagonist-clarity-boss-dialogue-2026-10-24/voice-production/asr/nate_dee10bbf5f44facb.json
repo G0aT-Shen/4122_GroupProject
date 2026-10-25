@@ -1,0 +1,14 @@
+{
+  "id": "nate_dee10bbf5f44facb",
+  "expected": "医师反复圈出指间的皮肤变化，却把日期划掉了。",
+  "recognized": "醫師反覆圈出指尖的皮膚變化,卻把日期滑掉了。",
+  "character_error_rate": 0.1,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "34d282f2a50dcb13c3f427f328b5336cf3e3488a4d804189beaf09e35d7b5aa9",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

@@ -1,0 +1,60 @@
+{
+  "id": "sun_317bb2378b7888fb",
+  "speaker": "燧日",
+  "text": "Devouring Maw counts even hearing as a debt.",
+  "resource": "Audio/Dialogue/en/sun_317bb2378b7888fb",
+  "mode": "speech",
+  "source_text": "噬渊把听见，也算作欠账。",
+  "synthesis_text": "Devouring Maw counts even hearing as a debt.",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "language": "English",
+  "reference_audio": "Assets/_Project/Resources/Audio/Harbor/whisper_sun.wav",
+  "reference_sha256": "f31285d06e9dc7ea2fae82e8f3e172583b3b02d6d5067ce9e5b2960dbc2f9f9a",
+  "synthesis_override_reason": null,
+  "seed": 150422395,
+  "attempt": 1,
+  "batch_ids": [
+    "sun_317bb2378b7888fb"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 140,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 3.68,
+  "raw_duration_seconds": 3.36,
+  "peak_dbfs": -8.719,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.96693,
+  "gain_db": -0.598,
+  "contrast_speaker": null,
+  "contrast_reference_cosine": null,
+  "batch_generation_seconds": 6.86,
+  "peak_cuda_mib": 4379.7,
+  "output_sha256": "516f38a48388929e48b7a742eaa10363c240d9ba65cb5baae717c9d79a19a8f2",
+  "raw_sha256": "4af06c28aa657b6600729e58fd9391a766aae5457a8d5771ea5d390ded9dac0e",
+  "subjective_review": "Original voice approved; cross-language timbre and individual English performance require subjective review."
+}

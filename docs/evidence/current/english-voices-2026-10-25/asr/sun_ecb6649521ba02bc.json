@@ -1,0 +1,14 @@
+{
+  "id": "sun_ecb6649521ba02bc",
+  "expected": "The words haven't changed. You've read them again.",
+  "recognized": "The words haven't changed. You've read them again.",
+  "word_edit_distance": 0,
+  "word_error_rate": 0.0,
+  "status": "screen_pass",
+  "sha256": "4d79ad875a4a17c93fd1993c71ff673d55f331cf7869b25f2109f834d45e0dbf",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "language": "en",
+  "text_prompt": null,
+  "human_listening": false
+}

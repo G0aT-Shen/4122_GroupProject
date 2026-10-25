@@ -1,0 +1,58 @@
+{
+  "id": "nate_5a347ca691f40a0f",
+  "speaker": "奈特·沃德",
+  "text": "Defeating you didn't silence the pipes. There's still something beyond them to investigate.",
+  "mode": "speech",
+  "resource": "Audio/Dialogue/en/nate_5a347ca691f40a0f",
+  "source_text": "打倒你也没能让管道安静下来。后面还有东西得查。",
+  "synthesis_text": "Defeating you didn't silence the pipes. There's still something beyond them to investigate.",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "language": "English",
+  "reference_audio": "docs/evidence/current/protagonist-voice-trial-2026-10-24/qwen-v1/nate-a-raw.wav",
+  "reference_sha256": "87d6ad4026ffefbcb26ce8e40d487ee4ab1ef6e73722b0ed04eac9f13bf7eb94",
+  "seed": 47143704,
+  "attempt": 0,
+  "batch_ids": [
+    "nate_5a347ca691f40a0f",
+    "nate_c914c41581298c4f"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 184,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 5.42,
+  "raw_duration_seconds": 5.36,
+  "peak_dbfs": -5.042,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.98773,
+  "gain_db": -0.571,
+  "batch_generation_seconds": 11.64,
+  "peak_cuda_mib": 4699.2,
+  "output_sha256": "3405506a15dedef6962aaf45db784a8495c55ba0a935be5fc86308f463f333c1",
+  "raw_sha256": "d0ab85da5cd656967ff72e5404c07d0c0256344bed7ce2984fb3dca076b14c0b",
+  "subjective_review": "Original voice approved; cross-language timbre and individual English performance require subjective review."
+}

@@ -1,0 +1,14 @@
+{
+  "id": "nate_0d1d4c9558f1d2b7",
+  "expected": "缄夜给我的是名字。你却一直盯着我的手，想做什么？",
+  "recognized": "尖,葉給我的是名字,你卻一直盯著我的手,想做什麼?",
+  "character_error_rate": 0.0952,
+  "pinyin_error_rate": 0.0,
+  "pinyin_edit_distance": 0,
+  "status": "screen_pass",
+  "quality_policy": 2,
+  "sha256": "d5d42ad43d94a1fe34cb9d39023c53bcde9e69b451679b4f71ba1839e28d43c9",
+  "model": "Systran/faster-whisper-small",
+  "device": "cpu/int8",
+  "human_listening": false
+}

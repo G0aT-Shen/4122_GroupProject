@@ -1,0 +1,60 @@
+{
+  "id": "night_76fc54e79495dcaf",
+  "speaker": "缄夜",
+  "text": "祂留的痕迹，比你说话还响。",
+  "resource": "Audio/Dialogue/night_76fc54e79495dcaf",
+  "mode": "speech",
+  "locations": [
+    "blessingAcquisitionConversations/night_after_maw/lines/2"
+  ],
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "reference_audio": "docs/evidence/current/deity-voice-integration-2026-10-21/sources/night-original-dry.wav",
+  "reference_sha256": "f2b37320adca4ef033d77f540d988de91e4974da24a3a6751c5aaa7c8d253a20",
+  "seed": 47565378,
+  "attempt": 0,
+  "batch_ids": [
+    "night_8a238bfc7a9c80ba",
+    "night_76fc54e79495dcaf"
+  ],
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 165,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0.12,
+    "rt60": 0.6,
+    "ir_seed": 4122400,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 3.98,
+  "raw_duration_seconds": 3.52,
+  "peak_dbfs": -9.719,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.98641,
+  "gain_db": -1.224,
+  "batch_generation_seconds": 7.766,
+  "peak_cuda_mib": 4649.4,
+  "output_sha256": "d0a5505244bc6f51815f9ce1717fd2acc3e1897ddcef6c14c5f7720e3785dc6b",
+  "raw_sha256": "52937dc4387194e2622144277ad34be3f38678b7989250fdead5966668c33331",
+  "subjective_review": "Reference voice approved; individual line subjective review pending.",
+  "reused_from_previous_production": "docs\\evidence\\current\\dialogue-voice-expansion-2026-10-24"
+}

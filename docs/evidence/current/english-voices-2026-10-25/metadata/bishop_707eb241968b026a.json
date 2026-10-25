@@ -1,0 +1,60 @@
+{
+  "id": "bishop_707eb241968b026a",
+  "speaker": "潮蚀主教",
+  "text": "Aren't you listening too?",
+  "resource": "Audio/Dialogue/en/bishop_707eb241968b026a",
+  "mode": "speech",
+  "source_text": "你不是也在听。",
+  "synthesis_text": "Aren't you listening too?",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "language": "English",
+  "reference_audio": "docs/evidence/current/english-voices-2026-10-25/bishop-revision/bishop-b-english-hollow-preacher-raw.wav",
+  "reference_sha256": "cf754c08564ce8e25361101e0885f80bcfcf347a159c90f885d84542521b9d46",
+  "seed": 54901862,
+  "attempt": 0,
+  "batch_ids": [
+    "bishop_707eb241968b026a",
+    "bishop_4a5005979424f3cc"
+  ],
+  "serial_fallback": false,
+  "settings": {
+    "non_streaming_mode": true,
+    "max_new_tokens": 140,
+    "do_sample": true,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 0.8,
+    "repetition_penalty": 1.08,
+    "subtalker_dosample": true,
+    "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0,
+    "subtalker_temperature": 0.9
+  },
+  "effects": {
+    "room_wet_share": 0,
+    "pitch_shift": 0,
+    "speed_change": false
+  },
+  "versions": {
+    "qwen-tts": "0.1.1",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "sample_rate": 24000,
+  "duration_seconds": 2.06,
+  "raw_duration_seconds": 1.76,
+  "peak_dbfs": -9.348,
+  "active_rms_dbfs": -22.0,
+  "speaker_reference_cosine": 0.98281,
+  "gain_db": -4.289,
+  "contrast_speaker": "骸",
+  "contrast_reference_cosine": 0.95363,
+  "batch_generation_seconds": 4.25,
+  "peak_cuda_mib": 4735.9,
+  "output_sha256": "f00a298168c108c4ef251aefb503a4781ba52d1cffcc5321a606de6f629d4acb",
+  "raw_sha256": "bd7107c4f6f455b9d78d1e5a5877e4086c89b92754234490c8e93f48c1657e0d",
+  "subjective_review": "Original voice approved; cross-language timbre and individual English performance require subjective review."
+}
