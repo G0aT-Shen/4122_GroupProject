@@ -1,6 +1,6 @@
 # 赐福交锋、谜底和 Boss 对白 · 验证
 
-开发记录署名：Shen Hanyang。日期：2026-10-22。现行内容和触发标准见[制作记录](../../../development/blessing-mystery-boss-2026-10-22.md)。
+开发记录署名：Shen Hanyang。日期：2026-10-22。现行内容和触发标准见[制作记录](../../../development/story-walkthrough-multirun-2026-10-22.md)。
 
 ## 自动验证
 

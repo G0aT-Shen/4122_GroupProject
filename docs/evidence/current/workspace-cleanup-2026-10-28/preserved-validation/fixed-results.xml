@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="9" result="Passed" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-27 16:42:38Z" end-time="2026-10-27 16:42:39Z" duration="1.4252513">
+  <test-suite type="TestSuite" id="1000" name="room-import-validation-20261028" fullname="room-import-validation-20261028" runstate="Runnable" testcasecount="303" result="Passed" start-time="2026-10-27 16:42:38Z" end-time="2026-10-27 16:42:39Z" duration="1.425251" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1384" name="Whisper.EditModeTests.dll" fullname="E:/4122Game/room-import-validation-20261028/Library/ScriptAssemblies/Whisper.EditModeTests.dll" runstate="Runnable" testcasecount="303" result="Passed" start-time="2026-10-27 16:42:38Z" end-time="2026-10-27 16:42:39Z" duration="1.410436" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="47272" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1385" name="Whisper" fullname="Whisper" runstate="Runnable" testcasecount="303" result="Passed" start-time="2026-10-27 16:42:38Z" end-time="2026-10-27 16:42:39Z" duration="1.407166" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1386" name="Tests" fullname="Whisper.Tests" runstate="Runnable" testcasecount="303" result="Passed" start-time="2026-10-27 16:42:38Z" end-time="2026-10-27 16:42:39Z" duration="1.404427" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1387" name="EditMode" fullname="Whisper.Tests.EditMode" runstate="Runnable" testcasecount="271" result="Passed" start-time="2026-10-27 16:42:38Z" end-time="2026-10-27 16:42:39Z" duration="1.401532" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1247" name="RoomArtworkImportTests" fullname="Whisper.Tests.EditMode.RoomArtworkImportTests" classname="Whisper.Tests.EditMode.RoomArtworkImportTests" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-10-27 16:42:38Z" end-time="2026-10-27 16:42:39Z" duration="1.393914" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="ParameterizedMethod" id="1250" name="BothBuildersRepairEnabledPlatformOverrides" fullname="Whisper.Tests.EditMode.RoomArtworkImportTests.BothBuildersRepairEnabledPlatformOverrides" classname="Whisper.Tests.EditMode.RoomArtworkImportTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-10-27 16:42:38Z" end-time="2026-10-27 16:42:38Z" duration="0.449953" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1248" name="BothBuildersRepairEnabledPlatformOverrides(False)" fullname="Whisper.Tests.EditMode.RoomArtworkImportTests.BothBuildersRepairEnabledPlatformOverrides(False)" methodname="BothBuildersRepairEnabledPlatformOverrides" classname="Whisper.Tests.EditMode.RoomArtworkImportTests" runstate="Runnable" seed="834595136" result="Passed" start-time="2026-10-27 16:42:38Z" end-time="2026-10-27 16:42:38Z" duration="0.275305" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1249" name="BothBuildersRepairEnabledPlatformOverrides(True)" fullname="Whisper.Tests.EditMode.RoomArtworkImportTests.BothBuildersRepairEnabledPlatformOverrides(True)" methodname="BothBuildersRepairEnabledPlatformOverrides" classname="Whisper.Tests.EditMode.RoomArtworkImportTests" runstate="Runnable" seed="453540088" result="Passed" start-time="2026-10-27 16:42:38Z" end-time="2026-10-27 16:42:38Z" duration="0.168983" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1255" name="CroppedObjectsMustMatchTheirAuthoredRectangle" fullname="Whisper.Tests.EditMode.RoomArtworkImportTests.CroppedObjectsMustMatchTheirAuthoredRectangle" methodname="CroppedObjectsMustMatchTheirAuthoredRectangle" classname="Whisper.Tests.EditMode.RoomArtworkImportTests" runstate="Runnable" seed="1613469252" result="Passed" start-time="2026-10-27 16:42:38Z" end-time="2026-10-27 16:42:38Z" duration="0.080117" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1257" name="GameplayOcclusionLayerStaysReadable" fullname="Whisper.Tests.EditMode.RoomArtworkImportTests.GameplayOcclusionLayerStaysReadable" methodname="GameplayOcclusionLayerStaysReadable" classname="Whisper.Tests.EditMode.RoomArtworkImportTests" runstate="Runnable" seed="1339939765" result="Passed" start-time="2026-10-27 16:42:38Z" end-time="2026-10-27 16:42:39Z" duration="0.113058" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1258" name="ImportKeepsDisabledOverridesDisabledAndUsesPixelArtSettings" fullname="Whisper.Tests.EditMode.RoomArtworkImportTests.ImportKeepsDisabledOverridesDisabledAndUsesPixelArtSettings" methodname="ImportKeepsDisabledOverridesDisabledAndUsesPixelArtSettings" classname="Whisper.Tests.EditMode.RoomArtworkImportTests" runstate="Runnable" seed="1894410825" result="Passed" start-time="2026-10-27 16:42:39Z" end-time="2026-10-27 16:42:39Z" duration="0.106533" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1253" name="InvalidLayerSetsFailBeforeChangingAnyImporter" fullname="Whisper.Tests.EditMode.RoomArtworkImportTests.InvalidLayerSetsFailBeforeChangingAnyImporter" classname="Whisper.Tests.EditMode.RoomArtworkImportTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-10-27 16:42:39Z" end-time="2026-10-27 16:42:39Z" duration="0.434859" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1251" name="InvalidLayerSetsFailBeforeChangingAnyImporter(False)" fullname="Whisper.Tests.EditMode.RoomArtworkImportTests.InvalidLayerSetsFailBeforeChangingAnyImporter(False)" methodname="InvalidLayerSetsFailBeforeChangingAnyImporter" classname="Whisper.Tests.EditMode.RoomArtworkImportTests" runstate="Runnable" seed="1456291804" result="Passed" start-time="2026-10-27 16:42:39Z" end-time="2026-10-27 16:42:39Z" duration="0.232546" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1252" name="InvalidLayerSetsFailBeforeChangingAnyImporter(True)" fullname="Whisper.Tests.EditMode.RoomArtworkImportTests.InvalidLayerSetsFailBeforeChangingAnyImporter(True)" methodname="InvalidLayerSetsFailBeforeChangingAnyImporter" classname="Whisper.Tests.EditMode.RoomArtworkImportTests" runstate="Runnable" seed="1824036540" result="Passed" start-time="2026-10-27 16:42:39Z" end-time="2026-10-27 16:42:39Z" duration="0.201022" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1256" name="OversizedSourceFailsBeforeChangingItsImporter" fullname="Whisper.Tests.EditMode.RoomArtworkImportTests.OversizedSourceFailsBeforeChangingItsImporter" methodname="OversizedSourceFailsBeforeChangingItsImporter" classname="Whisper.Tests.EditMode.RoomArtworkImportTests" runstate="Runnable" seed="301509401" result="Passed" start-time="2026-10-27 16:42:39Z" end-time="2026-10-27 16:42:39Z" duration="0.080584" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1254" name="PreflightUsesSourceDimensionsEvenWhenImportedTextureIsSmaller" fullname="Whisper.Tests.EditMode.RoomArtworkImportTests.PreflightUsesSourceDimensionsEvenWhenImportedTextureIsSmaller" methodname="PreflightUsesSourceDimensionsEvenWhenImportedTextureIsSmaller" classname="Whisper.Tests.EditMode.RoomArtworkImportTests" runstate="Runnable" seed="1358609690" result="Passed" start-time="2026-10-27 16:42:39Z" end-time="2026-10-27 16:42:39Z" duration="0.117706" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[Saving results to: C:/Users/Lenovo/AppData/LocalLow/DefaultCompany/room-import-validation-20261028\TestResults.xml
+Saving results to: C:/Users/Lenovo/AppData/LocalLow/DefaultCompany/room-import-validation-20261028\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

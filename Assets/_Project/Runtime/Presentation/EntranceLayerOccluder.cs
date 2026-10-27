@@ -3,7 +3,7 @@ using UnityEngine.Rendering;
 
 namespace Whisper.Presentation
 {
-    /// <summary>Fade artwork covering the visible upper silhouette, using its effective scene sorting.</summary>
+    /// <summary>Detect opaque artwork covering the player, using its effective scene sorting.</summary>
     [DefaultExecutionOrder(300)]
     [RequireComponent(typeof(SpriteRenderer), typeof(ForegroundOccluder2D))]
     public sealed class EntranceLayerOccluder : MonoBehaviour
@@ -12,24 +12,23 @@ namespace Whisper.Presentation
         [SerializeField] private bool alwaysInFront;
         private Transform _player;
         private SpriteRenderer _renderer;
-        private ForegroundOccluder2D _fade;
+        private ForegroundOccluder2D _occlusion;
         private SpriteRenderer _playerRenderer;
         private SortingGroup _playerGroup;
-        public bool FadeEnabled { get; private set; } = true;
+        public bool FadeEnabled => false;
 
         public void SetFadeEnabled(bool value)
         {
-            FadeEnabled = value;
-            if (_fade == null) _fade = GetComponent<ForegroundOccluder2D>();
-            _fade.Configure(1, value ? .42f : 1f, 6);
-            if (!value) _fade.SetOccluded(false, true);
+            // Compatibility for older room binders: every map now keeps artwork opaque.
+            if (_occlusion == null) _occlusion = GetComponent<ForegroundOccluder2D>();
+            _occlusion.Configure(1, 1, 0);
         }
 
         private void Awake()
         {
             _renderer = GetComponent<SpriteRenderer>();
-            _fade = GetComponent<ForegroundOccluder2D>();
-            _fade.Configure(1, .42f, 6);
+            _occlusion = GetComponent<ForegroundOccluder2D>();
+            _occlusion.Configure(1, 1, 0);
         }
 
         public void Configure(float authoredFootY, bool fixedForeground)
@@ -52,10 +51,8 @@ namespace Whisper.Presentation
 
         private void LateUpdate()
         {
-            bool occluded = FadeEnabled && _player != null && IsInFrontOfPlayer() && CoversPlayer();
-            // A fast dash must not spend its first covered frame fully hidden.
-            // Uncovering still uses the normal smooth restoration in the fade component.
-            _fade.SetOccluded(occluded, occluded && !_fade.IsOccluded);
+            bool occluded = _player != null && IsInFrontOfPlayer() && CoversPlayer();
+            _occlusion.SetOccluded(occluded);
         }
 
         private bool IsInFrontOfPlayer()

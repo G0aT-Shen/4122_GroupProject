@@ -54,7 +54,7 @@ namespace Whisper.Editor
                 var r = layer.rectPx;
                 var pivot = new Vector2((layer.footPx.x - r[0]) / r[2],
                     (r[1] + r[3] - layer.footPx.y) / r[3]);
-                bool occludes = layer.sorting == "y" || (layer.sorting == "fixed" && layer.order > 0 &&
+                bool occludes = layer.sorting == "y" || layer.sorting == "wall" || (layer.sorting == "fixed" && layer.order > 0 &&
                     layer.resource != "Home/layers/boat_front");
                 Import(layer.resource, layout.pixelsPerUnit, pivot, r[2], r[3], readable: occludes);
                 imported.Add(layer.resource);

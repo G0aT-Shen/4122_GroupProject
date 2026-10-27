@@ -16,6 +16,12 @@ namespace Whisper.Presentation
 
         public float FootY => transform.position.y + footOffsetY;
 
+        public void SetFootOffsetY(float offset)
+        {
+            footOffsetY = offset;
+            RefreshSortingOrder();
+        }
+
         private void Awake()
         {
             _renderer = GetComponent<SpriteRenderer>();

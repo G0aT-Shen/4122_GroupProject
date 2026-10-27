@@ -1,6 +1,6 @@
 # 玩法、图形互动标识与 San 幻视修复证据
 
-核对日期：2026-10-21。开发记录署名：Shen Hanyang。Unity 6000.6.2f1，入口为 `Assets/_Project/Scenes/DrownedPortL01_25D/Playable.unity`。用户于 2026-10-20 要求暂停，2026-10-21 明确继续；本页在原证据目录更新，未另建交付副本。续接与清理状态见[开发检查点](../../../development/game-improvements-checkpoint-2026-10-20.md)。
+核对日期：2026-10-21。开发记录署名：Shen Hanyang。Unity 6000.6.2f1，入口为 `Assets/_Project/Scenes/DrownedPortL01_25D/Playable.unity`。用户于 2026-10-20 要求暂停，2026-10-21 明确继续；本页在原证据目录更新，未另建交付副本。续接与清理状态见[开发检查点](../../../development/gameplay-presentation-current-standards.md)。
 
 ## 当前实现
 

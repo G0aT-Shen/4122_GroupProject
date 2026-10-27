@@ -18,18 +18,18 @@ namespace Whisper.Tests.EditMode
         }
 
         [Test]
-        public void ImmediateOcclusionAppliesConfiguredAlpha()
+        public void LegacyFadeConfigurationCannotMakeCoveredArtworkTransparent()
         {
             var (renderer, occluder) = CreateOccluder();
 
-            occluder.SetOccluded(true, true);
+            occluder.SetOccluded(true);
 
             Assert.That(occluder.IsOccluded, Is.True);
-            Assert.That(renderer.color.a, Is.EqualTo(0.25f).Within(0.001f));
+            Assert.That(renderer.color.a, Is.EqualTo(1f));
         }
 
         [Test]
-        public void LeavingOcclusionRestoresConfiguredAlpha()
+        public void LeavingOcclusionKeepsArtworkOpaque()
         {
             var (renderer, occluder) = CreateOccluder();
             occluder.SetOccluded(true, true);
@@ -37,7 +37,18 @@ namespace Whisper.Tests.EditMode
             occluder.SetOccluded(false, true);
 
             Assert.That(occluder.IsOccluded, Is.False);
-            Assert.That(renderer.color.a, Is.EqualTo(0.90f).Within(0.001f));
+            Assert.That(renderer.color.a, Is.EqualTo(1f));
+        }
+
+        [Test]
+        public void ReconfiguringPreservesTintAndOpaqueAlpha()
+        {
+            var (renderer, occluder) = CreateOccluder();
+            renderer.color = new Color(.3f, .5f, .7f, .42f);
+            occluder.SetOccluded(true);
+            occluder.Configure(0, 0, 100);
+            Assert.That(occluder.IsOccluded, Is.True);
+            Assert.That(renderer.color, Is.EqualTo(new Color(.3f, .5f, .7f, 1)));
         }
 
         private (SpriteRenderer renderer, ForegroundOccluder2D occluder) CreateOccluder()

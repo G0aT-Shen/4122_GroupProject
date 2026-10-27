@@ -2,11 +2,19 @@
 
 > 开发记录署名：Shen Hanyang
 
+2026-10-28 渡口后续修正：用户截图指出角色在外侧栈桥仍被固定岸墙盖腿。六段岸墙按原PNG切86个运行时竖条，沿地面接触线分段排序，缆绳按脚点排序；补齐美术重导入时可读性。原图、物理／站位数据保留。Unity6000.6.2f1相关PlayMode16/16，6张墙不可读故障注入全部修复，重导入后2/2重叠复验；真实相机像素对照确认人物腿部正常显示。当前主运行进度保留，独立复核和实际边界见[本轮记录](../evidence/current/home-quay-depth-2026-10-28/README.md)。此条补足同日上轮仅验证不透明度、遗漏固定岸墙深度关系的问题。
+
+2026-10-28 前景标准更新：用户明确要求「不要做前景虚化，根据空间关系挡住角色」，并追加全部地图适用。统一取消前景淡出，保留角色实际脚底排序和原图空洞，旧房配置／房型例外不能恢复淡出。Unity6000.6.2f1隔离项目EditMode7/7、相关PlayMode14/14通过，涵盖家园、19模板、真实角色柱前后和货物遮挡、冲刺／翻转／空洞、商店／休整及幻视出生净空；独立只读复核通过。主编辑器当前Play进度保留，运行场景即时应用相同不透明规则，永久源代码在正常重载后接管。当前依据见[遮挡标准](../development/foreground-occlusion-current-standards.md)、[证据与边界](../evidence/current/opaque-spatial-occlusion-2026-10-28/README.md)。
+
 2026-10-25 中英文与英文配音增量：开始菜单和游戏设置加入持久语言选择，1,248个独立源文本提供英文；按实际文本重排姓名牌和赐福详情，保留字号并检查两比例菜单、HUD、改造、档案和存档。新增401条本地英文录音、复用79条噬渊无词表演，480映射完整覆盖；主教全部采用用户确认的修订英文B。EditMode294/294；全量PlayMode首轮229/230，既存地点名断言同步后单项通过，230个不同测试最终通过；完整配音发布后4/4追加资源及最终音频输出复验通过，不累计成新总数。原中文录音与存档身份保留，未逐句人工试听、人工整局或新打包。接手时以[本轮交付](../evidence/current/localization-2026-10-25/README.md)、[配音证据](../evidence/current/english-voices-2026-10-25/README.md)和[当前标准](../development/localization-current-standards.md)为准。
 
-更新：2026-10-25（Asia/Shanghai）。详细重建的早期历史覆盖 **2026-09-13 至 2026-10-20**；其后按日期追加 10 月 21、22、24、25 日的实现、反馈、验证和限制。此前52个正式提交的作者与来源仍以 `95d60de` 为历史基准。本文供课程进度报告、技术报告、答辩和接手使用。
+更新：2026-10-28（Asia/Shanghai）。详细重建的早期历史覆盖 **2026-09-13 至 2026-10-20**；其后记录10月21、22、24、25及28日的实现、反馈、验证和限制。此前52个正式提交的作者与来源仍以 `95d60de` 为历史基准。本文供课程进度报告、技术报告、答辩和接手使用。
 
-本文先说明最新开发状态，再按时间记录开发、反馈、返工和验证，末尾保留历史交接快照。[提交与历史证据索引](development-history-index.md)列出截至旧制作基准的正式提交、原始作者、标题和早期已删除文档的固定版本链接；[当前基线](../current-baseline.md)说明现行实现，企划中的目标不等于完成成果。
+本文按时间记录开发、反馈、返工和验证，并保留必要的历史技术快照；过期排期和重复交付摘要已并入对应日期，不再作为现行任务入口。[提交与历史证据索引](development-history-index.md)列出截至旧制作基准的正式提交、原始作者、标题和早期已删除文档的固定版本链接；[当前基线](../current-baseline.md)说明现行实现，企划中的目标不等于完成成果。
+
+## 2026-10-28 文档清理与GitHub同步准备
+
+删除过期周计划、重复方案及被覆盖ADR，有效要求收敛到现行标准；主基线与核心流程按Schema4、确认Boss才回稳、San崩溃避难及当前Canvas／音乐规则更新。清理三份临时工程和旧日志后工作区约9.8GiB，原始测试材料小量保存。推送核对时旧导出目录也已删除，历史交付改由固定Git提交追溯，当前入口断链同步修正。详见[清理清单与验证](../evidence/current/workspace-cleanup-2026-10-28/README.md)。本次同步复用当天遮挡／渡口的原始Unity证据，不声称重新执行全量测试或人工整局。
 
 ## 记录依据与使用方式
 
@@ -45,7 +53,7 @@
 
 ### 声音与入口样片整合
 
-三神语音已按 2026-10-21 最终决定更新：噬渊采用 ElevenLabs #1 怪物低吟配中文字幕，燧日采用 ElevenLabs #1 声线，夜幕／缄夜保留本地 A「月下低语」。原音和参数集中保存、旧试音归档；音频 EditMode 1/1、PlayMode 7/7 通过，未主观试听游戏混音。见[当前标准](../development/雾港低语_AI神明语音提示词.md)与[接入报告](../evidence/current/deity-voice-integration-2026-10-21/README.md)。用户最新决定噬渊今后始终按卡戎模式用非语言低吟交流、由中文字幕表达含义，取消后续说话计划。入口 PPU48 样片整合保留既有主PNG，补齐ORA、色板、来源、交付备注和Unity导入验证；资源整理不按新增绘制计算，详见[样片整合验证](../evidence/current/member-delivery-2026-10-20/README.md)。
+三神语音已按 2026-10-21 最终决定更新：噬渊采用 ElevenLabs #1 怪物低吟配中文字幕，燧日采用 ElevenLabs #1 声线，夜幕／缄夜保留本地 A「月下低语」。原音和参数集中保存、旧试音归档；音频 EditMode 1/1、PlayMode 7/7 通过，未主观试听游戏混音。见[当前标准](https://github.com/G0aT-Shen/4122_GroupProject/blob/47f928c0800760a78d5e2bcca8411260f860c5e6/docs/development/雾港低语_AI神明语音提示词.md)与[接入报告](../evidence/current/deity-voice-integration-2026-10-21/README.md)。用户最新决定噬渊今后始终按卡戎模式用非语言低吟交流、由中文字幕表达含义，取消后续说话计划。入口 PPU48 样片整合保留既有主PNG，补齐ORA、色板、来源、交付备注和Unity导入验证；资源整理不按新增绘制计算，详见[样片整合验证](../evidence/current/member-delivery-2026-10-20/README.md)。
 
 ### 当前验证与体验边界
 
@@ -113,7 +121,7 @@ EditMode21/21；后/玩家/前排序840<1119<1280，遮挡降至0.30；正式场
 
 **San/UI。** `23821d2` 建独立SanState、SanChanged和显示模型，默认100、上下限截断、事件含前后值与原因；BossSanGate用绝对San≥40，测39/40/41。UXML/USS、PanelSettings、UIDocument替代原型OnGUI，增HP/San条、警示色、放大的状态/终局卡。
 
-EditMode30/30；直接运行核对HP8/10、San39/100、胜败提示。自动PlayMode Runner卡在SaveModifiedSceneTask，不能记自动通过；当时San只是变更接口，正式来源与Boss房入口尚无。见[输入ADR](../decisions/ADR-0009-input-actions.md)、[UI ADR](../decisions/ADR-0010-ui-toolkit.md)、[San ADR](../decisions/ADR-0011-san-events.md)。
+EditMode30/30；直接运行核对HP8/10、San39/100、胜败提示。自动PlayMode Runner卡在SaveModifiedSceneTask，不能记自动通过；当时San只是变更接口，正式来源与Boss房入口尚无。见[输入ADR](../decisions/ADR-0009-input-actions.md)、[UI ADR](https://github.com/G0aT-Shen/4122_GroupProject/blob/47f928c0800760a78d5e2bcca8411260f860c5e6/docs/decisions/ADR-0010-ui-toolkit.md)、[San ADR](../decisions/ADR-0011-san-events.md)。
 
 ### 2026-09-25–26：六周设计、协作和首次运行可复现
 
@@ -121,7 +129,7 @@ EditMode30/30；直接运行核对HP8/10、San39/100、胜败提示。自动Play
 
 `916274a` 对齐范围、核心流程、ADR与验收，PR #2于9月26日合并，`159a346` 将远端文档同步main。`ed9d1bc` 将CSharp Console2.4.1随仓库放Vendor并改本地包引用，`6f1adc8` 排除第三方包自带工作流，`d7f99c0`、`607533d` 补中文首次运行与README。
 
-当前入口见[主企划](../../gdd/design/gdd/00_游戏企划书_主文档.md)、[六周计划](../../gdd/production/六周开发计划.md)、[协作规范](../../CONTRIBUTING.md)；这些文件已修订，原始内容通过固定提交查阅。
+当前入口见[主企划](../../gdd/design/gdd/00_游戏企划书_主文档.md)、[六周计划](https://github.com/G0aT-Shen/4122_GroupProject/blob/47f928c0800760a78d5e2bcca8411260f860c5e6/gdd/production/%E5%85%AD%E5%91%A8%E5%BC%80%E5%8F%91%E8%AE%A1%E5%88%92.md)、[协作规范](../../CONTRIBUTING.md)；这些文件已修订，原始内容通过固定提交查阅。
 
 ### 2026-09-26：两波战斗房和一次性领奖
 
@@ -149,7 +157,7 @@ Week2CombatRoom建立CombatRoomFlow：首波3敌、第二波4敌、清完转Rewa
 
 实机脚本调用真实控制器/Physics2D步进，36走路+36TryDash检查未见显著穿透；出生→中央→左侧→后门扫掠可达，实际切combat生成3敌。六种比例×四位置共24视口检查未越界。三处受相邻轮廓遮挡的表面没独立样本，不计通过。
 
-`837c111` 按实际资产定分类规格，`2410940` 整合基线清过期文件；[ADR-0013](../decisions/ADR-0013-art-asset-profiles.md)替代全PPU16，环境16/敌24/主角48，[ADR-0014](../decisions/ADR-0014-environment-art-fidelity.md)提高环境细节要求。详见[碰撞与窗口原始复核](../evidence/entrance-alignment-2026-09-29.md)。
+`837c111` 按实际资产定分类规格，`2410940` 整合基线清过期文件；[ADR-0013](https://github.com/G0aT-Shen/4122_GroupProject/blob/47f928c0800760a78d5e2bcca8411260f860c5e6/docs/decisions/ADR-0013-art-asset-profiles.md)替代全PPU16，环境16/敌24/主角48，[ADR-0014](https://github.com/G0aT-Shen/4122_GroupProject/blob/47f928c0800760a78d5e2bcca8411260f860c5e6/docs/decisions/ADR-0014-environment-art-fidelity.md)提高环境细节要求。详见[碰撞与窗口原始复核](../evidence/entrance-alignment-2026-09-29.md)。
 
 ### 2026-09-29–10-01：seed房图、San交易与18卡首片
 
@@ -163,7 +171,7 @@ EditMode80/80覆盖24seed、卡配置、权重、共存和成本；归档后Play
 
 用户要求主角、敌人、地图精度一致。`234535e` 更新规格与周任务，[ADR-0016](../decisions/ADR-0016-unified-gameplay-pixel-density.md)统一玩法视觉PPU48，16×16逻辑网格、世界尺寸、门位和碰撞不变。只改Importer会缩小资产，只插值放大不会增加细节，因此需源图重制；当时只是目标通过，尚未完成地图/敌人迁移。
 
-形成10月5–11日六人分工与接口：房图人工验证、赐福核账、角色/敌人样片、环境样片、UI/QA衔接已有核心。见[同期交接](2026-10-05至2026-10-11-协作交接清单.md)。分工不自动等于完成证据；长期任务与本周验收分开。
+形成10月5–11日六人分工与接口：房图人工验证、赐福核账、角色/敌人样片、环境样片、UI/QA衔接已有核心。见[同期交接](https://github.com/G0aT-Shen/4122_GroupProject/blob/47f928c0800760a78d5e2bcca8411260f860c5e6/docs/handoffs/2026-10-05%E8%87%B32026-10-11-%E5%8D%8F%E4%BD%9C%E4%BA%A4%E6%8E%A5%E6%B8%85%E5%8D%95.md)。分工不自动等于完成证据；长期任务与本周验收分开。
 
 ### 2026-10-03：庭院表现、交互与实际画面完善
 
@@ -211,7 +219,7 @@ MCP绘制读回、24色/二值alpha、切片/底座重组通过；16层2帧ASE�
 
 ### 2026-10-09–15：汇报、视频输入和UI准备的证据范围
 
-保留标10月9日的修订PPT、六人英文讲稿和整包，后10月18日归档，见[导出入口](../exports/README.md)。它证明材料存在，不由文件名推断当天完成玩法或成员实际发言。
+保留标10月9日的修订PPT、六人英文讲稿和整包，后10月18日归档，见[导出入口](https://github.com/G0aT-Shen/4122_GroupProject/blob/47f928c0800760a78d5e2bcca8411260f860c5e6/docs/exports/README.md)。它证明材料存在，不由文件名推断当天完成玩法或成员实际发言。
 
 准备三方向十动作视频参考、武器与提示；找回用户ca01_output.zip，10月16日分析动作、18日整理进游戏。[生成资料](../../gdd/design/art/source/ca01_video_generation/README.md)记录输入和用途，不补造外部生成模型/耗时。6号标10月15日的本机验证主要为替身逻辑/兼容性，不代替目标Unity实跑；正式提交17日、测试18日。没有提交的日期不直接等于停工。
 
@@ -229,7 +237,7 @@ Tyler Chan于17日00:29提交 `a7bdfce`，`6b1b308` 补UI资源/验证工具；�
 
 首次目标Unity146项144过2失败；`51cbbce` 显式初始化EditMode San fixture、long交叉乘修24/80严格30%浮点边界并补30/100和29/100、HUD补波次敌数。复验103/103+43/43，新40项全过；干净51cbbce成功构建Windows x64/Mono，203文件337223652字节，无图形启动无未捕获异常。它早于当前动作/音乐/Boss增量，不能说最新版本已打包。ICU回退/中文换行及人工全设备待验。
 
-`2b80b08` 记录验证，PR #6于18日05:35合并。见[实现](../development/role6-local-implementation.md)、[失败/修复、XML与构建来源](../evidence/current/role6-review-validation.md)。GitHub目录绿灯与真实Unity XML分别引用。
+`2b80b08` 记录验证，PR #6于18日05:35合并。见[实现](https://github.com/G0aT-Shen/4122_GroupProject/blob/47f928c0800760a78d5e2bcca8411260f860c5e6/docs/development/role6-local-implementation.md)、[失败/修复、XML与构建来源](../evidence/current/role6-review-validation.md)。GitHub目录绿灯与真实Unity XML分别引用。
 
 ### 2026-10-18：视频动作、原生特效与当前播放路径
 
@@ -275,13 +283,40 @@ PR #6后将此前战斗、动作/特效、轨迹、遮挡、UI、音频、音乐
 
 将11套PPU48房间注册到Playable，并收口入口后单向6–8房路线；补齐正式家图、家具交易、渡船离岸、三类义肢和赐福Canvas。随后按用户实玩与截图反馈继续调整低San末路、提示、敌人和场景表现。此阶段的详细系统边界、当次183/183 EditMode与116/116 PlayMode结果见上方[10月20日历史基线](#2026-10-20-系统整合基线历史阶段)及[验证索引](../evidence/current/README.md)。
 
+
+#### 同日早先：组员交付审查、补做与贡献归属
+
+用户依次要求“过目组员交付物”“整合成能用的”、按六人分工说明完成／未完成，再把对话压缩为MD。本次清理把该摘要、分工状态与地图交付重复文稿并入本日记录，原始输入、失败和结果仍保留在[组员整合证据](../evidence/current/member-delivery-2026-10-20/README.md)。原基准为`193958acad7a0959d1a775c9b9e7b48442bf37fa`；输入为`Member5_delivery.zip`、`current.zip`和`week3-map-manual.md`，当时工作区修改尚未提交，不把之后的同步日期写作制作日。
+
+- 地图原表24个seed，多行同时写宝箱卡死／BLOCKED与PASS，缺版本、节点San和截图日志。保留[原表](../evidence/current/member-delivery-2026-10-20/week3-map-manual.original.txt)，纠正完成口径。seed10实际生成6个主路径房，原报“2”口径不明，未据此判生成器只生成2房。
+- 新回归先复现seed−1、room-02宝箱无出口；运行时原只识别to门。修复为优先to，模板完全无to才从已有from门打开导航；保留门位、碰撞及房图，提示统一“出口”。当时的回访不重奖测试只证明该轮旧回溯行为，同日后续用户要求已改为单向推进。
+- 18条配置核对正确，原21条用例却没有执行证据。本轮补数据／测试映射和16个余额边界：低余额选卡钳0，献祭须足10且效果成功才扣，破雾主动费0另回6；未改赐福服务或JSON。候选排除持有，短池返回剩余，全耗尽返回null，取消缓存不重抽。
+- 5号四层与合成PNG逐字节复用已有入口样片，不能记作新增绘制。ORA、22色色板、透明度、合成和来源通过检查；补六张PPU48复核图并防止重建覆盖导入设置。192×192只是4×4个48px视觉单元，不能证明原16px逻辑格对齐；本轮未替换运行房间层。
+
+| 当时职责 | 原交付与本轮补做的区别 | 当时缺口（历史，非现行任务板） |
+| --- | --- | --- |
+| 1号核心程序 | 已有房图、18卡、费用／39-40门禁与重开；宝箱出口由本轮Codex修复 | 候选策略、精确教学、清雾／隐藏敌人与构筑平衡 |
+| 2号地图验证 | 原交24seed表及宝箱线索；Codex纠表、补24seed结构与4seed出口证据 | 原交付复现材料、手工走图／分支／整局 |
+| 3号赐福／San | 原交18卡核对与21项待执行用例；Codex补账目映射和16边界样本 | 连续UI账目、部分概率、实战和平衡 |
+| 4号敌人美术 | 本次未收到新交付，工程仍用旧占位敌人，未代做新敌人 | 溺者80×112、掘地蠕虫96×64的源图、切片、meta和背景验收 |
+| 5号入口样片 | 源稿、色板和预览齐；主PNG复用；Codex补来源、整理和真实导入检查 | 新增绘制、材质／通道认可及原逻辑格对齐；卡片／神徽原已延期 |
+| 6号UI／集成 | 工程已有HUD、选卡、导航、重开／暂停；Codex补133／75测试、技术导入与宝箱截图 | 4号样片、5号视觉、完整分辨率／手柄、人工一局与最新Windows包 |
+
+该早先阶段真实Unity6000.6.2f1全量EditMode133/133、PlayMode75/75，零失败／跳过；另24seed结构检查每seed三次并穿插其他seed。seed−1、5、10、19出口回归通过；seed−1现场HP60→66、San90，回访不重奖，E可进入后房。实际733×678画面已查看，但使用传送、InputSystem注入与Debug清敌，不是人工走位战斗，未重新打包。此轮208项不得与同日随后183／116系统整合轮次相加。
+
+#### 同日地图追加授权与退稿反馈
+
+用户授权五张有空间差异的新战斗图，另每种特殊房各一张；随后明确“已有入口与沉水广场不替换”，故最终是5战斗+赐福／精英／休整／商店／宝箱／Boss各1，共11张。新入口草稿未接入且不计数。档案馆第一稿被用户明确退回，重做稿也不自动等于已认可。五战斗分别为潮蚀干船坞、链炉铸造场、隔离鱼市、潮汐档案馆和断星观测台，须靠通道、材质和空间差异区分，不能只换色。
+
+11图是用户另行授权后Codex生图补做，不计入5号原入口样片贡献。生成尺寸与目标画布分开记录，最近邻归一化不冒称目标尺寸原生手绘。四层ORA、原图、提示词、独立布局／GameplaySprites／PlayablePrefabs及重建入口由[源稿说明](../../gdd/design/art/source/room_expansion_2026_10_20/README.md)维护，后续Boss替图和不透明遮挡遵循其最新标准。当时646个原资源哈希不变仅属于美术预览阶段，不能推断后续授权修改的Playable始终不变。导入报告不能代替碰撞、实战节奏和用户视觉认可。
+
 ### 2026-10-21：从开始菜单到出发流程、NPC与神明会面
 
-依用户实机录像整理「开始菜单→家→渡船→战斗」路径，补齐开始入口、交互领奖、神明对白、同神三选一与反馈；场景神徽仍为占位图形。家中靠近提示、NPC立绘对白和疑影追踪随后接入，并细化会面与详情之间的确认释放及输入门槛。神明对白、组合对白和证据调查开始按已知神名、真实领取及剧情状态解锁。噬渊最终固定为无词低吟配中文字幕，燧日使用认可声线，缄夜保留本地A。见[哈迪斯流程](../evidence/current/hades-boon-flow-2026-10-21/README.md)、[NPC接近与交互](../evidence/current/home-npc-proximity-2026-10-21/README.md)、[神明对白序列](../development/deity-dialogue-sequences-2026-10-21.md)和[语音接入](../evidence/current/deity-voice-integration-2026-10-21/README.md)。各轮自动测试和截图范围见各自证据；未把它们相加成一次全量或人工体验。
+依用户实机录像整理「开始菜单→家→渡船→战斗」路径，补齐开始入口、交互领奖、神明对白、同神三选一与反馈；场景神徽仍为占位图形。家中靠近提示、NPC立绘对白和疑影追踪随后接入，并细化会面与详情之间的确认释放及输入门槛。神明对白、组合对白和证据调查开始按已知神名、真实领取及剧情状态解锁。噬渊最终固定为无词低吟配中文字幕，燧日使用认可声线，缄夜保留本地A。见[哈迪斯流程](../evidence/current/hades-boon-flow-2026-10-21/README.md)、[NPC接近与交互](../evidence/current/home-npc-proximity-2026-10-21/README.md)、[神明对白序列](https://github.com/G0aT-Shen/4122_GroupProject/blob/47f928c0800760a78d5e2bcca8411260f860c5e6/docs/development/deity-dialogue-sequences-2026-10-21.md)和[语音接入](../evidence/current/deity-voice-integration-2026-10-21/README.md)。各轮自动测试和截图范围见各自证据；未把它们相加成一次全量或人工体验。
 
 ### 2026-10-22：多局剧情、实体幻视和辨识度返工
 
-按用户“肉鸽需考虑多局”的反馈，加入真实首胜后归岸调查、再次出发才开放的死讯／内闩／封窗阶段；补齐神明组合、普通会面、Boss阶段和NPC后续对白，总稿435句及22份档案。另明确人类层谜底和物证链，保留神明机制未知。用户连续反馈角色与幻视难分辨、幻视应为实体表现后，加入八向骨骼动画、导航追逐与无伤害攻击；同时修正San分段影响、提示锚点、前景遮挡和角色明暗。记录分别见[多局叙事](../development/story-walkthrough-multirun-2026-10-22.md)、[谜底和Boss对白](../development/blessing-mystery-boss-2026-10-22.md)、[对话精修](../development/dialogue-polish-2026-10-22.md)、[实体幻视](../evidence/current/san-apparition-animation-2026-10-22/README.md)、[San与遮挡](../evidence/current/occlusion-san-2026-10-22/README.md)和[角色辨识度](../evidence/current/character-readability-2026-10-22/README.md)。这些分轮数字保留在原证据，不累计为同一次运行。
+按用户“肉鸽需考虑多局”的反馈，加入真实首胜后归岸调查、再次出发才开放的死讯／内闩／封窗阶段；补齐神明组合、普通会面、Boss阶段和NPC后续对白，总稿435句及22份档案。另明确人类层谜底和物证链，保留神明机制未知。用户连续反馈角色与幻视难分辨、幻视应为实体表现后，加入八向骨骼动画、导航追逐与无伤害攻击；同时修正San分段影响、提示锚点、前景遮挡和角色明暗。记录分别见[多局叙事](../development/story-walkthrough-multirun-2026-10-22.md)、[谜底和Boss对白](https://github.com/G0aT-Shen/4122_GroupProject/blob/47f928c0800760a78d5e2bcca8411260f860c5e6/docs/development/blessing-mystery-boss-2026-10-22.md)、[对话精修](https://github.com/G0aT-Shen/4122_GroupProject/blob/47f928c0800760a78d5e2bcca8411260f860c5e6/docs/development/dialogue-polish-2026-10-22.md)、[实体幻视](../evidence/current/san-apparition-animation-2026-10-22/README.md)、[San与遮挡](../evidence/current/occlusion-san-2026-10-22/README.md)和[角色辨识度](../evidence/current/character-readability-2026-10-22/README.md)。这些分轮数字保留在原证据，不累计为同一次运行。
 
 ### 2026-10-24：图标、机关、主角配音接入与静音修复
 
@@ -300,15 +335,15 @@ PR #6后将此前战斗、动作/特效、轨迹、遮挡、UI、音频、音乐
 | 主题 | 演进 | 今天可写与不可扩大之处 |
 | --- | --- | --- |
 | 空间与关卡 | 单房→伪3D样板→固定八房→seed节点图→11套正式扩展图 | 二维物理斜俯视；正常路线6–8房，单局不保证出现全部新图 |
-| 输入/UI | 设备直读/OnGUI→Input Actions/UI Toolkit→Canvas/TMP战斗与家具页面 | 家具与赐福用Canvas，剧情/档案路径仍有UI Toolkit；完整手柄与发布包待验 |
-| San/Boss | 独立规则→来源交易→三房后快照/末路回稳 | San39教学路径/San0完整闭环待补 |
-| 赐福 | 领取标记→18卡服务→具体触发/持有UI | 逐卡叠加平衡/清雾场景未完成 |
+| 输入/UI | 设备直读/OnGUI→Input Actions/UI Toolkit→Canvas/TMP战斗与家具页面 | 正式菜单、剧情、档案、家具与赐福均为Canvas／TMP；Prototype HUD仍有UI Toolkit，完整手柄与发布包待验 |
+| San/Boss | 独立规则→来源交易→三房后快照/末路回稳 | San39教学仍缺精确遭遇验收；San0崩溃暂访与战场恢复已有实现，人工整局待验 |
+| 赐福 | 领取标记→18卡服务→具体触发/持有UI | 破雾／疑影／柔雾已接入；当前每卡只领一次，重复获取叠层及完整构筑平衡未验收 |
 | PPU | 全16→分类16/24/48→新环境与家图使用48 | 新增11房及家图已按48导入；原型敌人等仍待更新 |
 | 主角 | 192帧→撬棍339→机械潮钩杖→视频387 | 当前36段387帧，不混旧源稿 |
 | 地面 | 噪点多→低纹理过素→成组细节 | 14.56%只适用沉水广场，不是全项目规则 |
 | 手感 | 单冲刺/晚取消/逐目标反馈→双冲刺/提前取消/每挥预算 | 主角响应完成基础，敌人攻防待做 |
 | 视效 | 免费适配→原生55组→逐Sprite拖尾 | 源片武器形变仍影响上限 |
-| 声音 | 合成起点→港口层次→三神独立认可声线/四状态曲 | 噬渊ElevenLabs低吟#1、燧日ElevenLabs声线#1、缄夜本地A；游戏内混音待试听，Veil非原创 |
+| 声音 | 合成起点→港口层次→三神独立认可声线/四状态曲 | 当前声线与原音以现行声音标准／运行manifest为准；噬渊为非语言低吟配字幕，游戏混音待试听，Veil非原创 |
 | Boss时长 | 低HP/只听前奏→720HP/一次回血锁P3 | 125.29秒是固定靶；正式变身未制 |
 | 仓库 | 散落/只保当前交接→基线+完整史+固定索引 | 废案历史解释，不恢复作现行标准 |
 
@@ -346,8 +381,8 @@ PR #6后将此前战斗、动作/特效、轨迹、遮挡、UI、音频、音乐
 | 研究与手感 | 区分静态推断/实测，取消/缓存/反馈预算 | [研究](../evidence/current/hades-feel-report-review-2026-10-16.md)、[重做](../evidence/current/player-combat-rework-2026-10-16.md) |
 | 音频 | 声景层、对白压低、交叉淡入、代表性声线小样 | [声景](../evidence/current/harbor-audio-2026-10-18.md)、[B（旧版已备份）](../evidence/current/retired-content-cleanup-2026-10-25/README.md)、[音乐](../evidence/current/game-music-2026-10-18/README.md) |
 | 验证/局限 | 失败→修复→回归，自动与人工边界 | 上表、[验证索引](../evidence/current/README.md) |
-| 团队 | 责任、实际提交、审核、接口交接分别说明 | [六周职责](../../gdd/production/六周开发计划.md)、原始作者索引 |
-| 汇报材料 | 单页、英文讲稿、10月9日PPT | [导出](../exports/README.md)，更新过期数字 |
+| 团队 | 责任、实际提交、审核、接口交接分别说明 | 本日组员审查记录、[原始作者索引](development-history-index.md) |
+| 汇报材料 | 单页、英文讲稿、10月9日PPT | [导出](https://github.com/G0aT-Shen/4122_GroupProject/blob/47f928c0800760a78d5e2bcca8411260f860c5e6/docs/exports/README.md)，更新过期数字 |
 
 截图需标日期/版本及固定姿势、合成输入或固定靶条件；历史引用使用固定SHA链接，不用今天README代替9月证据。没有测量的工时、用户研究样本量、FPS、整局通关率和成员贡献比例不补数。
 
@@ -355,7 +390,7 @@ PR #6后将此前战斗、动作/特效、轨迹、遮挡、UI、音频、音乐
 
 ## 当前缺口与后续记录要求
 
-完整代表性房间仍需把主角、武器轨迹、敌人预警/反击、遮挡、UI和声音一起人工试玩/试听。已做的家图、家具、义肢、UI和地图系统仍待美术体验及平衡确认；地图候选/路线San预算、逐卡赐福叠加、正式敌人阵容、三阶段Boss表现、独立雾层/隐藏敌人、完整主菜单、独立应用重启与Windows最新版、完整手柄/分辨率验收和三神游戏内混音仍缺证据或未实现，按[任务板](../../gdd/production/Must任务板与接口收口.md)收口。
+完整代表性房间仍需把主角、武器轨迹、敌人预警/反击、遮挡、UI和声音一起人工试玩/试听。已做的家图、家具、义肢、UI和地图系统仍待美术体验及平衡确认；地图候选/路线San预算、逐卡赐福叠加、正式敌人阵容、三阶段Boss表现、独立雾层/隐藏敌人、独立应用重启与Windows最新版、完整手柄/分辨率验收和三神游戏内混音仍缺证据或未实现，按[任务板](../../gdd/production/Must任务板与接口收口.md)收口。
 
 今后每次实质进展更新本文对应日期：写触发需求/反馈、制作内容/提交、取舍或返工、实际验证条件、未验项和下一步；专项原始数据放docs/evidence，当前标准直接更新原文件。区分制作日/合并日，保存已认可小样和纠正，避免每次重新询问方向。索引只收main可追溯提交，不把stash/索引备份当正式里程碑；废案只由Git历史恢复。暂存后跑目录/链接/署名检查并核对Git差异再同步。
 
@@ -435,13 +470,8 @@ CA-01 使用256×160动作画布、PPU48，现装配黄铜机械潮钩杖。三�
 - 入口物理与窗口检查：[碰撞适配记录](../evidence/entrance-alignment-2026-09-29.md)。
 - [完善后的庭院](../evidence/screenshots/courtyard-polished-gameview.png)、[攻击画面](../evidence/screenshots/courtyard-attack-polished.png)及[碰撞对照图](../evidence/screenshots/entrance-collision-overlay.png)。
 
-### 当时后续实现顺序
+### 当时任务快照的适用范围
 
-1. 入口与普通战斗房已接入PPU48分层环境；按Art Bible ENV-01–06继续完成其余六房和材质 / 视差验收。
-2. 在 seed 房图首片上补齐正式推进界面和完整候选策略；其他成员按 [本周交接清单](2026-10-05至2026-10-11-协作交接清单.md) 并行推进。
-3. 赐福描述触发已接入，继续制作独立迷雾 / 隐藏敌人内容、完善叠加互斥与构筑平衡；接入三类义肢、完整敌人阵容、正式三阶段 Boss、局外 JSON 存档。
-4. 补齐主菜单、设置、音频、完整流程及 Windows 发布验证。
-
-这些是待办，不能作为已完成功能对外交付。正式范围以 `gdd/production/Demo必做清单.md` 为准。
+当时其余六房、义肢、存档、主菜单和音频等待办，已有多项在后续日期完成，旧周计划不再作为接手入口；现行缺口统一见[任务板](../../gdd/production/Must任务板与接口收口.md)。此处只保留当时已完成的技术和验证条件，避免把过期顺序重新执行。
 
 房图、奖励、San 边界与 UI 重绑定见 [接口说明](../development/房图与赐福接口.md)。入口自动打开第一次赐福；F8 可指定 seed 重开、准备 San=39/40 检查和击败测试遭遇。联调按钮检查流程，不替代人工战斗与教学脚本验收。

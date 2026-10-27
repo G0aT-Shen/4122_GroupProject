@@ -14,7 +14,7 @@ Unity MCP 与 Unity CLI 均实测可用。此次重新执行 EditMode **80/80 �
 
 ## 核查依据与方法
 
-范围以 [Demo必做清单](../../../gdd/production/Demo必做清单.md) 和 [范围冻结](../../scope-freeze.md) 为准；长期职责来自 [六周开发计划](../../../gdd/production/六周开发计划.md)，下周安排来自 [六人分工](../../../gdd/production/六人+2026-10-05至2026-10-11+分工.md) 与 [协作交接清单](../../handoffs/2026-10-05至2026-10-11-协作交接清单.md)。
+范围以 [Demo必做清单](../../../gdd/production/Demo必做清单.md) 和 [范围冻结](../../scope-freeze.md) 为准；长期职责来自 [六周开发计划](../../../gdd/production/Demo必做清单.md)，下周安排来自 [六人分工](../../handoffs/DEVELOPMENT.md) 与 [协作交接清单](../../handoffs/DEVELOPMENT.md)。
 
 交叉检查 Runtime/Editor 代码、Resources 配置、场景和构建设置、PNG 导入配置、现有验收文件，实际执行 MCP initialize/tools/list/场景/编辑器状态/控制台读取与 Unity 测试。未执行人工完整战斗、20-seed人工走图、Windows打包、干净机或性能测试。未找到的交付物仅按本仓库判断。
 

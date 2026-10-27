@@ -2,9 +2,9 @@
 
 > 开发记录署名：Shen Hanyang
 >
-> 日期：2026-10-20。实现范围：家的家具 Canvas 界面与持久化事务；完整运行验证以本轮证据为准。
+> 更新：2026-10-28。本文维护当前经济、装配与持久化契约；入口和档案界面以[家中现行标准](home-archive-save-current-standards.md)为准。
 
-家的家具通过 `HomeFacilityController` 与 `HomeCanvasPanel` 提供实际操作，复用同一份 `home-progress.json`。医生、手术椅和工作台打开改造研究；柜保存材料与制作记录；调查桌整理证据和航路；书架分类阅读；帘龛解锁并选择起始祈愿；潮灯保留 San 上限成长；渡口提供准备摘要并交给登船出发流程。
+家的家具通过`HomeFacilityController`与`HomeCanvasPanel`操作当前活动存档。义体改造仅经骸的立绘对话进入；手术椅、工作台不注册交互，材料柜只查看记录。调查桌、书架和快捷键共用档案，航路并入其右侧；帘龛解锁并选择起始祈愿，潮灯提供San上限成长，渡口准备摘要承接登船出发。
 
 ## 经济来源与本轮取值
 
@@ -24,10 +24,10 @@
 
 ## 持久化与输入
 
-存档版本升级为 2，读取版本 1 时新字段按零、空与未解锁迁移，不发材料或模板。旧档案 ID 和已有进度保留。未知更高版本仍禁止覆盖。每个残渣收入凭据带当前 runId 和稳定房间来源，同局同来源只能登记一次；收入、结算标识和余额在一次保存中提交。中断恢复只结算已登记收入，加载或退出本身不产生奖励。
+当前`NarrativeProgressStore.CurrentSchemaVersion=4`，旧Schema1–3沿用现行迁移，未有的材料／模板按零、空与未解锁处理，不赠送资源；旧档案ID与已有进度保留，已知死讯／封窗不要求重解。未知更高版本禁止覆盖。每个残渣收入凭据带当前runId和稳定房间来源，同局同来源只登记一次；收入、结算标识与余额同事务保存。中断恢复只结算已登记收入，加载或退出本身不产生奖励。独立存档选择与删除恢复边界见[存档标准](home-archive-save-current-standards.md)。
 
 扣费、解锁、升级和装备修改复用不可变快照事务；保存失败不发布新状态，不扣费。旧升级按钮可以携带预期旧级别，过期回调拒绝再升一级。Canvas 按钮还检查当前页面代数、帧和短输入间隔，关闭后的旧事件不能提交。各界面支持滚动、键盘方向键与 Enter、手柄方向与确认，打开前按住的确认键须先释放。
 
-新增 `HomeFacilityProgressTests` 覆盖迁移、无赠送、材料结算、成本、装备上限、祈愿、航路与失败原子性；`HomeFacilityCanvasPlayModeTests` 使用真实 Playable 场景与临时档案，覆盖家具开关与暂停、实际按钮扣费与装备、磁盘失败重试、未知神隐藏、档案与航路、设置返回、关闭后的输入隔离，以及 720p / 4:3 下的滚动布局。Runtime、EditMode 和 PlayMode 源码已通过离线 Roslyn 编译；此处不将编译或测试源码存在写成 Unity 测试已运行通过。Unity 实际运行、字体与遮挡、装配战斗效果、登船动画及人工体验结果由本轮最终验证记录说明。
+回归入口为HomeFacilityProgressTests及HomeFacilityCanvasPlayModeTests，覆盖迁移、无赠送、来源去重、成本、装备上限、祈愿、航路、保存失败与旧回调拒绝；后续家中重构及存档测试检查当前入口与左右分栏。实际运行结果以[家的接入](../evidence/current/home-integration-2026-10-20/README.md)、[入口及存档重构](../evidence/current/home-archive-save-refactor-2026-10-25/README.md)和[统一分栏](../evidence/current/home-directory-refactor-2026-10-25/README.md)为准，不把离线编译或测试源码存在写成当前运行通过。
 
 依据：[家的构思](局外据点构思.md)、[义肢 GDD](../../gdd/design/gdd/04_肢体改造系统.md)、[主企划](../../gdd/design/gdd/00_游戏企划书_主文档.md)、[世界观](../../gdd/design/gdd/01_概念与世界观.md)。

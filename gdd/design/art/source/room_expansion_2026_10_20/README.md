@@ -43,7 +43,7 @@
 
 派生`GameplaySprites/`将高物件切为独立脚底排序块并保留剩余原图层，逐像素重组检查见[切片报告](gameplay-slices.json)。`RoomExpansionGameplayBuilder`导入这些切片并生成11个`PlayablePrefabs/`，更新现有Playable的房间目录。原8项兼容引用保留，追加11项后共19项引用；当前实际美术选择是原入口、首战沉水广场及11套新增环境，单局不保证全部出现。
 
-`CampaignRoomCatalog`不消耗房图/奖励随机数：入口与首战继续选原资源，后续战斗按seed排列五张新图，各特殊房型选对应新图。新增环境接入相机取景、脚底排序、角色轮廓遮挡淡化；碰撞与`RoomNavigation2D`共用边界及障碍多边形，敌人按碰撞半径绕行。正常路线在入口后包含6–8房（含特殊房，不计入口与Boss），清完至少3个非入口/Boss房且San≥40仍可提前进入Boss；离房后不返回旧节点。
+`CampaignRoomCatalog`不消耗房图/奖励随机数：入口与首战继续选原资源，后续战斗按seed排列五张新图，各特殊房型选对应新图。新增环境接入相机取景、脚底排序和角色轮廓覆盖查询；按2026-10-28用户要求，全部地图保持不透明实体遮挡，详见[现行标准](../../../../../docs/development/foreground-occlusion-current-standards.md)。碰撞与`RoomNavigation2D`共用边界及障碍多边形，敌人按碰撞半径绕行。正常路线在入口后包含6–8房（含特殊房，不计入口与Boss），清完至少3个非入口/Boss房且San≥40仍可提前进入Boss；离房后不返回旧节点。
 
 此处描述实现范围。静态连通报告、切片一致及纯美术预览均不能替代运行中的移动、战斗、交互和完整体验验收；实际验证结果与未验证内容统一见[玩法接入证据](../../../../../docs/evidence/current/room-expansion-gameplay-2026-10-20/README.md)。
 

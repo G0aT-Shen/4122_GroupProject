@@ -243,7 +243,7 @@ namespace Whisper.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator ShopCounterFadesWhenCoveredAndRestCentrepiecesKeepTheirAuthoredTreatment()
+        public IEnumerator ShopAndRestArtworkStayOpaqueWhenTheirPixelsCoverThePlayer()
         {
             _campaign.StartSeededRun(20261005);
             _probe = new GameObject("Coverage probe");
@@ -251,9 +251,8 @@ namespace Whisper.Tests.PlayMode
             {
                 EnterRoom.Invoke(_campaign, new object[] { _campaign.Graph.Nodes.First(node => node.Kind == kind).Id });
                 var parts = _campaign.CurrentRoomObject.GetComponentsInChildren<EntranceLayerOccluder>();
-                var preserved = parts.Where(part => ExpansionRoomArtwork.KeepOpaque(_campaign.CurrentRoom, part.name)).ToArray();
-                Assert.That(preserved.Length, Is.EqualTo(kind == RoomKind.Shop ? 0 : 2));
-                foreach (var part in preserved)
+                Assert.That(parts, Is.Not.Empty);
+                foreach (var part in parts)
                 {
                     Assert.That(part.FadeEnabled, Is.False, part.name);
                     CoverWithProbe(part);
@@ -261,12 +260,6 @@ namespace Whisper.Tests.PlayMode
                     yield return null;
                     Assert.That(part.GetComponent<SpriteRenderer>().color.a, Is.EqualTo(1).Within(.001f), part.name);
                 }
-                var wall = kind == RoomKind.Shop ? parts.Single(part => part.name == "trade_counter") : parts.First(part => part.FadeEnabled);
-                Assert.That(wall.FadeEnabled, Is.True, "The shop counter must protect the visible protagonist like other foreground artwork.");
-                CoverWithProbe(wall);
-                Assert.That(wall.CoversPlayer(), Is.True);
-                yield return null;
-                Assert.That(wall.GetComponent<SpriteRenderer>().color.a, Is.EqualTo(.42f).Within(.001f), "Other foreground structures still protect player visibility.");
             }
         }
 

@@ -81,7 +81,7 @@ namespace Whisper.Tests.PlayMode
                 Assert.That(navigation.IsWalkable(center,.38f),Is.False,item.Item1);
                 Assert.That(Physics2D.OverlapPointAll(center).Any(c=>c.name==item.Item1&&!c.isTrigger),Is.True,item.Item1);
             }
-            var output=Path.GetFullPath("docs/evidence/current/boss-cathedral-rebuild-2026-10-25");
+            var output=Path.GetFullPath("Logs/OpaqueSpatialOcclusion");
             Directory.CreateDirectory(output);
             _campaign.PlayerObject.transform.position=World(378,165);
             _campaign.PlayerObject.GetComponent<Rigidbody2D>().position=World(378,165);
@@ -91,7 +91,21 @@ namespace Whisper.Tests.PlayMode
             Assert.That(navigation.IsWalkable(_campaign.PlayerObject.transform.position,.38f),Is.True);
             Assert.That(covered.CoversPlayer(),Is.True,"The actual hero silhouette must be covered behind the new column.");
             Assert.That(covered.GetComponent<ForegroundOccluder2D>().IsOccluded,Is.True);
+            Assert.That(covered.GetComponent<SpriteRenderer>().color.a,Is.EqualTo(1),"The column must occlude the hero opaquely.");
+            Assert.That(_campaign.PlayerObject.GetComponent<UnityEngine.Rendering.SortingGroup>().sortingOrder,
+                Is.LessThan(covered.GetComponent<SpriteRenderer>().sortingOrder));
             Capture(output+"/column-occlusion.png",1280,720);
+            _campaign.PlayerObject.transform.position=World(378,210);
+            _campaign.PlayerObject.GetComponent<Rigidbody2D>().position=World(378,210);
+            Physics2D.SyncTransforms();
+            yield return null; yield return null;
+            Assert.That(navigation.IsWalkable(_campaign.PlayerObject.transform.position,.38f),Is.True);
+            Assert.That(covered.CoversPlayer(),Is.True,"The same column and hero still overlap in front.");
+            Assert.That(covered.GetComponent<ForegroundOccluder2D>().IsOccluded,Is.False);
+            Assert.That(_campaign.PlayerObject.GetComponent<UnityEngine.Rendering.SortingGroup>().sortingOrder,
+                Is.GreaterThan(covered.GetComponent<SpriteRenderer>().sortingOrder));
+            Assert.That(covered.GetComponent<SpriteRenderer>().color.a,Is.EqualTo(1));
+            Capture(output+"/column-player-in-front.png",1280,720);
             _campaign.PlayerObject.transform.position=World(600,320);
             _campaign.PlayerObject.GetComponent<Rigidbody2D>().position=World(600,320);
             yield return null; yield return null;

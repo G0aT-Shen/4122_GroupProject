@@ -2,16 +2,12 @@ using UnityEngine;
 
 namespace Whisper.Presentation
 {
+    /// <summary>Tracks foreground coverage without fading the authored artwork.</summary>
     [RequireComponent(typeof(SpriteRenderer))]
     public sealed class ForegroundOccluder2D : MonoBehaviour
     {
-        [SerializeField, Range(0f, 1f)] private float normalAlpha = 1f;
-        [SerializeField, Range(0f, 1f)] private float occludedAlpha = 0.28f;
-        [SerializeField, Min(0f)] private float fadeSpeed = 7f;
-
         private SpriteRenderer _renderer;
         private int _playerOverlapCount;
-        private float _targetAlpha;
         private bool _isOccluded;
 
         public bool IsOccluded => _isOccluded;
@@ -19,15 +15,12 @@ namespace Whisper.Presentation
         private void Awake()
         {
             _renderer = GetComponent<SpriteRenderer>();
-            _targetAlpha = normalAlpha;
-            SetRendererAlpha(normalAlpha);
+            SetOpaque();
         }
 
-        private void Update()
+        private void OnEnable()
         {
-            var color = _renderer.color;
-            color.a = Mathf.MoveTowards(color.a, _targetAlpha, fadeSpeed * Time.deltaTime);
-            _renderer.color = color;
+            SetOpaque();
         }
 
         private void OnTriggerEnter2D(Collider2D other)
@@ -63,28 +56,23 @@ namespace Whisper.Presentation
 
         public void Configure(float fullAlpha, float fadedAlpha, float speed)
         {
-            normalAlpha = Mathf.Clamp01(fullAlpha);
-            occludedAlpha = Mathf.Clamp01(fadedAlpha);
-            fadeSpeed = Mathf.Max(0f, speed);
-            SetOccluded(IsOccluded, true);
+            // Retain the legacy API for existing builders. No configuration may
+            // re-enable fading; spatial sorting and the PNG cutout decide visibility.
+            SetOpaque();
         }
 
         public void SetOccluded(bool occluded, bool immediate = false)
         {
             _isOccluded = occluded;
-            _targetAlpha = ResolveAlpha(occluded, normalAlpha, occludedAlpha);
-            if (immediate)
-            {
-                SetRendererAlpha(_targetAlpha);
-            }
+            SetOpaque();
         }
 
         public static float ResolveAlpha(bool occluded, float fullAlpha, float fadedAlpha)
         {
-            return Mathf.Clamp01(occluded ? fadedAlpha : fullAlpha);
+            return 1f;
         }
 
-        private void SetRendererAlpha(float alpha)
+        private void SetOpaque()
         {
             if (_renderer == null)
             {
@@ -92,7 +80,7 @@ namespace Whisper.Presentation
             }
 
             var color = _renderer.color;
-            color.a = alpha;
+            color.a = 1f;
             _renderer.color = color;
         }
     }

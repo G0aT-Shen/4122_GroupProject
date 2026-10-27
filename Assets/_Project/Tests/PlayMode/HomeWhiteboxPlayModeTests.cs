@@ -102,7 +102,7 @@ namespace Whisper.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator SavedMilestonesUseSharedImportedSpritesThatSurviveHomeDestruction()
+        public IEnumerator OwnedWallSlicesAreReleasedWhileSharedHomeResourcesSurvive()
         {
             var lamp = _home.transform.Find("Repaired lamp bracket").gameObject;
             var relic = _home.transform.Find("Bishop relic").gameObject;
@@ -125,17 +125,40 @@ namespace Whisper.Tests.PlayMode
                 var shared = Resources.Load<Sprite>(layer.resource);
                 Assert.That(shared, Is.Not.Null, layer.resource + " must import as a sprite.");
                 var matches = renderers.Where(renderer => renderer.sprite == shared).ToArray();
+                if(layer.sorting=="wall")
+                {
+                    Assert.That(matches, Is.Empty, "Render disjoint wall slices, without duplicating the original wall.");
+                    var strips=_home.transform.Find(layer.id).GetComponentsInChildren<SpriteRenderer>()
+                        .OrderBy(renderer=>renderer.sprite.rect.x).ToArray();
+                    Assert.That(strips.Length, Is.GreaterThan(1));
+                    var next=shared.rect.xMin;
+                    foreach(var strip in strips)
+                    {
+                        Assert.That(strip.sprite.texture, Is.SameAs(shared.texture), "Never copy or destroy the shared wall texture.");
+                        Assert.That(strip.sprite.rect.xMin, Is.EqualTo(next), "No missing or duplicated source columns.");
+                        Assert.That(strip.sprite.rect.y, Is.EqualTo(shared.rect.y));
+                        Assert.That(strip.sprite.rect.height, Is.EqualTo(shared.rect.height));
+                        next=strip.sprite.rect.xMax;
+                    }
+                    Assert.That(next, Is.EqualTo(shared.rect.xMax));
+                    continue;
+                }
                 Assert.That(matches.Length, Is.EqualTo(1), layer.resource + " must appear once using its imported shared sprite.");
                 if (layout.boat.layers.Contains(layer.resource))
                     Assert.That(matches[0].transform.IsChildOf(_home.Boat), Is.True,
                         "Boat layers belong to the movable boat and must not remain duplicated at the home root.");
             }
             Assert.That(renderers.All(renderer => renderer.sprite != null), Is.True, "Authored layers, NPCs and boat parts must all resolve imported sprites.");
-            var sharedSprites = renderers.Select(renderer => renderer.sprite).Distinct().ToArray();
+            var ownedSprites = renderers.Select(renderer => renderer.sprite)
+                .Where(sprite=>(sprite.hideFlags&HideFlags.DontSave)!=0).Distinct().ToArray();
+            Assert.That(ownedSprites, Is.Not.Empty);
+            var sharedSprites = renderers.Select(renderer => renderer.sprite).Except(ownedSprites)
+                .Concat(layout.layers.Select(layer=>Resources.Load<Sprite>(layer.resource))).Distinct().ToArray();
             var sharedTextures = sharedSprites.Select(sprite => sprite.texture).Distinct().ToArray();
             Object.Destroy(_home.gameObject);
             yield return null;
             yield return null;
+            Assert.That(ownedSprites.All(sprite => sprite == null), Is.True, "Every runtime wall slice must be released with its home.");
             Assert.That(sharedSprites.All(sprite => sprite != null), Is.True, "Destroying one home must not destroy shared imported sprites.");
             Assert.That(sharedTextures.All(texture => texture != null), Is.True, "Shared imported textures must remain available for the next return home.");
         }

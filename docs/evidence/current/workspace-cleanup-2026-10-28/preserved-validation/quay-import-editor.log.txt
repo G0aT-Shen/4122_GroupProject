@@ -1,0 +1,710 @@
+VBCSCompilerPreWarmer: pre-warm launched (dotnet PID 46000)
+VBCSCompiler prewarm took 8.00 ms
+[Licensing::Module] Trying to connect to existing licensing client channel...
+Built from '6000.6/staging' branch; Version is '6000.6.2f1 (770e33f6875c) revision 7802419'; Using compiler version '194234433'; Build Type 'Release'
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-Lenovo" at "2026-10-27T18:01:58.6190571Z"
+OS: 'Windows 11  (10.0.26200) CoreCountrySpecific' Language: 'zh' Physical Memory: 32559 MB
+BatchMode: 1, IsHumanControllingUs: 0, StartBugReporterOnCrash: 0, Is64bit: 1
+System  architecture: x64
+Process architecture: x64
+Date: 2026-10-27T18:01:58Z
+[Licensing::Client] Code 10 while verifying Licensing Client signature (process Id: 34264, path: "D:/unity/Unity Hub/UnityLicensingClient_V1/Unity.Licensing.Client.exe")
+[Licensing::Module] LicensingClient has failed validation; ignoring
+[Licensing::Client] Handshaking with LicensingClient:
+  Version:                 1.18.3+d7ffd15
+  Session Id:              6e8ee5c8dfe142d4a60c4573402fd3d1
+  Correlation Id:          aff6861512c7d1a89d6e07a2d3344691
+  External correlation Id: 8798736737053360451
+  Machine Id:              2KIC2N5wSRB7TVdjSYZ7QOO81kY=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-Lenovo" (connect: 0.00s, validation: 0.00s, handshake: 0.03s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-Lenovo-notifications" at "2026-10-27T18:01:58.6488943Z"
+[Licensing::Module] Error: Access token is unavailable; failed to update
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: F4-6XHM-6M99-GZ4A-78N2-XXXX
+  Product: Unity Personal
+  Type: ULF
+  Expiration: 2026-11-06T19:00:18Z
+[Licensing::Module] License group:
+  Id: ewogICJzdWJzR3JvdXAiIDogInVuaXR5IGVkaXRvciIsCiAgIm5hbWVzcGFjZSIgOiAidW5pdHlfZWRpdG9yIiwKICAidHlwZSIgOiAiRURJVE9SIiwKICAidGFnIiA6ICJVbml0eVBlcnNvbmFsXXXX
+  Product: Unity Personal Version
+  Type: Assigned
+  Expiration: Unlimited
+[Licensing::Client] Successfully updated license, isAsync: True, time: 0.00
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: F4-6XHM-6M99-GZ4A-78N2-XXXX
+  Product: Unity Personal
+  Type: ULF
+  Expiration: 2026-11-06T19:00:18Z
+[Licensing::Module] License group:
+  Id: ewogICJzdWJzR3JvdXAiIDogInVuaXR5IGVkaXRvciIsCiAgIm5hbWVzcGFjZSIgOiAidW5pdHlfZWRpdG9yIiwKICAidHlwZSIgOiAiRURJVE9SIiwKICAidGFnIiA6ICJVbml0eVBlcnNvbmFsXXXX
+  Product: Unity Personal Version
+  Type: Assigned
+  Expiration: Unlimited
+[Licensing::Module] Licensing Background thread has ended after 0.03s
+
+COMMAND LINE ARGUMENTS:
+D:\unity\6000.6.2f1\Editor\Unity.exe
+-batchmode
+-quit
+-projectPath
+E:\4122Game\room-import-validation-20261028
+-executeMethod
+HomeWallImportValidation.Run
+-logFile
+E:\4122Game\room-import-validation-20261028\quay-import-editor.log
+Successfully changed project path to: E:\4122Game\room-import-validation-20261028
+E:/4122Game/room-import-validation-20261028
+[UnityMemory] Configuration Parameters - Can be set up in boot.config
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
+    "memorysetup-temp-allocator-size-audio-worker=65536"
+    "memorysetup-temp-allocator-size-cloud-worker=32768"
+    "memorysetup-temp-allocator-size-gfx=262144"
+    "memorysetup-remapper-allocator-initial-capacity=32768"
+    "memorysetup-temp-allocator-size-preload-manager=33554432"
+    "memorysetup-allocator-temp-initial-block-size-main=262144"
+    "memorysetup-allocator-temp-initial-block-size-worker=262144"
+    "memorysetup-temp-allocator-size-job-worker=262144"
+    "memorysetup-temp-allocator-size-background-worker=32768"
+    "memorysetup-bucket-allocator-granularity=16"
+    "memorysetup-bucket-allocator-bucket-count=8"
+    "memorysetup-bucket-allocator-block-size=33554432"
+    "memorysetup-bucket-allocator-block-count=8"
+    "memorysetup-main-allocator-block-size=16777216"
+    "memorysetup-thread-allocator-block-size=16777216"
+    "memorysetup-main-allocator-mimalloc-enabled=1"
+    "memorysetup-gfx-main-allocator-block-size=16777216"
+    "memorysetup-gfx-thread-allocator-block-size=16777216"
+    "memorysetup-cache-allocator-block-size=4194304"
+    "memorysetup-typetree-allocator-block-size=2097152"
+    "memorysetup-profiler-bucket-allocator-granularity=16"
+    "memorysetup-profiler-bucket-allocator-bucket-count=8"
+    "memorysetup-profiler-bucket-allocator-block-size=33554432"
+    "memorysetup-profiler-bucket-allocator-block-count=8"
+    "memorysetup-profiler-allocator-block-size=16777216"
+    "memorysetup-profiler-editor-allocator-block-size=1048576"
+    "memorysetup-temp-allocator-size-main=16777216"
+    "memorysetup-job-temp-allocator-block-size=2097152"
+    "memorysetup-job-temp-allocator-block-size-background=1048576"
+    "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+Logging is directed to a specific file, skipping project log.
+Player connection [53604]  Target information:
+
+Player connection [53604]  * "[IP] 198.18.0.0 [Port] 55505 [Flags] 2 [Guid] 3853834908 [EditorId] 3853834908 [Version] 1048832 [Id] WindowsEditor(7,LAPTOP-AMHN974H) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [53604]  * "[IP] 192.168.1.8 [Port] 55505 [Flags] 2 [Guid] 3853834908 [EditorId] 3853834908 [Version] 1048832 [Id] WindowsEditor(7,LAPTOP-AMHN974H) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [53604] Host joined multi-casting on [225.0.0.222:54997]...
+Player connection [53604] Host joined alternative multi-casting on [225.0.0.222:34997]...
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+[Package Manager] Connected to IPC stream "Upm-42480" after 0.2 seconds.
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: F4-6XHM-6M99-GZ4A-78N2-XXXX
+  Product: Unity Personal
+  Type: ULF
+  Expiration: 2026-11-06T19:00:18Z
+[Licensing::Module] License group:
+  Id: ewogICJzdWJzR3JvdXAiIDogInVuaXR5IGVkaXRvciIsCiAgIm5hbWVzcGFjZSIgOiAidW5pdHlfZWRpdG9yIiwKICAidHlwZSIgOiAiRURJVE9SIiwKICAidGFnIiA6ICJVbml0eVBlcnNvbmFsXXXX
+  Product: Unity Personal Version
+  Type: Assigned
+  Expiration: Unlimited
+Library Redirect Path: Library/
+Launching Unity Data Store - D:/unity/6000.6.2f1/Editor/Data/Tools/Unity.DataStore.exe 
+Unity Data Store artifact dir = Library/DataStore, working dir = E:/4122Game/room-import-validation-20261028[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+Unity Data Store running and initialised
+Initialize engine version: 6000.6.2f1 (770e33f6875c)
+[EntityIdStore] init: VM path (explicit commit), pageSize=4096, blockCount=1048576, entitiesPerBlock=256, slots reserved=4294967296 bytes
+[Subsystems] Discovering subsystems at path D:/unity/6000.6.2f1/Editor/Data/Resources/UnitySubsystems
+[Subsystems] Discovering subsystems at path E:/4122Game/room-import-validation-20261028/Assets
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+d3d12: failed to query info queue interface (0x80004002).
+Direct3D:
+    Version:         Direct3D 12 [level 12.2]
+    Renderer:        NVIDIA GeForce RTX 4070 Laptop GPU (ID=0x2860)
+    Vendor:          NVIDIA
+    VRAM:            7948 MB
+    App VRAM Budget: 7180 MB
+    Driver:          32.0.16.1742
+Initialize mono
+Mono path[0] = 'D:/unity/6000.6.2f1/Editor/Data/Managed'
+Mono path[1] = 'D:/unity/6000.6.2f1/Editor/Data/BCLExtensions/runtime/netstandard2.1'
+Mono path[2] = 'D:/unity/6000.6.2f1/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-win32'
+Mono config path = 'D:/unity/6000.6.2f1/Editor/Data/MonoBleedingEdge/etc'
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56480
+CodeReloadManager initialized
+ImportWorker Server TCP listen port: 0
+AcceleratorClientConnectionCallback - disconnected - :0
+Begin MonoManager ReloadAssembly
+Registering precompiled unity dll's ...
+Register platform support module: D:/unity/6000.6.2f1/Editor/Data/PlaybackEngines/WebGLSupport/UnityEditor.WebGL.Extensions.dll
+Register platform support module: D:/unity/6000.6.2f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll
+Registered in 0.001045 seconds.
+Native extension for WindowsStandalone target not found
+Native extension for WebGL target not found
+Package Manager log level set to [2]
+ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:False
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  0.629 seconds
+Domain Reload Profiling: 1105ms
+	BeginReloadAssembly (160ms)
+		CreateAndSetChildDomain (57ms)
+	RebuildCommonClasses (4ms)
+	RebuildNativeTypeToScriptingClass (13ms)
+	initialDomainReloadingComplete (45ms)
+	LoadAllAssembliesAndSetupDomain (252ms)
+		LoadAssemblies (103ms)
+		TypeCache.Refresh (171ms)
+			TypeCache.ScanAssembly (160ms)
+		AnalyzeDomain (0ms)
+	FinalizeReload (630ms)
+		SetupLoadedEditorAssemblies (0ms)
+			InitializePlatformSupportModulesInManaged (32ms)
+			BeforeProcessingInitializeOnLoad (111ms)
+			ProcessInitializeOnLoadAttributes (145ms)
+			ProcessInitializeOnLoadMethodAttributes (142ms)
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: F4-6XHM-6M99-GZ4A-78N2-XXXX
+  Product: Unity Personal
+  Type: ULF
+  Expiration: 2026-11-06T19:00:18Z
+[Licensing::Module] License group:
+  Id: ewogICJzdWJzR3JvdXAiIDogInVuaXR5IGVkaXRvciIsCiAgIm5hbWVzcGFjZSIgOiAidW5pdHlfZWRpdG9yIiwKICAidHlwZSIgOiAiRURJVE9SIiwKICAidGFnIiA6ICJVbml0eVBlcnNvbmFsXXXX
+  Product: Unity Personal Version
+  Type: Assigned
+  Expiration: Unlimited
+Application.AssetDatabase Initial Refresh Start
+[Package Manager] Restoring resolved packages state from cache
+[Licensing::Client] Successfully resolved entitlement details
+[Package Manager] Registered 72 packages:
+  Packages from [https://packages.unity.com]:
+    com.unity.settings-manager@2.1.1 (location: E:\4122Game\room-import-validation-20261028\Library\PackageCache\com.unity.settings-manager@0b8638c5ce86)
+    com.unity.2d.common@15.0.0 (location: E:\4122Game\room-import-validation-20261028\Library\PackageCache\com.unity.2d.common@b779c433ed47)
+    com.unity.searcher@4.9.5 (location: E:\4122Game\room-import-validation-20261028\Library\PackageCache\com.unity.searcher@a463122f2c00)
+    com.unity.profiling.core@1.0.3 (location: E:\4122Game\room-import-validation-20261028\Library\PackageCache\com.unity.profiling.core@8a49f7027d06)
+    com.unity.nuget.mono-cecil@1.11.6 (location: E:\4122Game\room-import-validation-20261028\Library\PackageCache\com.unity.nuget.mono-cecil@ecb9724e46ff)
+  Built-in packages:
+    com.unity.modules.subsystems@1.0.0 (location: E:\4122Game\room-import-validation-20261028\Library\PackageCache\com.unity.modules.subsystems)
+    com.unity.modules.hierarchycore@1.0.0 (location: E:\4122Game\room-import-validation-20261028\Library\PackageCache\com.unity.modules.hierarchycore)
+    com.unity.render-pipelines.core@17.6.0 (location: E:\4122Game\room-import-validation-20261028\Library\PackageCache\com.unity.render-pipelines.core@a14850be21a6)
+    com.unity.shadergraph@17.6.0 (location: E:\4122Game\room-import-validation-20261028\Library\PackageCache\com.unity.shadergraph@96a7923f6bed)
+    com.unity.render-pipelines.universal-config@17.6.0 (location: E:\4122Game\room-import-validation-20261028\Library\PackageCache\com.unity.render-pipelines.universal-config@561422b74439)
+    com.unity.editorcoroutines@6.6.0 (location: E:\4122Game\room-import-validation-20261028\Library\PackageCache\com.unity.editorcoroutines@8cd72baa102a)
+    com.unity.mathematics@1.4.0 (location: E:\4122Game\room-import-validation-20261028\Library\PackageCache\com.unity.mathematics@8306a64d0cd6)
+    com.unity.collections@6.6.0 (location: E:\4122Game\room-import-validation-20261028\Library\PackageCache\com.unity.collections@10fff0607388)
+    com.unity.graph-authoring@1.0.0 (location: E:\4122Game\room-import-validation-20261028\Library\PackageCache\com.unity.graph-authoring@cfd2588851ee)
+    com.unity.burst@2.0.0 (location: E:\4122Game\room-import-validation-20261028\Library\PackageCache\com.unity.burst@626e66ab421b)
+    com.unity.test-framework.performance@6.6.0 (location: E:\4122Game\room-import-validation-20261028\Library\PackageCache\com.unity.test-framework.performance@0a60b857a52e)
+  Local packages:
+    com.unity.2d.animation@file:E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.2d.animation@899988b542b9 (location: E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.2d.animation@899988b542b9)
+    com.unity.2d.aseprite@file:E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.2d.aseprite@ab909e3e9b5f (location: E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.2d.aseprite@ab909e3e9b5f)
+    com.unity.2d.psdimporter@file:E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.2d.psdimporter@e02a9153d8d9 (location: E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.2d.psdimporter@e02a9153d8d9)
+    com.unity.2d.sprite@file:E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.2d.sprite@947350d67f82 (location: E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.2d.sprite@947350d67f82)
+    com.unity.2d.spriteshape@file:E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.2d.spriteshape@42798c9d35d3 (location: E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.2d.spriteshape@42798c9d35d3)
+    com.unity.2d.tilemap@file:E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.2d.tilemap@2c6966496615 (location: E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.2d.tilemap@2c6966496615)
+    com.unity.2d.tilemap.extras@file:E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.2d.tilemap.extras@9446f3c60919 (location: E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.2d.tilemap.extras@9446f3c60919)
+    com.unity.2d.tooling@file:E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.2d.tooling@4e93af4036ee (location: E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.2d.tooling@4e93af4036ee)
+    com.unity.collab-proxy@file:E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.collab-proxy@4628d2ba6ea4 (location: E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.collab-proxy@4628d2ba6ea4)
+    com.unity.ide.rider@file:E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.ide.rider@1f60b3138684 (location: E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.ide.rider@1f60b3138684)
+    com.unity.ide.visualstudio@file:E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.ide.visualstudio@a99d56dec63f (location: E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.ide.visualstudio@a99d56dec63f)
+    com.unity.inputsystem@file:E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194 (location: E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194)
+    com.unity.learn.iet-framework@file:E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.learn.iet-framework@96330db47073 (location: E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.learn.iet-framework@96330db47073)
+    com.unity.render-pipelines.universal@file:E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.render-pipelines.universal@1e1cf3dcbd40 (location: E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.render-pipelines.universal@1e1cf3dcbd40)
+    com.unity.test-framework@file:E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.test-framework@7a3849e09bd0 (location: E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.test-framework@7a3849e09bd0)
+    com.unity.timeline@file:E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.timeline@c56d56b0070b (location: E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.timeline@c56d56b0070b)
+    com.unity.ugui@file:E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.ugui@0f30cee369f3 (location: E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.ugui@0f30cee369f3)
+    com.unity.visualscripting@file:E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.visualscripting@4edfcc09512f (location: E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.visualscripting@4edfcc09512f)
+    com.unity.modules.accessibility@file:E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.modules.accessibility (location: E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.modules.accessibility)
+    com.unity.modules.adaptiveperformance@file:E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.modules.adaptiveperformance (location: E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.modules.adaptiveperformance)
+    com.unity.modules.ai@file:E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.modules.ai (location: E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.modules.ai)
+    com.unity.modules.androidjni@file:E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.modules.androidjni (location: E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.modules.androidjni)
+    com.unity.modules.animation@file:E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.modules.animation (location: E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.modules.animation)
+    com.unity.modules.assetbundle@file:E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.modules.assetbundle (location: E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.modules.assetbundle)
+    com.unity.modules.audio@file:E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.modules.audio (location: E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.modules.audio)
+    com.unity.modules.cloth@file:E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.modules.cloth (location: E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.modules.cloth)
+    com.unity.modules.director@file:E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.modules.director (location: E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.modules.director)
+    com.unity.modules.imageconversion@file:E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.modules.imageconversion (location: E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.modules.imageconversion)
+    com.unity.modules.imgui@file:E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.modules.imgui (location: E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.modules.imgui)
+    com.unity.modules.jsonserialize@file:E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.modules.jsonserialize (location: E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.modules.jsonserialize)
+    com.unity.modules.particlesystem@file:E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.modules.particlesystem (location: E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.modules.particlesystem)
+    com.unity.modules.physics@file:E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.modules.physics (location: E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.modules.physics)
+    com.unity.modules.physics2d@file:E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.modules.physics2d (location: E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.modules.physics2d)
+    com.unity.modules.physicscore2d@file:E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.modules.physicscore2d (location: E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.modules.physicscore2d)
+    com.unity.modules.screencapture@file:E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.modules.screencapture (location: E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.modules.screencapture)
+    com.unity.modules.terrain@file:E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.modules.terrain (location: E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.modules.terrain)
+    com.unity.modules.terrainphysics@file:E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.modules.terrainphysics (location: E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.modules.terrainphysics)
+    com.unity.modules.tetgen@file:E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.modules.tetgen (location: E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.modules.tetgen)
+    com.unity.modules.tilemap@file:E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.modules.tilemap (location: E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.modules.tilemap)
+    com.unity.modules.timelinefoundation@file:E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.modules.timelinefoundation (location: E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.modules.timelinefoundation)
+    com.unity.modules.ui@file:E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.modules.ui (location: E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.modules.ui)
+    com.unity.modules.uielements@file:E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.modules.uielements (location: E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.modules.uielements)
+    com.unity.modules.umbra@file:E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.modules.umbra (location: E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.modules.umbra)
+    com.unity.modules.unityanalytics@file:E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.modules.unityanalytics (location: E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.modules.unityanalytics)
+    com.unity.modules.unitywebrequest@file:E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.modules.unitywebrequest (location: E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.modules.unitywebrequest)
+    com.unity.modules.unitywebrequestassetbundle@file:E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.modules.unitywebrequestassetbundle (location: E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.modules.unitywebrequestassetbundle)
+    com.unity.modules.unitywebrequestaudio@file:E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.modules.unitywebrequestaudio (location: E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.modules.unitywebrequestaudio)
+    com.unity.modules.unitywebrequesttexture@file:E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.modules.unitywebrequesttexture (location: E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.modules.unitywebrequesttexture)
+    com.unity.modules.unitywebrequestwww@file:E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.modules.unitywebrequestwww (location: E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.modules.unitywebrequestwww)
+    com.unity.modules.vectorgraphics@file:E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.modules.vectorgraphics (location: E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.modules.vectorgraphics)
+    com.unity.modules.vehicles@file:E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.modules.vehicles (location: E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.modules.vehicles)
+    com.unity.modules.video@file:E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.modules.video (location: E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.modules.video)
+    com.unity.modules.wind@file:E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.modules.wind (location: E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.modules.wind)
+    com.unity.modules.xr@file:E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.modules.xr (location: E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.modules.xr)
+    com.zh1zh1.csharpconsole@file:E:\4122Game\room-import-guards\Vendor\com.zh1zh1.csharpconsole (location: E:\4122Game\room-import-guards\Vendor\com.zh1zh1.csharpconsole)
+    com.unity.ext.nunit@file:E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.ext.nunit@0198eae3b53e (location: E:\4122Game\4122_GroupProject\Library\PackageCache\com.unity.ext.nunit@0198eae3b53e)
+[Subsystems] No new subsystems found in resolved package list.
+[Package Manager] Done registering packages in 0.01 seconds
+[ScriptCompilation] Requested script compilation because: AssetDatabase observed changes in script compilation related files
+Duplicate assembly 'Microsoft.CodeAnalysis.CSharp.dll' with different versions detected, using 'Packages/com.zh1zh1.csharpconsole/Editor/Plugins/x86_64/Microsoft.CodeAnalysis.CSharp.dll, AssemblyName=Microsoft.CodeAnalysis.CSharp, Version=4.12.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35' and ignoring 'Assets/Plugins/NuGet/Microsoft.CodeAnalysis.CSharp.dll, AssemblyName=Microsoft.CodeAnalysis.CSharp, Version=4.8.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Duplicate assembly 'Microsoft.CodeAnalysis.dll' with different versions detected, using 'Packages/com.zh1zh1.csharpconsole/Editor/Plugins/x86_64/Microsoft.CodeAnalysis.dll, AssemblyName=Microsoft.CodeAnalysis, Version=4.12.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35' and ignoring 'Assets/Plugins/NuGet/Microsoft.CodeAnalysis.dll, AssemblyName=Microsoft.CodeAnalysis, Version=4.8.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Starting: D:\unity\6000.6.2f1\Editor\Data\Tools\BuildPipeline\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aE.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssemblies
+WorkingDir: E:/4122Game/room-import-validation-20261028
+Duplicate assembly 'Microsoft.CodeAnalysis.CSharp.dll' with different versions detected, using 'Packages/com.zh1zh1.csharpconsole/Editor/Plugins/x86_64/Microsoft.CodeAnalysis.CSharp.dll, AssemblyName=Microsoft.CodeAnalysis.CSharp, Version=4.12.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35' and ignoring 'Assets/Plugins/NuGet/Microsoft.CodeAnalysis.CSharp.dll, AssemblyName=Microsoft.CodeAnalysis.CSharp, Version=4.8.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Duplicate assembly 'Microsoft.CodeAnalysis.dll' with different versions detected, using 'Packages/com.zh1zh1.csharpconsole/Editor/Plugins/x86_64/Microsoft.CodeAnalysis.dll, AssemblyName=Microsoft.CodeAnalysis, Version=4.12.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35' and ignoring 'Assets/Plugins/NuGet/Microsoft.CodeAnalysis.dll, AssemblyName=Microsoft.CodeAnalysis, Version=4.8.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DisplayProgressbar: Compiling Scripts
+Starting: D:\unity\6000.6.2f1\Editor\Data\DotNetSdk\dotnet.exe "D:\unity\6000.6.2f1\Editor\Data\Tools\BuildPipeline\ScriptCompilationBuildProgram.exe" "Library/Bee/1900b0aE.dag.json" "Library/Bee/1900b0aE-inputdata.json" "Library\Bee\buildprogram0.traceevents"
+ExitCode: 4 Duration: 0s201ms
+WorkingDir: E:/4122Game/room-import-validation-20261028
+[ 977/1287  0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+Rebuilding DAG because FileSignature timestamp changed: Library/Bee/1900b0aE-inputdata.json
+*** Tundra requires additional run (0.18 seconds), 1 items updated, 1041 evaluated
+ExitCode: 0 Duration: 1s70ms
+Starting: D:\unity\6000.6.2f1\Editor\Data\Tools\BuildPipeline\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aE.dag" --continue-on-failure --dagfilejson="Library\Bee\1900b0aE.dag.json" --profile="Library/Bee/backend2.traceevents" ScriptAssemblies
+WorkingDir: E:/4122Game/room-import-validation-20261028
+ExitCode: 0 Duration: 2s367ms
+Finished compiling graph: 1291 nodes, 26753 flattened edges (22739 ToBuild, 212 ToUse), maximum node priority 1468
+[ 649/1287  0s] WriteText Library/Bee/artifacts/1900b0aE.dag/Whisper.Editor.rsp
+[ 975/1287  0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+[1279/1287  0s] Csc Library/Bee/artifacts/1900b0aE.dag/Whisper.Editor.dll (+2 others)
+Assets\_Project\Editor\CombatTilemapBuilder.cs(170,21): warning CS0618: 'TextureImporter.spritesheet' is obsolete: 'Support for accessing sprite meta data through spritesheet has been removed. Please use the UnityEditor.U2D.Sprites.ISpriteEditorDataProvider interface instead.'
+
+Assets\_Project\Editor\EntranceTilemapBuilder.cs(155,21): warning CS0618: 'TextureImporter.spritesheet' is obsolete: 'Support for accessing sprite meta data through spritesheet has been removed. Please use the UnityEditor.U2D.Sprites.ISpriteEditorDataProvider interface instead.'
+[1280/1287  0s] ILPostProcess Library/Bee/artifacts/1900b0aE.dag/post-processed/Whisper.Editor.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aE.dag/Whisper.Editor.dll, with 148 defines and 354 references
+
+processors: Unity.Jobs.CodeGen.JobsILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+
+running Unity.Jobs.CodeGen.JobsILPostProcessor
+[1281/1287  0s] CopyFiles Library/ScriptAssemblies/Whisper.Editor.pdb
+[1282/1287  0s] Csc Library/Bee/artifacts/1900b0aE.dag/Whisper.EditModeTests.dll (+2 others)
+[1283/1287  0s] CopyFiles Library/ScriptAssemblies/Whisper.Editor.dll
+[1284/1287  0s] ILPostProcess Library/Bee/artifacts/1900b0aE.dag/post-processed/Whisper.EditModeTests.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aE.dag/Whisper.EditModeTests.dll, with 148 defines and 350 references
+
+processors: Unity.Jobs.CodeGen.JobsILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+
+running Unity.Jobs.CodeGen.JobsILPostProcessor
+[1285/1287  0s] CopyFiles Library/ScriptAssemblies/Whisper.EditModeTests.pdb
+[1286/1287  0s] CopyFiles Library/ScriptAssemblies/Whisper.EditModeTests.dll
+*** Tundra build success (2.35 seconds), 10 items updated, 1287 evaluated
+Assets\_Project\Editor\CombatTilemapBuilder.cs(170,21): warning CS0618: 'TextureImporter.spritesheet' is obsolete: 'Support for accessing sprite meta data through spritesheet has been removed. Please use the UnityEditor.U2D.Sprites.ISpriteEditorDataProvider interface instead.'
+Assets\_Project\Editor\EntranceTilemapBuilder.cs(155,21): warning CS0618: 'TextureImporter.spritesheet' is obsolete: 'Support for accessing sprite meta data through spritesheet has been removed. Please use the UnityEditor.U2D.Sprites.ISpriteEditorDataProvider interface instead.'
+Total cache size 268277814
+Total cache size after purge 268277814, took 00:00:00.1616273
+AssetDatabase: script compilation time: 4.671015s
+Duplicate assembly 'Microsoft.CodeAnalysis.CSharp.dll' with different versions detected, using 'Packages/com.zh1zh1.csharpconsole/Editor/Plugins/x86_64/Microsoft.CodeAnalysis.CSharp.dll, AssemblyName=Microsoft.CodeAnalysis.CSharp, Version=4.12.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35' and ignoring 'Assets/Plugins/NuGet/Microsoft.CodeAnalysis.CSharp.dll, AssemblyName=Microsoft.CodeAnalysis.CSharp, Version=4.8.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Duplicate assembly 'Microsoft.CodeAnalysis.dll' with different versions detected, using 'Packages/com.zh1zh1.csharpconsole/Editor/Plugins/x86_64/Microsoft.CodeAnalysis.dll, AssemblyName=Microsoft.CodeAnalysis, Version=4.12.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35' and ignoring 'Assets/Plugins/NuGet/Microsoft.CodeAnalysis.dll, AssemblyName=Microsoft.CodeAnalysis, Version=4.8.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Begin MonoManager ReloadAssembly
+Duplicate assembly 'Microsoft.CodeAnalysis.CSharp.dll' with different versions detected, using 'Packages/com.zh1zh1.csharpconsole/Editor/Plugins/x86_64/Microsoft.CodeAnalysis.CSharp.dll, AssemblyName=Microsoft.CodeAnalysis.CSharp, Version=4.12.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35' and ignoring 'Assets/Plugins/NuGet/Microsoft.CodeAnalysis.CSharp.dll, AssemblyName=Microsoft.CodeAnalysis.CSharp, Version=4.8.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Duplicate assembly 'Microsoft.CodeAnalysis.dll' with different versions detected, using 'Packages/com.zh1zh1.csharpconsole/Editor/Plugins/x86_64/Microsoft.CodeAnalysis.dll, AssemblyName=Microsoft.CodeAnalysis, Version=4.12.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35' and ignoring 'Assets/Plugins/NuGet/Microsoft.CodeAnalysis.dll, AssemblyName=Microsoft.CodeAnalysis, Version=4.8.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+Native extension for WindowsStandalone target not found
+Native extension for WebGL target not found
+[C#Console] HttpListener started on port 14502
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Zh1Zh1.CSharpConsole.ConsoleLog:Info (string) (at E:/4122Game/room-import-guards/Vendor/com.zh1zh1.csharpconsole/Runtime/ConsoleLog.cs:38)
+Zh1Zh1.CSharpConsole.Service.ConsoleHttpService:TryStartHttpListener (int,int) (at E:/4122Game/room-import-guards/Vendor/com.zh1zh1.csharpconsole/Runtime/Service/ConsoleHttpService.cs:191)
+Zh1Zh1.CSharpConsole.Service.ConsoleHttpService:StartListener () (at E:/4122Game/room-import-guards/Vendor/com.zh1zh1.csharpconsole/Runtime/Service/ConsoleHttpService.cs:171)
+Zh1Zh1.CSharpConsole.Service.ConsoleHttpService:InitializeInternal () (at E:/4122Game/room-import-guards/Vendor/com.zh1zh1.csharpconsole/Runtime/Service/ConsoleHttpService.cs:112)
+Zh1Zh1.CSharpConsole.Service.ConsoleHttpService:InitializeForEditor (System.Func`1<Zh1Zh1.CSharpConsole.Interface.IREPLCompiler>,System.Func`1<Zh1Zh1.CSharpConsole.Interface.IREPLExecutor>,System.Func`2<string, Zh1Zh1.CSharpConsole.Interface.IREPLCompiler>) (at E:/4122Game/room-import-guards/Vendor/com.zh1zh1.csharpconsole/Runtime/Service/ConsoleHttpService.cs:83)
+Zh1Zh1.CSharpConsole.Editor.EditorInitializer:CSharpConsoleInitialize () (at E:/4122Game/room-import-guards/Vendor/com.zh1zh1.csharpconsole/Editor/EditorInitializer.cs:22)
+System.Reflection.RuntimeMethodInfo:Invoke (object,System.Reflection.BindingFlags,System.Reflection.Binder,object[],System.Globalization.CultureInfo)
+System.Reflection.MethodBase:Invoke (object,object[])
+UnityEditor.EditorAssemblies:ProcessInitializeOnLoadMethodAttributes ()
+
+(Filename: E:/4122Game/room-import-guards/Vendor/com.zh1zh1.csharpconsole/Runtime/ConsoleLog.cs Line: 38)
+
+[C#Console] Initialized service on port 14502, elapsed=24ms
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Zh1Zh1.CSharpConsole.ConsoleLog:Info (string) (at E:/4122Game/room-import-guards/Vendor/com.zh1zh1.csharpconsole/Runtime/ConsoleLog.cs:38)
+Zh1Zh1.CSharpConsole.Service.ConsoleHttpService:InitializeInternal () (at E:/4122Game/room-import-guards/Vendor/com.zh1zh1.csharpconsole/Runtime/Service/ConsoleHttpService.cs:143)
+Zh1Zh1.CSharpConsole.Service.ConsoleHttpService:InitializeForEditor (System.Func`1<Zh1Zh1.CSharpConsole.Interface.IREPLCompiler>,System.Func`1<Zh1Zh1.CSharpConsole.Interface.IREPLExecutor>,System.Func`2<string, Zh1Zh1.CSharpConsole.Interface.IREPLCompiler>) (at E:/4122Game/room-import-guards/Vendor/com.zh1zh1.csharpconsole/Runtime/Service/ConsoleHttpService.cs:83)
+Zh1Zh1.CSharpConsole.Editor.EditorInitializer:CSharpConsoleInitialize () (at E:/4122Game/room-import-guards/Vendor/com.zh1zh1.csharpconsole/Editor/EditorInitializer.cs:22)
+System.Reflection.RuntimeMethodInfo:Invoke (object,System.Reflection.BindingFlags,System.Reflection.Binder,object[],System.Globalization.CultureInfo)
+System.Reflection.MethodBase:Invoke (object,object[])
+UnityEditor.EditorAssemblies:ProcessInitializeOnLoadMethodAttributes ()
+
+(Filename: E:/4122Game/room-import-guards/Vendor/com.zh1zh1.csharpconsole/Runtime/ConsoleLog.cs Line: 38)
+
+[C#Console] CSharpConsole initialize finished
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Zh1Zh1.CSharpConsole.ConsoleLog:Info (string) (at E:/4122Game/room-import-guards/Vendor/com.zh1zh1.csharpconsole/Runtime/ConsoleLog.cs:38)
+Zh1Zh1.CSharpConsole.Editor.EditorInitializer:CSharpConsoleInitialize () (at E:/4122Game/room-import-guards/Vendor/com.zh1zh1.csharpconsole/Editor/EditorInitializer.cs:23)
+System.Reflection.RuntimeMethodInfo:Invoke (object,System.Reflection.BindingFlags,System.Reflection.Binder,object[],System.Globalization.CultureInfo)
+System.Reflection.MethodBase:Invoke (object,object[])
+UnityEditor.EditorAssemblies:ProcessInitializeOnLoadMethodAttributes ()
+
+(Filename: E:/4122Game/room-import-guards/Vendor/com.zh1zh1.csharpconsole/Runtime/ConsoleLog.cs Line: 38)
+
+ScheduleIndexationOnStartup MainProcess:True IndexOnStartup:True
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  0.905 seconds
+Domain Reload Profiling: 1830ms
+	BeginReloadAssembly (185ms)
+		DisableScriptedObjects (16ms)
+		CreateAndSetChildDomain (30ms)
+	RebuildCommonClasses (7ms)
+	RebuildNativeTypeToScriptingClass (13ms)
+	initialDomainReloadingComplete (67ms)
+	LoadAllAssembliesAndSetupDomain (651ms)
+		LoadAssemblies (279ms)
+		TypeCache.Refresh (275ms)
+			TypeCache.ScanAssembly (258ms)
+		AnalyzeDomain (67ms)
+			BuildScriptInfoCaches (58ms)
+			ResolveRequiredComponents (8ms)
+	FinalizeReload (906ms)
+		SetupLoadedEditorAssemblies (0ms)
+			InitializePlatformSupportModulesInManaged (7ms)
+			BeforeProcessingInitializeOnLoad (95ms)
+			ProcessInitializeOnLoadAttributes (359ms)
+			ProcessInitializeOnLoadMethodAttributes (233ms)
+		AwakeInstancesAfterBackupRestoration (24ms)
+Starting new worker id: 0 with log in E:/4122Game/room-import-validation-20261028/Logs/AssetImportWorkerHW0.log
+Duplicate assembly 'Microsoft.CodeAnalysis.CSharp.dll' with different versions detected, using 'Packages/com.zh1zh1.csharpconsole/Editor/Plugins/x86_64/Microsoft.CodeAnalysis.CSharp.dll, AssemblyName=Microsoft.CodeAnalysis.CSharp, Version=4.12.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35' and ignoring 'Assets/Plugins/NuGet/Microsoft.CodeAnalysis.CSharp.dll, AssemblyName=Microsoft.CodeAnalysis.CSharp, Version=4.8.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Duplicate assembly 'Microsoft.CodeAnalysis.dll' with different versions detected, using 'Packages/com.zh1zh1.csharpconsole/Editor/Plugins/x86_64/Microsoft.CodeAnalysis.dll, AssemblyName=Microsoft.CodeAnalysis, Version=4.12.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35' and ignoring 'Assets/Plugins/NuGet/Microsoft.CodeAnalysis.dll, AssemblyName=Microsoft.CodeAnalysis, Version=4.8.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.
+Asset Pipeline Refresh (id=50c0399c24f29a4418614ad08b0a817e): Total: 7.460 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
+	(Values over 0.05ms)
+	Summary:
+		Imports: total=0 (actual=0, local cache=0, cache server=0)
+		Asset DB Process Time: managed=0 ms, native=1381 ms
+		Asset DB Callback time: managed=369 ms, native=19 ms
+		Scripting: domain reloads=1, domain reload time=969 ms, compile time=4673 ms, other=47 ms
+		Project Asset Count: scripts=1811, non-scripts=5149
+		Asset File Changes: new=1, changed=1, moved=0, deleted=0
+		Scan Filter Count: 0
+	InvokePackagesCallback: 22.943ms
+	ApplyChangesToAssetFolders: 1.059ms
+	Scan: 118.447ms
+	Collect global state as custom dependencies: 13.739ms
+	OnSourceAssetsModified: 0.507ms
+	CategorizeScriptCompilationAssets: 52.028ms
+	ProcessAssetsWithTransientArtifactChanges: 69.325ms
+	CategorizeAssets: 63.252ms
+	CompileScripts: 4672.632ms
+	ImportOutOfDateAssets: 921.291ms (911.161ms without children)
+		UnloadImportedAssets: 0.484ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 0.778ms
+		ImportSchedulerStart: 8.832ms
+	PostProcessAllAssets: 369.117ms
+		VCAutoAddAssetPostprocess 0.556ms
+		XRBuildSystem.XRAssetImported 0.249ms
+		MonoPostProcessAllAssets: 367.957ms
+			SyncVS.PostprocessSyncProject 195.898ms
+			AssetPostprocessor.OnPostprocessAllAssets 116.661ms
+			StyleCatalogPostProcessor.OnPostprocessAllAssets 13.574ms
+			UniversalRenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 11.907ms
+			BuilderAssetPostprocessor.OnPostprocessAllAssets 4.884ms
+			SpriteSlicePostprocessor.OnPostprocessAllAssets 1.818ms
+			WindowAssetPostprocessingWatcher.OnPostprocessAllAssets 1.412ms
+			SpeedTree9Postprocessor.OnPostprocessAllAssets 1.357ms
+			AssetChangedListener.OnPostprocessAllAssets 1.217ms
+			ShaderGraphAssetPostProcessor.OnPostprocessAllAssets 1.136ms
+			RetainedModeAssetPostprocessor.OnPostprocessAllAssets 1.035ms
+			EditModeScopePostprocessor.OnPostprocessAllAssets 0.692ms
+			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.557ms
+			MaterialPostprocessor.OnPostprocessAllAssets 0.538ms
+			ShaderReflectionAssetPostProcessor.OnPostprocessAllAssets 0.444ms
+			SpriteEditorTexturePostprocessor.OnPostprocessAllAssets 0.404ms
+			ArtifactBrowserPostProcessor.OnPostprocessAllAssets 0.400ms
+			TextAssetPostProcessor.OnPostprocessAllAssets 0.303ms
+			UVCSAssetPostprocessor.OnPostprocessAllAssets 0.301ms
+			SpriteShapeAssetPostProcessor.OnPostprocessAllAssets 0.276ms
+			InputActionAssetPostprocessor.OnPostprocessAllAssets 0.268ms
+			AssetProcessor.OnPostprocessAllAssets 0.233ms
+			ReferencedClipsPostProcessor.OnPostprocessAllAssets 0.231ms
+			AudioMixerPostprocessor.OnPostprocessAllAssets 0.221ms
+			InputActionJsonNameModifierAssetProcessor.OnPostprocessAllAssets 0.212ms
+			TMPro_TexturePostProcessor.OnPostprocessAllAssets 0.210ms
+			PostProcessor.OnPostprocessAllAssets 0.210ms
+			AssetEvents.OnPostprocessAllAssets 0.187ms
+			SpriteLibraryAssetPostprocessor.OnPostprocessAllAssets 0.160ms
+			TerrainToolbarOverlayPostProcessor.OnPostprocessAllAssets 0.144ms
+			AssetDatabaseCallbacks.OnPostprocessAllAssets 0.131ms
+			SamplePostprocessor.OnPostprocessAllAssets 0.122ms
+			ConfigAssetsTracker.OnPostprocessAllAssets 0.119ms
+			ProjectSettingsPostprocessor.OnPostprocessAllAssets 0.113ms
+			SpeedTreePostProcessor.OnPostprocessAllAssets 0.112ms
+			PSDImportPostProcessor.OnPostprocessAllAssets 0.107ms
+			ThemePostprocessor.OnPostprocessAllAssets 0.101ms
+			ScenarioDriftAssetsTracker.OnPostprocessAllAssets 0.100ms
+			AssetReloadNotifier.OnPostprocessAllAssets 0.084ms
+			PSDImporterAssetPostProcessor.OnPostprocessAllAssets 0.075ms
+			AudioContainerPostProcessor.OnPostprocessAllAssets 0.057ms
+	PostAssetChangesProfiler: 4.745ms
+	UnloadStreamsBegin: 1.582ms
+	PersistCurrentRevisions: 0.200ms
+	GenerateScriptTypeHashes: 1.331ms
+	GenerateScriptTypeSerializationHashes: 2.414ms
+	Untracked: 1126.061ms
+
+Application.AssetDatabase Initial Refresh End
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.01 seconds
+Scanning for USB devices : 1.842ms
+Initializing Unity extensions:
+[MODES] ModeService[none].Initialize
+[MODES] ModeService[none].LoadModes
+[MODES] Loading mode Default (0) for mode-current-id-My project
+Unloading 28 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 7860 unused Assets / (8.7 MB). Loaded Objects now: 8863.
+Memory consumption went from 510.3 MB to 501.6 MB.
+Total: 16.852000 ms (FindLiveObjects: 0.512800 ms CreateObjectMapping: 0.252000 ms MarkObjects: 4.975800 ms  DeleteObjects: 10.848100 ms)
+
+Importing 'GUID: 6b9ecf8ed53eaaf45a512b6d52f0943c - Path: Assets/_Project/Resources/Home/layers/quay_west_1.png' with importer (TextureImporter)
+Imported 'GUID: 6b9ecf8ed53eaaf45a512b6d52f0943c' -> (Import Result ID: '34164dae3886508a754bc352b8d2d0bc') in 0.019 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=bc7bfb44b4fdb880ac710d691559af89 DependenciesID=51e33debe8a372f4680072a62fa7ced6 StaticDependenciesID=8d0a3267cdb237096c16375e69c9001e 
+Asset Pipeline Refresh (id=ac1662496702a064d95cd7e147804f0c): Total: 0.129 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 5f5191a54f7ba9c4f92835796eaffaed - Path: Assets/_Project/Resources/Home/layers/quay_west_2.png' with importer (TextureImporter)
+Imported 'GUID: 5f5191a54f7ba9c4f92835796eaffaed' -> (Import Result ID: 'df9d27ec77476106676b8fda973e4df3') in 0.003 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=7f6b1c832ad5faf849be319d06a01188 DependenciesID=64eb1d5971b153288b9b6ead69c87b9b StaticDependenciesID=69e67762cd8def53103b4cd0543d7354 
+Asset Pipeline Refresh (id=b707af89bbe6bda45a1527ce7e9cdd94): Total: 0.040 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 47c449c540888ef479057729e7646e94 - Path: Assets/_Project/Resources/Home/layers/quay_west_3.png' with importer (TextureImporter)
+Imported 'GUID: 47c449c540888ef479057729e7646e94' -> (Import Result ID: 'ba5286af05a355c82ef40a4fb002dc20') in 0.002 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=ba7d1ec9b639e8ec76ec4ae7e9e98909 DependenciesID=599e5af9e6264bab02be9b297dc9fc94 StaticDependenciesID=936ebce30a966beade39a8889f1befbe 
+Asset Pipeline Refresh (id=04ca47a240f127841b63d178a0260c7a): Total: 0.043 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: c090d55a9a1cef54986bc8a624eadff2 - Path: Assets/_Project/Resources/Home/layers/quay_southwest.png' with importer (TextureImporter)
+Imported 'GUID: c090d55a9a1cef54986bc8a624eadff2' -> (Import Result ID: 'b98c1c06f42bafacbed34af1f8e1193f') in 0.005 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=fcac682fc6b921868a574e6b5b5d3ffb DependenciesID=a4ca217ec3083fd497eda67aedc6ee1c StaticDependenciesID=b19340f7d73eb870398e0a195fa72ab3 
+Asset Pipeline Refresh (id=7672cecfb91878f46a1fd5826ce5e640): Total: 0.041 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: d651322b4c8c0ec4cb411fab99ff28ce - Path: Assets/_Project/Resources/Home/layers/quay_southeast.png' with importer (TextureImporter)
+Imported 'GUID: d651322b4c8c0ec4cb411fab99ff28ce' -> (Import Result ID: 'f15eb47a3b7747de6caa334c7613d5f2') in 0.005 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=4b2e667ac9d5f0369779972c09c5d4dc DependenciesID=7632a10c01cf08996fc2ef42d62c8280 StaticDependenciesID=be744ac9a84a1f42c01e3fb76906b24b 
+Asset Pipeline Refresh (id=a81a177e41405ad4fb7d381dfaebfaf2): Total: 0.044 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 253e4339e7824284dab9cb35b7b21e4f - Path: Assets/_Project/Resources/Home/layers/quay_east.png' with importer (TextureImporter)
+Imported 'GUID: 253e4339e7824284dab9cb35b7b21e4f' -> (Import Result ID: '02af3baf22fca4b7d602f5f8d4830844') in 0.004 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=9aee6d31572220b68be01a366f0bff62 DependenciesID=e3fc7af139fca0484c7e2bf0a364f07e StaticDependenciesID=98ca18df36516dbb289b9fb4b8212361 
+Asset Pipeline Refresh (id=7d0306ef01155b147a21008156602b81): Total: 0.046 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=40c234cc5d836ae4789c9682431db20a): Total: 0.007 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
+Importing 'GUID: c9efb8950578429458c2de4e54238c97 - Path: Assets/_Project/Resources/Home/layers/ground.png' with importer (TextureImporter)
+Imported 'GUID: c9efb8950578429458c2de4e54238c97' -> (Import Result ID: '3463e0074ae6ca1362fbb5aa3ba20c21') in 0.037 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=9e0fca0d8b528d73820b190b49858a0d DependenciesID=7f2b61766d919cfe8b09fb04a71db8a4 StaticDependenciesID=a550d615fd8416683a92e37d28cf7523 
+Asset Pipeline Refresh (id=6577782874df61049ba306d17637b194): Total: 0.048 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: c0a9aabeee7f0184f87ffc2722191832 - Path: Assets/_Project/Resources/Home/layers/boat_front.png' with importer (TextureImporter)
+Imported 'GUID: c0a9aabeee7f0184f87ffc2722191832' -> (Import Result ID: '4d283399542d69d96ad90d0096feb3e0') in 0.002 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=dc0d2bf6353a68b556298fd9e52ab181 DependenciesID=48bad6072d3d5e97397427fdb473472c StaticDependenciesID=f4f8cc7b5382f811909a3aeec9ca485d 
+Asset Pipeline Refresh (id=4bf105a5ebb9e314e843eba20c88f04b): Total: 0.014 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: ed1325ffe4c4e0640838ccbdc53f972f - Path: Assets/_Project/Resources/Home/layers/boat_rear.png' with importer (TextureImporter)
+Imported 'GUID: ed1325ffe4c4e0640838ccbdc53f972f' -> (Import Result ID: 'af8a77bd905be57ecd54fd9a01d473a3') in 0.002 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=2fc6e69dc846af79b8da1530ca600672 DependenciesID=1cce38be01af4da2e08da9a4d6f50d32 StaticDependenciesID=a29cf3bfa3766f332a23df5e6236eaaf 
+Asset Pipeline Refresh (id=335526ad5d456554686fe801faef36bb): Total: 0.013 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 1a599b8b2ae40fc4595516803b03a850 - Path: Assets/_Project/Resources/Home/layers/mooring_rope.png' with importer (TextureImporter)
+Imported 'GUID: 1a599b8b2ae40fc4595516803b03a850' -> (Import Result ID: '3a6bb3a81f78a1a064c3878c0d3b55e5') in 0.002 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=61a6adb502d4152fb90eb505b092f8be DependenciesID=0626d1dd547c2cf6d64d6e021fc2d13a StaticDependenciesID=8f6e413a8b04feeb9f33af9bec067d27 
+Asset Pipeline Refresh (id=2282f85449ce89a4889d775bea2121e1): Total: 0.012 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 49ec774ccd5ea7f46b07b02bdd1cd795 - Path: Assets/_Project/Resources/Home/layers/surgery_chair.png' with importer (TextureImporter)
+Imported 'GUID: 49ec774ccd5ea7f46b07b02bdd1cd795' -> (Import Result ID: 'fb45431f70d5528e076e864e9bd762ef') in 0.002 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=05e7d276518d87c0f8fcaf03e2e0d1da DependenciesID=4dbe35cfc0d87598e4a22275807ff033 StaticDependenciesID=3d6bf7e7fa82f3ad0c44e3d9a42b3629 
+Asset Pipeline Refresh (id=0b147f20ee5530349a2b853c38571d19): Total: 0.013 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 011dded1fe52c6d4a9b10fea37b30310 - Path: Assets/_Project/Resources/Home/layers/workbench.png' with importer (TextureImporter)
+Imported 'GUID: 011dded1fe52c6d4a9b10fea37b30310' -> (Import Result ID: 'dd7265bc0fea9287e506f711bdb916dd') in 0.002 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=893688bde657677aa07126cdcf89df27 DependenciesID=68e4914c949d84d89b36a8a64b8a3cf2 StaticDependenciesID=ada14d094361b4f52014478975f26d78 
+Asset Pipeline Refresh (id=860a610327c3e5142b4abc2740c125cb): Total: 0.013 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 74aeb3a5ae7644143a235b7c4d2ac772 - Path: Assets/_Project/Resources/Home/layers/parts_cabinet.png' with importer (TextureImporter)
+Imported 'GUID: 74aeb3a5ae7644143a235b7c4d2ac772' -> (Import Result ID: 'e18c6e8a9608eda76ff71e5c2dde759e') in 0.002 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=0d7741e26f52dde27e19bb04fc0da12c DependenciesID=597061a06df2228fcf373a97697262fa StaticDependenciesID=1a911307c37ba5b59dbc07651ca13541 
+Asset Pipeline Refresh (id=b9bcbcc05c3ca4146b409df5e8ec24c3): Total: 0.013 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: b811b607574b25d4593b6522421ad72c - Path: Assets/_Project/Resources/Home/layers/sealed_niches.png' with importer (TextureImporter)
+Imported 'GUID: b811b607574b25d4593b6522421ad72c' -> (Import Result ID: '3ac8fb32ae23a9cb29ab3aee9dccdabd') in 0.004 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=0f41cfb73f5a76771ca335a2467ffd28 DependenciesID=1fda9c1e098d619cc4b7ae5faf404928 StaticDependenciesID=81e3d7a794fee37165f4f54a2b56d2fb 
+Asset Pipeline Refresh (id=c5120d725a09f2e47a5e7d01c1521126): Total: 0.015 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: b47397ad9ca3fa24fbeff81b915e3c00 - Path: Assets/_Project/Resources/Home/layers/bookshelf.png' with importer (TextureImporter)
+Imported 'GUID: b47397ad9ca3fa24fbeff81b915e3c00' -> (Import Result ID: 'fb6f213488e3752f185f1cb56814bcbc') in 0.002 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=548972d1b6ed4bb4d2e3c220be5266c4 DependenciesID=dfde4d2b8cca292e35bc9c0a4c36346b StaticDependenciesID=e4afd369a819fde11a2766fcffcb2520 
+Asset Pipeline Refresh (id=45559bb5a1e4801479aa47b5afc70426): Total: 0.016 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 0860b135177b873418816662a80374ad - Path: Assets/_Project/Resources/Home/layers/study_desk.png' with importer (TextureImporter)
+Imported 'GUID: 0860b135177b873418816662a80374ad' -> (Import Result ID: '212dfcdabdb07fb102664114f04572b0') in 0.002 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=1dfa665433db783e31d9cd64372f736f DependenciesID=93b9341d2328dc3e943b0d6cb2cedf4f StaticDependenciesID=a0ec9115c84c09c88ee4cbf9ca6cfbae 
+Asset Pipeline Refresh (id=752980de37b92584d96e8ce2fdbcd886): Total: 0.014 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 9dddec8a4531a37429e2050de5a28792 - Path: Assets/_Project/Resources/Home/layers/study_globe_cabinet.png' with importer (TextureImporter)
+Imported 'GUID: 9dddec8a4531a37429e2050de5a28792' -> (Import Result ID: 'ae36181453bb8c19233481d1708a4983') in 0.002 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=5ccb3bb76ca20ea1dbce15f2d93c522b DependenciesID=ba1731ae8ee9b215b979ca1314a44b5e StaticDependenciesID=98303ffdc2521ef6c525d9fca4b52f88 
+Asset Pipeline Refresh (id=2555f9b8e9f2f414c947bdd8d25577f5): Total: 0.013 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: a2ddce8349fe98d49904ea2b17358cc9 - Path: Assets/_Project/Resources/Home/layers/study_chest.png' with importer (TextureImporter)
+Imported 'GUID: a2ddce8349fe98d49904ea2b17358cc9' -> (Import Result ID: 'fc681476b017cc0ba4ed837f0ab0f075') in 0.002 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=b3bce28f74102cac27a86393afc37ccb DependenciesID=e5ca5c5509057456f06885072d41e5bc StaticDependenciesID=3c598f80cf97e8e346ad51cfca8b64d3 
+Asset Pipeline Refresh (id=9a3284f3f26d978478f0c4b38ecb1054): Total: 0.013 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: f290776879ed7244caee14fb9a2336f7 - Path: Assets/_Project/Resources/Home/layers/lamp.png' with importer (TextureImporter)
+Imported 'GUID: f290776879ed7244caee14fb9a2336f7' -> (Import Result ID: '6928f871bc3edee674804b8a57380fd1') in 0.002 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=99dcc57c1e66f257fbeb1cf88cd504b3 DependenciesID=6c11689c52c4baba1d7344c2fdf12bd3 StaticDependenciesID=e22d062d49cb47186b2493aadca4e669 
+Asset Pipeline Refresh (id=5be6326ce3863dc4ab4234c2b56576f7): Total: 0.014 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 24eef6503336c2942bdb995cb847d314 - Path: Assets/_Project/Resources/Home/layers/arrival_rack.png' with importer (TextureImporter)
+Imported 'GUID: 24eef6503336c2942bdb995cb847d314' -> (Import Result ID: 'a9b7e97b90cddc3d44b96a19d92b3933') in 0.002 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=5b8bb01c1beec407df9d5cda587f003b DependenciesID=fd49a26435234841f6a65dea8d3375d7 StaticDependenciesID=84dc8164a8c5950f02f7d0e654126894 
+Asset Pipeline Refresh (id=77e8b2761d6c72d4b9dc95872a8c1b83): Total: 0.013 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 89a6540cba059ad4da6144ccde503b6c - Path: Assets/_Project/Resources/Home/layers/pier_lantern.png' with importer (TextureImporter)
+Imported 'GUID: 89a6540cba059ad4da6144ccde503b6c' -> (Import Result ID: '8769352f9901710214bd480309aed512') in 0.002 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=573aada04540ac0285768ba9e28f476c DependenciesID=19013f1ff35186abc6ae965d44ad0b94 StaticDependenciesID=262b646dba0f505b45d226383d8068c3 
+Asset Pipeline Refresh (id=6b00f1df480bd254a9344e94e477c6e6): Total: 0.013 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 71dd39bcecfe40b4f9846aef1831b916 - Path: Assets/_Project/Resources/Home/layers/clinic_front_west_0.png' with importer (TextureImporter)
+Imported 'GUID: 71dd39bcecfe40b4f9846aef1831b916' -> (Import Result ID: 'e2b32c7b04f6d9fe3b3896b3427bdeec') in 0.002 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=52f1a7bdf252b8fd1e72405d700a4e07 DependenciesID=179dbaed7649430f03f167d291d0e7e1 StaticDependenciesID=8fc08140a0fef66e263abcf82c952b3b 
+Asset Pipeline Refresh (id=5002dbcb4fe559744914e5db8f8a8337): Total: 0.013 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Worker ready: AssetImportWorkerHW0 0
+Importing 'GUID: dfe6ad7428b21a84b9d1099998d704b9 - Path: Assets/_Project/Resources/Home/layers/clinic_front_west_1.png' with importer (TextureImporter)
+Imported 'GUID: dfe6ad7428b21a84b9d1099998d704b9' -> (Import Result ID: 'ca665c09eec98de9d39d43d6e1672282') in 0.002 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=2bb486c711117743cab2f084c8a63457 DependenciesID=9819bd194ef59d8880b217df97f2fdbe StaticDependenciesID=2ed4a637102b54e114188c0f195ec1a2 
+Asset Pipeline Refresh (id=2d106e691aefac84fb1689b31db7f12e): Total: 0.013 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 1e9607aed45470341b0b3f2bc0247aaf - Path: Assets/_Project/Resources/Home/layers/clinic_front_west_2.png' with importer (TextureImporter)
+Imported 'GUID: 1e9607aed45470341b0b3f2bc0247aaf' -> (Import Result ID: '798469da9effb5260f92b8a35826bf3f') in 0.002 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=41e27879835d39b97b3c6dc7db403d03 DependenciesID=e8a07085fd0db676d1d112dd41c1c218 StaticDependenciesID=ca259b5ce55f747da64fe7ff3d00c1dc 
+Asset Pipeline Refresh (id=77085c9524a74b849a54d844871b3557): Total: 0.013 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: d66bd702b3dfafb45b03f72927d2cac5 - Path: Assets/_Project/Resources/Home/layers/clinic_front_west_3.png' with importer (TextureImporter)
+Imported 'GUID: d66bd702b3dfafb45b03f72927d2cac5' -> (Import Result ID: 'e0399ec1327471ee33cf342291453eef') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=b0afa82c3041465226e5da1c0b166001 DependenciesID=b58edc1ace95ea71bfe5c59851597b84 StaticDependenciesID=76713281bc8f08f731af3557cec121ee 
+Asset Pipeline Refresh (id=be2891a0bd5660a42861fba3ec6b32f6): Total: 0.012 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 8d29e64ee3cff58478666ac06a4e526e - Path: Assets/_Project/Resources/Home/layers/clinic_front_west_4.png' with importer (TextureImporter)
+Imported 'GUID: 8d29e64ee3cff58478666ac06a4e526e' -> (Import Result ID: '75f4ea4749786f75f214f97fe6c06d93') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=547a2b34d21eacb2a67ce13ecbc94b4b DependenciesID=7d374e3cd5bfbae5d2ba133282416ce6 StaticDependenciesID=d82771bc5ce92f3476d446e90ee78e89 
+Asset Pipeline Refresh (id=2d3e1fc250d05784491091c151ad9307): Total: 0.012 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 5ccba5264afa892438a80650c04d73fb - Path: Assets/_Project/Resources/Home/layers/clinic_front_east_0.png' with importer (TextureImporter)
+Imported 'GUID: 5ccba5264afa892438a80650c04d73fb' -> (Import Result ID: '34ca45dffb26947e64f0fcaaf0f7a53d') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=3e4bdc9321147ea0160f42591d737a56 DependenciesID=9366a97b86183d366daeccf365e6945a StaticDependenciesID=f31d73560e4e8c2090fa08c53b2f12c0 
+Asset Pipeline Refresh (id=e2c0cd58bb791d244bb14bfab2cfdb93): Total: 0.012 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 684082cc7ef22584db8244f70a0634cb - Path: Assets/_Project/Resources/Home/layers/clinic_front_east_1.png' with importer (TextureImporter)
+Imported 'GUID: 684082cc7ef22584db8244f70a0634cb' -> (Import Result ID: 'af20fef887d77b6b86a94834e7ef138e') in 0.002 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=c979d721c2d1ce516f803f245ec8205c DependenciesID=ccfe62c4e1e64712ed77869a5efb6c00 StaticDependenciesID=97ddaa9944bcc8c05390435ec12eeb9e 
+Asset Pipeline Refresh (id=dce09b271b73ee24aabf632b5a03948f): Total: 0.013 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 994e0d7dec471794cb52491808fc2a2d - Path: Assets/_Project/Resources/Home/layers/clinic_front_east_2.png' with importer (TextureImporter)
+Imported 'GUID: 994e0d7dec471794cb52491808fc2a2d' -> (Import Result ID: 'f7ad11bbdec29666e976491d39ec524e') in 0.002 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=92c3bf7437cf4bd04bb6f3eaf426cb47 DependenciesID=380d4e319e1fe04a9ad5e5729fcd3a78 StaticDependenciesID=53085d6dccececddececedcf93e6f1d0 
+Asset Pipeline Refresh (id=397338b84180a43499c20e17f5083ae4): Total: 0.012 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 339cea77ebad2644096410686cd1abe8 - Path: Assets/_Project/Resources/Home/layers/clinic_front_east_3.png' with importer (TextureImporter)
+Imported 'GUID: 339cea77ebad2644096410686cd1abe8' -> (Import Result ID: 'eb5dddfcd08f2d0cb847ecdf8ef1bcb9') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=19ea26a806f2e27666f2ccb506538c4b DependenciesID=82e5178515d8e3ad5879a5872ee62c78 StaticDependenciesID=9714d10df2dbff44dbcb4b784eec8384 
+Asset Pipeline Refresh (id=23429efcde9223c43a8b35fe9e8b1122): Total: 0.012 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 7558e774f9bc60346b9b5150a976140b - Path: Assets/_Project/Resources/Home/layers/shrine_west_0.png' with importer (TextureImporter)
+Imported 'GUID: 7558e774f9bc60346b9b5150a976140b' -> (Import Result ID: 'daab2c999cc9cb13120061b306b1d270') in 0.002 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=b695f4133ae320f93c1b470a6e23117c DependenciesID=37059d98b427427a6baad9035ede9476 StaticDependenciesID=0a6cc5543516aeaa781b679ead0bf254 
+Asset Pipeline Refresh (id=6bdada91fc46c91478c92a5dcda1a0ac): Total: 0.012 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 1a88ee3289cda474590bd015c9d0298c - Path: Assets/_Project/Resources/Home/layers/shrine_west_1.png' with importer (TextureImporter)
+Imported 'GUID: 1a88ee3289cda474590bd015c9d0298c' -> (Import Result ID: '3d09388ded5c538922bbb767a7ee80dd') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=f53a15cd3fc0a108a424ea610b73bee6 DependenciesID=00eff078e7feb71bc461037e03521a11 StaticDependenciesID=f32c919ad18c12e6212f33d05a734063 
+Asset Pipeline Refresh (id=182aa2f28f9993f4e9dee9525f0a08ef): Total: 0.012 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 7b68690c7a788ed4caeca751900bb9ee - Path: Assets/_Project/Resources/Home/layers/shrine_west_2.png' with importer (TextureImporter)
+Imported 'GUID: 7b68690c7a788ed4caeca751900bb9ee' -> (Import Result ID: '9a8bfe358722e9f1ccb585358e7f9899') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=3408911a46786f3a3300665cdfa13876 DependenciesID=e7ac006058ef07be2a69e79cf4043078 StaticDependenciesID=656378b328d81b8022d19f3aa0f8f8f6 
+Asset Pipeline Refresh (id=3d8312833a3a49b408192eeee278257d): Total: 0.012 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 825fa53c92ec0db4c9de62525bdf4f4d - Path: Assets/_Project/Resources/Home/layers/shrine_west_3.png' with importer (TextureImporter)
+Imported 'GUID: 825fa53c92ec0db4c9de62525bdf4f4d' -> (Import Result ID: 'e35e676f06131dabf5322e997b61e2c1') in 0.002 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=e0a3bc1276a1d41ed0f7a4d69ea44a47 DependenciesID=948e8ef47c808e39ebf3f3cb490efdea StaticDependenciesID=709b7ebdb59c5462319021bfb916fbda 
+Asset Pipeline Refresh (id=2e1e31e4dc00be7499def4cddb27020e): Total: 0.013 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 41c56f41515211c428e3a3676aa114c3 - Path: Assets/_Project/Resources/Home/layers/shrine_west_4.png' with importer (TextureImporter)
+Imported 'GUID: 41c56f41515211c428e3a3676aa114c3' -> (Import Result ID: '69f25e4d7d89a0f88637f66b3e3c07c4') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=a5ea0a71f50031c09686feff959fed40 DependenciesID=2d418ef59bd9f9a54c1198c6501fb942 StaticDependenciesID=21b8adf6c097d1d28d10b45d8fe80108 
+Asset Pipeline Refresh (id=1120ae8ec67ebc6459378a0ab453842c): Total: 0.013 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: d5c6e93547a2f784c9a9f1e38a626f16 - Path: Assets/_Project/Resources/Home/layers/shrine_east_0.png' with importer (TextureImporter)
+Imported 'GUID: d5c6e93547a2f784c9a9f1e38a626f16' -> (Import Result ID: '0cb8d91ab453b31e4592522bfe016ad8') in 0.002 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=41325c0bef68f7b0aefeae2f1074d99c DependenciesID=3c933a7e2e09ba41fefae901f9ef1a26 StaticDependenciesID=0fe0e279ef8860ff402d7221391de261 
+Asset Pipeline Refresh (id=c044859eacb256c4d82bcde139673de2): Total: 0.012 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: adc812acc283ef14e818909e0a947ab7 - Path: Assets/_Project/Resources/Home/layers/shrine_east_1.png' with importer (TextureImporter)
+Imported 'GUID: adc812acc283ef14e818909e0a947ab7' -> (Import Result ID: '87bd1fc44e35b9d235d37973d514225b') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=210a750aaddb316783f6c1b294702a95 DependenciesID=3fd67e800d4e0a8e14850839a82505ec StaticDependenciesID=6c8d268843097c6acc7d7fa7634d6580 
+Asset Pipeline Refresh (id=f602b40e21705814789be7a5a467fbbb): Total: 0.012 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: ce54117c843c8774c8037ea1f62f828e - Path: Assets/_Project/Resources/Home/layers/shrine_east_2.png' with importer (TextureImporter)
+Imported 'GUID: ce54117c843c8774c8037ea1f62f828e' -> (Import Result ID: '2215007ace8641f2cb7935b2b84590b3') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=7f30210ca569a2778d6002b1b603e911 DependenciesID=2e3d6ef9ffb3789844e2eeb408c2175e StaticDependenciesID=aaaa51901e597b1580ed80a94ba50310 
+Asset Pipeline Refresh (id=1dfcaa43f740cba4b89fd2bf4598f52f): Total: 0.011 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 50a549f45fc37de4c80139f3b9e9a92c - Path: Assets/_Project/Resources/Home/layers/shrine_east_3.png' with importer (TextureImporter)
+Imported 'GUID: 50a549f45fc37de4c80139f3b9e9a92c' -> (Import Result ID: '91ddb07cf47feb1f8841561a2bdbe741') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=c4d7efaf3b39b4706d82be35580dca2e DependenciesID=7f665b536dd1f230696183f73eb1cd69 StaticDependenciesID=5d5b20b2450e1d09d25b81a185344d8c 
+Asset Pipeline Refresh (id=02e5e552ed51efc4895b6860f8b974fe): Total: 0.011 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 919fea4bf274b9947a2ec245958a7a0d - Path: Assets/_Project/Resources/Home/layers/shrine_east_4.png' with importer (TextureImporter)
+Imported 'GUID: 919fea4bf274b9947a2ec245958a7a0d' -> (Import Result ID: '8ef1d36554e5abe32e7455af811f9301') in 0.002 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=6e4c05c6c1099866ea734574e09c93aa DependenciesID=c3506a1a02ab6762c5a0824c656ca58a StaticDependenciesID=1c2317853643713416fe622c108c2801 
+Asset Pipeline Refresh (id=53354b8aaa4aef84c9d1a78bf2f344d5): Total: 0.012 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 1a0922fc246f46148bd122a59bf4c26c - Path: Assets/_Project/Resources/Home/layers/study_front_west_0.png' with importer (TextureImporter)
+Imported 'GUID: 1a0922fc246f46148bd122a59bf4c26c' -> (Import Result ID: 'a96e990fb8b1eb9bb4f6f7b75c11c856') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=4c64c47bb728e5ea518ac99fb86940cc DependenciesID=bf6371399fba8d8f0f2643d0a02b37ec StaticDependenciesID=98e3f7c52a9240cfb38c888a9e21cfa1 
+Asset Pipeline Refresh (id=f007513fc095d8346afaa294f2ce0a03): Total: 0.012 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 81effe954d3e0cb49ba3903410345b21 - Path: Assets/_Project/Resources/Home/layers/study_front_west_1.png' with importer (TextureImporter)
+Imported 'GUID: 81effe954d3e0cb49ba3903410345b21' -> (Import Result ID: '69c14054dcfdcf2bc95f1e54e0fa4dba') in 0.002 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=13a15c1c1f037991f17e2947a05a22af DependenciesID=c75f9897107fc8ff3d9a0cd0ec3a8e65 StaticDependenciesID=b8f544ad5b6006b0019d123fb82515e8 
+Asset Pipeline Refresh (id=5c2ace833465aa94984adacf9724aed8): Total: 0.012 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: c6cb25738488a3d429cac1cc3efa238f - Path: Assets/_Project/Resources/Home/layers/study_front_west_2.png' with importer (TextureImporter)
+Imported 'GUID: c6cb25738488a3d429cac1cc3efa238f' -> (Import Result ID: '6107d2558391a4edc39570bd95a86afb') in 0.002 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=3be2145429341dfda5b7d44eccc83606 DependenciesID=7a2ac97e9ffe1bf0e355412fcda4e21b StaticDependenciesID=37474d7e1693fb0dc5b776cdf6cbd51b 
+Asset Pipeline Refresh (id=0beb59f3715bdf144a9de73c91949de0): Total: 0.013 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 85e9e75ffcc3beb4fa58ec17f7b7cb4c - Path: Assets/_Project/Resources/Home/layers/study_front_west_3.png' with importer (TextureImporter)
+Imported 'GUID: 85e9e75ffcc3beb4fa58ec17f7b7cb4c' -> (Import Result ID: '2bae7c1751dc23fc54392c03a01ff2eb') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=074a97688cfcac23c5415c51f1c0e336 DependenciesID=3d855c30556e91206c6b2db7b3d797cb StaticDependenciesID=619b28523228094f1fbf11dd1e0ec583 
+Asset Pipeline Refresh (id=3921e0642be7731489dad3be4612f499): Total: 0.012 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 23b005374a89d744cb0dfd3f86b2faec - Path: Assets/_Project/Resources/Home/layers/study_front_east_0.png' with importer (TextureImporter)
+Imported 'GUID: 23b005374a89d744cb0dfd3f86b2faec' -> (Import Result ID: 'e412ba53c63028a5a57a0e89eef51b11') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=6e7db0b64e82f8523b6674d63afc280f DependenciesID=4ea6b2535c66281a442232a575e4eed8 StaticDependenciesID=b759196d1fa53bd2220ce6a847e2e163 
+Asset Pipeline Refresh (id=8fe3b2b230520bf43a68fa492bc40f59): Total: 0.012 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 08a4c7905eaa86745b319285ec895955 - Path: Assets/_Project/Resources/Home/layers/study_front_east_1.png' with importer (TextureImporter)
+Imported 'GUID: 08a4c7905eaa86745b319285ec895955' -> (Import Result ID: 'ef585fbcc0659602a0267fc71f61f672') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=264b6379a7e6d14a08248fd8bf211304 DependenciesID=9386f13a320bb5d085b8617f773da276 StaticDependenciesID=0d8db017050f1a39aa7b17489aecb266 
+Asset Pipeline Refresh (id=b173c192749308c438e0820309b0b920): Total: 0.011 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: db1fef3796ebf5546aaa5bfc5cd8935e - Path: Assets/_Project/Resources/Home/layers/study_front_east_2.png' with importer (TextureImporter)
+Imported 'GUID: db1fef3796ebf5546aaa5bfc5cd8935e' -> (Import Result ID: '0838f7489bde36b1482dcbd272d05388') in 0.002 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=087ce8a87bf371948e97da1757e83b1e DependenciesID=d2b2443eb7068e332cb0762cc49865d4 StaticDependenciesID=f7fcca48b1ac4e880de5e4a31a5eacd4 
+Asset Pipeline Refresh (id=6a83c8a7721cd57488817632934064a2): Total: 0.012 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 701f11a2e874aee4294f579b6a9c9e56 - Path: Assets/_Project/Resources/Home/layers/study_front_east_3.png' with importer (TextureImporter)
+Imported 'GUID: 701f11a2e874aee4294f579b6a9c9e56' -> (Import Result ID: '06adb87ab5af9952b9a9b3759b35777f') in 0.001 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=5846120c5a04a778bba68728b15bc618 DependenciesID=709d08608dfcbb8d1d1a5a5bc6bf1a99 StaticDependenciesID=2863ba65eb7fad088011cd7f49b97926 
+Asset Pipeline Refresh (id=b2e97251c9dfe084b9e490689beb8908): Total: 0.012 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 6b9ecf8ed53eaaf45a512b6d52f0943c - Path: Assets/_Project/Resources/Home/layers/quay_west_1.png' with importer (TextureImporter)
+Imported 'GUID: 6b9ecf8ed53eaaf45a512b6d52f0943c' -> (Import Result ID: '2e6569a681e236d3e01a188f2fb6d1f8') in 0.002 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=d8a5d56aa270e446a85cef1ff7c95905 DependenciesID=b41c579a3941a84408ce05500f1e235b StaticDependenciesID=10971526b9792e0f9dbc92a64bbc7cad 
+Asset Pipeline Refresh (id=a250846f654a9944bbc52b788575d015): Total: 0.046 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 5f5191a54f7ba9c4f92835796eaffaed - Path: Assets/_Project/Resources/Home/layers/quay_west_2.png' with importer (TextureImporter)
+Imported 'GUID: 5f5191a54f7ba9c4f92835796eaffaed' -> (Import Result ID: '90c39ad86dd786e20c10e30f5c6f8315') in 0.002 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=beafe4e30aaae694e60d8758620297db DependenciesID=8d5695d05872c7ea6aed2bd82604f7ef StaticDependenciesID=654b9b3c75bb629389a433772407a3df 
+Asset Pipeline Refresh (id=ec9adb51dba90034899acf954b24e408): Total: 0.044 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 47c449c540888ef479057729e7646e94 - Path: Assets/_Project/Resources/Home/layers/quay_west_3.png' with importer (TextureImporter)
+Imported 'GUID: 47c449c540888ef479057729e7646e94' -> (Import Result ID: 'a5913bab651b9a0d7d844c368497db54') in 0.002 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=9e56a31412d10c2d368f1b25d21d2966 DependenciesID=98ac9f79a16a748ebedc759b746ccc1b StaticDependenciesID=a6775eb6a772860d61b561c177441394 
+Asset Pipeline Refresh (id=4c2a89626b17778418c1ed88f659895b): Total: 0.041 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: c090d55a9a1cef54986bc8a624eadff2 - Path: Assets/_Project/Resources/Home/layers/quay_southwest.png' with importer (TextureImporter)
+Imported 'GUID: c090d55a9a1cef54986bc8a624eadff2' -> (Import Result ID: '4de22dcc8b09f7f8ce489827880e8391') in 0.004 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=8172644f8aff543b4098f981bfeac77a DependenciesID=4e86b89bf7b90d6cea04b94f26c24738 StaticDependenciesID=fcde85547d7563b2be5dd054ab843439 
+Asset Pipeline Refresh (id=659387ba454a61d4aab05dc69bafc44d): Total: 0.046 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: d651322b4c8c0ec4cb411fab99ff28ce - Path: Assets/_Project/Resources/Home/layers/quay_southeast.png' with importer (TextureImporter)
+Imported 'GUID: d651322b4c8c0ec4cb411fab99ff28ce' -> (Import Result ID: 'ab69df0bcf6f7bc2b13ea41016536fa5') in 0.005 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=e30b169495116f9358af4dfba6b63d30 DependenciesID=b9e70984ddbd6cb7c64f5675dbe123c8 StaticDependenciesID=8a1e3a16718e0c54d6b93d6d0957c210 
+Asset Pipeline Refresh (id=732fed9e30c03ca429ab2e29566bb555): Total: 0.046 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 253e4339e7824284dab9cb35b7b21e4f - Path: Assets/_Project/Resources/Home/layers/quay_east.png' with importer (TextureImporter)
+Imported 'GUID: 253e4339e7824284dab9cb35b7b21e4f' -> (Import Result ID: 'f478ab590fa824f116e2f969975fc143') in 0.004 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=1eb8e4487d64fadf2486a9b0d9647787 DependenciesID=3803434c2c1867b52143686471505d71 StaticDependenciesID=48c00ac295558244881521018efb58cc 
+Asset Pipeline Refresh (id=e000ef45cd40bf346bce6249d75f231b): Total: 0.043 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: dc3bcaeb80113b34897867fa62a1665b - Path: Assets/_Project/Resources/Home/layers/back_walls.png' with importer (TextureImporter)
+Imported 'GUID: dc3bcaeb80113b34897867fa62a1665b' -> (Import Result ID: 'edac5d48b9ee0f35acc83702bcf0de20') in 0.022 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=a7e7f54e160fe358a698a870c26f8bd1 DependenciesID=f318cd048fe6dab0462e47bdea473ac5 StaticDependenciesID=e5667a4a8fe96b3be6a9d3a315bb8114 
+Asset Pipeline Refresh (id=25278886e44e09544b9b126efa956896): Total: 0.033 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: a13e7650d43ca4a42bf617f54db76130 - Path: Assets/_Project/Resources/Home/npcs/doctor.png' with importer (TextureImporter)
+Imported 'GUID: a13e7650d43ca4a42bf617f54db76130' -> (Import Result ID: '4e8c1e36623a14db5600817c4cb3fdbf') in 0.002 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=01df519e2ca30ee444f1fc39e0ddb191 DependenciesID=648505a50e51f1b39336a1dac800c601 StaticDependenciesID=ce6b58d268296159a11c80901f099f2e 
+Asset Pipeline Refresh (id=a2cd8e8b2dc43b14b8aacbc6667cc658): Total: 0.013 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: e50a8b8b072b9ea4a822606f93948bdc - Path: Assets/_Project/Resources/Home/npcs/ferryman.png' with importer (TextureImporter)
+Imported 'GUID: e50a8b8b072b9ea4a822606f93948bdc' -> (Import Result ID: '8884df219f182d0be35ead46412fa40b') in 0.002 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=0af5abe88de665e197e810c068ccd117 DependenciesID=11c09f2ab5875afe18109ea5c9d74bb6 StaticDependenciesID=742e73795b50ec4c2178a78720dc8d36 
+Asset Pipeline Refresh (id=f21f2c60c90c6b9408c035b711b9fe02): Total: 0.012 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: ed09df8cfd88e104ca6a6da9f1f2f3ac - Path: Assets/_Project/Resources/Home/npcs/ferryman-body.png' with importer (TextureImporter)
+Imported 'GUID: ed09df8cfd88e104ca6a6da9f1f2f3ac' -> (Import Result ID: '597d930226ade0f8cb91f0ac3db1ac40') in 0.002 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=4f685ba086b88006d70cc5b179c38c74 DependenciesID=ec335b139ea64c24e26b2b2bdb0c6f80 StaticDependenciesID=29f88d4711fd490714b132c0038b087c 
+Asset Pipeline Refresh (id=43ebb04903fb8db43ae91399b1e6bb7e): Total: 0.012 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: a5712e3c034dcc8408cfe266653d7e54 - Path: Assets/_Project/Resources/Home/npcs/ferryman-oar.png' with importer (TextureImporter)
+Imported 'GUID: a5712e3c034dcc8408cfe266653d7e54' -> (Import Result ID: '9a801cacb75323c3fd7ed690bd9ddfe7') in 0.002 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=deea2d1a0dd677aea0635c4c5b0e3840 DependenciesID=5cca5a49ffb52d53f1f3c5de98982cce StaticDependenciesID=b4c67efe0f48cd41d6c402683554ef11 
+Asset Pipeline Refresh (id=565de536dc8f43e4bb6aa0dc1eb3c7dc): Total: 0.012 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: d10b79d7bf6c3ba4c8f576d5c3a33fbc - Path: Assets/_Project/Resources/Home/sea-tile.png' with importer (TextureImporter)
+Imported 'GUID: d10b79d7bf6c3ba4c8f576d5c3a33fbc' -> (Import Result ID: '8db25def314be9cffd99564744b6cabe') in 0.002 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=38f11b92c8f94a8e4659b949aac84f1d DependenciesID=50a3d4ea25d20b9aa8dddb61f6e6f195 StaticDependenciesID=9d535e41eab4e1dd818022e66c5ea3b8 
+Asset Pipeline Refresh (id=20469b0b4d5aee84886a155f9ddf7bb0): Total: 0.015 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=37aa2cd990ed3774c9b88e3c3b2c66b4): Total: 0.026 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
+HomeArtBuilder: imported and verified 54 independent sprites at 48 PPU.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Whisper.Editor.HomeArtBuilder:Build () (at Assets/_Project/Editor/HomeArtBuilder.cs:77)
+HomeWallImportValidation:Run () (at Assets/_Project/Editor/HomeWallImportValidation.cs:20)
+
+(Filename: Assets/_Project/Editor/HomeArtBuilder.cs Line: 77)
+
+Home wall importer: 6/6 unreadable textures repaired through HomeArtBuilder.Build.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+HomeWallImportValidation:Run () (at Assets/_Project/Editor/HomeWallImportValidation.cs:31)
+
+(Filename: Assets/_Project/Editor/HomeWallImportValidation.cs Line: 31)
+
+Batchmode quit successfully invoked - shutting down!
+Curl error 42: Callback aborted
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input Polling Thread exited.
+Input System module state changed to: Shutdown.
+[Licensing::IpcConnector] LicenseClient-Lenovo-notifications channel disconnected successfully.
+[Licensing::IpcConnector] LicenseClient-Lenovo channel disconnected successfully.
+Lingering sessions upon destruction of worker manager
+Unity Data Store service was successfully shut down
+UDS shutting down local client system
+AcceleratorClientConnectionCallback - disconnected - :0
+Cleanup mono
+CodeReloadManager destroyed
+Exiting batchmode successfully now!
+[ExitDontLaunchBugReporter] Exiting without the bug reporter. Application will exit with return code 0

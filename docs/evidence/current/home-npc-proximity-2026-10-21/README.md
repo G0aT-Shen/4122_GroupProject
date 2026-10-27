@@ -9,7 +9,7 @@
 | 内容 | 本轮实现与验收依据 |
 | --- | --- |
 | 家中房间／设施名称 | 玩家距离站点不超过 **3.5 世界单位**时显示，已显示后离开到 **3.8** 以外才隐藏，避免边界闪烁。字号 **21**，无底板，从站点世界位置上方 **2.6 单位**投影到 Canvas，暗描边 **.26**；实际画面检查后抬高浮字，避开医生头肩与明亮桌面，并避让家中 HUD／字幕、限制在安全区内。模态、出发过场及开始菜单打开时隐藏。见 [NarrativePresenter](../../../../Assets/_Project/Runtime/Presentation/NarrativePresenter.cs)。 |
-| 实际 NPC 的完整交互 | **骸 · 鸟嘴医师**：改造室世界交互 → 专属立绘与对白 → 义肢详情。**鸦 · 摆渡人**：渡口交互 → 原登船过程 → 船上立绘与对白 → 出发准备；只有详情中的“请鸦启程”及后续到岸才真正提交出发。家具、档案等直接显示自身信息。继续对白与进入详情均保留输入释放／短交接保护，避免长按或双击跳过对白并消费资源。见 [流程记录](../../../development/npc-interaction-flow-2026-10-21.md)、[会面控制](../../../../Assets/_Project/Runtime/Presentation/HomeFacilityController.NpcConversation.cs)、[会面视图](../../../../Assets/_Project/Runtime/Presentation/NpcConversationCanvasView.cs)。 |
+| 实际 NPC 的完整交互 | **骸 · 鸟嘴医师**：改造室世界交互 → 专属立绘与对白 → 义肢详情。**鸦 · 摆渡人**：渡口交互 → 原登船过程 → 船上立绘与对白 → 出发准备；只有详情中的“请鸦启程”及后续到岸才真正提交出发。家具、档案等直接显示自身信息。继续对白与进入详情均保留输入释放／短交接保护，避免长按或双击跳过对白并消费资源。见 [流程记录](../../../development/home-archive-save-current-standards.md)、[会面控制](../../../../Assets/_Project/Runtime/Presentation/HomeFacilityController.NpcConversation.cs)、[会面视图](../../../../Assets/_Project/Runtime/Presentation/NpcConversationCanvasView.cs)。 |
 | 神明赐福的立绘与徽记 | 三神在赐福选择阶段继续显示各自已有的实际立绘，沿用本轮赐福交互流程。其他神明徽记继续使用纯色方块占位，不新增徽记成图。此项以最新要求为准，覆盖此前“选择时立绘退出”的旧方案。见 [DivineBlessingCanvasView](../../../../Assets/_Project/Runtime/Presentation/DivineBlessingCanvasView.cs)。 |
 | 疑影潜伏与显形 | 普通战斗每房最多一只；**潜伏时追击，但无接触伤害**，保留 alpha **.72** 的可读轮廓。潜伏 **4 秒**／显形 **2.6 秒**循环；显形后的 **0.8 秒**安全窗暂停移动与威胁，再恢复正常追击和接触伤害。首次近身、被命中可触发显形；破雾永久结束本房循环。安全房与 Boss 不生成该内容。见 [MistRevealRoomContent](../../../../Assets/_Project/Runtime/Blessings/MistRevealRoomContent.cs)。 |
 

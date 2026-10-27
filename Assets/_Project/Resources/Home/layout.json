@@ -631,8 +631,8 @@
         "x": 1363,
         "y": 795
       },
-      "sorting": "fixed",
-      "order": 3001,
+      "sorting": "y",
+      "order": 0,
       "group": "mooring"
     },
     {
@@ -1294,9 +1294,19 @@
         "x": 98,
         "y": 505
       },
-      "sorting": "fixed",
-      "order": 3000,
-      "group": "environment"
+      "sorting": "wall",
+      "order": 0,
+      "group": "environment",
+      "depthLinePx": [
+        {
+          "x": 81,
+          "y": 476
+        },
+        {
+          "x": 151,
+          "y": 516
+        }
+      ]
     },
     {
       "id": "quay_west_2",
@@ -1311,9 +1321,19 @@
         "x": 211,
         "y": 565
       },
-      "sorting": "fixed",
-      "order": 3000,
-      "group": "environment"
+      "sorting": "wall",
+      "order": 0,
+      "group": "environment",
+      "depthLinePx": [
+        {
+          "x": 151,
+          "y": 516
+        },
+        {
+          "x": 238,
+          "y": 562
+        }
+      ]
     },
     {
       "id": "quay_west_3",
@@ -1328,9 +1348,19 @@
         "x": 292,
         "y": 615
       },
-      "sorting": "fixed",
-      "order": 3000,
-      "group": "environment"
+      "sorting": "wall",
+      "order": 0,
+      "group": "environment",
+      "depthLinePx": [
+        {
+          "x": 238,
+          "y": 562
+        },
+        {
+          "x": 318,
+          "y": 604
+        }
+      ]
     },
     {
       "id": "quay_southwest",
@@ -1345,9 +1375,27 @@
         "x": 660,
         "y": 828
       },
-      "sorting": "fixed",
-      "order": 3000,
-      "group": "environment"
+      "sorting": "wall",
+      "order": 0,
+      "group": "environment",
+      "depthLinePx": [
+        {
+          "x": 510,
+          "y": 697
+        },
+        {
+          "x": 610,
+          "y": 751
+        },
+        {
+          "x": 715,
+          "y": 806
+        },
+        {
+          "x": 787,
+          "y": 845
+        }
+      ]
     },
     {
       "id": "quay_southeast",
@@ -1362,9 +1410,31 @@
         "x": 970,
         "y": 818
       },
-      "sorting": "fixed",
-      "order": 3000,
-      "group": "environment"
+      "sorting": "wall",
+      "order": 0,
+      "group": "environment",
+      "depthLinePx": [
+        {
+          "x": 787,
+          "y": 845
+        },
+        {
+          "x": 891,
+          "y": 791
+        },
+        {
+          "x": 991,
+          "y": 738
+        },
+        {
+          "x": 1095,
+          "y": 685
+        },
+        {
+          "x": 1110,
+          "y": 665
+        }
+      ]
     },
     {
       "id": "quay_east",
@@ -1379,9 +1449,27 @@
         "x": 1360,
         "y": 591
       },
-      "sorting": "fixed",
-      "order": 3000,
-      "group": "environment"
+      "sorting": "wall",
+      "order": 0,
+      "group": "environment",
+      "depthLinePx": [
+        {
+          "x": 1190,
+          "y": 606
+        },
+        {
+          "x": 1307,
+          "y": 538
+        },
+        {
+          "x": 1393,
+          "y": 486
+        },
+        {
+          "x": 1459,
+          "y": 442
+        }
+      ]
     },
     {
       "id": "back_walls",

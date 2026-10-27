@@ -102,7 +102,7 @@ Aligned with lecture notes pp. 39-40: a "verb" is an operative action, and the n
 
 **Palette (selected):** Abyss Indigo `#0E1420` / Night Fog Blue `#1C2637` / Masonry Gray-Blue `#2E3B4E` / Bone White `#D9D2C0` / Gaslight Orange `#E8933C` / Divine Gold `#F2C879` / Collapse Magenta `#C4306B`.
 
-**Specifications:** CA-01 uses a **96 x 128 base character form / 256 x 160 animation canvas / PPU 48**; standard enemies target **80 x 112 / PPU 48**; map visuals use **PPU 48**, with **16 x 16 reserved for the logical grid**. Existing enemy and map images still need high-resolution replacements. UI motion is restrained (only 80-120 ms fades and movement; no flashing or endless glow loops).
+**Specifications:** CA-01 uses a **96 x 128 base character form / 256 x 160 animation canvas / PPU 48**; enemies target species-specific canvases at **PPU 48**; map visuals use **PPU 48**, with **16 x 16 reserved for the logical grid**. The entrance, first combat room and 11 expansion environments use PPU 48. Final enemy art and complete gameplay validation remain unfinished. UI motion is restrained (only 80-120 ms fades and movement; no flashing or endless glow loops).
 
 ---
 

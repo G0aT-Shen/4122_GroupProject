@@ -2,7 +2,7 @@
 
 > 开发记录署名：Shen Hanyang
 
-2026-10-18 新增 `generate_harbor_voices.ps1` 与 `generate_harbor_audio.py`：使用本机中文语音和 NumPy 生成海潮、远钟、木绳、潮钩杖机械声与三神低语，共12个WAV，并自动检查峰值、循环接缝和重建散列。声音可直接在Playable中使用，见[交付与验证](../docs/evidence/current/harbor-audio-2026-10-18.md)；背景配乐的[AI提示词](../docs/development/雾港低语_AI配乐提示词.md)单独交付。
+2026-10-18 新增 `generate_harbor_voices.ps1` 与 `generate_harbor_audio.py`：使用本机中文语音和 NumPy 生成海潮、远钟、木绳、潮钩杖机械声与三神低语，共12个WAV，并自动检查峰值、循环接缝和重建散列。声音可直接在Playable中使用，见[交付与验证](../docs/evidence/current/harbor-audio-2026-10-18.md)；背景配乐的[AI提示词](../docs/development/music-current-standards.md)单独交付。
 
 `local-reference/unity-csharpconsole/` 是2026-10-01从 `E:\4122Game\unity-csharpconsole` 收进来的额外源码，完整保留268个文件，由Git忽略规则排除重复提交。
 

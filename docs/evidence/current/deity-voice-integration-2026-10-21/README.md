@@ -18,7 +18,7 @@
 - 燧日：[原始 MP3](sources/sun-original.mp3)、[设计快照](parameters/sun-design.json)、[TTS 快照](parameters/sun-tts.json)。已保存 voice ID **vo6aaYLyhvdV8HxILC8S**；Eleven v4、stability 0.5、similarity 0.75、Chinese override，无标签和附加效果。用户认可的是设计声线第一个；本次接入其 TTS take 1，没有将 take 选择额外记成用户认可。
 - 缄夜：[本地原干声](sources/night-original-dry.wav)、[生成快照](parameters/night-generation.json)、[空间参数](parameters/night-space.json)、[音量记录](parameters/night-listening-levels.json)、[空间脚本](parameters/finish_night_samples.py)。模型 Qwen3-TTS-12Hz-1.7B-VoiceDesign，seed 412240、BF16、SDPA、Chinese、max_new_tokens 180；保留 12% 轻空间和 0.6 秒名义衰减。得墨忒耳／ElevenLabs 克隆路线已取消，预览及参考归档。
 
-参数目录中的 JSON 是生成时原始快照，旧路径、尚未认可、未导出或未接入标记按当时状态保留。当前三神决定见[最终决定记录](selection-and-integration.json)、[当前制作标准](../../../development/雾港低语_AI神明语音提示词.md)和[认可清单](../../../../tools/approved_harbor_voices.json)；旧噬渊源文件已依清理清单移除。
+参数目录中的 JSON 是生成时原始快照，旧路径、尚未认可、未导出或未接入标记按当时状态保留。当前三神决定见[最终决定记录](selection-and-integration.json)、[当前制作标准](../../../development/local-dialogue-voice-current-standards.md)和[认可清单](../../../../tools/approved_harbor_voices.json)；旧噬渊源文件已依清理清单移除。
 
 ## 接入与清理
 

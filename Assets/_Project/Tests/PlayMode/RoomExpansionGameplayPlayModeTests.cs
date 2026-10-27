@@ -378,7 +378,7 @@ namespace Whisper.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator DrydockCargoSortsAndFadesAgainstTheActualPlayerSilhouette()
+        public IEnumerator DrydockCargoSortsAndOccludesTheActualPlayerSilhouetteOpaquely()
         {
             var example = FindArtworkExamples()["combat_01_drydock"];
             _campaign.StartSeededRun(example.Key);
@@ -423,7 +423,7 @@ namespace Whisper.Tests.PlayMode
                     if (!occluder.CoversPlayer()) continue;
                     Assert.That(group.sortingOrder, Is.LessThan(renderer.sortingOrder), "Cargo must draw in front of a player behind its foot line.");
                     Assert.That(fade.IsOccluded, Is.True);
-                    Assert.That(renderer.color.a, Is.EqualTo(.42f).Within(.001f), "A covered player must remain visible on the first rendered frame.");
+                    Assert.That(renderer.color.a, Is.EqualTo(1), "Cargo stays opaque while it draws in front of the player.");
                     foundCoverage = true;
                 }
                 Assert.That(foundCoverage, Is.True, "The real player must be able to stand on the cargo's clear back edge and trigger silhouette occlusion.");

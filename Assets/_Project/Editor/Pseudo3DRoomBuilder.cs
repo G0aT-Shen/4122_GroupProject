@@ -136,7 +136,7 @@ namespace Whisper.Editor
             trigger.offset = new Vector2(0f, -0.43f);
             trigger.size = new Vector2(1.35f, 0.32f);
             var occluder = body.AddComponent<ForegroundOccluder2D>();
-            occluder.Configure(1f, 0.30f, 6f);
+            occluder.Configure(1f, 1f, 0f);
         }
 
         private static void SetInt(Object target, string propertyName, int value)

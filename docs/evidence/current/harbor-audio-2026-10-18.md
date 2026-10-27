@@ -17,7 +17,7 @@
 ## 可直接交付
 
 - [35 秒声音试听](harbor-audio-2026-10-18/listening-preview.wav)，按当前游戏增益演示环境、机械与三神声音；不是现场录屏音轨。
-- [配乐 AI 提示词](../../development/雾港低语_AI配乐提示词.md)：探索、战斗、Boss 三版英文完整提示词，中文说明、负面词、同主题变奏与分轨/循环要求。BGM 留待用户交给专业音乐 AI 生成，当前没有配乐音频接入。
+- [配乐 AI 提示词](../../development/music-current-standards.md)：探索、战斗、Boss 三版英文完整提示词，中文说明、负面词、同主题变奏与分轨/循环要求。BGM 留待用户交给专业音乐 AI 生成，当前没有配乐音频接入。
 - [声音清单](../../../Assets/_Project/Resources/Audio/Harbor/manifest.json)记录每个素材的时长、采样率、峰值、RMS、来源和散列。
 
 ## 验证

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="2" result="Passed" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-27 18:06:59Z" end-time="2026-10-27 18:07:01Z" duration="1.7215228">
+  <test-suite type="TestSuite" id="1276" name="My project" fullname="My project" runstate="Runnable" testcasecount="232" result="Passed" start-time="2026-10-27 18:06:59Z" end-time="2026-10-27 18:07:01Z" duration="1.721523" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1547" name="Whisper.Combat.PlayModeTests.dll" fullname="E:/4122Game/room-import-validation-20261028/Library/ScriptAssemblies/Whisper.Combat.PlayModeTests.dll" runstate="Runnable" testcasecount="232" result="Passed" start-time="2026-10-27 18:06:59Z" end-time="2026-10-27 18:07:01Z" duration="1.713815" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="52220" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1548" name="Whisper" fullname="Whisper" runstate="Runnable" testcasecount="232" result="Passed" start-time="2026-10-27 18:06:59Z" end-time="2026-10-27 18:07:01Z" duration="1.711323" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1549" name="Tests" fullname="Whisper.Tests" runstate="Runnable" testcasecount="232" result="Passed" start-time="2026-10-27 18:06:59Z" end-time="2026-10-27 18:07:01Z" duration="1.709094" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="SetUpFixture" id="1502" name="PlayMode" fullname="Whisper.Tests.PlayMode.NarrativeBaselineIsolation" classname="Whisper.Tests.PlayMode.NarrativeBaselineIsolation" runstate="Runnable" testcasecount="232" result="Passed" start-time="2026-10-27 18:06:59Z" end-time="2026-10-27 18:07:01Z" duration="1.703216" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="SetUpFixture" id="1503" name="PlayMode" fullname="Whisper.Tests.PlayMode.OcclusionValidationIsolation" classname="Whisper.Tests.PlayMode.OcclusionValidationIsolation" runstate="Runnable" testcasecount="232" result="Passed" start-time="2026-10-27 18:06:59Z" end-time="2026-10-27 18:07:01Z" duration="1.692637" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestFixture" id="1420" name="ForegroundOcclusionPlayModeTests" fullname="Whisper.Tests.PlayMode.ForegroundOcclusionPlayModeTests" classname="Whisper.Tests.PlayMode.ForegroundOcclusionPlayModeTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-10-27 18:06:59Z" end-time="2026-10-27 18:07:00Z" duration="0.272520" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1424" name="HomeQuayDepthLeavesTheOuterPierInFrontAndKeepsInnerCoverageOpaque" fullname="Whisper.Tests.PlayMode.ForegroundOcclusionPlayModeTests.HomeQuayDepthLeavesTheOuterPierInFrontAndKeepsInnerCoverageOpaque" methodname="HomeQuayDepthLeavesTheOuterPierInFrontAndKeepsInnerCoverageOpaque" classname="Whisper.Tests.PlayMode.ForegroundOcclusionPlayModeTests" runstate="Runnable" seed="942097350" result="Passed" start-time="2026-10-27 18:06:59Z" end-time="2026-10-27 18:07:00Z" duration="0.263320" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1437" name="HomeDeparturePlayModeTests" fullname="Whisper.Tests.PlayMode.HomeDeparturePlayModeTests" classname="Whisper.Tests.PlayMode.HomeDeparturePlayModeTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-10-27 18:07:00Z" end-time="2026-10-27 18:07:01Z" duration="1.409483" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1438" name="PierApproachRendersTheWholeHeroAheadOfTheOpaqueQuay" fullname="Whisper.Tests.PlayMode.HomeDeparturePlayModeTests.PierApproachRendersTheWholeHeroAheadOfTheOpaqueQuay" methodname="PierApproachRendersTheWholeHeroAheadOfTheOpaqueQuay" classname="Whisper.Tests.PlayMode.HomeDeparturePlayModeTests" runstate="Runnable" seed="809450783" result="Passed" start-time="2026-10-27 18:07:00Z" end-time="2026-10-27 18:07:01Z" duration="1.407872" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[Hero pixels visible with quay: 10397 / without quay: 10427
+Saving results to: C:/Users/Lenovo/AppData/LocalLow/DefaultCompany/My project\TestResults.xml
+Saving results to: C:/Users/Lenovo/AppData/LocalLow/DefaultCompany/My project\TestResults.xml
+]]></output>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

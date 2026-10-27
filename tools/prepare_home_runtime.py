@@ -110,6 +110,17 @@ FRONT_WALLS = [
     ('quay_east', [(1190, 594), (1210, 591), (1290, 543), (1374, 472), (1480, 421), (1504, 426), (1505, 493), (1487, 518), (1387, 571), (1304, 625), (1212, 679), (1185, 659)], (1360, 591)),
 ]
 
+# Ground contact follows the existing collision boundary. Runtime slices these
+# diagonal walls without altering the authored cutout PNGs or physical geometry.
+QUAY_DEPTH_LINES = {
+    'quay_west_1': [(81, 476), (151, 516)],
+    'quay_west_2': [(151, 516), (238, 562)],
+    'quay_west_3': [(238, 562), (318, 604)],
+    'quay_southwest': [(510, 697), (610, 751), (715, 806), (787, 845)],
+    'quay_southeast': [(787, 845), (891, 791), (991, 738), (1095, 685), (1110, 665)],
+    'quay_east': [(1190, 606), (1307, 538), (1393, 486), (1459, 442)],
+}
+
 
 def mask_polygon(vertices):
     mask = Image.new('L', SIZE)
@@ -200,6 +211,7 @@ def main():
                      footPx=point(foot), sorting=sorting, order=order, group=group)
         layers.append(entry)
         exports.append((entry, rendered))
+        return entry
 
     boat = [(1372, 752), (1387, 738), (1405, 736), (1419, 728), (1429, 727), (1435, 733), (1434, 739),
             (1462, 752), (1493, 773), (1494, 789), (1486, 805), (1462, 821), (1445, 827),
@@ -211,7 +223,7 @@ def main():
     cut('boat_rear', mask_polygon(boat), foot, 'water', 'fixed', 0, 'boat')
     rope = Image.new('L', SIZE)
     ImageDraw.Draw(rope).line([(1344, 754), (1349, 773), (1360, 792), (1367, 795), (1373, 788), (1377, 765)], fill=255, width=5)
-    cut('mooring_rope', rope, (1363, 795), 'water', 'fixed', 3001, 'mooring')
+    cut('mooring_rope', rope, (1363, 795), 'water', 'y', 0, 'mooring')
 
     for identifier, foot, vertices, kind in SHAPES:
         cut(identifier, mask_polygon(vertices), foot, kind)
@@ -226,7 +238,9 @@ def main():
             foot_y = start[1] + (end[1] - start[1]) * (mid - start[0]) / (end[0] - start[0])
             cut(identifier + '_' + str(index), strip, (mid, round(foot_y, 2)))
     for identifier, vertices, foot in FRONT_WALLS:
-        cut(identifier, mask_polygon(vertices), foot, 'water', 'fixed', 3000)
+        entry = cut(identifier, mask_polygon(vertices), foot, 'water', 'wall')
+        if entry is not None:
+            entry['depthLinePx'] = [point(p) for p in QUAY_DEPTH_LINES[identifier]]
 
     back = Image.new('L', SIZE)
     draw = ImageDraw.Draw(back)

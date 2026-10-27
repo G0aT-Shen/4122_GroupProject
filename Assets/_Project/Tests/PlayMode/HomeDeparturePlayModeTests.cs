@@ -57,6 +57,75 @@ namespace Whisper.Tests.PlayMode
         private void CountRun() => _runStarts++;
 
         [UnityTest]
+        public IEnumerator PierApproachRendersTheWholeHeroAheadOfTheOpaqueQuay()
+        {
+            var home=_bridge.Home;
+            var player=_campaign.PlayerObject;
+            Controller.enabled=false;
+            var point=home.ToWorld(new Vector2(1198.22f,672.88f));
+            player.transform.position=point; Body.position=point; Body.linearVelocity=Vector2.zero;
+            Physics2D.SyncTransforms();
+            yield return null; yield return null;
+            Assert.That(Vector2.Distance(Body.position,point), Is.LessThan(.02f), "Keep the actual screenshot's pier position.");
+            var hero=player.GetComponentInChildren<CA01CharacterVisual>().GetComponent<SpriteRenderer>();
+            var strips=home.transform.Find("quay_east").GetComponentsInChildren<SpriteRenderer>();
+            Assert.That(strips.Length,Is.GreaterThan(1));
+            foreach(var strip in strips)
+            {
+                Assert.That(strip.color.a,Is.EqualTo(1));
+                Assert.That(strip.sortingOrder,Is.LessThan(player.GetComponent<UnityEngine.Rendering.SortingGroup>().sortingOrder));
+            }
+            var camera=_campaign.RoomCamera;
+            var oldPosition=camera.transform.position; var oldSize=camera.orthographicSize;
+            var target=camera.targetTexture; var active=RenderTexture.active;
+            var texture=new RenderTexture(640,480,24);
+            Texture2D final=null,hidden=null,reference=null,empty=null;
+            try
+            {
+                camera.transform.position=new Vector3(point.x,point.y+.7f,oldPosition.z);
+                camera.orthographicSize=2.7f; camera.targetTexture=texture;
+                final=ReadCamera(camera,texture);
+                hero.enabled=false; hidden=ReadCamera(camera,texture);
+                foreach(var strip in strips) strip.enabled=false;
+                hero.enabled=true; reference=ReadCamera(camera,texture);
+                hero.enabled=false; empty=ReadCamera(camera,texture);
+                var rendered=final.GetPixels32(); var background=hidden.GetPixels32();
+                var referenceHero=reference.GetPixels32(); var referenceBackground=empty.GetPixels32();
+                int possible=0,visible=0;
+                for(var i=0;i<rendered.Length;i++)
+                {
+                    if(!Different(referenceHero[i],referenceBackground[i])) continue;
+                    possible++;
+                    if(Different(rendered[i],background[i])) visible++;
+                }
+                Assert.That(possible,Is.GreaterThan(150),"The real imported hero must contribute visible camera pixels.");
+                Assert.That(visible,Is.GreaterThanOrEqualTo(possible*.95f),"The quay must not erase the legs of a hero standing in front.");
+                TestContext.WriteLine("Hero pixels visible with quay: "+visible+" / without quay: "+possible);
+                var output=Path.GetFullPath("Logs/HomeQuayDepth"); Directory.CreateDirectory(output);
+                File.WriteAllBytes(output+"/pier-front.png",final.EncodeToPNG());
+                File.WriteAllBytes(output+"/pier-without-quay-reference.png",reference.EncodeToPNG());
+            }
+            finally
+            {
+                hero.enabled=true;
+                foreach(var strip in strips) strip.enabled=true;
+                camera.targetTexture=target; camera.transform.position=oldPosition; camera.orthographicSize=oldSize;
+                RenderTexture.active=active;
+                foreach(var image in new[]{final,hidden,reference,empty}) if(image!=null) UnityEngine.Object.Destroy(image);
+                UnityEngine.Object.Destroy(texture); Controller.enabled=true;
+            }
+        }
+
+        private static Texture2D ReadCamera(Camera camera,RenderTexture target)
+        {
+            camera.Render(); RenderTexture.active=target;
+            var image=new Texture2D(target.width,target.height,TextureFormat.RGB24,false);
+            image.ReadPixels(new Rect(0,0,target.width,target.height),0,0); image.Apply(); return image;
+        }
+        private static bool Different(Color32 a,Color32 b) =>
+            Mathf.Abs(a.r-b.r)+Mathf.Abs(a.g-b.g)+Mathf.Abs(a.b-b.b)>8;
+
+        [UnityTest]
         public IEnumerator OrdinaryDeparturesUseTheirPreviewAndExplicitSeedsRemainReproducible()
         {
             var firstPreview = _campaign.NextDepartureSeed;

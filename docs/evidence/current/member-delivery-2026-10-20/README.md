@@ -28,4 +28,4 @@ PlayMode回归和额外冒烟通过InputSystem注入E/数字键，角色传送�
 
 本轮没有重新打Windows包，没有手工走完24seed、至少5条分支路线、完整一局或全分辨率/手柄验收。没有补造4号交付，没有新增样片绘制，也没有把其余六房、正式敌人/Boss、清雾内容、义肢、存档或赐福完整平衡标为完成。
 
-按成员区分原交付、本轮补齐和未完成项，见[六人状态](../../../handoffs/2026-10-20-分工交付状态.md)。详细记录：[地图](../week3-map-manual.md)、[赐福数据](../week3-blessing-data-review.md)、[赐福用例](../week3-blessing-san-test-cases.md)。
+按成员区分原交付、本轮补齐和未完成项，见[六人状态](../../../handoffs/DEVELOPMENT.md)。详细记录：[地图](../week3-map-manual.md)、[赐福数据](../week3-blessing-data-review.md)、[赐福用例](../week3-blessing-san-test-cases.md)。

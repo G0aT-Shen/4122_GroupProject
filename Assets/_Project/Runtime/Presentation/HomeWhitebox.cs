@@ -18,7 +18,7 @@ namespace Whisper.Presentation
     {
         [Serializable] public sealed class Polygon { public Vector2[] points; }
         [Serializable] public sealed class Obstacle { public string id; public Vector2[] points; }
-        [Serializable] public sealed class Layer { public string id,resource,sorting; public int[] rectPx; public Vector2 footPx; public int order; }
+        [Serializable] public sealed class Layer { public string id,resource,sorting; public int[] rectPx; public Vector2 footPx; public int order; public Vector2[] depthLinePx; }
         [Serializable] public sealed class Station { public string id,name,hint; public Vector2 pointPx; }
         [Serializable] public sealed class Npc { public string id,resource; public Vector2 footPx; public float scale=1; }
         [Serializable] public sealed class BoatData { public Vector2 footPx,boardingPx,seatPx,departureDirectionPx,ferrymanSeatPx; public string[] layers; }
@@ -35,6 +35,7 @@ namespace Whisper.Presentation
         private PhysicsMaterial2D _stone;
         private GameObject _lampRepair,_bossRelic;
         private readonly List<GameObject> _evidence=new();
+        private readonly List<UnityEngine.Sprite> _wallSprites=new();
         private Vector3 _boatRest,_ferrymanRest;
         private Vector3 _oarRest;
         public event Action<string> Interacted;
@@ -74,14 +75,13 @@ namespace Whisper.Presentation
             foreach(var layer in _layout.layers)
             {
                 if(Array.IndexOf(_layout.boat.layers,layer.resource)>=0) continue;
+                if(layer.sorting=="wall") { BuildWall(layer); continue; }
                 var renderer=Sprite(layer.id,layer.resource,transform,ToWorld(layer.footPx));
                 renderer.sortingOrder=layer.sorting=="y" ? YSortRenderer.CalculateSortingOrder(renderer.transform.position.y,1000,100) : layer.order;
                 if(layer.sorting=="y") renderer.gameObject.AddComponent<YSortRenderer>();
                 if(layer.sorting=="y" || (layer.sorting=="fixed" && layer.order>0))
                 {
-                    // Fixed quay walls can cover the pier even when the player is
-                    // south of their pivot. Use actual draw order and alpha coverage,
-                    // including the current animation silhouette, just like rooms.
+                    // Coverage follows actual draw order and the imported silhouette.
                     var occlusion=renderer.gameObject.AddComponent<EntranceLayerOccluder>();
                     occlusion.Configure(renderer.transform.localPosition.y,layer.sorting=="fixed");
                     occlusion.BindPlayer(_player);
@@ -149,6 +149,40 @@ namespace Whisper.Presentation
             if(r.sprite==null) Debug.LogError("Home sprite missing: "+resource,this);
             return r;
         }
+        private void BuildWall(Layer layer)
+        {
+            var source=Resources.Load<UnityEngine.Sprite>(layer.resource);
+            if(source==null || layer.depthLinePx==null || layer.depthLinePx.Length<2)
+                throw new InvalidOperationException("Home wall sprite or depth line missing: "+layer.id);
+            var root=new GameObject(layer.id).transform; root.SetParent(transform,false);
+            var rect=source.rect;
+            // Shared texture, disjoint rectangles: no pixel changes or texture copies.
+            // Narrow strips follow the diagonal masonry's contact with the floor.
+            for(var x=0;x<(int)rect.width;x+=16)
+            {
+                var width=Mathf.Min(16,(int)rect.width-x);
+                var centerPx=new Vector2(layer.rectPx[0]+x+width*.5f,layer.rectPx[1]+rect.height*.5f);
+                var foot=ToWorld(new Vector2(centerPx.x,WallDepthY(layer.depthLinePx,centerPx.x)));
+                var sprite=UnityEngine.Sprite.Create(source.texture,new Rect(rect.x+x,rect.y,width,rect.height),
+                    new Vector2(.5f,.5f),source.pixelsPerUnit,0,SpriteMeshType.FullRect);
+                sprite.name=layer.id+"_depth_"+x; sprite.hideFlags=HideFlags.DontSave;
+                _wallSprites.Add(sprite);
+                var obj=new GameObject("strip_"+x); obj.transform.SetParent(root,false);
+                obj.transform.position=ToWorld(centerPx);
+                var renderer=obj.AddComponent<SpriteRenderer>(); renderer.sprite=sprite;
+                obj.AddComponent<YSortRenderer>().SetFootOffsetY(foot.y-obj.transform.position.y);
+                var occlusion=obj.AddComponent<EntranceLayerOccluder>();
+                occlusion.Configure(foot.y-transform.position.y,false); occlusion.BindPlayer(_player);
+            }
+        }
+        private static float WallDepthY(Vector2[] line,float x)
+        {
+            var index=0;
+            while(index<line.Length-2 && x>line[index+1].x) index++;
+            var a=line[index]; var b=line[index+1];
+            if(b.x<=a.x) throw new InvalidOperationException("Home wall depth line must increase in X.");
+            return Mathf.LerpUnclamped(a.y,b.y,(x-a.x)/(b.x-a.x));
+        }
         private HomeStation? Nearest()
         {
             if(!isActiveAndEnabled || !InteractionsEnabled || _player==null) return null;
@@ -171,7 +205,11 @@ namespace Whisper.Presentation
         { if(OarPivot!=null)OarPivot.localRotation=Quaternion.Euler(0,0,stroke);var rope=transform.Find("mooring_rope");if(rope!=null)rope.gameObject.SetActive(false); }
         public void ResetFerry()
         { if(Boat!=null)Boat.position=_boatRest;if(Ferryman!=null)Ferryman.position=_ferrymanRest;PoseFerry(0);var rope=transform.Find("mooring_rope");if(rope!=null)rope.gameObject.SetActive(true);InteractionsEnabled=true; }
-        private void OnDestroy(){if(_stone!=null)Destroy(_stone);}
+        private void OnDestroy()
+        {
+            foreach(var sprite in _wallSprites) if(sprite!=null) Destroy(sprite);
+            if(_stone!=null)Destroy(_stone);
+        }
     }
     public sealed class HomeActorSort:MonoBehaviour
     {

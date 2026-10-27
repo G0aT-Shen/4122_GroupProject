@@ -16,3 +16,11 @@
 - 自动验证使用独立`SaveRootOverride`与`ProfilePathOverride`并在结束后恢复。只有显式提供隔离存档根目录时，测试档才可操作管理界面；单一调试档案不得连到真实玩家存档列表。用户的重新开始测试使用独立新档，原档与音量设置保留。
 
 最初入口收拢与存档管理见[前轮证据](../evidence/current/home-archive-save-refactor-2026-10-25/README.md)；左右分栏统一、航路合并与分类修正见[本轮证据](../evidence/current/home-directory-refactor-2026-10-25/README.md)。
+
+## NPC 会面与人物资源
+
+实际NPC保持「交互→高清立绘与当前阶段对白→详情」。骸对话后提供改造／记录话题；鸦承接原登船过程，详情确认才启程，船上取消返回码头。查看详情不自动消费资源，家具、档案与祷室不因为共用面板而附加NPC会面。
+
+骸、鸦立绘分别来自家图源稿中的plague-doctor-source.png和skeleton-ferryman-source.png，运行资源为Resources/UI/Npcs/doctor-portrait.png与ferryman-portrait.png；保留1024×1536透明原图，不放大160×192游戏Sprite或借用神明立绘。
+
+HomeFacilityController.OpenNpc、NpcConversationCanvasView与CampaignNarrativeBridge共享菜单／暂停状态，视图不直接覆盖时间倍率。确认先释放，页面交接保留0.18秒非缩放防连击与代数／帧检查；关闭后的旧回调失效。语音按[当前配音标准](local-dialogue-voice-current-standards.md)随句切换、遮挡暂停并清理。原始会面来源与实际检查见[NPC接入证据](../evidence/current/home-npc-proximity-2026-10-21/README.md)。

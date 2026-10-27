@@ -1,6 +1,7 @@
 #if UNITY_EDITOR
 using System;
 using System.Collections;
+using System.Linq;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -65,7 +66,9 @@ namespace Whisper.Tests.PlayMode
         private static IEnumerator NextRenderedFrame()
         {
             yield return null;
-            yield return new WaitForEndOfFrame();
+            // A second frame observes the previous LateUpdate's sorting and coverage
+            // in both interactive and batch Test Runner sessions.
+            yield return null;
         }
 
         private void SetSource(string family, string clip, int frame)
@@ -132,12 +135,56 @@ namespace Whisper.Tests.PlayMode
             _occlusion.BindPlayer(_player.transform);
         }
 
-        private void AssertFadedThisFrame()
+        private void AssertOpaqueOcclusionThisFrame()
         {
             Assert.That(_occlusion.CoversPlayer(), Is.True);
             Assert.That(_fade.IsOccluded, Is.True);
-            Assert.That(_foreground.color.a, Is.EqualTo(.42f).Within(.001f),
-                "A newly covered player must be visible on this rendered frame, including during a fast dash");
+            Assert.That(_foreground.color.a, Is.EqualTo(1f),
+                "Spatially closer artwork must stay opaque on every covered frame, including during a fast dash");
+        }
+
+        [UnityTest]
+        public IEnumerator EveryAuthoredMapKeepsAllForegroundOpaqueWithLegacyFadeSettings()
+        {
+            RemovePart();
+            var folders = new[] { RoomPrefabs.TrimEnd('/'), "Assets/_Project/Art/Environment/RoomExpansion48/PlayablePrefabs" };
+            var paths = UnityEditor.AssetDatabase.FindAssets("t:Prefab", folders)
+                .Select(UnityEditor.AssetDatabase.GUIDToAssetPath).OrderBy(path => path).ToArray();
+            Assert.That(paths.Length, Is.EqualTo(19), "Exercise all eight original rooms and eleven current room templates.");
+            var home = HomeWhitebox.Create(_fixture.transform, _player.transform);
+            yield return AssertAllForegroundOpaque(home.gameObject);
+            foreach (var path in paths)
+            {
+                var room = Object.Instantiate(UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>(path), _fixture.transform);
+                yield return AssertAllForegroundOpaque(room);
+                room.SetActive(false);
+                Object.Destroy(room);
+            }
+        }
+
+        private static IEnumerator AssertAllForegroundOpaque(GameObject map)
+        {
+            var foreground = map.GetComponentsInChildren<ForegroundOccluder2D>(true);
+            var artwork = map.GetComponentsInChildren<SpriteRenderer>(true);
+            Assert.That(artwork, Is.Not.Empty, map.name);
+            foreach (var renderer in artwork)
+                Assert.That(renderer.color.a, Is.EqualTo(1), map.name + "/" + renderer.name);
+            foreach (var part in foreground)
+            {
+                part.Configure(.9f, .28f, 7);
+                part.SetOccluded(true);
+                var layered = part.GetComponent<EntranceLayerOccluder>();
+                if (layered != null) layered.SetFadeEnabled(true);
+            }
+            yield return NextRenderedFrame();
+            foreach (var part in foreground)
+            {
+                Assert.That(part.GetComponent<SpriteRenderer>().color.a, Is.EqualTo(1), map.name + "/" + part.name);
+                part.SetOccluded(false);
+            }
+            yield return NextRenderedFrame();
+            foreach (var renderer in artwork)
+                Assert.That(renderer.color.a, Is.EqualTo(1), map.name + "/" + renderer.name);
         }
 
         [UnityTest]
@@ -159,11 +206,11 @@ namespace Whisper.Tests.PlayMode
             yield return NextRenderedFrame();
             Assert.That(_group.sortingOrder, Is.EqualTo(1350));
             Assert.That(_group.sortingOrder, Is.LessThan(_foreground.sortingOrder));
-            AssertFadedThisFrame();
+            AssertOpaqueOcclusionThisFrame();
         }
 
         [UnityTest]
-        public IEnumerator ActualDashBehindPierFadesWhenBothOldHeadAndTorsoPointsMiss()
+        public IEnumerator ActualDashBehindPierIsOccludedWhenBothOldHeadAndTorsoPointsMiss()
         {
             UseRoomPart("entrance", "rear_gate_pier");
             SetSource("CA01VideoTrial", "dash_s", 6);
@@ -173,34 +220,39 @@ namespace Whisper.Tests.PlayMode
             Assert.That(_group.sortingOrder, Is.LessThan(_foreground.sortingOrder));
             Assert.That(_occlusion.Covers(_player.transform.position + Vector3.up * 1.4f), Is.False);
             Assert.That(_occlusion.Covers(_player.transform.position + Vector3.up * .8f), Is.False);
-            AssertFadedThisFrame();
+            AssertOpaqueOcclusionThisFrame();
         }
 
         [UnityTest]
-        public IEnumerator HomePierQuayFadesForTheRealScaledHeroSouthOfItsPivot()
+        public IEnumerator HomeQuayDepthLeavesTheOuterPierInFrontAndKeepsInnerCoverageOpaque()
         {
             RemovePart();
             SetSource("CA01VideoTrial", "idle_f", 0);
             _hero.transform.localScale = Vector3.one * .8f;
             var home = HomeWhitebox.Create(_fixture.transform, _player.transform);
             _part = home.transform.Find("quay_east").gameObject;
-            BindPart();
-            Assert.That(_foreground.sprite.texture.isReadable, Is.True,
-                "The home cutout needs its own alpha silhouette, while hero textures stay non-readable.");
-            _player.transform.position = home.ToWorld(new Vector2(1205, 640));
+            var strips = _part.GetComponentsInChildren<EntranceLayerOccluder>();
+            Assert.That(strips.Length, Is.GreaterThan(1), "A diagonal quay cannot use one fixed foreground order.");
+            _player.transform.position = home.ToWorld(new Vector2(1198.22f, 672.88f));
             yield return NextRenderedFrame();
-            Assert.That(_player.transform.position.y, Is.LessThan(_part.transform.position.y),
-                "This pier approach was missed by the old player.y > cutout pivot.y condition.");
-            Assert.That(_foreground.sortingOrder, Is.GreaterThan(_group.sortingOrder));
-            Assert.That(_occlusion.Covers(_player.transform.position + Vector3.up * 1.3f), Is.False,
-                "A single head-height point also misses the actual shoulder and torso overlap.");
-            AssertFadedThisFrame();
-
-            _player.transform.position = home.ArrivalPoint;
-            yield return NextRenderedFrame();
-            Assert.That(_fade.IsOccluded, Is.False);
-            yield return new WaitForSeconds(.15f);
-            Assert.That(_foreground.color.a, Is.EqualTo(1).Within(.001f));
+            var covered = strips.Where(strip => strip.CoversPlayer()).ToArray();
+            Assert.That(covered, Is.Not.Empty, "Reproduce the screenshot's actual wall/hero pixel overlap.");
+            foreach(var strip in covered)
+            {
+                Assert.That(strip.GetComponent<SpriteRenderer>().sortingOrder, Is.LessThan(_group.sortingOrder),
+                    "A player already on the outer pier must draw in front of the quay.");
+                Assert.That(strip.GetComponent<ForegroundOccluder2D>().IsOccluded, Is.False);
+            }
+            var foundInnerCoverage = false;
+            for(var y=460;y<498 && !foundInnerCoverage;y+=2)
+            {
+                _player.transform.position = home.ToWorld(new Vector2(1374,y));
+                yield return NextRenderedFrame();
+                foundInnerCoverage = strips.Any(strip => strip.GetComponent<ForegroundOccluder2D>().IsOccluded);
+            }
+            Assert.That(foundInnerCoverage, Is.True, "The same wall must still occlude overlapping pixels behind its depth line.");
+            foreach(var strip in strips)
+                Assert.That(strip.GetComponent<SpriteRenderer>().color.a, Is.EqualTo(1));
         }
 
         [UnityTest]
@@ -211,7 +263,7 @@ namespace Whisper.Tests.PlayMode
             // This 16x16 source region is opaque on the forward shoulder and clear after mirroring.
             UseSyntheticForeground(16, new Vector3(1, 1.5f, 0));
             yield return NextRenderedFrame();
-            AssertFadedThisFrame();
+            AssertOpaqueOcclusionThisFrame();
 
             _hero.flipX = true;
             yield return NextRenderedFrame();
@@ -227,13 +279,13 @@ namespace Whisper.Tests.PlayMode
 
             _part.transform.position += Vector3.left * 1.25f;
             yield return NextRenderedFrame();
-            AssertFadedThisFrame();
+            AssertOpaqueOcclusionThisFrame();
             Assert.That(_player.transform.position, Is.EqualTo(Vector3.zero));
             Assert.That(_group.sortingOrder, Is.EqualTo(1000));
         }
 
         [UnityTest]
-        public IEnumerator TransparentHoleDoesNotFadeAndLeavingOcclusionRestoresAlphaSmoothly()
+        public IEnumerator NativeTransparentHoleStaysOpenAndCoverageNeverFadesTheArtwork()
         {
             SetSource("CA01VideoTrial", "idle_f", 0);
             _player.transform.position = Vector3.zero;
@@ -250,13 +302,23 @@ namespace Whisper.Tests.PlayMode
             _testTexture.SetPixels(colors);
             _testTexture.Apply();
             yield return NextRenderedFrame();
-            AssertFadedThisFrame();
+            AssertOpaqueOcclusionThisFrame();
+            _occlusion.SetFadeEnabled(true);
+            _fade.Configure(.9f, .28f, 7);
+            yield return NextRenderedFrame();
+            Assert.That(_occlusion.FadeEnabled, Is.False, "Legacy room binders cannot re-enable fading.");
+            AssertOpaqueOcclusionThisFrame();
 
             _player.transform.position = Vector3.right * 8;
             yield return NextRenderedFrame();
             Assert.That(_occlusion.CoversPlayer(), Is.False);
             Assert.That(_fade.IsOccluded, Is.False);
-            Assert.That(_foreground.color.a, Is.LessThan(1), "Leaving must preserve a smooth restoration instead of popping opaque");
+            Assert.That(_foreground.color.a, Is.EqualTo(1), "Leaving coverage must not start an alpha transition.");
+            _part.SetActive(false);
+            _foreground.color = new Color(.3f, .5f, .7f, .42f);
+            _part.SetActive(true);
+            Assert.That(_foreground.color, Is.EqualTo(new Color(.3f, .5f, .7f, 1)),
+                "Re-enabled foreground must restore opaque alpha while preserving its tint.");
             yield return new WaitForSeconds(.15f);
             Assert.That(_foreground.color.a, Is.EqualTo(1).Within(.001f));
         }

@@ -4,15 +4,15 @@
 
 > 文档编号：ENG-01 ｜ 阶段：六周 Demo 目标架构 ｜ 引擎：Unity 6000.6.2f1（URP 2D）｜ 美术目标：主角、敌人、地图视觉资源统一 PPU 48；环境 16×16 为逻辑网格
 > 适用对象：学生团队 6 人（程序 2–3 人），先跑通垂直切片。
-> 修订：2026-10-01 —— 按 ADR-0016 与 Art Bible v1.8 确立游戏内主角、敌人与地图视觉资源 PPU 48 的统一目标；现有敌人和环境贴图及 Unity 导入设置仍待高精度资源替换后迁移，环境 16×16 继续作为逻辑坐标网格。
+> 修订：2026-10-28；保留2026-10-01确立的PPU48目标。正式入口、沉水广场及11套扩展环境已使用PPU48；现有敌人／Boss占位图仍有PPU24，不能宣称全部资产迁移完成。环境16×16继续作为逻辑坐标网格。
 
 ## 当前实现与目标架构的边界
 
 2026-10-20地图增量：入口后正常路线6–8房（含特殊房，不计入口与Boss），保留3房后San≥40提前Boss及单向推进。原入口与首战沉水广场保留，11套PPU48新增环境已接入独立JSON多边形碰撞、门位、交互、遮挡及`RoomNavigation2D`敌人绕障寻路；运行目录为原8项兼容引用加11项新增引用。以下描述保留较早架构边界，当前实现与验证见[项目基线](../docs/current-baseline.md)和[地图玩法证据](../docs/evidence/current/room-expansion-gameplay-2026-10-20/README.md)，深度难度缩放仍未实现。
 
-当前代码位于 `Assets/_Project/Runtime/`，编辑器工具位于 `Assets/_Project/Editor/`；`DrownedPortCampaign`用八种模板呈现seed房图首片，节点ID独立保存清房和奖励。RoomGraph与BlessingService已提供种子复现、单向分支与汇合、入口/战后同神三选一、持有及成本接口；完整赐福效果和构筑仍待接入。入口用单张图及JSON多边形，其他房间用分层图及CSV；正交相机覆盖贴图边界，当前HUD与临时奖励界面为IMGUI，正式UI按ADR-0010接入。
+当前代码位于 `Assets/_Project/Runtime/`，编辑器工具位于 `Assets/_Project/Editor/`。`DrownedPortCampaign`按节点ID保存清房和奖励，正式房间采用分层美术与独立碰撞数据；`RoomGraph`和`BlessingService`提供单向分支与汇合、入口／战后同神最多三选一、持有及成本接口，18条赐福已连接战斗效果，完整构筑平衡仍待验收。开始菜单、HUD、档案、对白、家具与赐福均已使用Canvas／uGUI／TextMeshPro；旧IMGUI和UI Toolkit仍用于技术场景或兼容路径，不是当前正式界面。
 
-以下ServiceLocator、EventBus、完整地图候选策略、加法场景加载、Tilemap和完整存档属于目标设计，尚未全部落地。正式决策以 `docs/decisions/` 为准；现行代码接口见 [房图与赐福接口](../docs/development/房图与赐福接口.md)，材料入口见 [文档索引](../docs/README.md)。
+当前永久进度由`NarrativeProgressStore`与`SaveSlotStore`管理，Schema4兼容1–4，已有独立存档管理与未来版本写入保护；独立Windows应用重启验收仍未完成。以下管理器、ServiceLocator、EventBus、加法加载、Tilemap与示例SO接口是目标架构说明，不代表当前代码已经采用，也不能覆盖实际单向房图、存档与界面契约。正式决策以 `docs/decisions/` 为准，实际接口见[房图与赐福接口](../docs/development/房图与赐福接口.md)，完成状态统一见[项目基线](../docs/current-baseline.md)。
 
 ## 1. 架构总览：三层 + 管理器
 
@@ -63,15 +63,15 @@ Assets/
 
 ## 4. 核心系统模块与接口
 
-- **SanSystem**：`int Current/Max`，以事件结算 San 增减；持续区域效果也必须按固定事件间隔结算，避免浮点累积。阈值事件 `OnSanThresholdCrossed(int value)` 通过 `EventBus` 广播。Boss 入口策略统一由 `BossEntryPolicy.ShouldShowBossOption(passedRooms, sanSnapshot)` 判定：本层已通过房间数 `< 3` 时硬屏蔽；否则仅当 `sanSnapshot >= 40` 时显示 Boss 选项。推进界面打开时生成一次快照，界面存续期内不重算、不动态刷新；不加载幻觉房、不使用物理挡门、不显示 San 不足提示。San 低时叠加视觉滤镜（ChromAberration + Vignette）。
-- **BlessingSystem**：`RollThree(GodSO, int currentSan, int currentSanCap)` 根据 `currentSan/currentSanCap` 选取稀有度权重，再从池中抽 3 个（去重 + 排除已满层）；`Apply(BlessingSO)` 叠层并触发 `IBlessingEffect`。选择成本在确认卡牌后扣除，主动效果 San 成本在效果触发时扣除。结算顺序：**先乘区后加区**，集中式 `StatBlock` 重算避免多次伤害脏数据。
+- **SanSystem**：当前单一状态源为`SanState`，通过`SanChanged(SanChange)`报告实际变化，`SanTransactions`封装来源结算。Boss准入要求清完至少3个非入口／Boss房且San≥40；低San、上限至少40、无前方可达未用休整且回稳未用时提供“回稳至40后挑战”，实际确认前往Boss才消费，开菜单或继续探索不消费。San0触发休整避难、恢复20并结算局内损失；保留中断房实例，仅允许返回中断处。现行表现包括不透明、会追逐并作无伤害攻击的八向幻视，不以旧滤镜方案替代已接入表现。
+- **BlessingSystem**：当前`BlessingService`先按权重选神，再按San比例调整该神稀有度权重，从尚未持有的卡中抽最多3张；同ID每局只获得一次，剩余不足3张时保留实际数量，池耗尽时完成奖励。取消保留候选缓存，确认去重；选择成本和主动效果成本独立结算，战斗表现监听实际确认事件。SO／`IBlessingEffect`是目标配置接口，不代表当前已采用或允许同卡重复叠层。
 - **LimbSystem**：`Equip(LimbSO, slot)`、`LevelUp(slot)`，义肢提供 `StatBlock` 修正与技能解锁 `UnlockSkill()`；装配不同部位触发 San 代价与幻觉。接口 `ILimbProvider.GetModifiers()`。
-- **RoomGeneration**：`RoomGraphService.Generate(seed, layerCount)` 基于**带随机种子的图生成**，产出拓扑（`RoomNode` 列表 + 边），保证 Boss 房必达、每层至少 2 分支、至少 1 个休整房与 Boss 干路连通。运行时允许沿已生成边回溯；若当前终端没有可达未使用休整房，触发每层一次的免费回稳事件。使用 `System.Random(seed)`，**不用 `UnityEngine.Random`**（全局状态不可控）。
+- **RoomGeneration**：当前由`RoomGraphGenerator.Generate(seed)`生成入口后6–8房的单向分支与汇合，至少包含一个休整房；已访问节点不可自由返回，San避难恢复单独处理。完整2–3候选策略仍是目标。使用局部`System.Random(seed)`；同seed复现房图，奖励复现还要求相同San、持有卡和候选缓存等上下文。回稳按上文实际确认Boss时消费，不在打开推进界面时自动结算。
 - **CombatSystem**：`DamageContext{amount, source, type, crit}` → `CombatService.Resolve()`，统一处理无敌帧、击退、San 联动。
-- **RunStateSystem**：局内状态（San、赐福、义肢、当前房间图）只保存在运行时内存中，死亡、重开或退出后清空；不支持局内断点续玩。
-- **MetaProgressionSaveService**：局外元进度必须持久化到 `Application.persistentDataPath` 下的 JSON。Schema v1 至少包含 `schemaVersion`、`oracleScraps`、`unlockedLimbTemplates`、`startingBlessingPool`、`sanMaxBonus`、`whisperChapterIds` 与 `discoveredGodNames`。写入采用临时文件 + 原子替换；启动时校验版本与必需字段，损坏时读取 `.bak` 并回退到默认存档。死亡 / 回城 / 击败 Boss 后写入，重启时读取；不保存当前房间、San、赐福或战斗中的临时状态。
+- **RunStateSystem**：San、局内赐福、当前房图与战斗实例不用于断点续玩，新出发时重新初始化；义肢模板、等级、装卸配置、档案和真实剧情事实属于永久进度，不能随临时战斗状态清空。
+- **永久进度存储**：当前为`NarrativeProgressStore`的Schema4与`SaveSlotStore`的独立存档目录，位于`Application.persistentDataPath`。保存永久成长、义肢配置、档案、会面和跨局叙事事实，局内资源结算标记用于一次性记账，不提供房间／San／战斗断点恢复。写入采用临时文件加原子替换；交易或剧情保存失败不发放成功结果，可重试。
 
-**存档迁移与用户提示（Demo 冻结）**：只接受 Schema v1；未知版本、缺少必需字段或主文件校验失败时，先验证 `.bak`。`.bak` 有效则恢复并显示「存档已恢复」；主文件与 `.bak` 均无效则创建 v1 默认存档并显示「存档损坏，已创建新存档」。提示只在主菜单显示一次，不阻塞进入新游戏；原损坏文件保留为 `.corrupt` 供 QA 取证。永久元进度不因局内崩溃损失而改变。
+**存档恢复与版本保护（现行）**：按主文件、`.bak`、`.tmp`顺序校验，兼容Schema1–4；任一候选包含高于4的未来版本时保护写入，即使另有可用旧备份也不能覆盖新版本。主文件无效时可读有效备份／临时文件，均无有效数据时使用默认进度并保留诊断；不能将未知未来版本当损坏存档重建覆盖。当前提供`LastLoadWarning`／保存错误通路，不把旧计划中的一次性主菜单弹窗或`.corrupt`归档写成已实现。San崩溃只扣当局资源，永久资源不受影响。
 
 ## 5. 目标架构取舍（正式 ADR 见 docs/decisions/）
 

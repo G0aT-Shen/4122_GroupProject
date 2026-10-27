@@ -65,7 +65,7 @@ namespace Whisper.Presentation
                 var foot = ToWorld(new Vector2(0, cut.footY)).y;
                 renderer.sortingOrder = cut.@fixed ? 3000 : YSortRenderer.CalculateSortingOrder(foot, 1000, 100) + 1;
                 var fade = renderer.gameObject.AddComponent<ForegroundOccluder2D>();
-                fade.Configure(1, .42f, 6);
+                fade.Configure(1, 1, 0);
                 _occluders.Add(new Occlusion { renderer = renderer, fade = fade, footY = foot, fixedOrder = cut.@fixed });
             }
             var flames = Frames("flame", 4);

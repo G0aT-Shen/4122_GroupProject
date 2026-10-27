@@ -1,0 +1,33 @@
+using System;
+using System.IO;
+using System.Linq;
+using UnityEditor;
+using UnityEngine;
+using Whisper.Presentation;
+
+public static class HomeWallImportValidation
+{
+    public static void Run()
+    {
+        var layout=JsonUtility.FromJson<HomeWhitebox.Layout>(File.ReadAllText("Assets/_Project/Resources/Home/layout.json"));
+        var walls=layout.layers.Where(layer=>layer.sorting=="wall").ToArray();
+        if(walls.Length!=6) throw new InvalidOperationException("Expected all six quay walls.");
+        foreach(var wall in walls)
+        {
+            var importer=(TextureImporter)AssetImporter.GetAtPath("Assets/_Project/Resources/"+wall.resource+".png");
+            importer.isReadable=false; importer.SaveAndReimport();
+        }
+        Whisper.Editor.HomeArtBuilder.Build();
+        foreach(var wall in walls)
+        {
+            var path="Assets/_Project/Resources/"+wall.resource+".png";
+            var importer=(TextureImporter)AssetImporter.GetAtPath(path);
+            var sprite=AssetDatabase.LoadAssetAtPath<Sprite>(path);
+            if(!importer.isReadable || !sprite.texture.isReadable)
+                throw new InvalidOperationException("Reimport disabled required wall alpha reads: "+wall.id);
+            sprite.texture.GetPixel(0,0);
+        }
+        File.WriteAllText("quay-import-results.json","{\"wall_count\":6,\"injected_unreadable\":6,\"restored_readable\":6,\"passed\":true}");
+        Debug.Log("Home wall importer: 6/6 unreadable textures repaired through HomeArtBuilder.Build.");
+    }
+}
