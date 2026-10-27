@@ -51,6 +51,15 @@ namespace Whisper.Editor
             Directory.CreateDirectory(SceneRoot);
             Directory.CreateDirectory(EvidenceRoot);
             AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+            // Preflight the whole pack before changing the first importer or writing a prefab.
+            foreach (var room in pack.rooms)
+            {
+                if (room.canvasPx == null || room.canvasPx.Length != 2)
+                    throw new InvalidOperationException("Invalid room canvas: " + room.id);
+                RoomArtworkImporter.ValidateSources(Layers.Concat(new[] { "composite", "plate_reference" })
+                    .Select(layer => ArtRoot + "/" + room.id + "/" + layer + ".png").ToArray(),
+                    new Vector2Int(room.canvasPx[0], room.canvasPx[1]));
+            }
             var imports = new List<ImportProof>();
             foreach (var room in pack.rooms)
             {
@@ -120,24 +129,7 @@ namespace Whisper.Editor
         private static void ImportTexture(string path)
         {
             AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport);
-            var importer = AssetImporter.GetAtPath(path) as TextureImporter;
-            if (importer == null) throw new InvalidOperationException("Missing texture importer: " + path);
-            importer.textureType = TextureImporterType.Sprite;
-            importer.spriteImportMode = SpriteImportMode.Single;
-            importer.spritePixelsPerUnit = 48;
-            var settings = new TextureImporterSettings();
-            importer.ReadTextureSettings(settings);
-            settings.spriteMeshType = SpriteMeshType.FullRect;
-            importer.SetTextureSettings(settings);
-            importer.filterMode = FilterMode.Point;
-            importer.textureCompression = TextureImporterCompression.Uncompressed;
-            importer.mipmapEnabled = false;
-            importer.wrapMode = TextureWrapMode.Clamp;
-            importer.alphaIsTransparency = true;
-            importer.npotScale = TextureImporterNPOTScale.None;
-            importer.maxTextureSize = 4096;
-            importer.isReadable = false;
-            importer.SaveAndReimport();
+            RoomArtworkImporter.Import(path, false);
         }
 
         private static GameObject BuildRoom(Room room, Material material)

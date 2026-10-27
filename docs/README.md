@@ -1,6 +1,8 @@
 # 现行文档索引
 
-更新：2026-10-25。项目现行范围以[当前基线](current-baseline.md)为准；按日期整理的实现、用户反馈、验证与限制见[完整开发时间线](handoffs/DEVELOPMENT.md)。
+更新：2026-10-28。项目现行范围以[当前基线](current-baseline.md)为准；按日期整理的实现、用户反馈、验证与限制见[完整开发时间线](handoffs/DEVELOPMENT.md)。
+
+2026-10-28：[现行房间导入核查与修复](evidence/current/room-art-import-2026-10-28/README.md)。正式六房已采用PPU48／4096；修复两个现行入口的平台覆盖残留和构建前源图检查，9项导入回归及5项正式资源副本／故障注入验证通过。
 
 2026-10-25 最新：[中英文切换与英文配音](evidence/current/localization-2026-10-25/README.md)。1,248条文本提供英文，401条新增录音加79条噬渊无词录音覆盖480项；最近一次全量EditMode294/294、PlayMode230/230。逐句人工试听和完整试玩仍未完成。
 
