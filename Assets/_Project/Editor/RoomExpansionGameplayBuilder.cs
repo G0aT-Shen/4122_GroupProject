@@ -21,6 +21,7 @@ namespace Whisper.Editor
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("Exit Play Mode first.");
             AssetDatabase.Refresh();
+            foreach (var id in CampaignRoomCatalog.ExpansionIds) ValidateRoomSources(id);
             Directory.CreateDirectory(Root + "/PlayablePrefabs");
             foreach (var id in CampaignRoomCatalog.ExpansionIds) BuildPrefab(id);
             var scene = EditorSceneManager.OpenScene(DrownedPortPlayableBuilder.ScenePath);
@@ -80,33 +81,40 @@ namespace Whisper.Editor
             finally { UnityEngine.Object.DestroyImmediate(root); }
         }
 
+        private static void ValidateRoomSources(string id)
+        {
+            var folder = Root + "/GameplaySprites/" + id;
+            var slices = JsonUtility.FromJson<Slices>(File.ReadAllText(folder + "/slices.json"));
+            if (slices?.canvasPx == null || slices.canvasPx.Length != 2 || slices.pieces == null)
+                throw new InvalidOperationException("Invalid gameplay room slices: " + id);
+            var canvas = new Vector2Int(slices.canvasPx[0], slices.canvasPx[1]);
+            RoomArtworkImporter.ValidateSource(Root + "/" + id + "/ground.png", canvas);
+            RoomArtworkImporter.ValidateSources(new[] { "architecture", "props", "foreground" }
+                .Select(layer => folder + "/" + layer + ".png").ToArray(), canvas);
+            foreach (var piece in slices.pieces)
+            {
+                var rect = piece.rect;
+                if (rect == null || rect.Length != 4 || rect[0] < 0 || rect[1] < 0 ||
+                    rect[2] > canvas.x || rect[3] > canvas.y || rect[2] <= rect[0] || rect[3] <= rect[1])
+                    throw new InvalidOperationException("Invalid room object rectangle: " + id + "/" + piece.file);
+                RoomArtworkImporter.ValidateSource(folder + "/" + piece.file,
+                    new Vector2Int(rect[2] - rect[0], rect[3] - rect[1]));
+            }
+        }
+
         public static void RebuildCathedral()
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("Exit Play Mode first.");
             AssetDatabase.Refresh();
+            ValidateRoomSources(ChapelPipeNetwork.RoomId);
             BuildPrefab(ChapelPipeNetwork.RoomId);
             AssetDatabase.SaveAssets();
         }
 
         private static void AddLayer(GameObject root, string name, string path, int order, Vector2 center, bool fade)
         {
-            var importer = AssetImporter.GetAtPath(path) as TextureImporter;
-            if (importer == null) throw new InvalidOperationException("Import missing: " + path);
-            var settings = new TextureImporterSettings();
-            importer.ReadTextureSettings(settings);
-            settings.spriteMeshType = SpriteMeshType.FullRect;
-            importer.SetTextureSettings(settings);
-            importer.textureType = TextureImporterType.Sprite;
-            importer.spriteImportMode = SpriteImportMode.Single;
-            importer.spritePixelsPerUnit = 48;
-            importer.filterMode = FilterMode.Point;
-            importer.wrapMode = TextureWrapMode.Clamp;
-            importer.textureCompression = TextureImporterCompression.Uncompressed;
-            importer.mipmapEnabled = false;
-            importer.npotScale = TextureImporterNPOTScale.None;
-            importer.maxTextureSize = 4096;
-            importer.isReadable = fade; // Alpha silhouette tests require readable derived sprites only.
-            importer.SaveAndReimport();
+            // Alpha silhouette tests require readable derived sprites only.
+            RoomArtworkImporter.Import(path, fade);
             var obj = new GameObject(name);
             obj.transform.SetParent(root.transform, false);
             obj.transform.localPosition = center;

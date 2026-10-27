@@ -204,7 +204,7 @@ env_tile_stone_02.png ｜ ui_icon_blessing_abyss.png
 
 - **主角、敌人和地图视觉资源 PPU = 48**；环境的 16×16 网格只定义逻辑坐标。三类资源按统一像素密度重制；不得仅改 Importer PPU 或放大旧 PNG 冒充高精度。碰撞体始终按实体脚底和逻辑空间定义，不按透明画布扩大；
 - **Filter Mode = Point (no filter)**；**Compression = None**（像素画保真，仅大背景图可用 HQ）；
-- Sprite Mode = Multiple，关闭 Mip Maps，Wrap = Clamp，Max Size ≥ 2048。
+- Sprite Mode 按资源用途选择：完整房间单层图和独立裁切物件用 Single，切片图集用 Multiple；关闭 Mip Maps，Wrap = Clamp，玩法贴图 Max Size ≥ 4096（与 E-5、ADR-0016 一致）。
 
 **资产清单与优先级**：
 
