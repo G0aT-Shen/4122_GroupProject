@@ -1,0 +1,889 @@
+{
+  "author": "Shen Hanyang",
+  "date": "2026-11-04",
+  "method": "Latest recorded result per full test name, with per-case source SHA-256. No failed or skipped case omitted.",
+  "sourceRuns": [
+    {
+      "artifact": "critical-playmode.xml",
+      "sha256": "ebdd45ba21d34fb839cecfc701708c0e634d28f25a67eb5f83178be8b1220621",
+      "total": 19,
+      "passed": 12,
+      "failed": 7,
+      "skipped": 0,
+      "start": "2026-11-03 18:06:36Z",
+      "end": "2026-11-03 18:06:54Z"
+    },
+    {
+      "artifact": "affected-playmode-regression-final.xml",
+      "sha256": "f4ca13cd462a3f38d603107beaef6d85acd40008afff45eb9c5b70410db2b19c",
+      "total": 98,
+      "passed": 93,
+      "failed": 5,
+      "skipped": 0,
+      "start": "2026-11-04 03:42:27Z",
+      "end": "2026-11-04 03:49:35Z"
+    },
+    {
+      "artifact": "dialogue-and-ready-playmode.xml",
+      "sha256": "76e279fa4a9d53fbb9354cc6e9531c185ec0fbec5075e15570e128267efdd6f4",
+      "total": 22,
+      "passed": 19,
+      "failed": 3,
+      "skipped": 0,
+      "start": "2026-11-04 03:54:05Z",
+      "end": "2026-11-04 03:55:22Z"
+    },
+    {
+      "artifact": "dialogue-playmode-final.xml",
+      "sha256": "04076f6691e65f758a398428e98cab71c732e1459cf1885fdc3bd7e73dc16722",
+      "total": 12,
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0,
+      "start": "2026-11-04 03:57:25Z",
+      "end": "2026-11-04 03:58:52Z"
+    }
+  ],
+  "cases": [
+    {
+      "name": "Whisper.Tests.PlayMode.BossModalDialoguePlayModeTests.AnExchangeUsesTheDivineLayoutAndFreezesCombatUntilTheLastManualConfirmation",
+      "result": "Passed",
+      "duration": "8.052444",
+      "sourceArtifact": "dialogue-playmode-final.xml",
+      "sourceSha256": "04076f6691e65f758a398428e98cab71c732e1459cf1885fdc3bd7e73dc16722"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BossModalDialoguePlayModeTests.BossAndPlayerRecordingsSwitchWithTheVisibleSentenceAndStopOnDeath",
+      "result": "Passed",
+      "duration": "1.979723",
+      "sourceArtifact": "dialogue-playmode-final.xml",
+      "sourceSha256": "04076f6691e65f758a398428e98cab71c732e1459cf1885fdc3bd7e73dc16722"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BossModalDialoguePlayModeTests.EveryPhaseCanSupersedeThePreviousExchangeAndDeathOrRestartNeverLeavesAPauseLock",
+      "result": "Passed",
+      "duration": "4.035996",
+      "sourceArtifact": "dialogue-playmode-final.xml",
+      "sourceSha256": "04076f6691e65f758a398428e98cab71c732e1459cf1885fdc3bd7e73dc16722"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BossModalDialoguePlayModeTests.KeyboardAndGamepadRequireAReleasedConfirmationForEachSentence",
+      "result": "Passed",
+      "duration": "2.505267",
+      "sourceArtifact": "dialogue-playmode-final.xml",
+      "sourceSha256": "04076f6691e65f758a398428e98cab71c732e1459cf1885fdc3bd7e73dc16722"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BossModalDialoguePlayModeTests.PlayerAndCounterpartReuseOneLeftPortraitSlotForBothDivinePhasesAndTheBoss",
+      "result": "Passed",
+      "duration": "2.507281",
+      "sourceArtifact": "dialogue-playmode-final.xml",
+      "sourceSha256": "04076f6691e65f758a398428e98cab71c732e1459cf1885fdc3bd7e73dc16722"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BossModalDialoguePlayModeTests.SettingsAndArchivesCoverTheSamePausedSentenceAndLeavingTheRoomReleasesTheBossPause",
+      "result": "Passed",
+      "duration": "2.209684",
+      "sourceArtifact": "dialogue-playmode-final.xml",
+      "sourceSha256": "04076f6691e65f758a398428e98cab71c732e1459cf1885fdc3bd7e73dc16722"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CA01WeaponTrailPlayModeTests.AuthoredEightDirectionsSelectIndependentKeysAndNeverMirrorOrRetargetMidAttack",
+      "result": "Passed",
+      "duration": "0.359296",
+      "sourceArtifact": "dialogue-and-ready-playmode.xml",
+      "sourceSha256": "76e279fa4a9d53fbb9354cc6e9531c185ec0fbec5075e15570e128267efdd6f4"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CA01WeaponTrailPlayModeTests.ComboChangesSourceClipAndEarlyDashCancelLeavesNoWeaponTrace",
+      "result": "Passed",
+      "duration": "0.821675",
+      "sourceArtifact": "dialogue-and-ready-playmode.xml",
+      "sourceSha256": "76e279fa4a9d53fbb9354cc6e9531c185ec0fbec5075e15570e128267efdd6f4"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CA01WeaponTrailPlayModeTests.EightDirectionContactUsesItsOwnMarkerAndTipOnceAcrossImpactAndReenable",
+      "result": "Passed",
+      "duration": "0.341738",
+      "sourceArtifact": "dialogue-and-ready-playmode.xml",
+      "sourceSha256": "76e279fa4a9d53fbb9354cc6e9531c185ec0fbec5075e15570e128267efdd6f4"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CA01WeaponTrailPlayModeTests.ReadyLibraryResyncsTheMissedSecondComboAndDeathLeavesTheNewAttack",
+      "result": "Passed",
+      "duration": "0.411886",
+      "sourceArtifact": "dialogue-and-ready-playmode.xml",
+      "sourceSha256": "76e279fa4a9d53fbb9354cc6e9531c185ec0fbec5075e15570e128267efdd6f4"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CA01WeaponTrailPlayModeTests.RealSkillGroundImpactUsesTheRenderedWeaponTipOnceAndPendingCallbacksCannotLeak",
+      "result": "Passed",
+      "duration": "0.240597",
+      "sourceArtifact": "dialogue-and-ready-playmode.xml",
+      "sourceSha256": "76e279fa4a9d53fbb9354cc6e9531c185ec0fbec5075e15570e128267efdd6f4"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CA01WeaponTrailPlayModeTests.ReenabledVisualRecoversTheContactPoseDuringImpactStop",
+      "result": "Passed",
+      "duration": "0.232164",
+      "sourceArtifact": "dialogue-and-ready-playmode.xml",
+      "sourceSha256": "76e279fa4a9d53fbb9354cc6e9531c185ec0fbec5075e15570e128267efdd6f4"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CA01WeaponTrailPlayModeTests.ReenabledVisualResamplesAnAttackThatAdvancedWhileDisabled",
+      "result": "Passed",
+      "duration": "0.258855",
+      "sourceArtifact": "dialogue-and-ready-playmode.xml",
+      "sourceSha256": "76e279fa4a9d53fbb9354cc6e9531c185ec0fbec5075e15570e128267efdd6f4"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CA01WeaponTrailPlayModeTests.ReenabledVisualUsesTheNewComboRatherThanTheMissedAttackEvent",
+      "result": "Passed",
+      "duration": "0.363814",
+      "sourceArtifact": "dialogue-and-ready-playmode.xml",
+      "sourceSha256": "76e279fa4a9d53fbb9354cc6e9531c185ec0fbec5075e15570e128267efdd6f4"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CA01WeaponTrailPlayModeTests.RetiredComparisonKeysKeepCurrentContactFrameAndCancelClearsIt",
+      "result": "Passed",
+      "duration": "0.186205",
+      "sourceArtifact": "dialogue-and-ready-playmode.xml",
+      "sourceSha256": "76e279fa4a9d53fbb9354cc6e9531c185ec0fbec5075e15570e128267efdd6f4"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CA01WeaponTrailPlayModeTests.SkillContactTracksTheActualMirroredHeroFrameAndHoldsDuringImpactStop",
+      "result": "Passed",
+      "duration": "0.837833",
+      "sourceArtifact": "dialogue-and-ready-playmode.xml",
+      "sourceSha256": "76e279fa4a9d53fbb9354cc6e9531c185ec0fbec5075e15570e128267efdd6f4"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignEncounterTransitionPlayModeTests.APlayerOnTheWarnedPointCannotReceiveAnOverlappingSpawn",
+      "result": "Passed",
+      "duration": "2.728906",
+      "sourceArtifact": "critical-playmode.xml",
+      "sourceSha256": "ebdd45ba21d34fb839cecfc701708c0e634d28f25a67eb5f83178be8b1220621"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignEncounterTransitionPlayModeTests.DeathOrReplacingTheRoomCancelsAllPendingBirths",
+      "result": "Passed",
+      "duration": "3.471637",
+      "sourceArtifact": "critical-playmode.xml",
+      "sourceSha256": "ebdd45ba21d34fb839cecfc701708c0e634d28f25a67eb5f83178be8b1220621"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignEncounterTransitionPlayModeTests.EntryWarningAndEmergenceHaveNoLiveCollidersOrContactDamage",
+      "result": "Passed",
+      "duration": "1.556236",
+      "sourceArtifact": "critical-playmode.xml",
+      "sourceSha256": "ebdd45ba21d34fb839cecfc701708c0e634d28f25a67eb5f83178be8b1220621"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignEncounterTransitionPlayModeTests.PausingAndResumingRestartsTheWarningWithoutDuplicatingWaveNumbers",
+      "result": "Passed",
+      "duration": "2.353302",
+      "sourceArtifact": "critical-playmode.xml",
+      "sourceSha256": "ebdd45ba21d34fb839cecfc701708c0e634d28f25a67eb5f83178be8b1220621"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignEncounterTransitionPlayModeTests.UnlockCompletesOnceAndReducedMotionStillReachesTheSameTerminalState",
+      "result": "Passed",
+      "duration": "0.806128",
+      "sourceArtifact": "critical-playmode.xml",
+      "sourceSha256": "ebdd45ba21d34fb839cecfc701708c0e634d28f25a67eb5f83178be8b1220621"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignEncounterTransitionPlayModeTests.WaveGapKeepsMusicAndClearBeatPrecedesOneWorldReward",
+      "result": "Passed",
+      "duration": "4.067220",
+      "sourceArtifact": "critical-playmode.xml",
+      "sourceSha256": "ebdd45ba21d34fb839cecfc701708c0e634d28f25a67eb5f83178be8b1220621"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignMusicPlayModeTests.BossOnlySwitchesToVeilAtItsThirdPhaseAndStopsBeforeVictoryReward",
+      "result": "Passed",
+      "duration": "5.252545",
+      "sourceArtifact": "affected-playmode-regression-final.xml",
+      "sourceSha256": "f4ca13cd462a3f38d603107beaef6d85acd40008afff45eb9c5b70410db2b19c"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignMusicPlayModeTests.DeathFadesOutAndRapidRestartsOrHudReenableKeepExactlyTwoMusicSources",
+      "result": "Passed",
+      "duration": "3.487768",
+      "sourceArtifact": "affected-playmode-regression-final.xml",
+      "sourceSha256": "f4ca13cd462a3f38d603107beaef6d85acd40008afff45eb9c5b70410db2b19c"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignMusicPlayModeTests.EntranceThenTwoCombatWavesKeepOneCombatCueUntilTheRoomIsCleared",
+      "result": "Passed",
+      "duration": "4.542176",
+      "sourceArtifact": "affected-playmode-regression-final.xml",
+      "sourceSha256": "f4ca13cd462a3f38d603107beaef6d85acd40008afff45eb9c5b70410db2b19c"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignMusicPlayModeTests.LaterEncountersResumeCombatAfterExplorationHasReleasedItsDeck",
+      "result": "Passed",
+      "duration": "11.969437",
+      "sourceArtifact": "affected-playmode-regression-final.xml",
+      "sourceSha256": "f4ca13cd462a3f38d603107beaef6d85acd40008afff45eb9c5b70410db2b19c"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignMusicPlayModeTests.MusicSliderControlsBothCrossfadeSourcesAndMenuKeepsTheCueRunningAtLowerGain",
+      "result": "Passed",
+      "duration": "6.479517",
+      "sourceArtifact": "affected-playmode-regression-final.xml",
+      "sourceSha256": "f4ca13cd462a3f38d603107beaef6d85acd40008afff45eb9c5b70410db2b19c"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignMusicPlayModeTests.OversizedHitRevealsAndHealsTrueFormBeforeASecondHitCanDefeatIt",
+      "result": "Passed",
+      "duration": "1.940519",
+      "sourceArtifact": "affected-playmode-regression-final.xml",
+      "sourceSha256": "f4ca13cd462a3f38d603107beaef6d85acd40008afff45eb9c5b70410db2b19c"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignNarrativePlayModeTests.BossDeathIsDurableBeforeRewardAndVictoryReturnsThroughTheRealButton",
+      "result": "Passed",
+      "duration": "11.823175",
+      "sourceArtifact": "affected-playmode-regression-final.xml",
+      "sourceSha256": "f4ca13cd462a3f38d603107beaef6d85acd40008afff45eb9c5b70410db2b19c"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignNarrativePlayModeTests.CancelledConversationResumesItsLineAndOtherGodsKeepTheirOwnFirstMeeting",
+      "result": "Passed",
+      "duration": "1.126312",
+      "sourceArtifact": "affected-playmode-regression-final.xml",
+      "sourceSha256": "f4ca13cd462a3f38d603107beaef6d85acd40008afff45eb9c5b70410db2b19c"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignNarrativePlayModeTests.CompletedConversationsRevealNamesOnTheSecondMeetingWithoutChangingSeededRewards",
+      "result": "Passed",
+      "duration": "1.266302",
+      "sourceArtifact": "affected-playmode-regression-final.xml",
+      "sourceSha256": "f4ca13cd462a3f38d603107beaef6d85acd40008afff45eb9c5b70410db2b19c"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignNarrativePlayModeTests.DebugDefeatCannotCreatePermanentIncomeOrADeathFragment",
+      "result": "Passed",
+      "duration": "1.681890",
+      "sourceArtifact": "affected-playmode-regression-final.xml",
+      "sourceSha256": "f4ca13cd462a3f38d603107beaef6d85acd40008afff45eb9c5b70410db2b19c"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignNarrativePlayModeTests.DebugDivineMeetingsAdvanceLocallyWithoutWritingPermanentProgress",
+      "result": "Passed",
+      "duration": "0.968065",
+      "sourceArtifact": "affected-playmode-regression-final.xml",
+      "sourceSha256": "f4ca13cd462a3f38d603107beaef6d85acd40008afff45eb9c5b70410db2b19c"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignNarrativePlayModeTests.FailedBossRecordAndVictoryWritesRetryBeforeHomeAndSurviveReload",
+      "result": "Passed",
+      "duration": "11.640794",
+      "sourceArtifact": "affected-playmode-regression-final.xml",
+      "sourceSha256": "f4ca13cd462a3f38d603107beaef6d85acd40008afff45eb9c5b70410db2b19c"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignNarrativePlayModeTests.FailedCombatAndDeathWritesRetryAsDeathAndSettleEarnedPageOnce",
+      "result": "Passed",
+      "duration": "3.436384",
+      "sourceArtifact": "affected-playmode-regression-final.xml",
+      "sourceSha256": "f4ca13cd462a3f38d603107beaef6d85acd40008afff45eb9c5b70410db2b19c"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignNarrativePlayModeTests.GamepadArchiveReadNeedsReleaseBeforeReturningToTheList",
+      "result": "Passed",
+      "duration": "0.492031",
+      "sourceArtifact": "affected-playmode-regression-final.xml",
+      "sourceSha256": "f4ca13cd462a3f38d603107beaef6d85acd40008afff45eb9c5b70410db2b19c"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignNarrativePlayModeTests.GamepadHomeMenuSelectsSettingsAndReturnsWithoutKeyboard",
+      "result": "Passed",
+      "duration": "0.892395",
+      "sourceArtifact": "affected-playmode-regression-final.xml",
+      "sourceSha256": "f4ca13cd462a3f38d603107beaef6d85acd40008afff45eb9c5b70410db2b19c"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignNarrativePlayModeTests.NewProfileStartsInWalkableHomeAndRealPanelsDepartExactlyOnce",
+      "result": "Passed",
+      "duration": "7.536717",
+      "sourceArtifact": "affected-playmode-regression-final.xml",
+      "sourceSha256": "f4ca13cd462a3f38d603107beaef6d85acd40008afff45eb9c5b70410db2b19c"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignNarrativePlayModeTests.RealCombatDeathHomePurchaseAndReloadKeepOneSettlementAnd105San",
+      "result": "Passed",
+      "duration": "10.879927",
+      "sourceArtifact": "affected-playmode-regression-final.xml",
+      "sourceSha256": "f4ca13cd462a3f38d603107beaef6d85acd40008afff45eb9c5b70410db2b19c"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignNarrativePlayModeTests.ReloadSettlesPersistedCombatIncomeOnceWithoutCountingADeath",
+      "result": "Passed",
+      "duration": "3.520477",
+      "sourceArtifact": "affected-playmode-regression-final.xml",
+      "sourceSha256": "f4ca13cd462a3f38d603107beaef6d85acd40008afff45eb9c5b70410db2b19c"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignNarrativePlayModeTests.ReopeningAnOlderGiftRefreshesItsConversationAfterAnotherGiftCompletedThatMeeting",
+      "result": "Passed",
+      "duration": "0.987178",
+      "sourceArtifact": "affected-playmode-regression-final.xml",
+      "sourceSha256": "f4ca13cd462a3f38d603107beaef6d85acd40008afff45eb9c5b70410db2b19c"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignNarrativePlayModeTests.ReturningHomeDuringDivineDialogueClearsTheVoiceModalAndWorldLock",
+      "result": "Passed",
+      "duration": "0.221403",
+      "sourceArtifact": "affected-playmode-regression-final.xml",
+      "sourceSha256": "f4ca13cd462a3f38d603107beaef6d85acd40008afff45eb9c5b70410db2b19c"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignPostVictoryPlayModeTests.BossAndNateExchangeWordsAtActualPhasesWithAnEmptyBossPortrait",
+      "result": "Passed",
+      "duration": "5.839990",
+      "sourceArtifact": "dialogue-playmode-final.xml",
+      "sourceSha256": "04076f6691e65f758a398428e98cab71c732e1459cf1885fdc3bd7e73dc16722"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignPostVictoryPlayModeTests.CompletedAcquisitionExchangeRepeatsOnNextDepartureAndLateFactsOverrideIt",
+      "result": "Passed",
+      "duration": "22.613295",
+      "sourceArtifact": "dialogue-playmode-final.xml",
+      "sourceSha256": "04076f6691e65f758a398428e98cab71c732e1459cf1885fdc3bd7e73dc16722"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignPostVictoryPlayModeTests.EveryBossPhaseUsesTheKnownStageAndDoesNotChangeMidEncounter",
+      "result": "Passed",
+      "duration": "6.785769",
+      "sourceArtifact": "dialogue-playmode-final.xml",
+      "sourceSha256": "04076f6691e65f758a398428e98cab71c732e1459cf1885fdc3bd7e73dc16722"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignPostVictoryPlayModeTests.InvestigationReturnKeyWorksWithArchiveOpenAndResetsForNextRun",
+      "result": "Passed",
+      "duration": "6.088855",
+      "sourceArtifact": "dialogue-playmode-final.xml",
+      "sourceSha256": "04076f6691e65f758a398428e98cab71c732e1459cf1885fdc3bd7e73dc16722"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignPostVictoryPlayModeTests.PostVictoryCluesStayReachableAndFixedAndCloseTheWindowOnlyAtTheFinalEvidence",
+      "result": "Passed",
+      "duration": "18.120058",
+      "sourceArtifact": "dialogue-playmode-final.xml",
+      "sourceSha256": "04076f6691e65f758a398428e98cab71c732e1459cf1885fdc3bd7e73dc16722"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignPostVictoryPlayModeTests.VictoryInvestigationWaitsForAcquisitionDialogueAndKeepsWalkingWithoutCombatOrRespawn",
+      "result": "Passed",
+      "duration": "6.015460",
+      "sourceArtifact": "dialogue-playmode-final.xml",
+      "sourceSha256": "04076f6691e65f758a398428e98cab71c732e1459cf1885fdc3bd7e73dc16722"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignProgressionPlayModeTests.ChestRiskAndSafeRewardAreMutuallyExclusiveAndPriceIsNeverClampedAway",
+      "result": "Passed",
+      "duration": "0.170200",
+      "sourceArtifact": "affected-playmode-regression-final.xml",
+      "sourceSha256": "f4ca13cd462a3f38d603107beaef6d85acd40008afff45eb9c5b70410db2b19c"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignProgressionPlayModeTests.LegacyCombatRewardUsesAFixedReachablePointWhenItsMetadataHasNoRewardMarker",
+      "result": "Passed",
+      "duration": "1.602942",
+      "sourceArtifact": "affected-playmode-regression-final.xml",
+      "sourceSha256": "f4ca13cd462a3f38d603107beaef6d85acd40008afff45eb9c5b70410db2b19c"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignProgressionPlayModeTests.LowSanContinuedExplorationKeepsOneRecoveryUntilBossCommit",
+      "result": "Passed",
+      "duration": "3.661207",
+      "sourceArtifact": "affected-playmode-regression-final.xml",
+      "sourceSha256": "f4ca13cd462a3f38d603107beaef6d85acd40008afff45eb9c5b70410db2b19c"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignProgressionPlayModeTests.MarkersExposeCourtyardAndSupplyInteractionThenHideForTheModal",
+      "result": "Passed",
+      "duration": "0.177922",
+      "sourceArtifact": "affected-playmode-regression-final.xml",
+      "sourceSha256": "f4ca13cd462a3f38d603107beaef6d85acd40008afff45eb9c5b70410db2b19c"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignProgressionPlayModeTests.ShopAndRestArtworkStayOpaqueWhenTheirPixelsCoverThePlayer",
+      "result": "Passed",
+      "duration": "0.215520",
+      "sourceArtifact": "affected-playmode-regression-final.xml",
+      "sourceSha256": "f4ca13cd462a3f38d603107beaef6d85acd40008afff45eb9c5b70410db2b19c"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignProgressionPlayModeTests.ShopConsumesEarnedCoinsOnceAndCancellationOrInsufficientFundsCostsNothing",
+      "result": "Passed",
+      "duration": "1.626543",
+      "sourceArtifact": "affected-playmode-regression-final.xml",
+      "sourceSha256": "f4ca13cd462a3f38d603107beaef6d85acd40008afff45eb9c5b70410db2b19c"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignStartMenuPlayModeTests.DoubleClickingStartOnlyRevealsTheExistingHomeAndPreservesProgress",
+      "result": "Passed",
+      "duration": "0.194511",
+      "sourceArtifact": "affected-playmode-regression-final.xml",
+      "sourceSha256": "f4ca13cd462a3f38d603107beaef6d85acd40008afff45eb9c5b70410db2b19c"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignStartMenuPlayModeTests.HeldEnterAtStartupNeedsReleaseBeforeAFreshKeyboardConfirmation",
+      "result": "Passed",
+      "duration": "0.532660",
+      "sourceArtifact": "affected-playmode-regression-final.xml",
+      "sourceSha256": "f4ca13cd462a3f38d603107beaef6d85acd40008afff45eb9c5b70410db2b19c"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignStartMenuPlayModeTests.HeldGamepadSubmitAtStartupNeedsReleaseBeforeAFreshGamepadConfirmation",
+      "result": "Passed",
+      "duration": "0.536743",
+      "sourceArtifact": "affected-playmode-regression-final.xml",
+      "sourceSha256": "f4ca13cd462a3f38d603107beaef6d85acd40008afff45eb9c5b70410db2b19c"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignStartMenuPlayModeTests.StartupCanvasAndSettingsKeepThePreparedHomeLockedWithoutCreatingRun",
+      "result": "Passed",
+      "duration": "0.175019",
+      "sourceArtifact": "affected-playmode-regression-final.xml",
+      "sourceSha256": "f4ca13cd462a3f38d603107beaef6d85acd40008afff45eb9c5b70410db2b19c"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignStartMenuPlayModeTests.TitleToHomeThenActualPierConversationDepartsOnceToWorldBlessing",
+      "result": "Passed",
+      "duration": "7.154999",
+      "sourceArtifact": "affected-playmode-regression-final.xml",
+      "sourceSha256": "f4ca13cd462a3f38d603107beaef6d85acd40008afff45eb9c5b70410db2b19c"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignUiPlayModeTests.ASecondGiftFromTheSameGodStillBeginsWithDialogue",
+      "result": "Passed",
+      "duration": "0.474936",
+      "sourceArtifact": "affected-playmode-regression-final.xml",
+      "sourceSha256": "f4ca13cd462a3f38d603107beaef6d85acd40008afff45eb9c5b70410db2b19c"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignUiPlayModeTests.BossHudTracksHealthAndLatchedTrueFormAfterHealing",
+      "result": "Passed",
+      "duration": "1.812734",
+      "sourceArtifact": "affected-playmode-regression-final.xml",
+      "sourceSha256": "f4ca13cd462a3f38d603107beaef6d85acd40008afff45eb9c5b70410db2b19c"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignUiPlayModeTests.BrowsingDoesNotChargeAndCardClickAcceptsExactlyOnceWithAProtectedAcquisition",
+      "result": "Passed",
+      "duration": "0.913791",
+      "sourceArtifact": "affected-playmode-regression-final.xml",
+      "sourceSha256": "f4ca13cd462a3f38d603107beaef6d85acd40008afff45eb9c5b70410db2b19c"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignUiPlayModeTests.CancelReopenAndRestartsKeepTheCorrectRewardSnapshot",
+      "result": "Passed",
+      "duration": "0.787269",
+      "sourceArtifact": "affected-playmode-regression-final.xml",
+      "sourceSha256": "f4ca13cd462a3f38d603107beaef6d85acd40008afff45eb9c5b70410db2b19c"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignUiPlayModeTests.CanvasHasOneEventSystemAndReadableFontsWithControlsInsideViewport",
+      "result": "Passed",
+      "duration": "0.455425",
+      "sourceArtifact": "affected-playmode-regression-final.xml",
+      "sourceSha256": "f4ca13cd462a3f38d603107beaef6d85acd40008afff45eb9c5b70410db2b19c"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignUiPlayModeTests.ClosingSettingsPreservesRewardPauseAndDisableRestoresFallback",
+      "result": "Passed",
+      "duration": "0.718472",
+      "sourceArtifact": "affected-playmode-regression-final.xml",
+      "sourceSha256": "f4ca13cd462a3f38d603107beaef6d85acd40008afff45eb9c5b70410db2b19c"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignUiPlayModeTests.CrossGodAcceptanceKeepsItsOpeningAndClosingTheExtraExchangeKeepsTheGift",
+      "result": "Passed",
+      "duration": "1.838443",
+      "sourceArtifact": "affected-playmode-regression-final.xml",
+      "sourceSha256": "f4ca13cd462a3f38d603107beaef6d85acd40008afff45eb9c5b70410db2b19c"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignUiPlayModeTests.DialogueWaitsForConfirmationAndHeldEnterCannotSkipTheProtagonistReply",
+      "result": "Passed",
+      "duration": "1.635005",
+      "sourceArtifact": "affected-playmode-regression-final.xml",
+      "sourceSha256": "f4ca13cd462a3f38d603107beaef6d85acd40008afff45eb9c5b70410db2b19c"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignUiPlayModeTests.EveryGodNameplateOmitsTheFormerDecorativeQuote",
+      "result": "Passed",
+      "duration": "1.401178",
+      "sourceArtifact": "affected-playmode-regression-final.xml",
+      "sourceSha256": "f4ca13cd462a3f38d603107beaef6d85acd40008afff45eb9c5b70410db2b19c"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignUiPlayModeTests.ExhaustedPoolCompletesEntranceWithoutInvisibleModal",
+      "result": "Passed",
+      "duration": "0.458784",
+      "sourceArtifact": "affected-playmode-regression-final.xml",
+      "sourceSha256": "f4ca13cd462a3f38d603107beaef6d85acd40008afff45eb9c5b70410db2b19c"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignUiPlayModeTests.GamepadDirectionBrowsesAndSouthButtonConfirmsOnce",
+      "result": "Passed",
+      "duration": "0.472523",
+      "sourceArtifact": "affected-playmode-regression-final.xml",
+      "sourceSha256": "f4ca13cd462a3f38d603107beaef6d85acd40008afff45eb9c5b70410db2b19c"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignUiPlayModeTests.GamepadSelectsRoomAndRestartsAfterDeathWithoutKeyboard",
+      "result": "Passed",
+      "duration": "1.217595",
+      "sourceArtifact": "affected-playmode-regression-final.xml",
+      "sourceSha256": "f4ca13cd462a3f38d603107beaef6d85acd40008afff45eb9c5b70410db2b19c"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignUiPlayModeTests.GamepadSettingsAdjustsValuesNavigatesAndReturnsWithoutDoubleSubmit",
+      "result": "Passed",
+      "duration": "0.847755",
+      "sourceArtifact": "affected-playmode-regression-final.xml",
+      "sourceSha256": "f4ca13cd462a3f38d603107beaef6d85acd40008afff45eb9c5b70410db2b19c"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignUiPlayModeTests.GlobalCommandsSurviveMapChangesAndDisableWithTheComponent",
+      "result": "Passed",
+      "duration": "0.449557",
+      "sourceArtifact": "affected-playmode-regression-final.xml",
+      "sourceSha256": "f4ca13cd462a3f38d603107beaef6d85acd40008afff45eb9c5b70410db2b19c"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignUiPlayModeTests.HeldEscapeDoesNotOpenSettingsAfterCancellingReward",
+      "result": "Passed",
+      "duration": "0.461725",
+      "sourceArtifact": "affected-playmode-regression-final.xml",
+      "sourceSha256": "f4ca13cd462a3f38d603107beaef6d85acd40008afff45eb9c5b70410db2b19c"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignUiPlayModeTests.HudReflectsActualDashChargeSkillAndProstheticCooldowns",
+      "result": "Passed",
+      "duration": "0.731441",
+      "sourceArtifact": "affected-playmode-regression-final.xml",
+      "sourceSha256": "f4ca13cd462a3f38d603107beaef6d85acd40008afff45eb9c5b70410db2b19c"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignUiPlayModeTests.MouseHoverBrowsesAndOneClickAcceptsThroughTheInputModule",
+      "result": "Passed",
+      "duration": "0.930743",
+      "sourceArtifact": "affected-playmode-regression-final.xml",
+      "sourceSha256": "f4ca13cd462a3f38d603107beaef6d85acd40008afff45eb9c5b70410db2b19c"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignUiPlayModeTests.NumericKeyBrowsesWithoutConfirmingAndAcceptanceBlocksGameplayInput",
+      "result": "Passed",
+      "duration": "0.922162",
+      "sourceArtifact": "affected-playmode-regression-final.xml",
+      "sourceSha256": "f4ca13cd462a3f38d603107beaef6d85acd40008afff45eb9c5b70410db2b19c"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignUiPlayModeTests.SelectionCostReachingZeroSanDiscardsAcquisitionDialogueWithoutBlockingRestTransfer",
+      "result": "Passed",
+      "duration": "0.795856",
+      "sourceArtifact": "affected-playmode-regression-final.xml",
+      "sourceSha256": "f4ca13cd462a3f38d603107beaef6d85acd40008afff45eb9c5b70410db2b19c"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignUiPlayModeTests.ThirdGodExchangeUsesBothHeldGodsAndNewRunDiscardsItsReceiptAndPresentation",
+      "result": "Passed",
+      "duration": "1.398302",
+      "sourceArtifact": "affected-playmode-regression-final.xml",
+      "sourceSha256": "f4ca13cd462a3f38d603107beaef6d85acd40008afff45eb9c5b70410db2b19c"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignUiPlayModeTests.ZeroSanInterruptsTheRewardWithoutClaimingItAndReturnsToRest",
+      "result": "Passed",
+      "duration": "0.456348",
+      "sourceArtifact": "affected-playmode-regression-final.xml",
+      "sourceSha256": "f4ca13cd462a3f38d603107beaef6d85acd40008afff45eb9c5b70410db2b19c"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CombatArtworkPlayModeTests.ActualCombatRoomKeepsCollisionAndOpensGateOnlyAfterReward",
+      "result": "Passed",
+      "duration": "3.279602",
+      "sourceArtifact": "affected-playmode-regression-final.xml",
+      "sourceSha256": "f4ca13cd462a3f38d603107beaef6d85acd40008afff45eb9c5b70410db2b19c"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.HomeFacilityCanvasPlayModeTests.ArchivesShowCollectedArtworkWithoutRevealingFutureClues",
+      "result": "Passed",
+      "duration": "0.546103",
+      "sourceArtifact": "affected-playmode-regression-final.xml",
+      "sourceSha256": "f4ca13cd462a3f38d603107beaef6d85acd40008afff45eb9c5b70410db2b19c"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.HomeFacilityCanvasPlayModeTests.ClinicFiltersKeepFocusOnTheTabAndOnlyModifyTheSelectedBodyPart",
+      "result": "Passed",
+      "duration": "2.199176",
+      "sourceArtifact": "affected-playmode-regression-final.xml",
+      "sourceSha256": "f4ca13cd462a3f38d603107beaef6d85acd40008afff45eb9c5b70410db2b19c"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.HomeFacilityCanvasPlayModeTests.EscapeAndHeldAttackDoNotPassThroughFurnitureClose",
+      "result": "Passed",
+      "duration": "0.857452",
+      "sourceArtifact": "affected-playmode-regression-final.xml",
+      "sourceSha256": "f4ca13cd462a3f38d603107beaef6d85acd40008afff45eb9c5b70410db2b19c"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.HomeFacilityCanvasPlayModeTests.FacilityCanvasScrollsAt720pAndFourByThreeWithoutClippingClose",
+      "result": "Passed",
+      "duration": "0.816087",
+      "sourceArtifact": "affected-playmode-regression-final.xml",
+      "sourceSha256": "f4ca13cd462a3f38d603107beaef6d85acd40008afff45eb9c5b70410db2b19c"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.HomeFacilityCanvasPlayModeTests.FailedDiskWriteKeepsCurrencyAndShowsRetryFeedback",
+      "result": "Passed",
+      "duration": "0.982847",
+      "sourceArtifact": "affected-playmode-regression-final.xml",
+      "sourceSha256": "f4ca13cd462a3f38d603107beaef6d85acd40008afff45eb9c5b70410db2b19c"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.HomeFacilityCanvasPlayModeTests.FurnitureInteractionOpensCanvasPausesAndRestoresWalking",
+      "result": "Passed",
+      "duration": "0.650423",
+      "sourceArtifact": "affected-playmode-regression-final.xml",
+      "sourceSha256": "f4ca13cd462a3f38d603107beaef6d85acd40008afff45eb9c5b70410db2b19c"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.HomeFacilityCanvasPlayModeTests.HoldingSouthFromShrineMovesTheRealPlayerThroughItsDoor",
+      "result": "Passed",
+      "duration": "1.286168",
+      "sourceArtifact": "affected-playmode-regression-final.xml",
+      "sourceSha256": "f4ca13cd462a3f38d603107beaef6d85acd40008afff45eb9c5b70410db2b19c"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.HomeFacilityCanvasPlayModeTests.InvestigationReadsRealArchiveAndUnlocksRouteWithEvidence",
+      "result": "Passed",
+      "duration": "1.404421",
+      "sourceArtifact": "affected-playmode-regression-final.xml",
+      "sourceSha256": "f4ca13cd462a3f38d603107beaef6d85acd40008afff45eb9c5b70410db2b19c"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.HomeFacilityCanvasPlayModeTests.PrayerDoesNotLeakUnknownNamesAndNeedsUnlockBeforeSelection",
+      "result": "Passed",
+      "duration": "1.007918",
+      "sourceArtifact": "affected-playmode-regression-final.xml",
+      "sourceSha256": "f4ca13cd462a3f38d603107beaef6d85acd40008afff45eb9c5b70410db2b19c"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.HomeFacilityCanvasPlayModeTests.RealCanvasButtonsUnlockMakeAndEquipWithoutDuplicateCosts",
+      "result": "Passed",
+      "duration": "1.260523",
+      "sourceArtifact": "affected-playmode-regression-final.xml",
+      "sourceSha256": "f4ca13cd462a3f38d603107beaef6d85acd40008afff45eb9c5b70410db2b19c"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.HomeFacilityCanvasPlayModeTests.RouteRequiresEvidenceAndSaveFailureKeepsPagesUntilSuccessfulRetry",
+      "result": "Passed",
+      "duration": "1.756441",
+      "sourceArtifact": "affected-playmode-regression-final.xml",
+      "sourceSha256": "f4ca13cd462a3f38d603107beaef6d85acd40008afff45eb9c5b70410db2b19c"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.HomeFacilityCanvasPlayModeTests.SettingsFromHomeCanReturnWithoutStuckPauseOrGameplayInput",
+      "result": "Passed",
+      "duration": "0.992309",
+      "sourceArtifact": "affected-playmode-regression-final.xml",
+      "sourceSha256": "f4ca13cd462a3f38d603107beaef6d85acd40008afff45eb9c5b70410db2b19c"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.HudSupplyIntegrationPlayModeTests.ActualSupplySuccessEmitsOnceWhileFailureLeaveAndRepeatEmitNothing",
+      "result": "Passed",
+      "duration": "0.451970",
+      "sourceArtifact": "critical-playmode.xml",
+      "sourceSha256": "ebdd45ba21d34fb839cecfc701708c0e634d28f25a67eb5f83178be8b1220621"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.HudSupplyIntegrationPlayModeTests.DisablingDuringCloseFinishesTheLatestTargetOnce",
+      "result": "Passed",
+      "duration": "0.100815",
+      "sourceArtifact": "critical-playmode.xml",
+      "sourceSha256": "ebdd45ba21d34fb839cecfc701708c0e634d28f25a67eb5f83178be8b1220621"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.HudSupplyIntegrationPlayModeTests.ExternalRootDisableReleasesOwnershipAndAllowsACompleteReopen",
+      "result": "Passed",
+      "duration": "0.095067",
+      "sourceArtifact": "critical-playmode.xml",
+      "sourceSha256": "ebdd45ba21d34fb839cecfc701708c0e634d28f25a67eb5f83178be8b1220621"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.HudSupplyIntegrationPlayModeTests.HomeSettingsReturnsToParentAndClosingNeverLeaksGameplayInput",
+      "result": "Passed",
+      "duration": "0.715851",
+      "sourceArtifact": "critical-playmode.xml",
+      "sourceSha256": "ebdd45ba21d34fb839cecfc701708c0e634d28f25a67eb5f83178be8b1220621"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.HudSupplyIntegrationPlayModeTests.ReceiptsDisappearAcrossRoomsAndANewRunCanCommitTheSameNodeAgain",
+      "result": "Passed",
+      "duration": "0.964516",
+      "sourceArtifact": "critical-playmode.xml",
+      "sourceSha256": "ebdd45ba21d34fb839cecfc701708c0e634d28f25a67eb5f83178be8b1220621"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.HudSupplyIntegrationPlayModeTests.ReducedMotionPanelHandoffDoesNotMomentarilyReturnOwnershipToGameplay",
+      "result": "Passed",
+      "duration": "0.119583",
+      "sourceArtifact": "critical-playmode.xml",
+      "sourceSha256": "ebdd45ba21d34fb839cecfc701708c0e634d28f25a67eb5f83178be8b1220621"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.RoomExpansionGameplayPlayModeTests.DrydockCargoSortsAndOccludesTheActualPlayerSilhouetteOpaquely",
+      "result": "Passed",
+      "duration": "2.988907",
+      "sourceArtifact": "affected-playmode-regression-final.xml",
+      "sourceSha256": "f4ca13cd462a3f38d603107beaef6d85acd40008afff45eb9c5b70410db2b19c"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.RoomExpansionGameplayPlayModeTests.DrydockUpperAndLowerBridgesCarryTheRealPlayerBodyInBothDirections",
+      "result": "Passed",
+      "duration": "4.388309",
+      "sourceArtifact": "affected-playmode-regression-final.xml",
+      "sourceSha256": "f4ca13cd462a3f38d603107beaef6d85acd40008afff45eb9c5b70410db2b19c"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.RoomExpansionGameplayPlayModeTests.EveryNewArtworkHasLiveCollisionReachableContentAndOneSettlement",
+      "result": "Passed",
+      "duration": "30.594034",
+      "sourceArtifact": "affected-playmode-regression-final.xml",
+      "sourceSha256": "f4ca13cd462a3f38d603107beaef6d85acd40008afff45eb9c5b70410db2b19c"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.RoomExpansionGameplayPlayModeTests.MainAndAlternativeRoutesCompleteSixToEightRoomsWithoutReturning",
+      "result": "Passed",
+      "duration": "94.052708",
+      "sourceArtifact": "affected-playmode-regression-final.xml",
+      "sourceSha256": "f4ca13cd462a3f38d603107beaef6d85acd40008afff45eb9c5b70410db2b19c"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.RoomExpansionGameplayPlayModeTests.RigidbodyEnemyRoundsAnObstacleInsteadOfStickingToItsFront",
+      "result": "Passed",
+      "duration": "0.713124",
+      "sourceArtifact": "affected-playmode-regression-final.xml",
+      "sourceSha256": "f4ca13cd462a3f38d603107beaef6d85acd40008afff45eb9c5b70410db2b19c"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.SanGameplayPlayModeTests.BlessingPriceReachingZeroCompletesOnceBeforeRecoveryAndNeverReoffersClaim",
+      "result": "Passed",
+      "duration": "2.324692",
+      "sourceArtifact": "affected-playmode-regression-final.xml",
+      "sourceSha256": "f4ca13cd462a3f38d603107beaef6d85acd40008afff45eb9c5b70410db2b19c"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.SanGameplayPlayModeTests.BossZeroSanReturnsToRestAndResumesSameTrueFormWithoutResetOrGate",
+      "result": "Passed",
+      "duration": "3.338819",
+      "sourceArtifact": "affected-playmode-regression-final.xml",
+      "sourceSha256": "f4ca13cd462a3f38d603107beaef6d85acd40008afff45eb9c5b70410db2b19c"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.SanGameplayPlayModeTests.StageThresholdsReachAwarenessApparitionsAndNarrowedFieldAtAbsoluteSan",
+      "result": "Passed",
+      "duration": "1.938615",
+      "sourceArtifact": "affected-playmode-regression-final.xml",
+      "sourceSha256": "f4ca13cd462a3f38d603107beaef6d85acd40008afff45eb9c5b70410db2b19c"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.SanGameplayPlayModeTests.TrueFormGazeTicksThreeTimesAndCanBeBrokenByFacingOrCover",
+      "result": "Passed",
+      "duration": "3.347620",
+      "sourceArtifact": "affected-playmode-regression-final.xml",
+      "sourceSha256": "f4ca13cd462a3f38d603107beaef6d85acd40008afff45eb9c5b70410db2b19c"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.SanGameplayPlayModeTests.VisitedRestIsPreferredAndCollapsingThereNeverRepeatsItsReward",
+      "result": "Passed",
+      "duration": "3.923160",
+      "sourceArtifact": "affected-playmode-regression-final.xml",
+      "sourceSha256": "f4ca13cd462a3f38d603107beaef6d85acd40008afff45eb9c5b70410db2b19c"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.SanVisualFeedbackPlayModeTests.ApparitionsUseVisibleReachableFloorInLegacyCombatExpansionCombatEliteAndBoss",
+      "result": "Passed",
+      "duration": "3.528232",
+      "sourceArtifact": "affected-playmode-regression-final.xml",
+      "sourceSha256": "f4ca13cd462a3f38d603107beaef6d85acd40008afff45eb9c5b70410db2b19c"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.SanVisualFeedbackPlayModeTests.AuthoredViewsUseArticulatedBonesWithoutMutatingSourceSprites",
+      "result": "Passed",
+      "duration": "1.697555",
+      "sourceArtifact": "affected-playmode-regression-final.xml",
+      "sourceSha256": "f4ca13cd462a3f38d603107beaef6d85acd40008afff45eb9c5b70410db2b19c"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.SanVisualFeedbackPlayModeTests.BlockedPlacementRetriesPromptlyAndRejectsForegroundCoveringTheGhost",
+      "result": "Passed",
+      "duration": "2.259008",
+      "sourceArtifact": "affected-playmode-regression-final.xml",
+      "sourceSha256": "f4ca13cd462a3f38d603107beaef6d85acd40008afff45eb9c5b70410db2b19c"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.SanVisualFeedbackPlayModeTests.LowSanShowsHarmlessArtAndOffOrModalClearsIt",
+      "result": "Passed",
+      "duration": "1.645016",
+      "sourceArtifact": "affected-playmode-regression-final.xml",
+      "sourceSha256": "f4ca13cd462a3f38d603107beaef6d85acd40008afff45eb9c5b70410db2b19c"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.SanVisualFeedbackPlayModeTests.OpaqueApparitionPursuesAndAttacksWithoutDamageOrCombatRewards",
+      "result": "Passed",
+      "duration": "2.592902",
+      "sourceArtifact": "affected-playmode-regression-final.xml",
+      "sourceSha256": "f4ca13cd462a3f38d603107beaef6d85acd40008afff45eb9c5b70410db2b19c"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.Week3CampaignPlayModeTests.Boss39And40SnapshotsRestRecoveryAndOneTimeFallbackUseRealCampaign",
+      "result": "Passed",
+      "duration": "2.897909",
+      "sourceArtifact": "affected-playmode-regression-final.xml",
+      "sourceSha256": "f4ca13cd462a3f38d603107beaef6d85acd40008afff45eb9c5b70410db2b19c"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.Week3CampaignPlayModeTests.DeathAndRestartRestoreSameSeedFreshRewardsAndLivePlayer",
+      "result": "Passed",
+      "duration": "1.090928",
+      "sourceArtifact": "affected-playmode-regression-final.xml",
+      "sourceSha256": "f4ca13cd462a3f38d603107beaef6d85acd40008afff45eb9c5b70410db2b19c"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.Week3CampaignPlayModeTests.EntranceAndCombatAwardOnceAndPreviousRoomsCannotBeSelected",
+      "result": "Passed",
+      "duration": "3.785441",
+      "sourceArtifact": "affected-playmode-regression-final.xml",
+      "sourceSha256": "f4ca13cd462a3f38d603107beaef6d85acd40008afff45eb9c5b70410db2b19c"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.Week3CampaignPlayModeTests.ForwardBranchRejoinsWithoutOfferingTheSkippedSibling",
+      "result": "Passed",
+      "duration": "12.908281",
+      "sourceArtifact": "affected-playmode-regression-final.xml",
+      "sourceSha256": "f4ca13cd462a3f38d603107beaef6d85acd40008afff45eb9c5b70410db2b19c"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.Week3CampaignPlayModeTests.MainRouteAndBossFinishWithOneRewardPerEncounter",
+      "result": "Passed",
+      "duration": "16.693135",
+      "sourceArtifact": "affected-playmode-regression-final.xml",
+      "sourceSha256": "f4ca13cd462a3f38d603107beaef6d85acd40008afff45eb9c5b70410db2b19c"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.Week3CampaignPlayModeTests.TreasureDoorOnlyAdvancesAndRepeatedInteractionCannotRepeatReward",
+      "result": "Passed",
+      "duration": "19.541708",
+      "sourceArtifact": "affected-playmode-regression-final.xml",
+      "sourceSha256": "f4ca13cd462a3f38d603107beaef6d85acd40008afff45eb9c5b70410db2b19c"
+    }
+  ]
+}

@@ -19,11 +19,12 @@ namespace Whisper.Presentation
         public ArchiveCanvasView ClinicView => _clinic;
         private string _page = "home", _message = "";
         public string CurrentPage => _page;
-        private bool _dirty, _busy, _stickHeld;
+        private bool _dirty, _busy, _stickHeld, _closing, _handoff;
         private int _lastCommandFrame = -1, _openedFrame;
         private float _nextCommandTime;
         private bool _confirmReleased;
-        public bool MenuOpen => (_view != null && _view.IsOpen) || (_clinic != null && _clinic.IsOpen) || ConversationOpen;
+        public bool MenuOpen => _handoff || (_view != null && _view.IsOpen) || (_clinic != null && _clinic.IsOpen) || ConversationOpen;
+        private bool PanelTransitionBusy => (_view?.IsTransitioning ?? false) || (_clinic?.IsTransitioning ?? false);
         public HomeCanvasPanel View => _view;
         public event Action<string> ActionRequested;
         public event Action MenuChanged;
@@ -38,6 +39,7 @@ namespace Whisper.Presentation
             controller._bridge = bridge;
             controller._view = root.AddComponent<HomeCanvasPanel>();
             controller._view.Initialize(controller.Close);
+            controller._view.Closed += controller.PanelClosed;
             bridge.Progress.Changed += controller.ProgressChanged;
             return controller;
         }
@@ -63,36 +65,54 @@ namespace Whisper.Presentation
         private void OpenPage(string stationId)
         {
             if (_bridge == null || !_bridge.InHome) return;
-            _bridge.Presenter?.ClosePanel();
-            _clinic?.Close();
-            EndNpcVoice();
-            _conversation?.Dismiss();
-            _conversationNpc = null;
-            _page = stationId switch
+            _handoff = true;
+            try
             {
-                "clinic" => "clinic",
-                "cabinet" or "parts_cabinet" or "storage" => "cabinet",
-                "shrine" or "curtain" or "prayer" => "shrine",
-                "lamp" => "lamp", "pier" or "ferryman" => "pier", "arrival" => "arrival", _ => "home"
-            };
-            _message = "";
-            _openedFrame = Time.frameCount;
-            _confirmReleased = false;
-            _stickHeld = true;
-            Render(false);
+                _closing = false;
+                _bridge.Presenter?.ClosePanel();
+                _clinic?.Close();
+                EndNpcVoice();
+                _conversation?.Dismiss();
+                _conversationNpc = null;
+                _page = stationId switch
+                {
+                    "clinic" => "clinic",
+                    "cabinet" or "parts_cabinet" or "storage" => "cabinet",
+                    "shrine" or "curtain" or "prayer" => "shrine",
+                    "lamp" => "lamp", "pier" or "ferryman" => "pier", "arrival" => "arrival", _ => "home"
+                };
+                _message = "";
+                _openedFrame = Time.frameCount;
+                _confirmReleased = false;
+                _stickHeld = true;
+                Render(false);
+            }
+            finally { _handoff = false; }
             _bridge.Campaign.ConsumePresentationInput();
             MenuChanged?.Invoke();
         }
 
-        public void Close()
+        public void Close() => CloseViews(false);
+
+        private void CloseViews(bool immediate)
         {
             EndNpcVoice();
             if (!MenuOpen) return;
+            _closing = true;
             _conversation?.Dismiss();
             _conversationNpc = null;
-            _view.Close();
-            _clinic?.Close();
+            _view?.Close(immediate);
+            _clinic?.Close(immediate);
+            if (!MenuOpen) _closing = false;
             if (_bridge != null && _bridge.Campaign != null) _bridge.Campaign.ConsumePresentationInput();
+            MenuChanged?.Invoke();
+        }
+
+        private void PanelClosed()
+        {
+            if (!MenuOpen) _closing = false;
+            if (_bridge != null && _bridge.Campaign != null) _bridge.Campaign.ConsumePresentationInput();
+            // MenuOpen remains true for every fading view, so gameplay resumes only after the last one closes.
             MenuChanged?.Invoke();
         }
 
@@ -103,6 +123,11 @@ namespace Whisper.Presentation
             if (ConversationOpen)
             {
                 _conversation.HandleInput(keyboard);
+                _bridge.Campaign.ConsumePresentationInput();
+                return true;
+            }
+            if (_closing || PanelTransitionBusy)
+            {
                 _bridge.Campaign.ConsumePresentationInput();
                 return true;
             }
@@ -137,18 +162,18 @@ namespace Whisper.Presentation
         private void LateUpdate()
         {
             if (MenuOpen && !_bridge.InHome) { Close(); return; }
-            if (_dirty && MenuOpen && !ConversationOpen) Render(true);
+            if (_dirty && MenuOpen && !ConversationOpen && !_closing && !PanelTransitionBusy) Render(true);
         }
         private void OnDestroy()
         {
             if (_bridge != null && _bridge.Progress != null) _bridge.Progress.Changed -= ProgressChanged;
             ReleaseConversationPortrait();
         }
-        private void OnDisable() => Close();
+        private void OnDisable() { _handoff = false; CloseViews(true); }
 
         private bool Command()
         {
-            if (!MenuOpen || ConversationOpen || !_bridge.InHome || _busy || Time.frameCount == _lastCommandFrame ||
+            if (!MenuOpen || ConversationOpen || _closing || PanelTransitionBusy || !_bridge.InHome || _busy || Time.frameCount == _lastCommandFrame ||
                 Time.frameCount <= _openedFrame || Time.unscaledTime < _nextCommandTime) return false;
             _lastCommandFrame = Time.frameCount;
             _nextCommandTime = Time.unscaledTime + .18f;
@@ -187,7 +212,14 @@ namespace Whisper.Presentation
             var state = Progress.State;
             var prayer = state.SelectedPrayer.HasValue ? NarrativeCatalog.GodName(state.SelectedPrayer.Value) : "随机神系";
             var summary = $"神谕残页 {state.OraclePages}   /   深潜残渣 {state.DeepResidue}\n下次出发理智 {Progress.NextRunSanMaximum}/{Progress.NextRunSanMaximum}   ·   起始祈愿：{prayer}";
-            if (_page == "clinic") { RenderClinic(); return; }
+            if (_page == "clinic")
+            {
+                bool previousHandoff = _handoff;
+                _handoff = true;
+                try { RenderClinic(); }
+                finally { _handoff = previousHandoff; }
+                return;
+            }
             _view.Begin(Title(_page), summary, _message, preserveScroll,
                 dockside: _page == "pier" && _bridge.Departure?.AwaitingDeparture == true);
             switch (_page)
@@ -219,6 +251,7 @@ namespace Whisper.Presentation
             {
                 _clinic = gameObject.AddComponent<ArchiveCanvasView>();
                 _clinic.Initialize(ClinicCommand, modifications: true);
+                _clinic.Closed += PanelClosed;
             }
             var entries = Enum.GetValues(typeof(ProstheticSlot)).Cast<ProstheticSlot>().Select(slot =>
             {

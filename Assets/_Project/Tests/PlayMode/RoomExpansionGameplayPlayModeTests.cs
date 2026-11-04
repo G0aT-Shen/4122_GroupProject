@@ -56,6 +56,8 @@ namespace Whisper.Tests.PlayMode
         private Scene _scene;
         private Keyboard _keyboard;
         private InputSettings.BackgroundBehavior _background;
+        private bool _hadAmbiencePreference;
+        private float _ambiencePreference;
 #if UNITY_EDITOR
         private InputSettings.EditorInputBehaviorInPlayMode _editorInput;
 #endif
@@ -64,6 +66,9 @@ namespace Whisper.Tests.PlayMode
         public IEnumerator Setup()
         {
             Time.timeScale = 1;
+            _hadAmbiencePreference = PlayerPrefs.HasKey(PresentationSettings.Prefix + "Ambience");
+            _ambiencePreference = PlayerPrefs.GetFloat(PresentationSettings.Prefix + "Ambience");
+            PresentationSettings.SetAmbienceVolume(.7f);
             _background = InputSystem.settings.backgroundBehavior;
             InputSystem.settings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
 #if UNITY_EDITOR
@@ -92,6 +97,9 @@ namespace Whisper.Tests.PlayMode
                 yield return SceneManager.UnloadSceneAsync(_scene);
             }
             if (_keyboard != null) InputSystem.RemoveDevice(_keyboard);
+            if (_hadAmbiencePreference) PlayerPrefs.SetFloat(PresentationSettings.Prefix + "Ambience", _ambiencePreference);
+            else PlayerPrefs.DeleteKey(PresentationSettings.Prefix + "Ambience");
+            PresentationSettings.Apply();
             InputSystem.settings.backgroundBehavior = _background;
 #if UNITY_EDITOR
             InputSystem.settings.editorInputBehaviorInPlayMode = _editorInput;
@@ -111,6 +119,7 @@ namespace Whisper.Tests.PlayMode
                 var example = examples[artwork];
                 _campaign.StartSeededRun(example.Key);
                 EnterRoom.Invoke(_campaign, new object[] { example.Value });
+                yield return EncounterFlowTestSupport.WaitForWave(_campaign);
                 yield return null;
                 Assert.That(_campaign.CurrentArtworkId, Is.EqualTo(artwork));
                 var room = ReadRoom();
@@ -209,6 +218,7 @@ namespace Whisper.Tests.PlayMode
                 {
                     Assert.That(_campaign.Narrative, Is.Null, "This fixture covers the immediate-run mode.");
                     Assert.That(_campaign.BeginPostVictoryInvestigation(), Is.True);
+                    yield return PresentationFlowTestSupport.WaitForSettled();
                     var mechanism = _campaign.CurrentRoomObject.GetComponent<ChapelPipeNetwork>().Mechanism;
                     _player.transform.position = mechanism.transform.position;
                     _player.GetComponent<Rigidbody2D>().position = mechanism.transform.position;
@@ -259,6 +269,7 @@ namespace Whisper.Tests.PlayMode
                 var visited = new HashSet<string> { RoomGraph.EntranceId };
                 foreach (var next in route)
                 {
+                    yield return EncounterFlowTestSupport.WaitForExit(_campaign);
                     Assert.That(_campaign.TryOpenRoomChoice(), Is.True);
                     foreach (var old in visited)
                     {
@@ -266,6 +277,7 @@ namespace Whisper.Tests.PlayMode
                         Assert.That(_campaign.TryTravelTo(old), Is.False);
                     }
                     Assert.That(_campaign.TryTravelTo(next), Is.True, "seed " + seed + " next " + next);
+                    yield return EncounterFlowTestSupport.WaitForWave(_campaign);
                     Assert.That(visited.Add(next), Is.True);
                     Assert.That(_campaign.CurrentArtworkId, Is.EqualTo(CampaignRoomCatalog.ResolveArtworkId(graph, graph.GetNode(next))));
                     yield return SettleCurrentRoom();
@@ -274,9 +286,11 @@ namespace Whisper.Tests.PlayMode
                 }
                 Assert.That(_campaign.ClearedNormalRooms, Is.EqualTo(route.Length));
                 _campaign.PlayerSan.Initialize(100, 100);
+                yield return EncounterFlowTestSupport.WaitForExit(_campaign);
                 Assert.That(_campaign.TryOpenRoomChoice(), Is.True);
                 Assert.That(_campaign.RoomChoices, Is.EqualTo(new[] { RoomGraph.BossId }));
                 Assert.That(_campaign.TryTravelTo(RoomGraph.BossId), Is.True);
+                yield return EncounterFlowTestSupport.WaitForWave(_campaign);
                 yield return SettleCurrentRoom();
                 Assert.That(_campaign.Victory, Is.True, "seed " + seed + " branch " + useBranch);
             }
@@ -349,6 +363,7 @@ namespace Whisper.Tests.PlayMode
             var example = FindArtworkExamples()["combat_01_drydock"];
             _campaign.StartSeededRun(example.Key);
             EnterRoom.Invoke(_campaign, new object[] { example.Value });
+                yield return EncounterFlowTestSupport.WaitForWave(_campaign);
             yield return null;
             yield return SettleCurrentRoom();
             var room = ReadRoom();
@@ -383,6 +398,7 @@ namespace Whisper.Tests.PlayMode
             var example = FindArtworkExamples()["combat_01_drydock"];
             _campaign.StartSeededRun(example.Key);
             EnterRoom.Invoke(_campaign, new object[] { example.Value });
+                yield return EncounterFlowTestSupport.WaitForWave(_campaign);
             yield return null;
             yield return SettleCurrentRoom();
             var room = ReadRoom();
@@ -469,11 +485,13 @@ namespace Whisper.Tests.PlayMode
 
         private IEnumerator Press(Key key)
         {
+            yield return PresentationFlowTestSupport.WaitForSettled();
             InputSystem.QueueStateEvent(_keyboard, new KeyboardState(key));
             yield return null;
             yield return null;
             InputSystem.QueueStateEvent(_keyboard, new KeyboardState());
             yield return null;
+            yield return PresentationFlowTestSupport.WaitForSettled();
         }
 
         private IEnumerator WalkPlayerTo(Vector2 target, string reason)
@@ -548,6 +566,7 @@ namespace Whisper.Tests.PlayMode
             var claims = Claims();
             if (kind == RoomKind.Combat || kind == RoomKind.Elite || kind == RoomKind.Boss)
             {
+                yield return EncounterFlowTestSupport.WaitForWave(_campaign);
                 Assert.That(_campaign.ActiveEnemyCount, Is.GreaterThan(0));
                 Assert.That(_campaign.OpenBlessingReward(), Is.False, "A live encounter cannot be skipped.");
                 if (kind != RoomKind.Boss)
@@ -556,6 +575,7 @@ namespace Whisper.Tests.PlayMode
                         .Select(enemy => enemy.GetComponent<Health>()).Where(health => !health.IsDead).ToArray();
                     foreach (var enemy in firstWave) enemy.ApplyDamage(int.MaxValue);
                     yield return null;
+                    yield return EncounterFlowTestSupport.WaitForWave(_campaign);
                     Assert.That(_campaign.Wave, Is.EqualTo(2));
                     var plan = EncounterPlan.Create(_campaign.RunSeed, _campaign.Graph.GetNode(_campaign.CurrentNodeId));
                     Assert.That(_campaign.ActiveEnemyCount, Is.EqualTo(plan.Waves[1]), "The second wave must follow the seeded encounter.");

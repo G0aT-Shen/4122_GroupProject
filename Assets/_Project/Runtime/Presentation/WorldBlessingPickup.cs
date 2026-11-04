@@ -13,6 +13,8 @@ namespace Whisper.Presentation
         private Texture2D _texture;
         private Color _tint;
         private float _createdAt;
+        public const float AppearanceSeconds = .55f;
+        public bool AppearanceComplete => CombatEffects.ReducedMotion || Time.unscaledTime - _createdAt >= AppearanceSeconds;
 
         public BlessingOffer Offer { get; private set; }
         public BlessingGod God => Offer.God;
@@ -79,9 +81,12 @@ namespace Whisper.Presentation
             if (!_icon.enabled) return;
             var age = Time.unscaledTime - _createdAt;
             var color = _tint;
-            color.a *= Mathf.Clamp01(age / .22f);
+            float progress = CombatEffects.ReducedMotion ? 1 : Mathf.Clamp01(age / AppearanceSeconds);
+            color.a *= Mathf.Clamp01(progress * 2);
             _icon.color = color;
-            _icon.transform.localPosition = Vector3.up * (.85f + Mathf.Sin(age * 2f) * .045f);
+            // One rise and settle, with a stable final anchor. No perpetual bob or flashing.
+            _icon.transform.localPosition = Vector3.up * (Mathf.Lerp(.5f, .85f, Mathf.SmoothStep(0,1,progress)) +
+                (CombatEffects.ReducedMotion ? 0 : Mathf.Sin(progress * Mathf.PI) * .08f));
             _icon.sortingOrder = YSortRenderer.CalculateSortingOrder(transform.position.y, 1000, 100) + 12;
         }
 

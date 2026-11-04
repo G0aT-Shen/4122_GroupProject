@@ -48,7 +48,7 @@ namespace Whisper.Presentation
             _focusOutlines.Clear();
             var container = _menu == Menu.Settings ? _settings : _modalBody;
             foreach (var control in container.GetComponentsInChildren<Selectable>())
-                if (control.IsInteractable() && control.gameObject.activeInHierarchy) AddModalFocus(control);
+                if (control.interactable && control.gameObject.activeInHierarchy) AddModalFocus(control);
             if (_cancel.gameObject.activeInHierarchy) AddModalFocus(_cancel);
             _focusIndex = changed ? 0 : Mathf.Clamp(_focusIndex, 0, Mathf.Max(0, _modalFocus.Count - 1));
             if (changed)
@@ -66,11 +66,18 @@ namespace Whisper.Presentation
         private void AddModalFocus(Selectable control)
         {
             _modalFocus.Add(control);
-            var outline = control.GetComponent<Outline>() ?? control.gameObject.AddComponent<Outline>();
+            var outline = control.GetComponent<Outline>();
+            if (outline == null) outline = control.gameObject.AddComponent<Outline>();
             outline.effectColor = CanvasUi.Brass;
             outline.effectDistance = new Vector2(3, -3);
             outline.useGraphicAlpha = false;
             _focusOutlines.Add(outline);
+            CanvasPanelFocusRelay.Bind(control, () =>
+            {
+                int index = _modalFocus.IndexOf(control);
+                if (index < 0 || _modalTransition?.CanInteract != true) return;
+                _focusIndex = index; _focusVisible = true; PaintModalFocus();
+            });
         }
 
         private void PaintModalFocus()
@@ -92,6 +99,8 @@ namespace Whisper.Presentation
         private bool HandleModalInput()
         {
             if (_shade == null || !_shade.gameObject.activeInHierarchy || _campaign.RoomSupplyOpen || _campaign.DebugPanelOpen) return false;
+            if (_modalTransition?.CanInteract != true)
+            { _campaign.ConsumePresentationInput(); return true; }
             var keyboard = Keyboard.current;
             var pad = Gamepad.current;
             // This modal owns submit/navigation. Clear native selection to prevent InputSystemUIInputModule

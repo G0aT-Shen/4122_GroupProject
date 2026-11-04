@@ -33,7 +33,15 @@ namespace Whisper.Presentation
         private TMP_Text _count, _empty, _title, _category, _body;
         private Action<string> _request;
         private string _filter = "all", _selected;
+        private CanvasPanelTransition _transition;
         public bool IsOpen => _root != null && _root.gameObject.activeSelf;
+        public bool TargetVisible => _transition != null && _transition.TargetVisible;
+        public bool IsTransitioning => _transition != null && _transition.IsTransitioning;
+        public bool IsClosing => _transition != null && _transition.IsClosing;
+        public bool CanInteract => _transition != null && _transition.CanInteract;
+        public bool ExternalNavigation { get; set; }
+        public event Action Closed;
+        public event Action Shown;
         public RectTransform Root => _root;
         public IReadOnlyList<UnityEngine.UI.Button> Buttons => _buttons;
         public UnityEngine.UI.Button CloseButton { get; private set; }
@@ -112,16 +120,19 @@ namespace Whisper.Presentation
             var hint = CanvasUi.Text("ArchiveNavigation", panel, "↑ ↓ 选择 · Enter / A 确认 · 右摇杆 / 滚轮翻阅", 21, CanvasUi.Muted);
             hint.alignment = TextAlignmentOptions.Right;
             CanvasUi.Place(hint.rectTransform, new Vector2(.25f, 0), new Vector2(1, 0), new Vector2(10, 26), new Vector2(-30, 78));
-            Close();
+            _transition = CanvasPanelTransition.Attach(_root, panel);
+            _transition.SetVisible(false, immediate: true);
+            _transition.Hidden += () => Closed?.Invoke();
+            _transition.Shown += () => Shown?.Invoke();
         }
 
-        private void Send(string command) { if (IsOpen) _request?.Invoke(command); }
+        private void Send(string command) { if (CanInteract) _request?.Invoke(command); }
 
         public void Show(IReadOnlyList<NarrativeArchiveView> entries, string filter, string selectedId)
         {
             _entries.Clear();
             if (entries != null) _entries.AddRange(entries);
-            _root.gameObject.SetActive(true);
+            _transition.SetVisible(true);
             if (filter != null) _filter = ValidFilter(filter);
             if (selectedId != null) _selected = selectedId;
             if (selectedId != null && !_modifications && Contains(_selected) && !SelectionMatches()) _filter = "all";
@@ -250,7 +261,16 @@ namespace Whisper.Presentation
             _readingScroll.verticalNormalizedPosition = 1;
         }
 
-        public void Close() { if (_root != null) _root.gameObject.SetActive(false); }
+        public void Close() => Close(false);
+
+        public void Close(bool immediate)
+        {
+            _actionGeneration++;
+            _transition?.SetVisible(false, immediate);
+            var selected = UnityEngine.EventSystems.EventSystem.current?.currentSelectedGameObject;
+            if (selected != null && selected.transform.IsChildOf(_root))
+                UnityEngine.EventSystems.EventSystem.current.SetSelectedGameObject(null);
+        }
 
         public void SetSummary(string summary) { _summary = summary; RefreshCounts(); }
 
@@ -285,6 +305,8 @@ namespace Whisper.Presentation
             foreach (var button in _actionButtons) if (button.gameObject.activeSelf) _buttons.Add(button);
             if (CloseButton != null) _buttons.Add(CloseButton);
             _focused = previous != null && _buttons.Contains(previous) ? _buttons.IndexOf(previous) : 0;
+            if (!ExternalNavigation)
+                foreach (var button in _buttons) CanvasPanelFocusRelay.Bind(button, () => FocusButton(button));
             var system = UnityEngine.EventSystems.EventSystem.current;
             if (_modifications && system?.currentSelectedGameObject != null && system.currentSelectedGameObject.transform.IsChildOf(_root) && _buttons.Count > 0)
                 system.SetSelectedGameObject(_buttons[_focused].gameObject);
@@ -292,16 +314,52 @@ namespace Whisper.Presentation
 
         public void MoveFocus(int direction)
         {
+            if (!CanInteract) return;
             for (var i = 0; i < _buttons.Count; i++)
             {
                 _focused = (_focused + direction + _buttons.Count) % _buttons.Count;
                 if (!_buttons[_focused].interactable) continue;
                 UnityEngine.EventSystems.EventSystem.current?.SetSelectedGameObject(_buttons[_focused].gameObject);
-                ScrollTo((RectTransform)_buttons[_focused].transform); return;
+                ScrollTo((RectTransform)_buttons[_focused].transform); PaintFocus(); return;
             }
         }
 
-        public void SubmitFocused() { if (_buttons.Count > 0 && _buttons[_focused].interactable) _buttons[_focused].onClick.Invoke(); }
+        public void SubmitFocused()
+        { if (CanInteract && _buttons.Count > 0 && _buttons[_focused].interactable) _buttons[_focused].onClick.Invoke(); }
+
+        private void FocusButton(UnityEngine.UI.Button button)
+        {
+            if (ExternalNavigation || !CanInteract || !button.IsInteractable()) return;
+            int index = _buttons.IndexOf(button);
+            if (index < 0) return;
+            _focused = index;
+            var system = UnityEngine.EventSystems.EventSystem.current;
+            if (system != null && system.currentSelectedGameObject != button.gameObject)
+                system.SetSelectedGameObject(button.gameObject);
+            PaintFocus();
+        }
+
+        private void LateUpdate()
+        {
+            if (ExternalNavigation || !CanInteract || _buttons.Count == 0) return;
+            if (!_buttons[_focused].interactable) MoveFocus(1);
+            else if (UnityEngine.EventSystems.EventSystem.current?.currentSelectedGameObject == null)
+                UnityEngine.EventSystems.EventSystem.current?.SetSelectedGameObject(_buttons[_focused].gameObject);
+            PaintFocus();
+        }
+
+        private void PaintFocus()
+        {
+            if (ExternalNavigation) return;
+            for (int i = 0; i < _buttons.Count; i++)
+            {
+                var button = _buttons[i];
+                var outline = button.GetComponent<UnityEngine.UI.Outline>();
+                if (outline == null) outline = button.gameObject.AddComponent<UnityEngine.UI.Outline>();
+                outline.effectColor = CanvasUi.Brass; outline.effectDistance = new Vector2(3, -3);
+                outline.useGraphicAlpha = false; outline.enabled = CanInteract && i == _focused;
+            }
+        }
 
         public void ScrollTo(RectTransform target)
         {

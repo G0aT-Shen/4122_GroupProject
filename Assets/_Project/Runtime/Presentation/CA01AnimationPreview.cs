@@ -17,6 +17,7 @@ namespace Whisper.Presentation
                 (kb.wKey.isPressed ? 1 : 0) - (kb.sKey.isPressed ? 1 : 0));
             if (direction.sqrMagnitude > 0) _facing = direction.normalized;
             character.SetLocomotion(_facing, direction.sqrMagnitude > 0 ? (kb.leftShiftKey.isPressed ? 7f : 3f) : 0f);
+            character.GetComponent<CA01VideoMotionTrial>()?.SetPreviewFacing(_facing);
             if (kb.jKey.wasPressedThisFrame) { character.PlayAttack(); _action = "Attack 1"; }
             if (kb.kKey.wasPressedThisFrame) { character.PlayAttack(1); _action = "Attack 2"; }
             if (kb.lKey.wasPressedThisFrame) { character.PlayAttack(2); _action = "Attack 3"; }

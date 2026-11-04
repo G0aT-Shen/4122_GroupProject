@@ -26,7 +26,14 @@ namespace Whisper.Presentation
         private UnityEngine.UI.Button _close;
         private int _generation, _focused;
         private bool _built;
+        private CanvasPanelTransition _transition;
         public bool IsOpen => _shade != null && _shade.gameObject.activeSelf;
+        public bool TargetVisible => _transition != null && _transition.TargetVisible;
+        public bool IsTransitioning => _transition != null && _transition.IsTransitioning;
+        public bool IsClosing => _transition != null && _transition.IsClosing;
+        public bool CanInteract => _transition != null && _transition.CanInteract;
+        public event Action Closed;
+        public event Action Shown;
         public RectTransform Root => _shade;
         public IReadOnlyList<UnityEngine.UI.Button> Buttons => _buttons;
         public UnityEngine.UI.Button CloseButton => _close;
@@ -87,13 +94,18 @@ namespace Whisper.Presentation
             var hint = CanvasUi.Text("NavigationHint", panel.transform, "滚轮翻阅 · ↑ ↓ 切换 · Enter 确认", 21, CanvasUi.Muted);
             hint.alignment = TextAlignmentOptions.Right;
             CanvasUi.Place(hint.rectTransform, new Vector2(.35f, 0), new Vector2(1, 0), new Vector2(10, 28), new Vector2(-36, 82));
-            _shade.gameObject.SetActive(false);
+            _transition = CanvasPanelTransition.Attach(_shade, _panel);
+            _transition.SetVisible(false, immediate: true);
+            _transition.Hidden += () => Closed?.Invoke();
+            _transition.Shown += () => Shown?.Invoke();
+            CanvasPanelFocusRelay.Bind(_close, () => FocusButton(_close));
         }
 
         public void Begin(string title, string summary, string message, bool preserveScroll, bool dockside = false)
         {
             CanvasUi.Place(_panel, new Vector2(dockside ? .025f : .12f, .08f),
                 new Vector2(dockside ? .43f : .88f, .92f), Vector2.zero, Vector2.zero);
+            _transition.RebaseLayout();
             var shadeColor = _backdrop.color;
             shadeColor.a = dockside ? .15f : .78f;
             _backdrop.color = shadeColor;
@@ -111,7 +123,7 @@ namespace Whisper.Presentation
             SetHeaderIcon(null);
             _summary.text = summary;
             _message.text = message ?? "";
-            _shade.gameObject.SetActive(true);
+            _transition.SetVisible(true);
             if (!preserveScroll) { _scroll.StopMovement(); _content.anchoredPosition = Vector2.zero; }
         }
 
@@ -172,26 +184,27 @@ namespace Whisper.Presentation
             {
                 var captured = action;
                 var button = CanvasUi.Button("FacilityAction", row, action.Label, () =>
-                { if (generation == _generation && IsOpen && captured.Enabled) captured.Execute?.Invoke(); });
+                { if (generation == _generation && CanInteract && captured.Enabled) captured.Execute?.Invoke(); });
                 button.interactable = action.Enabled;
                 _buttons.Add(button);
+                if (!ExternalNavigation) CanvasPanelFocusRelay.Bind(button, () => FocusButton(button));
             }
         }
 
         public void MoveFocus(int direction)
         {
-            if (!IsOpen) return;
-            var count = _buttons.Count;
-            if (count == 0) { EventSystem.current?.SetSelectedGameObject(_close.gameObject); return; }
+            if (!CanInteract) return;
+            var count = _buttons.Count + 1;
             for (var step = 0; step < count; step++)
             {
                 if (_focused < 0 && direction < 0) _focused = 0;
                 _focused = (_focused + direction + count) % count;
-                var button = _buttons[_focused];
+                var button = FocusControl(_focused);
                 if (!button.interactable) continue;
                 EventSystem.current?.SetSelectedGameObject(button.gameObject);
                 Canvas.ForceUpdateCanvases();
                 var target = (RectTransform)button.transform;
+                if (!target.IsChildOf(_content)) return;
                 var bounds = RectTransformUtility.CalculateRelativeRectTransformBounds(_scroll.viewport, target);
                 var viewport = _scroll.viewport.rect;
                 var delta = bounds.min.y < viewport.yMin ? viewport.yMin - bounds.min.y :
@@ -203,26 +216,55 @@ namespace Whisper.Presentation
 
         private void LateUpdate()
         {
-            if (ExternalNavigation) return;
-            if (IsOpen && (_focused < 0 || _focused >= _buttons.Count)) MoveFocus(1);
-            else if (IsOpen && _buttons.Count > 0 && EventSystem.current != null && EventSystem.current.currentSelectedGameObject == null)
+            if (ExternalNavigation || !CanInteract) return;
+            if (_focused < 0 || _focused > _buttons.Count) MoveFocus(1);
+            else if (EventSystem.current != null && EventSystem.current.currentSelectedGameObject == null)
             {
-                if (_buttons[_focused].interactable) EventSystem.current.SetSelectedGameObject(_buttons[_focused].gameObject);
+                if (FocusControl(_focused).interactable) EventSystem.current.SetSelectedGameObject(FocusControl(_focused).gameObject);
                 else MoveFocus(1);
             }
+            PaintFocus();
         }
 
         public void SubmitFocused()
         {
-            if (_focused >= 0 && _focused < _buttons.Count && _buttons[_focused].interactable)
-                _buttons[_focused].onClick.Invoke();
+            if (CanInteract && _focused >= 0 && _focused <= _buttons.Count && FocusControl(_focused).interactable)
+                FocusControl(_focused).onClick.Invoke();
         }
 
-        public void Close()
+        public void Close() => Close(false);
+
+        public void Close(bool immediate)
         {
             _generation++;
-            if (_shade != null) _shade.gameObject.SetActive(false);
+            _transition?.SetVisible(false, immediate);
             EventSystem.current?.SetSelectedGameObject(null);
+        }
+
+        private UnityEngine.UI.Button FocusControl(int index) => index == _buttons.Count ? _close : _buttons[index];
+
+        private void FocusButton(UnityEngine.UI.Button button)
+        {
+            if (ExternalNavigation || !CanInteract || !button.IsInteractable()) return;
+            int index = button == _close ? _buttons.Count : _buttons.IndexOf(button);
+            if (index < 0) return;
+            _focused = index;
+            if (EventSystem.current != null && EventSystem.current.currentSelectedGameObject != button.gameObject)
+                EventSystem.current.SetSelectedGameObject(button.gameObject);
+            PaintFocus();
+        }
+
+        private void PaintFocus()
+        {
+            if (ExternalNavigation) return;
+            for (int i = 0; i <= _buttons.Count; i++)
+            {
+                var button = FocusControl(i);
+                var outline = button.GetComponent<UnityEngine.UI.Outline>();
+                if (outline == null) outline = button.gameObject.AddComponent<UnityEngine.UI.Outline>();
+                outline.effectColor = CanvasUi.Brass; outline.effectDistance = new Vector2(3, -3);
+                outline.useGraphicAlpha = false; outline.enabled = CanInteract && i == _focused;
+            }
         }
 
         public void SetCloseLabel(string value)

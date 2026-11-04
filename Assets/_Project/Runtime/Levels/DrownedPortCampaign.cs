@@ -15,7 +15,7 @@ using Whisper.Prosthetics;
 namespace Whisper.Levels
 {
     /// <summary>Seeded floor graph rendered with independently selected artwork and authored markers.</summary>
-    public sealed class DrownedPortCampaign : MonoBehaviour
+    public sealed partial class DrownedPortCampaign : MonoBehaviour
     {
         public const string HomeTitle = "“家”";
         [Serializable] private sealed class Marker { public int[] screenFootPx; }
@@ -139,6 +139,7 @@ namespace Whisper.Levels
         public bool BossDialogueActive => Narrative?.BossDialogueActive ?? false;
         public IReadOnlyList<RoomSupplyOffer> SupplyOptions => RoomSupplyOffer.For(CurrentRoom);
         public event Action RoomSupplyChanged;
+        public event Action<RoomSupplyCommit> SupplyCommitted;
         public Vector3 RoomInteractionPosition => _room != null ? _roomInteractionPosition : player.transform.position;
         public bool RoomInteractionAvailable => !SanRecoveryVisit && !InHome && _room != null && !RoomCleared && !_health.IsDead &&
             (CurrentRoom == "rest" || CurrentRoom == "shop" || CurrentRoom == "treasure" ||
@@ -190,7 +191,7 @@ namespace Whisper.Levels
                 if (!string.IsNullOrEmpty(Narrative?.ClueInteractionHint)) return Narrative.ClueInteractionHint;
                 if (PostVictoryInvestigation) return "R · 归岸";
                 if (_courtyard != null && !string.IsNullOrEmpty(_courtyard.InteractionHint)) return _courtyard.InteractionHint;
-                if (RoomCleared) return "靠近出口按 E 选择下一间房";
+                if (RoomCleared) return ExitReady ? "靠近出口按 E 选择下一间房" : "出口正在解封，请稍候";
                 if (BlessingRewardReady) return "靠近赐福，按 E 接受";
                 return IsCombatRoom(CurrentRoom) ? "击败所有敌人，领取战后赐福" : "靠近房间地点按 E 调查";
             }
@@ -369,6 +370,7 @@ namespace Whisper.Levels
 
         private void OnDisable()
         {
+            _transition?.Cancel();
             DiscardInterruptedRoom();
             _blessingPresentation = false;
             ResetBlessingReward();
@@ -456,6 +458,7 @@ namespace Whisper.Levels
 
         private void EnterRoom(string id)
         {
+            CancelCurrentEncounter();
             _blessingPresentation = false;
             ResetBlessingReward();
             CancelSupply();
@@ -524,11 +527,14 @@ namespace Whisper.Levels
             else roomCamera.orthographicSize = _room.canvasPx[1] / 32f + 1.25f;
             _wave = 0;
             _notice = "";
+            InstallEncounterTransition();
             RefreshControls();
             if (SanRecoveryVisit) return;
             if (templateId == ChapelPipeNetwork.RoomId)
                 ChapelPipeNetwork.Install(_roomInstance, this, ToWorld, Narrative?.ListeningWindowClosed == true);
-            Narrative?.RoomEntered(CurrentRoom, _currentNodeId);
+            // Boss arrival dialogue pauses the simulation. Present the warned, harmless arrival
+            // first, then pause with the real Boss present, preserving the existing exchange.
+            if (CurrentRoom != "boss") Narrative?.RoomEntered(CurrentRoom, _currentNodeId);
             if (!RoomCleared && (node.Kind == RoomKind.Entrance || node.Kind == RoomKind.Blessing)) PrepareBlessingReward();
             else if (!RoomCleared && IsCombatRoom(CurrentRoom)) SpawnWave();
         }
@@ -617,6 +623,7 @@ namespace Whisper.Levels
             if (_roomInstance != null) { _roomInstance.SetActive(false); Destroy(_roomInstance); }
             _currentNodeId = saved.NodeId; _room = saved.Data; CurrentRoomMetadata = saved.Metadata;
             _roomInstance = saved.Root; _encounter = saved.Encounter; _wave = saved.Wave;
+            _transition = _roomInstance.GetComponent<CampaignEncounterTransition>();
             _usesEntryAsExit = saved.UsesEntryAsExit; _coverArtwork = saved.CoverArtwork; _artBounds = saved.ArtBounds;
             _roomInteractionPosition = saved.InteractionPosition; _courtyard = saved.Courtyard; ActiveBoss = saved.Boss;
             _preparedBlessingReward = saved.Reward; _blessingPickup = saved.Pickup;
@@ -769,10 +776,9 @@ namespace Whisper.Levels
 
         private static bool IsCombatRoom(string id) => id == "combat" || id == "elite" || id == "boss";
 
-        private void SpawnWave()
+        private void SpawnWaveImmediate()
         {
-            if (_victory) return;
-            _wave++;
+            if (_victory || _health.IsDead) return;
             var boss = CurrentRoom == "boss";
             var elite = CurrentRoom == "elite";
             var count = _encounter.Waves[_wave - 1];
@@ -783,7 +789,7 @@ namespace Whisper.Levels
                 enemy.name = boss ? "Drowned Bishop" : elite && _wave == 1 && i == 0 ? "Bell Keeper" : "Drowned " + _wave + "-" + (i + 1);
                 var marker = boss ? _room.markers.bishop : elite && _wave == 1 && i == 0
                     ? _room.markers.elite : markers[_encounter.SpawnMarker(_wave, i, markers.Length)];
-                enemy.transform.position = ToWorld(marker.screenFootPx);
+                enemy.transform.position = _waveSpawnPositions != null ? _waveSpawnPositions[i] : ToWorld(marker.screenFootPx);
                 var appearance = enemy.GetComponent<SpriteRenderer>();
                 if (appearance != null)
                 {
@@ -810,6 +816,7 @@ namespace Whisper.Levels
                 }
             }
             Say(boss ? "潮蚀主教苏醒了" : _encounter.Name + " · 第 " + _wave + "/" + TotalWaves + " 波", 2.2f);
+            if (boss) Narrative?.RoomEntered(CurrentRoom, _currentNodeId);
         }
 
         private Vector2[] InteractionClearPoints()
@@ -833,9 +840,9 @@ namespace Whisper.Levels
             _livingEnemies.Remove(enemy);
             enemy.gameObject.SetActive(false);
             if (_livingEnemies.Count > 0) return;
-            if (CurrentRoom == "boss") { Narrative?.BossDefeated(); PrepareBlessingReward(); return; }
+            if (CurrentRoom == "boss") { Narrative?.BossDefeated(); BeginEncounterClear(); return; }
             if (_wave < TotalWaves) SpawnWave();
-            else { Narrative?.CombatCleared(CurrentRoom); PrepareBlessingReward(); }
+            else { Narrative?.CombatCleared(CurrentRoom); BeginEncounterClear(); }
         }
 
         private void UnsubscribeEnemies()
@@ -864,7 +871,18 @@ namespace Whisper.Levels
             switch (CurrentRoom)
             {
                 case "blessing": return OpenBlessingReward();
-                case "rest": _health.Heal(8); break;
+                case "rest":
+                    var restNode = _currentNodeId;
+                    var restPoint = RoomInteractionPosition;
+                    var restHealth = _health.ExactCurrent;
+                    var restSan = _san.Current;
+                    var restCoins = RunCoins;
+                    _health.Heal(8);
+                    ClearRoom();
+                    if (_health.ExactCurrent > restHealth || _san.Current > restSan)
+                        SupplyCommitted?.Invoke(new RoomSupplyCommit(restNode, "rest", RoomKind.Rest, restPoint,
+                            restHealth, _health.ExactCurrent, restSan, _san.Current, restCoins, RunCoins));
+                    return true;
                 case "shop":
                 case "treasure": return OpenRoomSupply();
             }
@@ -875,6 +893,7 @@ namespace Whisper.Levels
         private void ClearRoom()
         {
             if (!_cleared.Add(_currentNodeId)) return;
+            _transition?.BeginUnlock();
             ResetBlessingReward();
             Narrative?.RoomCleared(CurrentRoom, _currentNodeId);
             switch (CurrentRoom)
@@ -890,7 +909,7 @@ namespace Whisper.Levels
                     Say("潮蚀主教已被击败", 10f);
                     return;
             }
-            Say("房间已完成，靠近出口按 E", 3.5f);
+            Say(ExitReady ? "房间已完成，靠近出口按 E" : "房间已完成，出口正在解封", 3.5f);
         }
 
         public bool OpenRoomSupply()
@@ -921,6 +940,12 @@ namespace Whisper.Levels
             if (!CanChooseSupply(id)) return false;
             RoomSupplyOffer selected = null;
             foreach (var offer in SupplyOptions) if (offer.Id == id) { selected = offer; break; }
+            var commitNode = _currentNodeId;
+            var commitKind = _graph.GetNode(commitNode).Kind;
+            var commitPoint = RoomInteractionPosition;
+            var healthBefore = _health.ExactCurrent;
+            var sanBefore = _san.Current;
+            var coinsBefore = RunCoins;
             _supplyProcessing = true;
             _supplyOpen = false;
             try
@@ -930,12 +955,15 @@ namespace Whisper.Levels
                 if (selected.HealthGain > 0) _health.Heal(selected.HealthGain);
                 if (selected.SanGain > 0) _san.ChangeBy(selected.SanGain, SanChangeReason.Recovery, SanSource.Sedative);
                 ClearRoom();
-                Say(selected.Id == "leave" ? "物资留在原处，出口已开启" : "已选择「" + selected.Title + "」，本房物资已结算", 3.5f);
+                Say(selected.Id == "leave" ? "物资留在原处，出口正在解封" : "已选择「" + selected.Title + "」，本房物资已结算", 3.5f);
             }
             finally { _supplyProcessing = false; }
             ConsumePresentationInput();
             RefreshControls();
             RoomSupplyChanged?.Invoke();
+            if (selected.Id != "leave")
+                SupplyCommitted?.Invoke(new RoomSupplyCommit(commitNode, selected.Id, commitKind, commitPoint,
+                    healthBefore, _health.ExactCurrent, sanBefore, _san.Current, coinsBefore, RunCoins));
             return true;
         }
 
@@ -982,7 +1010,7 @@ namespace Whisper.Levels
         {
             if (_room == null || RoomCleared || _health.IsDead || _victory || _choiceOpen || RoomSupplyOpen) return false;
             var eligible = CurrentRoom == "entrance" || CurrentRoom == "blessing" ||
-                (IsCombatRoom(CurrentRoom) && ActiveEnemyCount == 0 && _wave >= TotalWaves);
+                (IsCombatRoom(CurrentRoom) && ActiveEnemyCount == 0 && !EncounterPending && _wave >= TotalWaves);
             if (!eligible) return false;
             var prayer = _currentNodeId == RoomGraph.EntranceId && Narrative != null && !Narrative.IsDebugRun
                 ? Narrative.Progress.State.SelectedPrayer : null;
@@ -990,7 +1018,7 @@ namespace Whisper.Levels
             if (_preparedBlessingReward == null)
             {
                 ClearRoom();
-                if (!_victory) Say("本轮赐福已全部获得，出口已开启", 3.5f);
+                if (!_victory) Say(ExitReady ? "本轮赐福已全部获得，出口已开启" : "本轮赐福已全部获得，出口正在解封", 3.5f);
             }
             else if (_blessingPickup == null)
                 _blessingPickup = WorldBlessingPickup.Create(this, _roomInstance.transform, _preparedBlessingReward, RoomInteractionPosition);
@@ -1043,6 +1071,7 @@ namespace Whisper.Levels
 
         public bool TryOpenRoomChoice()
         {
+            if (!ExitReady) return false;
             if (SanRecoveryVisit)
             {
                 if (SanCollapseActive || _presentationMenu || _health.IsDead || _interruptedRoom == null || (Narrative?.MenuOpen ?? false)) return false;
@@ -1164,7 +1193,7 @@ namespace Whisper.Levels
 #endif
             Time.timeScale = paused ? 0 : 1;
             if (_controller == null || _health == null) return;
-            var gameplay = !paused && !_health.IsDead && (!_victory || PostVictoryInvestigation) && !(Narrative?.Travelling ?? false);
+            var gameplay = !paused && !(_transition?.EntryLocked ?? false) && !_health.IsDead && (!_victory || PostVictoryInvestigation) && !(Narrative?.Travelling ?? false);
             _controller.SetControlsEnabled(gameplay);
             _attack.SetControlsEnabled(gameplay && !InHome && !SanRecoveryVisit && !_victory);
             if (gameplay) _input.SwitchToGameplay(); else _input.SwitchToUi();
@@ -1195,6 +1224,7 @@ namespace Whisper.Levels
 
         private void OnPlayerDied()
         {
+            _transition?.Cancel();
             SanCollapseActive = false; _sanCollapseStarted = false;
             _blessingPresentation = false;
             ResetBlessingReward();
@@ -1262,7 +1292,7 @@ namespace Whisper.Levels
                 "HP " + _health.Current + "/" + _health.Max + "    San " + _san.Current + "/" + _san.Maximum, _hudValueStyle);
             CrispHud.Bar(new Rect(left + 14f, top + 63f, (hudWidth - 36f) * .5f, 5f), _health.ExactCurrent / _health.Max, new Color(.7f, .32f, .28f));
             CrispHud.Bar(new Rect(left + 22f + (hudWidth - 36f) * .5f, top + 63f, (hudWidth - 36f) * .5f, 5f), (float)_san.Current / _san.Maximum, new Color(.35f, .64f, .56f));
-            CrispHud.Label(new Rect(left + 14f, top + 78f, hudWidth - 28f, 24f), RoomCleared ? "出口已开启 · 靠近按 E" : IsCombatRoom(CurrentRoom) ?
+            CrispHud.Label(new Rect(left + 14f, top + 78f, hudWidth - 28f, 24f), RoomCleared ? ExitReady ? "出口已开启 · 靠近按 E" : "出口正在解封" : IsCombatRoom(CurrentRoom) ?
                 "第 " + _wave + " 波 · 敌人 " + ActiveEnemyCount : "调查房间内的地点", _hudMutedStyle);
             var dashStatus=$"冲刺 {_controller.DashCharges}/{_controller.MaxDashCharges}";
             if (_controller.DashRechargeRemaining>0) dashStatus+=$" · {_controller.DashRechargeRemaining:0.0}s";
@@ -1312,7 +1342,7 @@ namespace Whisper.Levels
                 CrispHud.Box(new Rect(left, controlsY, controlsWidth, 33f), GUIContent.none);
                 CrispHud.Label(new Rect(left + 11f, controlsY + 6f, controlsWidth - 22f, 22f),
                     "WASD移动 · 按住J/左键连击 · 空格冲刺 · Q蓄力", _hudMutedStyle);
-                var hint = RoomCleared ? IsNearExit() ? "E · 选择下一间房" : "前往出口" :
+                var hint = RoomCleared ? !ExitReady ? "出口正在解封" : IsNearExit() ? "E · 选择下一间房" : "前往出口" :
                     CurrentRoom == "entrance" ? "靠近中央祭印 · E 调查" :
                     (IsCombatRoom(CurrentRoom) && ActiveEnemyCount == 0) ? "E · 领取赐福" :
                     IsCombatRoom(CurrentRoom) ? "击败所有敌人" : "靠近发光地点并按 E";
@@ -1395,8 +1425,13 @@ namespace Whisper.Levels
         public void DebugDefeatEncounter()
         {
             Narrative?.SuppressDebugProgress();
-            for (var wave = 0; wave < 3 && _livingEnemies.Count > 0; wave++)
+            for (var wave = 0; wave < TotalWaves + 4; wave++)
+            {
+                _transition?.CompletePendingForDebug();
+                if (_livingEnemies.Count == 0 && !EncounterPending) break;
                 foreach (var enemy in new List<Health>(_livingEnemies.Keys)) enemy.ApplyDamage(int.MaxValue);
+            }
+            _transition?.CompletePendingForDebug();
         }
 
         private void DrawDebugPanel(float viewWidth, float top, float right)

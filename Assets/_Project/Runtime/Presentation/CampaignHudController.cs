@@ -41,6 +41,9 @@ namespace Whisper.Presentation
         private bool _renderedChoice, _renderedEnd, _dirty = true;
         private int _lastCommandFrame = -1;
         private float _modalBottomReserve;
+        private CanvasPanelTransition _modalTransition;
+        private bool _modalClosing;
+        private Action _modalExitAction, _settingsReturn;
         public bool Ready { get; private set; }
         public RectTransform Root => _root;
         public BlessingUiBinding Binding => _binding;
@@ -83,6 +86,8 @@ namespace Whisper.Presentation
             _audio.Bind(_campaign.Blessings);
             PresentationSettings.Apply();
             _binding.Bind(_campaign.Blessings);
+            BindHudFeedback();
+            RoomSupplyFeedbackPresenter.Install(_campaign);
             Ready = true;
             _dirty = _statsDirty = true;
             Refresh();
@@ -132,6 +137,7 @@ namespace Whisper.Presentation
             _sanBar = Bar("sanBar", stats.transform, new Vector2(22, -146), new Vector2(-22, -136), new Color32(96, 158, 162, 255));
             _status = LabelAt("combatStatus", stats.transform, "", 19, CanvasUi.Muted, new Vector2(22, -211), new Vector2(-20, -151));
             BuildCombatReadouts();
+            BuildHudFeedback();
 
             _room = CanvasUi.Text("roomName", _safeArea, "", 29, CanvasUi.Paper, true);
             Place(_room.rectTransform, new Vector2(.3f, 1), new Vector2(.7f, 1), new Vector2(10, -78), new Vector2(-10, -22));
@@ -228,11 +234,17 @@ namespace Whisper.Presentation
             _cancel = CanvasUi.Button("modalCancel", _modalPanel, "Esc  /  返回", CancelModal);
             Place((RectTransform)_cancel.transform, Vector2.zero, new Vector2(1, 0), new Vector2(38, 28), new Vector2(-38, 82));
             Show(_shade, false);
+            _modalTransition = CanvasPanelTransition.Attach(_shade, _modalPanel);
+            _modalTransition.Hidden += ModalHidden;
+            _modalTransition.Shown += ModalShown;
         }
 
         private void OnDisable()
         {
             Ready = false;
+            _modalClosing = false; _modalExitAction = _settingsReturn = null;
+            _modalTransition?.SetVisible(false, immediate: true);
+            UnbindHudFeedback();
             if (_canvas != null) _canvas.enabled = false;
             HideBlessingView();
             if (_campaign != null)
@@ -256,9 +268,12 @@ namespace Whisper.Presentation
         private void RunStarted()
         {
             _menu = Menu.None;
+            _modalClosing = false; _modalExitAction = _settingsReturn = null;
+            _modalTransition?.SetVisible(false, immediate: true);
             ClearModalFocus();
             HideBlessingView();
             _binding.Bind(_campaign.Blessings);
+            BindHudFeedback();
             _audio.Bind(_campaign.Blessings);
             _statsDirty = _dirty = true;
         }
@@ -330,9 +345,15 @@ namespace Whisper.Presentation
                 SetBar(_sanBar, _sanModel.Percent * .01f);
                 ApplySanAppearance(_sanModel.Current);
             }
-            SetText(_hint, SanFeedbackModel.ObscureHint(GameLocalization.Translate(_campaign.InteractionHint), san.Current,
+            var exitUnlocking = !home && !_campaign.Victory && _campaign.RoomCleared && !_campaign.ExitReady;
+            var interactionHint = exitUnlocking
+                ? (GameLocalization.IsEnglish ? "The exit is unsealing. Please wait." : "出口正在解封，请稍候")
+                : _campaign.InteractionHint;
+            SetText(_hint, SanFeedbackModel.ObscureHint(GameLocalization.Translate(interactionHint), san.Current,
                 PresentationSettings.SanIntensity, home || _campaign.SanCollapseActive));
-            SetText(_notice, _campaign.Notice);
+            SetText(_notice, exitUnlocking
+                ? (GameLocalization.IsEnglish ? "Room cleared · exit unsealing" : "房间已完成 · 出口正在解封")
+                : _campaign.Notice);
             SetText(_godWhisper, _campaign.Soundscape != null && !(_campaign.Narrative?.StoryOccupiesVoice ?? false) ? _campaign.Soundscape.Subtitle : "");
             Show(_godWhisper, !string.IsNullOrEmpty(_godWhisper.text));
             SetText(_held, $"打捞铜币 {_campaign.RunCoins}   ·   赐福 {_binding.Owned.Count}\n" + string.Join(" / ", _binding.HeldGods.Select(_campaign.DisplayGodName)));
@@ -349,6 +370,7 @@ namespace Whisper.Presentation
                 status = $"第 {_campaign.Wave} 波 · 敌人 {_campaign.ActiveEnemyCount}" + (string.IsNullOrEmpty(status) ? "" : " · " + status);
             SetText(_status, status);
             RefreshCombatReadouts(home);
+            RefreshHudFeedback(home);
             var active = !_campaign.SanCollapseActive && !_campaign.BossDialogueActive && !home && !narrativeMenu && !_campaign.PresentationMenuOpen && !_campaign.BlessingChoiceOpen && !_campaign.RoomChoiceOpen &&
                 !_campaign.DebugPanelOpen && !health.IsDead && !_campaign.Victory;
             Show(_mist, runtime != null && runtime.Has("sun_break_mist"));
@@ -395,26 +417,69 @@ namespace Whisper.Presentation
             _campaign.ConsumePresentationInput();
             return true;
         }
-        public void OpenSettings()
+        public void OpenSettings() => OpenSettings(null);
+        public bool OpenSettings(Action returnToParent)
         {
-            if (!Ready || _campaign.StartMenu?.IsOpen == true || BlessingTransitionBusy || AcquisitionDialogue || _campaign.DebugPanelOpen || !Command()) return;
+            if (!Ready || _campaign.StartMenu?.IsOpen == true || BlessingTransitionBusy || AcquisitionDialogue || _campaign.DebugPanelOpen || !Command()) return false;
+            _modalClosing = false; _modalExitAction = null; _settingsReturn = returnToParent;
             _menu = Menu.Settings;
             foreach (var refresh in _settingRefreshers) refresh();
             _campaign.SetPresentationMenu(true); _dirty = true;
+            return true;
         }
         public void OpenOwned()
         {
             if (!Ready || _campaign.StartMenu?.IsOpen == true || BlessingTransitionBusy || AcquisitionDialogue || !Command()) return;
+            _modalClosing = false; _modalExitAction = _settingsReturn = null;
             _menu = Menu.Owned; _campaign.SetPresentationMenu(true); _dirty = true;
         }
         private void CancelModal()
         {
-            if (!Command()) return;
+            if (_modalClosing || !Command()) return;
             if (_menu != Menu.None)
-            { _menu = Menu.None; _campaign.SetPresentationMenu(false); PresentationSettings.Save(); }
-            else if (_binding.Offer != null) _binding.Cancel();
-            else if (_campaign.RoomChoiceOpen) _campaign.CancelRoomChoice();
+                BeginModalExit(() =>
+                {
+                    _menu = Menu.None;
+                    PresentationSettings.Save();
+                    var returnToParent = _settingsReturn; _settingsReturn = null;
+                    returnToParent?.Invoke();
+                });
+            else if (_binding.Offer != null) BeginModalExit(() => _binding.Cancel());
+            else if (_campaign.RoomChoiceOpen) BeginModalExit(_campaign.CancelRoomChoice);
             _audio.Cancel(); _dirty = true;
+        }
+
+        private void BeginModalExit(Action completed)
+        {
+            if (_modalClosing) return;
+            _modalClosing = true; _modalExitAction = completed;
+            _campaign.SetPresentationMenu(true);
+            _campaign.ConsumePresentationInput();
+            // An open request may be cancelled before LateUpdate has shown its root.
+            if (!_modalTransition.TargetVisible && !_modalTransition.IsTransitioning)
+            { ModalHidden(); return; }
+            _modalTransition.SetVisible(false);
+        }
+        private void ModalHidden()
+        {
+            if (!_modalClosing) return;
+            var completed = _modalExitAction;
+            _modalClosing = false; _modalExitAction = null;
+            ClearModalFocus();
+            if (!Ready || _campaign == null) return;
+            try { completed?.Invoke(); }
+            finally
+            {
+                _campaign.ConsumePresentationInput();
+                _campaign.SetPresentationMenu(_menu != Menu.None);
+                _dirty = true;
+            }
+        }
+        private void ModalShown()
+        {
+            if (!Ready || _campaign == null) return;
+            RefreshModalFocus(_focusContext ?? "modal");
+            _campaign.ConsumePresentationInput();
         }
         private void ActivateMist() { if (Command()) _campaign.TryActivateBlessing("sun_break_mist"); }
         private void ActivateSacrifice() { if (Command()) _campaign.TryActivateBlessing("maw_sacrifice"); }
@@ -424,15 +489,25 @@ namespace Whisper.Presentation
         {
             _modalBottomReserve = Mathf.Max(0, referenceUnits);
             if (_modalPanel != null && _root != null)
+            {
                 _modalPanel.offsetMin = new Vector2(0, Mathf.Clamp(_modalBottomReserve - _root.rect.height * .12f, 0, _root.rect.height * .35f));
+                _modalPanel.offsetMax = Vector2.zero;
+                _modalTransition?.RebaseLayout();
+            }
         }
         private void RenderModal(bool end)
         {
-            ClearModalBody();
+            if (_modalClosing) return;
             var visible = !_campaign.RoomSupplyOpen && (_menu != Menu.None || (!_campaign.InHome && (end || (_binding.Offer == null && _campaign.RoomChoiceOpen))));
-            Show(_shade, visible); Show(_settings, _menu == Menu.Settings);
+            if (!visible)
+            {
+                if (_modalTransition.TargetVisible) BeginModalExit(null);
+                else ClearModalFocus();
+                return;
+            }
+            ClearModalBody();
+            _modalTransition.SetVisible(true); Show(_settings, _menu == Menu.Settings);
             Show(_modalBody.parent.parent, _menu != Menu.Settings); Show(_cancel, !end || _menu != Menu.None);
-            if (!visible) { ClearModalFocus(); return; }
             SetModalBottomReserve(_modalBottomReserve);
             ButtonText(_cancel, _menu != Menu.None ? "Esc  /  返回" : "Esc  /  返回房间");
             if (_menu == Menu.Settings) { SetText(_modalTitle, "暂停与设置"); RefreshModalFocus("settings"); return; }

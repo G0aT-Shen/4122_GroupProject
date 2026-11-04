@@ -50,7 +50,7 @@ namespace Whisper.Narrative
 
         private void RefreshArchiveActions()
         {
-            if (Presenter.Archives?.IsOpen != true) return;
+            if (Presenter.Archives?.TargetVisible != true) return;
             if (InHome && Presenter.Archives.SelectedId == RouteArchiveId && !Progress.State.RouteResearchUnlocked)
                 Presenter.SetArchiveActions(new NarrativeAction("research_route", "整理航路 · 1 残页",
                     Progress.CanResearchRoute && Progress.State.OraclePages >= NarrativeProgressService.RouteResearchCost));
@@ -62,7 +62,7 @@ namespace Whisper.Narrative
 
         private bool CanMutateArchive(string selectedId)
         {
-            if (!InHome || Presenter.Archives?.IsOpen != true || Presenter.Archives.SelectedId != selectedId || Time.unscaledTime < _archiveMutationAt) return false;
+            if (!InHome || Presenter.Archives?.TargetVisible != true || Presenter.Archives.SelectedId != selectedId || Time.unscaledTime < _archiveMutationAt) return false;
             _archiveMutationAt = Time.unscaledTime + .18f;
             return true;
         }

@@ -81,7 +81,7 @@ namespace Whisper.Presentation
         {
             if (!_campaign.isActiveAndEnabled || _campaign.PlayerHealth == null ||
                 _campaign.PlayerHealth.IsDead || _campaign.Victory) return CampaignMusicCue.None;
-            var fighting = _campaign.ActiveEnemyCount > 0 && !_campaign.RoomCleared;
+            var fighting = _campaign.EncounterCombatActive && !_campaign.RoomCleared;
             if (_campaign.CurrentRoom == "boss")
             {
                 if (!fighting) return CampaignMusicCue.None;

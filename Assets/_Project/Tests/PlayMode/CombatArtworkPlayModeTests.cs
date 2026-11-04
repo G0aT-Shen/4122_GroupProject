@@ -19,8 +19,10 @@ namespace Whisper.Tests.PlayMode
             var campaign = Object.FindAnyObjectByType<DrownedPortCampaign>();
             BlessingFlowTestSupport.OpenReward(campaign);
             Assert.That(campaign.TryChooseBlessing(0), Is.True);
+            yield return EncounterFlowTestSupport.WaitForExit(campaign);
             Assert.That(campaign.TryOpenRoomChoice(), Is.True);
             Assert.That(campaign.TryTravelTo(campaign.Graph.MainPath[0]), Is.True);
+            yield return EncounterFlowTestSupport.WaitForWave(campaign);
             yield return null;
             var artwork = Object.FindAnyObjectByType<CombatRoomArtwork>();
             Assert.That(artwork, Is.Not.Null);
@@ -41,10 +43,13 @@ namespace Whisper.Tests.PlayMode
             BlessingFlowTestSupport.OpenReward(campaign);
             Assert.That(campaign.TryChooseBlessing(0), Is.True);
             yield return null;
+            yield return EncounterFlowTestSupport.WaitForExit(campaign);
             Assert.That(artwork.ExitOpen, Is.True);
             Assert.That(gate.sprite.name, Is.EqualTo("gate_open"));
+            yield return EncounterFlowTestSupport.WaitForExit(campaign);
             Assert.That(campaign.TryOpenRoomChoice(), Is.True);
             Assert.That(campaign.TryTravelTo(campaign.Graph.MainPath[1]), Is.True);
+            yield return EncounterFlowTestSupport.WaitForWave(campaign);
             yield return null;
             Assert.That(Object.FindAnyObjectByType<CombatRoomArtwork>(), Is.Null,
                 "Combat artwork and its state must leave with the room.");

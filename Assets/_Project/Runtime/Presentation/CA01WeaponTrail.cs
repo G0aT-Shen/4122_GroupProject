@@ -24,6 +24,7 @@ namespace Whisper.Presentation
         private static readonly Dictionary<Sprite, Frame> Frames = new();
         private static bool _loaded, _ready;
         private SpriteRenderer _hero;
+        private CA01VideoMotionTrial _motion;
         private PlayerAttack _attack;
         private Health _health;
         private CombatEffects _effects;
@@ -82,6 +83,7 @@ namespace Whisper.Presentation
         private void Awake()
         {
             _hero = GetComponent<SpriteRenderer>();
+            _motion = GetComponent<CA01VideoMotionTrial>();
             _attack = GetComponentInParent<PlayerAttack>(); _health = GetComponentInParent<Health>();
             _effects = GetComponentInParent<CombatEffects>();
             var child = new GameObject("CA01 frame-locked weapon trail");
@@ -105,10 +107,26 @@ namespace Whisper.Presentation
 
         public void RefreshVisibleFrame()
         {
-            if (!isActiveAndEnabled || !Available || !PixelVfxLibrary.Ready || _effects == null || !_effects.isActiveAndEnabled ||
+            if (!isActiveAndEnabled || !PixelVfxLibrary.Ready || _effects == null || !_effects.isActiveAndEnabled ||
                 _hero == null || !_hero.enabled || _attack == null || !_attack.IsAttacking || _attack.IsCharging ||
-                (_health != null && _health.IsDead) || _hero.sprite == null || !Frames.TryGetValue(_hero.sprite, out var frame))
+                (_health != null && _health.IsDead) || _hero.sprite == null)
             { Clear(); return; }
+            if (CA01EightDirectionLibrary.TryGetTip(_hero.sprite, out var authoredTip))
+            {
+                // Old overlays are registered to different body/weapon pixels and cannot be reused.
+                // Keep the existing ground-impact callback, registered to this new frame's real tip.
+                if (TrailRenderer != null) TrailRenderer.enabled = false;
+                SourceSprite = _hero.sprite; SourceFamily = "eight-direction";
+                SourceClip = _motion != null ? _motion.CurrentClip : null;
+                SourceFrame = _motion != null ? _motion.CurrentFrame : -1;
+                var authoredLocalTip = new Vector3(authoredTip.x, authoredTip.y, 0);
+                if (_hero.flipX) authoredLocalTip.x = -authoredLocalTip.x;
+                if (_hero.flipY) authoredLocalTip.y = -authoredLocalTip.y;
+                TipWorldPosition = _hero.transform.TransformPoint(authoredLocalTip);
+                FlushPendingImpact();
+                return;
+            }
+            if (!Available || !Frames.TryGetValue(_hero.sprite, out var frame)) { Clear(); return; }
             SourceSprite = _hero.sprite; SourceFamily = frame.clip.family;
             SourceClip = frame.clip.sourceClip; SourceFrame = frame.index;
             TrailRenderer.sprite = frame.overlay;
@@ -123,6 +141,11 @@ namespace Whisper.Presentation
             if (_hero.flipX) tip.x = -tip.x;
             if (_hero.flipY) tip.y = -tip.y;
             TipWorldPosition = _hero.transform.TransformPoint(tip);
+            FlushPendingImpact();
+        }
+
+        private void FlushPendingImpact()
+        {
             if (_pendingImpact != null)
             {
                 var impact = _pendingImpact; _pendingImpact = null;

@@ -119,7 +119,7 @@ namespace Whisper.Presentation
                 {
                     var near = Vector2.Distance(player, point.Position) <= point.Radius;
                     if (near != (pass == 0)) continue;
-                    var lockedExit = point.Id == "exit" && !_campaign.RoomCleared;
+                    var lockedExit = point.Id == "exit" && !_campaign.ExitReady;
                     var kind = lockedExit ? SignKind.Locked : point.Id == "exit" ? SignKind.Exit :
                         point.Used ? SignKind.Complete : SignKind.Action;
                     Show(point.Position, near && !lockedExit, kind);
@@ -137,7 +137,7 @@ namespace Whisper.Presentation
                     Vector2.Distance(player, _campaign.RoomInteractionPosition) <= 1.6f, SignKind.Action);
             foreach (var exit in _exits)
             {
-                var open = _campaign.RoomCleared || _campaign.SanRecoveryVisit;
+                var open = _campaign.ExitReady;
                 Show(exit.Point, open && ExitNear(exit), open ? SignKind.Exit : SignKind.Locked);
             }
         }

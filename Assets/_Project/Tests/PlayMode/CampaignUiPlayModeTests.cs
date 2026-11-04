@@ -174,10 +174,10 @@ namespace Whisper.Tests.PlayMode
         [UnityTest] public IEnumerator ClosingSettingsPreservesRewardPauseAndDisableRestoresFallback()
         {
             _hud.OpenSettings();
-            yield return null;
+            yield return PresentationFlowTestSupport.WaitForSettled();
             Assert.That(_campaign.PresentationMenuOpen, Is.True);
             _hud.Root.Q<Button>("modalCancel").onClick.Invoke();
-            yield return null;
+            yield return PresentationFlowTestSupport.WaitForSettled();
             Assert.That(_campaign.PresentationMenuOpen, Is.False);
             Assert.That(_campaign.BlessingChoiceOpen, Is.True);
             Assert.That(Time.timeScale, Is.Zero);
@@ -522,6 +522,7 @@ namespace Whisper.Tests.PlayMode
             _gamepad = InputSystem.AddDevice<Gamepad>();
             Assert.That(_campaign.TryChooseBlessing(0), Is.True);
             yield return null;
+            yield return EncounterFlowTestSupport.WaitForExit(_campaign);
             Assert.That(_campaign.TryOpenRoomChoice(), Is.True);
             var destination = _campaign.RoomChoices[0];
             yield return null; yield return null;
@@ -572,6 +573,7 @@ namespace Whisper.Tests.PlayMode
         {
             _campaign.DebugPrepareBossBoundary(100);
             Assert.That(_campaign.TryTravelTo(RoomGraph.BossId), Is.True);
+            yield return EncounterFlowTestSupport.WaitForWave(_campaign);
             _campaign.PlayerHealth.GrantInvulnerability(20);
             yield return null;
             var bossHealth = _campaign.ActiveBoss.GetComponent<Health>();
@@ -643,10 +645,12 @@ namespace Whisper.Tests.PlayMode
 
         private IEnumerator TapPad(GamepadButton button)
         {
+            yield return PresentationFlowTestSupport.WaitForSettled();
             InputSystem.QueueStateEvent(_gamepad, new GamepadState().WithButton(button));
             yield return null;
             InputSystem.QueueStateEvent(_gamepad, new GamepadState());
             yield return null; yield return null;
+            yield return PresentationFlowTestSupport.WaitForSettled();
         }
     }
 }

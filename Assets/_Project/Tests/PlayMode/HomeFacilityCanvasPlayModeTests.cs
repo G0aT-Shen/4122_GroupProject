@@ -90,7 +90,7 @@ namespace Whisper.Tests.PlayMode
             Assert.That(_facilities.ConversationOpen, Is.True);
             yield return ReadyToClick();
             _facilities.ConversationView.ContinueButton.onClick.Invoke();
-            yield return null;
+            yield return PresentationFlowTestSupport.WaitForSettled();
             Assert.That(_facilities.ClinicView.IsOpen, Is.True);
             Assert.That(_facilities.MenuOpen, Is.True);
             Assert.That(_bridge.MenuOpen, Is.True);
@@ -99,7 +99,7 @@ namespace Whisper.Tests.PlayMode
             Assert.That(_facilities.GetComponent<Canvas>().renderMode, Is.EqualTo(RenderMode.ScreenSpaceOverlay));
             Assert.That(_facilities.GetComponent<GraphicRaycaster>(), Is.Not.Null);
             _facilities.Close();
-            yield return null;
+            yield return PresentationFlowTestSupport.WaitForSettled();
             Assert.That(_bridge.MenuOpen, Is.False);
             Assert.That(Time.timeScale, Is.EqualTo(1));
             Assert.That(_campaign.PlayerObject.GetComponent<PlayerController>().ControlsEnabled, Is.True);
@@ -302,13 +302,17 @@ namespace Whisper.Tests.PlayMode
             _facilities.Open("home");
             yield return ReadyToClick();
             Button("设置").onClick.Invoke();
-            yield return null;
+            yield return PresentationFlowTestSupport.WaitForSettled();
             Assert.That(_facilities.MenuOpen, Is.False);
             Assert.That(_campaign.PresentationMenuOpen, Is.True);
             var hud = _campaign.GetComponentInChildren<CampaignHudController>();
             hud.Root.Q<UnityEngine.UI.Button>("modalCancel").onClick.Invoke();
-            yield return null;
+            yield return PresentationFlowTestSupport.WaitForSettled();
             Assert.That(_campaign.PresentationMenuOpen, Is.False);
+            Assert.That(_bridge.Presenter.MenuOpen, Is.True, "Settings returns to its home parent.");
+            Assert.That(Time.timeScale, Is.Zero);
+            _bridge.Presenter.ClosePanel();
+            yield return PresentationFlowTestSupport.WaitForSettled();
             Assert.That(_bridge.MenuOpen, Is.False);
             Assert.That(Time.timeScale, Is.EqualTo(1));
             Assert.That(_bridge.InHome, Is.True);
@@ -326,6 +330,9 @@ namespace Whisper.Tests.PlayMode
             Assert.That(_campaign.PlayerInput.DashPressed, Is.False);
             InputSystem.QueueStateEvent(_keyboard, new KeyboardState(Key.Escape, Key.J, Key.Space));
             yield return null;
+            Assert.That(_campaign.PlayerInput.AttackPressed, Is.False);
+            Assert.That(_campaign.PlayerInput.DashPressed, Is.False);
+            yield return PresentationFlowTestSupport.WaitForSettled();
             Assert.That(_facilities.MenuOpen, Is.False);
             Assert.That(_campaign.PlayerInput.AttackPressed, Is.False);
             Assert.That(_campaign.PlayerInput.DashPressed, Is.False);
@@ -440,7 +447,12 @@ namespace Whisper.Tests.PlayMode
             _facilities.ConversationView.ContinueButton.onClick.Invoke();
             yield return null;
         }
-        private IEnumerator ReadyToClick() { yield return null; yield return new WaitForSecondsRealtime(.21f); }
+        private IEnumerator ReadyToClick()
+        {
+            yield return PresentationFlowTestSupport.WaitForSettled();
+            // Existing NPC handoff and facility command guards use .18s independently of panel motion.
+            yield return new WaitForSecondsRealtime(.21f);
+        }
         private UnityEngine.UI.Button Button(string label) => (_facilities.ClinicView?.IsOpen == true ? _facilities.ClinicView.Buttons : _facilities.View.Buttons).First(b => b.interactable &&
             b.GetComponentInChildren<TMP_Text>(true).text == label);
         private string Text() => string.Join("\n", (_facilities.ClinicView?.IsOpen == true ? _facilities.ClinicView.Root : _facilities.View.Root).GetComponentsInChildren<TMP_Text>().Select(label => label.text));

@@ -20,7 +20,7 @@ namespace Whisper.Presentation
         {
             _menuButtons.Clear(); _menuOutlines.Clear();
             foreach (var button in _panel.Buttons)
-                if (button.IsInteractable() && button.gameObject.activeInHierarchy) _menuButtons.Add(button);
+                if (button.interactable && button.gameObject.activeInHierarchy) _menuButtons.Add(button);
             _menuCommands[_panel.CloseButton] = "close";
             _menuButtons.Add(_panel.CloseButton);
             FinishMenuNavigation();
@@ -31,7 +31,7 @@ namespace Whisper.Presentation
             _menuButtons.Clear(); _menuOutlines.Clear(); _menuCommands.Clear();
             foreach (var button in _archives.Buttons)
             {
-                if (!button.IsInteractable() || !button.gameObject.activeInHierarchy) continue;
+                if (!button.interactable || !button.gameObject.activeInHierarchy) continue;
                 _menuButtons.Add(button);
                 _menuCommands[button] = _archives.Command(button);
             }
@@ -42,11 +42,21 @@ namespace Whisper.Presentation
         {
             foreach (var button in _menuButtons)
             {
-                var outline = button.GetComponent<UnityEngine.UI.Outline>() ?? button.gameObject.AddComponent<UnityEngine.UI.Outline>();
+                var outline = button.GetComponent<UnityEngine.UI.Outline>();
+                if (outline == null) outline = button.gameObject.AddComponent<UnityEngine.UI.Outline>();
                 outline.effectColor = CanvasUi.Brass;
                 outline.effectDistance = new Vector2(3, -3);
                 outline.useGraphicAlpha = false;
                 _menuOutlines.Add(outline);
+                var captured = button;
+                CanvasPanelFocusRelay.Bind(button, () =>
+                {
+                    if (!MenuInteractionReady) return;
+                    int index = _menuButtons.IndexOf(captured);
+                    if (index < 0) return;
+                    _menuFocusIndex = index;
+                    PaintMenuFocus();
+                });
             }
             _menuFocusIndex = 0;
             _menuOpenedFrame = Time.frameCount;
@@ -82,18 +92,19 @@ namespace Whisper.Presentation
             if ((keyboard?.escapeKey.wasPressedThisFrame ?? false) || (pad?.buttonEast.wasPressedThisFrame ?? false) ||
                 (pad?.startButton.wasPressedThisFrame ?? false))
             { Request("close"); return; }
+            if (!MenuInteractionReady) { _campaign?.ConsumePresentationInput(); return; }
             var direction = MenuNavigationDirection(keyboard, pad);
             if (direction != 0 && _menuButtons.Count > 0)
             {
                 _menuFocusIndex = (_menuFocusIndex + direction + _menuButtons.Count) % _menuButtons.Count;
                 PaintMenuFocus();
-                if (_archives?.IsOpen == true) _archives.ScrollTo((RectTransform)_menuButtons[_menuFocusIndex].transform);
+                if (_archives?.TargetVisible == true) _archives.ScrollTo((RectTransform)_menuButtons[_menuFocusIndex].transform);
                 else _panel.ScrollTo((RectTransform)_menuButtons[_menuFocusIndex].transform);
             }
             var scroll = pad?.rightStick.y.ReadValue() ?? 0;
             if (Mathf.Abs(scroll) > .2f)
             {
-                if (_archives?.IsOpen == true) _archives.ScrollReading(-scroll * 500 * Time.unscaledDeltaTime);
+                if (_archives?.TargetVisible == true) _archives.ScrollReading(-scroll * 500 * Time.unscaledDeltaTime);
                 else _panel.ScrollBy(-scroll * 500 * Time.unscaledDeltaTime);
             }
             var submit = (keyboard?.enterKey.wasPressedThisFrame ?? false) || (keyboard?.numpadEnterKey.wasPressedThisFrame ?? false) ||

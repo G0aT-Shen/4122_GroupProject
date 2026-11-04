@@ -91,6 +91,7 @@ namespace Whisper.Tests.PlayMode
             Assert.That(firstWave, Is.Not.Empty);
             foreach (var health in firstWave) health.ApplyDamage(int.MaxValue);
             yield return null;
+            yield return EncounterFlowTestSupport.WaitForWave(_campaign);
             Assert.That(_campaign.Wave, Is.EqualTo(2));
             Assert.That(_campaign.ActiveEnemyCount, Is.GreaterThan(0));
             AssertCue(CampaignMusicCue.Combat, "combat");
@@ -112,10 +113,9 @@ namespace Whisper.Tests.PlayMode
         {
             _campaign.DebugPrepareBossBoundary(100);
             yield return new WaitForSecondsRealtime(1.5f);
-            var explorationSource = _music.ActiveSource;
-            var explorationClip = explorationSource.clip;
             _campaign.PlayerHealth.GrantInvulnerability(60);
             Assert.That(_campaign.TryTravelTo(RoomGraph.BossId), Is.True);
+            yield return EncounterFlowTestSupport.WaitForWave(_campaign);
             yield return null;
             var boss = _campaign.ActiveBoss;
             Assert.That(boss, Is.Not.Null);
@@ -128,6 +128,7 @@ namespace Whisper.Tests.PlayMode
             AssertCue(CampaignMusicCue.BossInitial, "boss_initial");
             yield return new WaitForSecondsRealtime(.3f);
             var initialSource = _music.ActiveSource;
+            var initialClip = initialSource.clip;
             var initialSample = PlayingSample(initialSource);
             Assert.That(health.TryApplyDamage(health.Current - health.Max * 2 / 3), Is.True);
             yield return null;
@@ -142,9 +143,11 @@ namespace Whisper.Tests.PlayMode
                 "Revealing the true form must restore the Boss to two-thirds health exactly once.");
             AssertCue(CampaignMusicCue.BossTransformed, "boss_transformed");
             var transformedSource = _music.ActiveSource;
-            Assert.That(explorationSource.clip, Is.SameAs(explorationClip),
-                "A rapid third cue must preserve the still-dominant exploration audio during its fade.");
-            Assert.That(explorationSource.volume, Is.GreaterThan(0));
+            // The authored prewarning now outlasts the exploration-to-boss fade. By the time
+            // a real boss can transform, its initial arrangement is the dominant outgoing deck.
+            Assert.That(initialSource.clip, Is.SameAs(initialClip),
+                "The transformed cue must preserve the dominant initial arrangement during its fade.");
+            Assert.That(initialSource.volume, Is.GreaterThan(0));
             yield return new WaitForSecondsRealtime(.3f);
             var transformedSample = PlayingSample(transformedSource);
             health.Heal(health.Max);
@@ -184,6 +187,7 @@ namespace Whisper.Tests.PlayMode
             _campaign.DebugPrepareBossBoundary(100);
             _campaign.PlayerHealth.GrantInvulnerability(60);
             Assert.That(_campaign.TryTravelTo(RoomGraph.BossId), Is.True);
+            yield return EncounterFlowTestSupport.WaitForWave(_campaign);
             yield return null;
             var boss = _campaign.ActiveBoss;
             Assert.That(boss, Is.Not.Null);
@@ -204,6 +208,7 @@ namespace Whisper.Tests.PlayMode
             Assert.That(health.IsDead, Is.True, "The one-time transformation protection must not prevent a later lethal hit.");
             Assert.That(deathNotifications, Is.EqualTo(1));
             Assert.That(_campaign.ActiveEnemyCount, Is.Zero);
+            yield return EncounterFlowTestSupport.WaitForClear(_campaign);
             Assert.That(_campaign.BlessingRewardReady, Is.True);
             Assert.That(_campaign.BlessingChoiceOpen, Is.False);
             Assert.That(_music.CurrentCue, Is.EqualTo(CampaignMusicCue.None));
@@ -237,8 +242,10 @@ namespace Whisper.Tests.PlayMode
                     "Wait until the old combat deck is actually released; immediate fade reversal does not test saved position.");
                 BlessingFlowTestSupport.OpenReward(_campaign);
                 Assert.That(_campaign.TryChooseBlessing(0), Is.True);
+                yield return EncounterFlowTestSupport.WaitForExit(_campaign);
                 Assert.That(_campaign.TryOpenRoomChoice(), Is.True);
                 Assert.That(_campaign.TryTravelTo(nextRoom), Is.True);
+                yield return EncounterFlowTestSupport.WaitForWave(_campaign);
                 yield return null;
                 Assert.That(_campaign.ActiveEnemyCount, Is.GreaterThan(0));
                 AssertCue(CampaignMusicCue.Combat, "combat");
@@ -270,7 +277,7 @@ namespace Whisper.Tests.PlayMode
             var voice = _campaign.Soundscape.VoiceSource;
             // Let the initial spoken reward finish before measuring the menu's independent duck.
             yield return new WaitForSecondsRealtime(Mathf.Max(1.5f, (voice.clip?.length ?? 0f) + .3f));
-            yield return EnterFirstCombat(false);
+            yield return EnterFirstCombat(false, waitForActors: false);
             yield return new WaitForSecondsRealtime(.3f);
             Assert.That(MusicSources().Count(source => source.clip != null && source.volume > 0), Is.EqualTo(2),
                 "Exploration and combat should overlap during the transition.");
@@ -303,7 +310,9 @@ namespace Whisper.Tests.PlayMode
             if (sample > 0 && source.isPlaying)
                 Assert.That(source.timeSamples, Is.GreaterThan(sample), "Music continues while settings are paused so volume can be auditioned.");
             Submit(_hud.Root.Q<Button>("modalCancel"));
-            yield return new WaitForSecondsRealtime(.6f);
+            yield return PresentationFlowTestSupport.WaitForSettled();
+            // Gain recovery starts after the real exit handoff: 5 dB at 8 dB/second.
+            yield return new WaitForSecondsRealtime(.7f);
             Assert.That(Time.timeScale, Is.EqualTo(1));
             Assert.That(_music.ActiveSource, Is.SameAs(source));
             Assert.That(duckedGain / source.volume, Is.EqualTo(Mathf.Pow(10, -5f / 20)).Within(.03f));
@@ -341,7 +350,7 @@ namespace Whisper.Tests.PlayMode
             LogAssert.NoUnexpectedReceived();
         }
 
-        private IEnumerator EnterFirstCombat(bool claimEntrance = true)
+        private IEnumerator EnterFirstCombat(bool claimEntrance = true, bool waitForActors = true)
         {
             if (claimEntrance)
             {
@@ -349,8 +358,10 @@ namespace Whisper.Tests.PlayMode
                 Assert.That(_campaign.TryChooseBlessing(0), Is.True);
             }
             _campaign.PlayerHealth.GrantInvulnerability(60);
+            yield return EncounterFlowTestSupport.WaitForExit(_campaign);
             Assert.That(_campaign.TryOpenRoomChoice(), Is.True);
             Assert.That(_campaign.TryTravelTo(_campaign.Graph.MainPath[0]), Is.True);
+            if (waitForActors) yield return EncounterFlowTestSupport.WaitForWave(_campaign);
             yield return null;
             Assert.That(_campaign.CurrentRoom, Is.EqualTo("combat"));
         }

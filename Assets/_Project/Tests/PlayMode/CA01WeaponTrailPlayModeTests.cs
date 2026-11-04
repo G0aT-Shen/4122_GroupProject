@@ -121,9 +121,160 @@ namespace Whisper.Tests.PlayMode
             if (_actions != null) Object.Destroy(_actions);
             _sources.Clear();
             yield return null;
+            RestoreSyntheticLibrary();
             InputSystem.settings.backgroundBehavior = _previousBackground;
             InputSystem.settings.editorInputBehaviorInPlayMode = _previousEditorInput;
         }
+
+        // In-memory test sheets exercise the ready-library branch. They are not character
+        // artwork, Resources assets, generated animations or production acceptance evidence.
+        private Dictionary<string, object> _savedEightStatics;
+        private readonly List<Sprite> _syntheticSprites = new();
+        private Texture2D _syntheticTexture;
+
+        private static FieldInfo EightStatic(string name) => typeof(CA01EightDirectionLibrary)
+            .GetField(name, BindingFlags.Static | BindingFlags.NonPublic);
+
+        private void InstallSyntheticLibrary()
+        {
+            _savedEightStatics = new Dictionary<string, object>();
+            foreach (var name in new[] { "_clips", "_tips", "_loadAttempted", "_notReadyReason" })
+                _savedEightStatics.Add(name, EightStatic(name).GetValue(null));
+            _syntheticTexture = new Texture2D(256 * 12, 160, TextureFormat.RGBA32, false)
+                { filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp };
+            _syntheticTexture.SetPixels32(new Color32[_syntheticTexture.width * _syntheticTexture.height]);
+            for (int i = 0; i < 12; i++) _syntheticTexture.SetPixel(i * 256 + 128 + i, 80, Color.white);
+            _syntheticTexture.Apply();
+            var manifest = new CA01EightDirectionLibrary.Manifest
+                { version = 1, frameWidth = 256, frameHeight = 160, pixelsPerUnit = 48,
+                  clips = new CA01EightDirectionLibrary.ClipSpec[24] };
+            var clips = new Dictionary<string, CA01EightDirectionLibrary.Clip>();
+            var tips = new Dictionary<Sprite, Vector2>();
+            var constructor = typeof(CA01EightDirectionLibrary.Clip).GetConstructor(
+                BindingFlags.Instance | BindingFlags.NonPublic, null,
+                new[] { typeof(CA01EightDirectionLibrary.ClipSpec), typeof(Sprite[]) }, null);
+            Assert.That(constructor, Is.Not.Null);
+            int index = 0;
+            foreach (string action in new[] { "attack", "attack2", "attack3" })
+                foreach (string direction in new[] { "e", "ne", "n", "nw", "w", "sw", "s", "se" })
+                {
+                    string name = action + "_" + direction;
+                    var spec = new CA01EightDirectionLibrary.ClipSpec
+                    {
+                        name = name, resource = CA01EightDirectionLibrary.ResourceRoot + name,
+                        width = 256, height = 160, columns = 12, count = 12, fps = 24,
+                        pivotX = .5f, pivotY = .175f, contactFrame = 5, followThroughFrame = 8,
+                        tipX = new float[12], tipY = new float[12]
+                    };
+                    var frames = new Sprite[12];
+                    for (int frame = 0; frame < 12; frame++)
+                    {
+                        frames[frame] = Sprite.Create(_syntheticTexture, new Rect(frame * 256, 0, 256, 160),
+                            new Vector2(.5f, .175f), 48, 0, SpriteMeshType.FullRect);
+                        frames[frame].name = name + "_" + frame.ToString("D3");
+                        _syntheticSprites.Add(frames[frame]);
+                        spec.tipX[frame] = 128 + frame; spec.tipY[frame] = 80;
+                        tips.Add(frames[frame], new Vector2((frame + .5f) / 48, 51.5f / 48));
+                    }
+                    CA01EightDirectionLibrary.ValidateSprites(manifest, spec, frames);
+                    manifest.clips[index++] = spec;
+                    clips.Add(name, (CA01EightDirectionLibrary.Clip)constructor.Invoke(new object[] { spec, frames }));
+                }
+            CA01EightDirectionLibrary.ValidateManifest(manifest);
+            EightStatic("_tips").SetValue(null, tips);
+            EightStatic("_clips").SetValue(null, clips);
+            EightStatic("_loadAttempted").SetValue(null, true);
+            EightStatic("_notReadyReason").SetValue(null, null);
+            Assert.That(_video.EightDirectionReady, Is.True);
+        }
+
+        private void RestoreSyntheticLibrary()
+        {
+            if (_savedEightStatics == null) return;
+            foreach (var pair in _savedEightStatics) EightStatic(pair.Key).SetValue(null, pair.Value);
+            _savedEightStatics = null;
+            foreach (var sprite in _syntheticSprites) Object.Destroy(sprite);
+            _syntheticSprites.Clear();
+            if (_syntheticTexture != null) Object.Destroy(_syntheticTexture);
+            _syntheticTexture = null;
+        }
+
+        [UnityTest]
+        public IEnumerator AuthoredEightDirectionsSelectIndependentKeysAndNeverMirrorOrRetargetMidAttack()
+        {
+            InstallSyntheticLibrary();
+            _profile.combo[0].windup = .6f;
+            var directions = new[] { Vector2.right, new Vector2(1, 1), Vector2.up, new Vector2(-1, 1),
+                Vector2.left, new Vector2(-1, -1), Vector2.down, new Vector2(1, -1) };
+            var names = new[] { "e", "ne", "n", "nw", "w", "sw", "s", "se" };
+            for (int i = 0; i < directions.Length; i++)
+            {
+                _controller.Face(directions[i]);
+                _hero.flipX = _hero.flipY = true;
+                Assert.That(_attack.TryAttack(Time.time), Is.True);
+                yield return new WaitForEndOfFrame();
+                string key = "attack_" + names[i];
+                Assert.That(_video.CurrentClip, Is.EqualTo(key));
+                Assert.That(CA01EightDirectionLibrary.TryGetClip(key, out var clip), Is.True);
+                Assert.That(_hero.sprite, Is.SameAs(clip.sprites[_video.CurrentFrame]));
+                Assert.That(_hero.flipX || _hero.flipY, Is.False);
+                _controller.Face(-directions[i]);
+                yield return new WaitForEndOfFrame();
+                Assert.That(_video.CurrentClip, Is.EqualTo(key), "Facing changes cannot switch a locked authored attack.");
+                _attack.CancelAttack();
+                yield return new WaitForEndOfFrame();
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator EightDirectionContactUsesItsOwnMarkerAndTipOnceAcrossImpactAndReenable()
+        {
+            InstallSyntheticLibrary();
+            _controller.Face(new Vector2(-1, 1));
+            _attack.ActiveWindowOpened += () => _attack.PauseForImpact(.4f);
+            Assert.That(_attack.TryAttack(Time.time), Is.True);
+            yield return Until(() => _controller.IsImpactPaused);
+            yield return new WaitForEndOfFrame();
+            Assert.That(_video.CurrentClip, Is.EqualTo("attack_nw"));
+            Assert.That(_video.CurrentFrame, Is.EqualTo(5), "Use the authored marker, not the legacy contact index 6.");
+            var contact = _hero.sprite;
+            Assert.That(_trail.SourceFamily, Is.EqualTo("eight-direction"));
+            Assert.That(_trail.TrailRenderer.enabled, Is.False, "Old three-direction traces cannot overlay the new frame.");
+            int impacts = 0;
+            Vector3 point = default;
+            _trail.QueueGroundImpact(tip => { impacts++; point = tip; });
+            _trail.RefreshVisibleFrame(); _trail.RefreshVisibleFrame();
+            Assert.That(impacts, Is.EqualTo(1));
+            var expected = _hero.transform.TransformPoint(new Vector3(5.5f / 48, 51.5f / 48, 0));
+            Assert.That(Vector3.Distance(point, expected), Is.LessThan(.0001f));
+            _video.enabled = false;
+            yield return new WaitForSeconds(.05f);
+            _video.enabled = true;
+            Assert.That(_video.CurrentFrame, Is.EqualTo(5));
+            Assert.That(_hero.sprite, Is.SameAs(contact));
+            Assert.That(_hero.flipX || _hero.flipY, Is.False);
+        }
+
+        [UnityTest]
+        public IEnumerator ReadyLibraryResyncsTheMissedSecondComboAndDeathLeavesTheNewAttack()
+        {
+            InstallSyntheticLibrary();
+            _controller.Face(new Vector2(-1, -1));
+            _profile.combo[1].windup = .5f;
+            Assert.That(_attack.TryAttack(Time.time), Is.True);
+            Assert.That(_attack.TryAttack(Time.time), Is.True);
+            _video.enabled = false;
+            yield return Until(() => _attack.ComboIndex == 1 && _attack.Elapsed >= .12f);
+            _video.enabled = true;
+            Assert.That(_video.CurrentClip, Is.EqualTo("attack2_sw"));
+            Assert.That(_video.CurrentFrame, Is.GreaterThan(0));
+            Assert.That(_hero.flipX || _hero.flipY, Is.False);
+            Assert.That(_health.TryApplyDamage(100), Is.True);
+            yield return new WaitForEndOfFrame();
+            Assert.That(_video.CurrentClip, Does.StartWith("death_"));
+            Assert.That(_trail.TrailRenderer.enabled, Is.False);
+        }
+
 
         private void LoadSourceFrames()
         {
@@ -203,6 +354,66 @@ namespace Whisper.Tests.PlayMode
             Assert.That(Mathf.Abs(actual.x * 48 - Mathf.Round(actual.x * 48)), Is.LessThan(.002f));
             Assert.That(Mathf.Abs(actual.y * 48 - Mathf.Round(actual.y * 48)), Is.LessThan(.002f));
             Assert.That(renderer.transform.localScale, Is.EqualTo(Vector3.one));
+        }
+
+        [UnityTest]
+        public IEnumerator ReenabledVisualResamplesAnAttackThatAdvancedWhileDisabled()
+        {
+            _controller.Face(Vector2.left);
+            _profile.combo[0].windup = .6f;
+            Assert.That(_attack.TryAttack(Time.time), Is.True);
+            yield return new WaitForEndOfFrame();
+            string clip = _video.CurrentClip;
+            int before = _video.CurrentFrame;
+            bool flip = _hero.flipX;
+            _video.enabled = false;
+            yield return new WaitForSeconds(.24f);
+            Assert.That(_attack.IsAttacking, Is.True);
+            _video.enabled = true;
+            Assert.That(_video.CurrentClip, Is.EqualTo(clip));
+            Assert.That(_video.CurrentFrame, Is.GreaterThan(before), "OnEnable must sample the current combat time immediately.");
+            Assert.That(_hero.flipX, Is.EqualTo(flip));
+            Assert.That(_hero.sprite, Is.Not.Null);
+            yield return new WaitForEndOfFrame();
+            _trail.RefreshVisibleFrame();
+            if (!_video.EightDirectionReady) AssertRegisteredToActualHero();
+        }
+
+        [UnityTest]
+        public IEnumerator ReenabledVisualRecoversTheContactPoseDuringImpactStop()
+        {
+            _controller.Face(Vector2.left);
+            _attack.ActiveWindowOpened += () => _attack.PauseForImpact(.4f);
+            Assert.That(_attack.TrySkill(), Is.True);
+            yield return Until(() => _attack.Phase == "STRIKE");
+            yield return new WaitForEndOfFrame();
+            Sprite contact = _hero.sprite;
+            _video.enabled = false;
+            yield return new WaitForSeconds(.05f);
+            Assert.That(_controller.IsImpactPaused, Is.True);
+            _video.enabled = true;
+            Assert.That(_video.CurrentClip, Is.EqualTo("charge_release_s"));
+            Assert.That(_video.CurrentFrame, Is.EqualTo(6));
+            Assert.That(_hero.sprite, Is.SameAs(contact));
+            Assert.That(_hero.flipX, Is.True);
+            _trail.RefreshVisibleFrame();
+            AssertRegisteredToActualHero();
+        }
+
+        [UnityTest]
+        public IEnumerator ReenabledVisualUsesTheNewComboRatherThanTheMissedAttackEvent()
+        {
+            _profile.combo[1].windup = .5f;
+            Assert.That(_attack.TryAttack(Time.time), Is.True);
+            Assert.That(_attack.TryAttack(Time.time), Is.True);
+            _video.enabled = false;
+            yield return Until(() => _attack.ComboIndex == 1 && _attack.Elapsed >= .12f);
+            _video.enabled = true;
+            Assert.That(_video.CurrentClip, Does.StartWith("attack2_"));
+            Assert.That(_video.CurrentFrame, Is.GreaterThan(0));
+            yield return new WaitForEndOfFrame();
+            _trail.RefreshVisibleFrame();
+            if (!_video.EightDirectionReady) AssertRegisteredToActualHero();
         }
 
         [UnityTest]

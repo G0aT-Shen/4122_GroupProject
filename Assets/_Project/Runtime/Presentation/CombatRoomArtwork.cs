@@ -12,7 +12,9 @@ namespace Whisper.Presentation
         [SerializeField] private SpriteRenderer exitGate;
         [SerializeField] private Sprite gateClosed, gateOpen;
         private DrownedPortCampaign _campaign;
-        public bool ExitOpen => _campaign != null && _campaign.RoomCleared;
+        private SpriteRenderer _openingGate;
+        private Color _gateTint = Color.white;
+        public bool ExitOpen => _campaign != null && _campaign.ExitReady;
         public Bounds ArtworkBounds => new Bounds(transform.position,
             new Vector3(WidthPixels / (float)PixelsPerUnit, HeightPixels / (float)PixelsPerUnit, 0));
 
@@ -25,12 +27,33 @@ namespace Whisper.Presentation
         public void ConfigureGate(SpriteRenderer renderer, Sprite closed, Sprite open)
         {
             exitGate = renderer; gateClosed = closed; gateOpen = open;
+            _gateTint = exitGate.color;
             exitGate.sprite = gateClosed;
         }
 
         private void LateUpdate()
         {
             if (exitGate == null || _campaign == null) return;
+            if (_campaign.RoomCleared && !ExitOpen)
+            {
+                if (_openingGate == null)
+                {
+                    var owner = new GameObject("Exit opening layer");
+                    owner.transform.SetParent(exitGate.transform, false);
+                    _openingGate = owner.AddComponent<SpriteRenderer>();
+                    _openingGate.sprite = gateOpen;
+                    _openingGate.sortingLayerID = exitGate.sortingLayerID;
+                    _openingGate.sortingOrder = exitGate.sortingOrder + 1;
+                }
+                float progress = CombatEffects.ReducedMotion ? 1 : _campaign.EncounterTransition?.UnlockProgress ?? 1;
+                exitGate.sprite = gateClosed;
+                exitGate.color = new Color(_gateTint.r, _gateTint.g, _gateTint.b, _gateTint.a * (1-progress));
+                _openingGate.color = new Color(_gateTint.r, _gateTint.g, _gateTint.b, _gateTint.a * progress);
+                _openingGate.enabled = true;
+                return;
+            }
+            if (_openingGate != null) _openingGate.enabled = false;
+            exitGate.color = _gateTint;
             var next = ExitOpen ? gateOpen : gateClosed;
             if (exitGate.sprite != next) exitGate.sprite = next;
         }

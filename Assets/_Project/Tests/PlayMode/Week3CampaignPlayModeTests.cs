@@ -72,11 +72,13 @@ namespace Whisper.Tests.PlayMode
 
         private IEnumerator Press(Key key)
         {
+            yield return PresentationFlowTestSupport.WaitForSettled();
             InputSystem.QueueStateEvent(_keyboard, new KeyboardState(key));
             yield return null;
             yield return null;
             InputSystem.QueueStateEvent(_keyboard, new KeyboardState());
             yield return null;
+            yield return PresentationFlowTestSupport.WaitForSettled();
         }
 
         private int TotalClaims() => _campaign.Blessings.Owned.Sum(card => _campaign.Blessings.SelectionCount(card.Id));
@@ -125,6 +127,7 @@ namespace Whisper.Tests.PlayMode
 
         private IEnumerator InteractAtExit()
         {
+            yield return EncounterFlowTestSupport.WaitForExit(_campaign);
 #if UNITY_EDITOR
             var asset = _campaign.CurrentRoomMetadata;
             var room = JsonUtility.FromJson<Room>(asset.text);
@@ -153,11 +156,13 @@ namespace Whisper.Tests.PlayMode
                 var treasureId = _campaign.Graph.MainPath[1];
                 Assert.That(_campaign.Graph.GetNode(treasureId).Kind, Is.EqualTo(RoomKind.Treasure));
                 Assert.That(_campaign.TryTravelTo(combatId), Is.True);
+                yield return EncounterFlowTestSupport.WaitForWave(_campaign);
                 _campaign.DebugDefeatEncounter();
                 yield return null;
                 yield return ClaimPending();
                 yield return InteractAtExit();
                 Assert.That(_campaign.TryTravelTo(treasureId), Is.True);
+                yield return EncounterFlowTestSupport.WaitForWave(_campaign);
                 yield return null;
 
                 _campaign.PlayerHealth.Initialize(100);
@@ -197,9 +202,11 @@ namespace Whisper.Tests.PlayMode
             Assert.That(_campaign.TryOpenRoomChoice(), Is.False);
             yield return ClaimPending();
             Assert.That(_campaign.ClearedNormalRooms, Is.Zero);
+            yield return EncounterFlowTestSupport.WaitForExit(_campaign);
             Assert.That(_campaign.TryOpenRoomChoice(), Is.True);
             var combatId = _campaign.Graph.MainPath[0];
             Assert.That(_campaign.TryTravelTo(combatId), Is.True);
+            yield return EncounterFlowTestSupport.WaitForWave(_campaign);
             Assert.That(_campaign.OpenBlessingReward(), Is.False, "Cannot claim before fighting.");
             _campaign.DebugDefeatEncounter();
             yield return null;
@@ -222,6 +229,7 @@ namespace Whisper.Tests.PlayMode
             yield return ClaimPending();
             Assert.That(TotalClaims(), Is.EqualTo(2));
             var after = _san.Current;
+            yield return EncounterFlowTestSupport.WaitForExit(_campaign);
             Assert.That(_campaign.TryOpenRoomChoice(), Is.True);
             Assert.That(_campaign.RoomChoices, Does.Not.Contain(RoomGraph.EntranceId));
             Assert.That(_campaign.TryTravelTo(RoomGraph.EntranceId), Is.False);
@@ -245,6 +253,7 @@ namespace Whisper.Tests.PlayMode
             var visited = new HashSet<string> { RoomGraph.EntranceId };
             foreach (var nodeId in _campaign.Graph.MainPath)
             {
+                yield return EncounterFlowTestSupport.WaitForExit(_campaign);
                 Assert.That(_campaign.TryOpenRoomChoice(), Is.True);
                 var depth = _campaign.Graph.GetNode(_campaign.CurrentNodeId).Depth;
                 Assert.That(_campaign.RoomChoices.All(id => _campaign.Graph.GetNode(id).Depth > depth), Is.True);
@@ -254,6 +263,7 @@ namespace Whisper.Tests.PlayMode
                     Assert.That(_campaign.TryTravelTo(old), Is.False);
                 }
                 Assert.That(_campaign.TryTravelTo(nodeId), Is.True);
+                yield return EncounterFlowTestSupport.WaitForWave(_campaign);
                 Assert.That(visited.Add(nodeId), Is.True);
                 yield return null;
                 var kind = _campaign.Graph.GetNode(nodeId).Kind;
@@ -280,8 +290,10 @@ namespace Whisper.Tests.PlayMode
             }
             Assert.That(_campaign.ClearedNormalRooms, Is.EqualTo(_campaign.Graph.MainPath.Count));
             _san.Initialize(100, 100);
+            yield return EncounterFlowTestSupport.WaitForExit(_campaign);
             Assert.That(_campaign.TryOpenRoomChoice(), Is.True);
             Assert.That(_campaign.TryTravelTo(RoomGraph.BossId), Is.True);
+            yield return EncounterFlowTestSupport.WaitForWave(_campaign);
             _campaign.DebugDefeatEncounter();
             yield return null;
             Assert.That(_campaign.Victory, Is.False, "The boss reward must be claimed before victory.");
@@ -303,6 +315,7 @@ namespace Whisper.Tests.PlayMode
             var visited = new HashSet<string> { RoomGraph.EntranceId };
             foreach (var id in route)
             {
+                yield return EncounterFlowTestSupport.WaitForExit(_campaign);
                 Assert.That(_campaign.TryOpenRoomChoice(), Is.True);
                 var depth = _campaign.Graph.GetNode(_campaign.CurrentNodeId).Depth;
                 Assert.That(_campaign.RoomChoices.All(next => _campaign.Graph.GetNode(next).Depth > depth), Is.True);
@@ -310,6 +323,7 @@ namespace Whisper.Tests.PlayMode
                 if (_campaign.CurrentNodeId == branch.Id || depth > branch.Depth)
                     Assert.That(_campaign.RoomChoices, Does.Not.Contain(skipped));
                 Assert.That(_campaign.TryTravelTo(id), Is.True);
+                yield return EncounterFlowTestSupport.WaitForWave(_campaign);
                 Assert.That(visited.Add(id), Is.True);
                 yield return null;
                 var kind = _campaign.Graph.GetNode(id).Kind;
@@ -328,6 +342,7 @@ namespace Whisper.Tests.PlayMode
             }
             Assert.That(visited, Does.Contain(branch.Id));
             Assert.That(visited, Does.Not.Contain(skipped));
+            yield return EncounterFlowTestSupport.WaitForExit(_campaign);
             Assert.That(_campaign.TryOpenRoomChoice(), Is.True);
             Assert.That(_campaign.RoomChoices, Is.EqualTo(new[] { RoomGraph.BossId }));
             LogAssert.NoUnexpectedReceived();
@@ -341,35 +356,43 @@ namespace Whisper.Tests.PlayMode
             Assert.That(_san.Current, Is.EqualTo(39));
             Assert.That(_campaign.TryTravelTo(RoomGraph.BossId), Is.False);
             _san.ChangeBy(1, SanChangeReason.Recovery);
+            yield return EncounterFlowTestSupport.WaitForExit(_campaign);
             Assert.That(_campaign.TryOpenRoomChoice(), Is.True);
             Assert.That(_campaign.BossChoiceVisible, Is.False, "Repeated UI-open calls must keep the snapshot.");
             yield return Press(Key.Escape);
+            yield return EncounterFlowTestSupport.WaitForExit(_campaign);
             Assert.That(_campaign.TryOpenRoomChoice(), Is.True);
             Assert.That(_campaign.BossChoiceVisible, Is.True);
             _san.ChangeBy(-1, SanChangeReason.Environment);
             Assert.That(_campaign.BossChoiceVisible, Is.True);
             yield return Press(Key.Escape);
+            yield return EncounterFlowTestSupport.WaitForExit(_campaign);
             Assert.That(_campaign.TryOpenRoomChoice(), Is.True);
             Assert.That(_campaign.BossChoiceVisible, Is.False);
             var restId = _campaign.Graph.MainPath[3];
             Assert.That(_campaign.TryTravelTo(restId), Is.True);
+            yield return EncounterFlowTestSupport.WaitForWave(_campaign);
             yield return InteractAtReward();
             Assert.That(_san.Current, Is.EqualTo(69));
+            yield return EncounterFlowTestSupport.WaitForExit(_campaign);
             Assert.That(_campaign.TryOpenRoomChoice(), Is.True);
             Assert.That(_campaign.BossChoiceVisible, Is.True);
             yield return Press(Key.Escape);
             _san.Initialize(100, 39);
             var recoveries = 0;
             _san.SanChanged += change => { if (change.Source == SanSource.FallbackRecovery) recoveries++; };
+            yield return EncounterFlowTestSupport.WaitForExit(_campaign);
             Assert.That(_campaign.TryOpenRoomChoice(), Is.True);
             Assert.That(_san.Current, Is.EqualTo(39), "Opening the menu reserves recovery without consuming it.");
             Assert.That(_campaign.BossChoiceVisible, Is.True);
             _san.ChangeBy(-1, SanChangeReason.Environment);
             yield return Press(Key.Escape);
+            yield return EncounterFlowTestSupport.WaitForExit(_campaign);
             Assert.That(_campaign.TryOpenRoomChoice(), Is.True);
             Assert.That(_san.Current, Is.EqualTo(38));
             Assert.That(recoveries, Is.Zero);
             Assert.That(_campaign.TryTravelTo(RoomGraph.BossId), Is.True);
+            yield return EncounterFlowTestSupport.WaitForWave(_campaign);
             Assert.That(_san.Current, Is.EqualTo(40));
             Assert.That(recoveries, Is.EqualTo(1));
             LogAssert.NoUnexpectedReceived();

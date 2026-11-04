@@ -102,10 +102,12 @@ namespace Whisper.Tests.PlayMode
 
         private IEnumerator Press(Key key)
         {
+            yield return PresentationFlowTestSupport.WaitForSettled();
             InputSystem.QueueStateEvent(_keyboard, new KeyboardState(key));
             yield return null; yield return null;
             InputSystem.QueueStateEvent(_keyboard, new KeyboardState());
             yield return null; yield return null;
+            yield return PresentationFlowTestSupport.WaitForSettled();
         }
 
         private void At(Vector3 position)
@@ -158,23 +160,17 @@ namespace Whisper.Tests.PlayMode
             return 1;
         }
 
-        private void EnterBoss()
+        private IEnumerator EnterBoss()
         {
             typeof(DrownedPortCampaign).GetMethod("EnterRoom", BindingFlags.Instance | BindingFlags.NonPublic)
                 .Invoke(_campaign, new object[] { RoomGraph.BossId });
             _campaign.PlayerHealth.GrantInvulnerability(999f);
+            yield return EncounterFlowTestSupport.WaitForWave(_campaign);
         }
 
-        private void DefeatLiveEncounter()
+        private IEnumerator DefeatLiveEncounter()
         {
-            for (var pass = 0; pass < 4 && _campaign.ActiveEnemyCount > 0; pass++)
-            {
-                var enemies = _campaign.CurrentRoomObject.GetComponentsInChildren<Health>()
-                    .Where(health => health != _campaign.PlayerHealth && !health.IsDead).ToArray();
-                Assert.That(enemies, Is.Not.Empty);
-                foreach (var enemy in enemies) enemy.ApplyDamage(int.MaxValue);
-            }
-            Assert.That(_campaign.ActiveEnemyCount, Is.Zero);
+            yield return EncounterFlowTestSupport.DefeatLiveEncounter(_campaign);
         }
 
         private IEnumerator ReachBossReward()
@@ -185,9 +181,9 @@ namespace Whisper.Tests.PlayMode
             _firstGod = _campaign.Blessings.PendingOffer.God;
             Submit(_hud.BlessingView.CardButtons[CheapestCard(_campaign.Blessings.PendingOffer)]);
             yield return BlessingFlowTestSupport.FinishAcceptance(_campaign);
-            EnterBoss();
+            yield return EnterBoss();
             yield return null;
-            DefeatLiveEncounter();
+            yield return DefeatLiveEncounter();
             yield return null;
             Assert.That(_campaign.Victory, Is.False, "The Boss reward must settle before victory.");
             Assert.That(_campaign.BlessingRewardReady, Is.True);
@@ -208,8 +204,9 @@ namespace Whisper.Tests.PlayMode
         private IEnumerator BeginInvestigationThroughVictoryUi()
         {
             yield return Until(() => EndShade.activeInHierarchy && InvestigationButton() != null, 2, "Victory investigation command");
+            yield return PresentationFlowTestSupport.WaitForSettled();
             Submit(InvestigationButton());
-            yield return null; yield return null;
+            yield return PresentationFlowTestSupport.WaitForSettled();
             Assert.That(_campaign.PostVictoryInvestigation, Is.True);
             Assert.That(EndShade.activeInHierarchy, Is.False);
         }
@@ -394,7 +391,7 @@ namespace Whisper.Tests.PlayMode
                 }
                 _bridge.TryRoomClueInteraction(); // The old chapel note may open here; the new props must stay distant.
                 foreach (var point in points) Assert.That(_bridge.Progress.HasArchive(point.Clue.Id), Is.False, point.Clue.Id);
-                CloseArchive();
+                yield return CloseArchive();
 
                 foreach (var point in points.OrderBy(point => point.Clue.ClosesListeningWindow))
                 {
@@ -423,7 +420,7 @@ namespace Whisper.Tests.PlayMode
                     Assert.That(_bridge.TryRoomClueInteraction(), Is.True, point.Clue.Id);
                     Assert.That(_bridge.Progress.HasArchive(point.Clue.Id), Is.True, point.Clue.Id);
                     Assert.That(collected.Add(point.Clue.Id), Is.True, "A prop may commit only once: " + point.Clue.Id);
-                    CloseArchive();
+                    yield return CloseArchive();
                     if (point.Clue.ClosesListeningWindow)
                     {
                         var view = seal.GetComponent<InvestigationArtifactView>();
@@ -450,7 +447,7 @@ namespace Whisper.Tests.PlayMode
                         Assert.That(view.PipeSource.isPlaying, Is.False);
                         _hud.Root.Q<Button>("modalCancel").onClick.Invoke();
                         yield return Until(() => _bridge.Presenter.MenuOpen, 2, "Closure archive after settings");
-                        CloseArchive();
+                        yield return CloseArchive();
                     }
                     yield return null;
                     Assert.That(hardware.Bell, Is.Not.Null, "Investigating a marker must preserve the actual bell.");
@@ -480,7 +477,7 @@ namespace Whisper.Tests.PlayMode
             foreach (var id in newIds) Assert.That(_bridge.Progress.HasArchive(id), Is.True, "Reloaded " + id);
             Assert.That(_bridge.ListeningWindowClosed, Is.True);
             _campaign.StartSeededRun(5);
-            EnterBoss();
+            yield return EnterBoss();
             _bridge.RefreshInvestigationClues();
             var restored = _campaign.CurrentRoomObject.GetComponentsInChildren<InvestigationArtifactView>()
                 .Where(view => view.SealClosed).ToArray();
@@ -509,7 +506,7 @@ namespace Whisper.Tests.PlayMode
                 yield return BlessingFlowTestSupport.ShowCandidates(_campaign);
                 Submit(_hud.BlessingView.CardButtons[CheapestCard(_campaign.Blessings.PendingOffer)]);
                 yield return BlessingFlowTestSupport.FinishAcceptance(_campaign);
-                EnterBoss();
+                yield return EnterBoss();
                 yield return null; yield return null;
                 var prefix = stage == NarrativeStoryStage.FirstVictory ? "repeat" : stage == NarrativeStoryStage.FatherDeath ? "knowndeath" : "sealed";
                 Assert.That(_bridge.CurrentLineId, Is.EqualTo(stage == NarrativeStoryStage.FatherDeath ? "boss_return_01" : "boss_multirun_" + prefix + "arrival_01"));
@@ -555,9 +552,10 @@ namespace Whisper.Tests.PlayMode
             LogAssert.NoUnexpectedReceived();
         }
 
-        private void CloseArchive()
+        private IEnumerator CloseArchive()
         {
             _bridge.Presenter.ClosePanel();
+            yield return PresentationFlowTestSupport.WaitForSettled();
             _campaign.RefreshNarrativeControls();
             _bridge.RefreshInvestigationClues();
         }
@@ -569,7 +567,7 @@ namespace Whisper.Tests.PlayMode
             yield return BlessingFlowTestSupport.ShowCandidates(_campaign);
             Submit(_hud.BlessingView.CardButtons[CheapestCard(_campaign.Blessings.PendingOffer)]);
             yield return BlessingFlowTestSupport.FinishAcceptance(_campaign);
-            EnterBoss();
+            yield return EnterBoss();
             yield return null; yield return null;
             Assert.That(_bridge.CurrentLineId, Is.EqualTo("boss_arrival_01"));
             Assert.That(_bridge.Presenter.BossPortraitPlaceholder.texture, Is.Null);
@@ -587,39 +585,43 @@ namespace Whisper.Tests.PlayMode
             _bridge.OpenArchives();
             yield return new WaitForSecondsRealtime(.2f);
             Assert.That(_bridge.CurrentLineId, Is.EqualTo("boss_arrival_02"), "A hidden dialogue must not consume reading time.");
-            CloseArchive();
-            yield return null;
+            yield return CloseArchive();
             _hud.OpenSettings();
-            yield return null;
+            yield return PresentationFlowTestSupport.WaitForSettled();
             Assert.That(_bridge.Presenter.BossContinueButton.gameObject.activeInHierarchy, Is.False);
             _bridge.Presenter.BossContinueButton.onClick.Invoke(); // A stale callback must not skip a hidden line.
             yield return null;
             _hud.Root.Q<Button>("modalCancel").onClick.Invoke();
-            yield return null;
+            yield return PresentationFlowTestSupport.WaitForSettled();
             Assert.That(_bridge.CurrentLineId, Is.EqualTo("boss_arrival_02"));
             _hud.OpenOwned();
-            yield return null;
+            yield return PresentationFlowTestSupport.WaitForSettled();
             Assert.That(_bridge.Presenter.BossContinueButton.gameObject.activeInHierarchy, Is.False);
             _hud.Root.Q<Button>("modalCancel").onClick.Invoke();
-            yield return null;
+            yield return PresentationFlowTestSupport.WaitForSettled();
             var health = _campaign.ActiveBoss.GetComponent<Health>();
             health.ApplyDamage(health.Max / 3 + 1);
             yield return null; yield return null;
             Assert.That(_campaign.ActiveBoss.Phase, Is.EqualTo(2));
+            yield return Until(() => _bridge.CurrentLineId == "boss_phase2_01", 2, "Boss phase-two line after overlay handoff");
             Assert.That(_bridge.CurrentLineId, Is.EqualTo("boss_phase2_01"));
             health.ApplyDamage(int.MaxValue);
             yield return null; yield return null;
             Assert.That(_campaign.ActiveBoss.Phase, Is.EqualTo(3));
+            yield return Until(() => _bridge.CurrentLineId == "boss_trueform_01", 2, "Boss true-form line");
             Assert.That(_bridge.CurrentLineId, Is.EqualTo("boss_trueform_01"));
             health.ApplyDamage(int.MaxValue);
             yield return null; yield return null;
             Assert.That(_bridge.CurrentLineId, Is.EqualTo("boss_defeated_01"));
+            Assert.That(_campaign.BlessingRewardReady, Is.False, "The clear beat stays paused while the defeated exchange owns time.");
+            yield return BlessingFlowTestSupport.FinishBossDialogue(_campaign);
+            yield return EncounterFlowTestSupport.WaitForClear(_campaign);
             Assert.That(_campaign.BlessingRewardReady, Is.True);
             _campaign.RestartRun();
             yield return null;
             Assert.That(_bridge.CurrentLineId, Is.Null, "Boss words cannot follow the player home.");
             _campaign.StartSeededRun(6);
-            EnterBoss();
+            yield return EnterBoss();
             _campaign.PlayerHealth.Initialize(_campaign.PlayerHealth.Max);
             _campaign.ActiveBoss.GetComponent<Health>().ApplyDamage(_campaign.ActiveBoss.GetComponent<Health>().Max / 3 + 1);
             _campaign.PlayerHealth.ApplyDamage(int.MaxValue);

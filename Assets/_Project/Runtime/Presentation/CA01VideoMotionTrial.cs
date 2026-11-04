@@ -53,16 +53,23 @@ namespace Whisper.Presentation
         private Health _health;
         private Rigidbody2D _body;
         private Sprite _sampledSprite;
-        private bool _sampledFlip, _lockedFlip, _dead;
+        private bool _sampledFlip, _lockedFlip, _dead, _sampledEightDirection;
         private string _lockedDirection = "s", _oneShot, _attackAction = "attack";
         private float _oneShotAge, _dashAge;
         private int _oneShotFrame, _dashFrame;
         private string _locomotion = "idle";
+        private CA01EightDirectionLibrary.Clip _eightDirectionAttack, _previewAttackClip;
+        private Vector2 _previewFacing = Vector2.down;
+        private bool _hasPreviewFacing;
+        private string _previewAttackState;
+        private float _previewAttackNormalized;
 
         public bool ResourcesReady => _clips != null;
         public bool Available => ResourcesReady;
         public int LoadedClipCount => _clips?.Count ?? 0;
         public string ResourceIssue => _resourceIssue;
+        public bool EightDirectionReady => CA01EightDirectionLibrary.Ready;
+        public string EightDirectionIssue => CA01EightDirectionLibrary.NotReadyReason;
         public string CurrentClip { get; private set; }
         public int CurrentFrame { get; private set; }
         private string _cinematicAction;
@@ -73,6 +80,14 @@ namespace Whisper.Presentation
         { _cinematicAction = action; _cinematicFacing = facing; _cinematicAge = age; }
 
         public void ClearCinematicPose() { _cinematicAction = null; }
+
+        /// <summary>Preserves diagonals which the legacy preview Animator's Facing integer cannot represent.</summary>
+        public void SetPreviewFacing(Vector2 facing)
+        {
+            if (float.IsNaN(facing.x) || float.IsNaN(facing.y) || float.IsInfinity(facing.x) || float.IsInfinity(facing.y))
+                throw new ArgumentOutOfRangeException(nameof(facing));
+            if (facing.sqrMagnitude > .00000001f) { _previewFacing = facing; _hasPreviewFacing = true; }
+        }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics()
@@ -101,8 +116,7 @@ namespace Whisper.Presentation
             }
             if (_player != null) { _player.DashStarted += OnDash; _player.DashEnded += OnDashEnded; }
             if (_health != null) { _health.Damaged += OnDamaged; _health.Died += OnDeath; }
-            _dead = _health != null && _health.IsDead;
-            if (_dead) BeginOneShot("death");
+            ResynchronizeVisibleState();
         }
 
         private void OnDisable()
@@ -114,6 +128,41 @@ namespace Whisper.Presentation
             }
             if (_player != null) { _player.DashStarted -= OnDash; _player.DashEnded -= OnDashEnded; }
             if (_health != null) { _health.Damaged -= OnDamaged; _health.Died -= OnDeath; }
+            ResetMotionState(false);
+            _cinematicAction = null;
+        }
+
+        private void ResynchronizeVisibleState()
+        {
+            // Attack events may have happened while this visual was disabled. Rebuild its state from
+            // the simulation, rather than freezing an old locked clip (or a new clip's first frame).
+            ResetMotionState(false);
+            EnsureResources();
+            _dead = _health != null && _health.IsDead;
+            if (_dead)
+            {
+                LockDirection(_player != null ? _player.Facing : Vector2.down);
+                BeginOneShot("death");
+            }
+            else if (_player != null)
+            {
+                if (_attack != null && _attack.IsAttacking)
+                {
+                    if (_attack.IsCharging) OnCharge();
+                    else OnAttack();
+                }
+                else LockDirection(_player.Facing);
+                if (ResourcesReady)
+                {
+                    // ChargeProgress and Elapsed continue to describe the actual simulation state.
+                    SampleGameplay();
+                    if (_attack != null && _attack.IsAttacking && !_attack.IsCharging &&
+                        _player.IsImpactPaused && _attack.Elapsed >= _attack.CurrentMove.windup)
+                        SampleContactPose();
+                }
+            }
+            else if (ResourcesReady) SamplePreviewAnimator();
+            ApplyVideoSprite();
         }
 
         private static void EnsureResources()
@@ -157,8 +206,14 @@ namespace Whisper.Presentation
             if (!ResourcesReady) return;
             if (!string.IsNullOrEmpty(_cinematicAction))
             {
-                GetDirection(_cinematicFacing, out var direction, out var flip);
-                SampleTimed(_cinematicAction, direction, flip, _cinematicAge, _cinematicAction != "interact");
+                if (IsNormalAttackAction(_cinematicAction) &&
+                    CA01EightDirectionLibrary.TryGetClip(_cinematicAction, _cinematicFacing, out var cinematicAttack))
+                    SampleEight(cinematicAttack, Mathf.FloorToInt(Mathf.Max(0f, _cinematicAge) * cinematicAttack.spec.fps));
+                else
+                {
+                    GetDirection(_cinematicFacing, out var direction, out var flip);
+                    SampleTimed(_cinematicAction, direction, flip, _cinematicAge, _cinematicAction != "interact");
+                }
                 ApplyVideoSprite();
                 return;
             }
@@ -201,6 +256,12 @@ namespace Whisper.Presentation
                     var settle = Mathf.Min(.32f, frames.Duration);
                     Sample("charge_" + _lockedDirection, _lockedFlip,
                         Mathf.FloorToInt(Mathf.Clamp01(elapsed / Mathf.Max(.01f, settle)) * frames.sprites.Length));
+                }
+                else if (_eightDirectionAttack != null)
+                {
+                    var move = _attack.CurrentMove;
+                    SampleEight(_eightDirectionAttack, CA01EightDirectionLibrary.SampleFrame(
+                        _eightDirectionAttack.spec, _attack.Elapsed, move.windup, move.active, move.recovery));
                 }
                 else
                 {
@@ -256,6 +317,26 @@ namespace Whisper.Presentation
             {
                 if (!state.IsName(entry.Key)) continue;
                 float normalized = entry.Value.spec.loop ? Mathf.Repeat(state.normalizedTime, 1f) : Mathf.Clamp01(state.normalizedTime);
+                int separator = entry.Key.LastIndexOf('_');
+                string action = entry.Key.Substring(0, separator);
+                if (IsNormalAttackAction(action))
+                {
+                    if (_previewAttackState != entry.Key || normalized < _previewAttackNormalized)
+                    {
+                        var facing = _hasPreviewFacing ? _previewFacing :
+                            entry.Key.EndsWith("_b", StringComparison.Ordinal) ? Vector2.up :
+                            entry.Key.EndsWith("_f", StringComparison.Ordinal) ? Vector2.down :
+                            _renderer.flipX ? Vector2.left : Vector2.right;
+                        CA01EightDirectionLibrary.TryGetClip(action, facing, out _previewAttackClip);
+                    }
+                    _previewAttackState = entry.Key; _previewAttackNormalized = normalized;
+                    if (_previewAttackClip != null)
+                    {
+                        SampleEight(_previewAttackClip, Mathf.FloorToInt(normalized * _previewAttackClip.sprites.Length));
+                        return;
+                    }
+                }
+                else { _previewAttackState = null; _previewAttackClip = null; }
                 Sample(entry.Key, _renderer.flipX, Mathf.FloorToInt(normalized * entry.Value.sprites.Length));
                 return;
             }
@@ -276,6 +357,19 @@ namespace Whisper.Presentation
             CurrentFrame = Mathf.Clamp(frame, 0, frames.sprites.Length - 1);
             _sampledSprite = frames.sprites[CurrentFrame];
             _sampledFlip = flip;
+            _sampledEightDirection = false;
+        }
+
+        private static bool IsNormalAttackAction(string action) =>
+            action == "attack" || action == "attack2" || action == "attack3";
+
+        private void SampleEight(CA01EightDirectionLibrary.Clip clip, int frame)
+        {
+            CurrentClip = clip.spec.name;
+            CurrentFrame = Mathf.Clamp(frame, 0, clip.sprites.Length - 1);
+            _sampledSprite = clip.sprites[CurrentFrame];
+            _sampledFlip = false;
+            _sampledEightDirection = true;
         }
 
         private void ApplyVideoSprite()
@@ -283,6 +377,8 @@ namespace Whisper.Presentation
             if (_renderer == null || _sampledSprite == null) return;
             _renderer.sprite = _sampledSprite;
             _renderer.flipX = _sampledFlip;
+            // Every new direction is authored independently; no horizontal or vertical mirroring is allowed.
+            if (_sampledEightDirection) _renderer.flipY = false;
         }
 
         private void LockDirection(Vector2 facing) => GetDirection(facing, out _lockedDirection, out _lockedFlip);
@@ -297,21 +393,42 @@ namespace Whisper.Presentation
             LockDirection(_attack.AttackDirection);
             _oneShot = null;
             _attackAction = _attack.IsSkill ? "charge_release" : _attack.ComboIndex == 0 ? "attack" : _attack.ComboIndex == 1 ? "attack2" : "attack3";
-            if (ResourcesReady) Sample(_attackAction + "_" + _lockedDirection, _lockedFlip, 0);
+            _eightDirectionAttack = null;
+            if (!_attack.IsSkill && !_attack.IsProstheticSkill && !_attack.IsDashAttack)
+                CA01EightDirectionLibrary.TryGetClip(_attackAction, _attack.AttackDirection, out _eightDirectionAttack);
+            // A slow frame can confirm a hit and start the buffered next attack in the same Update.
+            // Keep the displayed contact pose while hit stop runs; the next clip is already locked above.
+            if (ResourcesReady && !(_sampledSprite != null && _player != null && _player.IsImpactPaused))
+            {
+                if (_eightDirectionAttack != null) SampleEight(_eightDirectionAttack, 0);
+                else Sample(_attackAction + "_" + _lockedDirection, _lockedFlip, 0);
+            }
         }
         private void OnCharge()
         {
+            _eightDirectionAttack = null;
             LockDirection(_attack.AttackDirection); _oneShot = null;
             if (ResourcesReady) Sample("charge_" + _lockedDirection, _lockedFlip, 0);
         }
         private void OnStrike()
         {
             // The impact callback can start hit stop before LateUpdate. Show contact immediately, then hold it.
-            if (ResourcesReady) Sample(_attackAction + "_" + _lockedDirection, _lockedFlip, 6);
+            SampleContactPose();
         }
-        private void OnAttackEnded() { _locomotionAge = 0; }
+        private void SampleContactPose()
+        {
+            if (!ResourcesReady) return;
+            if (_eightDirectionAttack != null)
+            {
+                SampleEight(_eightDirectionAttack, _eightDirectionAttack.spec.contactFrame);
+                ApplyVideoSprite();
+            }
+            else Sample(_attackAction + "_" + _lockedDirection, _lockedFlip, 6);
+        }
+        private void OnAttackEnded() { _eightDirectionAttack = null; _locomotionAge = 0; }
         private void OnDash()
         {
+            _eightDirectionAttack = null;
             LockDirection(_player.Facing); _dashAge = 0; _dashFrame = Time.frameCount; _oneShot = null;
             if (ResourcesReady) Sample("dash_" + _lockedDirection, _lockedFlip, 0);
         }
@@ -331,6 +448,7 @@ namespace Whisper.Presentation
         }
         private void BeginOneShot(string action)
         {
+            _eightDirectionAttack = null;
             _oneShot = action; _oneShotAge = 0; _oneShotFrame = Time.frameCount;
             if (ResourcesReady) Sample(action + "_" + _lockedDirection, _lockedFlip, 0);
         }
@@ -342,10 +460,19 @@ namespace Whisper.Presentation
             BeginOneShot("interact");
         }
 
-        public void ResetPreview()
+        public void ResetPreview() => ResetMotionState(true);
+
+        private void ResetMotionState(bool resetDashClock)
         {
-            _dead = false; _oneShot = null; _oneShotAge = 0; _dashAge = 0; _locomotionAge = 0;
+            _dead = false; _oneShot = null; _oneShotAge = 0; _locomotionAge = 0;
+            // PlayerController exposes no dash phase. Lifecycle resync must not restart the old
+            // visual clock; time and dash events missed while disabled remain an explicit limitation.
+            if (resetDashClock) _dashAge = 0;
             _locomotion = "idle"; _sampledSprite = null; CurrentClip = null; CurrentFrame = 0;
+            _eightDirectionAttack = null; _previewAttackClip = null; _previewAttackState = null;
+            _previewAttackNormalized = 0; _hasPreviewFacing = false; _previewFacing = Vector2.down;
+            _sampledEightDirection = false;
+            _sampledFlip = false; _lockedFlip = false; _lockedDirection = "s"; _attackAction = "attack";
         }
 
     }

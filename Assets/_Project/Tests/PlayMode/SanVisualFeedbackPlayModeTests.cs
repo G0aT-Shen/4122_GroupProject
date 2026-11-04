@@ -32,8 +32,10 @@ namespace Whisper.Tests.PlayMode
             var candidate = BlessingFlowTestSupport.OpenReward(_campaign).Candidates.Select((card, index) => new { card.SelectionSanCost, index })
                 .OrderBy(card => card.SelectionSanCost).First();
             _campaign.TryChooseBlessing(candidate.index);
+            yield return EncounterFlowTestSupport.WaitForExit(_campaign);
             Assert.That(_campaign.TryOpenRoomChoice(), Is.True);
             Assert.That(_campaign.TryTravelTo("room-01"), Is.True);
+            yield return EncounterFlowTestSupport.WaitForWave(_campaign);
             _campaign.PlayerObject.GetComponent<Whisper.Player.PlayerController>().SetControlsEnabled(false);
             foreach (var enemy in _campaign.CurrentRoomObject.GetComponentsInChildren<Whisper.Enemy.EnemyChaser>()) enemy.enabled = false;
             foreach (var contact in _campaign.CurrentRoomObject.GetComponentsInChildren<Whisper.Enemy.ContactDamage>()) contact.enabled = false;

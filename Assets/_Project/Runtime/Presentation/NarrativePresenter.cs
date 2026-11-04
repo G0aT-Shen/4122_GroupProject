@@ -57,6 +57,7 @@ namespace Whisper.Presentation
         private PointerEventData _pointer;
         private EventSystem _pointerSystem;
         private bool _homeVisible, _ready, _returnAvailable, _reservedSubtitleSpace;
+        private bool _panelHandoff;
         private int _lastCommandFrame = -1;
         private readonly Vector3[] _corners = new Vector3[4];
 
@@ -69,13 +70,16 @@ namespace Whisper.Presentation
         }
 
         public event Action<string> ActionRequested;
+        public event Action MenuVisibilityChanged;
         public bool MenuOpen { get; private set; }
+        public bool MenuInteractionReady => _archives?.TargetVisible == true
+            ? _archives.CanInteract : _panel?.TargetVisible == true && _panel.CanInteract;
         public bool SubtitleVisible { get; private set; }
         public RectTransform Root => _root;
         public IReadOnlyList<RectTransform> ReservedAreas => _reservedAreas;
         public UnityEngine.UI.Button ArchiveButton => _archive;
         public UnityEngine.UI.Button ReturnButton => _return;
-        public UnityEngine.UI.Button CloseButton => _archives?.IsOpen == true ? _archives.CloseButton : _panel?.CloseButton;
+        public UnityEngine.UI.Button CloseButton => _archives?.TargetVisible == true ? _archives.CloseButton : _panel?.CloseButton;
         public UnityEngine.UI.RawImage BossPortraitPlaceholder { get; private set; }
         public UnityEngine.UI.Button BossContinueButton { get; private set; }
         public DivineBlessingCanvasView BossDialogueView { get; private set; }
@@ -132,6 +136,8 @@ namespace Whisper.Presentation
             _panel = gameObject.AddComponent<HomeCanvasPanel>();
             _panel.Initialize(() => Request("close"), 150);
             _panel.ExternalNavigation = true;
+            _panel.Closed += PanelHidden;
+            _panel.Shown += PanelShown;
             _panel.SetCloseLabel("Esc  /  返回");
             _canvas = GetComponent<Canvas>();
             _raycaster = GetComponent<UnityEngine.UI.GraphicRaycaster>();
@@ -173,6 +179,7 @@ namespace Whisper.Presentation
         private void Request(string id)
         {
             if (!_ready || !isActiveAndEnabled || _lastCommandFrame == Time.frameCount || string.IsNullOrEmpty(id)) return;
+            if (MenuOpen && !MenuInteractionReady && id != "close") return;
             _lastCommandFrame = Time.frameCount;
             _campaign?.ConsumePresentationInput();
             ActionRequested?.Invoke(id);
@@ -214,8 +221,13 @@ namespace Whisper.Presentation
         public void OpenPanel(string title, string body, IReadOnlyList<NarrativeAction> actions)
         {
             Initialize();
-            _archives?.Close();
-            _panel.Begin(title ?? "", "", "", false);
+            _panelHandoff = true;
+            try
+            {
+                _archives?.Close();
+                _panel.Begin(title ?? "", "", "", false);
+            }
+            finally { _panelHandoff = false; }
             if (!string.IsNullOrEmpty(body)) _panel.Section("", body);
             _menuCommands.Clear();
             if (actions != null)
@@ -226,33 +238,43 @@ namespace Whisper.Presentation
                         () => Request(captured.Id), action.Enabled));
                     _menuCommands[_panel.Buttons[_panel.Buttons.Count - 1]] = action.Id;
                 }
-            MenuOpen = true;
+            UpdateMenuVisibility();
             RestoreHudLayout();
             RefreshVisibility();
             ArmMenuNavigation();
         }
 
-        public void ClosePanel()
+        public void ClosePanel() => ClosePanel(false);
+
+        public void ClosePanel(bool immediate)
         {
             if (!_ready) return;
-            MenuOpen = false;
-            _archives?.Close();
-            _panel.Close();
+            _archives?.Close(immediate);
+            _panel.Close(immediate);
             ClearMenuNavigation();
+            UpdateMenuVisibility();
             RefreshVisibility();
         }
 
         public void ShowArchives(IReadOnlyList<NarrativeArchiveView> entries, string filter = null, string selectedId = null)
         {
             Initialize();
-            _panel.Close();
-            if (_archives == null)
+            _panelHandoff = true;
+            try
             {
-                _archives = gameObject.AddComponent<ArchiveCanvasView>();
-                _archives.Initialize(Request);
+                _panel.Close();
+                if (_archives == null)
+                {
+                    _archives = gameObject.AddComponent<ArchiveCanvasView>();
+                    _archives.Initialize(Request);
+                    _archives.ExternalNavigation = true;
+                    _archives.Closed += PanelHidden;
+                    _archives.Shown += PanelShown;
+                }
+                _archives.Show(entries, filter, selectedId);
             }
-            _archives.Show(entries, filter, selectedId);
-            MenuOpen = true;
+            finally { _panelHandoff = false; }
+            UpdateMenuVisibility();
             RestoreHudLayout();
             RefreshVisibility();
             ArmArchiveNavigation();
@@ -268,9 +290,36 @@ namespace Whisper.Presentation
 
         public void FilterArchives(string filter)
         {
-            if (_archives?.IsOpen != true) return;
+            if (_archives?.TargetVisible != true) return;
             _archives.Filter(filter);
             ArmArchiveNavigation();
+        }
+
+        private void UpdateMenuVisibility()
+        {
+            bool open = (_panel?.IsOpen ?? false) || (_archives?.IsOpen ?? false);
+            if (MenuOpen == open) return;
+            MenuOpen = open;
+            MenuVisibilityChanged?.Invoke();
+        }
+
+        private void PanelHidden()
+        {
+            if (_panelHandoff) { _campaign?.ConsumePresentationInput(); return; }
+            UpdateMenuVisibility();
+            if (!MenuOpen) ClearMenuNavigation();
+            // This runs before player Update: the final closing frame cannot become a gameplay press.
+            _campaign?.ConsumePresentationInput();
+            _campaign?.RefreshNarrativeControls();
+            RefreshVisibility();
+        }
+
+        private void PanelShown()
+        {
+            if (!_ready) return;
+            // Controls were intentionally non-interactable during the intro. Re-arm only the latest page.
+            if (_archives?.TargetVisible == true) ArmArchiveNavigation();
+            else if (_panel?.TargetVisible == true) ArmMenuNavigation();
         }
 
         public void SetReturnAvailable(bool available)
@@ -417,10 +466,11 @@ namespace Whisper.Presentation
 
         private void OnDisable()
         {
+            _panelHandoff = false;
             RestoreHudLayout();
             ClearMenuNavigation();
-            _archives?.Close();
-            if (_panel != null) _panel.Close();
+            _archives?.Close(immediate: true);
+            if (_panel != null) _panel.Close(immediate: true);
             if (_canvas != null) _canvas.enabled = false;
             MenuOpen = false; SubtitleVisible = false; _ready = false;
         }

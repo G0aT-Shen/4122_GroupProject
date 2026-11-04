@@ -122,40 +122,58 @@ namespace Whisper.Tests.PlayMode
 
         private IEnumerator Press(Key key)
         {
+            yield return PresentationFlowTestSupport.WaitForSettled();
             InputSystem.QueueStateEvent(_keyboard, new KeyboardState(key));
             yield return null;
             yield return null;
             InputSystem.QueueStateEvent(_keyboard, new KeyboardState());
             yield return null;
             yield return null;
+            yield return PresentationFlowTestSupport.WaitForSettled();
         }
 
         private IEnumerator PressPad(GamepadButton button)
         {
+            yield return PresentationFlowTestSupport.WaitForSettled();
             InputSystem.QueueStateEvent(_gamepad, new GamepadState().WithButton(button));
             yield return null; yield return null;
             InputSystem.QueueStateEvent(_gamepad, new GamepadState());
             yield return null; yield return null;
+            yield return PresentationFlowTestSupport.WaitForSettled();
         }
 
         [UnityTest]
         public IEnumerator GamepadHomeMenuSelectsSettingsAndReturnsWithoutKeyboard()
         {
+            var settingsHud = _campaign.GetComponentInChildren<CampaignHudController>(true);
+            Assert.That(settingsHud, Is.Not.Null);
             _gamepad = InputSystem.AddDevice<Gamepad>();
             yield return PressPad(GamepadButton.Start);
+            yield return Until(() => _bridge.Presenter.MenuInteractionReady, 2, "Home menu entry transition");
             Assert.That(_bridge.Presenter.MenuOpen, Is.True);
             Assert.That(_bridge.Presenter.FocusedMenuCommand, Is.EqualTo("archive"));
             yield return PressPad(GamepadButton.DpadDown);
             Assert.That(_bridge.Presenter.FocusedMenuCommand, Is.EqualTo("settings"));
             InputSystem.QueueStateEvent(_gamepad, new GamepadState().WithButton(GamepadButton.South));
             yield return null; yield return null; yield return null;
+            yield return Until(() => _campaign.PresentationMenuOpen &&
+                !settingsHud.Root.GetComponentsInChildren<CanvasPanelTransition>(true).Any(panel => panel.IsTransitioning),
+                2, "Settings entry transition");
             Assert.That(_bridge.Presenter.MenuOpen, Is.False);
             Assert.That(_campaign.PresentationMenuOpen, Is.True);
             InputSystem.QueueStateEvent(_gamepad, new GamepadState());
             yield return null;
             yield return PressPad(GamepadButton.East);
+            yield return Until(() => !_campaign.PresentationMenuOpen && _bridge.Presenter.MenuOpen &&
+                _bridge.Presenter.MenuInteractionReady, 2, "Settings return to parent home menu");
             Assert.That(_campaign.PresentationMenuOpen, Is.False);
             Assert.That(_bridge.InHome, Is.True);
+            Assert.That(_bridge.Presenter.MenuOpen, Is.True, "First back returns to the parent menu.");
+            Assert.That(_campaign.PlayerObject.GetComponent<PlayerController>().ControlsEnabled, Is.False,
+                "Gameplay stays blocked while its parent menu owns focus.");
+            yield return PressPad(GamepadButton.East);
+            yield return Until(() => !_bridge.Presenter.MenuOpen &&
+                _campaign.PlayerObject.GetComponent<PlayerController>().ControlsEnabled, 2, "Parent menu exit transition");
             Assert.That(_campaign.PlayerObject.GetComponent<PlayerController>().ControlsEnabled, Is.True);
             yield return PressPad(GamepadButton.South);
             Assert.That(_bridge.Presenter.MenuOpen, Is.False, "A gameplay South press must not submit stale archive focus.");
@@ -203,6 +221,7 @@ namespace Whisper.Tests.PlayMode
 
         private IEnumerator InteractWithStation(string id)
         {
+            yield return PresentationFlowTestSupport.WaitForSettled();
             Assert.That(_bridge.InHome, Is.True);
             At(_bridge.Home.Stations.First(station => station.Id == id).Position);
             yield return Press(Key.E);
@@ -217,16 +236,19 @@ namespace Whisper.Tests.PlayMode
                 yield return Until(() => id == "clinic" ? _bridge.Facilities.ClinicView.IsOpen : _bridge.Facilities.View.IsOpen, 3, "NPC information after conversation");
                 yield return new WaitForSecondsRealtime(.21f);
             }
+            yield return PresentationFlowTestSupport.WaitForSettled();
             Assert.That(_bridge.Facilities.MenuOpen || _bridge.Presenter.Archives?.IsOpen == true, Is.True, "The fixture opens its shared Canvas view.");
         }
 
         private IEnumerator CloseNarrativePanel()
         {
-            if (_bridge.Facilities.MenuOpen) _bridge.Facilities.Close();
-            else Submit(_bridge.Presenter.CloseButton);
-            yield return null;
-            if (_bridge.Facilities.MenuOpen) _bridge.Facilities.Close();
-            yield return null;
+            yield return PresentationFlowTestSupport.WaitForSettled();
+            for (int pass = 0; pass < 3 && (_bridge.Facilities.MenuOpen || _bridge.Presenter.MenuOpen); pass++)
+            {
+                if (_bridge.Facilities.MenuOpen) _bridge.Facilities.Close();
+                else Submit(_bridge.Presenter.CloseButton);
+                yield return PresentationFlowTestSupport.WaitForSettled();
+            }
             Assert.That(_bridge.Presenter.MenuOpen, Is.False);
             Assert.That(_bridge.Facilities.MenuOpen, Is.False);
         }
@@ -272,26 +294,21 @@ namespace Whisper.Tests.PlayMode
         }
 
         // Exercise production Health.Died callbacks, not the debug clear that suppresses progression.
-        private void DefeatLiveEncounter()
+        private IEnumerator DefeatLiveEncounter()
         {
-            for (var pass = 0; pass < 4 && _campaign.ActiveEnemyCount > 0; pass++)
-            {
-                var enemies = _campaign.CurrentRoomObject.GetComponentsInChildren<Health>()
-                    .Where(health => health != _campaign.PlayerHealth && !health.IsDead).ToArray();
-                Assert.That(enemies.Length, Is.GreaterThan(0));
-                foreach (var enemy in enemies) enemy.ApplyDamage(int.MaxValue);
-            }
-            Assert.That(_campaign.ActiveEnemyCount, Is.Zero);
+            yield return EncounterFlowTestSupport.DefeatLiveEncounter(_campaign);
         }
 
         private IEnumerator ReachFirstCombatAndEarnPage()
         {
             _campaign.StartSeededRun(5);
             yield return ClaimPendingReward();
+            yield return EncounterFlowTestSupport.WaitForExit(_campaign);
             Assert.That(_campaign.TryOpenRoomChoice(), Is.True);
             Assert.That(_campaign.TryTravelTo(_campaign.Graph.MainPath[0]), Is.True);
+            yield return EncounterFlowTestSupport.WaitForWave(_campaign);
             Assert.That(_campaign.CurrentRoom, Is.EqualTo("combat"));
-            DefeatLiveEncounter();
+            yield return DefeatLiveEncounter();
             yield return null;
             Assert.That(_bridge.Progress.State.ActiveRunEarnedPages, Is.EqualTo(1));
             Assert.That(_bridge.Progress.State.OraclePages, Is.Zero, "Income is pending until the run ends.");
@@ -300,7 +317,7 @@ namespace Whisper.Tests.PlayMode
 
         private IEnumerator CompleteCurrentRoom()
         {
-            if (_campaign.ActiveEnemyCount > 0) DefeatLiveEncounter();
+            if (_campaign.ActiveEnemyCount > 0 || _campaign.EncounterPending) yield return DefeatLiveEncounter();
             if (_campaign.BlessingChoiceOpen || _campaign.BlessingRewardReady)
                 yield return ClaimPendingReward();
             else if (!_campaign.RoomCleared)
@@ -669,11 +686,13 @@ namespace Whisper.Tests.PlayMode
         {
             _campaign.StartSeededRun(5);
             yield return ClaimPendingReward();
+            yield return EncounterFlowTestSupport.WaitForExit(_campaign);
             Assert.That(_campaign.TryOpenRoomChoice(), Is.True);
             Assert.That(_campaign.TryTravelTo(_campaign.Graph.MainPath[0]), Is.True);
+            yield return EncounterFlowTestSupport.WaitForWave(_campaign);
             var runId = _bridge.Progress.State.ActiveRunId;
             BlockProfileWrites();
-            DefeatLiveEncounter();
+            yield return DefeatLiveEncounter();
             Assert.That(_bridge.Progress.State.ActiveRunEarnedPages, Is.Zero);
             Assert.That(_bridge.Progress.LastError, Is.Not.Empty);
             Assert.That(_campaign.BlessingRewardReady, Is.True,
@@ -722,17 +741,21 @@ namespace Whisper.Tests.PlayMode
             yield return ClaimPendingReward();
             for (var index = 0; index < 4; index++)
             {
+                yield return EncounterFlowTestSupport.WaitForExit(_campaign);
                 Assert.That(_campaign.TryOpenRoomChoice(), Is.True);
                 Assert.That(_campaign.TryTravelTo(_campaign.Graph.MainPath[index]), Is.True);
+                yield return EncounterFlowTestSupport.WaitForWave(_campaign);
                 yield return CompleteCurrentRoom();
             }
+            yield return EncounterFlowTestSupport.WaitForExit(_campaign);
             Assert.That(_campaign.TryOpenRoomChoice(), Is.True);
             Assert.That(_campaign.BossChoiceVisible, Is.True);
             Assert.That(_campaign.TryTravelTo(RoomGraph.BossId), Is.True);
+            yield return EncounterFlowTestSupport.WaitForWave(_campaign);
             var runId = _bridge.Progress.State.ActiveRunId;
             Assert.That(_bridge.Progress.State.ActiveRunEarnedPages, Is.EqualTo(1));
             BlockProfileWrites();
-            DefeatLiveEncounter();
+            yield return DefeatLiveEncounter();
             Assert.That(_bridge.Progress.LastError, Is.Not.Empty);
             Assert.That(_bridge.Progress.State.BossDefeated, Is.False);
             Assert.That(_bridge.Progress.HasArchive(NarrativeCatalog.Fragment03), Is.False);
@@ -782,18 +805,22 @@ namespace Whisper.Tests.PlayMode
             yield return ClaimPendingReward();
             for (var index = 0; index < 4; index++)
             {
+                yield return EncounterFlowTestSupport.WaitForExit(_campaign);
                 Assert.That(_campaign.TryOpenRoomChoice(), Is.True);
                 Assert.That(_campaign.TryTravelTo(_campaign.Graph.MainPath[index]), Is.True);
+                yield return EncounterFlowTestSupport.WaitForWave(_campaign);
                 yield return CompleteCurrentRoom();
             }
             Assert.That(_bridge.Progress.HasArchive(NarrativeCatalog.MedicalNotes), Is.True,
                 "The fourth-room rest clue must leave its recovery interaction usable after reading.");
+            yield return EncounterFlowTestSupport.WaitForExit(_campaign);
             Assert.That(_campaign.TryOpenRoomChoice(), Is.True);
             Assert.That(_campaign.BossChoiceVisible, Is.True);
             Assert.That(_campaign.TryTravelTo(RoomGraph.BossId), Is.True);
+            yield return EncounterFlowTestSupport.WaitForWave(_campaign);
             Assert.That(_bridge.Progress.HasArchive(NarrativeCatalog.ChapelMargin), Is.True);
             Assert.That(_campaign.ActiveBoss, Is.Not.Null);
-            DefeatLiveEncounter();
+            yield return DefeatLiveEncounter();
             yield return null;
             Assert.That(_bridge.Progress.State.BossDefeated, Is.True);
             Assert.That(_bridge.Progress.HasArchive(NarrativeCatalog.Fragment03), Is.True);
@@ -816,10 +843,10 @@ namespace Whisper.Tests.PlayMode
             yield return null;
             var returnButton = _bridge.Presenter.ReturnButton;
             Assert.That(returnButton.gameObject.activeInHierarchy, Is.True);
+            yield return PresentationFlowTestSupport.WaitForSettled();
             Submit(returnButton);
             Submit(returnButton);
-            yield return null;
-            yield return null;
+            yield return PresentationFlowTestSupport.WaitForSettled();
             Assert.That(_bridge.InHome, Is.True);
             Assert.That(_campaign.PlayerHealth.IsDead, Is.False);
             Assert.That(_bridge.Progress.State.DeathCount, Is.Zero);
@@ -835,8 +862,10 @@ namespace Whisper.Tests.PlayMode
         {
             _campaign.StartSeededRun(5);
             yield return ClaimPendingReward();
+            yield return EncounterFlowTestSupport.WaitForExit(_campaign);
             Assert.That(_campaign.TryOpenRoomChoice(), Is.True);
             Assert.That(_campaign.TryTravelTo(_campaign.Graph.MainPath[0]), Is.True);
+            yield return EncounterFlowTestSupport.WaitForWave(_campaign);
             _campaign.DebugDefeatEncounter();
             yield return null;
             Assert.That(_bridge.Progress.State.ActiveRunEarnedPages, Is.Zero);

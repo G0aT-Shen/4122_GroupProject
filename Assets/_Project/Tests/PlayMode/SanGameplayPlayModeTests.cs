@@ -57,6 +57,7 @@ namespace Whisper.Tests.PlayMode
         {
             _campaign.DebugPrepareBossBoundary(40);
             Assert.That(_campaign.TryTravelTo(RoomGraph.BossId), Is.True);
+            yield return EncounterFlowTestSupport.WaitForWave(_campaign);
             var boss = _campaign.ActiveBoss; var health = boss.GetComponent<Health>();
             health.ApplyDamage(480); Assert.That(boss.Phase, Is.EqualTo(3));
             boss.enabled = false;
@@ -76,9 +77,11 @@ namespace Whisper.Tests.PlayMode
             yield return new WaitForSecondsRealtime(1.8f);
             Assert.That(_campaign.SanCollapseActive, Is.False);
             Assert.That(Time.timeScale, Is.EqualTo(1));
+            yield return EncounterFlowTestSupport.WaitForExit(_campaign);
             Assert.That(_campaign.TryOpenRoomChoice(), Is.True);
             Assert.That(_campaign.RoomChoices, Is.EqualTo(new[] { RoomGraph.BossId }));
             Assert.That(_campaign.TryTravelTo(RoomGraph.BossId), Is.True, "Resuming an existing Boss fight must not recheck San40 entry.");
+            yield return EncounterFlowTestSupport.WaitForWave(_campaign);
             Assert.That(_campaign.CurrentRoomObject, Is.SameAs(root));
             Assert.That(_campaign.ActiveBoss, Is.SameAs(boss));
             Assert.That(health.Current, Is.EqualTo(hp)); Assert.That(boss.Phase, Is.EqualTo(3));
@@ -115,11 +118,14 @@ namespace Whisper.Tests.PlayMode
             Assert.That(_campaign.CurrentRoom, Is.EqualTo("rest"));
             Assert.That(_campaign.PlayerSan.Current, Is.EqualTo(20));
             yield return new WaitForSecondsRealtime(1.8f);
+            yield return EncounterFlowTestSupport.WaitForExit(_campaign);
             Assert.That(_campaign.TryOpenRoomChoice(), Is.True);
             Assert.That(_campaign.TryTravelTo(RoomGraph.EntranceId), Is.True);
+            yield return EncounterFlowTestSupport.WaitForWave(_campaign);
             Assert.That(_campaign.RoomCleared, Is.True);
             Assert.That(_campaign.Blessings.Owned.Count, Is.EqualTo(count));
             Assert.That(_campaign.OpenBlessingReward(), Is.False);
+            yield return EncounterFlowTestSupport.WaitForExit(_campaign);
             Assert.That(_campaign.TryOpenRoomChoice(), Is.True);
             Assert.That(_campaign.RoomChoices, Does.Not.Contain(RoomGraph.EntranceId));
         }
@@ -130,8 +136,10 @@ namespace Whisper.Tests.PlayMode
             var offer = BlessingFlowTestSupport.OpenReward(_campaign);
             Assert.That(_campaign.TryChooseBlessing(0), Is.True);
             yield return BlessingFlowTestSupport.FinishAcceptance(_campaign);
+            yield return EncounterFlowTestSupport.WaitForExit(_campaign);
             Assert.That(_campaign.TryOpenRoomChoice(), Is.True);
             Assert.That(_campaign.TryTravelTo("room-01"), Is.True);
+            yield return EncounterFlowTestSupport.WaitForWave(_campaign);
             _campaign.PlayerObject.GetComponent<PlayerController>().SetControlsEnabled(false);
             var chaser = _campaign.CurrentRoomObject.GetComponentInChildren<EnemyChaser>();
             foreach (var enemy in _campaign.CurrentRoomObject.GetComponentsInChildren<EnemyChaser>()) enemy.enabled = false;
@@ -196,9 +204,11 @@ namespace Whisper.Tests.PlayMode
             Assert.That(_campaign.PlayerSan.Current, Is.EqualTo(20));
             yield return new WaitForSecondsRealtime(1.8f);
             Assert.That(_campaign.ClearedNormalRooms, Is.EqualTo(cleared));
+            yield return EncounterFlowTestSupport.WaitForExit(_campaign);
             Assert.That(_campaign.TryOpenRoomChoice(), Is.True);
             var onward = _campaign.RoomChoices.First(id => id != RoomGraph.BossId);
             Assert.That(_campaign.TryTravelTo(onward), Is.True);
+            yield return EncounterFlowTestSupport.WaitForWave(_campaign);
             _campaign.PlayerSan.Initialize(100, 0);
             yield return null; yield return null;
             Assert.That(_campaign.CurrentNodeId, Is.EqualTo(rest.Id));
@@ -208,9 +218,11 @@ namespace Whisper.Tests.PlayMode
             Assert.That(_campaign.ClearedNormalRooms, Is.EqualTo(cleared));
             yield return new WaitForSecondsRealtime(1.8f);
             Assert.That(_campaign.PlayerSan.Current, Is.EqualTo(20));
+            yield return EncounterFlowTestSupport.WaitForExit(_campaign);
             Assert.That(_campaign.TryOpenRoomChoice(), Is.True);
             Assert.That(_campaign.RoomChoices, Is.EqualTo(new[] { onward }));
             Assert.That(_campaign.TryTravelTo(onward), Is.True);
+            yield return EncounterFlowTestSupport.WaitForWave(_campaign);
         }
     }
 }

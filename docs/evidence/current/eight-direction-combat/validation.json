@@ -1,0 +1,87 @@
+{
+  "author": "Shen Hanyang",
+  "date": "2026-11-04",
+  "timezone": "Asia/Shanghai",
+  "repository": "G0aT-Shen/4122_GroupProject",
+  "baseCommit": "7b85ebf2dbe5004a4b38be5ba677b6cadf6cb87a",
+  "branch": "feature/ca01-eight-direction-combat-transitions",
+  "unity": "6000.6.2f1_770e33f6875c",
+  "sourceHash": "e37f736f1d2bcfb8b3fcc6805d8f661bdc3803a6167e41e5e8051f717231dd2e",
+  "productSourcesUnchangedSinceFullEditMode": true,
+  "editMode": {
+    "artifact": "full-project-editmode-final.xml",
+    "sha256": "f99f0c7e6d685b7aaae06f714906cf99407b113afe196aabb4b4e60b7cde1108",
+    "total": 353,
+    "passed": 353,
+    "failed": 0,
+    "skipped": 0,
+    "start": "2026-11-03 18:05:05Z",
+    "end": "2026-11-03 18:05:14Z"
+  },
+  "playMode": {
+    "total": 120,
+    "passed": 120,
+    "failed": 0,
+    "scope": "Affected encounter, narrative, UI, source-frame and ready-library paths; not the entire project PlayMode suite.",
+    "aggregation": "Latest recorded result per full test name, with per-case source SHA-256. No failed or skipped case omitted.",
+    "casesArtifact": "playmode-latest-cases.json",
+    "runs": [
+      {
+        "artifact": "critical-playmode.xml",
+        "sha256": "ebdd45ba21d34fb839cecfc701708c0e634d28f25a67eb5f83178be8b1220621",
+        "total": 19,
+        "passed": 12,
+        "failed": 7,
+        "skipped": 0,
+        "start": "2026-11-03 18:06:36Z",
+        "end": "2026-11-03 18:06:54Z"
+      },
+      {
+        "artifact": "affected-playmode-regression-final.xml",
+        "sha256": "f4ca13cd462a3f38d603107beaef6d85acd40008afff45eb9c5b70410db2b19c",
+        "total": 98,
+        "passed": 93,
+        "failed": 5,
+        "skipped": 0,
+        "start": "2026-11-04 03:42:27Z",
+        "end": "2026-11-04 03:49:35Z"
+      },
+      {
+        "artifact": "dialogue-and-ready-playmode.xml",
+        "sha256": "76e279fa4a9d53fbb9354cc6e9531c185ec0fbec5075e15570e128267efdd6f4",
+        "total": 22,
+        "passed": 19,
+        "failed": 3,
+        "skipped": 0,
+        "start": "2026-11-04 03:54:05Z",
+        "end": "2026-11-04 03:55:22Z"
+      },
+      {
+        "artifact": "dialogue-playmode-final.xml",
+        "sha256": "04076f6691e65f758a398428e98cab71c732e1459cf1885fdc3bd7e73dc16722",
+        "total": 12,
+        "passed": 12,
+        "failed": 0,
+        "skipped": 0,
+        "start": "2026-11-04 03:57:25Z",
+        "end": "2026-11-04 03:58:52Z"
+      }
+    ]
+  },
+  "nodeAssetTool": {
+    "passed": 18,
+    "total": 18
+  },
+  "artwork": {
+    "acceptedDynamicTasks": 0,
+    "totalDynamicTasks": 36,
+    "approvedKeyframes": 0,
+    "productionLibraryCreated": false,
+    "visualAcceptance": "pending"
+  },
+  "limitations": [
+    "Ready-library regression uses disposable in-memory test sheets, never production art.",
+    "Formal 24 attack clips, two doctor actions, T13 layered world actions and final recordings remain incomplete.",
+    "Runway plugin installation/account authorization and H01 grip/weapon/eight-view acceptance are still pending."
+  ]
+}

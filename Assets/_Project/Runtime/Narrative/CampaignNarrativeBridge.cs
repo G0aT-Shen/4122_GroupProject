@@ -111,6 +111,7 @@ namespace Whisper.Narrative
         {
             Presenter = NarrativePresenter.Install(gameObject);
             Presenter.ActionRequested += OnAction;
+            Presenter.MenuVisibilityChanged += PresenterMenuVisibilityChanged;
             Facilities = HomeFacilityController.Install(this);
             Facilities.MenuChanged += HomeMenuChanged;
             Facilities.ActionRequested += OnAction;
@@ -555,7 +556,7 @@ namespace Whisper.Narrative
 
         public void OpenArchives(string filter = null, string selectedId = null)
         {
-            if (Presenter.Archives?.IsOpen != true)
+            if (Presenter.Archives?.TargetVisible != true)
             {
                 _archiveReturnPage = Facilities?.MenuOpen == true ? Facilities.CurrentPage : null;
                 _archiveMessage = null;
@@ -576,12 +577,12 @@ namespace Whisper.Narrative
             if (id == RouteArchiveId || id == ReviewArchiveId)
             {
                 if (!InHome || (id == ReviewArchiveId && !Progress.State.BossDefeated)) return;
-                if (Presenter.Archives?.IsOpen != true) { OpenArchives(id == RouteArchiveId ? "route" : "evidence", id); return; }
+                if (Presenter.Archives?.TargetVisible != true) { OpenArchives(id == RouteArchiveId ? "route" : "evidence", id); return; }
                 Presenter.SelectArchive(id, true); RefreshArchiveActions(); return;
             }
             var entry = _catalog.GetArchive(id);
             if (entry == null || !Progress.HasArchive(id)) return;
-            if (Presenter.Archives?.IsOpen != true) { OpenArchives(null, id); return; }
+            if (Presenter.Archives?.TargetVisible != true) { OpenArchives(null, id); return; }
             if (!_debugRun && !Progress.IsRead(id) && !Progress.MarkRead(id) && !string.IsNullOrEmpty(Progress.LastError)) ShowSaveError();
             Presenter.SelectArchive(id, Progress.IsRead(id));
             RefreshArchiveActions();
@@ -598,6 +599,12 @@ namespace Whisper.Narrative
             _campaign.ConsumePresentationInput();
             _campaign.RefreshNarrativeControls();
         }
+        private void PresenterMenuVisibilityChanged()
+        {
+            if (!isActiveAndEnabled || !gameObject.activeInHierarchy) return;
+            MenuChanged();
+            if (InHome) RefreshHome();
+        }
 
         private void OnAction(string action)
         {
@@ -607,7 +614,7 @@ namespace Whisper.Narrative
             if (action.StartsWith("archive_filter:", StringComparison.Ordinal))
             {
                 var filter = action.Substring(15);
-                if (Presenter.Archives?.IsOpen == true) Presenter.FilterArchives(filter);
+                if (Presenter.Archives?.TargetVisible == true) Presenter.FilterArchives(filter);
                 else OpenArchives(filter);
                 if (filter == "route" && InHome) OpenArchive(RouteArchiveId);
                 else RefreshArchiveActions();
@@ -622,7 +629,7 @@ namespace Whisper.Narrative
                     AdvanceBossDialogue();
                     break;
                 case "close":
-                    var returnPage = Presenter.Archives?.IsOpen == true ? _archiveReturnPage : null;
+                    var returnPage = Presenter.Archives?.TargetVisible == true ? _archiveReturnPage : null;
                     _archiveReturnPage = null;
                     Presenter.ClosePanel();
                     if (returnPage != null && InHome) Facilities.Open(returnPage);
@@ -645,8 +652,16 @@ namespace Whisper.Narrative
                     RefreshHome(); OpenLamp(); break;
                 case "return_home": ReturnHome(); break;
                 case "settings":
-                    Facilities?.Close(); Presenter.ClosePanel(); MenuChanged();
-                    _campaign.GetComponentInChildren<CampaignHudController>()?.OpenSettings(); break;
+                    var settingsHud = _campaign.GetComponentInChildren<CampaignHudController>();
+                    Action settingsParent = InHome ? () =>
+                    {
+                        if (InHome && !Travelling) OpenHomeMenu();
+                    } : null;
+                    // Acquire the settings pause before the old parent begins its exit, including
+                    // ReducedMotion where closing callbacks can run synchronously.
+                    if (settingsHud != null && settingsHud.OpenSettings(settingsParent))
+                    { Facilities?.Close(); Presenter.ClosePanel(); MenuChanged(); }
+                    break;
             }
         }
 
@@ -684,7 +699,11 @@ namespace Whisper.Narrative
             _campaign?.Soundscape?.EndStoryDialogue();
             SetHomePlayerScale(false);
             if (_blessings != null) _blessings.OfferChanged -= OfferChanged;
-            if (Presenter != null) Presenter.ActionRequested -= OnAction;
+            if (Presenter != null)
+            {
+                Presenter.ActionRequested -= OnAction;
+                Presenter.MenuVisibilityChanged -= PresenterMenuVisibilityChanged;
+            }
             if (Facilities != null) { Facilities.MenuChanged -= HomeMenuChanged; Facilities.ActionRequested -= OnAction; }
             if (!_quitting && Progress != null) SettleRun(_pendingEndReason ?? NarrativeRunEndReason.Interrupted);
         }

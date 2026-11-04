@@ -99,6 +99,7 @@ namespace Whisper.Tests.PlayMode
             typeof(DrownedPortCampaign).GetMethod("EnterRoom", BindingFlags.Instance | BindingFlags.NonPublic)
                 .Invoke(_campaign, new object[] { RoomGraph.BossId });
             _campaign.PlayerHealth.GrantInvulnerability(999);
+            yield return EncounterFlowTestSupport.WaitForWave(_campaign);
             yield return null; yield return null;
             Assert.That(_bridge.CurrentLineId, Is.EqualTo(expectedLine));
         }
@@ -200,7 +201,7 @@ namespace Whisper.Tests.PlayMode
             Assert.That(_bridge.Presenter.BossDialogueVisible, Is.False);
             Assert.That(_bridge.AdvanceBossDialogue(), Is.False, "An obscured callback cannot skip dialogue.");
             _hud.Root.GetComponentsInChildren<Button>(true).First(button => button.name == "modalCancel").onClick.Invoke();
-            yield return null; yield return null;
+            yield return PresentationFlowTestSupport.WaitForSettled();
             Assert.That(_bridge.CurrentLineId, Is.EqualTo(id));
             Assert.That(_bridge.Presenter.BossDialogueVisible, Is.True);
             Assert.That(Time.timeScale, Is.Zero, "Closing settings releases only its own pause reason.");
@@ -214,7 +215,7 @@ namespace Whisper.Tests.PlayMode
             Assert.That(Time.timeScale, Is.Zero);
             typeof(DrownedPortCampaign).GetMethod("EnterRoom", BindingFlags.Instance | BindingFlags.NonPublic)
                 .Invoke(_campaign, new object[] { RoomGraph.EntranceId });
-            yield return null; yield return null;
+            yield return PresentationFlowTestSupport.WaitForSettled();
             Assert.That(_bridge.BossDialogueActive, Is.False);
             Assert.That(_bridge.Presenter.BossDialogueVisible, Is.False);
             Assert.That(Time.timeScale, Is.EqualTo(1));
@@ -241,6 +242,7 @@ namespace Whisper.Tests.PlayMode
             Assert.That(_campaign.OpenBlessingReward(), Is.False, "The reward cannot open a competing divine UI over the unfinished Boss exchange.");
             yield return BlessingFlowTestSupport.FinishBossDialogue(_campaign);
             Assert.That(Time.timeScale, Is.EqualTo(1));
+            yield return EncounterFlowTestSupport.WaitForClear(_campaign);
             Assert.That(_campaign.BlessingRewardReady, Is.True);
             _campaign.RestartRun();
             yield return null; yield return null;

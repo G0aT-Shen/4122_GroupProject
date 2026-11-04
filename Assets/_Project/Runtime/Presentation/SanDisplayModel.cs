@@ -8,6 +8,7 @@ namespace Whisper.Presentation
         private readonly SanState _san;
 
         public event Action Changed;
+        public event Action<SanChange> DetailedChanged;
 
         public int Current { get; private set; }
         public int Maximum { get; private set; }
@@ -31,6 +32,7 @@ namespace Whisper.Presentation
             Current = change.Current;
             Maximum = change.Maximum;
             Changed?.Invoke();
+            DetailedChanged?.Invoke(change);
         }
     }
 }

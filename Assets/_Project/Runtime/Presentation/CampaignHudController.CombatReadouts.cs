@@ -16,8 +16,8 @@ namespace Whisper.Presentation
         private void BuildCombatReadouts()
         {
             _dashState = LabelAt("dashState", _statsPanel, "", 21, CanvasUi.Brass, new Vector2(22, -246), new Vector2(-20, -212));
-            _skillState = LabelAt("skillState", _statsPanel, "", 21, CanvasUi.Paper, new Vector2(22, -280), new Vector2(-20, -246));
-            _prostheticState = LabelAt("prostheticState", _statsPanel, "", 21, CanvasUi.Paper, new Vector2(22, -314), new Vector2(-20, -280));
+            _skillState = LabelAt("skillState", _statsPanel, "", 21, CanvasUi.Paper, new Vector2(22, -300), new Vector2(-20, -266));
+            _prostheticState = LabelAt("prostheticState", _statsPanel, "", 21, CanvasUi.Paper, new Vector2(22, -334), new Vector2(-20, -300));
             var panel = CanvasUi.Image("bossProgress", _safeArea, CanvasUi.Ink);
             _bossPanel = panel.rectTransform;
             _bossName = LabelAt("bossName", _bossPanel, "潮蚀主教", 25, CanvasUi.Paper, new Vector2(20, -42), new Vector2(-20, -8), true);
@@ -34,12 +34,13 @@ namespace Whisper.Presentation
                 _readoutAttack = _campaign.PlayerObject.GetComponent<PlayerAttack>();
             }
             var hasRend = _campaign.Prosthetics?.HasRend == true;
-            _statsPanel.offsetMin = new Vector2(28, hasRend ? -354 : -320);
+            _statsPanel.offsetMin = new Vector2(28, hasRend ? -374 : -340);
             Show(_prostheticState, hasRend);
             if (_readoutPlayer != null)
             {
+                var charges = _readoutPlayer.DashCharges;
                 var refill = _readoutPlayer.DashRechargeRemaining;
-                SetText(_dashState, $"冲刺  {_readoutPlayer.DashCharges} / {_readoutPlayer.MaxDashCharges}" +
+                SetText(_dashState, $"冲刺  {charges} / {_readoutPlayer.MaxDashCharges}" +
                     (refill > 0 ? $"   ·   回充 {refill:0.0}s" : "   ·   就绪"));
             }
             if (_readoutAttack != null)
@@ -65,7 +66,7 @@ namespace Whisper.Presentation
                 if (_root.rect.width - 554 - archiveColumn >= 450)
                     Place(_bossPanel, new Vector2(0, 1), Vector2.one, new Vector2(554, -310), new Vector2(-archiveColumn, -200));
                 else
-                    Place(_bossPanel, new Vector2(0, 1), Vector2.one, new Vector2(28, -470), new Vector2(-28, -360));
+                    Place(_bossPanel, new Vector2(0, 1), Vector2.one, new Vector2(28, -510), new Vector2(-28, -400));
             }
             else
                 Place(_bossPanel, new Vector2(.32f, 1), new Vector2(.68f, 1), new Vector2(0, -200), new Vector2(0, -90));
