@@ -91,6 +91,8 @@ namespace Whisper.Presentation
 
         private bool HandleModalInput()
         {
+            if (_campaign.Narrative?.Travelling == true)
+            { EventSystem.current?.SetSelectedGameObject(null); return true; }
             if (_shade == null || !_shade.gameObject.activeInHierarchy || _campaign.RoomSupplyOpen || _campaign.DebugPanelOpen) return false;
             var keyboard = Keyboard.current;
             var pad = Gamepad.current;

@@ -1,0 +1,44 @@
+{
+  "shot": "09",
+  "scene": "abyss",
+  "width": 1280,
+  "height": 720,
+  "fps": 30,
+  "frameCount": 270,
+  "durationSeconds": 9,
+  "timelineStart": 59,
+  "firstSample": 59,
+  "lastSample": 67.96666666666667,
+  "audio": false,
+  "overlays": false,
+  "transitionToNextShot": false,
+  "container": "MP4",
+  "codec": "H.264",
+  "pixelFormat": "yuv420p",
+  "bytes": 2353240,
+  "sha256": "fbfab6eb85be69644ab2f962544a7f069edf29aafc69aa0ab43f63a1d52418cb",
+  "verification": {
+    "decodedFrames": 270,
+    "durationSeconds": 9.0,
+    "audioStreams": 0,
+    "sampleFrames": [
+      0,
+      135,
+      269
+    ],
+    "distinctNonBlankSamples": true,
+    "fullDecodePassed": true,
+    "videoModelGenerationPerformed": false,
+    "firstMiddleLastVisuallyInspected": true,
+    "motionSampleFrames": [
+      0,
+      60,
+      135,
+      225,
+      269
+    ],
+    "headBodyTailSequenceVisuallyInspected": true,
+    "browserPlaybackReachedEnd": true,
+    "browserVideoError": null
+  }
+}

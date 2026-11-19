@@ -1,0 +1,1460 @@
+{
+  "attempt": 2,
+  "metadata": {
+    "ffmpeg_version": "9.0.2-essentials_build-www.gyan.dev built with gcc 16.2.0 (Rev3, Built by MSYS2 project)",
+    "codec": "h264",
+    "pix_fmt": "yuv420p(progressive)",
+    "audio_codec": "aac",
+    "fps": 24.0,
+    "source_size": [
+      768,
+      768
+    ],
+    "size": [
+      768,
+      768
+    ],
+    "rotate": 0,
+    "duration": 3.75
+  },
+  "framesDecoded": 90,
+  "sourceSha256": "7152f04f4b39eaab487b3faf6d631298b640e193881a5e4006b981fe99d47ae7",
+  "downloadPath": "C:\\Users\\Lenovo\\Downloads\\461224662688072-1-70b14bcb9d51c26f_aigc.mp4.crdownload",
+  "downloadNote": "Downloaded through ZenMux UI. Browser temporary filename retained; complete source decoded to EOF without decoder error. Browser original left intact.",
+  "alphaMethod": "Magenta chroma only; raw source retained. No black background key.",
+  "stats": [
+    {
+      "frame": 0,
+      "time": 0.0,
+      "foregroundPixels": 92779,
+      "magentaFraction": 0.8427005343967013,
+      "cornerMedian": [
+        252.0,
+        0.0,
+        244.0
+      ],
+      "bbox": [
+        214,
+        64,
+        556,
+        576
+      ]
+    },
+    {
+      "frame": 1,
+      "time": 0.041666666666666664,
+      "foregroundPixels": 92656,
+      "magentaFraction": 0.8429090711805556,
+      "cornerMedian": [
+        253.0,
+        0.0,
+        243.5
+      ],
+      "bbox": [
+        214,
+        64,
+        556,
+        576
+      ]
+    },
+    {
+      "frame": 2,
+      "time": 0.08333333333333333,
+      "foregroundPixels": 92625,
+      "magentaFraction": 0.8429616292317709,
+      "cornerMedian": [
+        253.0,
+        0.0,
+        242.0
+      ],
+      "bbox": [
+        214,
+        64,
+        556,
+        576
+      ]
+    },
+    {
+      "frame": 3,
+      "time": 0.125,
+      "foregroundPixels": 92616,
+      "magentaFraction": 0.8429768880208334,
+      "cornerMedian": [
+        253.0,
+        0.0,
+        242.0
+      ],
+      "bbox": [
+        214,
+        64,
+        556,
+        576
+      ]
+    },
+    {
+      "frame": 4,
+      "time": 0.16666666666666666,
+      "foregroundPixels": 92567,
+      "magentaFraction": 0.8430599636501737,
+      "cornerMedian": [
+        253.0,
+        0.0,
+        244.0
+      ],
+      "bbox": [
+        214,
+        64,
+        556,
+        576
+      ]
+    },
+    {
+      "frame": 5,
+      "time": 0.20833333333333334,
+      "foregroundPixels": 92492,
+      "magentaFraction": 0.8431871202256944,
+      "cornerMedian": [
+        253.0,
+        0.0,
+        244.0
+      ],
+      "bbox": [
+        214,
+        64,
+        556,
+        576
+      ]
+    },
+    {
+      "frame": 6,
+      "time": 0.25,
+      "foregroundPixels": 92484,
+      "magentaFraction": 0.84320068359375,
+      "cornerMedian": [
+        253.0,
+        0.0,
+        244.0
+      ],
+      "bbox": [
+        214,
+        64,
+        556,
+        576
+      ]
+    },
+    {
+      "frame": 7,
+      "time": 0.2916666666666667,
+      "foregroundPixels": 92509,
+      "magentaFraction": 0.8431582980685763,
+      "cornerMedian": [
+        253.0,
+        0.0,
+        244.0
+      ],
+      "bbox": [
+        214,
+        64,
+        556,
+        576
+      ]
+    },
+    {
+      "frame": 8,
+      "time": 0.3333333333333333,
+      "foregroundPixels": 92495,
+      "magentaFraction": 0.8431820339626737,
+      "cornerMedian": [
+        253.0,
+        0.0,
+        244.0
+      ],
+      "bbox": [
+        214,
+        64,
+        556,
+        576
+      ]
+    },
+    {
+      "frame": 9,
+      "time": 0.375,
+      "foregroundPixels": 92522,
+      "magentaFraction": 0.8431362575954862,
+      "cornerMedian": [
+        253.0,
+        0.0,
+        244.0
+      ],
+      "bbox": [
+        214,
+        64,
+        556,
+        576
+      ]
+    },
+    {
+      "frame": 10,
+      "time": 0.4166666666666667,
+      "foregroundPixels": 92518,
+      "magentaFraction": 0.8431430392795138,
+      "cornerMedian": [
+        253.0,
+        0.0,
+        244.0
+      ],
+      "bbox": [
+        214,
+        64,
+        556,
+        576
+      ]
+    },
+    {
+      "frame": 11,
+      "time": 0.4583333333333333,
+      "foregroundPixels": 92531,
+      "magentaFraction": 0.8431209988064237,
+      "cornerMedian": [
+        253.0,
+        0.0,
+        244.0
+      ],
+      "bbox": [
+        214,
+        64,
+        556,
+        576
+      ]
+    },
+    {
+      "frame": 12,
+      "time": 0.5,
+      "foregroundPixels": 92507,
+      "magentaFraction": 0.8431616889105903,
+      "cornerMedian": [
+        253.0,
+        0.0,
+        244.0
+      ],
+      "bbox": [
+        214,
+        64,
+        556,
+        576
+      ]
+    },
+    {
+      "frame": 13,
+      "time": 0.5416666666666666,
+      "foregroundPixels": 92506,
+      "magentaFraction": 0.8431633843315972,
+      "cornerMedian": [
+        253.0,
+        0.0,
+        244.0
+      ],
+      "bbox": [
+        214,
+        64,
+        556,
+        576
+      ]
+    },
+    {
+      "frame": 14,
+      "time": 0.5833333333333334,
+      "foregroundPixels": 92518,
+      "magentaFraction": 0.8431430392795138,
+      "cornerMedian": [
+        253.0,
+        0.0,
+        244.0
+      ],
+      "bbox": [
+        214,
+        64,
+        556,
+        576
+      ]
+    },
+    {
+      "frame": 15,
+      "time": 0.625,
+      "foregroundPixels": 92516,
+      "magentaFraction": 0.8431464301215278,
+      "cornerMedian": [
+        253.0,
+        0.0,
+        244.0
+      ],
+      "bbox": [
+        214,
+        64,
+        556,
+        576
+      ]
+    },
+    {
+      "frame": 16,
+      "time": 0.6666666666666666,
+      "foregroundPixels": 92508,
+      "magentaFraction": 0.8431599934895834,
+      "cornerMedian": [
+        253.0,
+        0.0,
+        244.0
+      ],
+      "bbox": [
+        214,
+        64,
+        556,
+        576
+      ]
+    },
+    {
+      "frame": 17,
+      "time": 0.7083333333333334,
+      "foregroundPixels": 92690,
+      "magentaFraction": 0.8428514268663194,
+      "cornerMedian": [
+        253.0,
+        0.0,
+        244.0
+      ],
+      "bbox": [
+        214,
+        64,
+        556,
+        576
+      ]
+    },
+    {
+      "frame": 18,
+      "time": 0.75,
+      "foregroundPixels": 92555,
+      "magentaFraction": 0.8430803087022569,
+      "cornerMedian": [
+        253.0,
+        0.0,
+        244.0
+      ],
+      "bbox": [
+        214,
+        64,
+        556,
+        576
+      ]
+    },
+    {
+      "frame": 19,
+      "time": 0.7916666666666666,
+      "foregroundPixels": 92559,
+      "magentaFraction": 0.8430735270182291,
+      "cornerMedian": [
+        253.0,
+        0.0,
+        242.0
+      ],
+      "bbox": [
+        214,
+        64,
+        556,
+        576
+      ]
+    },
+    {
+      "frame": 20,
+      "time": 0.8333333333333334,
+      "foregroundPixels": 92539,
+      "magentaFraction": 0.8431074354383681,
+      "cornerMedian": [
+        253.0,
+        0.0,
+        243.0
+      ],
+      "bbox": [
+        214,
+        64,
+        556,
+        576
+      ]
+    },
+    {
+      "frame": 21,
+      "time": 0.875,
+      "foregroundPixels": 92440,
+      "magentaFraction": 0.8432752821180556,
+      "cornerMedian": [
+        253.0,
+        0.0,
+        244.0
+      ],
+      "bbox": [
+        214,
+        64,
+        556,
+        576
+      ]
+    },
+    {
+      "frame": 22,
+      "time": 0.9166666666666666,
+      "foregroundPixels": 92420,
+      "magentaFraction": 0.8433091905381944,
+      "cornerMedian": [
+        253.0,
+        0.0,
+        244.0
+      ],
+      "bbox": [
+        214,
+        64,
+        556,
+        576
+      ]
+    },
+    {
+      "frame": 23,
+      "time": 0.9583333333333334,
+      "foregroundPixels": 92424,
+      "magentaFraction": 0.8433024088541666,
+      "cornerMedian": [
+        253.0,
+        0.0,
+        244.0
+      ],
+      "bbox": [
+        214,
+        64,
+        556,
+        576
+      ]
+    },
+    {
+      "frame": 24,
+      "time": 1.0,
+      "foregroundPixels": 92431,
+      "magentaFraction": 0.8432905409071181,
+      "cornerMedian": [
+        253.0,
+        0.0,
+        244.0
+      ],
+      "bbox": [
+        214,
+        64,
+        556,
+        576
+      ]
+    },
+    {
+      "frame": 25,
+      "time": 1.0416666666666667,
+      "foregroundPixels": 92400,
+      "magentaFraction": 0.8433430989583334,
+      "cornerMedian": [
+        253.0,
+        0.0,
+        244.0
+      ],
+      "bbox": [
+        214,
+        64,
+        556,
+        576
+      ]
+    },
+    {
+      "frame": 26,
+      "time": 1.0833333333333333,
+      "foregroundPixels": 92384,
+      "magentaFraction": 0.8433702256944444,
+      "cornerMedian": [
+        253.0,
+        0.0,
+        244.0
+      ],
+      "bbox": [
+        214,
+        64,
+        556,
+        576
+      ]
+    },
+    {
+      "frame": 27,
+      "time": 1.125,
+      "foregroundPixels": 92325,
+      "magentaFraction": 0.8434702555338541,
+      "cornerMedian": [
+        253.0,
+        0.0,
+        244.0
+      ],
+      "bbox": [
+        214,
+        64,
+        556,
+        576
+      ]
+    },
+    {
+      "frame": 28,
+      "time": 1.1666666666666667,
+      "foregroundPixels": 91846,
+      "magentaFraction": 0.8442823621961806,
+      "cornerMedian": [
+        253.0,
+        0.0,
+        244.0
+      ],
+      "bbox": [
+        216,
+        64,
+        552,
+        576
+      ]
+    },
+    {
+      "frame": 29,
+      "time": 1.2083333333333333,
+      "foregroundPixels": 90152,
+      "magentaFraction": 0.8471544053819444,
+      "cornerMedian": [
+        253.0,
+        0.0,
+        244.0
+      ],
+      "bbox": [
+        216,
+        64,
+        546,
+        576
+      ]
+    },
+    {
+      "frame": 30,
+      "time": 1.25,
+      "foregroundPixels": 86611,
+      "magentaFraction": 0.8531578911675347,
+      "cornerMedian": [
+        253.0,
+        0.0,
+        244.0
+      ],
+      "bbox": [
+        222,
+        64,
+        540,
+        576
+      ]
+    },
+    {
+      "frame": 31,
+      "time": 1.2916666666666667,
+      "foregroundPixels": 84507,
+      "magentaFraction": 0.8567250569661459,
+      "cornerMedian": [
+        253.0,
+        0.0,
+        244.0
+      ],
+      "bbox": [
+        226,
+        64,
+        538,
+        576
+      ]
+    },
+    {
+      "frame": 32,
+      "time": 1.3333333333333333,
+      "foregroundPixels": 82377,
+      "magentaFraction": 0.8603363037109375,
+      "cornerMedian": [
+        253.0,
+        0.0,
+        244.0
+      ],
+      "bbox": [
+        230,
+        64,
+        532,
+        576
+      ]
+    },
+    {
+      "frame": 33,
+      "time": 1.375,
+      "foregroundPixels": 80172,
+      "magentaFraction": 0.86407470703125,
+      "cornerMedian": [
+        253.0,
+        0.0,
+        244.0
+      ],
+      "bbox": [
+        234,
+        64,
+        528,
+        576
+      ]
+    },
+    {
+      "frame": 34,
+      "time": 1.4166666666666667,
+      "foregroundPixels": 77206,
+      "magentaFraction": 0.8691033257378472,
+      "cornerMedian": [
+        253.0,
+        0.0,
+        244.0
+      ],
+      "bbox": [
+        240,
+        64,
+        522,
+        576
+      ]
+    },
+    {
+      "frame": 35,
+      "time": 1.4583333333333333,
+      "foregroundPixels": 73006,
+      "magentaFraction": 0.8762240939670138,
+      "cornerMedian": [
+        253.0,
+        0.0,
+        244.0
+      ],
+      "bbox": [
+        246,
+        64,
+        516,
+        576
+      ]
+    },
+    {
+      "frame": 36,
+      "time": 1.5,
+      "foregroundPixels": 70037,
+      "magentaFraction": 0.8812577989366319,
+      "cornerMedian": [
+        253.0,
+        0.0,
+        244.0
+      ],
+      "bbox": [
+        250,
+        64,
+        508,
+        576
+      ]
+    },
+    {
+      "frame": 37,
+      "time": 1.5416666666666667,
+      "foregroundPixels": 67498,
+      "magentaFraction": 0.8855624728732638,
+      "cornerMedian": [
+        253.0,
+        0.0,
+        244.0
+      ],
+      "bbox": [
+        254,
+        64,
+        504,
+        576
+      ]
+    },
+    {
+      "frame": 38,
+      "time": 1.5833333333333333,
+      "foregroundPixels": 63717,
+      "magentaFraction": 0.8919728597005209,
+      "cornerMedian": [
+        253.0,
+        0.0,
+        244.0
+      ],
+      "bbox": [
+        262,
+        64,
+        496,
+        576
+      ]
+    },
+    {
+      "frame": 39,
+      "time": 1.625,
+      "foregroundPixels": 59770,
+      "magentaFraction": 0.8986646864149306,
+      "cornerMedian": [
+        253.0,
+        0.0,
+        244.0
+      ],
+      "bbox": [
+        268,
+        64,
+        492,
+        576
+      ]
+    },
+    {
+      "frame": 40,
+      "time": 1.6666666666666667,
+      "foregroundPixels": 54408,
+      "magentaFraction": 0.9077555338541666,
+      "cornerMedian": [
+        253.0,
+        0.0,
+        244.0
+      ],
+      "bbox": [
+        276,
+        64,
+        486,
+        576
+      ]
+    },
+    {
+      "frame": 41,
+      "time": 1.7083333333333333,
+      "foregroundPixels": 3725,
+      "magentaFraction": 0.9936845567491319,
+      "cornerMedian": [
+        253.0,
+        0.0,
+        244.0
+      ],
+      "bbox": [
+        296,
+        66,
+        478,
+        575
+      ]
+    },
+    {
+      "frame": 42,
+      "time": 1.75,
+      "foregroundPixels": 0,
+      "magentaFraction": 1.0,
+      "cornerMedian": [
+        253.0,
+        0.0,
+        244.0
+      ],
+      "bbox": null
+    },
+    {
+      "frame": 43,
+      "time": 1.7916666666666667,
+      "foregroundPixels": 0,
+      "magentaFraction": 1.0,
+      "cornerMedian": [
+        253.0,
+        0.0,
+        244.0
+      ],
+      "bbox": null
+    },
+    {
+      "frame": 44,
+      "time": 1.8333333333333333,
+      "foregroundPixels": 0,
+      "magentaFraction": 1.0,
+      "cornerMedian": [
+        253.0,
+        0.0,
+        244.0
+      ],
+      "bbox": null
+    },
+    {
+      "frame": 45,
+      "time": 1.875,
+      "foregroundPixels": 0,
+      "magentaFraction": 1.0,
+      "cornerMedian": [
+        253.0,
+        0.0,
+        244.0
+      ],
+      "bbox": null
+    },
+    {
+      "frame": 46,
+      "time": 1.9166666666666667,
+      "foregroundPixels": 0,
+      "magentaFraction": 1.0,
+      "cornerMedian": [
+        253.0,
+        0.0,
+        246.0
+      ],
+      "bbox": null
+    },
+    {
+      "frame": 47,
+      "time": 1.9583333333333333,
+      "foregroundPixels": 0,
+      "magentaFraction": 1.0,
+      "cornerMedian": [
+        253.0,
+        0.0,
+        244.0
+      ],
+      "bbox": null
+    },
+    {
+      "frame": 48,
+      "time": 2.0,
+      "foregroundPixels": 0,
+      "magentaFraction": 1.0,
+      "cornerMedian": [
+        253.0,
+        0.0,
+        244.0
+      ],
+      "bbox": null
+    },
+    {
+      "frame": 49,
+      "time": 2.0416666666666665,
+      "foregroundPixels": 0,
+      "magentaFraction": 1.0,
+      "cornerMedian": [
+        253.0,
+        0.0,
+        244.0
+      ],
+      "bbox": null
+    },
+    {
+      "frame": 50,
+      "time": 2.0833333333333335,
+      "foregroundPixels": 0,
+      "magentaFraction": 1.0,
+      "cornerMedian": [
+        254.0,
+        0.0,
+        246.0
+      ],
+      "bbox": null
+    },
+    {
+      "frame": 51,
+      "time": 2.125,
+      "foregroundPixels": 0,
+      "magentaFraction": 1.0,
+      "cornerMedian": [
+        253.0,
+        0.0,
+        244.0
+      ],
+      "bbox": null
+    },
+    {
+      "frame": 52,
+      "time": 2.1666666666666665,
+      "foregroundPixels": 0,
+      "magentaFraction": 1.0,
+      "cornerMedian": [
+        253.0,
+        0.0,
+        244.0
+      ],
+      "bbox": null
+    },
+    {
+      "frame": 53,
+      "time": 2.2083333333333335,
+      "foregroundPixels": 0,
+      "magentaFraction": 1.0,
+      "cornerMedian": [
+        253.0,
+        0.0,
+        244.0
+      ],
+      "bbox": null
+    },
+    {
+      "frame": 54,
+      "time": 2.25,
+      "foregroundPixels": 0,
+      "magentaFraction": 1.0,
+      "cornerMedian": [
+        253.0,
+        0.0,
+        244.0
+      ],
+      "bbox": null
+    },
+    {
+      "frame": 55,
+      "time": 2.2916666666666665,
+      "foregroundPixels": 0,
+      "magentaFraction": 1.0,
+      "cornerMedian": [
+        253.0,
+        0.0,
+        244.0
+      ],
+      "bbox": null
+    },
+    {
+      "frame": 56,
+      "time": 2.3333333333333335,
+      "foregroundPixels": 0,
+      "magentaFraction": 1.0,
+      "cornerMedian": [
+        253.0,
+        0.0,
+        244.0
+      ],
+      "bbox": null
+    },
+    {
+      "frame": 57,
+      "time": 2.375,
+      "foregroundPixels": 0,
+      "magentaFraction": 1.0,
+      "cornerMedian": [
+        253.0,
+        0.0,
+        244.0
+      ],
+      "bbox": null
+    },
+    {
+      "frame": 58,
+      "time": 2.4166666666666665,
+      "foregroundPixels": 0,
+      "magentaFraction": 1.0,
+      "cornerMedian": [
+        253.0,
+        0.0,
+        244.0
+      ],
+      "bbox": null
+    },
+    {
+      "frame": 59,
+      "time": 2.4583333333333335,
+      "foregroundPixels": 0,
+      "magentaFraction": 1.0,
+      "cornerMedian": [
+        253.0,
+        0.0,
+        244.0
+      ],
+      "bbox": null
+    },
+    {
+      "frame": 60,
+      "time": 2.5,
+      "foregroundPixels": 71,
+      "magentaFraction": 0.9998796251085069,
+      "cornerMedian": [
+        253.0,
+        0.0,
+        244.0
+      ],
+      "bbox": [
+        227,
+        133,
+        512,
+        515
+      ]
+    },
+    {
+      "frame": 61,
+      "time": 2.5416666666666665,
+      "foregroundPixels": 13306,
+      "magentaFraction": 0.9774407280815972,
+      "cornerMedian": [
+        253.0,
+        0.0,
+        244.0
+      ],
+      "bbox": [
+        216,
+        68,
+        552,
+        576
+      ]
+    },
+    {
+      "frame": 62,
+      "time": 2.5833333333333335,
+      "foregroundPixels": 85226,
+      "magentaFraction": 0.8555060492621528,
+      "cornerMedian": [
+        253.0,
+        0.0,
+        244.0
+      ],
+      "bbox": [
+        214,
+        64,
+        556,
+        576
+      ]
+    },
+    {
+      "frame": 63,
+      "time": 2.625,
+      "foregroundPixels": 94956,
+      "magentaFraction": 0.8390096028645834,
+      "cornerMedian": [
+        253.0,
+        0.0,
+        244.0
+      ],
+      "bbox": [
+        212,
+        64,
+        556,
+        576
+      ]
+    },
+    {
+      "frame": 64,
+      "time": 2.6666666666666665,
+      "foregroundPixels": 94190,
+      "magentaFraction": 0.8403082953559028,
+      "cornerMedian": [
+        253.0,
+        0.0,
+        244.0
+      ],
+      "bbox": [
+        212,
+        64,
+        556,
+        576
+      ]
+    },
+    {
+      "frame": 65,
+      "time": 2.7083333333333335,
+      "foregroundPixels": 92021,
+      "magentaFraction": 0.8439856635199653,
+      "cornerMedian": [
+        253.0,
+        0.0,
+        244.0
+      ],
+      "bbox": [
+        214,
+        64,
+        556,
+        576
+      ]
+    },
+    {
+      "frame": 66,
+      "time": 2.75,
+      "foregroundPixels": 9966,
+      "magentaFraction": 0.9831034342447916,
+      "cornerMedian": [
+        253.0,
+        0.0,
+        244.0
+      ],
+      "bbox": [
+        216,
+        68,
+        554,
+        576
+      ]
+    },
+    {
+      "frame": 67,
+      "time": 2.7916666666666665,
+      "foregroundPixels": 356,
+      "magentaFraction": 0.9993964301215278,
+      "cornerMedian": [
+        253.0,
+        0.0,
+        244.0
+      ],
+      "bbox": [
+        236,
+        69,
+        548,
+        576
+      ]
+    },
+    {
+      "frame": 68,
+      "time": 2.8333333333333335,
+      "foregroundPixels": 0,
+      "magentaFraction": 1.0,
+      "cornerMedian": [
+        253.0,
+        0.0,
+        244.0
+      ],
+      "bbox": null
+    },
+    {
+      "frame": 69,
+      "time": 2.875,
+      "foregroundPixels": 0,
+      "magentaFraction": 1.0,
+      "cornerMedian": [
+        253.0,
+        0.0,
+        242.0
+      ],
+      "bbox": null
+    },
+    {
+      "frame": 70,
+      "time": 2.9166666666666665,
+      "foregroundPixels": 81772,
+      "magentaFraction": 0.8613620334201388,
+      "cornerMedian": [
+        253.0,
+        0.0,
+        242.0
+      ],
+      "bbox": [
+        214,
+        66,
+        554,
+        576
+      ]
+    },
+    {
+      "frame": 71,
+      "time": 2.9583333333333335,
+      "foregroundPixels": 91964,
+      "magentaFraction": 0.8440823025173612,
+      "cornerMedian": [
+        253.0,
+        0.0,
+        242.0
+      ],
+      "bbox": [
+        214,
+        64,
+        556,
+        576
+      ]
+    },
+    {
+      "frame": 72,
+      "time": 3.0,
+      "foregroundPixels": 92207,
+      "magentaFraction": 0.8436703152126737,
+      "cornerMedian": [
+        253.0,
+        0.0,
+        242.0
+      ],
+      "bbox": [
+        214,
+        64,
+        556,
+        576
+      ]
+    },
+    {
+      "frame": 73,
+      "time": 3.0416666666666665,
+      "foregroundPixels": 92437,
+      "magentaFraction": 0.8432803683810763,
+      "cornerMedian": [
+        253.0,
+        0.0,
+        242.0
+      ],
+      "bbox": [
+        214,
+        64,
+        556,
+        576
+      ]
+    },
+    {
+      "frame": 74,
+      "time": 3.0833333333333335,
+      "foregroundPixels": 92446,
+      "magentaFraction": 0.8432651095920138,
+      "cornerMedian": [
+        253.0,
+        0.0,
+        242.0
+      ],
+      "bbox": [
+        214,
+        64,
+        556,
+        576
+      ]
+    },
+    {
+      "frame": 75,
+      "time": 3.125,
+      "foregroundPixels": 92517,
+      "magentaFraction": 0.8431447347005209,
+      "cornerMedian": [
+        253.0,
+        0.0,
+        243.0
+      ],
+      "bbox": [
+        214,
+        64,
+        556,
+        576
+      ]
+    },
+    {
+      "frame": 76,
+      "time": 3.1666666666666665,
+      "foregroundPixels": 92529,
+      "magentaFraction": 0.8431243896484375,
+      "cornerMedian": [
+        253.0,
+        0.0,
+        244.0
+      ],
+      "bbox": [
+        214,
+        64,
+        556,
+        576
+      ]
+    },
+    {
+      "frame": 77,
+      "time": 3.2083333333333335,
+      "foregroundPixels": 92435,
+      "magentaFraction": 0.8432837592230903,
+      "cornerMedian": [
+        253.0,
+        0.0,
+        244.0
+      ],
+      "bbox": [
+        214,
+        64,
+        556,
+        576
+      ]
+    },
+    {
+      "frame": 78,
+      "time": 3.25,
+      "foregroundPixels": 92438,
+      "magentaFraction": 0.8432786729600694,
+      "cornerMedian": [
+        253.0,
+        0.0,
+        243.0
+      ],
+      "bbox": [
+        214,
+        64,
+        556,
+        576
+      ]
+    },
+    {
+      "frame": 79,
+      "time": 3.2916666666666665,
+      "foregroundPixels": 92457,
+      "magentaFraction": 0.8432464599609375,
+      "cornerMedian": [
+        253.0,
+        0.0,
+        244.0
+      ],
+      "bbox": [
+        214,
+        64,
+        556,
+        576
+      ]
+    },
+    {
+      "frame": 80,
+      "time": 3.3333333333333335,
+      "foregroundPixels": 92473,
+      "magentaFraction": 0.8432193332248263,
+      "cornerMedian": [
+        253.0,
+        0.0,
+        244.0
+      ],
+      "bbox": [
+        214,
+        64,
+        556,
+        576
+      ]
+    },
+    {
+      "frame": 81,
+      "time": 3.375,
+      "foregroundPixels": 92439,
+      "magentaFraction": 0.8432769775390625,
+      "cornerMedian": [
+        253.0,
+        0.0,
+        242.0
+      ],
+      "bbox": [
+        214,
+        64,
+        556,
+        576
+      ]
+    },
+    {
+      "frame": 82,
+      "time": 3.4166666666666665,
+      "foregroundPixels": 92436,
+      "magentaFraction": 0.8432820638020834,
+      "cornerMedian": [
+        253.0,
+        0.0,
+        242.0
+      ],
+      "bbox": [
+        214,
+        64,
+        556,
+        576
+      ]
+    },
+    {
+      "frame": 83,
+      "time": 3.4583333333333335,
+      "foregroundPixels": 92436,
+      "magentaFraction": 0.8432820638020834,
+      "cornerMedian": [
+        253.0,
+        0.0,
+        242.0
+      ],
+      "bbox": [
+        214,
+        64,
+        556,
+        576
+      ]
+    },
+    {
+      "frame": 84,
+      "time": 3.5,
+      "foregroundPixels": 92411,
+      "magentaFraction": 0.8433244493272569,
+      "cornerMedian": [
+        253.0,
+        0.0,
+        244.0
+      ],
+      "bbox": [
+        214,
+        64,
+        556,
+        576
+      ]
+    },
+    {
+      "frame": 85,
+      "time": 3.5416666666666665,
+      "foregroundPixels": 92679,
+      "magentaFraction": 0.8428700764973959,
+      "cornerMedian": [
+        253.0,
+        0.0,
+        243.5
+      ],
+      "bbox": [
+        214,
+        64,
+        556,
+        576
+      ]
+    },
+    {
+      "frame": 86,
+      "time": 3.5833333333333335,
+      "foregroundPixels": 92511,
+      "magentaFraction": 0.8431549072265625,
+      "cornerMedian": [
+        253.0,
+        0.0,
+        242.0
+      ],
+      "bbox": [
+        214,
+        64,
+        556,
+        576
+      ]
+    },
+    {
+      "frame": 87,
+      "time": 3.625,
+      "foregroundPixels": 92496,
+      "magentaFraction": 0.8431803385416666,
+      "cornerMedian": [
+        253.0,
+        0.0,
+        242.0
+      ],
+      "bbox": [
+        214,
+        64,
+        556,
+        576
+      ]
+    },
+    {
+      "frame": 88,
+      "time": 3.6666666666666665,
+      "foregroundPixels": 92521,
+      "magentaFraction": 0.8431379530164931,
+      "cornerMedian": [
+        253.0,
+        0.0,
+        242.0
+      ],
+      "bbox": [
+        214,
+        64,
+        556,
+        576
+      ]
+    },
+    {
+      "frame": 89,
+      "time": 3.7083333333333335,
+      "foregroundPixels": 92510,
+      "magentaFraction": 0.8431566026475694,
+      "cornerMedian": [
+        253.0,
+        0.0,
+        243.0
+      ],
+      "bbox": [
+        214,
+        64,
+        556,
+        576
+      ]
+    }
+  ],
+  "decision": "pending_visual_review",
+  "runtimeIntegrated": false,
+  "userApproved": false
+}

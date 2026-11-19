@@ -1,0 +1,17 @@
+{
+  "status": "processed_for_unity_import",
+  "mapping": {
+    "sweep_double": "5220",
+    "tentacle_cast": "9598",
+    "tide_call": "6473",
+    "bell_chant": "9552"
+  },
+  "body_scale": "960 to 512, fixed mother canvas; spell body translated +112px on X only.",
+  "double_sweep": "Original clip contains one swing; reverse the same complete trajectory for the return after a .4s hold.",
+  "effects": "One N-authored effect per skill, independently cropped; stray S bell duplicates removed from body.",
+  "limitations": [
+    "Bell source body motion is subtle and lacks a pronounced staff knock.",
+    "Tide source lowers the staff and briefly connects it to water; water and brown staff separated by spatial/color mask.",
+    "Original generated costume and anatomy drift is retained."
+  ]
+}

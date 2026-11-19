@@ -1,0 +1,86 @@
+{
+  "author": "Shen Hanyang",
+  "records": [
+    {
+      "clip": "interact_s",
+      "metalPixels": 394,
+      "clothPixels": 5894,
+      "bins": {
+        "8": {
+          "overlapPixels": 394,
+          "overlapFraction": 1.0,
+          "uniqueMetalColours": 14
+        },
+        "4": {
+          "overlapPixels": 394,
+          "overlapFraction": 1.0,
+          "uniqueMetalColours": 15
+        },
+        "2": {
+          "overlapPixels": 394,
+          "overlapFraction": 1.0,
+          "uniqueMetalColours": 17
+        },
+        "1": {
+          "overlapPixels": 394,
+          "overlapFraction": 1.0,
+          "uniqueMetalColours": 19
+        }
+      }
+    },
+    {
+      "clip": "death_n",
+      "metalPixels": 158,
+      "clothPixels": 6070,
+      "bins": {
+        "8": {
+          "overlapPixels": 158,
+          "overlapFraction": 1.0,
+          "uniqueMetalColours": 6
+        },
+        "4": {
+          "overlapPixels": 158,
+          "overlapFraction": 1.0,
+          "uniqueMetalColours": 7
+        },
+        "2": {
+          "overlapPixels": 158,
+          "overlapFraction": 1.0,
+          "uniqueMetalColours": 10
+        },
+        "1": {
+          "overlapPixels": 158,
+          "overlapFraction": 1.0,
+          "uniqueMetalColours": 10
+        }
+      }
+    },
+    {
+      "clip": "whirl_sw",
+      "metalPixels": 520,
+      "clothPixels": 5371,
+      "bins": {
+        "8": {
+          "overlapPixels": 520,
+          "overlapFraction": 1.0,
+          "uniqueMetalColours": 14
+        },
+        "4": {
+          "overlapPixels": 520,
+          "overlapFraction": 1.0,
+          "uniqueMetalColours": 17
+        },
+        "2": {
+          "overlapPixels": 520,
+          "overlapFraction": 1.0,
+          "uniqueMetalColours": 21
+        },
+        "1": {
+          "overlapPixels": 520,
+          "overlapFraction": 1.0,
+          "uniqueMetalColours": 22
+        }
+      }
+    }
+  ]
+}

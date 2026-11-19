@@ -1,0 +1,66 @@
+{
+  "succeeded": false,
+  "scene": "Assets/_Project/Scenes/DrownedPortL01_25D/Playable.unity",
+  "room": "boss",
+  "phase": 3,
+  "canvas": [
+    256,
+    256
+  ],
+  "ppu": 96.0,
+  "rootScale": [
+    1.72,
+    1.72,
+    2.0
+  ],
+  "colliderRadius": 0.48,
+  "center": [
+    0.0,
+    0.0
+  ],
+  "normalOrthographicSize": 11.2952137,
+  "capturedFrames": 240,
+  "reports": [
+    {
+      "phase": 2,
+      "direction": "n",
+      "frames": 48,
+      "uniqueSprites": 20,
+      "travel": 2.96999764,
+      "wholeSpriteInFrame": true,
+      "stoppedMotion": "idle_n",
+      "flipX": false
+    },
+    {
+      "phase": 2,
+      "direction": "s",
+      "frames": 48,
+      "uniqueSprites": 20,
+      "travel": 2.96999764,
+      "wholeSpriteInFrame": true,
+      "stoppedMotion": "idle_s",
+      "flipX": false
+    },
+    {
+      "phase": 2,
+      "direction": "e",
+      "frames": 48,
+      "uniqueSprites": 20,
+      "travel": 2.96999764,
+      "wholeSpriteInFrame": true,
+      "stoppedMotion": "idle_e",
+      "flipX": false
+    },
+    {
+      "phase": 2,
+      "direction": "w",
+      "frames": 48,
+      "uniqueSprites": 20,
+      "travel": 2.96999741,
+      "wholeSpriteInFrame": true,
+      "stoppedMotion": "idle_w",
+      "flipX": true
+    }
+  ],
+  "limitations": "Controlled real boss room; normal gameplay camera copied at 1024x576, no overlay UI in camera renders. Stationary high-health player, attacks/contact disabled, narrative/profile isolated. Not a manual full fight or a full-map occlusion check."
+}

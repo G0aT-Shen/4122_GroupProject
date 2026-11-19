@@ -1,0 +1,115 @@
+{
+  "dash_e": {
+    "frames": 52,
+    "clips": [
+      "dash_s",
+      "idle_s"
+    ],
+    "distance": 2.8,
+    "peakEchoes": 4
+  },
+  "dash_ne": {
+    "frames": 52,
+    "clips": [
+      "idle_b",
+      "movement/dash_ne"
+    ],
+    "distance": 2.800001432142491,
+    "peakEchoes": 4
+  },
+  "dash_n": {
+    "frames": 52,
+    "clips": [
+      "dash_b",
+      "idle_b"
+    ],
+    "distance": 2.8,
+    "peakEchoes": 4
+  },
+  "dash_nw": {
+    "frames": 52,
+    "clips": [
+      "idle_b",
+      "movement/dash_nw"
+    ],
+    "distance": 2.800001432142491,
+    "peakEchoes": 4
+  },
+  "dash_w": {
+    "frames": 52,
+    "clips": [
+      "dash_s",
+      "idle_s"
+    ],
+    "distance": 2.8,
+    "peakEchoes": 4
+  },
+  "dash_sw": {
+    "frames": 52,
+    "clips": [
+      "idle_f",
+      "movement/dash_sw"
+    ],
+    "distance": 2.8000014321424906,
+    "peakEchoes": 4
+  },
+  "dash_s": {
+    "frames": 52,
+    "clips": [
+      "dash_f",
+      "idle_f"
+    ],
+    "distance": 2.8,
+    "peakEchoes": 4
+  },
+  "dash_se": {
+    "frames": 52,
+    "clips": [
+      "idle_f",
+      "movement/dash_se"
+    ],
+    "distance": 2.8000014321424906,
+    "peakEchoes": 4
+  },
+  "run_sw": {
+    "frames": 84,
+    "clips": [
+      "idle_f",
+      "movement/run_sw",
+      "walk_f"
+    ],
+    "distance": 6.652036333334326,
+    "peakEchoes": 0
+  },
+  "run_s": {
+    "frames": 84,
+    "clips": [
+      "idle_f",
+      "idle_s",
+      "movement/run_s",
+      "walk_f"
+    ],
+    "distance": 6.552,
+    "peakEchoes": 0
+  },
+  "run_se": {
+    "frames": 84,
+    "clips": [
+      "idle_f",
+      "idle_s",
+      "movement/run_se",
+      "walk_f"
+    ],
+    "distance": 6.552051434474549,
+    "peakEchoes": 0
+  },
+  "wall": {
+    "frames": 35,
+    "clips": [
+      "dash_s",
+      "idle_s"
+    ],
+    "distance": 0.215,
+    "peakEchoes": 0
+  }
+}

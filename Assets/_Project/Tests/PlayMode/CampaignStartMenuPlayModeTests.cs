@@ -26,7 +26,7 @@ namespace Whisper.Tests.PlayMode
         private Keyboard _keyboard;
         private Gamepad _gamepad;
         private string _profileDirectory, _profilePath, _previousPath;
-        private bool _previousEnabled, _previousShowStartMenu;
+        private bool _previousEnabled, _previousShowStartMenu, _previousShowOpeningFilm;
         private int _runStarts;
         private InputSettings.BackgroundBehavior _background;
 #if UNITY_EDITOR
@@ -42,11 +42,13 @@ namespace Whisper.Tests.PlayMode
         {
             _previousEnabled = NarrativeRuntimeOptions.Enabled;
             _previousShowStartMenu = NarrativeRuntimeOptions.ShowStartMenu;
+            _previousShowOpeningFilm = NarrativeRuntimeOptions.ShowOpeningFilm;
             _previousPath = NarrativeRuntimeOptions.ProfilePathOverride;
             _profileDirectory = Path.Combine(Path.GetTempPath(), "WhisperStartMenuTests", Guid.NewGuid().ToString("N"));
             _profilePath = Path.Combine(_profileDirectory, "progress.json");
             NarrativeRuntimeOptions.Enabled = true;
             NarrativeRuntimeOptions.ShowStartMenu = true;
+            NarrativeRuntimeOptions.ShowOpeningFilm = false; // This fixture exercises the menu independently of the opening film.
             NarrativeRuntimeOptions.ProfilePathOverride = _profilePath;
             Time.timeScale = 1;
             _background = InputSystem.settings.backgroundBehavior;
@@ -98,6 +100,7 @@ namespace Whisper.Tests.PlayMode
             {
                 NarrativeRuntimeOptions.Enabled = _previousEnabled;
                 NarrativeRuntimeOptions.ShowStartMenu = _previousShowStartMenu;
+                NarrativeRuntimeOptions.ShowOpeningFilm = _previousShowOpeningFilm;
                 NarrativeRuntimeOptions.ProfilePathOverride = _previousPath;
                 if (_keyboard != null) InputSystem.RemoveDevice(_keyboard);
                 if (_gamepad != null) InputSystem.RemoveDevice(_gamepad);

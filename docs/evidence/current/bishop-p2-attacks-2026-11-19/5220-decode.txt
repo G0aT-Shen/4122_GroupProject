@@ -1,0 +1,524 @@
+[in#0 @ 000001c3bbad7480] Unknown cover type: 0x1.
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'E:\4122Game\4122_GroupProject\gdd\design\art\source\bishop_p2_attacks_2026_11_19\videos\user_5220.mp4':
+  Metadata:
+    minor_version   : 512;512
+    major_brand     : isom;isom
+    compatible_brands: isomiso2avc1mp41;isomiso2avc1mp41
+    comment         : vid:v02870g10004dbuu84a7dldem4dj5l0g
+    LvMetaInfo      : {"data":{"os":"","product":"dreamina","exportType":"generation","videoId":"0"},"trace_info":{"originItemId":"7709567950273121561"}}
+    UserComment     : {"aigc_label_type":0,"source_info":"dreamina"}
+    AIGC            : {"Label": "1", "ContentProducer": "00119144030008867405X210001", "ProduceID": "v02870g10004dbuu84a7dldem4dj5l0g", "ContentPropagator": "00119144030008867405X220001", "PropagateID": "v02870g10004dbuu84a7dldem4dj5l0g"}
+    encoder         : Lavf58.76.100
+  Duration: 00:00:10.08, start: 0.000000, bitrate: 6424 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 960x960 [SAR 1:1 DAR 1:1], 6325 kb/s, 24.06 fps, 60 tbr, 15360 tbn (default)
+    Metadata:
+      handler_name    : VideoHandler
+  Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 44100 Hz, stereo, fltp, 128 kb/s (default)
+    Metadata:
+      handler_name    : SoundHandler
+Stream mapping:
+  Stream #0:0 -> #0:0 (h264 (native) -> png (native))
+Press [q] to stop, [?] for help
+[Parsed_showinfo_0 @ 000001c3bd87c400] config in time_base: 1/15360, frame_rate: 60/1
+[Parsed_showinfo_0 @ 000001c3bd87c400] config out time_base: 0/0, frame_rate: 0/0
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:   0 pts:      0 pts_time:0       duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:1 type:I checksum:7357E642 plane_checksum:[C501CE04 2C81AF91 8C15689E] mean:[101 193 207] stdev:[12.4 19.3 26.2]
+[Parsed_showinfo_0 @ 000001c3bd87c400]   side data - H.26[45] User Data Unregistered SEI message: UUID=dc45e9bd-e6d9-48b7-962c-d820d923eeef
+[Parsed_showinfo_0 @ 000001c3bd87c400] User Data=627663306f742076322e322e312e332d32303235303232302000
+[Parsed_showinfo_0 @ 000001c3bd87c400] 
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+Output #0, image2, to 'E:\4122Game\4122_GroupProject\tmp\bishop-p2-attacks-20261119\5220\raw\%04d.png':
+  Metadata:
+    minor_version   : 512;512
+    major_brand     : isom;isom
+    compatible_brands: isomiso2avc1mp41;isomiso2avc1mp41
+    comment         : vid:v02870g10004dbuu84a7dldem4dj5l0g
+    LvMetaInfo      : {"data":{"os":"","product":"dreamina","exportType":"generation","videoId":"0"},"trace_info":{"originItemId":"7709567950273121561"}}
+    UserComment     : {"aigc_label_type":0,"source_info":"dreamina"}
+    AIGC            : {"Label": "1", "ContentProducer": "00119144030008867405X210001", "ProduceID": "v02870g10004dbuu84a7dldem4dj5l0g", "ContentPropagator": "00119144030008867405X220001", "PropagateID": "v02870g10004dbuu84a7dldem4dj5l0g"}
+    encoder         : Lavf63.1.102
+  Stream #0:0(und): Video: png, rgb24(pc, gbr/unknown/unknown, progressive), 960x960 [SAR 1:1 DAR 1:1], q=2-31, 200 kb/s, 60 fps, 60 tbn (default)
+    Metadata:
+      encoder         : Lavc63.1.102 png
+      handler_name    : VideoHandler
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:   1 pts:    768 pts_time:0.05    duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:D06A0EB2 plane_checksum:[DE07F266 80954067 FD68DBC7] mean:[101 191 206] stdev:[12.3 18.7 25.7]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:   2 pts:   1280 pts_time:0.0833333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:P checksum:F879CEDD plane_checksum:[C11B854D DD92B44C AD6A9535] mean:[101 191 206] stdev:[12.4 18.6 25.6]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:   3 pts:   2048 pts_time:0.133333 duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:C3DDCCB3 plane_checksum:[09D29D02 60C5A2E8 65568CBA] mean:[101 191 206] stdev:[12.4 18.5 25.6]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:   4 pts:   2560 pts_time:0.166667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:P checksum:E932F921 plane_checksum:[2FA09EB7 E31A5961 48BC0109] mean:[100 191 206] stdev:[12.5 18.5 25.6]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:   5 pts:   3328 pts_time:0.216667 duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:9F4CAA21 plane_checksum:[0C75AFCF 53FD51E9 4FD2A85A] mean:[101 191 204] stdev:[12.5 18.4 25.1]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:   6 pts:   3840 pts_time:0.25    duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:P checksum:B3A1590A plane_checksum:[F91CC5B5 5CA1A690 AB8CECA7] mean:[101 191 204] stdev:[12.7 18.4 25.1]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:   7 pts:   4608 pts_time:0.3     duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:47C9C038 plane_checksum:[AE078F26 D50EA626 C3B48ADD] mean:[101 191 204] stdev:[12.7 18.4 25.2]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:   8 pts:   5120 pts_time:0.333333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:P checksum:79D8C941 plane_checksum:[B5DA8958 85258228 74B5BDB2] mean:[101 191 204] stdev:[12.7 18.4 25.2]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:   9 pts:   5888 pts_time:0.383333 duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:039AD354 plane_checksum:[B308BD80 81091DAA F3D5F81B] mean:[102 191 203] stdev:[12.6 18.3 24.8]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:  10 pts:   6400 pts_time:0.416667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:P checksum:F62219D3 plane_checksum:[9DDE63DA 4D79CF07 D129E6D4] mean:[102 190 202] stdev:[12.6 18.3 24.7]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:  11 pts:   7168 pts_time:0.466667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:947DF1B7 plane_checksum:[07E25D42 820847DF C18D4C96] mean:[102 191 203] stdev:[12.6 18.3 24.7]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:  12 pts:   7680 pts_time:0.5     duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:CCDF3244 plane_checksum:[DFE26F6E 1B2471B2 41C25115] mean:[102 191 203] stdev:[12.7 18.4 24.7]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:  13 pts:   8448 pts_time:0.55    duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:7427C8A8 plane_checksum:[86DBE822 62E8B04A 575C302D] mean:[102 191 203] stdev:[12.7 18.3 24.6]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:  14 pts:   8960 pts_time:0.583333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:P checksum:065224F8 plane_checksum:[2696A22B 73920426 CDB37E98] mean:[102 191 202] stdev:[12.9 18.4 24.7]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:  15 pts:   9728 pts_time:0.633333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:0E595F6B plane_checksum:[216D9886 76AB3FAD 19688729] mean:[102 191 203] stdev:[12.9 18.4 24.8]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:  16 pts:  10240 pts_time:0.666667 duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:4B4B04E8 plane_checksum:[4CD1C2AF AE7B4D9E 282EF47D] mean:[102 191 203] stdev:[12.9 18.4 24.8]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:  17 pts:  11008 pts_time:0.716667 duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:70430320 plane_checksum:[B891760D 01B238E7 D305541D] mean:[102 191 203] stdev:[12.8 18.4 24.7]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:  18 pts:  11520 pts_time:0.75    duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:P checksum:751F61D9 plane_checksum:[4855E8C6 B140DAD6 F0B19E1F] mean:[102 190 202] stdev:[12.8 18.4 24.7]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:  19 pts:  12288 pts_time:0.8     duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:A4904DC2 plane_checksum:[D73DEFA2 360D0A94 49B7537D] mean:[102 191 203] stdev:[12.7 18.4 24.7]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:  20 pts:  12800 pts_time:0.833333 duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:EEF433F0 plane_checksum:[74B7FC56 B66FE4B8 180952C4] mean:[102 191 203] stdev:[12.8 18.5 24.8]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:  21 pts:  13568 pts_time:0.883333 duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:586DA842 plane_checksum:[0D7FE68F EBB94DDB EE3973C9] mean:[102 191 202] stdev:[12.7 18.6 24.7]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:  22 pts:  14080 pts_time:0.916667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:P checksum:E2F6FF6F plane_checksum:[014383B7 ABD42674 7A9C5544] mean:[102 190 202] stdev:[13.1 18.9 25.2]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:  23 pts:  14848 pts_time:0.966667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:3E17C08E plane_checksum:[CF22E869 FD2C71D7 136C663F] mean:[102 190 202] stdev:[13.0 18.8 25.2]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:  24 pts:  15360 pts_time:1       duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:273D1F11 plane_checksum:[65C9ADB8 ADFB37D8 DBB73972] mean:[102 190 202] stdev:[13.4 18.9 25.5]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:  25 pts:  16128 pts_time:1.05    duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:96726873 plane_checksum:[C3E66033 748B237C E1E8E4B5] mean:[102 190 202] stdev:[13.2 18.7 25.3]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:  26 pts:  16640 pts_time:1.083333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:P checksum:135A8FF6 plane_checksum:[AC1CCC8B D938C135 C9140227] mean:[102 189 201] stdev:[13.8 18.8 25.9]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:  27 pts:  17408 pts_time:1.133333 duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:08B35473 plane_checksum:[498BC346 16AFBF95 B32ED17A] mean:[102 189 201] stdev:[13.8 18.8 25.9]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:  28 pts:  17920 pts_time:1.166667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:P checksum:C0F3727E plane_checksum:[8382D955 746598F4 3E4D0026] mean:[102 189 201] stdev:[13.8 18.8 26.0]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:  29 pts:  18688 pts_time:1.216667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:075F31AC plane_checksum:[7952EB14 459AC719 DF977F61] mean:[102 189 201] stdev:[13.8 18.7 25.7]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:  30 pts:  19200 pts_time:1.25    duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:C4F3F71A plane_checksum:[F66CE7E3 92A15ACD 2C06B45B] mean:[104 187 196] stdev:[19.2 20.8 31.2]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:  31 pts:  19968 pts_time:1.3     duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:71C95D81 plane_checksum:[F2A2A518 61CA7217 F7344643] mean:[104 187 197] stdev:[19.2 20.7 31.3]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:  32 pts:  20480 pts_time:1.333333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:P checksum:A0436AF0 plane_checksum:[19F9BC37 97A9F615 1F56B886] mean:[105 188 198] stdev:[19.6 19.3 30.5]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:  33 pts:  21248 pts_time:1.383333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:C169F338 plane_checksum:[73676545 1AD90B54 AA66829F] mean:[106 187 197] stdev:[19.5 19.1 30.3]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:  34 pts:  21760 pts_time:1.416667 duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:BB0AC480 plane_checksum:[1F3B2BFE CB7EF157 299DA71C] mean:[106 187 197] stdev:[19.1 18.8 30.0]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:  35 pts:  22528 pts_time:1.466667 duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:26B2CE01 plane_checksum:[CF15EB53 B0384FE8 FF7492B7] mean:[106 187 197] stdev:[19.0 18.8 30.0]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:  36 pts:  23040 pts_time:1.5     duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:P checksum:5177AC88 plane_checksum:[1022F81B F363FFA7 6FC3B4A8] mean:[106 188 198] stdev:[18.2 18.4 29.1]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:  37 pts:  23808 pts_time:1.55    duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:70A381DC plane_checksum:[E493491F D2623D18 A955FB96] mean:[106 188 198] stdev:[18.2 18.4 29.2]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:  38 pts:  24320 pts_time:1.583333 duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:CCEBAFC7 plane_checksum:[51A67B22 9AF9B586 93E77F10] mean:[105 188 199] stdev:[17.4 18.0 28.1]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:  39 pts:  25088 pts_time:1.633333 duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:F3D41D66 plane_checksum:[80F331CE B22F6121 C3648A68] mean:[105 189 199] stdev:[17.4 18.1 28.1]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:  40 pts:  25600 pts_time:1.666667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:P checksum:A3209B95 plane_checksum:[FF9ECC2C 87988572 526549E8] mean:[105 189 200] stdev:[17.0 18.0 27.7]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:  41 pts:  26368 pts_time:1.716667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:4E671B9C plane_checksum:[21D4F97F DE2DBC73 663E658C] mean:[105 189 200] stdev:[16.9 18.1 27.8]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:  42 pts:  26880 pts_time:1.75    duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:55EA7C84 plane_checksum:[973CEF25 C4C07E0F 90A50F41] mean:[105 190 201] stdev:[16.3 17.9 27.1]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:  43 pts:  27648 pts_time:1.8     duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:C5DA3FD3 plane_checksum:[B0B223AF CB9EE5C1 426A3654] mean:[105 190 201] stdev:[16.3 17.9 27.2]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:  44 pts:  28160 pts_time:1.833333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:P checksum:AD4ED542 plane_checksum:[2C39A28C A09ED1B2 883460F5] mean:[104 190 201] stdev:[15.7 17.7 26.5]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:  45 pts:  28928 pts_time:1.883333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:1AC03043 plane_checksum:[7050D4B9 9CB81EEF 014C3C8C] mean:[104 190 202] stdev:[15.7 17.8 26.6]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:  46 pts:  29440 pts_time:1.916667 duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:FC1ACEB0 plane_checksum:[EF3DFF6C 6CE0E3BF 95F1EB67] mean:[103 191 202] stdev:[14.0 17.7 25.0]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:  47 pts:  30208 pts_time:1.966667 duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:A2D46966 plane_checksum:[4CD329E8 EAF03EC0 F85300BE] mean:[103 191 203] stdev:[14.0 17.7 25.1]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:  48 pts:  30720 pts_time:2       duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:P checksum:D561671E plane_checksum:[9814B562 758A45B7 3FED6BF6] mean:[103 191 203] stdev:[14.0 17.7 25.1]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:  49 pts:  31488 pts_time:2.05    duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:DBD36FC8 plane_checksum:[651A1FFB 4B0F77C6 6051D7F8] mean:[103 191 203] stdev:[13.0 17.5 24.2]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:  50 pts:  32000 pts_time:2.083333 duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:A67BA182 plane_checksum:[5C1BB6A1 F1FCEA22 489C00B0] mean:[103 191 203] stdev:[12.9 17.5 24.1]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:  51 pts:  32768 pts_time:2.133333 duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:D9236F43 plane_checksum:[18E66EA6 3D644433 60F7BC5B] mean:[103 191 203] stdev:[12.7 17.4 24.0]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:  52 pts:  33280 pts_time:2.166667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:P checksum:73035BE3 plane_checksum:[43706A82 279A3065 0784C0ED] mean:[102 191 203] stdev:[12.8 17.5 24.0]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:  53 pts:  34048 pts_time:2.216667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:E33100B1 plane_checksum:[885B8AE6 DC3D53C9 2A6421F3] mean:[103 191 203] stdev:[12.7 17.5 23.8]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+frame=   48 fps=0.0 q=-0.0 size=N/A time=00:00:02.01 bitrate=N/A speed=3.91x elapsed=0:00:00.51    [Parsed_showinfo_0 @ 000001c3bd87c400] n:  54 pts:  34560 pts_time:2.25    duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:E0C4D6E0 plane_checksum:[467FB6FD ECA13D86 987BE24E] mean:[103 191 202] stdev:[12.1 17.4 23.3]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:  55 pts:  35328 pts_time:2.3     duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:7DCCDD4C plane_checksum:[4B13DAD3 DCE16734 7DC79B36] mean:[103 191 203] stdev:[12.0 17.4 23.4]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:  56 pts:  35840 pts_time:2.333333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:P checksum:6605F19A plane_checksum:[B135C2DD B33B5B64 6847D34A] mean:[102 191 203] stdev:[12.2 17.4 23.5]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:  57 pts:  36608 pts_time:2.383333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:7ED4B00D plane_checksum:[4CAEFD67 8916CE51 BE65E437] mean:[103 191 203] stdev:[12.1 17.3 23.4]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:  58 pts:  37120 pts_time:2.416667 duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:B248C8AB plane_checksum:[7FF21399 3AEAB180 897B0392] mean:[103 190 202] stdev:[12.5 17.8 24.0]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:  59 pts:  37888 pts_time:2.466667 duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:84B5FFA6 plane_checksum:[D577B9BE DD8515C4 CB113024] mean:[102 191 203] stdev:[12.5 17.8 24.1]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:  60 pts:  38400 pts_time:2.5     duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:P checksum:7CE287D8 plane_checksum:[E101B74F F86D2200 A034AE7A] mean:[102 191 203] stdev:[12.5 17.8 24.2]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:  61 pts:  39168 pts_time:2.55    duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:80734265 plane_checksum:[3BBABFFB F58803D8 2FD27E83] mean:[102 190 202] stdev:[12.9 18.1 24.5]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:  62 pts:  39680 pts_time:2.583333 duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:0005FB99 plane_checksum:[08579026 C5AEB218 8979B94C] mean:[102 190 202] stdev:[12.9 18.1 24.4]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:  63 pts:  40448 pts_time:2.633333 duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:096BCAB0 plane_checksum:[3292506C 8C0AF5C6 0B27846F] mean:[102 190 202] stdev:[12.9 18.1 24.5]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:  64 pts:  40960 pts_time:2.666667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:P checksum:9D9CFEDC plane_checksum:[B8BB2DE8 8F8FF607 DD61DADE] mean:[102 190 202] stdev:[12.9 18.1 24.5]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:  65 pts:  41728 pts_time:2.716667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:739A8F42 plane_checksum:[EB9D0197 9D0B77FE D9F415AD] mean:[102 190 202] stdev:[12.8 18.2 24.6]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:  66 pts:  42240 pts_time:2.75    duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:656EB6C9 plane_checksum:[B6818429 285B59DF 4830D8B2] mean:[102 190 202] stdev:[12.8 18.3 24.6]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:  67 pts:  43008 pts_time:2.8     duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:7239E9E2 plane_checksum:[56181C70 927FC0FC 9E600C76] mean:[102 190 202] stdev:[12.8 18.3 24.7]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:  68 pts:  43520 pts_time:2.833333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:P checksum:FDD1421E plane_checksum:[1F23DE2B 3D1FCAC3 69789912] mean:[102 190 203] stdev:[12.9 18.4 24.8]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:  69 pts:  44288 pts_time:2.883333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:FDABAF42 plane_checksum:[9DF824C3 1293916F DBE3F901] mean:[102 191 203] stdev:[12.8 18.4 24.8]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:  70 pts:  44800 pts_time:2.916667 duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:359BBF77 plane_checksum:[6D18A213 C31C59B4 5820C3A1] mean:[102 191 203] stdev:[12.9 18.4 24.8]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:  71 pts:  45568 pts_time:2.966667 duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:69A854B0 plane_checksum:[68391430 CB8B9040 AB7EB031] mean:[102 191 203] stdev:[12.9 18.4 24.9]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:  72 pts:  46080 pts_time:3       duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:P checksum:4849B271 plane_checksum:[8C772286 8DA2868C DB3E095F] mean:[102 191 203] stdev:[12.9 18.4 24.9]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:  73 pts:  46848 pts_time:3.05    duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:2832F430 plane_checksum:[FE9448A9 9AE070D1 52D83AB6] mean:[102 191 203] stdev:[12.6 18.4 24.8]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:  74 pts:  47360 pts_time:3.083333 duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:088F7F47 plane_checksum:[2367A3F4 07A60EDF A12DCC65] mean:[102 191 203] stdev:[12.6 18.4 24.9]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:  75 pts:  48128 pts_time:3.133333 duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:E5D6496E plane_checksum:[F97A49AF 3F574F00 90E7B0B0] mean:[102 191 203] stdev:[12.6 18.4 24.9]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:  76 pts:  48640 pts_time:3.166667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:P checksum:8B0AC04E plane_checksum:[E6019CF2 627B37EC D02BEB61] mean:[102 191 203] stdev:[12.7 18.4 25.0]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:  77 pts:  49408 pts_time:3.216667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:2E94EC12 plane_checksum:[4175088B 4BA160F1 86E78296] mean:[102 191 203] stdev:[12.6 18.4 24.9]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:  78 pts:  49920 pts_time:3.25    duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:D07A5CDE plane_checksum:[E2B27364 8379EF42 695CFA1A] mean:[102 191 203] stdev:[12.8 18.4 24.9]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:  79 pts:  50688 pts_time:3.3     duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:C83FEDF6 plane_checksum:[50945CBA CB48122E 2F737F0E] mean:[102 191 203] stdev:[12.7 18.4 24.9]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:  80 pts:  51200 pts_time:3.333333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:P checksum:DD1512A5 plane_checksum:[5EA05035 44C8E3DB A5D0DE77] mean:[102 191 203] stdev:[12.7 18.4 25.0]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:  81 pts:  51968 pts_time:3.383333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:P checksum:652DA91C plane_checksum:[22928F56 88BD01B4 CF0C1812] mean:[102 191 203] stdev:[12.7 18.4 24.7]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:  82 pts:  52480 pts_time:3.416667 duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:1 type:I checksum:18FBDC03 plane_checksum:[53E193A4 D07EADDE B2989A72] mean:[103 190 203] stdev:[12.5 18.5 24.2]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:  83 pts:  53248 pts_time:3.466667 duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:21CFDD01 plane_checksum:[FA587B33 336FFB24 4889669B] mean:[103 191 203] stdev:[12.5 18.5 24.3]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:  84 pts:  53760 pts_time:3.5     duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:P checksum:89843271 plane_checksum:[BC4176DA 24F8FEB9 FE81BCC0] mean:[103 191 203] stdev:[12.5 18.5 24.3]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:  85 pts:  54528 pts_time:3.55    duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:BD5703C9 plane_checksum:[9064574B 6F8A6C0D 75494062] mean:[103 190 203] stdev:[12.3 18.3 24.0]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:  86 pts:  55040 pts_time:3.583333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:P checksum:1D35FAFC plane_checksum:[7DA051FE 9C2D11F0 D791970E] mean:[103 190 202] stdev:[12.4 18.4 24.1]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:  87 pts:  55808 pts_time:3.633333 duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:DD50AB8F plane_checksum:[098DC704 3D495601 375D8E7B] mean:[103 190 203] stdev:[12.4 18.3 24.1]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:  88 pts:  56320 pts_time:3.666667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:P checksum:1E5663AE plane_checksum:[A750F678 DBB3633E DFD109E9] mean:[103 190 203] stdev:[12.4 18.4 24.2]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:  89 pts:  57088 pts_time:3.716667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:0186B081 plane_checksum:[728FF675 38A36D74 C1844C89] mean:[103 190 203] stdev:[12.4 18.4 24.1]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:  90 pts:  57600 pts_time:3.75    duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:7FDFBA82 plane_checksum:[AD627B64 68D249C7 A145F548] mean:[103 190 203] stdev:[12.5 18.5 24.2]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:  91 pts:  58368 pts_time:3.8     duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:83F5C252 plane_checksum:[AA45483B 5AD793BB 06C2E64D] mean:[103 190 203] stdev:[12.5 18.5 24.3]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:  92 pts:  58880 pts_time:3.833333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:P checksum:54321D6D plane_checksum:[36753C7D C1AB96D4 234B4A0D] mean:[103 190 203] stdev:[12.5 18.5 24.3]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:  93 pts:  59648 pts_time:3.883333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:565AEE6F plane_checksum:[5D861847 08BDAD79 94E628AF] mean:[103 191 203] stdev:[12.4 18.5 24.2]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:  94 pts:  60160 pts_time:3.916667 duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:3E78ECB2 plane_checksum:[1A1E8D37 D6008EE2 6C90D08A] mean:[103 191 203] stdev:[12.4 18.5 24.3]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:  95 pts:  60928 pts_time:3.966667 duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:AEFC8E01 plane_checksum:[D3D6C575 6E11FA05 4F13CE69] mean:[103 191 203] stdev:[12.4 18.6 24.3]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:  96 pts:  61440 pts_time:4       duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:P checksum:8744A4B4 plane_checksum:[F36962CA CA570A19 CB3D37D1] mean:[103 191 203] stdev:[12.4 18.6 24.4]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:  97 pts:  62208 pts_time:4.05    duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:BB416450 plane_checksum:[37FD6841 E4BE9A7A E4506186] mean:[103 191 203] stdev:[12.3 18.5 24.2]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:  98 pts:  62720 pts_time:4.083333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:P checksum:412DE63B plane_checksum:[A77C395E 27E42B1B 104681C2] mean:[103 191 203] stdev:[12.4 18.5 24.2]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n:  99 pts:  63488 pts_time:4.133333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:BE75F14B plane_checksum:[7D1A42C3 32CD8092 AE012DF6] mean:[103 191 203] stdev:[12.3 18.5 24.2]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 100 pts:  64000 pts_time:4.166667 duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:722D71D3 plane_checksum:[4EB57FC0 9BEF8475 44236D8F] mean:[103 191 203] stdev:[12.3 18.5 24.2]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 101 pts:  64768 pts_time:4.216667 duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:5AF79337 plane_checksum:[1CFB7D03 83ADD338 B95D42ED] mean:[103 191 203] stdev:[12.3 18.5 24.2]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+frame=   96 fps= 93 q=-0.0 size=N/A time=00:00:04.01 bitrate=N/A speed=3.87x elapsed=0:00:01.03    [Parsed_showinfo_0 @ 000001c3bd87c400] n: 102 pts:  65280 pts_time:4.25    duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:P checksum:D194F83D plane_checksum:[CC7AB00D 1F7278F4 35AFCF2D] mean:[103 191 203] stdev:[12.4 18.5 24.2]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 103 pts:  66048 pts_time:4.3     duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:3C70F44E plane_checksum:[5BBFAAF8 E42B997B BCE2AFCC] mean:[103 191 203] stdev:[12.4 18.5 24.3]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 104 pts:  66560 pts_time:4.333333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:P checksum:7EB146B9 plane_checksum:[9C73E00D 6DF37762 9771EF2C] mean:[103 191 203] stdev:[12.4 18.5 24.3]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 105 pts:  67328 pts_time:4.383333 duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:F7405E17 plane_checksum:[0611A1C8 B5CE7976 71F642CA] mean:[103 190 202] stdev:[12.4 18.4 23.9]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 106 pts:  67840 pts_time:4.416667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:P checksum:34FD1673 plane_checksum:[21840CB6 06F3156D 8173F441] mean:[103 190 201] stdev:[12.4 18.3 23.8]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 107 pts:  68608 pts_time:4.466667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:1AE00CE0 plane_checksum:[CC73B0FA 789F1CC0 2B7F3F17] mean:[103 190 201] stdev:[12.4 18.4 23.8]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 108 pts:  69120 pts_time:4.5     duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:1526C292 plane_checksum:[F40C0819 D734CA3A 98C9F030] mean:[103 190 201] stdev:[12.7 18.5 24.0]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 109 pts:  69888 pts_time:4.55    duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:CC17EEF2 plane_checksum:[1A5E77C5 17C61AD4 400C5C59] mean:[104 189 201] stdev:[12.7 18.3 23.7]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 110 pts:  70400 pts_time:4.583333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:P checksum:1049372A plane_checksum:[18EA24DD 03983165 998AE0D9] mean:[104 189 200] stdev:[13.0 18.8 24.3]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 111 pts:  71168 pts_time:4.633333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:EDA7A033 plane_checksum:[4119A917 FE5D5BAB 39399B62] mean:[104 189 200] stdev:[13.0 18.7 24.3]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 112 pts:  71680 pts_time:4.666667 duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:1A15042C plane_checksum:[6A06174B EF533CC6 31D3B00C] mean:[104 189 200] stdev:[13.3 18.7 24.5]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 113 pts:  72448 pts_time:4.716667 duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:A0DF03D2 plane_checksum:[E570B22E 51793753 5B0F1A42] mean:[104 189 200] stdev:[13.1 18.6 24.4]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 114 pts:  72960 pts_time:4.75    duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:P checksum:38E56E83 plane_checksum:[BDFC1E67 CDE38BE6 828AC427] mean:[104 189 200] stdev:[13.7 18.8 25.0]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 115 pts:  73728 pts_time:4.8     duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:7E03D44B plane_checksum:[2DC60ED1 2C57EA89 89F4DAE2] mean:[104 189 200] stdev:[13.7 18.8 25.0]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 116 pts:  74240 pts_time:4.833333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:P checksum:858F5C71 plane_checksum:[BE23D028 F8F014D8 1BF87762] mean:[103 189 200] stdev:[13.7 18.8 25.1]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 117 pts:  75008 pts_time:4.883333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:C3C9A14D plane_checksum:[37C82869 4FCC0407 DCC274DD] mean:[103 189 200] stdev:[13.6 18.8 25.1]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 118 pts:  75520 pts_time:4.916667 duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:8C3449FF plane_checksum:[40766AFA B05894DC 9A454A1A] mean:[105 187 196] stdev:[18.8 20.9 30.8]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 119 pts:  76288 pts_time:4.966667 duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:DB265212 plane_checksum:[597492CA 5A7BBB50 81EC03E9] mean:[105 187 196] stdev:[18.8 20.9 30.9]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 120 pts:  76800 pts_time:5       duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:P checksum:0935D79F plane_checksum:[68755EC1 562D3E05 DB4F3AD9] mean:[106 188 197] stdev:[19.1 19.3 30.2]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 121 pts:  77568 pts_time:5.05    duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:F56610E9 plane_checksum:[576AD16E F1569C26 2B00A337] mean:[106 188 198] stdev:[19.0 19.4 30.4]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 122 pts:  78080 pts_time:5.083333 duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:1D087AF3 plane_checksum:[4539C6C7 AEB486DF 41792D3E] mean:[106 188 198] stdev:[18.5 19.3 30.1]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 123 pts:  78848 pts_time:5.133333 duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:4B541F09 plane_checksum:[1EA7D7DF 02C4E9E7 EF7B5D25] mean:[106 189 198] stdev:[18.5 19.3 30.2]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 124 pts:  79360 pts_time:5.166667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:P checksum:589E86AB plane_checksum:[3C7C5E5C A8E281F3 9E94A64D] mean:[105 189 199] stdev:[17.7 18.8 29.1]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 125 pts:  80128 pts_time:5.216667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:BDAD6CEA plane_checksum:[E82D4F10 A91EDE08 386E3FC3] mean:[105 189 199] stdev:[17.6 18.8 29.2]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 126 pts:  80640 pts_time:5.25    duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:3D8C2A06 plane_checksum:[75AD17A3 3D61DDC4 F38E3490] mean:[105 189 200] stdev:[17.1 18.5 28.4]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 127 pts:  81408 pts_time:5.3     duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:CF96BA36 plane_checksum:[E0654B25 BBB32AFC 48F14415] mean:[105 189 200] stdev:[17.1 18.5 28.4]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 128 pts:  81920 pts_time:5.333333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:P checksum:3B87B0F0 plane_checksum:[5E6171B9 124D01E4 322B3D53] mean:[105 190 201] stdev:[16.5 18.3 27.8]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 129 pts:  82688 pts_time:5.383333 duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:D095D8D4 plane_checksum:[8F171376 422549F8 2CC27B66] mean:[105 189 201] stdev:[16.5 18.2 27.7]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 130 pts:  83200 pts_time:5.416667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:P checksum:5A597460 plane_checksum:[7DD887CF 8A33B51A 2AF33768] mean:[104 190 201] stdev:[15.5 17.8 26.4]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 131 pts:  83968 pts_time:5.466667 duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:378B6FD0 plane_checksum:[2DB35B75 BA3DE374 4A2330D8] mean:[104 190 201] stdev:[15.5 17.8 26.5]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 132 pts:  84480 pts_time:5.5     duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:P checksum:CFA2930B plane_checksum:[3C2C3026 D9AAD909 569C89CD] mean:[104 190 201] stdev:[15.5 17.8 26.5]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 133 pts:  85248 pts_time:5.55    duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:F2E0FD7D plane_checksum:[47904858 70D05DE3 468E5742] mean:[103 190 202] stdev:[14.0 17.7 24.7]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 134 pts:  85760 pts_time:5.583333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:P checksum:B1D8D799 plane_checksum:[7E16014B 014A2FFA 8775A654] mean:[103 190 202] stdev:[13.7 17.7 24.6]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 135 pts:  86528 pts_time:5.633333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:DFB0773B plane_checksum:[775E59B6 D63BC0B4 65C55CC2] mean:[103 190 202] stdev:[13.7 17.8 24.6]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 136 pts:  87040 pts_time:5.666667 duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:FB369531 plane_checksum:[F18CDAB5 F3D2B908 0E020165] mean:[103 190 202] stdev:[13.0 17.6 24.0]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 137 pts:  87808 pts_time:5.716667 duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:4EB9E758 plane_checksum:[A99B75E7 86CEFE92 94B072D0] mean:[103 191 202] stdev:[12.9 17.7 23.9]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 138 pts:  88320 pts_time:5.75    duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:P checksum:CF636643 plane_checksum:[FDF1B0E9 7B219D5C 4B5917EF] mean:[103 191 202] stdev:[12.3 17.6 23.3]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 139 pts:  89088 pts_time:5.8     duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:D1C5534C plane_checksum:[891B8A0E 731AE8C8 6B5BE058] mean:[103 191 202] stdev:[12.3 17.6 23.3]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 140 pts:  89600 pts_time:5.833333 duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:9EB54469 plane_checksum:[520EA286 C1028B4C 7F1B1688] mean:[103 191 203] stdev:[12.1 17.3 23.0]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 141 pts:  90368 pts_time:5.883333 duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:37DCFBBD plane_checksum:[014C3F80 96320A4B AA97B1F2] mean:[103 191 203] stdev:[12.0 17.3 23.1]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 142 pts:  90880 pts_time:5.916667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:P checksum:C61F5E81 plane_checksum:[0F7295C3 856657CB 9FB070E4] mean:[103 191 203] stdev:[11.8 17.7 23.1]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 143 pts:  91648 pts_time:5.966667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:AE75968E plane_checksum:[5C5D7FC1 B0D79751 02B37F6D] mean:[103 191 203] stdev:[11.8 17.7 23.2]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 144 pts:  92160 pts_time:6       duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:26238159 plane_checksum:[3334C8A1 3B6A9CEA 05EB1BBF] mean:[103 191 203] stdev:[11.8 17.7 23.2]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 145 pts:  92928 pts_time:6.05    duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:CE6FC9E1 plane_checksum:[A64EA4EE D54FEA52 5C493A92] mean:[103 191 204] stdev:[11.6 17.8 23.3]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 146 pts:  93440 pts_time:6.083333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:P checksum:EF0BDD1A plane_checksum:[2B4003C6 880C0525 5A50D42F] mean:[102 191 203] stdev:[12.3 18.6 24.4]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 147 pts:  94208 pts_time:6.133333 duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:09A0225F plane_checksum:[99113660 CB2CA4AC 9F3D4744] mean:[102 191 203] stdev:[12.3 18.6 24.4]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 148 pts:  94720 pts_time:6.166667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:P checksum:08C8F7F4 plane_checksum:[A2F595B6 52D4B0B5 F4C7B17A] mean:[102 191 204] stdev:[12.2 18.6 24.5]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 149 pts:  95488 pts_time:6.216667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:6891FF9C plane_checksum:[F3E4C6B5 153F9A39 AA7A9E9F] mean:[102 191 204] stdev:[12.2 18.7 24.4]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 150 pts:  96000 pts_time:6.25    duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:A5810AA7 plane_checksum:[EF948A21 AD495166 B7722F11] mean:[102 191 203] stdev:[12.2 18.7 24.4]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 151 pts:  96768 pts_time:6.3     duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:3FA5D235 plane_checksum:[5AB75286 275785DD 0320F9C3] mean:[102 191 204] stdev:[12.2 18.7 24.5]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 152 pts:  97280 pts_time:6.333333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:P checksum:182FFCFF plane_checksum:[E53F5EA8 D42F655C CAB438FB] mean:[102 191 204] stdev:[12.2 18.7 24.5]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 153 pts:  98048 pts_time:6.383333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:E1720470 plane_checksum:[2D74255F 9FE6D072 FAE80E90] mean:[102 191 203] stdev:[12.1 18.6 24.3]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+frame=  148 fps= 95 q=-0.0 size=N/A time=00:00:06.18 bitrate=N/A speed=3.98x elapsed=0:00:01.55    [Parsed_showinfo_0 @ 000001c3bd87c400] n: 154 pts:  98560 pts_time:6.416667 duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:0DBD884B plane_checksum:[DF6AC384 8F20D7BB 0E97ECEE] mean:[103 191 203] stdev:[12.3 18.6 24.3]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 155 pts:  99328 pts_time:6.466667 duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:CEC8735C plane_checksum:[92D4CD13 5F96FA40 32ADABEB] mean:[103 191 203] stdev:[12.3 18.6 24.3]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 156 pts:  99840 pts_time:6.5     duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:P checksum:BD07D088 plane_checksum:[A441068B B5EEE45B 5F9CE593] mean:[102 191 203] stdev:[12.3 18.6 24.4]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 157 pts: 100608 pts_time:6.55    duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:4045B13D plane_checksum:[8A4CD2B6 C872D9DE 0D3C049A] mean:[103 190 203] stdev:[12.2 18.4 24.2]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 158 pts: 101120 pts_time:6.583333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:P checksum:97D0D87D plane_checksum:[ECC1517A 2EF43E9F 35D34864] mean:[103 190 203] stdev:[12.4 18.5 24.3]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 159 pts: 101888 pts_time:6.633333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:E47B236F plane_checksum:[82AE5C49 73D9987D BF432E9A] mean:[103 190 203] stdev:[12.3 18.5 24.3]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 160 pts: 102400 pts_time:6.666667 duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:A953499D plane_checksum:[0151F75A 2DADB6CC E2979B59] mean:[103 190 203] stdev:[12.4 18.5 24.3]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 161 pts: 103168 pts_time:6.716667 duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:FD90D3B8 plane_checksum:[8AA09ADA 654DBC47 06F07C88] mean:[103 190 203] stdev:[12.3 18.4 24.2]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 162 pts: 103680 pts_time:6.75    duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:P checksum:C18327AF plane_checksum:[807A523B 19604F1C B0298649] mean:[103 190 203] stdev:[12.4 18.4 24.1]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 163 pts: 104448 pts_time:6.8     duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:E61FD3CE plane_checksum:[BBAA0AAC EA6A869E 45994284] mean:[103 190 203] stdev:[12.4 18.4 24.2]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 164 pts: 104960 pts_time:6.833333 duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:68010705 plane_checksum:[71F1E676 AB5088F9 05E59778] mean:[103 190 203] stdev:[12.4 18.4 24.2]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 165 pts: 105728 pts_time:6.883333 duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:781826E6 plane_checksum:[32FB0198 021061BE BF57C381] mean:[103 190 203] stdev:[12.3 18.4 24.1]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 166 pts: 106240 pts_time:6.916667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:P checksum:8924F077 plane_checksum:[5B5A1127 509EC298 1B941CB8] mean:[103 190 203] stdev:[12.4 18.4 24.1]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 167 pts: 107008 pts_time:6.966667 duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:BEDF9D4A plane_checksum:[F7FA251B 64301A54 83905DDB] mean:[103 190 203] stdev:[12.3 18.4 24.1]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 168 pts: 107520 pts_time:7       duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:P checksum:22B7A0ED plane_checksum:[469BD250 FD7E1AD6 D487B3B8] mean:[103 190 203] stdev:[12.3 18.4 24.2]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 169 pts: 108288 pts_time:7.05    duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:1 type:I checksum:B1E4A223 plane_checksum:[C9641F2A BD1BF631 06098CB9] mean:[103 192 205] stdev:[11.5 16.1 21.6]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 170 pts: 108800 pts_time:7.083333 duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:57305040 plane_checksum:[3BCDBC0C E2E031CF 5B9C6256] mean:[103 192 205] stdev:[11.6 16.1 21.6]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 171 pts: 109568 pts_time:7.133333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:10CE7A72 plane_checksum:[0599B2F2 57D8B44C 0FDD1325] mean:[103 192 205] stdev:[11.6 16.2 21.7]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 172 pts: 110080 pts_time:7.166667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:04EA0A3D plane_checksum:[211802C4 6270B90B 71374E5F] mean:[103 192 205] stdev:[11.6 16.2 21.7]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 173 pts: 110848 pts_time:7.216667 duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:P checksum:780B936F plane_checksum:[52DED170 AE68A7F7 B0FB19F9] mean:[103 193 206] stdev:[11.6 16.3 21.8]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 174 pts: 111360 pts_time:7.25    duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:81B08C31 plane_checksum:[F81D2703 6B7268B8 7F0CFC67] mean:[103 193 206] stdev:[11.6 16.4 21.8]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 175 pts: 112128 pts_time:7.3     duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:P checksum:E7AAE835 plane_checksum:[5363FE57 A43E78AC DBEC7123] mean:[103 193 206] stdev:[11.5 16.4 21.8]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 176 pts: 112640 pts_time:7.333333 duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:3E2F3638 plane_checksum:[6EF91D21 ED8439A4 6860DF64] mean:[103 193 206] stdev:[11.5 16.3 21.9]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 177 pts: 113408 pts_time:7.383333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:068F8911 plane_checksum:[A4B4DA1F D4135070 60A85E73] mean:[103 192 205] stdev:[11.6 16.2 21.6]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 178 pts: 113920 pts_time:7.416667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:E612CE5A plane_checksum:[A5C7EAED 1CEB7DF3 ACF8656B] mean:[103 192 205] stdev:[11.6 16.2 21.6]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 179 pts: 114688 pts_time:7.466667 duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:P checksum:B124D844 plane_checksum:[EED70FD7 DDACB567 293C1306] mean:[103 192 205] stdev:[11.6 16.2 21.6]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 180 pts: 115200 pts_time:7.5     duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:EE7713A2 plane_checksum:[7ABF5EAB 7A547B82 23FC3966] mean:[103 192 205] stdev:[11.6 16.2 21.6]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 181 pts: 115968 pts_time:7.55    duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:CB572418 plane_checksum:[00B28B9B 867FDC69 56E8BBF6] mean:[104 192 204] stdev:[11.4 16.0 21.3]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 182 pts: 116480 pts_time:7.583333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:26E02B40 plane_checksum:[D4D7D36A 9F957D61 6A61DA57] mean:[104 192 204] stdev:[11.5 16.1 21.4]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 183 pts: 117248 pts_time:7.633333 duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:P checksum:73963A2F plane_checksum:[8FC9C1DB EDB5E819 854D901D] mean:[104 192 204] stdev:[11.5 16.1 21.4]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 184 pts: 117760 pts_time:7.666667 duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:EB1E3A56 plane_checksum:[578659B2 3B2A029F 4BF6DDF6] mean:[104 192 204] stdev:[11.6 16.1 21.4]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 185 pts: 118528 pts_time:7.716667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:C830A4A8 plane_checksum:[E72412AE 0C70648E C2142D6C] mean:[104 191 203] stdev:[11.6 16.1 21.1]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 186 pts: 119040 pts_time:7.75    duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:30C1F994 plane_checksum:[183514F4 514A2244 656DC25C] mean:[104 191 203] stdev:[11.9 16.4 21.4]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 187 pts: 119808 pts_time:7.8     duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:P checksum:03AB1AF3 plane_checksum:[4C073533 50B85B21 18048A90] mean:[104 191 203] stdev:[11.9 16.4 21.5]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 188 pts: 120320 pts_time:7.833333 duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:0401E19D plane_checksum:[8F8B38F4 E3723501 090373A8] mean:[104 191 203] stdev:[12.1 16.4 21.6]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 189 pts: 121088 pts_time:7.883333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:52289BC1 plane_checksum:[2CDBE77E 6EBB755F 36DA3ED5] mean:[104 191 203] stdev:[12.3 16.5 21.8]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 190 pts: 121600 pts_time:7.916667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:E0FEBA42 plane_checksum:[CC564D57 C150E9D6 36798306] mean:[104 191 202] stdev:[12.4 16.6 21.9]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 191 pts: 122368 pts_time:7.966667 duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:P checksum:FDF858B9 plane_checksum:[1B7A1E08 A7E611D3 225A28DE] mean:[104 191 203] stdev:[12.4 16.6 22.0]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 192 pts: 122880 pts_time:8       duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:87DC6140 plane_checksum:[A511EDDB CB4FEF49 49E983FE] mean:[104 191 203] stdev:[12.4 16.6 22.0]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 193 pts: 123648 pts_time:8.05    duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:7BCE4347 plane_checksum:[11F8FA2C 3249E8A8 30686055] mean:[104 190 202] stdev:[12.4 16.5 21.8]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 194 pts: 124160 pts_time:8.083333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:27B7D997 plane_checksum:[A2CD89F5 66826333 E069EC60] mean:[104 190 202] stdev:[12.4 16.6 21.8]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 195 pts: 124928 pts_time:8.133333 duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:P checksum:05033330 plane_checksum:[8F48BB6D 9EBC739C F0CD0418] mean:[105 189 199] stdev:[16.3 17.8 26.8]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 196 pts: 125440 pts_time:8.166667 duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:80027E9B plane_checksum:[A146F4EF FAB23C20 99CE4D7D] mean:[106 188 197] stdev:[18.7 18.5 28.7]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 197 pts: 126208 pts_time:8.216667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:4561F7E0 plane_checksum:[1476AAE9 7F7BC05D 651C8C8B] mean:[106 188 197] stdev:[18.6 18.5 28.9]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 198 pts: 126720 pts_time:8.25    duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:59C38EFC plane_checksum:[1786A72F B92943D7 560AA3E7] mean:[106 188 197] stdev:[18.6 18.5 28.9]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 199 pts: 127488 pts_time:8.3     duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:P checksum:F88B07A3 plane_checksum:[8A08CD59 9BBF2260 D6D417DB] mean:[105 188 199] stdev:[17.6 18.1 27.6]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 200 pts: 128000 pts_time:8.333333 duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:CE4ED31D plane_checksum:[C3418F7B 618394FB 9320AE98] mean:[105 188 199] stdev:[17.5 18.1 27.6]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 201 pts: 128768 pts_time:8.383333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:D72CA277 plane_checksum:[734E1CBF 25E976CA CBB70EEE] mean:[105 188 199] stdev:[17.5 18.1 27.7]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 202 pts: 129280 pts_time:8.416667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:25CA6309 plane_checksum:[CC072535 984231A2 02660C32] mean:[105 189 200] stdev:[15.9 17.4 25.9]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+frame=  197 fps= 95 q=-0.0 size=N/A time=00:00:08.21 bitrate=N/A speed=3.96x elapsed=0:00:02.07    [Parsed_showinfo_0 @ 000001c3bd87c400] n: 203 pts: 130048 pts_time:8.466667 duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:P checksum:C96FF970 plane_checksum:[1916ABC9 79A47AA6 4752D2F2] mean:[105 189 200] stdev:[15.9 17.4 26.0]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 204 pts: 130560 pts_time:8.5     duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:76F54536 plane_checksum:[7FBC4534 61768F6E 2BE27085] mean:[105 189 200] stdev:[15.9 17.4 26.0]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 205 pts: 131328 pts_time:8.55    duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:92C75FC7 plane_checksum:[C53C63A1 5F4CC308 08DD390F] mean:[104 190 201] stdev:[14.2 16.7 23.8]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 206 pts: 131840 pts_time:8.583333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:8A25F688 plane_checksum:[C3E45D99 89F1D458 C1F5C488] mean:[104 190 201] stdev:[14.1 16.6 23.7]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 207 pts: 132608 pts_time:8.633333 duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:P checksum:CFDACF33 plane_checksum:[1F8D18D8 42655A57 F7EE5C04] mean:[104 190 201] stdev:[14.2 16.7 23.8]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 208 pts: 133120 pts_time:8.666667 duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:7FC10DC5 plane_checksum:[EC953D8C D974F5E4 C2FCDA37] mean:[104 190 202] stdev:[13.5 16.4 22.7]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 209 pts: 133888 pts_time:8.716667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:74775373 plane_checksum:[8DA82CE5 602CB052 4245762D] mean:[104 190 202] stdev:[13.5 16.4 22.7]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 210 pts: 134400 pts_time:8.75    duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:DC07C64C plane_checksum:[C1C3110E DB440875 B5B0ACC9] mean:[104 190 202] stdev:[12.6 16.1 21.8]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 211 pts: 135168 pts_time:8.8     duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:P checksum:860C9E75 plane_checksum:[B178EDB6 8D6A2F7D 65728133] mean:[104 190 202] stdev:[12.6 16.1 21.8]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 212 pts: 135680 pts_time:8.833333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:6B98B62D plane_checksum:[F588126B 4E0FA77A CF26FC39] mean:[104 190 203] stdev:[12.3 16.0 21.4]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 213 pts: 136448 pts_time:8.883333 duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:110D3CFD plane_checksum:[7438FEB6 EA24EB19 B7D05310] mean:[104 191 203] stdev:[12.2 16.1 21.5]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 214 pts: 136960 pts_time:8.916667 duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:P checksum:740E0796 plane_checksum:[FAE51323 BD4066E1 8A858D83] mean:[104 191 203] stdev:[12.0 15.9 21.2]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 215 pts: 137728 pts_time:8.966667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:24C2EF70 plane_checksum:[1CA4ACD7 F1E2D96E A020691C] mean:[104 191 203] stdev:[12.0 15.9 21.3]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 216 pts: 138240 pts_time:9       duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:CE1E0DC6 plane_checksum:[C6202707 3B51F435 DA74F26C] mean:[104 191 203] stdev:[11.9 15.9 21.3]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 217 pts: 139008 pts_time:9.05    duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:69357F9C plane_checksum:[36028ED5 A86CE65F 93B20A59] mean:[103 191 204] stdev:[11.8 16.0 21.4]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 218 pts: 139520 pts_time:9.083333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:P checksum:004DAF21 plane_checksum:[4724B679 E850E4D4 615113C5] mean:[103 191 204] stdev:[11.8 16.0 21.4]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 219 pts: 140288 pts_time:9.133333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:B485E273 plane_checksum:[52206A0C EFAB3745 68354122] mean:[103 191 204] stdev:[11.8 16.1 21.5]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 220 pts: 140800 pts_time:9.166667 duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:898BB6F6 plane_checksum:[9E60CFC6 B25A1CC8 5C05CA59] mean:[103 191 204] stdev:[11.8 16.1 21.6]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 221 pts: 141568 pts_time:9.216667 duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:C239396C plane_checksum:[194153E4 E5AF6A3E 357F7B3B] mean:[103 192 205] stdev:[11.7 16.3 21.6]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 222 pts: 142080 pts_time:9.25    duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:P checksum:A35C3D60 plane_checksum:[0F0517E4 8760910E F980945F] mean:[103 192 205] stdev:[11.4 15.9 21.0]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 223 pts: 142848 pts_time:9.3     duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:618C4A8A plane_checksum:[4E3BA920 1BDF073B 5C8E9A20] mean:[103 193 205] stdev:[11.3 15.9 21.1]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 224 pts: 143360 pts_time:9.333333 duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:906DE4F6 plane_checksum:[8441F6FA D68566F7 0C4D86F6] mean:[103 193 205] stdev:[11.2 15.6 20.8]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 225 pts: 144128 pts_time:9.383333 duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:BC8539DB plane_checksum:[DAE67C22 C87F65F7 83A157B3] mean:[103 193 206] stdev:[11.1 15.7 20.8]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 226 pts: 144640 pts_time:9.416667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:P checksum:9218F92A plane_checksum:[A6995744 58831846 64B289A0] mean:[103 193 205] stdev:[11.6 16.4 21.7]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 227 pts: 145408 pts_time:9.466667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:AE6AF30E plane_checksum:[6058744A 96E65363 411E2B61] mean:[103 193 205] stdev:[11.5 16.4 21.7]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 228 pts: 145920 pts_time:9.5     duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:5A5C8B0F plane_checksum:[5759C56F 2ED63F70 2E368621] mean:[103 193 205] stdev:[11.5 16.3 21.8]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 229 pts: 146688 pts_time:9.55    duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:90A703E9 plane_checksum:[5F1432EB CF8333F1 16D09CFE] mean:[103 192 205] stdev:[11.3 16.2 21.5]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 230 pts: 147200 pts_time:9.583333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:P checksum:F35C898C plane_checksum:[024505CD 6E3ECC1D B4A5B793] mean:[103 192 205] stdev:[11.3 16.2 21.5]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 231 pts: 147968 pts_time:9.633333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:EC8613AD plane_checksum:[604CB48C D61D0B06 9234540C] mean:[103 192 205] stdev:[11.3 16.2 21.5]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 232 pts: 148480 pts_time:9.666667 duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:A6C9ACD9 plane_checksum:[AF0D7259 8D9DD609 C5956468] mean:[103 192 205] stdev:[11.4 16.2 21.6]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 233 pts: 149248 pts_time:9.716667 duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:D72B6CCF plane_checksum:[C4796066 7860D0BC BEE83B9E] mean:[104 192 204] stdev:[11.5 16.1 21.4]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 234 pts: 149760 pts_time:9.75    duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:P checksum:73C360BF plane_checksum:[4F58707C B24ED91D 87CB1717] mean:[104 191 204] stdev:[11.6 16.1 21.4]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 235 pts: 150528 pts_time:9.8     duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:77C0ED73 plane_checksum:[7916335D 643FE6A9 DD61D35E] mean:[104 191 204] stdev:[11.6 16.1 21.4]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 236 pts: 151040 pts_time:9.833333 duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:CB983ACC plane_checksum:[EC00DE5F 71E5688E 1034F3C1] mean:[104 191 204] stdev:[11.6 16.0 21.4]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 237 pts: 151808 pts_time:9.883333 duration:    768 duration_time:0.05    fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:4652E082 plane_checksum:[62CF3626 064790D8 24F31984] mean:[104 191 204] stdev:[11.7 16.0 21.3]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 238 pts: 152320 pts_time:9.916667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:P checksum:E82158F7 plane_checksum:[0FEDB1F6 613C3183 B1C6756F] mean:[104 191 204] stdev:[11.8 16.0 21.3]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 239 pts: 153088 pts_time:9.966667 duration:    256 duration_time:0.0166667 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:B checksum:277693A8 plane_checksum:[C062AD64 E48B8D2A 310E590B] mean:[104 191 204] stdev:[11.8 16.0 21.4]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 000001c3bd87c400] n: 240 pts: 153600 pts_time:10      duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x960 i:P iskey:0 type:P checksum:217C18CE plane_checksum:[BEC9A95D 3F88B508 03BDBA4B] mean:[104 191 204] stdev:[11.8 16.0 21.4]
+[Parsed_showinfo_0 @ 000001c3bd87c400] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[out#0/image2 @ 000001c3bbb3bd80] video:68369KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+frame=  241 fps= 97 q=-0.0 Lsize=N/A time=00:00:10.03 bitrate=N/A speed=4.04x elapsed=0:00:02.48    

@@ -1,0 +1,38 @@
+{
+  "shot": "11D",
+  "scene": "shrineTour",
+  "width": 1280,
+  "height": 720,
+  "fps": 30,
+  "frameCount": 180,
+  "durationSeconds": 6,
+  "timelineStart": 104,
+  "firstSample": 104,
+  "lastSample": 109.96666666666667,
+  "audio": false,
+  "overlays": false,
+  "transitionToNextShot": false,
+  "container": "MP4",
+  "codec": "H.264",
+  "pixelFormat": "yuv420p",
+  "bytes": 7782272,
+  "sha256": "f5df3974169ea1c209b1de1814e1acf161c38e6d22626cce850e940ca6b03036",
+  "verification": {
+    "decodedFrames": 180,
+    "durationSeconds": 6.0,
+    "audioStreams": 0,
+    "sampleFrames": [
+      0,
+      90,
+      179
+    ],
+    "distinctNonBlankSamples": true,
+    "fullDecodePassed": true,
+    "videoModelGenerationPerformed": false,
+    "firstMiddleLastVisuallyInspected": true,
+    "browserPlaybackReachedEnd": true,
+    "browserVideoError": null,
+    "originalHomeLayersPreserved": true,
+    "closedCurtainsVisuallyInspected": true
+  }
+}

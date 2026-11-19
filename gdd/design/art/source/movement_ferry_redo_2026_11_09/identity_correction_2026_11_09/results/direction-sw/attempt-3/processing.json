@@ -1,0 +1,37 @@
+{
+  "author": "Shen Hanyang",
+  "sourceSha256": "0e22a519798aaba989381bce74ce3632365037d3acc8eb312563b79f9400b6b0",
+  "sourceSize": [
+    2048,
+    1152
+  ],
+  "sourceFormat": "JPEG",
+  "sourceBbox": [
+    680,
+    145,
+    1283,
+    1015
+  ],
+  "sourceFootAnchor": [
+    1071.0,
+    1014.0
+  ],
+  "fixedScale": 0.13333333333333333,
+  "targetStandingHeight": 116,
+  "frameSize": [
+    256,
+    160
+  ],
+  "pivotFromBottom": [
+    128,
+    28
+  ],
+  "backgroundMethod": "white/JPEG halo min(RGB)>210; actual legacy opaque pixels never exceed min(RGB)=204",
+  "discardedDisconnectedPixels": 0,
+  "componentSeed": [
+    995,
+    659
+  ],
+  "normalizationOnly": true,
+  "productionIntegrated": false
+}

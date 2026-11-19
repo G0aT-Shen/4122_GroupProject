@@ -1,0 +1,73 @@
+using System.Linq;
+using System.Collections;
+using System.Collections.Generic;
+using Whisper.Levels;
+using Whisper.Enemy;
+var c=UnityEngine.Object.FindFirstObjectByType<DrownedPortCampaign>();
+c.StartSeededRun(20261117);
+c.EnterRoom(RoomGraph.BossId);
+c.PlayerHealth.Initialize(10000);
+c.PlayerObject.GetComponent<Whisper.Player.PlayerController>().enabled=false;
+c.PlayerInput.enabled=false;
+Time.timeScale=1;
+IEnumerator Probe() {
+  yield return null;
+  var b=c.ActiveBoss;
+  var chaser=b.GetComponent<EnemyChaser>();
+  c.PlayerObject.transform.position=b.transform.position+Vector3.right*2;
+  c.PlayerObject.GetComponent<Rigidbody2D>().position=c.PlayerObject.transform.position;
+  Physics2D.SyncTransforms();
+  var frames=new HashSet<string>();
+  var initial=b.transform.position;
+  var last=initial;
+  float travel=0, telegraphTravel=0;
+  int telegraphSteps=0;
+  b._nextAttack=Time.time;
+  for(int i=0;i<150;i++) {
+    yield return new WaitForFixedUpdate();
+    frames.Add(b.GetComponent<SpriteRenderer>().sprite.name);
+    var distance=Vector3.Distance(last,b.transform.position);
+    travel+=distance;
+    if(b._telegraphing) {telegraphTravel+=distance;telegraphSteps++;}
+    last=b.transform.position;
+  }
+  var components=b.GetComponents<Component>().Select(x=>x.GetType().FullName).ToArray();
+  var contact=b.GetComponent<ContactDamage>();
+  bool contactEnabled=contact!=null && contact.enabled;
+  Time.timeScale=0;
+  // Isolate the existing radial damage resolver from chasing and contact damage.
+  chaser.enabled=false;
+  contact.enabled=false;
+  c.PlayerHealth.Initialize(10000);
+  c.PlayerObject.transform.position=b.transform.position+Vector3.right*1.8f;
+  c.PlayerObject.GetComponent<Rigidbody2D>().position=c.PlayerObject.transform.position;
+  var wall=new GameObject("Temporary audit wall");
+  wall.transform.SetParent(c.CurrentRoomObject.transform);
+  wall.transform.position=b.transform.position+Vector3.right*.9f;
+  var box=wall.AddComponent<BoxCollider2D>();box.size=new Vector2(.2f,3);
+  Physics2D.SyncTransforms();
+  bool wallBlocks=Physics2D.RaycastAll(b.transform.position,Vector2.right,1.8f).Any(hit=>hit.collider==box);
+  var hpBefore=c.PlayerHealth.ExactCurrent;
+  b.Strike();
+  var wallDamage=hpBefore-c.PlayerHealth.ExactCurrent;
+  UnityEngine.Object.Destroy(wall);
+  var self=b.GetComponent<Whisper.Core.Health>();
+  var phases=new List<object>();
+  phases.Add(new {phase=b.Phase,hp=self.Current});
+  self.TryApplyDamage(240);phases.Add(new {phase=b.Phase,hp=self.Current});
+  self.TryApplyDamage(240);phases.Add(new {phase=b.Phase,hp=self.Current});
+  var result=new {scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene().path,
+    room=c.CurrentRoom,artwork=c.CurrentArtworkId, fixedSteps=150,
+    health=self.Max,ppu=b.GetComponent<SpriteRenderer>().sprite.pixelsPerUnit,
+    scale=b.transform.localScale.x,uniqueSprites=frames.Count,distanceTravelled=travel,
+    telegraphPhysicsSteps=telegraphSteps,distanceDuringTelegraph=telegraphTravel,
+    contactEnabledBeforeIsolation=contactEnabled,components,phases,
+    isolatedRadialWallProbe=new { wallBlocksRay=wallBlocks, bossPlayerDistance=1.8f,damageAcrossWall=wallDamage },
+    caveat="Controlled runtime probe with disabled narrative, stationary player and 10000 HP; direct call used only for radial damage wall isolation. Not a normal full run."
+  };
+  System.IO.File.WriteAllText("E:/4122Game/4122_GroupProject/Temp/CSharpConsole/AgentScratch/gap-audit-boss.json",Newtonsoft.Json.JsonConvert.SerializeObject(result,Newtonsoft.Json.Formatting.Indented));
+  contact.enabled=contactEnabled;
+  chaser.enabled=true;
+}
+c.StartCoroutine(Probe());
+return "Controlled boss probe started: 150 physics steps plus isolated wall and phase probes";

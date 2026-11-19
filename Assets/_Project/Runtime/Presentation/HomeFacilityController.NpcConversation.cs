@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
+using System.Collections;
 using Whisper.Narrative;
 
 namespace Whisper.Presentation
@@ -13,6 +14,7 @@ namespace Whisper.Presentation
         private IReadOnlyList<DoctorRecordConversationCatalog.Line> _recordLines;
         private int _recordLineIndex;
         private Sprite _natePortrait;
+        private Coroutine _npcVoiceRoutine;
         public bool ConversationOpen => _conversation != null && _conversation.IsOpen;
         public NpcConversationCanvasView ConversationView => _conversation;
 
@@ -49,7 +51,7 @@ namespace Whisper.Presentation
             _conversation.Show(portrait, doctor ? "骸 · 鸟嘴医师" : "鸦 · 摆渡人", NpcDialogue(doctor),
                 doctor ? "义体改造" : "查看出发准备", ContinueNpc, CancelNpc,
                 doctor && Progress.HasArchive(NarrativeCatalog.MedicalNotes) ? AskAboutMedicalRecords : null);
-            _bridge.Campaign.Soundscape?.BeginNpcDialogue(doctor ? "骸" : "鸦", _conversation.DialogueText.text);
+            QueueVisibleNpcVoice(doctor ? "骸" : "鸦", _conversation.DialogueText.text);
         }
 
         private void AskAboutMedicalRecords()
@@ -74,7 +76,7 @@ namespace Whisper.Presentation
             }
             _conversation.Show(player ? _natePortrait : _doctorPortrait, player ? "奈特·沃德" : "骸 · 鸟嘴医师", line.text,
                 _recordLineIndex + 1 < _recordLines.Count ? "继续" : "返回交谈", ContinueRecordLine, CancelRecordConversation);
-            _bridge.Campaign.Soundscape?.BeginNpcDialogue(line.speaker, line.text);
+            QueueVisibleNpcVoice(line.speaker, line.text);
             _bridge.Campaign.ConsumePresentationInput();
         }
 
@@ -127,7 +129,24 @@ namespace Whisper.Presentation
 
         private void EndNpcVoice()
         {
+            if (_npcVoiceRoutine != null) StopCoroutine(_npcVoiceRoutine);
+            _npcVoiceRoutine = null;
             if (_bridge != null && _bridge.Campaign != null) _bridge.Campaign.Soundscape?.EndNpcDialogue();
+        }
+
+        private void QueueVisibleNpcVoice(string speaker, string text)
+        {
+            EndNpcVoice();
+            _npcVoiceRoutine = StartCoroutine(VoiceAfterWindow(speaker, text));
+        }
+
+        private IEnumerator VoiceAfterWindow(string speaker, string text)
+        {
+            // Allow the portrait/dialogue Canvas to render before starting the recording.
+            yield return null;
+            _npcVoiceRoutine = null;
+            if (ConversationOpen && _conversation.DialogueText.text == text && _bridge.InHome)
+                _bridge.Campaign.Soundscape?.BeginNpcDialogue(speaker, text);
         }
 
         private void ReleaseConversationPortrait()

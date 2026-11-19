@@ -1,0 +1,62 @@
+{
+  "status": "completed",
+  "duration": 13.36,
+  "summary": {
+    "total": 7,
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0,
+    "inconclusive": 0
+  },
+  "results": [
+    {
+      "FullName": "Whisper.Tests.PlayMode.CA01WeaponTrailPlayModeTests.CandidateInteractionsAndDeathsUseAllEightAuthoredDirectionsAndHoldTheFinalPose",
+      "Status": "Passed",
+      "Duration": 10.2035198,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CA01WeaponTrailPlayModeTests.CandidateRendKeepsItsForwardFootprintWithoutTheChargeExplosion",
+      "Status": "Passed",
+      "Duration": 0.2677918,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CA01WeaponTrailPlayModeTests.CandidateWhirlKeepsItsCircularFootprintAndOneGroundDustImpact",
+      "Status": "Passed",
+      "Duration": 0.7743337,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CA01WeaponTrailPlayModeTests.ComboChangesSourceClipAndEarlyDashCancelLeavesNoWeaponTrace",
+      "Status": "Passed",
+      "Duration": 0.8182366,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CA01WeaponTrailPlayModeTests.RealSkillGroundImpactUsesTheRenderedWeaponTipOnceAndPendingCallbacksCannotLeak",
+      "Status": "Passed",
+      "Duration": 0.2412036,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CA01WeaponTrailPlayModeTests.RetiredComparisonKeysKeepCurrentContactFrameAndCancelClearsIt",
+      "Status": "Passed",
+      "Duration": 0.1859608,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CA01WeaponTrailPlayModeTests.SkillContactTracksTheActualMirroredHeroFrameAndHoldsDuringImpactStop",
+      "Status": "Passed",
+      "Duration": 0.8398847,
+      "Message": null,
+      "StackTrace": null
+    }
+  ]
+}

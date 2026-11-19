@@ -1,0 +1,63 @@
+{
+  "source_sha256": "bc8f7361987aa4a8454f0bacd0d0069c58784f902d6816db33dd9ce7623f1856",
+  "source_native_fps": 24,
+  "source_frames": [
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    27,
+    30,
+    32,
+    34,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    43,
+    46,
+    50,
+    54,
+    58,
+    60,
+    62,
+    64,
+    66,
+    68,
+    70,
+    72
+  ],
+  "output_fps": 24,
+  "output_duration": 1.1666666666666667,
+  "canvas": [
+    256,
+    256
+  ],
+  "root_top_left": [
+    128,
+    208
+  ],
+  "fixed_scale": 0.3333333333333333,
+  "per_frame_registration": false,
+  "method": "fixed chroma matte plus body-connected foreground; no generative repaint or geometric animation",
+  "outline": {
+    "color_rgba": [
+      0,
+      0,
+      0,
+      255
+    ],
+    "width_native_pixels": 1,
+    "method": "8-neighbour alpha dilation behind original pixels"
+  },
+  "active_source_frames": [
+    40,
+    41,
+    43
+  ],
+  "status": "cleaned_candidate_pending_visual_and_game_review"
+}

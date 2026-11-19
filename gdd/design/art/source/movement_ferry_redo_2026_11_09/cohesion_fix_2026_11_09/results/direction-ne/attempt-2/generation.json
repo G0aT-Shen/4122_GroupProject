@@ -1,0 +1,22 @@
+{
+  "author": "Shen Hanyang",
+  "model": "OpenAI GPT-Image-2 via ZenMux image editor",
+  "nativeSize": [
+    2048,
+    1152
+  ],
+  "sourceSha256": "648d7b3a897b945995f80abbc9e4ad9542c80ff0c89d7b4dd0e219302e47f9da",
+  "sourceUrl": "https://zenmux.ai/api/frontend/public/image/attachment/64/648d7b3a897b945995f80abbc9e4ad9542c80ff0c89d7b4dd0e219302e47f9da.png",
+  "input": "Previously generated direction-ne/attempt-1/source.png; further 35 degree turn requested",
+  "prompt": "Rotate the WHOLE character a further 35 degrees TOWARD SCREEN RIGHT. This is a clear rear-right 45-degree three-quarter view, not almost straight back. The head, hat, shoulders, back seam, hips, knees and BOTH boot toes must all rotate together to face the TOP-RIGHT corner. Show substantially more of the natural RIGHT sleeve and right side of the coat, foreshorten the far bronze LEFT arm and left shoulder, shift the back seam toward the left contour. The brim must have the same diagonal perspective as the body. Keep the face hidden, back dominant. Preserve EXACTLY the current image identity, muted gray-blue and gray-green palette, tiny textured pixel clusters, hat scuffs, seams, brass arm, folded dark staff and body proportions; only change the 3D viewing direction. No enlargement, blue tint, smooth cartoon or flat simplified coat. Mechanical LEFT fist stays free; natural RIGHT hand keeps the same folded staff with original small fittings. No mirroring. ONE full-body standing sprite on pure WHITE, with margins, same orthographic camera.\n",
+  "sourceBbox": [
+    809,
+    122,
+    1275,
+    952
+  ],
+  "videoPlate": "video-reference-white.png",
+  "videoPlateSha256": "fd3b4ede143660c4be384374d2f5fbbaaf37b9868b807fe75a4490cb7d2e7825",
+  "registration": "one whole-sprite nearest transform; white padding only; colours unchanged",
+  "userApproved": false
+}

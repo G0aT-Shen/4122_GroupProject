@@ -1,0 +1,72 @@
+{
+  "author": "Shen Hanyang",
+  "purpose": "Compare original CA01 sprites to the latest generated SW and its mistaken identity source. Equal-height view is for diagnosis only, not a repaired asset.",
+  "frames": [
+    {
+      "name": "walk_f",
+      "bbox": [
+        91,
+        17,
+        163,
+        133
+      ],
+      "width": 72,
+      "height": 116
+    },
+    {
+      "name": "run_f",
+      "bbox": [
+        56,
+        16,
+        185,
+        133
+      ],
+      "width": 129,
+      "height": 117
+    },
+    {
+      "name": "dash_f",
+      "bbox": [
+        89,
+        16,
+        161,
+        132
+      ],
+      "width": 72,
+      "height": 116
+    },
+    {
+      "name": "interact_sw",
+      "bbox": [
+        87,
+        4,
+        170,
+        133
+      ],
+      "width": 83,
+      "height": 129
+    },
+    {
+      "name": "run_sw",
+      "bbox": [
+        93,
+        34,
+        162,
+        134
+      ],
+      "width": 69,
+      "height": 100
+    },
+    {
+      "name": "dash_sw",
+      "bbox": [
+        94,
+        36,
+        163,
+        134
+      ],
+      "width": 69,
+      "height": 98
+    }
+  ]
+}

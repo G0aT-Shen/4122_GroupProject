@@ -1,0 +1,3494 @@
+{
+  "weighting": {
+    "vertices": 78702,
+    "maxInfluences": 4,
+    "groupCounts": {
+      "head": 14817,
+      "spine": 30410,
+      "pelvis": 25263,
+      "thigh.R": 8640,
+      "shin.R": 8505,
+      "upper_arm.R": 7553,
+      "clavicle.R": 3614,
+      "forearm.R": 6364,
+      "neck": 1878,
+      "foot.R": 5552,
+      "hand.R": 6012,
+      "thigh.L": 8600,
+      "shin.L": 8457,
+      "upper_arm.L": 6872,
+      "forearm.L": 5898,
+      "clavicle.L": 3133,
+      "foot.L": 5441,
+      "hand.L": 5980
+    }
+  },
+  "bones": 19,
+  "attack": [
+    {
+      "frame": 1,
+      "maxBoneLengthError": 1.6558174803504855e-07,
+      "maxConnectedJointGap": 0.0,
+      "scalesAnimated": false
+    },
+    {
+      "frame": 2,
+      "maxBoneLengthError": 1.623499059077993e-07,
+      "maxConnectedJointGap": 0.0,
+      "scalesAnimated": false
+    },
+    {
+      "frame": 3,
+      "maxBoneLengthError": 1.663545288743684e-07,
+      "maxConnectedJointGap": 0.0,
+      "scalesAnimated": false
+    },
+    {
+      "frame": 4,
+      "maxBoneLengthError": 1.645767811475629e-07,
+      "maxConnectedJointGap": 0.0,
+      "scalesAnimated": false
+    },
+    {
+      "frame": 5,
+      "maxBoneLengthError": 1.6447593270685346e-07,
+      "maxConnectedJointGap": 0.0,
+      "scalesAnimated": false
+    },
+    {
+      "frame": 6,
+      "maxBoneLengthError": 1.6712144640385063e-07,
+      "maxConnectedJointGap": 0.0,
+      "scalesAnimated": false
+    },
+    {
+      "frame": 7,
+      "maxBoneLengthError": 1.6258795526580272e-07,
+      "maxConnectedJointGap": 0.0,
+      "scalesAnimated": false
+    },
+    {
+      "frame": 8,
+      "maxBoneLengthError": 1.6628886007064025e-07,
+      "maxConnectedJointGap": 0.0,
+      "scalesAnimated": false
+    },
+    {
+      "frame": 9,
+      "maxBoneLengthError": 1.273332030371499e-07,
+      "maxConnectedJointGap": 0.0,
+      "scalesAnimated": false
+    },
+    {
+      "frame": 10,
+      "maxBoneLengthError": 1.6557119414395416e-07,
+      "maxConnectedJointGap": 0.0,
+      "scalesAnimated": false
+    },
+    {
+      "frame": 11,
+      "maxBoneLengthError": 1.6579399891858415e-07,
+      "maxConnectedJointGap": 0.0,
+      "scalesAnimated": false
+    },
+    {
+      "frame": 12,
+      "maxBoneLengthError": 1.6464244995129107e-07,
+      "maxConnectedJointGap": 0.0,
+      "scalesAnimated": false
+    },
+    {
+      "frame": 13,
+      "maxBoneLengthError": 2.1194039362404382e-07,
+      "maxConnectedJointGap": 0.0,
+      "scalesAnimated": false
+    },
+    {
+      "frame": 14,
+      "maxBoneLengthError": 1.9541139484324788e-07,
+      "maxConnectedJointGap": 0.0,
+      "scalesAnimated": false
+    },
+    {
+      "frame": 15,
+      "maxBoneLengthError": 1.640448347162149e-07,
+      "maxConnectedJointGap": 0.0,
+      "scalesAnimated": false
+    },
+    {
+      "frame": 16,
+      "maxBoneLengthError": 1.62120944668942e-07,
+      "maxConnectedJointGap": 0.0,
+      "scalesAnimated": false
+    },
+    {
+      "frame": 17,
+      "maxBoneLengthError": 1.6371890942945555e-07,
+      "maxConnectedJointGap": 0.0,
+      "scalesAnimated": false
+    },
+    {
+      "frame": 18,
+      "maxBoneLengthError": 1.2836162294194153e-07,
+      "maxConnectedJointGap": 0.0,
+      "scalesAnimated": false
+    },
+    {
+      "frame": 19,
+      "maxBoneLengthError": 1.6667655144964044e-07,
+      "maxConnectedJointGap": 0.0,
+      "scalesAnimated": false
+    },
+    {
+      "frame": 20,
+      "maxBoneLengthError": 1.6586875578594729e-07,
+      "maxConnectedJointGap": 0.0,
+      "scalesAnimated": false
+    },
+    {
+      "frame": 21,
+      "maxBoneLengthError": 1.6572495875610826e-07,
+      "maxConnectedJointGap": 0.0,
+      "scalesAnimated": false
+    },
+    {
+      "frame": 22,
+      "maxBoneLengthError": 1.6328363389161993e-07,
+      "maxConnectedJointGap": 0.0,
+      "scalesAnimated": false
+    },
+    {
+      "frame": 23,
+      "maxBoneLengthError": 1.6838029348598127e-07,
+      "maxConnectedJointGap": 0.0,
+      "scalesAnimated": false
+    },
+    {
+      "frame": 24,
+      "maxBoneLengthError": 1.63110960182955e-07,
+      "maxConnectedJointGap": 0.0,
+      "scalesAnimated": false
+    },
+    {
+      "frame": 25,
+      "maxBoneLengthError": 1.257735696702511e-07,
+      "maxConnectedJointGap": 0.0,
+      "scalesAnimated": false
+    },
+    {
+      "frame": 26,
+      "maxBoneLengthError": 1.668247642805376e-07,
+      "maxConnectedJointGap": 0.0,
+      "scalesAnimated": false
+    },
+    {
+      "frame": 27,
+      "maxBoneLengthError": 1.6470342811825134e-07,
+      "maxConnectedJointGap": 0.0,
+      "scalesAnimated": false
+    },
+    {
+      "frame": 28,
+      "maxBoneLengthError": 1.6558174803504855e-07,
+      "maxConnectedJointGap": 0.0,
+      "scalesAnimated": false
+    }
+  ],
+  "endpointChecks": {
+    "ReferencePose_s": [],
+    "ReferencePose_sw": [],
+    "ReferencePose_w": [],
+    "ReferencePose_nw": [],
+    "ReferencePose_n": [],
+    "ReferencePose_ne": [],
+    "ReferencePose_e": [],
+    "ReferencePose_se": [],
+    "Attack_Shoulder_Arc_28f": [
+      {
+        "frame": 0,
+        "bone": "forearm.L",
+        "errorPixels": 1.0512069551967908e-05
+      },
+      {
+        "frame": 1,
+        "bone": "forearm.L",
+        "errorPixels": 1.940440173089581e-05
+      },
+      {
+        "frame": 2,
+        "bone": "forearm.L",
+        "errorPixels": 1.1533152220199417e-05
+      },
+      {
+        "frame": 3,
+        "bone": "forearm.L",
+        "errorPixels": 1.6247487103844472e-05
+      },
+      {
+        "frame": 4,
+        "bone": "forearm.L",
+        "errorPixels": 1.4376462394410453e-05
+      },
+      {
+        "frame": 5,
+        "bone": "forearm.L",
+        "errorPixels": 2.1694780666498804e-05
+      },
+      {
+        "frame": 6,
+        "bone": "forearm.L",
+        "errorPixels": 1.8815440804432732e-05
+      },
+      {
+        "frame": 7,
+        "bone": "forearm.L",
+        "errorPixels": 1.7520115919946515e-05
+      },
+      {
+        "frame": 8,
+        "bone": "forearm.L",
+        "errorPixels": 2.414981319828148e-05
+      },
+      {
+        "frame": 9,
+        "bone": "forearm.L",
+        "errorPixels": 1.722563921755642e-05
+      },
+      {
+        "frame": 10,
+        "bone": "forearm.L",
+        "errorPixels": 2.7479228084991282e-05
+      },
+      {
+        "frame": 11,
+        "bone": "forearm.L",
+        "errorPixels": 1.7284935913459643e-05
+      },
+      {
+        "frame": 12,
+        "bone": "forearm.L",
+        "errorPixels": 1.3571023436315257e-05
+      },
+      {
+        "frame": 13,
+        "bone": "forearm.L",
+        "errorPixels": 2.1457672119140625e-05
+      },
+      {
+        "frame": 14,
+        "bone": "forearm.L",
+        "errorPixels": 1.3795353070725853e-05
+      },
+      {
+        "frame": 15,
+        "bone": "forearm.L",
+        "errorPixels": 1.6057451477511154e-05
+      },
+      {
+        "frame": 16,
+        "bone": "forearm.L",
+        "errorPixels": 1.3266017668956333e-05
+      },
+      {
+        "frame": 17,
+        "bone": "forearm.L",
+        "errorPixels": 1.769444972541759e-05
+      },
+      {
+        "frame": 18,
+        "bone": "forearm.L",
+        "errorPixels": 8.58306884765625e-06
+      },
+      {
+        "frame": 19,
+        "bone": "forearm.L",
+        "errorPixels": 1.2874603271484375e-05
+      },
+      {
+        "frame": 20,
+        "bone": "forearm.L",
+        "errorPixels": 2.7812321799121256e-05
+      },
+      {
+        "frame": 21,
+        "bone": "forearm.L",
+        "errorPixels": 9.159742694997094e-06
+      },
+      {
+        "frame": 22,
+        "bone": "forearm.L",
+        "errorPixels": 1.1263858614938467e-05
+      },
+      {
+        "frame": 23,
+        "bone": "forearm.L",
+        "errorPixels": 2.2527717229876933e-05
+      },
+      {
+        "frame": 24,
+        "bone": "forearm.L",
+        "errorPixels": 1.7520115919946515e-05
+      },
+      {
+        "frame": 25,
+        "bone": "forearm.L",
+        "errorPixels": 7.703540049268489e-06
+      },
+      {
+        "frame": 26,
+        "bone": "forearm.L",
+        "errorPixels": 1.2305725002826633e-05
+      },
+      {
+        "frame": 27,
+        "bone": "forearm.L",
+        "errorPixels": 1.0512069551967908e-05
+      }
+    ],
+    "Attack_s_28f": [
+      {
+        "frame": 0,
+        "bone": "forearm.L",
+        "errorPixels": 1.0512069551967908e-05
+      },
+      {
+        "frame": 1,
+        "bone": "forearm.L",
+        "errorPixels": 1.940440173089581e-05
+      },
+      {
+        "frame": 2,
+        "bone": "forearm.L",
+        "errorPixels": 1.1533152220199417e-05
+      },
+      {
+        "frame": 3,
+        "bone": "forearm.L",
+        "errorPixels": 1.6247487103844472e-05
+      },
+      {
+        "frame": 4,
+        "bone": "forearm.L",
+        "errorPixels": 1.4376462394410453e-05
+      },
+      {
+        "frame": 5,
+        "bone": "forearm.L",
+        "errorPixels": 2.1694780666498804e-05
+      },
+      {
+        "frame": 6,
+        "bone": "forearm.L",
+        "errorPixels": 1.8815440804432732e-05
+      },
+      {
+        "frame": 7,
+        "bone": "forearm.L",
+        "errorPixels": 1.7520115919946515e-05
+      },
+      {
+        "frame": 8,
+        "bone": "forearm.L",
+        "errorPixels": 2.414981319828148e-05
+      },
+      {
+        "frame": 9,
+        "bone": "forearm.L",
+        "errorPixels": 1.722563921755642e-05
+      },
+      {
+        "frame": 10,
+        "bone": "forearm.L",
+        "errorPixels": 2.7479228084991282e-05
+      },
+      {
+        "frame": 11,
+        "bone": "forearm.L",
+        "errorPixels": 1.7284935913459643e-05
+      },
+      {
+        "frame": 12,
+        "bone": "forearm.L",
+        "errorPixels": 1.3571023436315257e-05
+      },
+      {
+        "frame": 13,
+        "bone": "forearm.L",
+        "errorPixels": 2.1457672119140625e-05
+      },
+      {
+        "frame": 14,
+        "bone": "forearm.L",
+        "errorPixels": 1.3795353070725853e-05
+      },
+      {
+        "frame": 15,
+        "bone": "forearm.L",
+        "errorPixels": 1.6057451477511154e-05
+      },
+      {
+        "frame": 16,
+        "bone": "forearm.L",
+        "errorPixels": 1.3266017668956333e-05
+      },
+      {
+        "frame": 17,
+        "bone": "forearm.L",
+        "errorPixels": 1.769444972541759e-05
+      },
+      {
+        "frame": 18,
+        "bone": "forearm.L",
+        "errorPixels": 8.58306884765625e-06
+      },
+      {
+        "frame": 19,
+        "bone": "forearm.L",
+        "errorPixels": 1.2874603271484375e-05
+      },
+      {
+        "frame": 20,
+        "bone": "forearm.L",
+        "errorPixels": 2.7812321799121256e-05
+      },
+      {
+        "frame": 21,
+        "bone": "forearm.L",
+        "errorPixels": 9.159742694997094e-06
+      },
+      {
+        "frame": 22,
+        "bone": "forearm.L",
+        "errorPixels": 1.1263858614938467e-05
+      },
+      {
+        "frame": 23,
+        "bone": "forearm.L",
+        "errorPixels": 2.2527717229876933e-05
+      },
+      {
+        "frame": 24,
+        "bone": "forearm.L",
+        "errorPixels": 1.7520115919946515e-05
+      },
+      {
+        "frame": 25,
+        "bone": "forearm.L",
+        "errorPixels": 7.703540049268489e-06
+      },
+      {
+        "frame": 26,
+        "bone": "forearm.L",
+        "errorPixels": 1.2305725002826633e-05
+      },
+      {
+        "frame": 27,
+        "bone": "forearm.L",
+        "errorPixels": 1.0512069551967908e-05
+      }
+    ],
+    "Attack_e_28f": [
+      {
+        "frame": 0,
+        "bone": "forearm.L",
+        "errorPixels": 1.0512069551967908e-05
+      },
+      {
+        "frame": 1,
+        "bone": "forearm.L",
+        "errorPixels": 1.940440173089581e-05
+      },
+      {
+        "frame": 2,
+        "bone": "forearm.L",
+        "errorPixels": 1.1533152220199417e-05
+      },
+      {
+        "frame": 3,
+        "bone": "forearm.L",
+        "errorPixels": 1.6247487103844472e-05
+      },
+      {
+        "frame": 4,
+        "bone": "forearm.L",
+        "errorPixels": 1.4376462394410453e-05
+      },
+      {
+        "frame": 5,
+        "bone": "forearm.L",
+        "errorPixels": 2.1694780666498804e-05
+      },
+      {
+        "frame": 6,
+        "bone": "forearm.L",
+        "errorPixels": 1.8815440804432732e-05
+      },
+      {
+        "frame": 7,
+        "bone": "forearm.L",
+        "errorPixels": 1.7520115919946515e-05
+      },
+      {
+        "frame": 8,
+        "bone": "forearm.L",
+        "errorPixels": 2.414981319828148e-05
+      },
+      {
+        "frame": 9,
+        "bone": "forearm.L",
+        "errorPixels": 1.722563921755642e-05
+      },
+      {
+        "frame": 10,
+        "bone": "forearm.L",
+        "errorPixels": 2.7479228084991282e-05
+      },
+      {
+        "frame": 11,
+        "bone": "forearm.L",
+        "errorPixels": 1.7284935913459643e-05
+      },
+      {
+        "frame": 12,
+        "bone": "forearm.L",
+        "errorPixels": 1.3571023436315257e-05
+      },
+      {
+        "frame": 13,
+        "bone": "forearm.L",
+        "errorPixels": 2.1457672119140625e-05
+      },
+      {
+        "frame": 14,
+        "bone": "forearm.L",
+        "errorPixels": 1.3795353070725853e-05
+      },
+      {
+        "frame": 15,
+        "bone": "forearm.L",
+        "errorPixels": 1.6057451477511154e-05
+      },
+      {
+        "frame": 16,
+        "bone": "forearm.L",
+        "errorPixels": 1.3266017668956333e-05
+      },
+      {
+        "frame": 17,
+        "bone": "forearm.L",
+        "errorPixels": 1.769444972541759e-05
+      },
+      {
+        "frame": 18,
+        "bone": "forearm.L",
+        "errorPixels": 8.58306884765625e-06
+      },
+      {
+        "frame": 19,
+        "bone": "forearm.L",
+        "errorPixels": 1.2874603271484375e-05
+      },
+      {
+        "frame": 20,
+        "bone": "forearm.L",
+        "errorPixels": 2.7812321799121256e-05
+      },
+      {
+        "frame": 21,
+        "bone": "forearm.L",
+        "errorPixels": 9.159742694997094e-06
+      },
+      {
+        "frame": 22,
+        "bone": "forearm.L",
+        "errorPixels": 1.1263858614938467e-05
+      },
+      {
+        "frame": 23,
+        "bone": "forearm.L",
+        "errorPixels": 2.2527717229876933e-05
+      },
+      {
+        "frame": 24,
+        "bone": "forearm.L",
+        "errorPixels": 1.7520115919946515e-05
+      },
+      {
+        "frame": 25,
+        "bone": "forearm.L",
+        "errorPixels": 7.703540049268489e-06
+      },
+      {
+        "frame": 26,
+        "bone": "forearm.L",
+        "errorPixels": 1.2305725002826633e-05
+      },
+      {
+        "frame": 27,
+        "bone": "forearm.L",
+        "errorPixels": 1.0512069551967908e-05
+      }
+    ],
+    "Attack_n_28f": [
+      {
+        "frame": 0,
+        "bone": "forearm.L",
+        "errorPixels": 1.0512069551967908e-05
+      },
+      {
+        "frame": 1,
+        "bone": "forearm.L",
+        "errorPixels": 1.940440173089581e-05
+      },
+      {
+        "frame": 2,
+        "bone": "forearm.L",
+        "errorPixels": 1.1533152220199417e-05
+      },
+      {
+        "frame": 3,
+        "bone": "forearm.L",
+        "errorPixels": 1.6247487103844472e-05
+      },
+      {
+        "frame": 4,
+        "bone": "forearm.L",
+        "errorPixels": 1.4376462394410453e-05
+      },
+      {
+        "frame": 5,
+        "bone": "forearm.L",
+        "errorPixels": 2.1694780666498804e-05
+      },
+      {
+        "frame": 6,
+        "bone": "forearm.L",
+        "errorPixels": 1.8815440804432732e-05
+      },
+      {
+        "frame": 7,
+        "bone": "forearm.L",
+        "errorPixels": 1.7520115919946515e-05
+      },
+      {
+        "frame": 8,
+        "bone": "forearm.L",
+        "errorPixels": 2.414981319828148e-05
+      },
+      {
+        "frame": 9,
+        "bone": "forearm.L",
+        "errorPixels": 1.722563921755642e-05
+      },
+      {
+        "frame": 10,
+        "bone": "forearm.L",
+        "errorPixels": 2.7479228084991282e-05
+      },
+      {
+        "frame": 11,
+        "bone": "forearm.L",
+        "errorPixels": 1.7284935913459643e-05
+      },
+      {
+        "frame": 12,
+        "bone": "forearm.L",
+        "errorPixels": 1.3571023436315257e-05
+      },
+      {
+        "frame": 13,
+        "bone": "forearm.L",
+        "errorPixels": 2.1457672119140625e-05
+      },
+      {
+        "frame": 14,
+        "bone": "forearm.L",
+        "errorPixels": 1.3795353070725853e-05
+      },
+      {
+        "frame": 15,
+        "bone": "forearm.L",
+        "errorPixels": 1.6057451477511154e-05
+      },
+      {
+        "frame": 16,
+        "bone": "forearm.L",
+        "errorPixels": 1.3266017668956333e-05
+      },
+      {
+        "frame": 17,
+        "bone": "forearm.L",
+        "errorPixels": 1.769444972541759e-05
+      },
+      {
+        "frame": 18,
+        "bone": "forearm.L",
+        "errorPixels": 8.58306884765625e-06
+      },
+      {
+        "frame": 19,
+        "bone": "forearm.L",
+        "errorPixels": 1.2874603271484375e-05
+      },
+      {
+        "frame": 20,
+        "bone": "forearm.L",
+        "errorPixels": 2.7812321799121256e-05
+      },
+      {
+        "frame": 21,
+        "bone": "forearm.L",
+        "errorPixels": 9.159742694997094e-06
+      },
+      {
+        "frame": 22,
+        "bone": "forearm.L",
+        "errorPixels": 1.1263858614938467e-05
+      },
+      {
+        "frame": 23,
+        "bone": "forearm.L",
+        "errorPixels": 2.2527717229876933e-05
+      },
+      {
+        "frame": 24,
+        "bone": "forearm.L",
+        "errorPixels": 1.7520115919946515e-05
+      },
+      {
+        "frame": 25,
+        "bone": "forearm.L",
+        "errorPixels": 7.703540049268489e-06
+      },
+      {
+        "frame": 26,
+        "bone": "forearm.L",
+        "errorPixels": 1.2305725002826633e-05
+      },
+      {
+        "frame": 27,
+        "bone": "forearm.L",
+        "errorPixels": 1.0512069551967908e-05
+      }
+    ],
+    "Attack_w_28f": [
+      {
+        "frame": 0,
+        "bone": "forearm.L",
+        "errorPixels": 1.0512069551967908e-05
+      },
+      {
+        "frame": 1,
+        "bone": "forearm.L",
+        "errorPixels": 1.940440173089581e-05
+      },
+      {
+        "frame": 2,
+        "bone": "forearm.L",
+        "errorPixels": 1.1533152220199417e-05
+      },
+      {
+        "frame": 3,
+        "bone": "forearm.L",
+        "errorPixels": 1.6247487103844472e-05
+      },
+      {
+        "frame": 4,
+        "bone": "forearm.L",
+        "errorPixels": 1.4376462394410453e-05
+      },
+      {
+        "frame": 5,
+        "bone": "forearm.L",
+        "errorPixels": 2.1694780666498804e-05
+      },
+      {
+        "frame": 6,
+        "bone": "forearm.L",
+        "errorPixels": 1.8815440804432732e-05
+      },
+      {
+        "frame": 7,
+        "bone": "forearm.L",
+        "errorPixels": 1.7520115919946515e-05
+      },
+      {
+        "frame": 8,
+        "bone": "forearm.L",
+        "errorPixels": 2.414981319828148e-05
+      },
+      {
+        "frame": 9,
+        "bone": "forearm.L",
+        "errorPixels": 1.722563921755642e-05
+      },
+      {
+        "frame": 10,
+        "bone": "forearm.L",
+        "errorPixels": 2.7479228084991282e-05
+      },
+      {
+        "frame": 11,
+        "bone": "forearm.L",
+        "errorPixels": 1.7284935913459643e-05
+      },
+      {
+        "frame": 12,
+        "bone": "forearm.L",
+        "errorPixels": 1.3571023436315257e-05
+      },
+      {
+        "frame": 13,
+        "bone": "forearm.L",
+        "errorPixels": 2.1457672119140625e-05
+      },
+      {
+        "frame": 14,
+        "bone": "forearm.L",
+        "errorPixels": 1.3795353070725853e-05
+      },
+      {
+        "frame": 15,
+        "bone": "forearm.L",
+        "errorPixels": 1.6057451477511154e-05
+      },
+      {
+        "frame": 16,
+        "bone": "forearm.L",
+        "errorPixels": 1.3266017668956333e-05
+      },
+      {
+        "frame": 17,
+        "bone": "forearm.L",
+        "errorPixels": 1.769444972541759e-05
+      },
+      {
+        "frame": 18,
+        "bone": "forearm.L",
+        "errorPixels": 8.58306884765625e-06
+      },
+      {
+        "frame": 19,
+        "bone": "forearm.L",
+        "errorPixels": 1.2874603271484375e-05
+      },
+      {
+        "frame": 20,
+        "bone": "forearm.L",
+        "errorPixels": 2.7812321799121256e-05
+      },
+      {
+        "frame": 21,
+        "bone": "forearm.L",
+        "errorPixels": 9.159742694997094e-06
+      },
+      {
+        "frame": 22,
+        "bone": "forearm.L",
+        "errorPixels": 1.1263858614938467e-05
+      },
+      {
+        "frame": 23,
+        "bone": "forearm.L",
+        "errorPixels": 2.2527717229876933e-05
+      },
+      {
+        "frame": 24,
+        "bone": "forearm.L",
+        "errorPixels": 1.7520115919946515e-05
+      },
+      {
+        "frame": 25,
+        "bone": "forearm.L",
+        "errorPixels": 7.703540049268489e-06
+      },
+      {
+        "frame": 26,
+        "bone": "forearm.L",
+        "errorPixels": 1.2305725002826633e-05
+      },
+      {
+        "frame": 27,
+        "bone": "forearm.L",
+        "errorPixels": 1.0512069551967908e-05
+      }
+    ],
+    "Walk_s_16f": [
+      {
+        "frame": 0,
+        "bone": "shin.R",
+        "errorPixels": 6.397441799640054e-06
+      },
+      {
+        "frame": 0,
+        "bone": "forearm.R",
+        "errorPixels": 1.2919229413167316e-05
+      },
+      {
+        "frame": 0,
+        "bone": "shin.L",
+        "errorPixels": 1.4588411846903184e-05
+      },
+      {
+        "frame": 0,
+        "bone": "forearm.L",
+        "errorPixels": 1.3869323322533596e-05
+      },
+      {
+        "frame": 1,
+        "bone": "shin.R",
+        "errorPixels": 7.835234034135333e-06
+      },
+      {
+        "frame": 1,
+        "bone": "forearm.R",
+        "errorPixels": 7.908348222075455e-06
+      },
+      {
+        "frame": 1,
+        "bone": "shin.L",
+        "errorPixels": 1.465838065046253e-05
+      },
+      {
+        "frame": 1,
+        "bone": "forearm.L",
+        "errorPixels": 1.2874603271484375e-05
+      },
+      {
+        "frame": 2,
+        "bone": "shin.R",
+        "errorPixels": 1.3266017668956333e-05
+      },
+      {
+        "frame": 2,
+        "bone": "forearm.R",
+        "errorPixels": 6.397441799640054e-06
+      },
+      {
+        "frame": 2,
+        "bone": "shin.L",
+        "errorPixels": 1.815115576808384e-05
+      },
+      {
+        "frame": 2,
+        "bone": "forearm.L",
+        "errorPixels": 1.2552687245453055e-05
+      },
+      {
+        "frame": 3,
+        "bone": "shin.R",
+        "errorPixels": 7.703540049268489e-06
+      },
+      {
+        "frame": 3,
+        "bone": "forearm.R",
+        "errorPixels": 1.0013580322265625e-05
+      },
+      {
+        "frame": 3,
+        "bone": "shin.L",
+        "errorPixels": 9.047348957543505e-06
+      },
+      {
+        "frame": 3,
+        "bone": "forearm.L",
+        "errorPixels": 9.27077393304042e-06
+      },
+      {
+        "frame": 4,
+        "bone": "shin.R",
+        "errorPixels": 8.21766278248505e-06
+      },
+      {
+        "frame": 4,
+        "bone": "forearm.R",
+        "errorPixels": 7.703540049268489e-06
+      },
+      {
+        "frame": 4,
+        "bone": "shin.L",
+        "errorPixels": 1.401609273595721e-05
+      },
+      {
+        "frame": 4,
+        "bone": "forearm.L",
+        "errorPixels": 6.709693565116066e-06
+      },
+      {
+        "frame": 5,
+        "bone": "shin.R",
+        "errorPixels": 7.008046367978605e-06
+      },
+      {
+        "frame": 5,
+        "bone": "forearm.R",
+        "errorPixels": 1.4376462394410453e-05
+      },
+      {
+        "frame": 5,
+        "bone": "shin.L",
+        "errorPixels": 1.0704967651674103e-05
+      },
+      {
+        "frame": 5,
+        "bone": "forearm.L",
+        "errorPixels": 1.5539332138824773e-05
+      },
+      {
+        "frame": 6,
+        "bone": "shin.R",
+        "errorPixels": 1.4588411846903184e-05
+      },
+      {
+        "frame": 6,
+        "bone": "forearm.R",
+        "errorPixels": 1.3419387130232132e-05
+      },
+      {
+        "frame": 6,
+        "bone": "shin.L",
+        "errorPixels": 2.1121248808240988e-05
+      },
+      {
+        "frame": 6,
+        "bone": "forearm.L",
+        "errorPixels": 1.1989870987587126e-05
+      },
+      {
+        "frame": 7,
+        "bone": "shin.R",
+        "errorPixels": 1.0315564943687407e-05
+      },
+      {
+        "frame": 7,
+        "bone": "forearm.R",
+        "errorPixels": 1.5800515676289455e-05
+      },
+      {
+        "frame": 7,
+        "bone": "shin.L",
+        "errorPixels": 1.5340526525636112e-05
+      },
+      {
+        "frame": 7,
+        "bone": "forearm.L",
+        "errorPixels": 1.2973564014828483e-05
+      },
+      {
+        "frame": 8,
+        "bone": "shin.R",
+        "errorPixels": 1.1882720751168359e-05
+      },
+      {
+        "frame": 8,
+        "bone": "forearm.R",
+        "errorPixels": 1.0800124791055798e-05
+      },
+      {
+        "frame": 8,
+        "bone": "shin.L",
+        "errorPixels": 7.835234034135333e-06
+      },
+      {
+        "frame": 8,
+        "bone": "forearm.L",
+        "errorPixels": 1.4376462394410453e-05
+      },
+      {
+        "frame": 9,
+        "bone": "shin.R",
+        "errorPixels": 1.3266017668956333e-05
+      },
+      {
+        "frame": 9,
+        "bone": "forearm.R",
+        "errorPixels": 1.2953832347112776e-05
+      },
+      {
+        "frame": 9,
+        "bone": "shin.L",
+        "errorPixels": 1.6804704844194502e-05
+      },
+      {
+        "frame": 9,
+        "bone": "forearm.L",
+        "errorPixels": 1.916898720253572e-05
+      },
+      {
+        "frame": 10,
+        "bone": "shin.R",
+        "errorPixels": 1.465838065046253e-05
+      },
+      {
+        "frame": 10,
+        "bone": "forearm.R",
+        "errorPixels": 1.3495418260655313e-05
+      },
+      {
+        "frame": 10,
+        "bone": "shin.L",
+        "errorPixels": 1.8319485389994188e-05
+      },
+      {
+        "frame": 10,
+        "bone": "forearm.L",
+        "errorPixels": 1.0013580322265625e-05
+      },
+      {
+        "frame": 11,
+        "bone": "shin.R",
+        "errorPixels": 8.341243593471481e-06
+      },
+      {
+        "frame": 11,
+        "bone": "forearm.R",
+        "errorPixels": 6.55542711490036e-06
+      },
+      {
+        "frame": 11,
+        "bone": "shin.L",
+        "errorPixels": 1.5670468068270667e-05
+      },
+      {
+        "frame": 11,
+        "bone": "forearm.L",
+        "errorPixels": 7.603272780943859e-06
+      },
+      {
+        "frame": 12,
+        "bone": "shin.R",
+        "errorPixels": 9.047348957543505e-06
+      },
+      {
+        "frame": 12,
+        "bone": "forearm.R",
+        "errorPixels": 6.709693565116066e-06
+      },
+      {
+        "frame": 12,
+        "bone": "shin.L",
+        "errorPixels": 1.3571023436315257e-05
+      },
+      {
+        "frame": 12,
+        "bone": "forearm.L",
+        "errorPixels": 1.0704967651674103e-05
+      },
+      {
+        "frame": 13,
+        "bone": "shin.R",
+        "errorPixels": 6.397441799640054e-06
+      },
+      {
+        "frame": 13,
+        "bone": "forearm.R",
+        "errorPixels": 9.187626298903319e-06
+      },
+      {
+        "frame": 13,
+        "bone": "shin.L",
+        "errorPixels": 1.5473347415531113e-05
+      },
+      {
+        "frame": 13,
+        "bone": "forearm.L",
+        "errorPixels": 1.2874603271484375e-05
+      },
+      {
+        "frame": 14,
+        "bone": "shin.R",
+        "errorPixels": 1.0800124791055798e-05
+      },
+      {
+        "frame": 14,
+        "bone": "forearm.R",
+        "errorPixels": 1.0512069551967908e-05
+      },
+      {
+        "frame": 14,
+        "bone": "shin.L",
+        "errorPixels": 1.2552687245453055e-05
+      },
+      {
+        "frame": 14,
+        "bone": "forearm.L",
+        "errorPixels": 1.5407080098536978e-05
+      },
+      {
+        "frame": 15,
+        "bone": "shin.R",
+        "errorPixels": 9.159742694997094e-06
+      },
+      {
+        "frame": 15,
+        "bone": "forearm.R",
+        "errorPixels": 9.159742694997094e-06
+      },
+      {
+        "frame": 15,
+        "bone": "shin.L",
+        "errorPixels": 7.008046367978605e-06
+      },
+      {
+        "frame": 15,
+        "bone": "forearm.L",
+        "errorPixels": 1.4728017055016042e-05
+      }
+    ],
+    "Walk_sw_16f": [
+      {
+        "frame": 0,
+        "bone": "shin.R",
+        "errorPixels": 6.397441799640054e-06
+      },
+      {
+        "frame": 0,
+        "bone": "forearm.R",
+        "errorPixels": 1.0800124791055798e-05
+      },
+      {
+        "frame": 0,
+        "bone": "shin.L",
+        "errorPixels": 1.4588411846903184e-05
+      },
+      {
+        "frame": 0,
+        "bone": "forearm.L",
+        "errorPixels": 1.3188664136828738e-05
+      },
+      {
+        "frame": 1,
+        "bone": "shin.R",
+        "errorPixels": 7.835234034135333e-06
+      },
+      {
+        "frame": 1,
+        "bone": "forearm.R",
+        "errorPixels": 1.3208044990982571e-05
+      },
+      {
+        "frame": 1,
+        "bone": "shin.L",
+        "errorPixels": 1.465838065046253e-05
+      },
+      {
+        "frame": 1,
+        "bone": "forearm.L",
+        "errorPixels": 1.722563921755642e-05
+      },
+      {
+        "frame": 2,
+        "bone": "shin.R",
+        "errorPixels": 1.3266017668956333e-05
+      },
+      {
+        "frame": 2,
+        "bone": "forearm.R",
+        "errorPixels": 7.329190325231265e-06
+      },
+      {
+        "frame": 2,
+        "bone": "shin.L",
+        "errorPixels": 1.815115576808384e-05
+      },
+      {
+        "frame": 2,
+        "bone": "forearm.L",
+        "errorPixels": 1.2138292371137481e-05
+      },
+      {
+        "frame": 3,
+        "bone": "shin.R",
+        "errorPixels": 7.703540049268489e-06
+      },
+      {
+        "frame": 3,
+        "bone": "forearm.R",
+        "errorPixels": 1.6247487103844472e-05
+      },
+      {
+        "frame": 3,
+        "bone": "shin.L",
+        "errorPixels": 9.047348957543505e-06
+      },
+      {
+        "frame": 3,
+        "bone": "forearm.L",
+        "errorPixels": 6.397441799640054e-06
+      },
+      {
+        "frame": 4,
+        "bone": "shin.R",
+        "errorPixels": 8.21766278248505e-06
+      },
+      {
+        "frame": 4,
+        "bone": "forearm.R",
+        "errorPixels": 6.55542711490036e-06
+      },
+      {
+        "frame": 4,
+        "bone": "shin.L",
+        "errorPixels": 1.401609273595721e-05
+      },
+      {
+        "frame": 4,
+        "bone": "forearm.L",
+        "errorPixels": 1.063304096268547e-05
+      },
+      {
+        "frame": 5,
+        "bone": "shin.R",
+        "errorPixels": 7.008046367978605e-06
+      },
+      {
+        "frame": 5,
+        "bone": "forearm.R",
+        "errorPixels": 1.0704967651674103e-05
+      },
+      {
+        "frame": 5,
+        "bone": "shin.L",
+        "errorPixels": 1.0704967651674103e-05
+      },
+      {
+        "frame": 5,
+        "bone": "forearm.L",
+        "errorPixels": 1.7061510718169065e-05
+      },
+      {
+        "frame": 6,
+        "bone": "shin.R",
+        "errorPixels": 1.4588411846903184e-05
+      },
+      {
+        "frame": 6,
+        "bone": "forearm.R",
+        "errorPixels": 1.311085422980072e-05
+      },
+      {
+        "frame": 6,
+        "bone": "shin.L",
+        "errorPixels": 2.1121248808240988e-05
+      },
+      {
+        "frame": 6,
+        "bone": "forearm.L",
+        "errorPixels": 1.4322984977603521e-05
+      },
+      {
+        "frame": 7,
+        "bone": "shin.R",
+        "errorPixels": 1.0315564943687407e-05
+      },
+      {
+        "frame": 7,
+        "bone": "forearm.R",
+        "errorPixels": 9.596162699460081e-06
+      },
+      {
+        "frame": 7,
+        "bone": "shin.L",
+        "errorPixels": 1.5340526525636112e-05
+      },
+      {
+        "frame": 7,
+        "bone": "forearm.L",
+        "errorPixels": 1.599760240054968e-05
+      },
+      {
+        "frame": 8,
+        "bone": "shin.R",
+        "errorPixels": 1.1882720751168359e-05
+      },
+      {
+        "frame": 8,
+        "bone": "forearm.R",
+        "errorPixels": 1.4866311329002281e-05
+      },
+      {
+        "frame": 8,
+        "bone": "shin.L",
+        "errorPixels": 7.835234034135333e-06
+      },
+      {
+        "frame": 8,
+        "bone": "forearm.L",
+        "errorPixels": 1.769444972541759e-05
+      },
+      {
+        "frame": 9,
+        "bone": "shin.R",
+        "errorPixels": 1.3266017668956333e-05
+      },
+      {
+        "frame": 9,
+        "bone": "forearm.R",
+        "errorPixels": 1.1796299816945058e-05
+      },
+      {
+        "frame": 9,
+        "bone": "shin.L",
+        "errorPixels": 1.6804704844194502e-05
+      },
+      {
+        "frame": 9,
+        "bone": "forearm.L",
+        "errorPixels": 1.8013229741282027e-05
+      },
+      {
+        "frame": 10,
+        "bone": "shin.R",
+        "errorPixels": 1.465838065046253e-05
+      },
+      {
+        "frame": 10,
+        "bone": "forearm.R",
+        "errorPixels": 1.3869323322533596e-05
+      },
+      {
+        "frame": 10,
+        "bone": "shin.L",
+        "errorPixels": 1.8319485389994188e-05
+      },
+      {
+        "frame": 10,
+        "bone": "forearm.L",
+        "errorPixels": 6.4373016357421875e-06
+      },
+      {
+        "frame": 11,
+        "bone": "shin.R",
+        "errorPixels": 8.341243593471481e-06
+      },
+      {
+        "frame": 11,
+        "bone": "forearm.R",
+        "errorPixels": 2.0230487285229138e-06
+      },
+      {
+        "frame": 11,
+        "bone": "shin.L",
+        "errorPixels": 1.5670468068270667e-05
+      },
+      {
+        "frame": 11,
+        "bone": "forearm.L",
+        "errorPixels": 8.371853764571876e-06
+      },
+      {
+        "frame": 12,
+        "bone": "shin.R",
+        "errorPixels": 9.047348957543505e-06
+      },
+      {
+        "frame": 12,
+        "bone": "forearm.R",
+        "errorPixels": 5.58632589047431e-06
+      },
+      {
+        "frame": 12,
+        "bone": "shin.L",
+        "errorPixels": 1.3571023436315257e-05
+      },
+      {
+        "frame": 12,
+        "bone": "forearm.L",
+        "errorPixels": 4.0460974570458275e-06
+      },
+      {
+        "frame": 13,
+        "bone": "shin.R",
+        "errorPixels": 6.397441799640054e-06
+      },
+      {
+        "frame": 13,
+        "bone": "forearm.R",
+        "errorPixels": 9.07557788404192e-06
+      },
+      {
+        "frame": 13,
+        "bone": "shin.L",
+        "errorPixels": 1.5473347415531113e-05
+      },
+      {
+        "frame": 13,
+        "bone": "forearm.L",
+        "errorPixels": 1.2138292371137481e-05
+      },
+      {
+        "frame": 14,
+        "bone": "shin.R",
+        "errorPixels": 1.0800124791055798e-05
+      },
+      {
+        "frame": 14,
+        "bone": "forearm.R",
+        "errorPixels": 7.294205923451592e-06
+      },
+      {
+        "frame": 14,
+        "bone": "shin.L",
+        "errorPixels": 1.2552687245453055e-05
+      },
+      {
+        "frame": 14,
+        "bone": "forearm.L",
+        "errorPixels": 1.674370752914375e-05
+      },
+      {
+        "frame": 15,
+        "bone": "shin.R",
+        "errorPixels": 9.159742694997094e-06
+      },
+      {
+        "frame": 15,
+        "bone": "forearm.R",
+        "errorPixels": 8.58306884765625e-06
+      },
+      {
+        "frame": 15,
+        "bone": "shin.L",
+        "errorPixels": 7.008046367978605e-06
+      },
+      {
+        "frame": 15,
+        "bone": "forearm.L",
+        "errorPixels": 1.820743855670622e-05
+      }
+    ],
+    "Walk_w_16f": [
+      {
+        "frame": 0,
+        "bone": "shin.R",
+        "errorPixels": 6.397441799640054e-06
+      },
+      {
+        "frame": 0,
+        "bone": "forearm.R",
+        "errorPixels": 1.056450293502362e-05
+      },
+      {
+        "frame": 0,
+        "bone": "shin.L",
+        "errorPixels": 1.4588411846903184e-05
+      },
+      {
+        "frame": 0,
+        "bone": "forearm.L",
+        "errorPixels": 1.2305725002826633e-05
+      },
+      {
+        "frame": 1,
+        "bone": "shin.R",
+        "errorPixels": 7.835234034135333e-06
+      },
+      {
+        "frame": 1,
+        "bone": "forearm.R",
+        "errorPixels": 1.1882720751168359e-05
+      },
+      {
+        "frame": 1,
+        "bone": "shin.L",
+        "errorPixels": 1.465838065046253e-05
+      },
+      {
+        "frame": 1,
+        "bone": "forearm.L",
+        "errorPixels": 1.5473347415531113e-05
+      },
+      {
+        "frame": 2,
+        "bone": "shin.R",
+        "errorPixels": 1.3266017668956333e-05
+      },
+      {
+        "frame": 2,
+        "bone": "forearm.R",
+        "errorPixels": 6.8698070212478205e-06
+      },
+      {
+        "frame": 2,
+        "bone": "shin.L",
+        "errorPixels": 1.815115576808384e-05
+      },
+      {
+        "frame": 2,
+        "bone": "forearm.L",
+        "errorPixels": 1.2138292371137481e-05
+      },
+      {
+        "frame": 3,
+        "bone": "shin.R",
+        "errorPixels": 7.703540049268489e-06
+      },
+      {
+        "frame": 3,
+        "bone": "forearm.R",
+        "errorPixels": 1.3495418260655313e-05
+      },
+      {
+        "frame": 3,
+        "bone": "shin.L",
+        "errorPixels": 9.047348957543505e-06
+      },
+      {
+        "frame": 3,
+        "bone": "forearm.L",
+        "errorPixels": 8.70146159691556e-06
+      },
+      {
+        "frame": 4,
+        "bone": "shin.R",
+        "errorPixels": 8.21766278248505e-06
+      },
+      {
+        "frame": 4,
+        "bone": "forearm.R",
+        "errorPixels": 5.157782471843704e-06
+      },
+      {
+        "frame": 4,
+        "bone": "shin.L",
+        "errorPixels": 1.401609273595721e-05
+      },
+      {
+        "frame": 4,
+        "bone": "forearm.L",
+        "errorPixels": 5.766576110099708e-06
+      },
+      {
+        "frame": 5,
+        "bone": "shin.R",
+        "errorPixels": 7.008046367978605e-06
+      },
+      {
+        "frame": 5,
+        "bone": "forearm.R",
+        "errorPixels": 7.008046367978605e-06
+      },
+      {
+        "frame": 5,
+        "bone": "shin.L",
+        "errorPixels": 1.0704967651674103e-05
+      },
+      {
+        "frame": 5,
+        "bone": "forearm.L",
+        "errorPixels": 1.7981250414814762e-05
+      },
+      {
+        "frame": 6,
+        "bone": "shin.R",
+        "errorPixels": 1.4588411846903184e-05
+      },
+      {
+        "frame": 6,
+        "bone": "forearm.R",
+        "errorPixels": 1.966628134470108e-05
+      },
+      {
+        "frame": 6,
+        "bone": "shin.L",
+        "errorPixels": 2.1121248808240988e-05
+      },
+      {
+        "frame": 6,
+        "bone": "forearm.L",
+        "errorPixels": 1.0993785487846897e-05
+      },
+      {
+        "frame": 7,
+        "bone": "shin.R",
+        "errorPixels": 1.0315564943687407e-05
+      },
+      {
+        "frame": 7,
+        "bone": "forearm.R",
+        "errorPixels": 1.0414280733032968e-05
+      },
+      {
+        "frame": 7,
+        "bone": "shin.L",
+        "errorPixels": 1.5340526525636112e-05
+      },
+      {
+        "frame": 7,
+        "bone": "forearm.L",
+        "errorPixels": 1.4510395452023754e-05
+      },
+      {
+        "frame": 8,
+        "bone": "shin.R",
+        "errorPixels": 1.1882720751168359e-05
+      },
+      {
+        "frame": 8,
+        "bone": "forearm.R",
+        "errorPixels": 1.3869323322533596e-05
+      },
+      {
+        "frame": 8,
+        "bone": "shin.L",
+        "errorPixels": 7.835234034135333e-06
+      },
+      {
+        "frame": 8,
+        "bone": "forearm.L",
+        "errorPixels": 1.9301968243380025e-05
+      },
+      {
+        "frame": 9,
+        "bone": "shin.R",
+        "errorPixels": 1.3266017668956333e-05
+      },
+      {
+        "frame": 9,
+        "bone": "forearm.R",
+        "errorPixels": 6.397441799640054e-06
+      },
+      {
+        "frame": 9,
+        "bone": "shin.L",
+        "errorPixels": 1.6804704844194502e-05
+      },
+      {
+        "frame": 9,
+        "bone": "forearm.L",
+        "errorPixels": 1.5003330919792435e-05
+      },
+      {
+        "frame": 10,
+        "bone": "shin.R",
+        "errorPixels": 1.465838065046253e-05
+      },
+      {
+        "frame": 10,
+        "bone": "forearm.R",
+        "errorPixels": 1.1882720751168359e-05
+      },
+      {
+        "frame": 10,
+        "bone": "shin.L",
+        "errorPixels": 1.8319485389994188e-05
+      },
+      {
+        "frame": 10,
+        "bone": "forearm.L",
+        "errorPixels": 1.053637494754045e-05
+      },
+      {
+        "frame": 11,
+        "bone": "shin.R",
+        "errorPixels": 8.341243593471481e-06
+      },
+      {
+        "frame": 11,
+        "bone": "forearm.R",
+        "errorPixels": 7.294205923451592e-06
+      },
+      {
+        "frame": 11,
+        "bone": "shin.L",
+        "errorPixels": 1.5670468068270667e-05
+      },
+      {
+        "frame": 11,
+        "bone": "forearm.L",
+        "errorPixels": 4.579871347498547e-06
+      },
+      {
+        "frame": 12,
+        "bone": "shin.R",
+        "errorPixels": 9.047348957543505e-06
+      },
+      {
+        "frame": 12,
+        "bone": "forearm.R",
+        "errorPixels": 9.488939639154624e-06
+      },
+      {
+        "frame": 12,
+        "bone": "shin.L",
+        "errorPixels": 1.3571023436315257e-05
+      },
+      {
+        "frame": 12,
+        "bone": "forearm.L",
+        "errorPixels": 1.430511474609375e-05
+      },
+      {
+        "frame": 13,
+        "bone": "shin.R",
+        "errorPixels": 6.397441799640054e-06
+      },
+      {
+        "frame": 13,
+        "bone": "forearm.R",
+        "errorPixels": 5.898149908472529e-06
+      },
+      {
+        "frame": 13,
+        "bone": "shin.L",
+        "errorPixels": 1.5473347415531113e-05
+      },
+      {
+        "frame": 13,
+        "bone": "forearm.L",
+        "errorPixels": 8.58306884765625e-06
+      },
+      {
+        "frame": 14,
+        "bone": "shin.R",
+        "errorPixels": 1.0800124791055798e-05
+      },
+      {
+        "frame": 14,
+        "bone": "forearm.R",
+        "errorPixels": 1.2919229413167316e-05
+      },
+      {
+        "frame": 14,
+        "bone": "shin.L",
+        "errorPixels": 1.2552687245453055e-05
+      },
+      {
+        "frame": 14,
+        "bone": "forearm.L",
+        "errorPixels": 1.2222295396782202e-05
+      },
+      {
+        "frame": 15,
+        "bone": "shin.R",
+        "errorPixels": 9.159742694997094e-06
+      },
+      {
+        "frame": 15,
+        "bone": "forearm.R",
+        "errorPixels": 8.100093593291849e-06
+      },
+      {
+        "frame": 15,
+        "bone": "shin.L",
+        "errorPixels": 7.008046367978605e-06
+      },
+      {
+        "frame": 15,
+        "bone": "forearm.L",
+        "errorPixels": 1.854154786608084e-05
+      }
+    ],
+    "Walk_nw_16f": [
+      {
+        "frame": 0,
+        "bone": "shin.R",
+        "errorPixels": 6.397441799640054e-06
+      },
+      {
+        "frame": 0,
+        "bone": "forearm.R",
+        "errorPixels": 1.4939259462980334e-05
+      },
+      {
+        "frame": 0,
+        "bone": "shin.L",
+        "errorPixels": 1.4588411846903184e-05
+      },
+      {
+        "frame": 0,
+        "bone": "forearm.L",
+        "errorPixels": 1.674370752914375e-05
+      },
+      {
+        "frame": 1,
+        "bone": "shin.R",
+        "errorPixels": 7.835234034135333e-06
+      },
+      {
+        "frame": 1,
+        "bone": "forearm.R",
+        "errorPixels": 1.2874603271484375e-05
+      },
+      {
+        "frame": 1,
+        "bone": "shin.L",
+        "errorPixels": 1.465838065046253e-05
+      },
+      {
+        "frame": 1,
+        "bone": "forearm.L",
+        "errorPixels": 2.0680664484216157e-05
+      },
+      {
+        "frame": 2,
+        "bone": "shin.R",
+        "errorPixels": 1.3266017668956333e-05
+      },
+      {
+        "frame": 2,
+        "bone": "forearm.R",
+        "errorPixels": 6.398066519313399e-06
+      },
+      {
+        "frame": 2,
+        "bone": "shin.L",
+        "errorPixels": 1.815115576808384e-05
+      },
+      {
+        "frame": 2,
+        "bone": "forearm.L",
+        "errorPixels": 8.61281960877821e-06
+      },
+      {
+        "frame": 3,
+        "bone": "shin.R",
+        "errorPixels": 7.703540049268489e-06
+      },
+      {
+        "frame": 3,
+        "bone": "forearm.R",
+        "errorPixels": 1.1931057441910942e-05
+      },
+      {
+        "frame": 3,
+        "bone": "shin.L",
+        "errorPixels": 9.047348957543505e-06
+      },
+      {
+        "frame": 3,
+        "bone": "forearm.L",
+        "errorPixels": 1.1643519827914028e-05
+      },
+      {
+        "frame": 4,
+        "bone": "shin.R",
+        "errorPixels": 8.21766278248505e-06
+      },
+      {
+        "frame": 4,
+        "bone": "forearm.R",
+        "errorPixels": 6.7477091303276566e-06
+      },
+      {
+        "frame": 4,
+        "bone": "shin.L",
+        "errorPixels": 1.401609273595721e-05
+      },
+      {
+        "frame": 4,
+        "bone": "forearm.L",
+        "errorPixels": 7.996802249550069e-06
+      },
+      {
+        "frame": 5,
+        "bone": "shin.R",
+        "errorPixels": 7.008046367978605e-06
+      },
+      {
+        "frame": 5,
+        "bone": "forearm.R",
+        "errorPixels": 1.2138292371137481e-05
+      },
+      {
+        "frame": 5,
+        "bone": "shin.L",
+        "errorPixels": 1.0704967651674103e-05
+      },
+      {
+        "frame": 5,
+        "bone": "forearm.L",
+        "errorPixels": 1.4309584396178166e-05
+      },
+      {
+        "frame": 6,
+        "bone": "shin.R",
+        "errorPixels": 1.4588411846903184e-05
+      },
+      {
+        "frame": 6,
+        "bone": "forearm.R",
+        "errorPixels": 1.4588411846903184e-05
+      },
+      {
+        "frame": 6,
+        "bone": "shin.L",
+        "errorPixels": 2.1121248808240988e-05
+      },
+      {
+        "frame": 6,
+        "bone": "forearm.L",
+        "errorPixels": 9.387305795006767e-06
+      },
+      {
+        "frame": 7,
+        "bone": "shin.R",
+        "errorPixels": 1.0315564943687407e-05
+      },
+      {
+        "frame": 7,
+        "bone": "forearm.R",
+        "errorPixels": 1.4088904097265392e-05
+      },
+      {
+        "frame": 7,
+        "bone": "shin.L",
+        "errorPixels": 1.5340526525636112e-05
+      },
+      {
+        "frame": 7,
+        "bone": "forearm.L",
+        "errorPixels": 1.0202413304188755e-05
+      },
+      {
+        "frame": 8,
+        "bone": "shin.R",
+        "errorPixels": 1.1882720751168359e-05
+      },
+      {
+        "frame": 8,
+        "bone": "forearm.R",
+        "errorPixels": 1.3266017668956333e-05
+      },
+      {
+        "frame": 8,
+        "bone": "shin.L",
+        "errorPixels": 7.835234034135333e-06
+      },
+      {
+        "frame": 8,
+        "bone": "forearm.L",
+        "errorPixels": 1.4987338734483907e-05
+      },
+      {
+        "frame": 9,
+        "bone": "shin.R",
+        "errorPixels": 1.3266017668956333e-05
+      },
+      {
+        "frame": 9,
+        "bone": "forearm.R",
+        "errorPixels": 1.5800515676289455e-05
+      },
+      {
+        "frame": 9,
+        "bone": "shin.L",
+        "errorPixels": 1.6804704844194502e-05
+      },
+      {
+        "frame": 9,
+        "bone": "forearm.L",
+        "errorPixels": 2.1172657178329015e-05
+      },
+      {
+        "frame": 10,
+        "bone": "shin.R",
+        "errorPixels": 1.465838065046253e-05
+      },
+      {
+        "frame": 10,
+        "bone": "forearm.R",
+        "errorPixels": 1.581669644415091e-05
+      },
+      {
+        "frame": 10,
+        "bone": "shin.L",
+        "errorPixels": 1.8319485389994188e-05
+      },
+      {
+        "frame": 10,
+        "bone": "forearm.L",
+        "errorPixels": 9.728529817153533e-06
+      },
+      {
+        "frame": 11,
+        "bone": "shin.R",
+        "errorPixels": 8.341243593471481e-06
+      },
+      {
+        "frame": 11,
+        "bone": "forearm.R",
+        "errorPixels": 1.2552687245453055e-05
+      },
+      {
+        "frame": 11,
+        "bone": "shin.L",
+        "errorPixels": 1.5670468068270667e-05
+      },
+      {
+        "frame": 11,
+        "bone": "forearm.L",
+        "errorPixels": 3.2186508178710938e-06
+      },
+      {
+        "frame": 12,
+        "bone": "shin.R",
+        "errorPixels": 9.047348957543505e-06
+      },
+      {
+        "frame": 12,
+        "bone": "forearm.R",
+        "errorPixels": 1.1989870987587126e-05
+      },
+      {
+        "frame": 12,
+        "bone": "shin.L",
+        "errorPixels": 1.3571023436315257e-05
+      },
+      {
+        "frame": 12,
+        "bone": "forearm.L",
+        "errorPixels": 1.1989870987587126e-05
+      },
+      {
+        "frame": 13,
+        "bone": "shin.R",
+        "errorPixels": 6.397441799640054e-06
+      },
+      {
+        "frame": 13,
+        "bone": "forearm.R",
+        "errorPixels": 1.2919229413167316e-05
+      },
+      {
+        "frame": 13,
+        "bone": "shin.L",
+        "errorPixels": 1.5473347415531113e-05
+      },
+      {
+        "frame": 13,
+        "bone": "forearm.L",
+        "errorPixels": 9.596162699460081e-06
+      },
+      {
+        "frame": 14,
+        "bone": "shin.R",
+        "errorPixels": 1.0800124791055798e-05
+      },
+      {
+        "frame": 14,
+        "bone": "forearm.R",
+        "errorPixels": 9.105475227695e-06
+      },
+      {
+        "frame": 14,
+        "bone": "shin.L",
+        "errorPixels": 1.2552687245453055e-05
+      },
+      {
+        "frame": 14,
+        "bone": "forearm.L",
+        "errorPixels": 1.0704967651674103e-05
+      },
+      {
+        "frame": 15,
+        "bone": "shin.R",
+        "errorPixels": 9.159742694997094e-06
+      },
+      {
+        "frame": 15,
+        "bone": "forearm.R",
+        "errorPixels": 1.1804767236828117e-05
+      },
+      {
+        "frame": 15,
+        "bone": "shin.L",
+        "errorPixels": 7.008046367978605e-06
+      },
+      {
+        "frame": 15,
+        "bone": "forearm.L",
+        "errorPixels": 1.6926040028857087e-05
+      }
+    ],
+    "Walk_n_16f": [
+      {
+        "frame": 0,
+        "bone": "shin.R",
+        "errorPixels": 6.397441799640054e-06
+      },
+      {
+        "frame": 0,
+        "bone": "forearm.R",
+        "errorPixels": 1.2973564014828483e-05
+      },
+      {
+        "frame": 0,
+        "bone": "shin.L",
+        "errorPixels": 1.4588411846903184e-05
+      },
+      {
+        "frame": 0,
+        "bone": "forearm.L",
+        "errorPixels": 1.6986382608944774e-05
+      },
+      {
+        "frame": 1,
+        "bone": "shin.R",
+        "errorPixels": 7.835234034135333e-06
+      },
+      {
+        "frame": 1,
+        "bone": "forearm.R",
+        "errorPixels": 1.5277869245977755e-05
+      },
+      {
+        "frame": 1,
+        "bone": "shin.L",
+        "errorPixels": 1.465838065046253e-05
+      },
+      {
+        "frame": 1,
+        "bone": "forearm.L",
+        "errorPixels": 1.681991960950591e-05
+      },
+      {
+        "frame": 2,
+        "bone": "shin.R",
+        "errorPixels": 1.3266017668956333e-05
+      },
+      {
+        "frame": 2,
+        "bone": "forearm.R",
+        "errorPixels": 1.2088883290943937e-05
+      },
+      {
+        "frame": 2,
+        "bone": "shin.L",
+        "errorPixels": 1.815115576808384e-05
+      },
+      {
+        "frame": 2,
+        "bone": "forearm.L",
+        "errorPixels": 1.1968517683039792e-05
+      },
+      {
+        "frame": 3,
+        "bone": "shin.R",
+        "errorPixels": 7.703540049268489e-06
+      },
+      {
+        "frame": 3,
+        "bone": "forearm.R",
+        "errorPixels": 9.387305795006767e-06
+      },
+      {
+        "frame": 3,
+        "bone": "shin.L",
+        "errorPixels": 9.047348957543505e-06
+      },
+      {
+        "frame": 3,
+        "bone": "forearm.L",
+        "errorPixels": 5.766576110099708e-06
+      },
+      {
+        "frame": 4,
+        "bone": "shin.R",
+        "errorPixels": 8.21766278248505e-06
+      },
+      {
+        "frame": 4,
+        "bone": "forearm.R",
+        "errorPixels": 9.07557788404192e-06
+      },
+      {
+        "frame": 4,
+        "bone": "shin.L",
+        "errorPixels": 1.401609273595721e-05
+      },
+      {
+        "frame": 4,
+        "bone": "forearm.L",
+        "errorPixels": 5.58632589047431e-06
+      },
+      {
+        "frame": 5,
+        "bone": "shin.R",
+        "errorPixels": 7.008046367978605e-06
+      },
+      {
+        "frame": 5,
+        "bone": "forearm.R",
+        "errorPixels": 1.1796299816945058e-05
+      },
+      {
+        "frame": 5,
+        "bone": "shin.L",
+        "errorPixels": 1.0704967651674103e-05
+      },
+      {
+        "frame": 5,
+        "bone": "forearm.L",
+        "errorPixels": 1.840654740208307e-05
+      },
+      {
+        "frame": 6,
+        "bone": "shin.R",
+        "errorPixels": 1.4588411846903184e-05
+      },
+      {
+        "frame": 6,
+        "bone": "forearm.R",
+        "errorPixels": 1.2814860010506331e-05
+      },
+      {
+        "frame": 6,
+        "bone": "shin.L",
+        "errorPixels": 2.1121248808240988e-05
+      },
+      {
+        "frame": 6,
+        "bone": "forearm.L",
+        "errorPixels": 6.176203264893488e-06
+      },
+      {
+        "frame": 7,
+        "bone": "shin.R",
+        "errorPixels": 1.0315564943687407e-05
+      },
+      {
+        "frame": 7,
+        "bone": "forearm.R",
+        "errorPixels": 9.047348957543505e-06
+      },
+      {
+        "frame": 7,
+        "bone": "shin.L",
+        "errorPixels": 1.5340526525636112e-05
+      },
+      {
+        "frame": 7,
+        "bone": "forearm.L",
+        "errorPixels": 1.0334532732084232e-05
+      },
+      {
+        "frame": 8,
+        "bone": "shin.R",
+        "errorPixels": 1.1882720751168359e-05
+      },
+      {
+        "frame": 8,
+        "bone": "forearm.R",
+        "errorPixels": 1.4866311329002281e-05
+      },
+      {
+        "frame": 8,
+        "bone": "shin.L",
+        "errorPixels": 7.835234034135333e-06
+      },
+      {
+        "frame": 8,
+        "bone": "forearm.L",
+        "errorPixels": 1.162703147435822e-05
+      },
+      {
+        "frame": 9,
+        "bone": "shin.R",
+        "errorPixels": 1.3266017668956333e-05
+      },
+      {
+        "frame": 9,
+        "bone": "forearm.R",
+        "errorPixels": 1.3208044990982571e-05
+      },
+      {
+        "frame": 9,
+        "bone": "shin.L",
+        "errorPixels": 1.6804704844194502e-05
+      },
+      {
+        "frame": 9,
+        "bone": "forearm.L",
+        "errorPixels": 1.5489869948178087e-05
+      },
+      {
+        "frame": 10,
+        "bone": "shin.R",
+        "errorPixels": 1.465838065046253e-05
+      },
+      {
+        "frame": 10,
+        "bone": "forearm.R",
+        "errorPixels": 1.2305725002826633e-05
+      },
+      {
+        "frame": 10,
+        "bone": "shin.L",
+        "errorPixels": 1.8319485389994188e-05
+      },
+      {
+        "frame": 10,
+        "bone": "forearm.L",
+        "errorPixels": 6.894525100040048e-06
+      },
+      {
+        "frame": 11,
+        "bone": "shin.R",
+        "errorPixels": 8.341243593471481e-06
+      },
+      {
+        "frame": 11,
+        "bone": "forearm.R",
+        "errorPixels": 8.493191304472387e-06
+      },
+      {
+        "frame": 11,
+        "bone": "shin.L",
+        "errorPixels": 1.5670468068270667e-05
+      },
+      {
+        "frame": 11,
+        "bone": "forearm.L",
+        "errorPixels": 4.579871347498547e-06
+      },
+      {
+        "frame": 12,
+        "bone": "shin.R",
+        "errorPixels": 9.047348957543505e-06
+      },
+      {
+        "frame": 12,
+        "bone": "forearm.R",
+        "errorPixels": 5.170166121054039e-06
+      },
+      {
+        "frame": 12,
+        "bone": "shin.L",
+        "errorPixels": 1.3571023436315257e-05
+      },
+      {
+        "frame": 12,
+        "bone": "forearm.L",
+        "errorPixels": 1.2654165754047011e-05
+      },
+      {
+        "frame": 13,
+        "bone": "shin.R",
+        "errorPixels": 6.397441799640054e-06
+      },
+      {
+        "frame": 13,
+        "bone": "forearm.R",
+        "errorPixels": 7.736673707765556e-06
+      },
+      {
+        "frame": 13,
+        "bone": "shin.L",
+        "errorPixels": 1.5473347415531113e-05
+      },
+      {
+        "frame": 13,
+        "bone": "forearm.L",
+        "errorPixels": 1.4934978259435487e-05
+      },
+      {
+        "frame": 14,
+        "bone": "shin.R",
+        "errorPixels": 1.0800124791055798e-05
+      },
+      {
+        "frame": 14,
+        "bone": "forearm.R",
+        "errorPixels": 1.0231923321903505e-05
+      },
+      {
+        "frame": 14,
+        "bone": "shin.L",
+        "errorPixels": 1.2552687245453055e-05
+      },
+      {
+        "frame": 14,
+        "bone": "forearm.L",
+        "errorPixels": 1.5407080098536978e-05
+      },
+      {
+        "frame": 15,
+        "bone": "shin.R",
+        "errorPixels": 9.159742694997094e-06
+      },
+      {
+        "frame": 15,
+        "bone": "forearm.R",
+        "errorPixels": 6.399940312447529e-06
+      },
+      {
+        "frame": 15,
+        "bone": "shin.L",
+        "errorPixels": 7.008046367978605e-06
+      },
+      {
+        "frame": 15,
+        "bone": "forearm.L",
+        "errorPixels": 1.0512069551967908e-05
+      }
+    ],
+    "Walk_ne_16f": [
+      {
+        "frame": 0,
+        "bone": "shin.R",
+        "errorPixels": 6.397441799640054e-06
+      },
+      {
+        "frame": 0,
+        "bone": "forearm.R",
+        "errorPixels": 1.4939259462980334e-05
+      },
+      {
+        "frame": 0,
+        "bone": "shin.L",
+        "errorPixels": 1.4588411846903184e-05
+      },
+      {
+        "frame": 0,
+        "bone": "forearm.L",
+        "errorPixels": 1.674370752914375e-05
+      },
+      {
+        "frame": 1,
+        "bone": "shin.R",
+        "errorPixels": 7.835234034135333e-06
+      },
+      {
+        "frame": 1,
+        "bone": "forearm.R",
+        "errorPixels": 1.2874603271484375e-05
+      },
+      {
+        "frame": 1,
+        "bone": "shin.L",
+        "errorPixels": 1.465838065046253e-05
+      },
+      {
+        "frame": 1,
+        "bone": "forearm.L",
+        "errorPixels": 2.0680664484216157e-05
+      },
+      {
+        "frame": 2,
+        "bone": "shin.R",
+        "errorPixels": 1.3266017668956333e-05
+      },
+      {
+        "frame": 2,
+        "bone": "forearm.R",
+        "errorPixels": 6.398066519313399e-06
+      },
+      {
+        "frame": 2,
+        "bone": "shin.L",
+        "errorPixels": 1.815115576808384e-05
+      },
+      {
+        "frame": 2,
+        "bone": "forearm.L",
+        "errorPixels": 8.61281960877821e-06
+      },
+      {
+        "frame": 3,
+        "bone": "shin.R",
+        "errorPixels": 7.703540049268489e-06
+      },
+      {
+        "frame": 3,
+        "bone": "forearm.R",
+        "errorPixels": 1.1931057441910942e-05
+      },
+      {
+        "frame": 3,
+        "bone": "shin.L",
+        "errorPixels": 9.047348957543505e-06
+      },
+      {
+        "frame": 3,
+        "bone": "forearm.L",
+        "errorPixels": 1.1643519827914028e-05
+      },
+      {
+        "frame": 4,
+        "bone": "shin.R",
+        "errorPixels": 8.21766278248505e-06
+      },
+      {
+        "frame": 4,
+        "bone": "forearm.R",
+        "errorPixels": 6.7477091303276566e-06
+      },
+      {
+        "frame": 4,
+        "bone": "shin.L",
+        "errorPixels": 1.401609273595721e-05
+      },
+      {
+        "frame": 4,
+        "bone": "forearm.L",
+        "errorPixels": 7.996802249550069e-06
+      },
+      {
+        "frame": 5,
+        "bone": "shin.R",
+        "errorPixels": 7.008046367978605e-06
+      },
+      {
+        "frame": 5,
+        "bone": "forearm.R",
+        "errorPixels": 1.2138292371137481e-05
+      },
+      {
+        "frame": 5,
+        "bone": "shin.L",
+        "errorPixels": 1.0704967651674103e-05
+      },
+      {
+        "frame": 5,
+        "bone": "forearm.L",
+        "errorPixels": 1.4309584396178166e-05
+      },
+      {
+        "frame": 6,
+        "bone": "shin.R",
+        "errorPixels": 1.4588411846903184e-05
+      },
+      {
+        "frame": 6,
+        "bone": "forearm.R",
+        "errorPixels": 1.4588411846903184e-05
+      },
+      {
+        "frame": 6,
+        "bone": "shin.L",
+        "errorPixels": 2.1121248808240988e-05
+      },
+      {
+        "frame": 6,
+        "bone": "forearm.L",
+        "errorPixels": 9.387305795006767e-06
+      },
+      {
+        "frame": 7,
+        "bone": "shin.R",
+        "errorPixels": 1.0315564943687407e-05
+      },
+      {
+        "frame": 7,
+        "bone": "forearm.R",
+        "errorPixels": 1.4088904097265392e-05
+      },
+      {
+        "frame": 7,
+        "bone": "shin.L",
+        "errorPixels": 1.5340526525636112e-05
+      },
+      {
+        "frame": 7,
+        "bone": "forearm.L",
+        "errorPixels": 1.0202413304188755e-05
+      },
+      {
+        "frame": 8,
+        "bone": "shin.R",
+        "errorPixels": 1.1882720751168359e-05
+      },
+      {
+        "frame": 8,
+        "bone": "forearm.R",
+        "errorPixels": 1.3266017668956333e-05
+      },
+      {
+        "frame": 8,
+        "bone": "shin.L",
+        "errorPixels": 7.835234034135333e-06
+      },
+      {
+        "frame": 8,
+        "bone": "forearm.L",
+        "errorPixels": 1.4987338734483907e-05
+      },
+      {
+        "frame": 9,
+        "bone": "shin.R",
+        "errorPixels": 1.3266017668956333e-05
+      },
+      {
+        "frame": 9,
+        "bone": "forearm.R",
+        "errorPixels": 1.5800515676289455e-05
+      },
+      {
+        "frame": 9,
+        "bone": "shin.L",
+        "errorPixels": 1.6804704844194502e-05
+      },
+      {
+        "frame": 9,
+        "bone": "forearm.L",
+        "errorPixels": 2.1172657178329015e-05
+      },
+      {
+        "frame": 10,
+        "bone": "shin.R",
+        "errorPixels": 1.465838065046253e-05
+      },
+      {
+        "frame": 10,
+        "bone": "forearm.R",
+        "errorPixels": 1.581669644415091e-05
+      },
+      {
+        "frame": 10,
+        "bone": "shin.L",
+        "errorPixels": 1.8319485389994188e-05
+      },
+      {
+        "frame": 10,
+        "bone": "forearm.L",
+        "errorPixels": 9.728529817153533e-06
+      },
+      {
+        "frame": 11,
+        "bone": "shin.R",
+        "errorPixels": 8.341243593471481e-06
+      },
+      {
+        "frame": 11,
+        "bone": "forearm.R",
+        "errorPixels": 1.2552687245453055e-05
+      },
+      {
+        "frame": 11,
+        "bone": "shin.L",
+        "errorPixels": 1.5670468068270667e-05
+      },
+      {
+        "frame": 11,
+        "bone": "forearm.L",
+        "errorPixels": 3.2186508178710938e-06
+      },
+      {
+        "frame": 12,
+        "bone": "shin.R",
+        "errorPixels": 9.047348957543505e-06
+      },
+      {
+        "frame": 12,
+        "bone": "forearm.R",
+        "errorPixels": 1.1989870987587126e-05
+      },
+      {
+        "frame": 12,
+        "bone": "shin.L",
+        "errorPixels": 1.3571023436315257e-05
+      },
+      {
+        "frame": 12,
+        "bone": "forearm.L",
+        "errorPixels": 1.1989870987587126e-05
+      },
+      {
+        "frame": 13,
+        "bone": "shin.R",
+        "errorPixels": 6.397441799640054e-06
+      },
+      {
+        "frame": 13,
+        "bone": "forearm.R",
+        "errorPixels": 1.2919229413167316e-05
+      },
+      {
+        "frame": 13,
+        "bone": "shin.L",
+        "errorPixels": 1.5473347415531113e-05
+      },
+      {
+        "frame": 13,
+        "bone": "forearm.L",
+        "errorPixels": 9.596162699460081e-06
+      },
+      {
+        "frame": 14,
+        "bone": "shin.R",
+        "errorPixels": 1.0800124791055798e-05
+      },
+      {
+        "frame": 14,
+        "bone": "forearm.R",
+        "errorPixels": 9.105475227695e-06
+      },
+      {
+        "frame": 14,
+        "bone": "shin.L",
+        "errorPixels": 1.2552687245453055e-05
+      },
+      {
+        "frame": 14,
+        "bone": "forearm.L",
+        "errorPixels": 1.0704967651674103e-05
+      },
+      {
+        "frame": 15,
+        "bone": "shin.R",
+        "errorPixels": 9.159742694997094e-06
+      },
+      {
+        "frame": 15,
+        "bone": "forearm.R",
+        "errorPixels": 1.1804767236828117e-05
+      },
+      {
+        "frame": 15,
+        "bone": "shin.L",
+        "errorPixels": 7.008046367978605e-06
+      },
+      {
+        "frame": 15,
+        "bone": "forearm.L",
+        "errorPixels": 1.6926040028857087e-05
+      }
+    ],
+    "Walk_e_16f": [
+      {
+        "frame": 0,
+        "bone": "shin.R",
+        "errorPixels": 6.397441799640054e-06
+      },
+      {
+        "frame": 0,
+        "bone": "forearm.R",
+        "errorPixels": 1.056450293502362e-05
+      },
+      {
+        "frame": 0,
+        "bone": "shin.L",
+        "errorPixels": 1.4588411846903184e-05
+      },
+      {
+        "frame": 0,
+        "bone": "forearm.L",
+        "errorPixels": 1.2305725002826633e-05
+      },
+      {
+        "frame": 1,
+        "bone": "shin.R",
+        "errorPixels": 7.835234034135333e-06
+      },
+      {
+        "frame": 1,
+        "bone": "forearm.R",
+        "errorPixels": 1.1882720751168359e-05
+      },
+      {
+        "frame": 1,
+        "bone": "shin.L",
+        "errorPixels": 1.465838065046253e-05
+      },
+      {
+        "frame": 1,
+        "bone": "forearm.L",
+        "errorPixels": 1.5473347415531113e-05
+      },
+      {
+        "frame": 2,
+        "bone": "shin.R",
+        "errorPixels": 1.3266017668956333e-05
+      },
+      {
+        "frame": 2,
+        "bone": "forearm.R",
+        "errorPixels": 6.8698070212478205e-06
+      },
+      {
+        "frame": 2,
+        "bone": "shin.L",
+        "errorPixels": 1.815115576808384e-05
+      },
+      {
+        "frame": 2,
+        "bone": "forearm.L",
+        "errorPixels": 1.2138292371137481e-05
+      },
+      {
+        "frame": 3,
+        "bone": "shin.R",
+        "errorPixels": 7.703540049268489e-06
+      },
+      {
+        "frame": 3,
+        "bone": "forearm.R",
+        "errorPixels": 1.3495418260655313e-05
+      },
+      {
+        "frame": 3,
+        "bone": "shin.L",
+        "errorPixels": 9.047348957543505e-06
+      },
+      {
+        "frame": 3,
+        "bone": "forearm.L",
+        "errorPixels": 8.70146159691556e-06
+      },
+      {
+        "frame": 4,
+        "bone": "shin.R",
+        "errorPixels": 8.21766278248505e-06
+      },
+      {
+        "frame": 4,
+        "bone": "forearm.R",
+        "errorPixels": 5.157782471843704e-06
+      },
+      {
+        "frame": 4,
+        "bone": "shin.L",
+        "errorPixels": 1.401609273595721e-05
+      },
+      {
+        "frame": 4,
+        "bone": "forearm.L",
+        "errorPixels": 5.766576110099708e-06
+      },
+      {
+        "frame": 5,
+        "bone": "shin.R",
+        "errorPixels": 7.008046367978605e-06
+      },
+      {
+        "frame": 5,
+        "bone": "forearm.R",
+        "errorPixels": 7.008046367978605e-06
+      },
+      {
+        "frame": 5,
+        "bone": "shin.L",
+        "errorPixels": 1.0704967651674103e-05
+      },
+      {
+        "frame": 5,
+        "bone": "forearm.L",
+        "errorPixels": 1.7981250414814762e-05
+      },
+      {
+        "frame": 6,
+        "bone": "shin.R",
+        "errorPixels": 1.4588411846903184e-05
+      },
+      {
+        "frame": 6,
+        "bone": "forearm.R",
+        "errorPixels": 1.966628134470108e-05
+      },
+      {
+        "frame": 6,
+        "bone": "shin.L",
+        "errorPixels": 2.1121248808240988e-05
+      },
+      {
+        "frame": 6,
+        "bone": "forearm.L",
+        "errorPixels": 1.0993785487846897e-05
+      },
+      {
+        "frame": 7,
+        "bone": "shin.R",
+        "errorPixels": 1.0315564943687407e-05
+      },
+      {
+        "frame": 7,
+        "bone": "forearm.R",
+        "errorPixels": 1.0414280733032968e-05
+      },
+      {
+        "frame": 7,
+        "bone": "shin.L",
+        "errorPixels": 1.5340526525636112e-05
+      },
+      {
+        "frame": 7,
+        "bone": "forearm.L",
+        "errorPixels": 1.4510395452023754e-05
+      },
+      {
+        "frame": 8,
+        "bone": "shin.R",
+        "errorPixels": 1.1882720751168359e-05
+      },
+      {
+        "frame": 8,
+        "bone": "forearm.R",
+        "errorPixels": 1.3869323322533596e-05
+      },
+      {
+        "frame": 8,
+        "bone": "shin.L",
+        "errorPixels": 7.835234034135333e-06
+      },
+      {
+        "frame": 8,
+        "bone": "forearm.L",
+        "errorPixels": 1.9301968243380025e-05
+      },
+      {
+        "frame": 9,
+        "bone": "shin.R",
+        "errorPixels": 1.3266017668956333e-05
+      },
+      {
+        "frame": 9,
+        "bone": "forearm.R",
+        "errorPixels": 6.397441799640054e-06
+      },
+      {
+        "frame": 9,
+        "bone": "shin.L",
+        "errorPixels": 1.6804704844194502e-05
+      },
+      {
+        "frame": 9,
+        "bone": "forearm.L",
+        "errorPixels": 1.5003330919792435e-05
+      },
+      {
+        "frame": 10,
+        "bone": "shin.R",
+        "errorPixels": 1.465838065046253e-05
+      },
+      {
+        "frame": 10,
+        "bone": "forearm.R",
+        "errorPixels": 1.1882720751168359e-05
+      },
+      {
+        "frame": 10,
+        "bone": "shin.L",
+        "errorPixels": 1.8319485389994188e-05
+      },
+      {
+        "frame": 10,
+        "bone": "forearm.L",
+        "errorPixels": 1.053637494754045e-05
+      },
+      {
+        "frame": 11,
+        "bone": "shin.R",
+        "errorPixels": 8.341243593471481e-06
+      },
+      {
+        "frame": 11,
+        "bone": "forearm.R",
+        "errorPixels": 7.294205923451592e-06
+      },
+      {
+        "frame": 11,
+        "bone": "shin.L",
+        "errorPixels": 1.5670468068270667e-05
+      },
+      {
+        "frame": 11,
+        "bone": "forearm.L",
+        "errorPixels": 4.579871347498547e-06
+      },
+      {
+        "frame": 12,
+        "bone": "shin.R",
+        "errorPixels": 9.047348957543505e-06
+      },
+      {
+        "frame": 12,
+        "bone": "forearm.R",
+        "errorPixels": 9.488939639154624e-06
+      },
+      {
+        "frame": 12,
+        "bone": "shin.L",
+        "errorPixels": 1.3571023436315257e-05
+      },
+      {
+        "frame": 12,
+        "bone": "forearm.L",
+        "errorPixels": 1.430511474609375e-05
+      },
+      {
+        "frame": 13,
+        "bone": "shin.R",
+        "errorPixels": 6.397441799640054e-06
+      },
+      {
+        "frame": 13,
+        "bone": "forearm.R",
+        "errorPixels": 5.898149908472529e-06
+      },
+      {
+        "frame": 13,
+        "bone": "shin.L",
+        "errorPixels": 1.5473347415531113e-05
+      },
+      {
+        "frame": 13,
+        "bone": "forearm.L",
+        "errorPixels": 8.58306884765625e-06
+      },
+      {
+        "frame": 14,
+        "bone": "shin.R",
+        "errorPixels": 1.0800124791055798e-05
+      },
+      {
+        "frame": 14,
+        "bone": "forearm.R",
+        "errorPixels": 1.2919229413167316e-05
+      },
+      {
+        "frame": 14,
+        "bone": "shin.L",
+        "errorPixels": 1.2552687245453055e-05
+      },
+      {
+        "frame": 14,
+        "bone": "forearm.L",
+        "errorPixels": 1.2222295396782202e-05
+      },
+      {
+        "frame": 15,
+        "bone": "shin.R",
+        "errorPixels": 9.159742694997094e-06
+      },
+      {
+        "frame": 15,
+        "bone": "forearm.R",
+        "errorPixels": 8.100093593291849e-06
+      },
+      {
+        "frame": 15,
+        "bone": "shin.L",
+        "errorPixels": 7.008046367978605e-06
+      },
+      {
+        "frame": 15,
+        "bone": "forearm.L",
+        "errorPixels": 1.854154786608084e-05
+      }
+    ],
+    "Walk_se_16f": [
+      {
+        "frame": 0,
+        "bone": "shin.R",
+        "errorPixels": 6.397441799640054e-06
+      },
+      {
+        "frame": 0,
+        "bone": "forearm.R",
+        "errorPixels": 1.0800124791055798e-05
+      },
+      {
+        "frame": 0,
+        "bone": "shin.L",
+        "errorPixels": 1.4588411846903184e-05
+      },
+      {
+        "frame": 0,
+        "bone": "forearm.L",
+        "errorPixels": 1.3188664136828738e-05
+      },
+      {
+        "frame": 1,
+        "bone": "shin.R",
+        "errorPixels": 7.835234034135333e-06
+      },
+      {
+        "frame": 1,
+        "bone": "forearm.R",
+        "errorPixels": 1.3208044990982571e-05
+      },
+      {
+        "frame": 1,
+        "bone": "shin.L",
+        "errorPixels": 1.465838065046253e-05
+      },
+      {
+        "frame": 1,
+        "bone": "forearm.L",
+        "errorPixels": 1.722563921755642e-05
+      },
+      {
+        "frame": 2,
+        "bone": "shin.R",
+        "errorPixels": 1.3266017668956333e-05
+      },
+      {
+        "frame": 2,
+        "bone": "forearm.R",
+        "errorPixels": 7.329190325231265e-06
+      },
+      {
+        "frame": 2,
+        "bone": "shin.L",
+        "errorPixels": 1.815115576808384e-05
+      },
+      {
+        "frame": 2,
+        "bone": "forearm.L",
+        "errorPixels": 1.2138292371137481e-05
+      },
+      {
+        "frame": 3,
+        "bone": "shin.R",
+        "errorPixels": 7.703540049268489e-06
+      },
+      {
+        "frame": 3,
+        "bone": "forearm.R",
+        "errorPixels": 1.6247487103844472e-05
+      },
+      {
+        "frame": 3,
+        "bone": "shin.L",
+        "errorPixels": 9.047348957543505e-06
+      },
+      {
+        "frame": 3,
+        "bone": "forearm.L",
+        "errorPixels": 6.397441799640054e-06
+      },
+      {
+        "frame": 4,
+        "bone": "shin.R",
+        "errorPixels": 8.21766278248505e-06
+      },
+      {
+        "frame": 4,
+        "bone": "forearm.R",
+        "errorPixels": 6.55542711490036e-06
+      },
+      {
+        "frame": 4,
+        "bone": "shin.L",
+        "errorPixels": 1.401609273595721e-05
+      },
+      {
+        "frame": 4,
+        "bone": "forearm.L",
+        "errorPixels": 1.063304096268547e-05
+      },
+      {
+        "frame": 5,
+        "bone": "shin.R",
+        "errorPixels": 7.008046367978605e-06
+      },
+      {
+        "frame": 5,
+        "bone": "forearm.R",
+        "errorPixels": 1.0704967651674103e-05
+      },
+      {
+        "frame": 5,
+        "bone": "shin.L",
+        "errorPixels": 1.0704967651674103e-05
+      },
+      {
+        "frame": 5,
+        "bone": "forearm.L",
+        "errorPixels": 1.7061510718169065e-05
+      },
+      {
+        "frame": 6,
+        "bone": "shin.R",
+        "errorPixels": 1.4588411846903184e-05
+      },
+      {
+        "frame": 6,
+        "bone": "forearm.R",
+        "errorPixels": 1.311085422980072e-05
+      },
+      {
+        "frame": 6,
+        "bone": "shin.L",
+        "errorPixels": 2.1121248808240988e-05
+      },
+      {
+        "frame": 6,
+        "bone": "forearm.L",
+        "errorPixels": 1.4322984977603521e-05
+      },
+      {
+        "frame": 7,
+        "bone": "shin.R",
+        "errorPixels": 1.0315564943687407e-05
+      },
+      {
+        "frame": 7,
+        "bone": "forearm.R",
+        "errorPixels": 9.596162699460081e-06
+      },
+      {
+        "frame": 7,
+        "bone": "shin.L",
+        "errorPixels": 1.5340526525636112e-05
+      },
+      {
+        "frame": 7,
+        "bone": "forearm.L",
+        "errorPixels": 1.599760240054968e-05
+      },
+      {
+        "frame": 8,
+        "bone": "shin.R",
+        "errorPixels": 1.1882720751168359e-05
+      },
+      {
+        "frame": 8,
+        "bone": "forearm.R",
+        "errorPixels": 1.4866311329002281e-05
+      },
+      {
+        "frame": 8,
+        "bone": "shin.L",
+        "errorPixels": 7.835234034135333e-06
+      },
+      {
+        "frame": 8,
+        "bone": "forearm.L",
+        "errorPixels": 1.769444972541759e-05
+      },
+      {
+        "frame": 9,
+        "bone": "shin.R",
+        "errorPixels": 1.3266017668956333e-05
+      },
+      {
+        "frame": 9,
+        "bone": "forearm.R",
+        "errorPixels": 1.1796299816945058e-05
+      },
+      {
+        "frame": 9,
+        "bone": "shin.L",
+        "errorPixels": 1.6804704844194502e-05
+      },
+      {
+        "frame": 9,
+        "bone": "forearm.L",
+        "errorPixels": 1.8013229741282027e-05
+      },
+      {
+        "frame": 10,
+        "bone": "shin.R",
+        "errorPixels": 1.465838065046253e-05
+      },
+      {
+        "frame": 10,
+        "bone": "forearm.R",
+        "errorPixels": 1.3869323322533596e-05
+      },
+      {
+        "frame": 10,
+        "bone": "shin.L",
+        "errorPixels": 1.8319485389994188e-05
+      },
+      {
+        "frame": 10,
+        "bone": "forearm.L",
+        "errorPixels": 6.4373016357421875e-06
+      },
+      {
+        "frame": 11,
+        "bone": "shin.R",
+        "errorPixels": 8.341243593471481e-06
+      },
+      {
+        "frame": 11,
+        "bone": "forearm.R",
+        "errorPixels": 2.0230487285229138e-06
+      },
+      {
+        "frame": 11,
+        "bone": "shin.L",
+        "errorPixels": 1.5670468068270667e-05
+      },
+      {
+        "frame": 11,
+        "bone": "forearm.L",
+        "errorPixels": 8.371853764571876e-06
+      },
+      {
+        "frame": 12,
+        "bone": "shin.R",
+        "errorPixels": 9.047348957543505e-06
+      },
+      {
+        "frame": 12,
+        "bone": "forearm.R",
+        "errorPixels": 5.58632589047431e-06
+      },
+      {
+        "frame": 12,
+        "bone": "shin.L",
+        "errorPixels": 1.3571023436315257e-05
+      },
+      {
+        "frame": 12,
+        "bone": "forearm.L",
+        "errorPixels": 4.0460974570458275e-06
+      },
+      {
+        "frame": 13,
+        "bone": "shin.R",
+        "errorPixels": 6.397441799640054e-06
+      },
+      {
+        "frame": 13,
+        "bone": "forearm.R",
+        "errorPixels": 9.07557788404192e-06
+      },
+      {
+        "frame": 13,
+        "bone": "shin.L",
+        "errorPixels": 1.5473347415531113e-05
+      },
+      {
+        "frame": 13,
+        "bone": "forearm.L",
+        "errorPixels": 1.2138292371137481e-05
+      },
+      {
+        "frame": 14,
+        "bone": "shin.R",
+        "errorPixels": 1.0800124791055798e-05
+      },
+      {
+        "frame": 14,
+        "bone": "forearm.R",
+        "errorPixels": 7.294205923451592e-06
+      },
+      {
+        "frame": 14,
+        "bone": "shin.L",
+        "errorPixels": 1.2552687245453055e-05
+      },
+      {
+        "frame": 14,
+        "bone": "forearm.L",
+        "errorPixels": 1.674370752914375e-05
+      },
+      {
+        "frame": 15,
+        "bone": "shin.R",
+        "errorPixels": 9.159742694997094e-06
+      },
+      {
+        "frame": 15,
+        "bone": "forearm.R",
+        "errorPixels": 8.58306884765625e-06
+      },
+      {
+        "frame": 15,
+        "bone": "shin.L",
+        "errorPixels": 7.008046367978605e-06
+      },
+      {
+        "frame": 15,
+        "bone": "forearm.L",
+        "errorPixels": 1.820743855670622e-05
+      }
+    ]
+  },
+  "sourceReference": "authored from the existing E reference; W is the same spatial animation viewed from the other side; not mocap"
+}

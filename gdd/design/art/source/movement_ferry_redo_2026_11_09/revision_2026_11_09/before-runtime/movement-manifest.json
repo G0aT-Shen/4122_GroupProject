@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "clips": [
+    {
+      "action": "dash",
+      "direction": "ne",
+      "resource": "MovementFerry/dash_ne",
+      "source": "gdd/design/art/source/movement_ferry_redo_2026_11_09/results/18-H-dash-ne/attempt-2",
+      "count": 12,
+      "fps": 57.142857142857146,
+      "loop": false
+    },
+    {
+      "action": "dash",
+      "direction": "nw",
+      "resource": "MovementFerry/dash_nw",
+      "source": "gdd/design/art/source/movement_ferry_redo_2026_11_09/results/20-H-dash-nw/attempt-1",
+      "count": 12,
+      "fps": 57.142857142857146,
+      "loop": false
+    },
+    {
+      "action": "dash",
+      "direction": "sw",
+      "resource": "MovementFerry/dash_sw",
+      "source": "gdd/design/art/source/movement_ferry_redo_2026_11_09/results/22-H-dash-sw/attempt-1",
+      "count": 12,
+      "fps": 57.142857142857146,
+      "loop": false
+    },
+    {
+      "action": "dash",
+      "direction": "se",
+      "resource": "MovementFerry/dash_se",
+      "source": "gdd/design/art/source/movement_ferry_redo_2026_11_09/results/24-H-dash-se/attempt-1",
+      "count": 12,
+      "fps": 57.142857142857146,
+      "loop": false
+    },
+    {
+      "action": "run",
+      "direction": "sw",
+      "resource": "MovementFerry/run_sw",
+      "source": "gdd/design/art/source/movement_ferry_redo_2026_11_09/results/14-H-run-sw/attempt-1",
+      "count": 28,
+      "fps": 24,
+      "loop": true
+    },
+    {
+      "action": "run",
+      "direction": "s",
+      "resource": "MovementFerry/run_s",
+      "source": "gdd/design/art/source/movement_ferry_redo_2026_11_09/results/15-H-run-s/attempt-1",
+      "count": 16,
+      "fps": 24,
+      "loop": true
+    },
+    {
+      "action": "run",
+      "direction": "se",
+      "resource": "MovementFerry/run_se",
+      "source": "gdd/design/art/source/movement_ferry_redo_2026_11_09/results/16-H-run-se/attempt-1",
+      "count": 16,
+      "fps": 24,
+      "loop": true
+    }
+  ]
+}

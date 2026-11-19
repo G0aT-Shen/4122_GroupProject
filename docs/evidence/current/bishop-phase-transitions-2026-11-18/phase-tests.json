@@ -1,0 +1,48 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"result\":{\"Summary\":{\"Status\":\"Passed\",\"TotalTests\":5,\"PassedTests\":5,\"FailedTests\":0,\"SkippedTests\":0,\"Duration\":\"00:00:12.6259892\"},\"Results\":[{\"Name\":\"Whisper.Tests.PlayMode.BishopPhaseTransitionsPlayModeTests.BothFilmsDecodeToTheirLastFrameAtPausedGameTimeAndRestoreTheNewForms\",\"Status\":\"Passed\",\"Duration\":\"00:00:11.1050000\"},{\"Name\":\"Whisper.Tests.PlayMode.BishopPhaseTransitionsPlayModeTests.OversizedHitQueuesBothFilmsAndStartsThirdPhaseMusicOnlyAtTheSecondFilm\",\"Status\":\"Passed\",\"Duration\":\"00:00:00.2560000\"},{\"Name\":\"Whisper.Tests.PlayMode.BishopPhaseTransitionsPlayModeTests.PhaseDialogueWaitsForTheFilmAndOwnsThePauseBeforeCombatCanResume\",\"Status\":\"Passed\",\"Duration\":\"00:00:00.5620000\"},{\"Name\":\"Whisper.Tests.PlayMode.BishopPhaseTransitionsPlayModeTests.RestartCancelsTheDecoderAndANewEncounterCanTransformAgain\",\"Status\":\"Passed\",\"Duration\":\"00:00:00.4070000\"},{\"Name\":\"Whisper.Tests.PlayMode.BishopPhaseTransitionsPlayModeTests.SkippingReleasesOnlyTheFilmPauseAndLeavesOtherMenusPaused\",\"Status\":\"Passed\",\"Duration\":\"00:00:00.2200000\"}]}}"
+    }
+  ],
+  "structuredContent": {
+    "result": {
+      "Summary": {
+        "Status": "Passed",
+        "TotalTests": 5,
+        "PassedTests": 5,
+        "FailedTests": 0,
+        "SkippedTests": 0,
+        "Duration": "00:00:12.6259892"
+      },
+      "Results": [
+        {
+          "Name": "Whisper.Tests.PlayMode.BishopPhaseTransitionsPlayModeTests.BothFilmsDecodeToTheirLastFrameAtPausedGameTimeAndRestoreTheNewForms",
+          "Status": "Passed",
+          "Duration": "00:00:11.1050000"
+        },
+        {
+          "Name": "Whisper.Tests.PlayMode.BishopPhaseTransitionsPlayModeTests.OversizedHitQueuesBothFilmsAndStartsThirdPhaseMusicOnlyAtTheSecondFilm",
+          "Status": "Passed",
+          "Duration": "00:00:00.2560000"
+        },
+        {
+          "Name": "Whisper.Tests.PlayMode.BishopPhaseTransitionsPlayModeTests.PhaseDialogueWaitsForTheFilmAndOwnsThePauseBeforeCombatCanResume",
+          "Status": "Passed",
+          "Duration": "00:00:00.5620000"
+        },
+        {
+          "Name": "Whisper.Tests.PlayMode.BishopPhaseTransitionsPlayModeTests.RestartCancelsTheDecoderAndANewEncounterCanTransformAgain",
+          "Status": "Passed",
+          "Duration": "00:00:00.4070000"
+        },
+        {
+          "Name": "Whisper.Tests.PlayMode.BishopPhaseTransitionsPlayModeTests.SkippingReleasesOnlyTheFilmPauseAndLeavesOtherMenusPaused",
+          "Status": "Passed",
+          "Duration": "00:00:00.2200000"
+        }
+      ]
+    }
+  },
+  "isError": false
+}

@@ -1,0 +1,35 @@
+{
+  "id": "editor/test.run",
+  "args": {
+    "mode": "playMode",
+    "testNames": [
+      "Whisper.Tests.PlayMode.CampaignMusicPlayModeTests.EntranceThenTwoCombatWavesKeepOneCombatCueUntilTheRoomIsCleared",
+      "Whisper.Tests.PlayMode.CampaignMusicPlayModeTests.BossOnlySwitchesToVeilAtItsThirdPhaseAndReturnsToExplorationAfterCombat",
+      "Whisper.Tests.PlayMode.CampaignMusicPlayModeTests.OversizedHitRevealsAndHealsTrueFormBeforeASecondHitCanDefeatIt",
+      "Whisper.Tests.PlayMode.CampaignMusicPlayModeTests.LaterEncountersResumeCombatAfterExplorationHasReleasedItsDeck",
+      "Whisper.Tests.PlayMode.CampaignMusicPlayModeTests.MusicSliderControlsBothCrossfadeSourcesAndMenuKeepsTheCueRunningAtLowerGain",
+      "Whisper.Tests.PlayMode.CampaignMusicPlayModeTests.DeathFadesOutAndRapidRestartsOrHudReenableKeepExactlyTwoMusicSources",
+      "Whisper.Tests.PlayMode.HomeDeparturePlayModeTests.PierApproachRendersTheWholeHeroAheadOfTheOpaqueQuay",
+      "Whisper.Tests.PlayMode.HomeDeparturePlayModeTests.OrdinaryDeparturesUseTheirPreviewAndExplicitSeedsRemainReproducible",
+      "Whisper.Tests.PlayMode.HomeDeparturePlayModeTests.BoardingReachesConversationWithoutBeginningARunAndClosingReturnsToDock",
+      "Whisper.Tests.PlayMode.HomeDeparturePlayModeTests.CancellingDuringBoardingRestoresPhysicsInputAndDockWithoutStartingRun",
+      "Whisper.Tests.PlayMode.HomeDeparturePlayModeTests.ClosingConversationBeforeItsFirstRenderedFrameCancelsPendingVoice",
+      "Whisper.Tests.PlayMode.HomeDeparturePlayModeTests.FailedDepartureCannotReenterUntilFadeCompletesAndCanThenCancelRetry",
+      "Whisper.Tests.PlayMode.HomeDeparturePlayModeTests.DisablingBridgeDuringConversationRestoresPlayerWithoutStartingDisembarkation",
+      "Whisper.Tests.PlayMode.HomeDeparturePlayModeTests.DisablingCrossingAfterPlayerDestructionDoesNotAccessItsTransform",
+      "Whisper.Tests.PlayMode.HomeDeparturePlayModeTests.DepartCommitsOneRunAtArrivalAndReturningHomeResetsTheFerry",
+      "Whisper.Tests.PlayMode.MovementFerryPlayModeTests.AuthoredDirectionsHaveFootPivotsAndPreserveCardinalDashFallback",
+      "Whisper.Tests.PlayMode.MovementFerryPlayModeTests.CombinedDeathCommitsDuringTheBlackJoinAndRisesOnlyOnce",
+      "Whisper.Tests.PlayMode.MovementFerryPlayModeTests.MapHomecomingSettlesOnceAndReturnsControlWithoutVideo",
+      "Whisper.Tests.PlayMode.MovementFerryPlayModeTests.CancelledMapTransitionCannotCommitAWorldChange",
+      "Whisper.Tests.PlayMode.MovementFerryPlayModeTests.DialogueTailHoldsCaptionAndCanBeSkipped",
+      "Whisper.Tests.PlayMode.MovementFerryPlayModeTests.NaturalAndSkippedCoveredCommitsAreOpaqueAndExactlyOnce",
+      "Whisper.Tests.PlayMode.MovementFerryPlayModeTests.InvestigationCompletionSkipAndCancellationOwnOneReveal",
+      "Whisper.Tests.PlayMode.MovementFerryPlayModeTests.StudyActuallyDelaysArchiveUntilSkipAndNeverOpensTwice",
+      "Whisper.Tests.PlayMode.MovementFerryPlayModeTests.EscapeSkipsTheMovieAndStillCommitsTheSelectedDestination",
+      "Whisper.Tests.PlayMode.MovementFerryPlayModeTests.DeathHomeAndRiseSkipSettleTheRunOnceAndRestoreControls",
+      "Whisper.Tests.PlayMode.MovementFerryPlayModeTests.CancellingAndDestroyingAContinuationReleaseBothMovieTextures"
+    ],
+    "force": false
+  }
+}

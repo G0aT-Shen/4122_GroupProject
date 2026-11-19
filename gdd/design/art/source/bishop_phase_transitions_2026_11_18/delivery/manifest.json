@@ -1,0 +1,70 @@
+{
+  "developer_record": "Shen Hanyang",
+  "date": "2026-11-18",
+  "status": "user_generation_handoff_only",
+  "format": "Two independent single-shot phase-transition cutscenes, start/end-frame mode",
+  "canvas": [
+    1536,
+    864
+  ],
+  "aspect": "16:9",
+  "duration_seconds_each": 5,
+  "start_hold_seconds": 0.5,
+  "end_hold_seconds": 0.5,
+  "background_source": "Assets\\_Project\\Art\\Environment\\RoomExpansion48\\boss_01_drowned_cathedral\\composite.png",
+  "background_sha256": "5ab734167f1fa806b40a1c2fa8ee324243b7796571632fd1cbb7b3440b561eb9",
+  "background_crop": [
+    864,
+    520,
+    1632,
+    952
+  ],
+  "reference_root": [
+    768,
+    668
+  ],
+  "camera": "fixed front-facing whole-body shot using existing 2.5D cathedral backdrop",
+  "phase_inputs": [
+    {
+      "phase": 1,
+      "source": "Assets\\_Project\\Resources\\BishopP1Movement\\idle_s.png",
+      "source_sha256": "45b46ed4d60c1fd2e661b06600c4b9435a25897b730f6ed786dc40e3b9af3d9b",
+      "view": "S/front",
+      "transform": "nearest 2x, paste at (512,196); no pose edits or independent fitting"
+    },
+    {
+      "phase": 2,
+      "source": "Assets\\_Project\\Resources\\BishopP2Movement\\idle_s.png",
+      "source_sha256": "cdd25aca5662c4f7137dba1ac18b09027b993a9eef54eef36a8ee3b3517b69de",
+      "view": "S/front",
+      "transform": "nearest 2x, paste at (512,196); no pose edits or independent fitting"
+    },
+    {
+      "phase": 3,
+      "source": "Assets\\_Project\\Resources\\BishopP3Movement\\idle_s.png",
+      "source_sha256": "e86f1274cd965c2169edcf58c4fafcd0878ceda76ee351b172e0dc3844c765dc",
+      "view": "S/front",
+      "transform": "nearest 2x, paste at (512,196); no pose edits or independent fitting"
+    }
+  ],
+  "transitions": [
+    {
+      "transition": "p1_to_p2",
+      "start": "p1_to_p2\\01_start_p1.png",
+      "end": "p1_to_p2\\02_end_p2.png",
+      "start_sha256": "5f5bab75f9b7bd043f086f04fe986d3a08d6bb205fab6298bd4c51778170e69d",
+      "end_sha256": "4fd64bd05609e1e1504aa9b8633cd21c30ee960b992f585afacecefdb40d59ed",
+      "prompt_characters": 203
+    },
+    {
+      "transition": "p2_to_p3",
+      "start": "p2_to_p3\\01_start_p2.png",
+      "end": "p2_to_p3\\02_end_p3.png",
+      "start_sha256": "4fd64bd05609e1e1504aa9b8633cd21c30ee960b992f585afacecefdb40d59ed",
+      "end_sha256": "46627b1cf1418899fb9bab4e61a473fe38996f9ddb84638d34e9d82662079dbb",
+      "prompt_characters": 207
+    }
+  ],
+  "shared_p2_frame_identical": true,
+  "provenance": "Existing project cathedral artwork plus current imported user-video idle poses; deterministic Pillow composition. No model call, no video generation, no Unity runtime change."
+}

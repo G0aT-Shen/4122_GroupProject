@@ -1,0 +1,3 @@
+UnityEditor.AssetDatabase.ImportAsset("Assets/_Project/Tests/PlayMode/Whisper.Combat.PlayModeTests.asmdef",UnityEditor.ImportAssetOptions.ForceUpdate);
+UnityEditor.Compilation.CompilationPipeline.RequestScriptCompilation();
+return "Requested normal editor recompilation to rebuild test discovery; no project settings changed.";

@@ -165,7 +165,7 @@ namespace Whisper.Tests.PlayMode
             _campaign.PlayerHealth.GrantInvulnerability(999f);
         }
 
-        private void DefeatLiveEncounter()
+        private IEnumerator DefeatLiveEncounter()
         {
             for (var pass = 0; pass < 4 && _campaign.ActiveEnemyCount > 0; pass++)
             {
@@ -173,6 +173,7 @@ namespace Whisper.Tests.PlayMode
                     .Where(health => health != _campaign.PlayerHealth && !health.IsDead).ToArray();
                 Assert.That(enemies, Is.Not.Empty);
                 foreach (var enemy in enemies) enemy.ApplyDamage(int.MaxValue);
+                yield return BishopPhaseTestSupport.SkipAll(_campaign);
             }
             Assert.That(_campaign.ActiveEnemyCount, Is.Zero);
         }
@@ -187,7 +188,7 @@ namespace Whisper.Tests.PlayMode
             yield return BlessingFlowTestSupport.FinishAcceptance(_campaign);
             EnterBoss();
             yield return null;
-            DefeatLiveEncounter();
+            yield return DefeatLiveEncounter();
             yield return null;
             Assert.That(_campaign.Victory, Is.False, "The Boss reward must settle before victory.");
             Assert.That(_campaign.BlessingRewardReady, Is.True);
@@ -342,6 +343,7 @@ namespace Whisper.Tests.PlayMode
                     _campaign.RestartRun();
                     yield return null; yield return null;
                     _bridge.Facilities.Open("study");
+                    yield return FinishMovies();
                     yield return new WaitForSecondsRealtime(.2f);
                     _bridge.Presenter.Archives.RecordButton(CampaignNarrativeBridge.ReviewArchiveId).onClick.Invoke();
                     yield return new WaitForSecondsRealtime(.2f);
@@ -394,7 +396,7 @@ namespace Whisper.Tests.PlayMode
                 }
                 _bridge.TryRoomClueInteraction(); // The old chapel note may open here; the new props must stay distant.
                 foreach (var point in points) Assert.That(_bridge.Progress.HasArchive(point.Clue.Id), Is.False, point.Clue.Id);
-                CloseArchive();
+                yield return CloseArchive();
 
                 foreach (var point in points.OrderBy(point => point.Clue.ClosesListeningWindow))
                 {
@@ -423,7 +425,7 @@ namespace Whisper.Tests.PlayMode
                     Assert.That(_bridge.TryRoomClueInteraction(), Is.True, point.Clue.Id);
                     Assert.That(_bridge.Progress.HasArchive(point.Clue.Id), Is.True, point.Clue.Id);
                     Assert.That(collected.Add(point.Clue.Id), Is.True, "A prop may commit only once: " + point.Clue.Id);
-                    CloseArchive();
+                    yield return CloseArchive();
                     if (point.Clue.ClosesListeningWindow)
                     {
                         var view = seal.GetComponent<InvestigationArtifactView>();
@@ -450,7 +452,7 @@ namespace Whisper.Tests.PlayMode
                         Assert.That(view.PipeSource.isPlaying, Is.False);
                         _hud.Root.Q<Button>("modalCancel").onClick.Invoke();
                         yield return Until(() => _bridge.Presenter.MenuOpen, 2, "Closure archive after settings");
-                        CloseArchive();
+                        yield return CloseArchive();
                     }
                     yield return null;
                     Assert.That(hardware.Bell, Is.Not.Null, "Investigating a marker must preserve the actual bell.");
@@ -515,12 +517,15 @@ namespace Whisper.Tests.PlayMode
                 Assert.That(_bridge.CurrentLineId, Is.EqualTo(stage == NarrativeStoryStage.FatherDeath ? "boss_return_01" : "boss_multirun_" + prefix + "arrival_01"));
                 var health = _campaign.ActiveBoss.GetComponent<Health>();
                 health.ApplyDamage(health.Max / 3 + 1);
+                yield return BishopPhaseTestSupport.SkipAll(_campaign);
                 yield return null; yield return null;
                 Assert.That(_bridge.CurrentLineId, Is.EqualTo("boss_multirun_" + prefix + "phase2_01"));
                 health.ApplyDamage(int.MaxValue);
+                yield return BishopPhaseTestSupport.SkipAll(_campaign);
                 yield return null; yield return null;
                 Assert.That(_bridge.CurrentLineId, Is.EqualTo("boss_multirun_" + prefix + "trueform_01"));
                 health.ApplyDamage(int.MaxValue);
+                yield return BishopPhaseTestSupport.SkipAll(_campaign);
                 yield return null; yield return null;
                 Assert.That(_bridge.CurrentLineId, Is.EqualTo("boss_multirun_" + prefix + "defeated_01"));
                 Assert.That(_bridge.Presenter.BossPortraitPlaceholder.texture, Is.Null);
@@ -555,8 +560,17 @@ namespace Whisper.Tests.PlayMode
             LogAssert.NoUnexpectedReceived();
         }
 
-        private void CloseArchive()
+        private IEnumerator FinishMovies()
         {
+            var deadline = Time.realtimeSinceStartup + 4;
+            while (_bridge.MovieSequenceActive && Time.realtimeSinceStartup < deadline)
+            { _bridge.Movies.Skip(); yield return null; }
+            Assert.That(_bridge.MovieSequenceActive, Is.False, "The real movie must release the next clue interaction.");
+        }
+
+        private IEnumerator CloseArchive()
+        {
+            yield return FinishMovies();
             _bridge.Presenter.ClosePanel();
             _campaign.RefreshNarrativeControls();
             _bridge.RefreshInvestigationClues();
@@ -587,7 +601,7 @@ namespace Whisper.Tests.PlayMode
             _bridge.OpenArchives();
             yield return new WaitForSecondsRealtime(.2f);
             Assert.That(_bridge.CurrentLineId, Is.EqualTo("boss_arrival_02"), "A hidden dialogue must not consume reading time.");
-            CloseArchive();
+            yield return CloseArchive();
             yield return null;
             _hud.OpenSettings();
             yield return null;
@@ -604,24 +618,29 @@ namespace Whisper.Tests.PlayMode
             yield return null;
             var health = _campaign.ActiveBoss.GetComponent<Health>();
             health.ApplyDamage(health.Max / 3 + 1);
+                yield return BishopPhaseTestSupport.SkipAll(_campaign);
             yield return null; yield return null;
             Assert.That(_campaign.ActiveBoss.Phase, Is.EqualTo(2));
             Assert.That(_bridge.CurrentLineId, Is.EqualTo("boss_phase2_01"));
             health.ApplyDamage(int.MaxValue);
+                yield return BishopPhaseTestSupport.SkipAll(_campaign);
             yield return null; yield return null;
             Assert.That(_campaign.ActiveBoss.Phase, Is.EqualTo(3));
             Assert.That(_bridge.CurrentLineId, Is.EqualTo("boss_trueform_01"));
             health.ApplyDamage(int.MaxValue);
+                yield return BishopPhaseTestSupport.SkipAll(_campaign);
             yield return null; yield return null;
             Assert.That(_bridge.CurrentLineId, Is.EqualTo("boss_defeated_01"));
             Assert.That(_campaign.BlessingRewardReady, Is.True);
             _campaign.RestartRun();
+            yield return Until(() => _bridge.InHome && !_bridge.Travelling, 5, "Boss return-home transition");
             yield return null;
             Assert.That(_bridge.CurrentLineId, Is.Null, "Boss words cannot follow the player home.");
             _campaign.StartSeededRun(6);
             EnterBoss();
             _campaign.PlayerHealth.Initialize(_campaign.PlayerHealth.Max);
             _campaign.ActiveBoss.GetComponent<Health>().ApplyDamage(_campaign.ActiveBoss.GetComponent<Health>().Max / 3 + 1);
+            yield return BishopPhaseTestSupport.SkipAll(_campaign);
             _campaign.PlayerHealth.ApplyDamage(int.MaxValue);
             yield return null; yield return null;
             Assert.That(_campaign.PlayerHealth.IsDead, Is.True);

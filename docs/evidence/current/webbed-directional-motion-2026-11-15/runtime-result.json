@@ -1,0 +1,32 @@
+{
+  "scene": "Assets/_Project/Scenes/DrownedPortL01_25D/Playable.unity",
+  "actualRoom": true,
+  "framesPerCamera": 672,
+  "fixedSimulationFps": 24,
+  "performanceMeasurement": false,
+  "productionPilotCount": 1,
+  "firstWaveEnemyCountBeforeHiding": 3,
+  "otherEnemiesHiddenForCapture": 2,
+  "temporaryPlayerHP": 100,
+  "temporaryEnemyHP": 100,
+  "originalDashAndWeaponMethods": true,
+  "gameplayOrthographicSize": 9.154085159301758,
+  "assertions": [
+    "walk_n: actual pursuit, 15 distinct frames, stopped idle",
+    "walk_ne: actual pursuit, 15 distinct frames, stopped idle",
+    "walk_e: actual pursuit, 15 distinct frames, stopped idle",
+    "walk_se: actual pursuit, 16 distinct frames, stopped idle",
+    "walk_s: actual pursuit, 16 distinct frames, stopped idle",
+    "walk_sw: actual pursuit, 16 distinct frames, stopped idle",
+    "walk_w: actual pursuit, 16 distinct frames, stopped idle",
+    "walk_nw: actual pursuit, 15 distinct frames, stopped idle",
+    "hit_n: player damage 1, enemy damage 0",
+    "hit_e: player damage 1, enemy damage 0",
+    "hit_s: player damage 1, enemy damage 0",
+    "hit_w: player damage 1, enemy damage 0",
+    "dodge_n: player damage 0, enemy damage 0",
+    "dodge_s: player damage 0, enemy damage 0",
+    "counter_n: player damage 0, enemy damage 5",
+    "counter_s: player damage 0, enemy damage 5"
+  ]
+}

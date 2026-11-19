@@ -1,0 +1,85 @@
+{
+  "scene": "Assets/_Project/Scenes/DrownedPortL01_25D/Playable.unity",
+  "room": "combat",
+  "artwork": "combat",
+  "wave": 1,
+  "fixedSteps": 200,
+  "fixedDeltaTime": 0.0199999921,
+  "playerHpBefore": 10000.0,
+  "playerHpAfter": 9997.0,
+  "narrativeInstalled": false,
+  "actors": [
+    {
+      "name": "Drowned 1-1",
+      "health": 24,
+      "ppu": 24.0,
+      "components": [
+        "UnityEngine.Transform",
+        "UnityEngine.SpriteRenderer",
+        "Whisper.Presentation.PrototypeVisual",
+        "UnityEngine.CircleCollider2D",
+        "UnityEngine.Rigidbody2D",
+        "Whisper.Core.Health",
+        "Whisper.Enemy.EnemyChaser",
+        "Whisper.Enemy.ContactDamage",
+        "UnityEngine.Rendering.SortingGroup",
+        "Whisper.Presentation.YSortRenderer",
+        "Whisper.Blessings.MistRevealRoomContent",
+        "Whisper.Blessings.BlessingRevealable"
+      ],
+      "contactEnabled": false,
+      "distanceTravelled": 4.77185965,
+      "uniqueSprites": 1,
+      "attacks": null,
+      "hits": null,
+      "motion": null
+    },
+    {
+      "name": "Drowned 1-2",
+      "health": 24,
+      "ppu": 24.0,
+      "components": [
+        "UnityEngine.Transform",
+        "UnityEngine.SpriteRenderer",
+        "Whisper.Presentation.PrototypeVisual",
+        "UnityEngine.CircleCollider2D",
+        "UnityEngine.Rigidbody2D",
+        "Whisper.Core.Health",
+        "Whisper.Enemy.EnemyChaser",
+        "Whisper.Enemy.ContactDamage",
+        "UnityEngine.Rendering.SortingGroup",
+        "Whisper.Presentation.YSortRenderer"
+      ],
+      "contactEnabled": true,
+      "distanceTravelled": 6.00759745,
+      "uniqueSprites": 1,
+      "attacks": null,
+      "hits": null,
+      "motion": null
+    },
+    {
+      "name": "Drowned 1-3",
+      "health": 24,
+      "ppu": 48.0,
+      "components": [
+        "UnityEngine.Transform",
+        "UnityEngine.SpriteRenderer",
+        "Whisper.Presentation.PrototypeVisual",
+        "UnityEngine.CircleCollider2D",
+        "UnityEngine.Rigidbody2D",
+        "Whisper.Core.Health",
+        "Whisper.Enemy.EnemyChaser",
+        "Whisper.Enemy.ContactDamage",
+        "UnityEngine.Rendering.SortingGroup",
+        "Whisper.Presentation.YSortRenderer",
+        "Whisper.Enemy.WebbedJuvenileAttack"
+      ],
+      "contactEnabled": false,
+      "distanceTravelled": 1.626889,
+      "uniqueSprites": 30,
+      "attacks": 3,
+      "hits": 2,
+      "motion": "attack_s"
+    }
+  ]
+}

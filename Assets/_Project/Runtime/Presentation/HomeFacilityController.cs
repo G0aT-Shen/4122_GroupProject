@@ -23,7 +23,7 @@ namespace Whisper.Presentation
         private int _lastCommandFrame = -1, _openedFrame;
         private float _nextCommandTime;
         private bool _confirmReleased;
-        public bool MenuOpen => (_view != null && _view.IsOpen) || (_clinic != null && _clinic.IsOpen) || ConversationOpen;
+        public bool MenuOpen => DoctorAnimationPlaying || (_view != null && _view.IsOpen) || (_clinic != null && _clinic.IsOpen) || ConversationOpen;
         public HomeCanvasPanel View => _view;
         public event Action<string> ActionRequested;
         public event Action MenuChanged;
@@ -44,15 +44,16 @@ namespace Whisper.Presentation
 
         public void Open(string stationId)
         {
-            if (_bridge == null || !_bridge.InHome) return;
+            if (_bridge == null || !_bridge.InHome || DoctorAnimationPlaying) return;
             if (stationId == "clinic" || stationId == "doctor") { OpenNpc("doctor"); return; }
             // These props have no interaction; modification belongs exclusively to the doctor.
             if (stationId == "surgery_chair" || stationId == "chair" || stationId == "workbench") return;
             if (stationId == "study" || stationId == "desk" || stationId == "investigation_desk")
             {
+                if (_bridge.Travelling) return;
                 if (!Progress.HasArchive(NarrativeCatalog.ClocktowerSketch) && !Progress.CollectArchive(NarrativeCatalog.ClocktowerSketch))
-                    _bridge.ReportAcquisitionSaveError();
-                _bridge.OpenArchives(); return;
+                { _bridge.ReportAcquisitionSaveError(); return; }
+                _bridge.PresentInvestigation(() => _bridge.OpenArchives()); return;
             }
             if (stationId == "route") { _bridge.OpenArchives("route", CampaignNarrativeBridge.RouteArchiveId); return; }
             if (stationId == "bookshelf" || stationId == "shelf" || stationId == "archive")
@@ -62,7 +63,7 @@ namespace Whisper.Presentation
 
         private void OpenPage(string stationId)
         {
-            if (_bridge == null || !_bridge.InHome) return;
+            if (_bridge == null || !_bridge.InHome || DoctorAnimationPlaying) return;
             _bridge.Presenter?.ClosePanel();
             _clinic?.Close();
             EndNpcVoice();
@@ -86,8 +87,10 @@ namespace Whisper.Presentation
 
         public void Close()
         {
+            var wasOpen = MenuOpen;
+            CancelDoctorAnimation();
             EndNpcVoice();
-            if (!MenuOpen) return;
+            if (!wasOpen) return;
             _conversation?.Dismiss();
             _conversationNpc = null;
             _view.Close();
@@ -100,6 +103,18 @@ namespace Whisper.Presentation
         public bool HandleInput(Keyboard keyboard)
         {
             if (!MenuOpen) return false;
+            if (DoctorAnimationPlaying)
+            {
+                if ((keyboard?.escapeKey.wasPressedThisFrame ?? false) || (Gamepad.current?.buttonEast.wasPressedThisFrame ?? false))
+                    SkipDoctorAnimation();
+                _bridge.Campaign.ConsumePresentationInput();
+                return true;
+            }
+            if (Time.frameCount == _doctorFinishedFrame)
+            {
+                _bridge.Campaign.ConsumePresentationInput();
+                return true;
+            }
             if (ConversationOpen)
             {
                 _conversation.HandleInput(keyboard);
@@ -136,6 +151,11 @@ namespace Whisper.Presentation
         private void ProgressChanged() => _dirty = true;
         private void LateUpdate()
         {
+            if (DoctorAnimationPlaying)
+            {
+                if (!DoctorContextValid) Close();
+                return;
+            }
             if (MenuOpen && !_bridge.InHome) { Close(); return; }
             if (_dirty && MenuOpen && !ConversationOpen) Render(true);
         }
@@ -148,7 +168,7 @@ namespace Whisper.Presentation
 
         private bool Command()
         {
-            if (!MenuOpen || ConversationOpen || !_bridge.InHome || _busy || Time.frameCount == _lastCommandFrame ||
+            if (!MenuOpen || ConversationOpen || DoctorAnimationPlaying || !_bridge.InHome || _busy || Time.frameCount == _lastCommandFrame ||
                 Time.frameCount <= _openedFrame || Time.unscaledTime < _nextCommandTime) return false;
             _lastCommandFrame = Time.frameCount;
             _nextCommandTime = Time.unscaledTime + .18f;
@@ -266,6 +286,7 @@ namespace Whisper.Presentation
                 { _selectedProsthetic = slot; _message = ""; RenderClinic(); }
                 return;
             }
+            var playDoctor = false;
             _busy = true;
             try
             {
@@ -277,8 +298,11 @@ namespace Whisper.Presentation
                     _ => false
                 };
                 _message = success ? "改造已保存，下次出发生效。" : SaveFailure();
+                playDoctor = success && (command == "clinic_upgrade" ||
+                    (command == "clinic_equip" && Progress.State.IsEquipped(_selectedProsthetic)));
             }
             finally { _busy = false; }
+            if (playDoctor && PlayDoctorAnimation()) return;
             Render(true);
         }
 

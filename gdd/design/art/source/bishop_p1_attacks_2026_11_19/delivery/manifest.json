@@ -1,0 +1,119 @@
+{
+  "developer_record": "Shen Hanyang",
+  "date": "2026-11-19",
+  "status": "reference_and_prompt_handoff_only_user_generates_videos",
+  "palette": "Current user-approved gray-teal skin, dark-purple vestments, amber heart; no new grading.",
+  "provenance": "Deterministic nearest-neighbor composition of current user-video/original-art runtime idle assets.",
+  "settings": {
+    "duration_seconds": 10,
+    "aspect_ratio": "1:1",
+    "audio": false,
+    "mode": "three reference images, not start/end frames"
+  },
+  "timeline": [
+    {
+      "seconds": [
+        0,
+        3
+      ],
+      "direction": "N",
+      "reference": 1
+    },
+    {
+      "seconds": [
+        3,
+        6
+      ],
+      "direction": "S",
+      "reference": 2
+    },
+    {
+      "seconds": [
+        6,
+        10
+      ],
+      "direction": "E",
+      "reference": 3
+    }
+  ],
+  "left_direction": "Runtime mirror of E; do not generate an additional W clip.",
+  "reference_canvas": [
+    1024,
+    1024
+  ],
+  "reference_root_top_left": [
+    512,
+    728
+  ],
+  "reference_transform": "256x256 RGBA nearest 2x to 512x512; paste at (256,256) over exact #FF00FF.",
+  "inputs": [
+    {
+      "direction": "N",
+      "upload_order": 1,
+      "input": "01_bishop_p1_n_input.png",
+      "input_sha256": "a06200da0dc354cbe361036625a27e0cf9ef6d1c1a783c66642a7988f9f9944e",
+      "source": "Assets/_Project/Resources/BishopP1Movement/idle_n.png",
+      "source_sha256": "0ad7ba9d97e635154584d64031fb8898f916132a7ac72296ce2ed62a4216c423",
+      "matches_approved_palette_manifest": true,
+      "native_alpha_bbox": [
+        77,
+        13,
+        182,
+        236
+      ]
+    },
+    {
+      "direction": "S",
+      "upload_order": 2,
+      "input": "02_bishop_p1_s_input.png",
+      "input_sha256": "98da1497c44f7df257c2e08c64a35556f61270dd25715c45306e42103581a472",
+      "source": "Assets/_Project/Resources/BishopP1Movement/idle_s.png",
+      "source_sha256": "7a35da3dd06e75a69de508662cfb7501659117266a9b914cb2543be70a6617db",
+      "matches_approved_palette_manifest": true,
+      "native_alpha_bbox": [
+        75,
+        13,
+        180,
+        236
+      ]
+    },
+    {
+      "direction": "E",
+      "upload_order": 3,
+      "input": "03_bishop_p1_e_input.png",
+      "input_sha256": "4c79d07d79129c369c1b883b073fa72e59c8263f233080d75aafba9c29b903d5",
+      "source": "Assets/_Project/Resources/BishopP1Movement/idle_e.png",
+      "source_sha256": "9eeb782fb221f339f705c86ea9352f5f36e7095a8e3e97f40a314cdaef76252a",
+      "matches_approved_palette_manifest": true,
+      "native_alpha_bbox": [
+        79,
+        13,
+        175,
+        236
+      ]
+    }
+  ],
+  "prompts": [
+    {
+      "attack": "01_sweep",
+      "name": "潮蚀横扫",
+      "file": "01_sweep_prompt.txt",
+      "characters": 353,
+      "prompt_sha256": "58f10031bd9fba09a20e9eb880e35254eb7c4acc20b618e5d13e285ebb27ce9e"
+    },
+    {
+      "attack": "02_thrust",
+      "name": "贝骨突刺",
+      "file": "02_thrust_prompt.txt",
+      "characters": 351,
+      "prompt_sha256": "015ab428e2c5c72a09bb53e0071e20aa52472a1608bc9a56204dd0d3d42ece61"
+    },
+    {
+      "attack": "03_brine_cast",
+      "name": "溺祷判词",
+      "file": "03_brine_cast_prompt.txt",
+      "characters": 352,
+      "prompt_sha256": "9320806e50bb1104e68d877103c175641a946df5772e509bc858d3648fbc263d"
+    }
+  ]
+}

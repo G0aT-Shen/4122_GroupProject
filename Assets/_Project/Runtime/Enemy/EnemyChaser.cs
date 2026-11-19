@@ -31,6 +31,39 @@ namespace Whisper.Enemy
         private bool _usesAwareness, _alerted;
         public float AlertRadius => 12f * SanGameplayRules.AlertRadiusMultiplier(_targetSan != null ? _targetSan.Current : 100);
         public bool IsAlerted => _alerted;
+        private bool _attackMotionLocked;
+        private Vector2 _attackApproach;
+        private bool _usesAttackApproach;
+        private readonly Collider2D[] _approachColliders = new Collider2D[24];
+        private readonly RaycastHit2D[] _approachWalls = new RaycastHit2D[24];
+        public bool IsStaggered => Time.time < _staggerUntil;
+
+        public void SetAttackMotionLocked(bool locked)
+        {
+            _attackMotionLocked = locked;
+            if (locked && _body != null) _body.linearVelocity = Vector2.zero;
+        }
+        public bool TrySetAttackApproach(Vector2 offset)
+        {
+            if (target == null) return false;
+            var goal = (Vector2)target.position + offset;
+            if (_navigation != null && _navigation.IsConfigured &&
+                (!_navigation.IsWalkable(goal, CollisionRadius()) ||
+                 !_navigation.HasLineOfSight(goal, target.position, 0))) return false;
+            if (_navigation == null || !_navigation.IsConfigured)
+            {
+                var filter = new ContactFilter2D { useTriggers = false };
+                var count = Physics2D.OverlapCircle(goal, CollisionRadius(), filter, _approachColliders);
+                for (var i = 0; i < count; i++)
+                    if (_approachColliders[i].GetComponentInParent<Health>() == null) return false;
+                count = Physics2D.Raycast(target.position, offset.normalized, filter, _approachWalls, offset.magnitude);
+                for (var i = 0; i < count; i++)
+                    if (_approachWalls[i].collider.GetComponentInParent<Health>() == null) return false;
+            }
+            _attackApproach = offset; _usesAttackApproach = true;
+            return true;
+        }
+        public void ClearAttackApproach() { _attackApproach = Vector2.zero; _usesAttackApproach = false; }
 
         public void ConfigureSanAwareness(SanState san, bool enabled)
         { _targetSan = san; _usesAwareness = enabled; _alerted = false; }
@@ -65,9 +98,10 @@ namespace Whisper.Enemy
             var position = _footCollider != null
                 ? (Vector2)_footCollider.transform.TransformPoint(_footCollider.offset)
                 : _body.position;
-            var goal = (Vector2)target.position;
+            var goal = (Vector2)target.position + (_usesAttackApproach ? _attackApproach : Vector2.zero);
             var offset = goal - position;
             if(offset.sqrMagnitude>.01f) Facing=offset.normalized;
+            if (_attackMotionLocked) { _body.linearVelocity = Vector2.zero; return; }
             if (Time.time < _staggerUntil)
             {
                 _body.linearVelocity = _knockback;
@@ -75,7 +109,7 @@ namespace Whisper.Enemy
                 return;
             }
             var hasNavigation = _navigation != null && _navigation.IsConfigured;
-            if (offset.magnitude <= stoppingDistance &&
+            if (offset.magnitude <= (_usesAttackApproach ? .15f : stoppingDistance) &&
                 (!hasNavigation || _navigation.HasLineOfSight(position, goal, 0f)))
             {
                 _body.linearVelocity = Vector2.zero;
@@ -141,6 +175,8 @@ namespace Whisper.Enemy
 
         private void OnDisable()
         {
+            _attackMotionLocked = false;
+            ClearAttackApproach();
             _staggerUntil = 0; _knockback = Vector2.zero;
             _path.Clear();
             _nextRepath = 0f;

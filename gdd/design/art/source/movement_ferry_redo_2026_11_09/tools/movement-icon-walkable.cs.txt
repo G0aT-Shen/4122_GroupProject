@@ -1,0 +1,15 @@
+using Whisper.Levels;
+using Whisper.Presentation;
+using Whisper.Player;
+using System.Linq;
+using System.Collections;
+IEnumerator InspectExit()
+{
+ var c=UnityEngine.Object.FindFirstObjectByType<DrownedPortCampaign>();var fixture=Enumerable.Range(1,100).First(seed=>RoomGraphGenerator.Generate(seed).GetNode(RoomGraphGenerator.Generate(seed).MainPath[2]).Kind==RoomKind.Treasure);c.StartSeededRun(fixture,true);c.DebugPrepareBossBoundary(40);c.CancelRoomChoice();yield return null;
+ var exit=c.CurrentRoomObject.GetComponentsInChildren<BoxCollider2D>().First(x=>x.name=="Room navigation exit");var nav=c.CurrentRoomObject.GetComponent<RoomNavigation2D>();Vector2 chosen=exit.bounds.center;float score=float.PositiveInfinity;
+ for(float x=-6;x<=6;x+=.2f)for(float y=-6;y<=6;y+=.2f){Vector2 p=(Vector2)exit.bounds.center+new Vector2(x,y);if(Vector2.Distance(exit.ClosestPoint(p),p)>.25f||!nav.IsWalkable(p,.38f))continue;float d=Vector2.Distance(p,exit.bounds.center);if(d<score){score=d;chosen=p;}}
+ c.PlayerObject.transform.position=chosen;c.PlayerObject.GetComponent<Rigidbody2D>().position=chosen;Physics2D.SyncTransforms();yield return new WaitForSecondsRealtime(.4f);yield return new WaitForEndOfFrame();
+ var im=ScreenCapture.CaptureScreenshotAsTexture();System.IO.File.WriteAllBytes("E:/4122Game/4122_GroupProject/Temp/CSharpConsole/AgentScratch/icon-walkable.jpg",im.EncodeToJPG(95));UnityEngine.Object.Destroy(im);
+ System.IO.File.WriteAllText("E:/4122Game/4122_GroupProject/Temp/CSharpConsole/AgentScratch/icon-walkable.json",Newtonsoft.Json.JsonConvert.SerializeObject(new {seed=c.Graph.Seed,chosen=chosen.ToString(),score,walkable=nav.IsWalkable(chosen,.38f),room=c.CurrentRoom,anchorHeightPixels=144,visibleSigns=c.GetComponentInChildren<CampaignInteractionMarkers>().VisibleCount,method="Production room, real walkable exit trigger, fixed authored door anchor, actual GameView screenshot. HUD reserved-area hiding and scene sorting retained."}));
+}
+UnityEngine.Object.FindFirstObjectByType<CombatEffects>().StartCoroutine(InspectExit());return "Capturing a walkable exit approach.";

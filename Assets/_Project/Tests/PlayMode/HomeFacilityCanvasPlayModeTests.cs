@@ -171,6 +171,8 @@ namespace Whisper.Tests.PlayMode
             make.onClick.Invoke(); make.onClick.Invoke();
             Assert.That(_bridge.Progress.State.ProstheticArmLevel, Is.EqualTo(1));
             Assert.That(_bridge.Progress.State.DeepResidue, Is.EqualTo(1));
+            Assert.That(_facilities.DoctorAnimationPlaying, Is.True);
+            _facilities.SkipDoctorAnimation();
             yield return ReadyToClick();
             Button("装配").onClick.Invoke();
             var disk = new NarrativeProgressService(new NarrativeProgressStore(_path));
@@ -225,6 +227,11 @@ namespace Whisper.Tests.PlayMode
             Earn("research", false);
             _bridge.Progress.CollectArchive(NarrativeCatalog.MissingRegister);
             _facilities.Open("study");
+            yield return null;
+            _bridge.Movies.Skip();
+            var movieDeadline = Time.realtimeSinceStartup + 5;
+            while (_bridge.MovieSequenceActive && Time.realtimeSinceStartup < movieDeadline) yield return null;
+            Assert.That(_bridge.MovieSequenceActive, Is.False);
             yield return ReadyToClick();
             Assert.That(_bridge.Progress.HasArchive(NarrativeCatalog.ClocktowerSketch), Is.True);
             _bridge.Presenter.Archives.RecordButton(NarrativeCatalog.ClocktowerSketch).onClick.Invoke();
@@ -261,8 +268,8 @@ namespace Whisper.Tests.PlayMode
             view.SubmitFocused(); yield return ReadyToClick();
             Assert.That(_bridge.Progress.State.OraclePages, Is.EqualTo(2), "Confirming a filter twice must never purchase a template.");
             Button("解锁模板 · 1 残页").onClick.Invoke(); yield return ReadyToClick();
-            Button("制作 Lv1 · 2 残渣").onClick.Invoke(); yield return ReadyToClick();
-            Button("装配").onClick.Invoke(); yield return ReadyToClick();
+            Button("制作 Lv1 · 2 残渣").onClick.Invoke(); _facilities.SkipDoctorAnimation(); yield return ReadyToClick();
+            Button("装配").onClick.Invoke(); _facilities.SkipDoctorAnimation(); yield return ReadyToClick();
             Assert.That(_bridge.Progress.State.ProstheticHeartLevel, Is.EqualTo(1));
             Assert.That(_bridge.Progress.State.ProstheticArmLevel, Is.Zero);
             Assert.That(_bridge.Progress.NextRunSanMaximum, Is.EqualTo(90));
@@ -274,7 +281,12 @@ namespace Whisper.Tests.PlayMode
         [UnityTest] public IEnumerator RouteRequiresEvidenceAndSaveFailureKeepsPagesUntilSuccessfulRetry()
         {
             Earn("route-retry", false);
-            _facilities.Open("study"); yield return ReadyToClick();
+            _facilities.Open("study"); yield return null;
+            _bridge.Movies.Skip();
+            var deadline = Time.realtimeSinceStartup + 5;
+            while (_bridge.MovieSequenceActive && Time.realtimeSinceStartup < deadline) yield return null;
+            Assert.That(_bridge.MovieSequenceActive, Is.False);
+            yield return ReadyToClick();
             _bridge.Presenter.Archives.RecordButton(CampaignNarrativeBridge.RouteArchiveId).onClick.Invoke(); yield return ReadyToClick();
             var button = _bridge.Presenter.Archives.Buttons.Single(b => b.name == "DetailAction");
             Assert.That(button.interactable, Is.False, "A sketch alone cannot unlock the route.");
@@ -422,6 +434,145 @@ namespace Whisper.Tests.PlayMode
             Assert.That(_bridge.Presenter.Archives, Is.SameAs(browser));
             Assert.That(browser.SelectedId, Is.EqualTo(NarrativeCatalog.MissingRegister));
             LogAssert.NoUnexpectedReceived();
+        }
+
+        [UnityTest] public IEnumerator DoctorUpgradePlaysInMapWithoutChangingPlayerOrChargingTwice()
+        {
+            yield return PrepareDoctorAnimation();
+            var doctor = _bridge.Home.Doctor.GetComponent<SpriteRenderer>();
+            var rest = doctor.sprite;
+            var point = doctor.transform.position;
+            var scale = doctor.transform.localScale;
+            var player = _campaign.PlayerObject.transform.position;
+            var cameraSize = _campaign.RoomCamera.orthographicSize;
+            var make = Button("制作 Lv1 · 2 残渣");
+            make.onClick.Invoke(); make.onClick.Invoke();
+            var saved = File.ReadAllText(_path);
+            Assert.That(_facilities.DoctorAnimationPlaying, Is.True);
+            Assert.That(_facilities.MenuOpen, Is.True);
+            Assert.That(_facilities.ClinicView.IsOpen, Is.False, "Opaque clinic UI must reveal the map animation.");
+            Assert.That(_campaign.PlayerObject.GetComponent<PlayerController>().ControlsEnabled, Is.False);
+            Assert.That(Time.timeScale, Is.Zero);
+            Assert.That(_campaign.Soundscape.VoiceSource.isPlaying, Is.False);
+            var first = doctor.sprite;
+            yield return new WaitForSecondsRealtime(.8f);
+            Assert.That(doctor.sprite, Is.Not.SameAs(first));
+            Assert.That(doctor.sprite.pixelsPerUnit, Is.EqualTo(rest.pixelsPerUnit));
+            Assert.That(doctor.transform.position, Is.EqualTo(point));
+            Assert.That(doctor.transform.localScale, Is.EqualTo(scale));
+            Assert.That(_campaign.PlayerObject.transform.position, Is.EqualTo(player));
+            Assert.That(_campaign.RoomCamera.orthographicSize, Is.EqualTo(cameraSize));
+            _facilities.Open("lamp");
+            Assert.That(_facilities.CurrentPage, Is.EqualTo("clinic"));
+            var deadline = Time.realtimeSinceStartup + 5;
+            while (_facilities.DoctorAnimationPlaying && Time.realtimeSinceStartup < deadline) yield return null;
+            Assert.That(_facilities.DoctorAnimationPlaying, Is.False);
+            Assert.That(doctor.sprite, Is.SameAs(rest));
+            Assert.That(_facilities.ClinicView.IsOpen, Is.True);
+            Assert.That(File.ReadAllText(_path), Is.EqualTo(saved), "Playback and completion must not write or charge again.");
+            Assert.That(_bridge.Progress.State.DeepResidue, Is.EqualTo(1));
+            LogAssert.NoUnexpectedReceived();
+        }
+
+        [UnityTest] public IEnumerator DoctorSkipEquipAndUnloadKeepSavedTransactionAndInputGates()
+        {
+            yield return PrepareDoctorAnimation();
+            Button("制作 Lv1 · 2 残渣").onClick.Invoke();
+            _facilities.SkipDoctorAnimation(); _facilities.SkipDoctorAnimation();
+            Assert.That(_facilities.ClinicView.IsOpen, Is.True);
+            yield return ReadyToClick();
+            Button("装配").onClick.Invoke();
+            Assert.That(_facilities.DoctorAnimationPlaying, Is.True);
+            Assert.That(new NarrativeProgressStore(_path).Load().EquippedArm, Is.True);
+            InputSystem.QueueStateEvent(_keyboard, new KeyboardState(Key.Escape));
+            yield return null;
+            _facilities.HandleInput(_keyboard);
+            InputSystem.QueueStateEvent(_keyboard, new KeyboardState());
+            yield return null;
+            Assert.That(_facilities.DoctorAnimationPlaying, Is.False);
+            Assert.That(_facilities.ClinicView.IsOpen, Is.True, "Esc skips once; it must not also close the restored clinic.");
+            Assert.That(_campaign.PlayerInput.AttackPressed, Is.False);
+            yield return ReadyToClick();
+            Button("卸下").onClick.Invoke();
+            Assert.That(_facilities.DoctorAnimationPlaying, Is.False);
+            Assert.That(_bridge.Progress.State.EquippedArm, Is.False);
+            Assert.That(_bridge.Progress.State.DeepResidue, Is.EqualTo(1));
+            Earn("doctor-upgrade-materials", true);
+            yield return ReadyToClick();
+            Button("升级 Lv2 · 4 残渣").onClick.Invoke();
+            Assert.That(_facilities.DoctorAnimationPlaying, Is.True);
+            Assert.That(new NarrativeProgressStore(_path).Load().ProstheticArmLevel, Is.EqualTo(2));
+            _facilities.SkipDoctorAnimation();
+            Assert.That(_bridge.Progress.State.DeepResidue, Is.Zero);
+            LogAssert.NoUnexpectedReceived();
+        }
+
+        [UnityTest] public IEnumerator DoctorFailedSaveLeavesClinicVisibleAndNeverStartsAnimation()
+        {
+            yield return PrepareDoctorAnimation();
+            var sprite = _bridge.Home.Doctor.GetComponent<SpriteRenderer>().sprite;
+            Directory.CreateDirectory(_path + ".tmp");
+            Button("制作 Lv1 · 2 残渣").onClick.Invoke();
+            yield return null;
+            Assert.That(_facilities.DoctorAnimationPlaying, Is.False);
+            Assert.That(_facilities.ClinicView.IsOpen, Is.True);
+            Assert.That(_bridge.Home.Doctor.GetComponent<SpriteRenderer>().sprite, Is.SameAs(sprite));
+            Assert.That(_bridge.Progress.State.DeepResidue, Is.EqualTo(3));
+            Assert.That(_bridge.Progress.State.ProstheticArmLevel, Is.Zero);
+            Assert.That(Text(), Does.Contain("保存未完成"));
+            LogAssert.NoUnexpectedReceived();
+        }
+
+        [UnityTest] public IEnumerator DoctorCloseAndDisableRestoreSpriteWithoutLateClinicReopen()
+        {
+            yield return PrepareDoctorAnimation();
+            var doctor = _bridge.Home.Doctor.GetComponent<SpriteRenderer>();
+            var rest = doctor.sprite;
+            Button("制作 Lv1 · 2 残渣").onClick.Invoke();
+            _facilities.Close();
+            Assert.That(doctor.sprite, Is.SameAs(rest));
+            Assert.That(_facilities.MenuOpen, Is.False);
+            Assert.That(_campaign.PlayerObject.GetComponent<PlayerController>().ControlsEnabled, Is.True);
+            yield return OpenDoctor(); yield return ReadyToClick();
+            Button("装配").onClick.Invoke();
+            _facilities.enabled = false;
+            Assert.That(doctor.sprite, Is.SameAs(rest));
+            Assert.That(_facilities.MenuOpen, Is.False);
+            _facilities.enabled = true;
+            yield return new WaitForSecondsRealtime(4.3f);
+            Assert.That(_facilities.MenuOpen, Is.False);
+            Assert.That(_facilities.DoctorAnimationPlaying, Is.False);
+            Assert.That(Time.timeScale, Is.EqualTo(1));
+            Assert.That(new NarrativeProgressStore(_path).Load().EquippedArm, Is.True);
+            LogAssert.NoUnexpectedReceived();
+        }
+
+        [UnityTest] public IEnumerator DoctorWorldReplacementAndDeathCancelWithoutReopeningUi()
+        {
+            yield return PrepareDoctorAnimation();
+            Button("制作 Lv1 · 2 残渣").onClick.Invoke();
+            _bridge.ReturnHome(); yield return null;
+            Assert.That(_facilities.MenuOpen, Is.False);
+            Assert.That(_facilities.DoctorAnimationPlaying, Is.False);
+            yield return OpenDoctor(); yield return ReadyToClick();
+            var doctor = _bridge.Home.Doctor.GetComponent<SpriteRenderer>();
+            var rest = doctor.sprite;
+            Button("装配").onClick.Invoke();
+            _campaign.PlayerHealth.ApplyDamage(int.MaxValue);
+            yield return null; yield return null;
+            Assert.That(_facilities.DoctorAnimationPlaying, Is.False);
+            Assert.That(_facilities.ClinicView.IsOpen, Is.False);
+            Assert.That(doctor.sprite, Is.SameAs(rest));
+            LogAssert.NoUnexpectedReceived();
+        }
+
+        private IEnumerator PrepareDoctorAnimation()
+        {
+            Earn("doctor-materials", true);
+            yield return OpenDoctor(); yield return ReadyToClick();
+            Button("解锁模板 · 1 残页").onClick.Invoke();
+            Assert.That(_facilities.DoctorAnimationPlaying, Is.False);
+            yield return ReadyToClick();
         }
 
         // Test arrange goes through the production income and settlement ledger, never a player profile.

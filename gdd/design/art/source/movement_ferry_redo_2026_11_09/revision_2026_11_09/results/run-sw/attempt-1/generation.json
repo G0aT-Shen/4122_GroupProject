@@ -1,0 +1,13 @@
+{
+  "sourceUrl": "https://video-product.cdn.minimax.io/h3-768p/2026/11/09/style1/461357080408493-1-3120be564fdb08f4_aigc.mp4",
+  "sha256": "1aea09777a568f55938dcff46d9059459c893123ed7f098bfcc669e33958522d",
+  "model": "minimax/minimax-h3-highspeed",
+  "uiSettings": "1:1, 768P, 4 seconds",
+  "reference": "references/direction-sw.png",
+  "prompt": "prompts/run-sw.txt",
+  "status": "rejected_not_integrated",
+  "author": "Shen Hanyang",
+  "referenceSha256": "40c43af0c49a21da895f21b1aa06d010e0d88329d8ce41ff02e3dde86a1be1a2",
+  "referenceBase": "revision root",
+  "rejectionReason": "Model substituted black background; keying removed dark clothing."
+}

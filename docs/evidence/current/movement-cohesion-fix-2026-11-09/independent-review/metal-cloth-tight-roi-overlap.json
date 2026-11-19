@@ -1,0 +1,152 @@
+{
+  "author": "Shen Hanyang",
+  "records": [
+    {
+      "clip": "interact_s",
+      "metalPixels": 394,
+      "clothPixels": 2597,
+      "clothROIs": [
+        [
+          116,
+          82,
+          122,
+          106
+        ],
+        [
+          140,
+          81,
+          148,
+          108
+        ],
+        [
+          123,
+          79,
+          136,
+          103
+        ],
+        [
+          120,
+          29,
+          139,
+          40
+        ]
+      ],
+      "bins": {
+        "8": {
+          "overlapPixels": 394,
+          "overlapFraction": 1.0,
+          "uniqueMetalColours": 14
+        },
+        "4": {
+          "overlapPixels": 394,
+          "overlapFraction": 1.0,
+          "uniqueMetalColours": 15
+        },
+        "2": {
+          "overlapPixels": 394,
+          "overlapFraction": 1.0,
+          "uniqueMetalColours": 17
+        },
+        "1": {
+          "overlapPixels": 394,
+          "overlapFraction": 1.0,
+          "uniqueMetalColours": 19
+        }
+      }
+    },
+    {
+      "clip": "death_n",
+      "metalPixels": 158,
+      "clothPixels": 3001,
+      "clothROIs": [
+        [
+          113,
+          82,
+          143,
+          108
+        ],
+        [
+          120,
+          28,
+          137,
+          41
+        ]
+      ],
+      "bins": {
+        "8": {
+          "overlapPixels": 158,
+          "overlapFraction": 1.0,
+          "uniqueMetalColours": 6
+        },
+        "4": {
+          "overlapPixels": 158,
+          "overlapFraction": 1.0,
+          "uniqueMetalColours": 7
+        },
+        "2": {
+          "overlapPixels": 158,
+          "overlapFraction": 1.0,
+          "uniqueMetalColours": 10
+        },
+        "1": {
+          "overlapPixels": 158,
+          "overlapFraction": 1.0,
+          "uniqueMetalColours": 10
+        }
+      }
+    },
+    {
+      "clip": "whirl_sw",
+      "metalPixels": 520,
+      "clothPixels": 2550,
+      "clothROIs": [
+        [
+          115,
+          82,
+          123,
+          105
+        ],
+        [
+          138,
+          79,
+          146,
+          108
+        ],
+        [
+          125,
+          80,
+          134,
+          105
+        ],
+        [
+          119,
+          28,
+          138,
+          39
+        ]
+      ],
+      "bins": {
+        "8": {
+          "overlapPixels": 509,
+          "overlapFraction": 0.9788461538461538,
+          "uniqueMetalColours": 14
+        },
+        "4": {
+          "overlapPixels": 509,
+          "overlapFraction": 0.9788461538461538,
+          "uniqueMetalColours": 17
+        },
+        "2": {
+          "overlapPixels": 509,
+          "overlapFraction": 0.9788461538461538,
+          "uniqueMetalColours": 21
+        },
+        "1": {
+          "overlapPixels": 509,
+          "overlapFraction": 0.9788461538461538,
+          "uniqueMetalColours": 22
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "author": "Shen Hanyang",
+  "kind": "direction-reference",
+  "attempt": 3,
+  "direction": "sw",
+  "status": "locally_corrected_video_trial_under_review",
+  "modelDisplayName": "GPT-Image-2",
+  "uiSettings": "1K, PNG selected; actual native result JPEG 2048x1152",
+  "reference": "references/legacy-hero-front-4x-white.png",
+  "referenceSha256": "0d13f793936c6dbc6eded250e20e4da280bb9a94888872f93df5e3de3539feac",
+  "prompt": "sw-direction-edit-prompt-3-gpt-image-2.txt",
+  "promptSha256": "c39ea075673530693a41f94be756a4738abde4496243a3eb932250fc12b47613",
+  "source": "source.jpeg",
+  "nativeSourceURL": "https://zenmux.ai/api/frontend/public/image/attachment/0e/0e22a519798aaba989381bce74ce3632365037d3acc8eb312563b79f9400b6b0.jpeg",
+  "sourceSha256": "0e22a519798aaba989381bce74ce3632365037d3acc8eb312563b79f9400b6b0",
+  "acquisition": "Observed native pageAssets resource bundled after reload; no screenshot replacement",
+  "nativeDownloadObtained": true,
+  "actualDimensions": [
+    2048,
+    1152
+  ],
+  "localCorrection": "local-correction.json",
+  "productionIntegrated": false,
+  "userApproved": false
+}

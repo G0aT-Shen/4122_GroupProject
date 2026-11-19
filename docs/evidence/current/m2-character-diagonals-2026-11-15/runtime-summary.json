@@ -1,0 +1,79 @@
+{
+  "frames": 800,
+  "frameSize": [
+    1209,
+    553
+  ],
+  "captureFps": 60,
+  "performanceFpsMeasured": false,
+  "clipFrames": {
+    "idle_b": 104,
+    "walk_b": 35,
+    "movement/run_ne": 17,
+    "m2/charge_ne": 50,
+    "m2/charge_release_ne": 32,
+    "m2/hit_ne": 10,
+    "movement/dash_ne": 14,
+    "attack_b": 17,
+    "movement/run_nw": 16,
+    "m2/charge_nw": 50,
+    "m2/charge_release_nw": 32,
+    "m2/hit_nw": 10,
+    "movement/dash_nw": 13,
+    "idle_f": 121,
+    "walk_f": 35,
+    "movement/run_sw": 16,
+    "m2/charge_sw": 50,
+    "m2/charge_release_sw": 32,
+    "m2/hit_sw": 10,
+    "movement/dash_sw": 13,
+    "movement/run_se": 17,
+    "m2/charge_se": 50,
+    "m2/charge_release_se": 32,
+    "m2/hit_se": 10,
+    "movement/dash_se": 14
+  },
+  "cleanup": "Capture rate and input settings restored; temporary gamepad removed; queued attack cancelled. Disposable profile remains active until exiting play mode.",
+  "directions": {
+    "ne": {
+      "idle": true,
+      "walk": true,
+      "run": true,
+      "charge": true,
+      "release": true,
+      "hit": true,
+      "dashCancel": true,
+      "releaseContactWithTrail": true
+    },
+    "nw": {
+      "idle": true,
+      "walk": true,
+      "run": true,
+      "charge": true,
+      "release": true,
+      "hit": true,
+      "dashCancel": true,
+      "releaseContactWithTrail": true
+    },
+    "sw": {
+      "idle": true,
+      "walk": true,
+      "run": true,
+      "charge": true,
+      "release": true,
+      "hit": true,
+      "dashCancel": true,
+      "releaseContactWithTrail": true
+    },
+    "se": {
+      "idle": true,
+      "walk": true,
+      "run": true,
+      "charge": true,
+      "release": true,
+      "hit": true,
+      "dashCancel": true,
+      "releaseContactWithTrail": true
+    }
+  }
+}

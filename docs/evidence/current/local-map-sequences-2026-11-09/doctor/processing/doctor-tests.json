@@ -1,0 +1,36 @@
+{
+  "id": "editor/test.run",
+  "args": {
+    "mode": "playMode",
+    "testNames": [
+      "Whisper.Tests.PlayMode.HomeFacilityCanvasPlayModeTests.FurnitureInteractionOpensCanvasPausesAndRestoresWalking",
+      "Whisper.Tests.PlayMode.HomeFacilityCanvasPlayModeTests.HoldingSouthFromShrineMovesTheRealPlayerThroughItsDoor",
+      "Whisper.Tests.PlayMode.HomeFacilityCanvasPlayModeTests.RealCanvasButtonsUnlockMakeAndEquipWithoutDuplicateCosts",
+      "Whisper.Tests.PlayMode.HomeFacilityCanvasPlayModeTests.FailedDiskWriteKeepsCurrencyAndShowsRetryFeedback",
+      "Whisper.Tests.PlayMode.HomeFacilityCanvasPlayModeTests.PrayerDoesNotLeakUnknownNamesAndNeedsUnlockBeforeSelection",
+      "Whisper.Tests.PlayMode.HomeFacilityCanvasPlayModeTests.InvestigationReadsRealArchiveAndUnlocksRouteWithEvidence",
+      "Whisper.Tests.PlayMode.HomeFacilityCanvasPlayModeTests.ClinicFiltersKeepFocusOnTheTabAndOnlyModifyTheSelectedBodyPart",
+      "Whisper.Tests.PlayMode.HomeFacilityCanvasPlayModeTests.RouteRequiresEvidenceAndSaveFailureKeepsPagesUntilSuccessfulRetry",
+      "Whisper.Tests.PlayMode.HomeFacilityCanvasPlayModeTests.SettingsFromHomeCanReturnWithoutStuckPauseOrGameplayInput",
+      "Whisper.Tests.PlayMode.HomeFacilityCanvasPlayModeTests.EscapeAndHeldAttackDoNotPassThroughFurnitureClose",
+      "Whisper.Tests.PlayMode.HomeFacilityCanvasPlayModeTests.FacilityCanvasScrollsAt720pAndFourByThreeWithoutClippingClose",
+      "Whisper.Tests.PlayMode.HomeFacilityCanvasPlayModeTests.ArchivesShowCollectedArtworkWithoutRevealingFutureClues",
+      "Whisper.Tests.PlayMode.HomeFacilityCanvasPlayModeTests.DoctorUpgradePlaysInMapWithoutChangingPlayerOrChargingTwice",
+      "Whisper.Tests.PlayMode.HomeFacilityCanvasPlayModeTests.DoctorSkipEquipAndUnloadKeepSavedTransactionAndInputGates",
+      "Whisper.Tests.PlayMode.HomeFacilityCanvasPlayModeTests.DoctorFailedSaveLeavesClinicVisibleAndNeverStartsAnimation",
+      "Whisper.Tests.PlayMode.HomeFacilityCanvasPlayModeTests.DoctorCloseAndDisableRestoreSpriteWithoutLateClinicReopen",
+      "Whisper.Tests.PlayMode.HomeFacilityCanvasPlayModeTests.DoctorWorldReplacementAndDeathCancelWithoutReopeningUi",
+      "Whisper.Tests.PlayMode.HomeNpcConversationPlayModeTests.MedicalTopicUsesOnlyCollectedDocumentsAndSwitchesBothPortraitsAndExactVoices",
+      "Whisper.Tests.PlayMode.HomeNpcConversationPlayModeTests.MedicalTopicAndAllLinesFitTwoAspectRatios",
+      "Whisper.Tests.PlayMode.HomeNpcConversationPlayModeTests.DoctorInteractionShowsDedicatedPortraitAndDialogueBeforeProstheticDetails",
+      "Whisper.Tests.PlayMode.HomeNpcConversationPlayModeTests.FurnitureInteractionsOpenTheirInformationWithoutAnNpcConversation",
+      "Whisper.Tests.PlayMode.HomeNpcConversationPlayModeTests.HeldEnterCannotSkipDoctorDialogueOrPurchaseFromTheFollowingDetails",
+      "Whisper.Tests.PlayMode.HomeNpcConversationPlayModeTests.HeldGamepadSubmitCannotSkipFerrymanDialogueOrLaunchTheBoat",
+      "Whisper.Tests.PlayMode.HomeNpcConversationPlayModeTests.CancellingAndDoubleSubmittingThenReturningHomeLeavesNoNpcLockOrDeparture",
+      "Whisper.Tests.PlayMode.HomeWhiteboxPlayModeTests.AllTenAuthoredStationsAndBoardingPointAreReachableThroughRealFootColliders",
+      "Whisper.Tests.PlayMode.HomeWhiteboxPlayModeTests.InteractionUsesTheCurrentPlayerPositionAndStopsWhenHomeIsHidden",
+      "Whisper.Tests.PlayMode.HomeWhiteboxPlayModeTests.OwnedWallSlicesAreReleasedWhileSharedHomeResourcesSurvive"
+    ],
+    "force": false
+  }
+}

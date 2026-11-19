@@ -206,8 +206,9 @@ namespace Whisper.Tests.PlayMode
             Assert.That(_bridge.InHome, Is.True);
             At(_bridge.Home.Stations.First(station => station.Id == id).Position);
             yield return Press(Key.E);
+            if (id == "study") yield return FinishMovies();
             if (id == "pier")
-                yield return Until(() => _bridge.Departure.AwaitingDeparture && _bridge.Facilities.MenuOpen, 8, "Boarding before the departure conversation");
+                yield return Until(() => _bridge.Departure.AwaitingDeparture && _bridge.Facilities.MenuOpen, 24, "Boarding before the departure conversation");
             if (id == "clinic" || id == "pier")
             {
                 Assert.That(_bridge.Facilities.ConversationOpen, Is.True);
@@ -239,7 +240,7 @@ namespace Whisper.Tests.PlayMode
             var depart = FacilityButton("请鸦启程");
             Submit(depart);
             depart.onClick.Invoke();
-            yield return Until(() => !_bridge.InHome && !_bridge.Departure.Busy, 8, "Ferry arrival and run creation");
+            yield return Until(() => !_bridge.InHome && !_bridge.Departure.Busy, 24, "Ferry arrival and run creation");
             // Finish the final unscaled fade before continuing gameplay or reloading this scene.
             yield return new WaitForSecondsRealtime(.7f);
             Assert.That(_bridge.InHome, Is.False);
@@ -254,6 +255,14 @@ namespace Whisper.Tests.PlayMode
             var deadline = Time.realtimeSinceStartup + timeout;
             while (!predicate() && Time.realtimeSinceStartup < deadline) yield return new WaitForSecondsRealtime(.02f);
             Assert.That(predicate(), Is.True, operation + " exceeded its realtime timeout.");
+        }
+
+        private IEnumerator FinishMovies()
+        {
+            var deadline = Time.realtimeSinceStartup + 4;
+            while (_bridge.MovieSequenceActive && Time.realtimeSinceStartup < deadline)
+            { _bridge.Movies.Skip(); yield return null; }
+            Assert.That(_bridge.MovieSequenceActive, Is.False, "The real skipped movie sequence must finish before checking its transaction.");
         }
 
         private IEnumerator ClaimPendingReward()
@@ -614,6 +623,7 @@ namespace Whisper.Tests.PlayMode
             Assert.That(_bridge.Progress.State.SettledRunIds.Count(id => id == earnedRun), Is.EqualTo(1));
 
             _campaign.RestartRun();
+            yield return FinishMovies();
             yield return null;
             Assert.That(_bridge.InHome, Is.True);
             Assert.That(_campaign.PlayerHealth.IsDead, Is.False);
@@ -690,11 +700,13 @@ namespace Whisper.Tests.PlayMode
             Assert.That(_bridge.Progress.State.SettledRunIds, Does.Not.Contain(runId));
             Assert.That(_bridge.Progress.LastError, Is.Not.Empty);
             _campaign.RestartRun();
+            yield return FinishMovies();
             yield return null;
             Assert.That(_bridge.InHome, Is.False, "Failed settlement must keep the live pending death available for retry.");
 
             RestoreProfileWrites();
             _campaign.RestartRun();
+            yield return FinishMovies();
             yield return null;
             Assert.That(_bridge.InHome, Is.True);
             Assert.That(_campaign.PlayerHealth.IsDead, Is.False);
@@ -707,6 +719,7 @@ namespace Whisper.Tests.PlayMode
             Assert.That(_bridge.Progress.HasArchive(NarrativeCatalog.Fragment01), Is.True);
             Assert.That(_bridge.Progress.State.SettledRunIds.Count(id => id == runId), Is.EqualTo(1));
             _campaign.RestartRun();
+            yield return FinishMovies();
             yield return null;
             yield return LoadPlayable();
             Assert.That(_bridge.Progress.State.DeathCount, Is.EqualTo(1));
@@ -747,11 +760,13 @@ namespace Whisper.Tests.PlayMode
             Assert.That(_bridge.Progress.State.SettledRunIds, Does.Not.Contain(runId));
             Assert.That(_bridge.Progress.State.OraclePages, Is.Zero);
             _campaign.RestartRun();
+            yield return FinishMovies();
             yield return null;
             Assert.That(_bridge.InHome, Is.False);
 
             RestoreProfileWrites();
             _campaign.RestartRun();
+            yield return FinishMovies();
             yield return null;
             Assert.That(_bridge.InHome, Is.True);
             Assert.That(_bridge.Progress.State.ActiveRunId, Is.Empty);
@@ -766,6 +781,7 @@ namespace Whisper.Tests.PlayMode
             Assert.That(disk.Archives, Does.Contain(NarrativeCatalog.Fragment03));
             Assert.That(disk.LastRunEndReason, Is.EqualTo(NarrativeRunEndReason.Victory.ToString()));
             _campaign.RestartRun();
+            yield return FinishMovies();
             yield return null;
             yield return LoadPlayable();
             Assert.That(_bridge.Progress.State.BossDefeated, Is.True);
@@ -845,6 +861,7 @@ namespace Whisper.Tests.PlayMode
             _campaign.PlayerHealth.ApplyDamage(int.MaxValue);
             yield return null;
             _campaign.RestartRun();
+            yield return FinishMovies();
             yield return null;
             Assert.That(_bridge.InHome, Is.True);
             Assert.That(_bridge.Progress.State.OraclePages, Is.Zero);

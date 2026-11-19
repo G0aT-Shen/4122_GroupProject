@@ -1,0 +1,40 @@
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using System.IO;
+using Whisper.Levels;
+using Whisper.Presentation;
+IEnumerator ProbeFerryVoiceOutput()
+{
+    var campaign=UnityEngine.Object.FindFirstObjectByType<DrownedPortCampaign>();campaign.Narrative.ReturnHome();yield return null;var sound=campaign.Soundscape;var voice=sound.VoiceSource;
+    string text="绳还系着。雾里像有人等你。";
+    var others=System.Linq.Enumerable.ToArray(UnityEngine.Object.FindObjectsByType<AudioSource>(FindObjectsInactive.Include,FindObjectsSortMode.None).Where(a=>a!=voice));
+    var oldMutes=System.Linq.Enumerable.ToArray(others.Select(a=>a.mute));bool oldVoiceMute=voice.mute;
+    var windows=new List<object>();
+    IEnumerator Measure(bool muted)
+    {
+        voice.mute=muted;yield return new WaitForSecondsRealtime(.15f);
+        var local=new float[1024];var mixed=new float[1024];double sourceMax=0,listenerMax=0;int first=voice.timeSamples;
+        float end=Time.realtimeSinceStartup+(muted?.35f:.7f);
+        while(Time.realtimeSinceStartup<end)
+        {
+            voice.GetOutputData(local,0);AudioListener.GetOutputData(mixed,0);
+            sourceMax=System.Math.Max(sourceMax,System.Math.Sqrt(local.Sum(v=>(double)v*v)/local.Length));
+            listenerMax=System.Math.Max(listenerMax,System.Math.Sqrt(mixed.Sum(v=>(double)v*v)/mixed.Length));yield return null;
+        }
+        windows.Add(new {muted,clip=voice.clip.name,sourceRmsMax=sourceMax,listenerRmsMax=listenerMax,sourceGain=voice.volume,masterGain=AudioListener.volume,firstSample=first,lastSample=voice.timeSamples});
+    }
+    try
+    {
+        foreach(var a in others)a.mute=true;
+        voice.mute=false;sound.BeginNpcDialogue("鸦",text);
+        yield return Measure(false);yield return Measure(true);
+    }
+    finally
+    {
+        sound.EndNpcDialogue();voice.mute=oldVoiceMute;for(int n=0;n<others.Length;n++)if(others[n]!=null)others[n].mute=oldMutes[n];
+        File.WriteAllText("E:/4122Game/4122_GroupProject/docs/evidence/current/movement-ferry-redo-2026-11-09/ferry-voice-output-probe.json",Newtonsoft.Json.JsonConvert.SerializeObject(new {author="Shen Hanyang",text,method="Production BeginNpcDialogue with all other sources temporarily muted; final AudioListener output measured against the same voice muted control; all mute states restored.",windows},Newtonsoft.Json.Formatting.Indented));
+    }
+}
+UnityEngine.Object.FindFirstObjectByType<CombatEffects>().StartCoroutine(ProbeFerryVoiceOutput());
+return "Measuring the actual ferryman voice at final listener output with a muted control.";

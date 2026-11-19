@@ -1,0 +1,67 @@
+{
+  "checks": {
+    "s": {
+      "canvas": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "binary_alpha": true,
+      "bbox": [
+        87,
+        124,
+        169,
+        208
+      ],
+      "ground_bottom_exclusive": 208
+    },
+    "n": {
+      "canvas": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "binary_alpha": true,
+      "bbox": [
+        87,
+        120,
+        170,
+        208
+      ],
+      "ground_bottom_exclusive": 208
+    },
+    "e": {
+      "canvas": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "binary_alpha": true,
+      "bbox": [
+        86,
+        130,
+        170,
+        208
+      ],
+      "ground_bottom_exclusive": 208
+    },
+    "w": {
+      "canvas": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "binary_alpha": true,
+      "bbox": [
+        86,
+        130,
+        170,
+        208
+      ],
+      "ground_bottom_exclusive": 208
+    }
+  },
+  "mirror_pixels_match": true,
+  "art_approved": false,
+  "unity_tested": false
+}

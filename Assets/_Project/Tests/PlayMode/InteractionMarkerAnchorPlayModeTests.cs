@@ -1,4 +1,6 @@
 using System.Collections;
+using System;
+using System.IO;
 using System.Linq;
 using System.Reflection;
 using NUnit.Framework;
@@ -9,6 +11,7 @@ using UnityEngine.TestTools;
 using UnityEngine.UI;
 using Whisper.Core;
 using Whisper.Levels;
+using Whisper.Narrative;
 using Whisper.Presentation;
 
 namespace Whisper.Tests.PlayMode
@@ -17,15 +20,24 @@ namespace Whisper.Tests.PlayMode
     {
         private DrownedPortCampaign _campaign;
         private Scene _scene;
+        private string _profileDirectory, _oldProfile;
+        private bool _oldNarrative, _oldStartMenu;
 
         [UnitySetUp]
         public IEnumerator Setup()
         {
+            _oldProfile = NarrativeRuntimeOptions.ProfilePathOverride;
+            _oldNarrative = NarrativeRuntimeOptions.Enabled;
+            _oldStartMenu = NarrativeRuntimeOptions.ShowStartMenu;
+            _profileDirectory = Path.Combine(Path.GetTempPath(), "WhisperMarkerTests", Guid.NewGuid().ToString("N"));
+            NarrativeRuntimeOptions.Enabled = true;
+            NarrativeRuntimeOptions.ShowStartMenu = false;
+            NarrativeRuntimeOptions.ProfilePathOverride = Path.Combine(_profileDirectory, "progress.json");
             Time.timeScale = 1;
             yield return SceneManager.LoadSceneAsync("Assets/_Project/Scenes/DrownedPortL01_25D/Playable.unity");
             yield return null;
             _scene = SceneManager.GetActiveScene();
-            _campaign = Object.FindAnyObjectByType<DrownedPortCampaign>();
+            _campaign = UnityEngine.Object.FindAnyObjectByType<DrownedPortCampaign>();
             _campaign.StartSeededRun(20261005);
             var shop = _campaign.Graph.Nodes.First(node => node.Kind == RoomKind.Shop);
             typeof(DrownedPortCampaign).GetMethod("EnterRoom", BindingFlags.Instance | BindingFlags.NonPublic)
@@ -37,11 +49,21 @@ namespace Whisper.Tests.PlayMode
         [UnityTearDown]
         public IEnumerator Teardown()
         {
-            Time.timeScale = 1;
-            if (_scene.IsValid() && _scene.isLoaded)
+            try
             {
-                SceneManager.SetActiveScene(SceneManager.CreateScene("Marker cleanup"));
-                yield return SceneManager.UnloadSceneAsync(_scene);
+                Time.timeScale = 1;
+                if (_scene.IsValid() && _scene.isLoaded)
+                {
+                    SceneManager.SetActiveScene(SceneManager.CreateScene("Marker cleanup"));
+                    yield return SceneManager.UnloadSceneAsync(_scene);
+                }
+            }
+            finally
+            {
+                NarrativeRuntimeOptions.ProfilePathOverride = _oldProfile;
+                NarrativeRuntimeOptions.Enabled = _oldNarrative;
+                NarrativeRuntimeOptions.ShowStartMenu = _oldStartMenu;
+                if (Directory.Exists(_profileDirectory)) Directory.Delete(_profileDirectory, true);
             }
         }
 

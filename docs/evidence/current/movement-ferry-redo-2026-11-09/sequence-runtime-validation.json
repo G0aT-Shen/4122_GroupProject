@@ -1,0 +1,242 @@
+{
+  "actualFrameCount": 575,
+  "silentScreenCapture": true,
+  "sourceTiming": "logged realtime; VFR review",
+  "phases": {
+    "c02_investigate": {
+      "frames": 74,
+      "first": 0.3909,
+      "last": 5.3279,
+      "voiceClips": [],
+      "voicePlayed": false,
+      "voiceRmsMax": 0.0,
+      "listenerRmsMax": 0.11231042
+    },
+    "archive_after_natural": {
+      "frames": 11,
+      "first": 5.3935,
+      "last": 6.0684,
+      "voiceClips": [],
+      "voicePlayed": false,
+      "voiceRmsMax": 0.0,
+      "listenerRmsMax": 0.13138743
+    },
+    "c03_board": {
+      "frames": 73,
+      "first": 6.134,
+      "last": 10.994,
+      "voiceClips": [
+        "ferryman_d62a88182c82e834"
+      ],
+      "voicePlayed": true,
+      "voiceRmsMax": 0.09999361,
+      "listenerRmsMax": 0.15634578
+    },
+    "c04_sit": {
+      "frames": 74,
+      "first": 11.0623,
+      "last": 15.9921,
+      "voiceClips": [
+        "ferryman_0126509490660b86"
+      ],
+      "voicePlayed": true,
+      "voiceRmsMax": 0.09043978,
+      "listenerRmsMax": 0.12097971
+    },
+    "seated_conversation": {
+      "frames": 13,
+      "first": 16.0608,
+      "last": 16.873,
+      "voiceClips": [
+        "ferryman_0126509490660b86"
+      ],
+      "voicePlayed": true,
+      "voiceRmsMax": 0.06026841,
+      "listenerRmsMax": 0.06269763
+    },
+    "c05_depart": {
+      "frames": 74,
+      "first": 16.9349,
+      "last": 21.8563,
+      "voiceClips": [
+        "ferryman_d62a88182c82e834"
+      ],
+      "voicePlayed": true,
+      "voiceRmsMax": 0.08816688,
+      "listenerRmsMax": 0.09323511
+    },
+    "c06_arrive": {
+      "frames": 55,
+      "first": 21.9243,
+      "last": 25.5708,
+      "voiceClips": [
+        "ferryman_d62a88182c82e834"
+      ],
+      "voicePlayed": false,
+      "voiceRmsMax": 0.0,
+      "listenerRmsMax": 0.1098542
+    },
+    "courtyard_control": {
+      "frames": 10,
+      "first": 25.6402,
+      "last": 26.2543,
+      "voiceClips": [
+        "ferryman_d62a88182c82e834"
+      ],
+      "voicePlayed": false,
+      "voiceRmsMax": 0.0,
+      "listenerRmsMax": 0.08551745
+    },
+    "death_prompt": {
+      "frames": 8,
+      "first": 26.3589,
+      "last": 26.8325,
+      "voiceClips": [
+        "ferryman_d62a88182c82e834"
+      ],
+      "voicePlayed": false,
+      "voiceRmsMax": 0.0,
+      "listenerRmsMax": 0.05951523
+    },
+    "c10_death_home": {
+      "frames": 55,
+      "first": 26.8983,
+      "last": 30.5455,
+      "voiceClips": [
+        "ferryman_d62a88182c82e834"
+      ],
+      "voicePlayed": false,
+      "voiceRmsMax": 0.0,
+      "listenerRmsMax": 0.11016337
+    },
+    "c01_home_rise": {
+      "frames": 73,
+      "first": 30.6112,
+      "last": 35.4634,
+      "voiceClips": [
+        "ferryman_d62a88182c82e834"
+      ],
+      "voicePlayed": false,
+      "voiceRmsMax": 0.0,
+      "listenerRmsMax": 0.12919926
+    },
+    "home_control": {
+      "frames": 11,
+      "first": 35.5346,
+      "last": 36.2207,
+      "voiceClips": [
+        "ferryman_d62a88182c82e834"
+      ],
+      "voicePlayed": false,
+      "voiceRmsMax": 0.0,
+      "listenerRmsMax": 0.11224539
+    },
+    "exit_icon": {
+      "frames": 14,
+      "first": 36.2885,
+      "last": 37.1863,
+      "voiceClips": [
+        "ferryman_d62a88182c82e834"
+      ],
+      "voicePlayed": false,
+      "voiceRmsMax": 0.0,
+      "listenerRmsMax": 0.06354597
+    },
+    "real_destination_ui": {
+      "frames": 11,
+      "first": 37.2503,
+      "last": 37.9287,
+      "voiceClips": [
+        "ferryman_d62a88182c82e834"
+      ],
+      "voicePlayed": false,
+      "voiceRmsMax": 0.0,
+      "listenerRmsMax": 0.06181437
+    },
+    "t02_room_tide": {
+      "frames": 10,
+      "first": 37.9971,
+      "last": 38.6072,
+      "voiceClips": [
+        "ferryman_d62a88182c82e834"
+      ],
+      "voicePlayed": false,
+      "voiceRmsMax": 0.0,
+      "listenerRmsMax": 0.06827743
+    },
+    "destination_control": {
+      "frames": 9,
+      "first": 38.6766,
+      "last": 39.221,
+      "voiceClips": [
+        "ferryman_d62a88182c82e834"
+      ],
+      "voicePlayed": false,
+      "voiceRmsMax": 0.0,
+      "listenerRmsMax": 0.07659916
+    }
+  },
+  "worldChanges": [
+    {
+      "frame": "319",
+      "phase": "departure_and_arrival",
+      "before": [
+        "True",
+        ""
+      ],
+      "after": [
+        "False",
+        "entrance"
+      ],
+      "movieCover": "True",
+      "coveredCommits": "0",
+      "debugSetup": false
+    },
+    {
+      "frame": "420",
+      "phase": "death_home_and_rise",
+      "before": [
+        "False",
+        "entrance"
+      ],
+      "after": [
+        "True",
+        ""
+      ],
+      "movieCover": "True",
+      "coveredCommits": "1",
+      "debugSetup": false
+    },
+    {
+      "frame": "530",
+      "phase": "home_control",
+      "before": [
+        "True",
+        ""
+      ],
+      "after": [
+        "False",
+        "room-03"
+      ],
+      "movieCover": "False",
+      "coveredCommits": "1",
+      "debugSetup": true,
+      "note": "DebugPrepareBossBoundary fixture before the exit/UI example; not a production travel event."
+    },
+    {
+      "frame": "561",
+      "phase": "room_tide_natural",
+      "before": [
+        "False",
+        "room-03"
+      ],
+      "after": [
+        "False",
+        "room-04"
+      ],
+      "movieCover": "True",
+      "coveredCommits": "2",
+      "debugSetup": false
+    }
+  ]
+}

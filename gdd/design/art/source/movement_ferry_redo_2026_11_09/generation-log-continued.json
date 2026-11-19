@@ -1,0 +1,178 @@
+{
+  "author": "Shen Hanyang",
+  "date": "2026-11-09",
+  "videos": [
+    {
+      "id": "20-H-dash-nw",
+      "attempt": 1,
+      "source": "results/20-H-dash-nw/attempt-1/source.mp4",
+      "sourceUrl": "https://video-product.cdn.minimax.io/h3-768p/2026/11/08/style1/461243323982239-1-60da553e05b5a1d8_aigc.mp4",
+      "sha256": "3b3a2f7513e5675e88f62d0c1a2219eb913a4012f99418627bf1e46e0dfb3342",
+      "model": "minimax/minimax-h3-highspeed",
+      "resolution": "768P",
+      "uiDuration": 4,
+      "actualDuration": 3.75,
+      "nativeFrames": 90,
+      "references": [
+        "direction-nw-generated.png"
+      ],
+      "individualCharge": null
+    },
+    {
+      "id": "30-C06",
+      "attempt": 1,
+      "source": "results/30-C06/attempt-1/source.mp4",
+      "sourceUrl": "https://video-product.cdn.minimax.io/h3-768p/2026/11/08/style1/461247148396869-1-194a3f8fbf96489a_aigc.mp4",
+      "sha256": "323f2d0b96c42d381feed1bc1550e373a5396f6fb797d924d699e2bdbca10b04",
+      "model": "minimax/minimax-h3-highspeed",
+      "resolution": "768P",
+      "uiDuration": 4,
+      "actualDuration": 3.75,
+      "nativeFrames": 90,
+      "references": [
+        "30-courtyard-target.png"
+      ],
+      "individualCharge": null
+    },
+    {
+      "id": "31-C10",
+      "attempt": 1,
+      "source": "results/31-C10/attempt-1/source.mp4",
+      "sourceUrl": "https://video-product.cdn.minimax.io/h3-768p/2026/11/08/style1/461247148396876-1-3eee28d56aca6f8c_aigc.mp4",
+      "sha256": "29fa1fe404d7002a888407be8efe637c3d39f84c66f20efa31521aa4d6affff0",
+      "model": "minimax/minimax-h3-highspeed",
+      "resolution": "768P",
+      "uiDuration": 4,
+      "actualDuration": 3.75,
+      "nativeFrames": 90,
+      "references": [
+        "31-combat-start.png",
+        "31-end-match-25-start.png"
+      ],
+      "individualCharge": null
+    },
+    {
+      "id": "37-T02",
+      "attempt": 1,
+      "source": "results/37-T02/attempt-1/source.mp4",
+      "sourceUrl": "https://video-product.cdn.minimax.io/h3-768p/2026/11/08/style1/461248430223622-1-16c2a99227a0c384_aigc.mp4",
+      "sha256": "a0153fe2d474a44b77269263549b0be3ad26a8070c5bc62afbcdeff74873d9f6",
+      "model": "minimax/minimax-h3-highspeed",
+      "resolution": "768P",
+      "uiDuration": 4,
+      "actualDuration": 3.75,
+      "nativeFrames": 90,
+      "references": [],
+      "individualCharge": null
+    },
+    {
+      "id": "22-H-dash-sw",
+      "attempt": 1,
+      "source": "results/22-H-dash-sw/attempt-1/source.mp4",
+      "sourceUrl": "https://video-product.cdn.minimax.io/h3-768p/2026/11/08/style1/461248118378759-1-81d5a7d4b388a93a_aigc.mp4",
+      "sha256": "9fd1736d138394715e9700f49a736b70b23ab1820d8f1ce0caec8ca327ee01eb",
+      "model": "minimax/minimax-h3-highspeed",
+      "resolution": "768P",
+      "uiDuration": 4,
+      "actualDuration": 3.75,
+      "nativeFrames": 90,
+      "references": [
+        "direction-sw-generated.png"
+      ],
+      "individualCharge": null,
+      "submittedPrompt": "prompts/22-H-dash-sw-submitted.txt"
+    },
+    {
+      "id": "14-H-run-sw",
+      "attempt": 1,
+      "source": "results/14-H-run-sw/attempt-1/source.mp4",
+      "sourceUrl": "https://video-product.cdn.minimax.io/h3-768p/2026/11/08/style1/461249602797835-1-60d79129b4e243a7_aigc.mp4",
+      "sha256": "1be534037f4248558bc968103060034976485316dcb5bae8196c7cf2056fd92f",
+      "model": "minimax/minimax-h3-highspeed",
+      "resolution": "768P",
+      "uiDuration": 4,
+      "actualDuration": 3.75,
+      "nativeFrames": 90,
+      "references": [
+        "direction-sw-generated.png"
+      ],
+      "individualCharge": null,
+      "submittedPrompt": "prompts/14-H-run-sw-submitted.txt"
+    },
+    {
+      "id": "24-H-dash-se",
+      "attempt": 1,
+      "source": "results/24-H-dash-se/attempt-1/source.mp4",
+      "sourceUrl": "https://video-product.cdn.minimax.io/h3-768p/2026/11/08/style1/461245375959422-1-b3458a81e2096f62_aigc.mp4",
+      "sha256": "e7201c6c8c8b5559bb5d02500ce5aa2bd0bb41af6405ad5c729d9f44d51aa7ad",
+      "model": "minimax/minimax-h3-highspeed",
+      "resolution": "768P",
+      "uiDuration": 4,
+      "actualDuration": 3.75,
+      "nativeFrames": 90,
+      "references": [
+        "direction-se-generated.png"
+      ],
+      "individualCharge": null,
+      "submittedPrompt": "prompts/24-H-dash-se-submitted.txt"
+    },
+    {
+      "id": "16-H-run-se",
+      "attempt": 1,
+      "source": "results/16-H-run-se/attempt-1/source.mp4",
+      "sourceUrl": "https://video-product.cdn.minimax.io/h3-768p/2026/11/08/style1/461248446423387-1-74bd0eefbaec8811_aigc.mp4",
+      "sha256": "8248b55e7e5b25a77dd74356bc968ec9f43318f0cdd2e73e661db2f4fb8c4962",
+      "model": "minimax/minimax-h3-highspeed",
+      "resolution": "768P",
+      "uiDuration": 4,
+      "actualDuration": 3.75,
+      "nativeFrames": 90,
+      "references": [
+        "direction-se-generated.png"
+      ],
+      "individualCharge": null,
+      "submittedPrompt": "prompts/16-H-run-se-submitted.txt"
+    },
+    {
+      "id": "36-T01",
+      "attempt": 1,
+      "source": "results/36-T01/attempt-1/source.mp4",
+      "sourceUrl": "https://video-product.cdn.minimax.io/h3-768p/2026/11/08/style1/461246660022642-1-2f4021640a8bae2c_aigc.mp4",
+      "sha256": "bb6839349e57b2d911e228d4fc37bb8cfb952f57c2f273c9a3cbbfd30bcb0088",
+      "model": "minimax/minimax-h3-highspeed",
+      "resolution": "768P",
+      "uiDuration": 4,
+      "actualDuration": 3.75,
+      "nativeFrames": 90,
+      "references": [
+        "36-exit-symbol.png"
+      ],
+      "individualCharge": null
+    },
+    {
+      "id": "15-H-run-s",
+      "attempt": 1,
+      "source": "results/15-H-run-s/attempt-1/source.mp4",
+      "sourceUrl": "https://video-product.cdn.minimax.io/h3-768p/2026/11/08/style1/461249516462505-1-2b35fbddf2c07c2d_aigc.mp4",
+      "sha256": "5febc55fff975c999da6c62f5fbb618a6aab5e588552f879de46835e8019629d",
+      "model": "minimax/minimax-h3-highspeed",
+      "resolution": "768P",
+      "uiDuration": 4,
+      "actualDuration": 3.75,
+      "nativeFrames": 90,
+      "references": [
+        "direction-s-generated.png"
+      ],
+      "individualCharge": null,
+      "submittedPrompt": "prompts/15-H-run-s-submitted.txt"
+    }
+  ],
+  "budget": {
+    "startObserved": 7.8337,
+    "endObserved": 5.44526149,
+    "difference": 2.38843851,
+    "differenceIncludesImages": true,
+    "individualChargesNotVerified": true,
+    "topUp": false
+  }
+}

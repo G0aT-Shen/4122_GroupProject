@@ -1,0 +1,101 @@
+[
+  {
+    "clip": 0,
+    "original_path": "C:\\Users\\Lenovo\\Desktop\\zenmux-video.mp4",
+    "stored_path": "gdd\\design\\art\\source\\bishop_p1_movement_2026_11_17\\videos\\user_clip_00.mp4",
+    "sha256": "2ba7f61eb03f312e84a5cf4c53734bf18ae67d293afa1274dad6bc548a92142f",
+    "bytes": 2738487,
+    "width": 960,
+    "height": 960,
+    "fps": 24.0,
+    "decoded_frames": 121,
+    "video_duration_seconds": 5.041666666666667,
+    "audio_in_source": true,
+    "audio_for_game": false,
+    "full_decode_passed": true,
+    "direction": "N",
+    "art_approved": false,
+    "runtime_integrated": true,
+    "cleaning": "fixed ROI excludes disconnected text; bright-magenta key; local pink despill; fixed nearest 960 to 512",
+    "canvas": [
+      512,
+      512
+    ],
+    "root_top_left": [
+      256,
+      364
+    ],
+    "used_source_frames": [
+      46,
+      74
+    ],
+    "used_source_frame_end_is_exclusive": true,
+    "review_status": "usable_candidate_final_art_review_pending"
+  },
+  {
+    "clip": 1,
+    "original_path": "C:\\Users\\Lenovo\\Desktop\\zenmux-video (1).mp4",
+    "stored_path": "gdd\\design\\art\\source\\bishop_p1_movement_2026_11_17\\videos\\user_clip_01.mp4",
+    "sha256": "3df06e7a7e2aee2f1d3a8e9183469650a1298652cf1c70886cc1c92e59b892a5",
+    "bytes": 2511497,
+    "width": 960,
+    "height": 960,
+    "fps": 24.0,
+    "decoded_frames": 121,
+    "video_duration_seconds": 5.041666666666667,
+    "audio_in_source": true,
+    "audio_for_game": false,
+    "full_decode_passed": true,
+    "direction": "S",
+    "art_approved": false,
+    "runtime_integrated": true,
+    "cleaning": "fixed ROI excludes disconnected text; bright-magenta key; local pink despill; fixed nearest 960 to 512",
+    "canvas": [
+      512,
+      512
+    ],
+    "root_top_left": [
+      256,
+      364
+    ],
+    "used_source_frames": [
+      47,
+      75
+    ],
+    "used_source_frame_end_is_exclusive": true,
+    "review_status": "usable_candidate_final_art_review_pending"
+  },
+  {
+    "clip": 2,
+    "original_path": "C:\\Users\\Lenovo\\Desktop\\zenmux-video (2).mp4",
+    "stored_path": "gdd\\design\\art\\source\\bishop_p1_movement_2026_11_17\\videos\\user_clip_02.mp4",
+    "sha256": "f71583b0fd041a064bea260e476f4570c87f3593da9febb4ec986cfa4f2698b8",
+    "bytes": 2687768,
+    "width": 960,
+    "height": 960,
+    "fps": 24.0,
+    "decoded_frames": 121,
+    "video_duration_seconds": 5.041666666666667,
+    "audio_in_source": true,
+    "audio_for_game": false,
+    "full_decode_passed": true,
+    "direction": "E",
+    "art_approved": false,
+    "runtime_integrated": true,
+    "cleaning": "fixed ROI excludes disconnected text; bright-magenta key; local pink despill; fixed nearest 960 to 512",
+    "canvas": [
+      512,
+      512
+    ],
+    "root_top_left": [
+      256,
+      364
+    ],
+    "used_source_frames": [
+      54,
+      86
+    ],
+    "used_source_frame_end_is_exclusive": true,
+    "review_status": "usable_candidate_final_art_review_pending"
+  }
+]

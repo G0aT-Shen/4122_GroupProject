@@ -1,0 +1,72 @@
+{
+  "png_count": 168,
+  "clips": [
+    {
+      "clip": "sweep_n",
+      "frames": 19,
+      "native_seed_at_both_ends": true,
+      "copy_sha_match": true
+    },
+    {
+      "clip": "sweep_s",
+      "frames": 19,
+      "native_seed_at_both_ends": true,
+      "copy_sha_match": true
+    },
+    {
+      "clip": "sweep_e",
+      "frames": 19,
+      "native_seed_at_both_ends": true,
+      "copy_sha_match": true
+    },
+    {
+      "clip": "thrust_n",
+      "frames": 17,
+      "native_seed_at_both_ends": true,
+      "copy_sha_match": true
+    },
+    {
+      "clip": "thrust_s",
+      "frames": 17,
+      "native_seed_at_both_ends": true,
+      "copy_sha_match": true
+    },
+    {
+      "clip": "thrust_e",
+      "frames": 17,
+      "native_seed_at_both_ends": true,
+      "copy_sha_match": true
+    },
+    {
+      "clip": "brine_cast_n",
+      "frames": 20,
+      "native_seed_at_both_ends": true,
+      "copy_sha_match": true
+    },
+    {
+      "clip": "brine_cast_s",
+      "frames": 20,
+      "native_seed_at_both_ends": true,
+      "copy_sha_match": true
+    },
+    {
+      "clip": "brine_cast_e",
+      "frames": 20,
+      "native_seed_at_both_ends": true,
+      "copy_sha_match": true
+    }
+  ],
+  "canvas": [
+    512,
+    512
+  ],
+  "root_top_left": [
+    256,
+    364
+  ],
+  "PPU": 96,
+  "binary_alpha_and_clear_borders": true,
+  "all_installed_files_equal_processing_outputs": true,
+  "source_videos_fully_decoded": 3,
+  "user_requirement": "Reuse existing source sweep arc; do not build a second slash VFX."
+}

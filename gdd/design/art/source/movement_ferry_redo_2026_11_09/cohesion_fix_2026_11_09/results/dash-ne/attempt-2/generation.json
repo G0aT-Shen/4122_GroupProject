@@ -1,0 +1,18 @@
+{
+  "author": "Shen Hanyang",
+  "kind": "animation",
+  "model": "MiniMax H3 Highspeed via ZenMux",
+  "settings": "1:1, 768P, 4 seconds",
+  "sourceURL": "https://video-product.cdn.minimax.io/h3-768p/2026/11/09/style1/461423513350467-1-5e584a2e58a331c8_aigc.mp4",
+  "sourceSha256": "bff94906857ced9761262db1a2dd185ca7219fd318c0ce3ecc670ec37b406552",
+  "reference": "results/direction-ne/attempt-2/video-reference-white.png",
+  "referenceSha256": "fd3b4ede143660c4be384374d2f5fbbaaf37b9868b807fe75a4490cb7d2e7825",
+  "referenceNote": "New GPT-Image-2 direction reference uploaded with file chooser for run; restored via Edit on that run for dash.",
+  "prompt": "dash-ne-attempt-2-actual-prompt.txt",
+  "sourceReplacement": true,
+  "motionNote": "Same run/compact low dash style; new generated performance, not original source frame order.",
+  "productionIntegrated": false,
+  "userApproved": false,
+  "status": "rejected_continuous_run",
+  "rejection": "Editor restored run prompt asynchronously after fill; actual prompt concatenated dash and run. Output is continuous running, not accepted as a dash."
+}

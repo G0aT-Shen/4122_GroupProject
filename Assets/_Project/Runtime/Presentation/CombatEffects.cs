@@ -27,6 +27,7 @@ namespace Whisper.Presentation
         private Health _health;
         private SpriteRenderer _hero;
         private CA01WeaponTrail _weaponTrail;
+        private CA01DashTrail _dashTrail;
         private CameraFollow2D _camera;
         private CombatCameraImpulse _cameraImpulse;
         private Camera _viewCamera;
@@ -53,6 +54,8 @@ namespace Whisper.Presentation
             {
                 _weaponTrail=_hero.GetComponent<CA01WeaponTrail>();
                 if(_weaponTrail==null)_weaponTrail=_hero.gameObject.AddComponent<CA01WeaponTrail>();
+                _dashTrail=_hero.GetComponent<CA01DashTrail>();
+                if(_dashTrail==null)_dashTrail=_hero.gameObject.AddComponent<CA01DashTrail>();
             }
             if(Camera.main!=null)_camera=Camera.main.GetComponent<CameraFollow2D>();
             _viewCamera=Camera.main;
@@ -88,6 +91,7 @@ namespace Whisper.Presentation
         {
             _tidehookAudio?.StopAll();
             _weaponTrail?.Clear();
+            _dashTrail?.Clear();
             if(_attack!=null){_attack.ActiveWindowOpened-=OnSwing;_attack.DamageConfirmed-=OnHit;_attack.ImpactConfirmed-=OnImpact;}
             if(_controller!=null)_controller.DashStarted-=OnDash;
             if(_health!=null)_health.Damaged-=OnHurt;
@@ -214,7 +218,7 @@ namespace Whisper.Presentation
         {
             _tidehookAudio?.PlayAttack(_attack.ComboIndex,_attack.IsSkill,_attack.ReleasedCharge);
             var direction=_attack.AttackDirection;
-            bool tracked=_weaponTrail!=null && _weaponTrail.isActiveAndEnabled && _weaponTrail.Available;
+            bool tracked=_weaponTrail!=null && _weaponTrail.isActiveAndEnabled && _weaponTrail.CanTrackCurrentSprite;
             // Rend has a forward fan and three short ground cuts, supplied by ProstheticStrikeEffects.
             // Do not give it Q's circular ground explosion, which promises the wrong hit shape.
             if (_attack.IsProstheticSkill)
@@ -231,7 +235,7 @@ namespace Whisper.Presentation
             }
             int combo=_attack.ComboIndex;
             bool heavy=combo==2;
-            if(!tracked)
+            if(!tracked && !_attack.IsWhirlFinisher)
             {
                 var center=(Vector2)transform.position+Vector2.up*.8f+direction*.55f;
                 Spawn(PixelVfxLibrary.Directional("slash_"+(combo+1),direction),center,heavy?.29f:.23f,18);

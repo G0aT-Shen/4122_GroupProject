@@ -35,6 +35,24 @@ namespace Whisper.Player
         public event Action DashEnded;
         public Vector2 Facing { get; private set; } = Vector2.right;
         public float MoveSpeed => moveSpeed;
+        private readonly Dictionary<UnityEngine.Object, float> _moveModifiers = new();
+        public float EnvironmentMoveMultiplier { get; private set; } = 1f;
+        public void SetMoveSpeedModifier(UnityEngine.Object source, float multiplier)
+        {
+            if (source == null) return;
+            _moveModifiers[source] = Mathf.Clamp(multiplier, .1f, 1f);
+            RecomputeMoveModifiers();
+        }
+        public void RemoveMoveSpeedModifier(UnityEngine.Object source)
+        {
+            if (ReferenceEquals(source, null)) return;
+            if (_moveModifiers.Remove(source)) RecomputeMoveModifiers();
+        }
+        private void RecomputeMoveModifiers()
+        {
+            EnvironmentMoveMultiplier = 1f;
+            foreach (var modifier in _moveModifiers.Values) EnvironmentMoveMultiplier = Mathf.Min(EnvironmentMoveMultiplier, modifier);
+        }
         public bool IsDashing => _dashLeft > 0 || _dashEnding;
         public bool IsStunned => Time.time < _stunUntil;
         public bool IsImpactPaused => Time.unscaledTime < _pauseUntil;
@@ -75,7 +93,9 @@ namespace Whisper.Player
                 DashCharges <= 0 || !_attack.CanDashCancel) return false;
             _attack.CancelAttack();
             _locomotionVelocity = Vector2.zero;
-            _dashDirection = direction.sqrMagnitude > .01f ? direction.normalized : Facing;
+            var dashFallback = direction.sqrMagnitude > .01f ? direction.normalized : Facing;
+            _dashDirection = !_input.UsesGamepad && _attack.Profile.aimAssist.dashAtCursor ?
+                _input.CursorDirection(transform.position, dashFallback) : dashFallback;
             Face(_dashDirection);
             _dashLeft = _attack.Profile.dashDuration;
             var recharge = EffectiveDashCooldown;
@@ -126,7 +146,7 @@ namespace Whisper.Player
                 return;
             }
             var target = _moveInput * moveSpeed * (_attack != null ? _attack.MovementMultiplier : 1f) *
-                (_blessings!=null?_blessings.MovementMultiplier:1f);
+                (_blessings!=null?_blessings.MovementMultiplier:1f) * EnvironmentMoveMultiplier;
             _locomotionVelocity = Vector2.MoveTowards(_locomotionVelocity, target,
                 (target.sqrMagnitude > .01f ? acceleration : braking) * Time.fixedDeltaTime);
             _body.linearVelocity = _locomotionVelocity;
@@ -182,6 +202,7 @@ namespace Whisper.Player
         }
         public void ResetForRun()
         {
+            _moveModifiers.Clear(); EnvironmentMoveMultiplier = 1f;
             EndDash();
             _dashReadyAt = 0; _dashSpent = 0; _dashBufferLeft = 0; _stunUntil = 0; _pauseUntil = 0;
             _dashRechargeIntervals.Clear();

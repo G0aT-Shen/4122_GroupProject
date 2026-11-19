@@ -1,0 +1,18 @@
+{
+  "runId": "63354637-e956-472c-95c6-48fc84d87281",
+  "passed": 2,
+  "failed": 0,
+  "skipped": 0,
+  "durationSeconds": 0.9856088,
+  "request": {
+    "id": "editor/test.run",
+    "args": {
+      "mode": "playMode",
+      "testNames": [
+        "Whisper.Tests.PlayMode.InteractionMarkerAnchorPlayModeTests"
+      ],
+      "force": false
+    }
+  },
+  "scope": "Post-adjustment fixed-anchor and scene-sorting regression; separate from the earlier 22-case integration run."
+}

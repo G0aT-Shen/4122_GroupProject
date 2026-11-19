@@ -12,8 +12,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: addb3939a2efc404f86bace07165eb88, type: 3}
   m_Name: ca01_combat
   m_EditorClassIdentifier: Whisper.Runtime::Whisper.Combat.CombatProfile
+  aimAssist:
+    enabled: 1
+    attackAtCursor: 0
+    dashAtCursor: 0
+    distanceWeight: 0.6
+    angleWeight: 0.3
+    currentTargetBonus: 0.15
+    invulnerablePenalty: 0.5
+    hysteresisMargin: 0.1
   combo:
   - label: Tide Sweep
+    aim:
+      autoLock: 1
+      range: 2.1
+      arc: 90
+      manualAiming: 0
+      useMouseDirection: 0
+      ignoreUnitTypes: []
+      snapOnFire: 1
+      snapOnCharge: 0
+      turnSpeed: 720
     damage: 2
     windup: 0.085
     active: 0.085
@@ -31,6 +50,16 @@ MonoBehaviour:
     lungeDistance: 0.16
     hitStop: 0.025
   - label: Hook Return
+    aim:
+      autoLock: 1
+      range: 2.2
+      arc: 90
+      manualAiming: 0
+      useMouseDirection: 0
+      ignoreUnitTypes: []
+      snapOnFire: 1
+      snapOnCharge: 0
+      turnSpeed: 720
     damage: 2
     windup: 0.1
     active: 0.095
@@ -48,6 +77,16 @@ MonoBehaviour:
     lungeDistance: 0.1
     hitStop: 0.032
   - label: Anchor Fall
+    aim:
+      autoLock: 1
+      range: 3
+      arc: 135
+      manualAiming: 0
+      useMouseDirection: 0
+      ignoreUnitTypes: []
+      snapOnFire: 1
+      snapOnCharge: 0
+      turnSpeed: 720
     damage: 4
     windup: 0.16
     active: 0.11
@@ -66,6 +105,16 @@ MonoBehaviour:
     hitStop: 0.05
   dashAttack:
     label: Rushing Hook
+    aim:
+      autoLock: 1
+      range: 3.5
+      arc: 150
+      manualAiming: 0
+      useMouseDirection: 0
+      ignoreUnitTypes: []
+      snapOnFire: 1
+      snapOnCharge: 0
+      turnSpeed: 720
     damage: 2
     windup: 0.055
     active: 0.095
@@ -84,6 +133,16 @@ MonoBehaviour:
     hitStop: 0.025
   skill:
     label: Tide Anchor
+    aim:
+      autoLock: 1
+      range: 3.4
+      arc: 100
+      manualAiming: 0
+      useMouseDirection: 0
+      ignoreUnitTypes: []
+      snapOnFire: 1
+      snapOnCharge: 0
+      turnSpeed: 720
     damage: 6
     windup: 0.16
     active: 0.12

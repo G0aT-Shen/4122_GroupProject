@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>蹼裔幼体 · 方向动作审阅</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101a21;color:#e1ebee;font:16px/1.7 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1200px;margin:auto;padding:32px 24px}h1{font-size:30px;margin:0}h2{font-size:21px;margin:26px 0 10px}p{color:#b9cbd3;margin:10px 0}a{color:#9bd3d7}video{width:100%;background:#080d11;border-radius:8px}button{border:1px solid #536b78;background:#21333e;color:#e1ebee;border-radius:6px;padding:7px 12px;margin:4px;cursor:pointer}button:hover,button.active{background:#40616c}.controls{margin:10px 0}.phase{color:#aed8cb;min-height:28px}.overview{display:block;width:min(100%,896px);margin:auto;border-radius:8px}.contact{width:100%}details{margin:16px 0}summary{cursor:pointer}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.grid img{width:100%}.note{background:#192831;padding:14px 18px;border-left:3px solid #789a9e}.footer{font-size:14px;margin-top:32px;color:#93aab6}
+</style></head><body><main>
+<h1>蹼裔幼体 · 八向移动与四向攻击</h1>
+<p>只用现有素材制作。左右攻击保留，上下攻击补齐；保持原比例、色调与黑色外描边。</p>
+<h2>正式房间运行</h2>
+<div class="controls"><button id="game" class="active" onclick="camera('game')">正常游戏比例</button><button id="close" onclick="camera('close')">近景</button></div>
+<video id="player" src="runtime-game.mp4" poster="runtime-game-scale.jpg" controls playsinline preload="metadata"></video>
+<div id="phase" class="phase">0–16秒：八向追击与停止</div>
+<div class="controls" id="takes"></div>
+<p>每向移动先行进再停下；后半段依次展示四向命中、上下闪避及真实武器打断。镜头可随时切换。</p>
+<h2>动作总览</h2><img class="overview" src="overview.gif" alt="八方向循环移动与上下左右四向攻击">
+<details><summary>查看各方向与新增攻击的单独动图</summary><div class="grid">
+<div>北<img src="walk_n.gif" alt="北移动"></div><div>东北<img src="walk_ne.gif" alt="东北移动"></div><div>东<img src="walk_e.gif" alt="东移动"></div><div>东南<img src="walk_se.gif" alt="东南移动"></div><div>南<img src="walk_s.gif" alt="南移动"></div><div>西南<img src="walk_sw.gif" alt="西南移动"></div><div>西<img src="walk_w.gif" alt="西移动"></div><div>西北<img src="walk_nw.gif" alt="西北移动"></div><div>新增北攻击<img src="attack_n.gif" alt="北攻击"></div><div>新增南攻击<img src="attack_s.gif" alt="南攻击"></div>
+</div></details>
+<details><summary>实机抽帧对照</summary><img class="contact" src="runtime-contact.jpg" alt="八向移动与四向攻击的实际场景抽帧"></details>
+<div class="note">已完成14项专项测试及16段运行断言；这次检查覆盖蹼裔幼体。动作采用现有像素分层，E攻击保留、W镜像复用。最终观感与战斗手感待试玩判断。</div>
+<p class="footer">正式Playable房间受控录制，临时隐藏另两敌、双方100HP以反复验证，固定24fps模拟；相机画面不含HUD。未作完整人工战斗、全图遮挡巡检或性能验收。<br>开发记录署名：Shen Hanyang · 2026-11-15 · <a href="README.md">证据与验证边界</a></p>
+</main><script>
+const v=document.querySelector('#player');
+const phases=[[0,'北移动'],[2,'东北移动'],[4,'东移动'],[6,'东南移动'],[8,'南移动'],[10,'西南移动'],[12,'西移动'],[14,'西北移动'],[16,'北攻击 · 命中'],[17.5,'东攻击 · 命中'],[19,'南攻击 · 命中'],[20.5,'西攻击 · 命中'],[22,'北攻击 · 冲刺闪避'],[23.5,'南攻击 · 冲刺闪避'],[25,'北攻击 · 武器打断'],[26.5,'南攻击 · 武器打断']];
+for(const [time,label] of phases){const b=document.createElement('button');b.textContent=label;b.onclick=()=>{v.currentTime=time;v.play().catch(()=>{});};document.querySelector('#takes').appendChild(b);}
+v.ontimeupdate=()=>{let p=phases[0];for(const x of phases)if(v.currentTime>=x[0])p=x;document.querySelector('#phase').textContent=p[1]+' · '+v.currentTime.toFixed(1)+' / 28.0秒';};
+function camera(kind){const t=v.currentTime,playing=!v.paused;v.src='runtime-'+kind+'.mp4';v.onloadedmetadata=()=>{v.currentTime=t;if(playing)v.play().catch(()=>{});};for(const k of ['game','close'])document.querySelector('#'+k).classList.toggle('active',k===kind);}
+</script></body></html>

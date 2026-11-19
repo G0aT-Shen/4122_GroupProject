@@ -1,0 +1,107 @@
+using System.Linq;
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using Whisper.Levels;
+using Whisper.Enemy;
+using Whisper.Presentation;
+using Whisper.Player;
+var campaign=UnityEngine.Object.FindFirstObjectByType<DrownedPortCampaign>();
+if(campaign==null) throw new Exception("Playable campaign required");
+campaign.StartSeededRun(20261117);
+campaign.EnterRoom(RoomGraph.BossId);
+campaign.PlayerHealth.Initialize(10000);
+campaign.PlayerObject.GetComponent<PlayerController>().enabled=false;
+campaign.PlayerObject.GetComponent<PlayerAttack>().enabled=false;
+campaign.PlayerInput.enabled=false;
+Time.timeScale=1;
+IEnumerator CaptureP1Framed() {
+  yield return null;
+  var folder="E:/4122Game/4122_GroupProject/docs/evidence/current/bishop-p1-movement-2026-11-17";
+  var scratch="E:/4122Game/4122_GroupProject/tmp/bishop-p1-movement-20261117/runtime";
+  Directory.CreateDirectory(scratch+"/game");Directory.CreateDirectory(scratch+"/close");
+  var boss=campaign.ActiveBoss;
+  var motion=boss.GetComponent<BishopP1Movement>();
+  if(motion==null) throw new Exception("Formal spawn did not install P1 movement");
+  var body=boss.GetComponent<Rigidbody2D>();
+  var collider=boss.GetComponent<CircleCollider2D>();
+  var chaser=boss.GetComponent<EnemyChaser>();
+  var playerBody=campaign.PlayerObject.GetComponent<Rigidbody2D>();
+  boss.GetComponent<ContactDamage>().enabled=false;
+  boss._nextAttack=Time.time+999;
+  var nav=boss.GetComponentInParent<RoomNavigation2D>();
+  var radius=collider.radius*boss.transform.lossyScale.x;
+  var center=(Vector2)boss.transform.position;
+  var found=false;
+  var candidates=new List<Vector2>();
+  for(int y=-7;y<=7;y++)for(int x=-10;x<=10;x++)candidates.Add(new Vector2(x,y));
+  candidates.Sort((a,b)=>a.sqrMagnitude.CompareTo(b.sqrMagnitude));
+  foreach(var candidate in candidates) {
+    var valid=true;
+    foreach(var dir in new[]{Vector2.up,Vector2.down,Vector2.right}) {
+      if(nav!=null && nav.IsConfigured) {
+        if(!nav.IsWalkable(candidate,radius) || !nav.IsWalkable(candidate+dir*4.5f,radius) || !nav.HasLineOfSight(candidate,candidate+dir*4.5f,radius)) valid=false;
+      } else {
+        for(int j=0;j<=10;j++) {
+          var overlaps=Physics2D.OverlapCircleAll(candidate+dir*(j*.45f),radius+.02f);
+          if(overlaps.Any(c=>!c.isTrigger && c.GetComponentInParent<Whisper.Core.Health>()==null)) valid=false;
+        }
+      }
+    }
+    if(valid) {center=candidate;found=true;break;}
+  }
+  if(!found) throw new Exception("No clear three-direction travel area in boss room");
+  var main=Camera.main;
+  var cameraObject=new GameObject("Temporary bishop review camera");
+  var camera=cameraObject.AddComponent<Camera>();camera.CopyFrom(main);camera.enabled=false;
+  var render=new RenderTexture(1024,576,24);render.Create();camera.targetTexture=render;
+  var pixels=new Texture2D(1024,576,TextureFormat.RGB24,false);
+  var oldActive=RenderTexture.active;var oldCapture=Time.captureDeltaTime;
+  var directions=new[]{Vector2.up,Vector2.down,Vector2.right};var names=new[]{"n","s","e"};
+  var reports=new List<object>();var succeeded=false;var frame=0;
+  try {
+    Time.captureDeltaTime=1f/24;
+    for(int d=0;d<3;d++) {
+      body.position=center;boss.transform.position=center;body.linearVelocity=Vector2.zero;
+      playerBody.position=center+directions[d]*4.5f;campaign.PlayerObject.transform.position=playerBody.position;
+      motion._lastPosition=center;motion._phase=0;
+      Physics2D.SyncTransforms();
+      var unique=new HashSet<string>();var travel=0f;var last=body.position;
+      for(int i=0;i<48;i++) {
+        yield return new WaitForEndOfFrame();
+        unique.Add(boss.GetComponent<SpriteRenderer>().sprite.name);
+        travel+=Vector2.Distance(last,body.position);last=body.position;
+        foreach(var close in new[]{false,true}) {
+          camera.orthographicSize=close?6.2f:main.orthographicSize;
+          camera.transform.position=close?new Vector3(center.x,center.y+1.5f,-10):main.transform.position;
+          camera.Render();RenderTexture.active=render;
+          pixels.ReadPixels(new Rect(0,0,1024,576),0,0);pixels.Apply();
+          File.WriteAllBytes(scratch+(close?"/close/":"/game/")+frame.ToString("D4")+".png",pixels.EncodeToPNG());
+        }
+        frame++;
+      }
+      if(motion.CurrentMotion!="walk_"+names[d] || unique.Count<12 || travel<2f) throw new Exception("Failed actual-room walking check: "+names[d]+" "+motion.CurrentMotion+" "+unique.Count+" "+travel);
+      reports.Add(new {direction=names[d],frames=48,uniqueSprites=unique.Count,travel=travel,motion=motion.CurrentMotion,flipX=boss.GetComponent<SpriteRenderer>().flipX});
+    }
+    chaser.SetAttackMotionLocked(true);
+    for(int i=0;i<4;i++) yield return new WaitForFixedUpdate();
+    yield return new WaitForEndOfFrame();
+    if(motion.CurrentMotion!="idle_e") throw new Exception("Formal room did not stop its gait");
+    succeeded=true;
+  } finally {
+    Time.captureDeltaTime=oldCapture;RenderTexture.active=oldActive;
+    camera.targetTexture=null;render.Release();
+    UnityEngine.Object.Destroy(render);UnityEngine.Object.Destroy(pixels);UnityEngine.Object.Destroy(cameraObject);
+    File.WriteAllText(folder+"/runtime.json",Newtonsoft.Json.JsonConvert.SerializeObject(new {
+      succeeded,scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene().path,room=campaign.CurrentRoom,
+      phase=boss.Phase,canvas=new[]{256,256},ppu=boss.GetComponent<SpriteRenderer>().sprite.pixelsPerUnit,
+      rootScale=new[]{boss.transform.localScale.x,boss.transform.localScale.y,boss.transform.localScale.z},colliderRadius=collider.radius,
+      center=new[]{center.x,center.y},normalOrthographicSize=main.orthographicSize,closeOrthographicSize=6.2f,
+      capturedFrames=frame,reports,stoppedMotion=motion.CurrentMotion,
+      limitations="Controlled real-room travel; stationary high-health player, attacks/contact temporarily disabled, isolated narrative. Camera renders exclude overlay UI. Not a manual full fight."
+    },Newtonsoft.Json.Formatting.Indented));
+    Time.timeScale=0;
+  }
+}
+campaign.StartCoroutine(CaptureP1Framed());
+return "Started real boss-room capture: N/S/E, 48 frames each, gameplay and close cameras";

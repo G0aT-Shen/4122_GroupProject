@@ -1,0 +1,97 @@
+{
+  "author": "Shen Hanyang",
+  "actualFrames": 457,
+  "fixedSimulationRate": 60,
+  "performanceFpsMeasured": false,
+  "reason": "First northward route reached the production room boundary; this follow-up starts in clear southern space. Wall placed outside current collider bounds to avoid initial depenetration.",
+  "phases": {
+    "run_ne": {
+      "frames": 84,
+      "clips": [
+        "idle_b",
+        "movement/run_ne",
+        "walk_b"
+      ],
+      "peakEchoes": 0,
+      "start": [
+        -2.0,
+        -4.0
+      ],
+      "end": [
+        2.7744,
+        0.7744
+      ]
+    },
+    "run_nw": {
+      "frames": 84,
+      "clips": [
+        "idle_b",
+        "idle_s",
+        "run_b",
+        "walk_b"
+      ],
+      "peakEchoes": 0,
+      "start": [
+        2.0,
+        -4.0
+      ],
+      "end": [
+        -2.7037,
+        0.7037
+      ]
+    },
+    "transition_ne": {
+      "frames": 127,
+      "clips": [
+        "idle_b",
+        "movement/dash_ne",
+        "movement/run_ne",
+        "walk_b"
+      ],
+      "peakEchoes": 4,
+      "start": [
+        -2.0,
+        -4.0
+      ],
+      "end": [
+        2.9718,
+        0.9718
+      ]
+    },
+    "transition_nw": {
+      "frames": 127,
+      "clips": [
+        "idle_b",
+        "movement/dash_nw",
+        "run_b",
+        "walk_b"
+      ],
+      "peakEchoes": 4,
+      "start": [
+        2.0,
+        -4.0
+      ],
+      "end": [
+        -2.9122,
+        0.9122
+      ]
+    },
+    "wall": {
+      "frames": 35,
+      "clips": [
+        "dash_s",
+        "idle_s"
+      ],
+      "peakEchoes": 0,
+      "start": [
+        0.0,
+        -3.5
+      ],
+      "end": [
+        0.0,
+        -3.5
+      ],
+      "actualDisplacement": 0.0
+    }
+  }
+}

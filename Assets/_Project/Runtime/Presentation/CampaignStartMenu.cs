@@ -24,7 +24,7 @@ namespace Whisper.Presentation
         private readonly List<Action> _settingsRefreshers = new();
         private Page _page;
         private int _focused, _openedFrame, _lastCommandFrame = -1;
-        private bool _released, _navigationReleased, _focusVisible = true, _ownsLock;
+        private bool _released, _navigationReleased, _focusVisible = true, _ownsLock, _openingInputBlocked;
         private int _heldDirection;
         private float _nextNavigationAt;
 
@@ -32,6 +32,7 @@ namespace Whisper.Presentation
         public bool SettingsOpen => IsOpen && _page == Page.Settings;
         public bool ExitConfirmationOpen => IsOpen && _page == Page.Quit;
         public RectTransform Root => _root;
+        public CampaignOpeningSequence Opening { get; private set; }
         public UnityEngine.UI.Button StartButton { get; private set; }
         public UnityEngine.UI.Button SettingsButton { get; private set; }
         public UnityEngine.UI.Button LanguageButton { get; private set; }
@@ -56,6 +57,7 @@ namespace Whisper.Presentation
             campaign.SetPresentationMenu(true);
             menu._ownsLock = true;
             campaign.ConsumePresentationInput();
+            menu.Opening = CampaignOpeningSequence.Install(campaign, menu);
             return menu;
         }
 
@@ -197,12 +199,31 @@ namespace Whisper.Presentation
         public void EnterHome()
         {
             if (!IsOpen || _campaign == null || !_campaign.InHome) return;
+            if (Opening != null && Opening.TryBeginGameplay()) return;
+            CompleteEnterHome();
+        }
+
+        internal void CompleteEnterHome()
+        {
+            if (_campaign == null || !_campaign.InHome) return;
             PresentationSettings.Save();
             _root.gameObject.SetActive(false);
             ReleaseLock();
             EventSystem.current?.SetSelectedGameObject(null);
             _campaign.ConsumePresentationInput();
             _campaign.RefreshNarrativeControls();
+        }
+
+        internal void SetOpeningPresentation(bool visible, float alpha, bool allowInput)
+        {
+            var rearm = _openingInputBlocked && allowInput;
+            _openingInputBlocked = !allowInput;
+            _root.gameObject.SetActive(visible);
+            _root.GetComponent<UnityEngine.UI.Image>().color = Color.black;
+            _inputGroup.alpha = alpha;
+            _inputGroup.blocksRaycasts = visible && allowInput;
+            _inputGroup.interactable = false;
+            if (rearm) { _released = false; _openedFrame = Time.frameCount; }
         }
 
         public void OpenSettings() { if (IsOpen) ShowPage(Page.Settings); }
@@ -260,6 +281,7 @@ namespace Whisper.Presentation
             if (_campaign.Narrative.Saves?.IsOpen == true) return;
             _campaign.ConsumePresentationInput();
             if (!_campaign.PresentationMenuOpen) _campaign.SetPresentationMenu(true);
+            if (_openingInputBlocked) return;
             var keyboard = Keyboard.current;
             var pad = Gamepad.current;
             EventSystem.current?.SetSelectedGameObject(null);

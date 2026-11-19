@@ -80,13 +80,15 @@ namespace Whisper.Presentation
         private CampaignMusicCue DesiredCue()
         {
             if (!_campaign.isActiveAndEnabled || _campaign.PlayerHealth == null ||
-                _campaign.PlayerHealth.IsDead || _campaign.Victory) return CampaignMusicCue.None;
+                _campaign.PlayerHealth.IsDead) return CampaignMusicCue.None;
             var fighting = _campaign.ActiveEnemyCount > 0 && !_campaign.RoomCleared;
             if (_campaign.CurrentRoom == "boss")
             {
-                if (!fighting) return CampaignMusicCue.None;
-                // P3 latches at one-third HP and remains active after the true-form heal.
-                return _campaign.ActiveBoss != null && _campaign.ActiveBoss.Phase >= 3
+                if (!fighting) return CampaignMusicCue.Exploration;
+                // A burst can cross two phases: start Veil when the P2->P3 film begins.
+                var phase = _campaign.BossTransitionActive ? _campaign.BossTransitions.MusicPhase :
+                    _campaign.ActiveBoss != null ? _campaign.ActiveBoss.Phase : 1;
+                return phase >= 3
                     ? CampaignMusicCue.BossTransformed : CampaignMusicCue.BossInitial;
             }
             return fighting && (_campaign.CurrentRoom == "combat" || _campaign.CurrentRoom == "elite")
@@ -129,6 +131,11 @@ namespace Whisper.Presentation
             _fading = true;
         }
 
+        public void RefreshEncounterCue()
+        {
+            if (_bound) SelectCue(DesiredCue());
+        }
+
         private void Update()
         {
             if (!_bound || _campaign == null) return;
@@ -152,7 +159,7 @@ namespace Whisper.Presentation
                         }
                 }
             }
-            // Keep music audible in settings so its slider can be auditioned while gameplay pauses.
+            // Keep the existing dialogue/menu mix; ferry movies do not duck the music.
             var modal = _campaign.PresentationMenuOpen || _campaign.DebugPanelOpen ||
                 _campaign.BlessingChoiceOpen || _campaign.RoomChoiceOpen;
             var voice = _campaign.Soundscape != null && _campaign.Soundscape.VoiceSource != null &&
@@ -165,6 +172,7 @@ namespace Whisper.Presentation
         private void ApplyVolumes()
         {
             var gain = PresentationSettings.MusicVolume * Mathf.Pow(10f, _duckDb / 20f);
+            if (_campaign?.StartMenu?.Opening?.OwnsPresentation == true) gain = 0;
             for (var i = 0; i < _sources.Length; i++)
                 if (_sources[i] != null) _sources[i].volume = _weights[i] * gain;
         }

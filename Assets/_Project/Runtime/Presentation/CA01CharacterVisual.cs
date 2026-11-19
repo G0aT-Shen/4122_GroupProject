@@ -61,7 +61,12 @@ namespace Whisper.Presentation
                 if (_attack != null && _attack.IsAttacking)
                 {
                     _animator.speed=0;
-                    if (!_attack.IsCharging && !_player.IsImpactPaused) SampleAttack();
+                    if (_attack.IsCharging)
+                    {
+                        _animator.Play("attack3_" + DirectionSuffix(), 0, ChargePoseTime);
+                        _animator.Update(0);
+                    }
+                    else if (!_player.IsImpactPaused) SampleAttack();
                 }
                 else _animator.speed=_player.IsImpactPaused ? 0 : _playbackSpeed;
             }
@@ -86,14 +91,14 @@ namespace Whisper.Presentation
         private void ClearTriggers() { foreach(var action in Actions)_animator.ResetTrigger(action); }
         private void OnCharge()
         {
-            SetLocomotion(_attack.AttackDirection,0);
+            SetLocomotion(_player.Facing,0);
             ClearTriggers(); _playbackSpeed=0; _animator.speed=0;
             _animator.Play("attack3_"+DirectionSuffix(),0,ChargePoseTime);
             _animator.Update(0);
         }
         private void OnAttack()
         {
-            SetLocomotion(_attack.AttackDirection,0);
+            SetLocomotion(_attack.CurrentMove.aim.snapOnFire ? _attack.AttackDirection : _player.Facing,0);
             int step=_attack.IsSkill?2:_attack.ComboIndex;
             string action=step==0?"attack":step==1?"attack2":"attack3";
             // Tide-hook frame seven (index six) lands halfway through each clip.
@@ -115,6 +120,11 @@ namespace Whisper.Presentation
         private void SampleAttack()
         {
             var move=_attack.CurrentMove;
+            if (!move.aim.snapOnFire)
+            {
+                int step = _attack.IsSkill ? 2 : _attack.ComboIndex;
+                _attackState = (step == 0 ? "attack" : step == 1 ? "attack2" : "attack3") + "_" + DirectionSuffix();
+            }
             var t=_attack.Elapsed;
             var normalized=t<move.windup ? Mathf.Lerp(_attackStart,.5f,t/move.windup) :
                 t<move.windup+move.active ? Mathf.Lerp(.5f,.67f,(t-move.windup)/move.active) :

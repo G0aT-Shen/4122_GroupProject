@@ -1,0 +1,93 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"result\":{\"Summary\":{\"Status\":\"Passed\",\"TotalTests\":14,\"PassedTests\":14,\"FailedTests\":0,\"SkippedTests\":0,\"Duration\":\"00:00:10.7009095\"},\"Results\":[{\"Name\":\"Whisper.Tests.PlayMode.WebbedJuvenileDirectionalPlayModeTests.ABlockedBodyStopsCyclingAndPauseHoldsTheDisplayedPose\",\"Status\":\"Passed\",\"Duration\":\"00:00:00.8460000\"},{\"Name\":\"Whisper.Tests.PlayMode.WebbedJuvenileDirectionalPlayModeTests.ActualPursuitUsesEveryGaitAndKeepsPhaseWhileStopped\",\"Status\":\"Passed\",\"Duration\":\"00:00:04.0160000\"},{\"Name\":\"Whisper.Tests.PlayMode.WebbedJuvenileDirectionalPlayModeTests.AllEightGaitsAndBothNewClawsHaveRegisteredSprites\",\"Status\":\"Passed\",\"Duration\":\"00:00:00.0210000\"},{\"Name\":\"Whisper.Tests.PlayMode.WebbedJuvenileDirectionalPlayModeTests.EveryCardinalAttackLocksItsVisibleDirectionAndHitsOnlyInTheWindow\",\"Status\":\"Passed\",\"Duration\":\"00:00:00.0190000\"},{\"Name\":\"Whisper.Tests.PlayMode.WebbedJuvenileDirectionalPlayModeTests.RenderFramesBetweenPhysicsStepsKeepTheGaitPose\",\"Status\":\"Passed\",\"Duration\":\"00:00:00.1820000\"},{\"Name\":\"Whisper.Tests.PlayMode.WebbedJuvenileDirectionalPlayModeTests.VerticalAttacksCanBeDodgedAndCannotFollowCrossingTargets\",\"Status\":\"Passed\",\"Duration\":\"00:00:00.0140000\"},{\"Name\":\"Whisper.Tests.PlayMode.WebbedJuvenileDirectionalPlayModeTests.VerticalDamageAndWallsInterruptOrBlockTheClaw\",\"Status\":\"Passed\",\"Duration\":\"00:00:00.7720000\"},{\"Name\":\"Whisper.Tests.PlayMode.WebbedJuvenilePilotPlayModeTests.CrossingBehindDoesNotTurnTheAttackOrTakeDamage\",\"Status\":\"Passed\",\"Duration\":\"00:00:00.8190000\"},{\"Name\":\"Whisper.Tests.PlayMode.WebbedJuvenilePilotPlayModeTests.DashInvulnerabilityAvoidsTheActiveWindow\",\"Status\":\"Passed\",\"Duration\":\"00:00:01.2170000\"},{\"Name\":\"Whisper.Tests.PlayMode.WebbedJuvenilePilotPlayModeTests.FrameHitchAcrossTheWindowStillEvaluatesOneHit\",\"Status\":\"Passed\",\"Duration\":\"00:00:00.0150000\"},{\"Name\":\"Whisper.Tests.PlayMode.WebbedJuvenilePilotPlayModeTests.PlayerNearWallCanBeAttackedDirectlyFromAbove\",\"Status\":\"Passed\",\"Duration\":\"00:00:00.5230000\"},{\"Name\":\"Whisper.Tests.PlayMode.WebbedJuvenilePilotPlayModeTests.RealFramesDelayDamageAndHitOnlyOnce\",\"Status\":\"Passed\",\"Duration\":\"00:00:01.2200000\"},{\"Name\":\"Whisper.Tests.PlayMode.WebbedJuvenilePilotPlayModeTests.TakingDamageCancelsAndReleasesTheMovementLock\",\"Status\":\"Passed\",\"Duration\":\"00:00:00.7680000\"},{\"Name\":\"Whisper.Tests.PlayMode.WebbedJuvenilePilotPlayModeTests.WallBetweenClawAndTargetPreventsAttack\",\"Status\":\"Passed\",\"Duration\":\"00:00:00.0170000\"}]}}"
+    }
+  ],
+  "structuredContent": {
+    "result": {
+      "Summary": {
+        "Status": "Passed",
+        "TotalTests": 14,
+        "PassedTests": 14,
+        "FailedTests": 0,
+        "SkippedTests": 0,
+        "Duration": "00:00:10.7009095"
+      },
+      "Results": [
+        {
+          "Name": "Whisper.Tests.PlayMode.WebbedJuvenileDirectionalPlayModeTests.ABlockedBodyStopsCyclingAndPauseHoldsTheDisplayedPose",
+          "Status": "Passed",
+          "Duration": "00:00:00.8460000"
+        },
+        {
+          "Name": "Whisper.Tests.PlayMode.WebbedJuvenileDirectionalPlayModeTests.ActualPursuitUsesEveryGaitAndKeepsPhaseWhileStopped",
+          "Status": "Passed",
+          "Duration": "00:00:04.0160000"
+        },
+        {
+          "Name": "Whisper.Tests.PlayMode.WebbedJuvenileDirectionalPlayModeTests.AllEightGaitsAndBothNewClawsHaveRegisteredSprites",
+          "Status": "Passed",
+          "Duration": "00:00:00.0210000"
+        },
+        {
+          "Name": "Whisper.Tests.PlayMode.WebbedJuvenileDirectionalPlayModeTests.EveryCardinalAttackLocksItsVisibleDirectionAndHitsOnlyInTheWindow",
+          "Status": "Passed",
+          "Duration": "00:00:00.0190000"
+        },
+        {
+          "Name": "Whisper.Tests.PlayMode.WebbedJuvenileDirectionalPlayModeTests.RenderFramesBetweenPhysicsStepsKeepTheGaitPose",
+          "Status": "Passed",
+          "Duration": "00:00:00.1820000"
+        },
+        {
+          "Name": "Whisper.Tests.PlayMode.WebbedJuvenileDirectionalPlayModeTests.VerticalAttacksCanBeDodgedAndCannotFollowCrossingTargets",
+          "Status": "Passed",
+          "Duration": "00:00:00.0140000"
+        },
+        {
+          "Name": "Whisper.Tests.PlayMode.WebbedJuvenileDirectionalPlayModeTests.VerticalDamageAndWallsInterruptOrBlockTheClaw",
+          "Status": "Passed",
+          "Duration": "00:00:00.7720000"
+        },
+        {
+          "Name": "Whisper.Tests.PlayMode.WebbedJuvenilePilotPlayModeTests.CrossingBehindDoesNotTurnTheAttackOrTakeDamage",
+          "Status": "Passed",
+          "Duration": "00:00:00.8190000"
+        },
+        {
+          "Name": "Whisper.Tests.PlayMode.WebbedJuvenilePilotPlayModeTests.DashInvulnerabilityAvoidsTheActiveWindow",
+          "Status": "Passed",
+          "Duration": "00:00:01.2170000"
+        },
+        {
+          "Name": "Whisper.Tests.PlayMode.WebbedJuvenilePilotPlayModeTests.FrameHitchAcrossTheWindowStillEvaluatesOneHit",
+          "Status": "Passed",
+          "Duration": "00:00:00.0150000"
+        },
+        {
+          "Name": "Whisper.Tests.PlayMode.WebbedJuvenilePilotPlayModeTests.PlayerNearWallCanBeAttackedDirectlyFromAbove",
+          "Status": "Passed",
+          "Duration": "00:00:00.5230000"
+        },
+        {
+          "Name": "Whisper.Tests.PlayMode.WebbedJuvenilePilotPlayModeTests.RealFramesDelayDamageAndHitOnlyOnce",
+          "Status": "Passed",
+          "Duration": "00:00:01.2200000"
+        },
+        {
+          "Name": "Whisper.Tests.PlayMode.WebbedJuvenilePilotPlayModeTests.TakingDamageCancelsAndReleasesTheMovementLock",
+          "Status": "Passed",
+          "Duration": "00:00:00.7680000"
+        },
+        {
+          "Name": "Whisper.Tests.PlayMode.WebbedJuvenilePilotPlayModeTests.WallBetweenClawAndTargetPreventsAttack",
+          "Status": "Passed",
+          "Duration": "00:00:00.0170000"
+        }
+      ]
+    }
+  },
+  "isError": false
+}

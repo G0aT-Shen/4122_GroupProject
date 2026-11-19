@@ -1,0 +1,36 @@
+{
+  "archiveSha256": "c3aac0d29f254aae0114a18012449b6d9000a512b2da292ebd47736aea396df7",
+  "scope": "Keep existing cardinal/mirrored-side resources. Add only four authored diagonal charge/release/hit clips. No deity assets.",
+  "clips": {
+    "charge_ne": [20, 26, 32, 38, 44, 50, 58, 65, 74, 82, 92, 106],
+    "charge_nw": [25, 28, 32, 35, 38, 40, 50, 57, 68, 77, 85, 100],
+    "charge_sw": [22, 26, 30, 36, 42, 48, 54, 60, 66, 72, 79, 95],
+    "charge_se": [15, 18, 21, 24, 27, 30, 45, 60, 68, 75, 83, 95],
+    "charge_release_ne": [0, 5, 10, 20, 30, 32, 35, 48, 68, 82, 92, 106],
+    "charge_release_nw": [14, 16, 19, 22, 25, 27, 30, 45, 62, 75, 87, 106],
+    "charge_release_sw": [16, 18, 21, 25, 30, 33, 40, 50, 65, 85, 90, 110],
+    "charge_release_se": [0, 4, 7, 12, 20, 22, 24, 38, 70, 85, 92, 110],
+    "hit_ne": [20, 24, 30, 64, 85, 100],
+    "hit_nw": [17, 21, 26, 60, 74, 90],
+    "hit_sw": [16, 20, 26, 47, 65, 90],
+    "hit_se": [17, 20, 25, 55, 75, 94]
+  },
+  "localMatteCleanup": {
+    "charge_release_sw": [
+      {"frames": [2], "box": [91, 0, 113, 45], "maxChroma": 20, "minMean": 90, "maxMean": 210, "reason": "Neutral C-shaped source ghost beside the raised hook"},
+      {"frames": [2], "box": [96, 9, 100, 22], "maxChroma": 40, "minMean": 90, "maxMean": 210, "reason": "Remaining isolated warm-grey ghost components identified in independent review"},
+      {"frames": [2], "box": [104, 30, 107, 32], "maxChroma": 40, "minMean": 90, "maxMean": 210, "reason": "Remaining isolated warm-grey ghost component identified in independent review"},
+      {"frames": [6, 7, 8], "box": [90, 127, 149, 139], "maxChroma": 20, "minMean": 85, "maxMean": 190, "reason": "Baked neutral floor strip between the boots and adjacent fragment; retain dark boots and coloured brass"}
+    ],
+    "charge_release_se": [
+      {"frames": [1], "box": [150, 0, 184, 36], "maxChroma": 20, "minMean": 90, "maxMean": 210, "reason": "Neutral outer source arc beside the raised hook"}
+    ]
+  },
+  "weaponPointNotes": "Measured on final registered 256x160 frames. Each tuple is gripX,gripY,visible lower hook edgeX,Y for frames 6,7,8. Short wakes only; no independent sweep.",
+  "weaponPoints": {
+    "ne": [[143,105,167,127], [143,104,166,127], [143,104,166,127]],
+    "nw": [[114,102,93,123], [114,102,92,123], [114,102,93,123]],
+    "sw": [[110,104,81,133], [110,104,81,133], [110,104,81,133]],
+    "se": [[137,105,169,135], [137,105,169,135], [137,105,169,135]]
+  }
+}

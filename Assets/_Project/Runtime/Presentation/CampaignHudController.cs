@@ -460,7 +460,7 @@ namespace Whisper.Presentation
             {
                 var destination = id;
                 AddButton($"{++index}  /  {_campaign.ChoiceName(id)}", () =>
-                { if (Command() && node == _campaign.CurrentNodeId && _campaign.TryTravelTo(destination)) _audio.Confirm(); });
+                { if (Command() && node == _campaign.CurrentNodeId && _campaign.RequestTravelTo(destination)) _audio.Confirm(); });
             }
             RefreshModalFocus("rooms:" + node);
         }

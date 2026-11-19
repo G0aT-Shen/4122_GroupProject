@@ -1,0 +1,124 @@
+{
+  "source": "gdd/design/art/source/enemy_boss_pilots_2026_11_09/originals/webbed_juvenile_eight_views.png",
+  "sha256": "bcedfe4613f9c80f50bc9a93eadfb8fabb00162fdd0c250637e8f1f602f8cbf7",
+  "scale": 0.25,
+  "root": [
+    128,
+    208
+  ],
+  "method": "existing source pixels with nearest interior extrapolation outside silhouette for UV projection; no generated textures",
+  "views": {
+    "s": {
+      "seedBBox": [
+        87,
+        124,
+        169,
+        208
+      ],
+      "sourceCell": [
+        0,
+        0,
+        396,
+        496
+      ]
+    },
+    "sw": {
+      "seedBBox": [
+        85,
+        127,
+        172,
+        208
+      ],
+      "sourceCell": [
+        396,
+        0,
+        793,
+        496
+      ]
+    },
+    "w": {
+      "seedBBox": [
+        85,
+        132,
+        171,
+        208
+      ],
+      "sourceCell": [
+        793,
+        0,
+        1190,
+        496
+      ]
+    },
+    "nw": {
+      "seedBBox": [
+        84,
+        124,
+        172,
+        208
+      ],
+      "sourceCell": [
+        1190,
+        0,
+        1586,
+        496
+      ]
+    },
+    "n": {
+      "seedBBox": [
+        87,
+        120,
+        170,
+        208
+      ],
+      "sourceCell": [
+        0,
+        496,
+        396,
+        992
+      ]
+    },
+    "ne": {
+      "seedBBox": [
+        86,
+        122,
+        170,
+        208
+      ],
+      "sourceCell": [
+        396,
+        496,
+        793,
+        992
+      ]
+    },
+    "e": {
+      "seedBBox": [
+        86,
+        130,
+        170,
+        208
+      ],
+      "sourceCell": [
+        793,
+        496,
+        1190,
+        992
+      ]
+    },
+    "se": {
+      "seedBBox": [
+        84,
+        124,
+        172,
+        208
+      ],
+      "sourceCell": [
+        1190,
+        496,
+        1586,
+        992
+      ]
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"result\":{\"Summary\":{\"Status\":\"Passed\",\"TotalTests\":7,\"PassedTests\":7,\"FailedTests\":0,\"SkippedTests\":0,\"Duration\":\"00:00:07.7620493\"},\"Results\":[{\"Name\":\"Whisper.Tests.PlayMode.BishopMovementPlayModeTests.CollisionStopsTheGait\",\"Status\":\"Passed\",\"Duration\":\"00:00:01.0610000\"},{\"Name\":\"Whisper.Tests.PlayMode.BishopMovementPlayModeTests.DamageThresholdsSwitchArtAndKeepTrueFormAfterHealing\",\"Status\":\"Passed\",\"Duration\":\"00:00:00.0930000\"},{\"Name\":\"Whisper.Tests.PlayMode.BishopMovementPlayModeTests.DisablingRestoresOriginalAppearance\",\"Status\":\"Passed\",\"Duration\":\"00:00:00.0200000\"},{\"Name\":\"Whisper.Tests.PlayMode.BishopMovementPlayModeTests.FramesPreserveImportScaleAndFixedFootAnchor\",\"Status\":\"Passed\",\"Duration\":\"00:00:00.0260000\"},{\"Name\":\"Whisper.Tests.PlayMode.BishopMovementPlayModeTests.RealChaseSelectsAndAdvancesAllThreePhasesAndDirections\",\"Status\":\"Passed\",\"Duration\":\"00:00:02.8930000\"},{\"Name\":\"Whisper.Tests.PlayMode.BishopMovementPlayModeTests.StopAndPauseDoNotWalkInPlace\",\"Status\":\"Passed\",\"Duration\":\"00:00:02.3130000\"},{\"Name\":\"Whisper.Tests.PlayMode.BishopMovementPlayModeTests.WestMirrorsAndAnimatesTheEastFrames\",\"Status\":\"Passed\",\"Duration\":\"00:00:01.2600000\"}]}}"
+    }
+  ],
+  "structuredContent": {
+    "result": {
+      "Summary": {
+        "Status": "Passed",
+        "TotalTests": 7,
+        "PassedTests": 7,
+        "FailedTests": 0,
+        "SkippedTests": 0,
+        "Duration": "00:00:07.7620493"
+      },
+      "Results": [
+        {
+          "Name": "Whisper.Tests.PlayMode.BishopMovementPlayModeTests.CollisionStopsTheGait",
+          "Status": "Passed",
+          "Duration": "00:00:01.0610000"
+        },
+        {
+          "Name": "Whisper.Tests.PlayMode.BishopMovementPlayModeTests.DamageThresholdsSwitchArtAndKeepTrueFormAfterHealing",
+          "Status": "Passed",
+          "Duration": "00:00:00.0930000"
+        },
+        {
+          "Name": "Whisper.Tests.PlayMode.BishopMovementPlayModeTests.DisablingRestoresOriginalAppearance",
+          "Status": "Passed",
+          "Duration": "00:00:00.0200000"
+        },
+        {
+          "Name": "Whisper.Tests.PlayMode.BishopMovementPlayModeTests.FramesPreserveImportScaleAndFixedFootAnchor",
+          "Status": "Passed",
+          "Duration": "00:00:00.0260000"
+        },
+        {
+          "Name": "Whisper.Tests.PlayMode.BishopMovementPlayModeTests.RealChaseSelectsAndAdvancesAllThreePhasesAndDirections",
+          "Status": "Passed",
+          "Duration": "00:00:02.8930000"
+        },
+        {
+          "Name": "Whisper.Tests.PlayMode.BishopMovementPlayModeTests.StopAndPauseDoNotWalkInPlace",
+          "Status": "Passed",
+          "Duration": "00:00:02.3130000"
+        },
+        {
+          "Name": "Whisper.Tests.PlayMode.BishopMovementPlayModeTests.WestMirrorsAndAnimatesTheEastFrames",
+          "Status": "Passed",
+          "Duration": "00:00:01.2600000"
+        }
+      ]
+    }
+  },
+  "isError": false
+}

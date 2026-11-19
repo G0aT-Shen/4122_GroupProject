@@ -1,0 +1,13 @@
+{
+  "author": "Shen Hanyang",
+  "provider": "ZenMux",
+  "openingBalanceUSD": 2.97094649,
+  "closingBalanceUSD": 1.88843549,
+  "balanceDifferenceUSD": 1.082511,
+  "note": "Balance difference observed from the UI; not an itemized billing export. No top-up or subscription purchased.",
+  "images": {"model": "OpenAI GPT-Image-2", "count": 2},
+  "videos": {"model": "MiniMax H3 Highspeed", "count": 6, "settings": "1:1, 768P, UI 4s, native 90 frames at 24fps"},
+  "selected": ["run-nw/attempt-1", "run-ne/attempt-2", "dash-ne/attempt-3"],
+  "rejected": ["run-ne/attempt-1", "dash-ne/attempt-1", "dash-ne/attempt-2"],
+  "userApproved": false
+}

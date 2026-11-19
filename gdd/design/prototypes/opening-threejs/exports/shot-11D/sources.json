@@ -1,0 +1,24 @@
+{
+  "shot": "11D",
+  "type": "Direct export of existing local animatic",
+  "sourceImplementation": [
+    "../../main.js",
+    "../../home-tour.js"
+  ],
+  "assetManifest": "../../assets/sources.json",
+  "files": {
+    "shot-11D-blockout-720p.mp4": {
+      "bytes": 7782272,
+      "sha256": "f5df3974169ea1c209b1de1814e1acf161c38e6d22626cce850e940ca6b03036"
+    },
+    "shot-11D-narration.srt": {
+      "bytes": 68,
+      "sha256": "6085d63aa9259ec141b8246152e96409a352796cae1ffd99b1fd879a103bba47"
+    },
+    "shot-11D-narration.txt": {
+      "bytes": 32,
+      "sha256": "9fc32fa7d81c1f2227af47cd4d6c467c1bbfd272b830fe316b457e90ace84ba5"
+    }
+  },
+  "videoModelGenerationPerformed": false
+}

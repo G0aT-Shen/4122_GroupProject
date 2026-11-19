@@ -1,0 +1,31 @@
+{
+  "shot": "09",
+  "generatedFinalVideo": false,
+  "assets": [
+    {
+      "file": "01-style-reference.png",
+      "role": "Image 1: approved film appearance",
+      "source": "../../art-direction/approved/shot-01-approved-reference.png",
+      "sha256": "a1c2e4c483ab0de5a14525db86fbd89fef84e53b66e310d8b9e36d63edff1a0a"
+    },
+    {
+      "file": "02-shot-08-continuity.png",
+      "role": "Image 2: water colour and boat continuity only",
+      "source": "../shot-08/middle-frame.png",
+      "sha256": "b8636eb0009347d19fb08399c9ef0330dae2bbad8c6ad28b954593d31eb812a4"
+    },
+    {
+      "file": "shot-09-prompt.txt",
+      "role": "Concise Chinese reference/action/camera instructions",
+      "source": "Authored for Shot 09",
+      "sha256": "56d9a22f6634eece9f0c0748113636b8195ed9cc4fd89750800b8bd73f9354a6"
+    },
+    {
+      "file": "shot-09-blockout-720p.mp4",
+      "role": "Video 1: composition, scale and right-to-left motion",
+      "source": "../../main.js: abyss scene, timeline 59-68",
+      "sha256": "fbfab6eb85be69644ab2f962544a7f069edf29aafc69aa0ab43f63a1d52418cb"
+    }
+  ],
+  "shadowSource": "Locally authored blurred Canvas fish silhouette in main.js; no creature-detail reference supplied."
+}

@@ -145,7 +145,7 @@ namespace Whisper.Narrative
 
         private bool TryInvestigationInteraction()
         {
-            if (InHome || MenuOpen || _campaign.SanRecoveryVisit || _campaign.SanCollapseActive ||
+            if (InHome || MenuOpen || Travelling || _campaign.SanRecoveryVisit || _campaign.SanCollapseActive ||
                 _campaign.PlayerHealth.IsDead || (_campaign.Victory && !_campaign.PostVictoryInvestigation)) return false;
             InvestigationPoint nearest = null;
             var distance = 1.9f;
@@ -160,8 +160,12 @@ namespace Whisper.Narrative
             var added = Collect(nearest.Clue.Id);
             if (!nearest.Clue.ClosesListeningWindow && (added || _seenThisRun.Add("examine:" + nearest.Clue.Id)))
                 Queue(nearest.Clue.Id, false);
-            if (!nearest.Clue.ClosesListeningWindow) OpenArchive(nearest.Clue.Id);
             if (!Progress.HasArchive(nearest.Clue.Id)) return true;
+            if (!nearest.Clue.ClosesListeningWindow)
+            {
+                var archiveId = nearest.Clue.Id;
+                PresentInvestigation(() => OpenArchive(archiveId));
+            }
             _inspectedInRoom.Add(nearest.Clue.Id);
             if (nearest.Clue.ClosesListeningWindow)
             {

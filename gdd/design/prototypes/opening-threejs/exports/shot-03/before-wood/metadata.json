@@ -1,0 +1,33 @@
+{
+  "shot": "03",
+  "scene": "study",
+  "width": 1280,
+  "height": 720,
+  "fps": 30,
+  "frameCount": 180,
+  "durationSeconds": 6,
+  "timelineStart": 14,
+  "firstSample": 14,
+  "lastSample": 19.96666666666667,
+  "audio": false,
+  "overlays": false,
+  "transitionToNextShot": false,
+  "container": "MP4",
+  "codec": "H.264",
+  "pixelFormat": "yuv420p",
+  "bytes": 1959754,
+  "sha256": "ca17d13899f4b0a2b459604b23151abc3c5122973a1c854e632a437dcc9e5fa0",
+  "verification": {
+    "decodedFrames": 180,
+    "durationSeconds": 6.0,
+    "audioStreams": 0,
+    "sampleFrames": [
+      0,
+      90,
+      179
+    ],
+    "distinctNonBlankSamples": true,
+    "fullDecodePassed": true,
+    "videoModelGenerationPerformed": false
+  }
+}

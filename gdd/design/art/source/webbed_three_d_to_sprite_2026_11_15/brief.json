@@ -1,0 +1,161 @@
+{
+  "status": "Complete editable 3D-to-sprite candidate for user review; not installed over existing Unity resources",
+  "userRequirements": [
+    "Use real 3D model, rig and animation, then render 2D sprites",
+    "Match the CURRENT player high-detail pixel presentation",
+    "Keep limb volumes and natural shoulder/elbow/wrist joints; depth, foreshortening and occlusion",
+    "Existing local art only; no new image/video/3D generation model calls",
+    "Representative attack and static front/side/back before expanding eight walks and four attacks",
+    "Model first, compare each of all eight reference directions, then texture",
+    "Continue through the full candidate set without waiting for aesthetic feedback while the user sleeps"
+  ],
+  "sourceEightViews": {
+    "path": "gdd/design/art/source/enemy_boss_pilots_2026_11_09/originals/webbed_juvenile_eight_views.png",
+    "sha256": "bcedfe4613f9c80f50bc9a93eadfb8fabb00162fdd0c250637e8f1f602f8cbf7",
+    "size": [
+      1586,
+      992
+    ]
+  },
+  "modelingFeasibility": {
+    "sufficient": [
+      "overall silhouette and hunched proportions",
+      "front/back head and muzzle profile",
+      "gills and dorsal bumps",
+      "webbed hand and foot shape",
+      "ragged loincloth"
+    ],
+    "requiresAuthoredInterpretation": [
+      "views are illustrations rather than calibrated orthographic projections",
+      "underarm, underside of palm and cloth interior are partly hidden",
+      "neutral bind pose, elbow loops, shoulder weights and finger webbing must be authored"
+    ]
+  },
+  "styleGates": {
+    "ppu": 48,
+    "playerCanvas": [
+      256,
+      160
+    ],
+    "playerRootTopLeft": [
+      128,
+      132
+    ],
+    "playerNominalStandingHeight": 116,
+    "enemyCanvas": [
+      256,
+      256
+    ],
+    "enemyRootTopLeft": [
+      128,
+      208
+    ],
+    "filter": "Point",
+    "compression": "None",
+    "mipMaps": false,
+    "alpha": "binary final alpha",
+    "outline": "existing juvenile native 1px black outer line; visually compare with current player",
+    "color": "match dark scene values, muted mids and controlled small highlights; retain juvenile green/cream identity",
+    "texture": "retain small material clusters; no flat generic cel-shaded replacement, blur or larger artificial pixels",
+    "camera": "calibrate projection against current player and seed views; lock across all frames",
+    "animation": "check native scale plus enlarged shoulder/elbow/wrist crops; no stretch, holes, volume pops or unstable pixel shading"
+  },
+  "confirmedBlender": {
+    "path": "D:/blender/blender.exe",
+    "version": "5.2.3 LTS",
+    "buildHash": "e13b728c6880"
+  },
+  "acceptance": "Only a rendered prototype beside the current player at game scale can confirm visual matching; neither installation nor frame dimensions prove it.",
+  "existingSamples": [
+    {
+      "view": "正面",
+      "playerSource": "Assets/_Project/Resources/CA01VideoTrial/idle_f.png",
+      "playerSha256": "76bc40d510651a02299e030622542c99429f15500232216fef4d8f06b02a0efc",
+      "playerBodyBBox": [
+        90,
+        16,
+        164,
+        132
+      ],
+      "enemySource": "Assets/_Project/Resources/WebbedJuvenileMotion/idle_s.png",
+      "enemySha256": "201ea0d446507b646dbce073d208db352091e62be84da5a43e75691a15b1616c",
+      "enemyBodyBBox": [
+        86,
+        123,
+        170,
+        209
+      ]
+    },
+    {
+      "view": "侧面",
+      "playerSource": "Assets/_Project/Resources/CA01VideoTrial/idle_s.png",
+      "playerSha256": "5fd169119f9f8e32626ec859b521934eb8e5539bfbebbfbbc54f288dbd5e0203",
+      "playerBodyBBox": [
+        100,
+        16,
+        178,
+        133
+      ],
+      "enemySource": "Assets/_Project/Resources/WebbedJuvenileMotion/idle_e.png",
+      "enemySha256": "694cbdc7c3236f87ed14f38ca534e93670abbad24564d2d6ccb7fee685caf7e8",
+      "enemyBodyBBox": [
+        85,
+        129,
+        170,
+        208
+      ]
+    },
+    {
+      "view": "背面",
+      "playerSource": "Assets/_Project/Resources/CA01VideoTrial/idle_b.png",
+      "playerSha256": "6d4db9218f6c0dbe1e1a6c7b3d14ed9436939c278b154cb8ebe6669096141d12",
+      "playerBodyBBox": [
+        92,
+        16,
+        168,
+        132
+      ],
+      "enemySource": "Assets/_Project/Resources/WebbedJuvenileMotion/idle_n.png",
+      "enemySha256": "810a1797757acb784bfa1d67c6b472fbdb659aed1183e910fe7da3ba7226fd50",
+      "enemyBodyBBox": [
+        86,
+        119,
+        171,
+        209
+      ]
+    }
+  ],
+  "currentCandidate": {
+    "geometryVersion": "v19",
+    "source": "webbed_juvenile_textured_candidate.blend",
+    "delivery": "delivery/review.html",
+    "mesh": "continuous authored geometric surface, no generative model",
+    "bones": 19,
+    "walkDirections": 8,
+    "walkFramesPerDirection": 16,
+    "attackDirections": 4,
+    "attackFramesPerDirection": 28,
+    "staticDirections": 8,
+    "turntableFrames": 48,
+    "uv": "local material patches copied from existing artwork; fixed rest-space UVs",
+    "userAccepted": false,
+    "installed": false,
+    "cameraElevationDegrees": 12,
+    "knownLimitations": [
+      "Head and small material clusters remain candidates for aesthetic refinement",
+      "Minor shoulder/elbow transitions require visual judgement",
+      "3D ground stride projects to different screen distances; current 2D game phase/speed requires integration calibration",
+      "Offline render mesh, no realtime retopology/LOD"
+    ],
+    "browserPlaybackVerified": false,
+    "gamePlaybackVerified": false
+  },
+  "currentFeedbackStandards": [
+    "Upper arm and forearm must remain coherent volumes; shoulder-led spatial arc with natural elbow and wrist",
+    "Do not use a flat elbow pivot or 2D cutout deformation as the final approach",
+    "Short blunt fish/frog head, low back crown, crouched haunches, splayed webbed digits, ragged cloth",
+    "Compare each view independently before texture; do not hide geometry faults under material",
+    "Same actual pixel density and value/material system as the current player, not identical character height",
+    "Do not replace existing duplicate resources; preserve originals for comparison"
+  ]
+}

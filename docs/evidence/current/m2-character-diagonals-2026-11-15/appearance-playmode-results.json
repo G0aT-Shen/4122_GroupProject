@@ -1,0 +1,48 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"result\":{\"Summary\":{\"Status\":\"Passed\",\"TotalTests\":5,\"PassedTests\":5,\"FailedTests\":0,\"SkippedTests\":0,\"Duration\":\"00:00:03.5538794\"},\"Results\":[{\"Name\":\"Whisper.Tests.PlayMode.M2CharacterDiagonalsPlayModeTests.AllFourReleasesUseRealContactFramesAndHoldThroughImpactPause\",\"Status\":\"Passed\",\"Duration\":\"00:00:02.5300000\"},{\"Name\":\"Whisper.Tests.PlayMode.M2CharacterDiagonalsPlayModeTests.CardinalPosesRetainExactLegacySpritesAndSideMirroring\",\"Status\":\"Passed\",\"Duration\":\"00:00:00.0520000\"},{\"Name\":\"Whisper.Tests.PlayMode.M2CharacterDiagonalsPlayModeTests.DamageInterruptsChargeIntoDiagonalHitThenReturnsToMovement\",\"Status\":\"Passed\",\"Duration\":\"00:00:00.3170000\"},{\"Name\":\"Whisper.Tests.PlayMode.M2CharacterDiagonalsPlayModeTests.OnlyMissingDiagonalResourcesAreInstalledWithValidSprites\",\"Status\":\"Passed\",\"Duration\":\"00:00:00.0760000\"},{\"Name\":\"Whisper.Tests.PlayMode.M2CharacterDiagonalsPlayModeTests.ReaimAcrossLegacyAndDiagonalDirectionsKeepsChargeProgress\",\"Status\":\"Passed\",\"Duration\":\"00:00:00.4700000\"}]}}"
+    }
+  ],
+  "structuredContent": {
+    "result": {
+      "Summary": {
+        "Status": "Passed",
+        "TotalTests": 5,
+        "PassedTests": 5,
+        "FailedTests": 0,
+        "SkippedTests": 0,
+        "Duration": "00:00:03.5538794"
+      },
+      "Results": [
+        {
+          "Name": "Whisper.Tests.PlayMode.M2CharacterDiagonalsPlayModeTests.AllFourReleasesUseRealContactFramesAndHoldThroughImpactPause",
+          "Status": "Passed",
+          "Duration": "00:00:02.5300000"
+        },
+        {
+          "Name": "Whisper.Tests.PlayMode.M2CharacterDiagonalsPlayModeTests.CardinalPosesRetainExactLegacySpritesAndSideMirroring",
+          "Status": "Passed",
+          "Duration": "00:00:00.0520000"
+        },
+        {
+          "Name": "Whisper.Tests.PlayMode.M2CharacterDiagonalsPlayModeTests.DamageInterruptsChargeIntoDiagonalHitThenReturnsToMovement",
+          "Status": "Passed",
+          "Duration": "00:00:00.3170000"
+        },
+        {
+          "Name": "Whisper.Tests.PlayMode.M2CharacterDiagonalsPlayModeTests.OnlyMissingDiagonalResourcesAreInstalledWithValidSprites",
+          "Status": "Passed",
+          "Duration": "00:00:00.0760000"
+        },
+        {
+          "Name": "Whisper.Tests.PlayMode.M2CharacterDiagonalsPlayModeTests.ReaimAcrossLegacyAndDiagonalDirectionsKeepsChargeProgress",
+          "Status": "Passed",
+          "Duration": "00:00:00.4700000"
+        }
+      ]
+    }
+  },
+  "isError": false
+}

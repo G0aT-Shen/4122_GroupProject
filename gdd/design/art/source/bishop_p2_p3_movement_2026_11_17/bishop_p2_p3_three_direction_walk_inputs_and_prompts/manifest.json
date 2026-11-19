@@ -1,0 +1,103 @@
+{
+  "developer_record": "Shen Hanyang",
+  "date": "2026-11-17",
+  "status": "references_and_prompts_only_user_generates_videos",
+  "archive_sha256": "da906eb8cf87795ba0634a39038b64c3d1573d3c98a737f71b359b689765ef8f",
+  "video_settings": {
+    "duration_seconds": 10,
+    "aspect_ratio": "1:1",
+    "resolution": "highest available",
+    "audio": false
+  },
+  "timeline": [
+    {
+      "seconds": [
+        0,
+        3
+      ],
+      "reference": 1,
+      "direction": "N"
+    },
+    {
+      "seconds": [
+        3,
+        6
+      ],
+      "reference": 2,
+      "direction": "S"
+    },
+    {
+      "seconds": [
+        6,
+        10
+      ],
+      "reference": 3,
+      "direction": "E"
+    }
+  ],
+  "reference_canvas": [
+    1024,
+    1024
+  ],
+  "reference_root_top_left": [
+    512,
+    728
+  ],
+  "reference_transform": "256 sprite nearest x2 then paste at (256,256), magenta exterior; no coordinate annotations",
+  "phases": [
+    {
+      "phase": 2,
+      "prompt_characters": 540,
+      "inputs": [
+        {
+          "direction": "N",
+          "upload_order": 1,
+          "file": "p2\\01_bishop_p2_n_input.png",
+          "source_sha256": "b6ddd9fddc091c877a9771253a079815eb935c04828ace98c4d1d5743aa06e1b",
+          "input_sha256": "f9f4f10459a0cbd199479c8d4a97a72f6424d7980c26910479da426c96f5ebcb"
+        },
+        {
+          "direction": "S",
+          "upload_order": 2,
+          "file": "p2\\02_bishop_p2_s_input.png",
+          "source_sha256": "2f0519e26e6d7686bfc17c8cb5eaf76c0e3f92c0dd016aaf2e511893cf785202",
+          "input_sha256": "610f328d861f5d1535a09ca5b17f97d1dbe8ed1337784ccd85975b23d3bd0b87"
+        },
+        {
+          "direction": "E",
+          "upload_order": 3,
+          "file": "p2\\03_bishop_p2_e_input.png",
+          "source_sha256": "097d6de5585149ffaae89e19993cc75b18ea6eda5cf23aae5466c5497c0f2e76",
+          "input_sha256": "84f1ca407bdba5db72b80c1b2e9feccabb1cde8802e6d7f4bcb88d18ccc35090"
+        }
+      ]
+    },
+    {
+      "phase": 3,
+      "prompt_characters": 562,
+      "inputs": [
+        {
+          "direction": "N",
+          "upload_order": 1,
+          "file": "p3\\01_bishop_p3_n_input.png",
+          "source_sha256": "6f4e262153d1d1e7e9f1ccaade25b1fba8def50fc4e81ba7d49f9ff109807e0c",
+          "input_sha256": "48d0de3380f232c908b07c377abe1ad594a1f4dc35926d76f797c69a5d24a880"
+        },
+        {
+          "direction": "S",
+          "upload_order": 2,
+          "file": "p3\\02_bishop_p3_s_input.png",
+          "source_sha256": "61e0869c0cb236385c234152da4c3e6baf2fa847cf3f3da13530a87a0efecc3b",
+          "input_sha256": "cad97abebbbed93f2c9e599305652e464c8dfc61aa6381b855db67cd59b53c15"
+        },
+        {
+          "direction": "E",
+          "upload_order": 3,
+          "file": "p3\\03_bishop_p3_e_input.png",
+          "source_sha256": "aa296131f245c545b23d9bc1e523d3365480cc6438b96efb7da124448250ecc0",
+          "input_sha256": "72282905c8a801fee09f297d0dd196bade81141bf338949b49dc555970ee4a98"
+        }
+      ]
+    }
+  ]
+}

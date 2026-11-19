@@ -1,0 +1,90 @@
+{
+  "author": "Shen Hanyang",
+  "frameCount": 314,
+  "seconds": 21.26406666666667,
+  "movies": [
+    "c03_board",
+    "c04_sit",
+    "c05_depart",
+    "c06_arrive"
+  ],
+  "phases": {
+    "home": {
+      "frames": 8,
+      "voiceFrames": 0,
+      "musicFrames": 8,
+      "musicPeakRms": 0.069756,
+      "listenerPeakRms": 0.082376,
+      "fromSeconds": 0.0,
+      "toSeconds": 0.4718
+    },
+    "boarding_no_voice": {
+      "frames": 87,
+      "voiceFrames": 0,
+      "musicFrames": 87,
+      "musicPeakRms": 0.159711,
+      "listenerPeakRms": 0.165896,
+      "fromSeconds": 0.5345,
+      "toSeconds": 6.3433
+    },
+    "dialogue_voice": {
+      "frames": 55,
+      "voiceFrames": 50,
+      "musicFrames": 55,
+      "musicPeakRms": 0.094355,
+      "listenerPeakRms": 0.134674,
+      "fromSeconds": 6.4125000000000005,
+      "toSeconds": 10.050099999999999
+    },
+    "sailing_with_music": {
+      "frames": 110,
+      "voiceFrames": 0,
+      "musicFrames": 110,
+      "musicPeakRms": 0.151711,
+      "listenerPeakRms": 0.155184,
+      "fromSeconds": 10.120199999999999,
+      "toSeconds": 17.5321
+    },
+    "courtyard": {
+      "frames": 10,
+      "voiceFrames": 0,
+      "musicFrames": 10,
+      "musicPeakRms": 0.07539,
+      "listenerPeakRms": 0.075311,
+      "fromSeconds": 17.601300000000002,
+      "toSeconds": 18.2192
+    },
+    "death_in_map": {
+      "frames": 12,
+      "voiceFrames": 0,
+      "musicFrames": 0,
+      "musicPeakRms": 0.0,
+      "listenerPeakRms": 0.060103,
+      "fromSeconds": 18.2862,
+      "toSeconds": 19.0308
+    },
+    "homecoming_in_map": {
+      "frames": 22,
+      "voiceFrames": 0,
+      "musicFrames": 19,
+      "musicPeakRms": 0.077791,
+      "listenerPeakRms": 0.07788,
+      "fromSeconds": 19.0976,
+      "toSeconds": 20.5147
+    },
+    "home_control": {
+      "frames": 10,
+      "voiceFrames": 0,
+      "musicFrames": 10,
+      "musicPeakRms": 0.08055,
+      "listenerPeakRms": 0.081339,
+      "fromSeconds": 20.582700000000003,
+      "toSeconds": 21.197400000000002
+    }
+  },
+  "voiceOnlyWithVisibleDialogue": true,
+  "musicCueDuringFerry": "Exploration",
+  "previewAudio": "Original BGM and NPC WAVs reconstructed from logged playback times and source gains; not a live AudioListener recording; ambience omitted.",
+  "previewNormalization": 1,
+  "homecomingStart": 19.0976
+}

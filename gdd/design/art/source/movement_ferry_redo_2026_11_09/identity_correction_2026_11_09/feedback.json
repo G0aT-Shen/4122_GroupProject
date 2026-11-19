@@ -1,0 +1,52 @@
+{
+  "date": "2026-11-09",
+  "author": "Shen Hanyang",
+  "userFeedback": "你发没发现你做的移动人物动作对了，人物素材却变了",
+  "screenshot": "docs/evidence/current/movement-identity-correction-2026-11-09/user-rejected-sw.png",
+  "status": "identity_rejected_correction_in_progress",
+  "explicitlyRejected": [
+    "run_sw",
+    "dash_sw"
+  ],
+  "requiresIdentityRecheck": [
+    "run_ne",
+    "run_se",
+    "dash_se",
+    "dash_nw"
+  ],
+  "preserve": [
+    "approved dash_ne",
+    "legacy cardinal movement including run_f",
+    "completed cinematic edits"
+  ],
+  "findings": [
+    "SW/SE reference identity was taken from ActionPack04/interact_* rather than the actual legacy CA01VideoTrial protagonist",
+    "Revision registration targets 100px standing height; legacy front movement is 116-117px",
+    "Equal-height comparison still shows changed scarf, coat/lapels and weapon; scaling alone is insufficient",
+    "Previous technical and independent checks did not establish protagonist identity; withdraw that art conclusion"
+  ],
+  "sourceOfTruth": "Assets/_Project/Resources/CA01VideoTrial; see identity_correction_2026_11_09/identity-source.json",
+  "runtimeMappingChangedByThisFeedbackRecord": false,
+  "runtimeNote": "Rejected SW remains installed as a technical candidate pending correction; no silent rollback or claim of visual acceptance",
+  "newVideoGenerationCount": 0,
+  "sampleGate": "Compare one SW standing direction to actual original at native and equal height before generating action videos",
+  "newDirectionImageCount": 2,
+  "calibrationStatus": "calibration_failed_no_direction_accepted",
+  "calibrationLog": "identity_correction_2026_11_09/generation-log.json",
+  "recordKind": "historical_feedback_and_diagnosis_with_current_resolution",
+  "resolution": {
+    "date": "2026-11-09",
+    "author": "Shen Hanyang",
+    "status": "runtime_verified_pending_user_visual_acceptance",
+    "runtimeAssetsChanged": true,
+    "newImageCount": 6,
+    "newVideoCount": 5,
+    "source": "identity_correction_2026_11_09/identity-source.json",
+    "generationLog": "identity_correction_2026_11_09/generation-log.json",
+    "integration": "identity_correction_2026_11_09/integration.json",
+    "evidence": "docs/evidence/current/movement-identity-correction-2026-11-09/README.md",
+    "report": "docs/development/movement-identity-correction-2026-11-09.md",
+    "userApproved": false,
+    "runtimeNote": "Rejected previous SW/SE/NW replacements have been replaced by current legacy-identity candidates; NE run reuses original source with corrected fixed scale. Approved NE dash and legacy down run remain byte-identical."
+  }
+}

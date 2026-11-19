@@ -15,6 +15,7 @@ namespace Whisper.Narrative
     {
         public static bool Enabled = true;
         public static bool ShowStartMenu = true;
+        public static bool ShowOpeningFilm = true;
         public static string ProfilePathOverride;
         public static string SaveRootOverride;
     }
@@ -78,7 +79,7 @@ namespace Whisper.Narrative
         public HomeWhitebox Home { get; private set; }
         public bool InHome { get; private set; }
         public bool MenuOpen => isActiveAndEnabled && gameObject.activeInHierarchy && ((Presenter?.MenuOpen ?? false) || (Facilities?.MenuOpen ?? false) || (Saves?.IsOpen ?? false));
-        public bool Travelling => Departure != null && Departure.Busy;
+        public bool Travelling => MovieSequenceActive || (Movies != null && Movies.Busy) || (Departure != null && Departure.Busy);
         public bool StoryOccupiesVoice => _current != null || MenuOpen || InHome || _campaign.BlessingChoiceOpen ||
             _campaign.BlessingPresentationActive;
         public string CurrentLineId => _current?.Entry.Id;
@@ -116,6 +117,7 @@ namespace Whisper.Narrative
             Facilities.ActionRequested += OnAction;
             Saves = SaveManagementController.Install(this);
             Saves.MenuChanged += MenuChanged;
+            Movies = MovementMoviePlayer.Install(gameObject);
             Departure = gameObject.AddComponent<HomeDepartureSequence>();
             Departure.Initialize(this);
             if (InHome) Presenter.SetStationLabels(_labels, _campaign.RoomCamera);
@@ -136,6 +138,7 @@ namespace Whisper.Narrative
         {
             if (!SettleRun(_pendingEndReason ?? NarrativeRunEndReason.Interrupted)) return false;
             if (!debugRun && !Progress.BeginRun()) { ShowSaveError(); return false; }
+            CancelMoviesForWorldChange();
             _debugRun = debugRun;
             _debugGodProgress = debugRun ? new NarrativeProgressService(new SessionProgressStore(Progress.State)) : null;
             Facilities?.Close();
@@ -259,6 +262,7 @@ namespace Whisper.Narrative
             if (_campaign.PresentationInputConsumed) return true;
             if (_campaign.RoomSupplyOpen) return false;
             if (Saves?.IsOpen == true) return true;
+            if (_campaign.BossTransitionActive || MovieSequenceActive || Movies?.Busy == true) return true;
             if (Facilities?.MenuOpen == true) { Facilities.HandleInput(keyboard); return true; }
             if (Travelling) return true;
             if (Presenter.MenuOpen)
@@ -291,7 +295,7 @@ namespace Whisper.Narrative
             }
             var ended = !InHome && (_campaign.PlayerHealth.IsDead || _campaign.Victory);
             Presenter.SetReturnAvailable(ended && !Presenter.MenuOpen);
-            var hidden = _campaign.SanRecoveryVisit || _campaign.BlessingChoiceOpen || _campaign.BlessingPresentationActive ||
+            var hidden = (_campaign.BossTransitionActive && !_campaign.BossTransitions.RevealingWorld) || _campaign.SanRecoveryVisit || _campaign.BlessingChoiceOpen || _campaign.BlessingPresentationActive ||
                 (InHome && (MenuOpen || Travelling));
             var frozen = _campaign.SanCollapseActive || Presenter.MenuOpen || _campaign.PresentationMenuOpen || _campaign.DebugPanelOpen;
             _campaign.Soundscape?.SetStoryDialoguePaused(hidden || frozen || (_campaign.RoomChoiceOpen && _current?.Important != true));
@@ -347,6 +351,7 @@ namespace Whisper.Narrative
 
         public void RoomEntered(string kind, string node)
         {
+            CancelMoviesForWorldChange();
             _roomClue = null; _clueMarker = null;
             ResetInvestigationRoom();
             ClearBossWords();
@@ -455,10 +460,12 @@ namespace Whisper.Narrative
 
         public bool TryRoomClueInteraction()
         {
+            if (Travelling) return false;
             if (string.IsNullOrEmpty(_roomClue) || Vector2.Distance(_campaign.PlayerObject.transform.position, _cluePoint) > 1.9f)
                 return TryInvestigationInteraction();
             ExamineEvidence(_roomClue);
-            OpenArchive(_roomClue);
+            var archiveId = _roomClue;
+            if (Progress.HasArchive(archiveId)) PresentInvestigation(() => OpenArchive(archiveId));
             if (Progress.HasArchive(_roomClue))
             {
                 _roomClue = null;
@@ -469,6 +476,7 @@ namespace Whisper.Narrative
 
         public void ReturnHome()
         {
+            CancelMoviesForWorldChange();
             Departure?.Cancel();
             Facilities?.Close();
             var starting = _campaign.CurrentRoomObject == null && Home == null;
@@ -635,7 +643,6 @@ namespace Whisper.Narrative
                     if (Departure != null && Departure.AwaitingDeparture)
                     {
                         Departure.Depart();
-                        Facilities?.Close();
                     }
                     else Departure?.Board(() => Facilities.OpenNpc("ferryman"));
                     MenuChanged(); break;
@@ -643,7 +650,7 @@ namespace Whisper.Narrative
                     if (!InHome) break;
                     if (!Progress.TryPurchaseSanUpgrade() && !string.IsNullOrEmpty(Progress.LastError)) ShowSaveError();
                     RefreshHome(); OpenLamp(); break;
-                case "return_home": ReturnHome(); break;
+                case "return_home": RequestReturnHome(); break;
                 case "settings":
                     Facilities?.Close(); Presenter.ClosePanel(); MenuChanged();
                     _campaign.GetComponentInChildren<CampaignHudController>()?.OpenSettings(); break;
@@ -691,6 +698,7 @@ namespace Whisper.Narrative
 
         private void OnDisable()
         {
+            CancelMovies();
             GameLocalization.Changed -= RefreshCaptionLanguage;
             ClearBossWords();
             _campaign?.Soundscape?.EndStoryDialogue();

@@ -24,12 +24,14 @@ namespace Whisper.Presentation
         private Image _fade;
         private Coroutine _routine;
         private Vector3 _startPoint;
-        private float _cameraStartSize;
-        private Vector3 _cameraStartPoint;
         public DeparturePhase Phase { get; private set; }
         public bool Busy => Phase != DeparturePhase.Idle;
         public bool AwaitingDeparture => Phase == DeparturePhase.Conversation;
-        public bool ControlsCamera => Busy;
+        public bool ControlsCamera => false;
+        public bool UsesMapPresentation => !HasFerryMovies;
+        private bool HasFerryMovies => _bridge.Movies != null && MovementMoviePlayer.Available("c03_board") &&
+            MovementMoviePlayer.Available("c04_sit") && MovementMoviePlayer.Available("c05_depart") &&
+            MovementMoviePlayer.Available("c06_arrive");
         public int CompletedCrossings { get; private set; }
         public event Action<DeparturePhase> PhaseChanged;
         public void Initialize(CampaignNarrativeBridge bridge)
@@ -58,12 +60,24 @@ namespace Whisper.Presentation
             _ferryGroup=_home.Ferryman!=null?_home.Ferryman.GetComponent<SortingGroup>():null;
             if(_ferrySort!=null)_ferrySort.enabled=false;
             if(_ferryGroup!=null)_ferryGroup.sortingOrder=3199;
-            var camera=_bridge.Campaign.RoomCamera;_cameraStartSize=camera.orthographicSize;_cameraStartPoint=camera.transform.position;
+            _bridge.Campaign.Soundscape?.EndNpcDialogue();
             SetPhase(DeparturePhase.Boarding);
             _routine=StartCoroutine(Boarding(seated));return true;
         }
         private IEnumerator Boarding(Action seated)
         {
+            if (HasFerryMovies)
+            {
+                // The authored boarding and seated clips stay silent. The portrait window owns speech.
+                yield return _bridge.Movies.Play("c03_board", holdLast: true);
+                yield return _bridge.Movies.Play("c04_sit", holdLast: true);
+                _player.position=_home.SeatPoint;
+                if(_home.Ferryman!=null)_home.Ferryman.position=_home.FerrymanSeatPoint;
+                Pose("idle",Vector2.left,0);
+                _bridge.Movies.HoldForConversation();
+                _routine=null;SetPhase(DeparturePhase.Conversation);seated?.Invoke();
+                yield break;
+            }
             yield return MovePlayer(_startPoint,_home.BoardingPoint,.55f,"walk");
             var from=_player.position;var ferryFrom=_home.Ferryman!=null?_home.Ferryman.position:Vector3.zero;
             for(float t=0;t<1.05f;t+=Time.unscaledDeltaTime)
@@ -87,13 +101,22 @@ namespace Whisper.Presentation
         public bool Depart()
         {
             if(!isActiveAndEnabled || !gameObject.activeInHierarchy || !AwaitingDeparture)return false;
-            SetPhase(DeparturePhase.Sailing);_routine=StartCoroutine(Sail());return true;
+            SetPhase(DeparturePhase.Sailing);
+            // Only the visible conversation owns an NPC voice turn. Music continues during sailing.
+            _bridge.Facilities?.Close();
+            _routine=StartCoroutine(Sail());return true;
         }
         private IEnumerator Sail()
         {
+            if (HasFerryMovies)
+            {
+                yield return _bridge.Movies.Play("c05_depart", holdLast: true);
+                yield return _bridge.Movies.Play("c06_arrive", holdLast: true);
+            }
+            else
+            {
             var boat=_home.Boat.position;var passenger=_player.position;var ferryman=_home.Ferryman.position;
             var reduced=CombatEffects.ReducedMotion;
-            _fade.gameObject.SetActive(true);
             const float duration=3.6f;
             for(float t=0;t<duration;t+=Time.unscaledDeltaTime)
             {
@@ -101,21 +124,36 @@ namespace Whisper.Presentation
                 var bob=reduced?Vector3.zero:Vector3.up*Mathf.Sin(t*3f)*.025f;
                 _home.Boat.position=boat+shift+bob;_player.position=passenger+shift+bob;_home.Ferryman.position=ferryman+shift+bob;
                 _home.PoseFerry(Mathf.Sin(t*4.3f)*28f-8f);Pose("idle",Vector2.left,t);
-                CameraPose(1,shift*.7f);SetFade(Mathf.Clamp01((a-.65f)/.35f));yield return null;
+                // Keep the whole map visible while the boat leaves the quay.
+                yield return null;
             }
-            SetFade(1);SetPhase(DeparturePhase.Arriving);
+            }
+            yield return FadeMovieBoundary(true, .16f);
+            yield return null; // Render the cover before committing the persistent run.
+            SetPhase(DeparturePhase.Arriving);
             RestoreActors(false);
             // BeginRun writes the run ID before destroying the home. A failed save returns to the dock.
             _bridge.Campaign.StartNextDeparture();
+            _bridge.Movies?.Hide();
             if(_bridge.InHome)
             {
                 if(_home!=null){_home.ResetFerry();_player.position=_home.BoardingPoint;}
                 _bridge.Campaign.ShowNotice("出发进度未能保存，请稍后重试。",5);
             }
             else CompletedCrossings++;
-            _home=null;SetPhase(DeparturePhase.Idle);
-            for(float t=0;t<.55f;t+=Time.unscaledDeltaTime){SetFade(1-t/.55f);yield return null;}
-            SetFade(0);_fade.gameObject.SetActive(false);_routine=null;
+            _home=null;
+            for(float t=0;t<.18f;t+=Time.unscaledDeltaTime){SetFade(1-t/.18f);yield return null;}
+            SetFade(0);_fade.gameObject.SetActive(false);_routine=null;SetPhase(DeparturePhase.Idle);
+        }
+        private IEnumerator FadeMovieBoundary(bool covered, float seconds)
+        {
+            _fade.gameObject.SetActive(true);
+            float from = _fade.color.a;
+            float target = covered ? 1 : 0;
+            for (float t = 0; t < seconds; t += Time.unscaledDeltaTime)
+            { SetFade(Mathf.Lerp(from, target, t / seconds)); yield return null; }
+            SetFade(target);
+            if (!covered) _fade.gameObject.SetActive(false);
         }
         public void Disembark()
         {
@@ -125,16 +163,13 @@ namespace Whisper.Presentation
         }
         private IEnumerator ReturnToDock()
         {
+            if (_bridge.Movies != null) yield return _bridge.Movies.RevealWorld(.18f);
             yield return MovePlayer(_player.position,_home.BoardingPoint,.65f,"walk");
             RestoreActors(false);_home.ResetFerry();_routine=null;SetPhase(DeparturePhase.Idle);
         }
         private void CameraPose(float amount,Vector3 offset=default)
         {
-            var camera=_bridge.Campaign.RoomCamera;
-            var target=_home.SeatPoint+new Vector3(-.65f,1.05f,0)+offset;target.z=_cameraStartPoint.z;
-            var zoom=CombatEffects.ReducedMotion?_cameraStartSize:Mathf.Min(5.5f,_cameraStartSize);
-            camera.orthographicSize=Mathf.Lerp(_cameraStartSize,zoom,Mathf.SmoothStep(0,1,amount));
-            camera.transform.position=Vector3.Lerp(_cameraStartPoint,target,Mathf.SmoothStep(0,1,amount));
+            // The narrative bridge fits the map; local actor animation never takes the camera.
         }
         private void Pose(string action,Vector2 direction,float age)
         { foreach(var visual in _visuals)if(visual!=null)visual.SetCinematicPose(action,direction,age); }
@@ -151,6 +186,7 @@ namespace Whisper.Presentation
         public void Cancel()
         {
             if(_routine!=null)StopCoroutine(_routine);_routine=null;
+            if (Busy) { _bridge?.Movies?.Cancel(); _bridge?.Campaign?.Soundscape?.EndNpcDialogue(); }
             if(Busy){RestoreActors(true);if(_home!=null)_home.ResetFerry();}
             if(_fade!=null){SetFade(0);_fade.gameObject.SetActive(false);}
             Phase=DeparturePhase.Idle;_home=null;

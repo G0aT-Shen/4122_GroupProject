@@ -1,0 +1,814 @@
+{
+  "author": "Shen Hanyang",
+  "formalAssetsModified": false,
+  "continuousPlaybackWatched": false,
+  "manifestSha256": "db4789432240baf1608316a6f47b2c2786aa061da84907ff313e2711fdbd0b54",
+  "manifestStable": true,
+  "clips": [
+    {
+      "clip": "run_ne",
+      "source": "gdd/design/art/source/movement_ferry_redo_2026_11_09/cohesion_fix_2026_11_09/results/run-ne/attempt-2",
+      "sourceVideoSha256": "32418c6fd7f1bf4b24ef4e965643fad2317f1bace53298e6c61b7dffe857f3c1",
+      "actualSourceVideoSha256": "32418c6fd7f1bf4b24ef4e965643fad2317f1bace53298e6c61b7dffe857f3c1",
+      "sourceFrameCount": 90,
+      "candidateFrameCount": 16,
+      "declaredFrameCount": 16,
+      "sourceIndices": [
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55
+      ],
+      "sourceFixedScale": 0.25,
+      "sourceAnchor": [
+        389.0,
+        647.0
+      ],
+      "candidateScale": 1,
+      "fixedFoot": [
+        128,
+        132
+      ],
+      "frameSize": [
+        256,
+        160
+      ],
+      "fps": 24,
+      "rows": [
+        {
+          "candidateFrame": 0,
+          "sourceFrame": 40,
+          "sourceRegistrationReproducedExactly": true,
+          "fixedClipColourMappingReproducedExactly": true,
+          "alphaIdenticalToNormalized": true,
+          "clippedOpaquePixels": 0,
+          "bbox": [
+            82,
+            13,
+            166,
+            126
+          ],
+          "sha256": "afb2c219ac28b9f236635dc6890003e0637b905c6e96809eb687ac1ec9d3412d"
+        },
+        {
+          "candidateFrame": 1,
+          "sourceFrame": 41,
+          "sourceRegistrationReproducedExactly": true,
+          "fixedClipColourMappingReproducedExactly": true,
+          "alphaIdenticalToNormalized": true,
+          "clippedOpaquePixels": 0,
+          "bbox": [
+            82,
+            15,
+            166,
+            124
+          ],
+          "sha256": "4d697e2fb78d1ae1b0a3a776214f0e55555e57fa3d521a1267654aa88aa62265"
+        },
+        {
+          "candidateFrame": 2,
+          "sourceFrame": 42,
+          "sourceRegistrationReproducedExactly": true,
+          "fixedClipColourMappingReproducedExactly": true,
+          "alphaIdenticalToNormalized": true,
+          "clippedOpaquePixels": 0,
+          "bbox": [
+            82,
+            18,
+            165,
+            129
+          ],
+          "sha256": "c6bcc4eb810a55b9e7ef61d16bc82bdb94ba13c6b006e42f8a5ec61e9b41f50b"
+        },
+        {
+          "candidateFrame": 3,
+          "sourceFrame": 43,
+          "sourceRegistrationReproducedExactly": true,
+          "fixedClipColourMappingReproducedExactly": true,
+          "alphaIdenticalToNormalized": true,
+          "clippedOpaquePixels": 0,
+          "bbox": [
+            83,
+            19,
+            165,
+            131
+          ],
+          "sha256": "34dc1f359bd1911adb5164f405b9a4b1af0dc2e88394fbfe8d85dcc4496fde53"
+        },
+        {
+          "candidateFrame": 4,
+          "sourceFrame": 44,
+          "sourceRegistrationReproducedExactly": true,
+          "fixedClipColourMappingReproducedExactly": true,
+          "alphaIdenticalToNormalized": true,
+          "clippedOpaquePixels": 0,
+          "bbox": [
+            83,
+            19,
+            171,
+            132
+          ],
+          "sha256": "9a50b85f6b06d8a7586dd55c7dd3cd5fc982b34929c69fd0f3a7cee00caf0a22"
+        },
+        {
+          "candidateFrame": 5,
+          "sourceFrame": 45,
+          "sourceRegistrationReproducedExactly": true,
+          "fixedClipColourMappingReproducedExactly": true,
+          "alphaIdenticalToNormalized": true,
+          "clippedOpaquePixels": 0,
+          "bbox": [
+            84,
+            17,
+            175,
+            133
+          ],
+          "sha256": "2a2c7a5df7d3eaa6cc28cfa4e88ac595d68dda2d5dedfb755a6da2d78b30c7f9"
+        },
+        {
+          "candidateFrame": 6,
+          "sourceFrame": 46,
+          "sourceRegistrationReproducedExactly": true,
+          "fixedClipColourMappingReproducedExactly": true,
+          "alphaIdenticalToNormalized": true,
+          "clippedOpaquePixels": 0,
+          "bbox": [
+            85,
+            14,
+            174,
+            135
+          ],
+          "sha256": "61e4a955228722ac5ba4fa8b2e784793305aea5002c072fbe7d75a6b87792fbf"
+        },
+        {
+          "candidateFrame": 7,
+          "sourceFrame": 47,
+          "sourceRegistrationReproducedExactly": true,
+          "fixedClipColourMappingReproducedExactly": true,
+          "alphaIdenticalToNormalized": true,
+          "clippedOpaquePixels": 0,
+          "bbox": [
+            84,
+            13,
+            171,
+            135
+          ],
+          "sha256": "9abb4194fc97a40c48b13e289f2ff21ce272c70b56c36d3bfaf91d72c4710895"
+        },
+        {
+          "candidateFrame": 8,
+          "sourceFrame": 48,
+          "sourceRegistrationReproducedExactly": true,
+          "fixedClipColourMappingReproducedExactly": true,
+          "alphaIdenticalToNormalized": true,
+          "clippedOpaquePixels": 0,
+          "bbox": [
+            83,
+            13,
+            167,
+            132
+          ],
+          "sha256": "38f1fcb8fea894f490be2a1993f14fca69ae89c29bb52d96c4883a6f48ccb61f"
+        },
+        {
+          "candidateFrame": 9,
+          "sourceFrame": 49,
+          "sourceRegistrationReproducedExactly": true,
+          "fixedClipColourMappingReproducedExactly": true,
+          "alphaIdenticalToNormalized": true,
+          "clippedOpaquePixels": 0,
+          "bbox": [
+            82,
+            15,
+            166,
+            127
+          ],
+          "sha256": "27bacc04544d12bf3cae66717a864d6e2c92b1dc26a73fa85ffce581efecae89"
+        },
+        {
+          "candidateFrame": 10,
+          "sourceFrame": 50,
+          "sourceRegistrationReproducedExactly": true,
+          "fixedClipColourMappingReproducedExactly": true,
+          "alphaIdenticalToNormalized": true,
+          "clippedOpaquePixels": 0,
+          "bbox": [
+            82,
+            18,
+            170,
+            126
+          ],
+          "sha256": "92d19c105c6e18255e383322984757838d016443e17f0229bc935d02c61d4212"
+        },
+        {
+          "candidateFrame": 11,
+          "sourceFrame": 51,
+          "sourceRegistrationReproducedExactly": true,
+          "fixedClipColourMappingReproducedExactly": true,
+          "alphaIdenticalToNormalized": true,
+          "clippedOpaquePixels": 0,
+          "bbox": [
+            83,
+            19,
+            174,
+            128
+          ],
+          "sha256": "539650e7a11b18a516f3d3e0d249f6e27f5bdc2c19b7d264c0cba0fd0278c489"
+        },
+        {
+          "candidateFrame": 12,
+          "sourceFrame": 52,
+          "sourceRegistrationReproducedExactly": true,
+          "fixedClipColourMappingReproducedExactly": true,
+          "alphaIdenticalToNormalized": true,
+          "clippedOpaquePixels": 0,
+          "bbox": [
+            83,
+            20,
+            172,
+            130
+          ],
+          "sha256": "0cb899c92b34b040bef40e148e5a4461b358d847559bf578e0dbd076ade5c11e"
+        },
+        {
+          "candidateFrame": 13,
+          "sourceFrame": 53,
+          "sourceRegistrationReproducedExactly": true,
+          "fixedClipColourMappingReproducedExactly": true,
+          "alphaIdenticalToNormalized": true,
+          "clippedOpaquePixels": 0,
+          "bbox": [
+            84,
+            18,
+            165,
+            131
+          ],
+          "sha256": "3e2e5e2454ecd0503c552fdf63259fdf88fbe0651832029b9a4325bd6993dcb8"
+        },
+        {
+          "candidateFrame": 14,
+          "sourceFrame": 54,
+          "sourceRegistrationReproducedExactly": true,
+          "fixedClipColourMappingReproducedExactly": true,
+          "alphaIdenticalToNormalized": true,
+          "clippedOpaquePixels": 0,
+          "bbox": [
+            84,
+            13,
+            166,
+            132
+          ],
+          "sha256": "f904cd560ed75c51fe8bb5340156f74e7e0a9344c0c2433e8e2f92e3d618b314"
+        },
+        {
+          "candidateFrame": 15,
+          "sourceFrame": 55,
+          "sourceRegistrationReproducedExactly": true,
+          "fixedClipColourMappingReproducedExactly": true,
+          "alphaIdenticalToNormalized": true,
+          "clippedOpaquePixels": 0,
+          "bbox": [
+            83,
+            13,
+            166,
+            132
+          ],
+          "sha256": "7577784bacec52371f64e234ed1c5bac6c33e2949cb586c4bf78e4f25fba7b06"
+        }
+      ]
+    },
+    {
+      "clip": "dash_ne",
+      "source": "gdd/design/art/source/movement_ferry_redo_2026_11_09/cohesion_fix_2026_11_09/results/dash-ne/attempt-3",
+      "sourceVideoSha256": "12caaaa0cd147cd532ccd64d1ce6f1662d69cca748a1e797aad1fa8514d7868c",
+      "actualSourceVideoSha256": "12caaaa0cd147cd532ccd64d1ce6f1662d69cca748a1e797aad1fa8514d7868c",
+      "sourceFrameCount": 90,
+      "candidateFrameCount": 12,
+      "declaredFrameCount": 12,
+      "sourceIndices": [
+        22,
+        24,
+        26,
+        38,
+        41,
+        44,
+        47,
+        50,
+        53,
+        56,
+        62,
+        64
+      ],
+      "sourceFixedScale": 0.24946236559139784,
+      "sourceAnchor": [
+        389.0,
+        647.0
+      ],
+      "candidateScale": 1,
+      "fixedFoot": [
+        128,
+        132
+      ],
+      "frameSize": [
+        256,
+        160
+      ],
+      "fps": 57.142857142857146,
+      "rows": [
+        {
+          "candidateFrame": 0,
+          "sourceFrame": 22,
+          "sourceRegistrationReproducedExactly": true,
+          "fixedClipColourMappingReproducedExactly": true,
+          "alphaIdenticalToNormalized": true,
+          "clippedOpaquePixels": 0,
+          "bbox": [
+            94,
+            19,
+            160,
+            133
+          ],
+          "sha256": "c627d30fc47cfea3fdb9649176d2afdcfd10004d53032a1827ceffbc353a3f6f"
+        },
+        {
+          "candidateFrame": 1,
+          "sourceFrame": 24,
+          "sourceRegistrationReproducedExactly": true,
+          "fixedClipColourMappingReproducedExactly": true,
+          "alphaIdenticalToNormalized": true,
+          "clippedOpaquePixels": 0,
+          "bbox": [
+            92,
+            27,
+            165,
+            133
+          ],
+          "sha256": "7439b7df8f967bccad641be551a5dd4008a55da181e8e29c2cf2df50732779ad"
+        },
+        {
+          "candidateFrame": 2,
+          "sourceFrame": 26,
+          "sourceRegistrationReproducedExactly": true,
+          "fixedClipColourMappingReproducedExactly": true,
+          "alphaIdenticalToNormalized": true,
+          "clippedOpaquePixels": 0,
+          "bbox": [
+            92,
+            31,
+            168,
+            133
+          ],
+          "sha256": "c649bbb53a84536f790dfc4b32900ebf78f6989480dcc327fc1dbe5d07bec2ea"
+        },
+        {
+          "candidateFrame": 3,
+          "sourceFrame": 38,
+          "sourceRegistrationReproducedExactly": true,
+          "fixedClipColourMappingReproducedExactly": true,
+          "alphaIdenticalToNormalized": true,
+          "clippedOpaquePixels": 0,
+          "bbox": [
+            94,
+            19,
+            190,
+            133
+          ],
+          "sha256": "01b30cbd4f9c010bcd5370cf837617d79f66cbafaf58274d76e787c53c6cd592"
+        },
+        {
+          "candidateFrame": 4,
+          "sourceFrame": 41,
+          "sourceRegistrationReproducedExactly": true,
+          "fixedClipColourMappingReproducedExactly": true,
+          "alphaIdenticalToNormalized": true,
+          "clippedOpaquePixels": 0,
+          "bbox": [
+            91,
+            18,
+            187,
+            129
+          ],
+          "sha256": "c3082f9ec2522f1368b399fd24023e29ef427bbf06738a0b3ad874dafcc2dd25"
+        },
+        {
+          "candidateFrame": 5,
+          "sourceFrame": 44,
+          "sourceRegistrationReproducedExactly": true,
+          "fixedClipColourMappingReproducedExactly": true,
+          "alphaIdenticalToNormalized": true,
+          "clippedOpaquePixels": 0,
+          "bbox": [
+            87,
+            23,
+            183,
+            130
+          ],
+          "sha256": "831f521bd78278af9e9dfd532cd54f558fa5a6e49d6221329c0f740d0cc4a46b"
+        },
+        {
+          "candidateFrame": 6,
+          "sourceFrame": 47,
+          "sourceRegistrationReproducedExactly": true,
+          "fixedClipColourMappingReproducedExactly": true,
+          "alphaIdenticalToNormalized": true,
+          "clippedOpaquePixels": 0,
+          "bbox": [
+            91,
+            16,
+            193,
+            131
+          ],
+          "sha256": "0a79238b22e1b0494531e27d1bc3c0de8af259a2fd5e30c8bbe3bbdf757b5fb0"
+        },
+        {
+          "candidateFrame": 7,
+          "sourceFrame": 50,
+          "sourceRegistrationReproducedExactly": true,
+          "fixedClipColourMappingReproducedExactly": true,
+          "alphaIdenticalToNormalized": true,
+          "clippedOpaquePixels": 0,
+          "bbox": [
+            91,
+            19,
+            189,
+            127
+          ],
+          "sha256": "f3c64f164eb024cb01e3e427f7a658de4711658e3094a4631bca36e9125cfa38"
+        },
+        {
+          "candidateFrame": 8,
+          "sourceFrame": 53,
+          "sourceRegistrationReproducedExactly": true,
+          "fixedClipColourMappingReproducedExactly": true,
+          "alphaIdenticalToNormalized": true,
+          "clippedOpaquePixels": 0,
+          "bbox": [
+            83,
+            24,
+            176,
+            131
+          ],
+          "sha256": "8a536a52e24b7fd1b5b8509d253af2382bf9ccc32a119a0a0a22db57280ece73"
+        },
+        {
+          "candidateFrame": 9,
+          "sourceFrame": 56,
+          "sourceRegistrationReproducedExactly": true,
+          "fixedClipColourMappingReproducedExactly": true,
+          "alphaIdenticalToNormalized": true,
+          "clippedOpaquePixels": 0,
+          "bbox": [
+            83,
+            26,
+            171,
+            133
+          ],
+          "sha256": "394e81806ae7df6c0a59cd52fbcaaca09c3a11c5d7f99aab83d5d81da08a5a5c"
+        },
+        {
+          "candidateFrame": 10,
+          "sourceFrame": 62,
+          "sourceRegistrationReproducedExactly": true,
+          "fixedClipColourMappingReproducedExactly": true,
+          "alphaIdenticalToNormalized": true,
+          "clippedOpaquePixels": 0,
+          "bbox": [
+            91,
+            20,
+            162,
+            133
+          ],
+          "sha256": "0962274f9f6b8e5599e726c08158d1e1e3f988f8ff62810194732a4b66c2d085"
+        },
+        {
+          "candidateFrame": 11,
+          "sourceFrame": 64,
+          "sourceRegistrationReproducedExactly": true,
+          "fixedClipColourMappingReproducedExactly": true,
+          "alphaIdenticalToNormalized": true,
+          "clippedOpaquePixels": 0,
+          "bbox": [
+            94,
+            17,
+            160,
+            133
+          ],
+          "sha256": "58978d656706d7965b6d0c384b941cc9a956539cbe3b0366fe2d3ecef108fc47"
+        }
+      ]
+    },
+    {
+      "clip": "run_nw",
+      "source": "gdd/design/art/source/movement_ferry_redo_2026_11_09/cohesion_fix_2026_11_09/results/run-nw/attempt-1",
+      "sourceVideoSha256": "ace969545d51a00e4d293dd2e8b98027d89bdd65d1047216e9a5e21ebdce9315",
+      "actualSourceVideoSha256": "ace969545d51a00e4d293dd2e8b98027d89bdd65d1047216e9a5e21ebdce9315",
+      "sourceFrameCount": 90,
+      "candidateFrameCount": 17,
+      "declaredFrameCount": 17,
+      "sourceIndices": [
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65
+      ],
+      "sourceFixedScale": 0.24946236559139784,
+      "sourceAnchor": [
+        388.0,
+        649.0
+      ],
+      "candidateScale": 1,
+      "fixedFoot": [
+        128,
+        132
+      ],
+      "frameSize": [
+        256,
+        160
+      ],
+      "fps": 24,
+      "rows": [
+        {
+          "candidateFrame": 0,
+          "sourceFrame": 49,
+          "sourceRegistrationReproducedExactly": true,
+          "fixedClipColourMappingReproducedExactly": true,
+          "alphaIdenticalToNormalized": true,
+          "clippedOpaquePixels": 0,
+          "bbox": [
+            84,
+            13,
+            173,
+            132
+          ],
+          "sha256": "76a92600cfa87bcf1a4d1f396caa2743fbe087e252c7a5d5908b3714314d61c3"
+        },
+        {
+          "candidateFrame": 1,
+          "sourceFrame": 50,
+          "sourceRegistrationReproducedExactly": true,
+          "fixedClipColourMappingReproducedExactly": true,
+          "alphaIdenticalToNormalized": true,
+          "clippedOpaquePixels": 0,
+          "bbox": [
+            84,
+            15,
+            174,
+            127
+          ],
+          "sha256": "4ee810f5698c81b1241c0bd14f1eca51fc538e64e24c44923bcb2daa322ccd27"
+        },
+        {
+          "candidateFrame": 2,
+          "sourceFrame": 51,
+          "sourceRegistrationReproducedExactly": true,
+          "fixedClipColourMappingReproducedExactly": true,
+          "alphaIdenticalToNormalized": true,
+          "clippedOpaquePixels": 0,
+          "bbox": [
+            84,
+            17,
+            174,
+            125
+          ],
+          "sha256": "3a688db5d76cbfc8a2371d0081ca58d960126bcb3c547533699a601cf3953079"
+        },
+        {
+          "candidateFrame": 3,
+          "sourceFrame": 52,
+          "sourceRegistrationReproducedExactly": true,
+          "fixedClipColourMappingReproducedExactly": true,
+          "alphaIdenticalToNormalized": true,
+          "clippedOpaquePixels": 0,
+          "bbox": [
+            84,
+            18,
+            172,
+            125
+          ],
+          "sha256": "09bf73ca5ff84545a3efa3e82d9c811649e722fe38ad90d9fdcaec86e2b7a549"
+        },
+        {
+          "candidateFrame": 4,
+          "sourceFrame": 53,
+          "sourceRegistrationReproducedExactly": true,
+          "fixedClipColourMappingReproducedExactly": true,
+          "alphaIdenticalToNormalized": true,
+          "clippedOpaquePixels": 0,
+          "bbox": [
+            84,
+            19,
+            170,
+            126
+          ],
+          "sha256": "ad7c251fe0f655278b42b2afccfd12b84807168e5e46df00698d81cb5ab154c7"
+        },
+        {
+          "candidateFrame": 5,
+          "sourceFrame": 54,
+          "sourceRegistrationReproducedExactly": true,
+          "fixedClipColourMappingReproducedExactly": true,
+          "alphaIdenticalToNormalized": true,
+          "clippedOpaquePixels": 0,
+          "bbox": [
+            84,
+            16,
+            166,
+            126
+          ],
+          "sha256": "9dd6ed3d0b68d4979fbcee42e87acbaaf4c05a982abf2a22dbefa2d7be5b19cc"
+        },
+        {
+          "candidateFrame": 6,
+          "sourceFrame": 55,
+          "sourceRegistrationReproducedExactly": true,
+          "fixedClipColourMappingReproducedExactly": true,
+          "alphaIdenticalToNormalized": true,
+          "clippedOpaquePixels": 0,
+          "bbox": [
+            83,
+            13,
+            164,
+            127
+          ],
+          "sha256": "07597652dab8bb75bf28fc0c93c4c812f85ad5dab82373f39c910873a08e66bf"
+        },
+        {
+          "candidateFrame": 7,
+          "sourceFrame": 56,
+          "sourceRegistrationReproducedExactly": true,
+          "fixedClipColourMappingReproducedExactly": true,
+          "alphaIdenticalToNormalized": true,
+          "clippedOpaquePixels": 0,
+          "bbox": [
+            84,
+            12,
+            164,
+            128
+          ],
+          "sha256": "7246f4c394430b450725495ec29aec58b1a1fdda88d614551de1c2658f2267ca"
+        },
+        {
+          "candidateFrame": 8,
+          "sourceFrame": 57,
+          "sourceRegistrationReproducedExactly": true,
+          "fixedClipColourMappingReproducedExactly": true,
+          "alphaIdenticalToNormalized": true,
+          "clippedOpaquePixels": 0,
+          "bbox": [
+            84,
+            12,
+            165,
+            127
+          ],
+          "sha256": "c171a546f230443fbad2f2d6f5a24ea20938faf1fd59c62c3dc09a6aba0bc5f6"
+        },
+        {
+          "candidateFrame": 9,
+          "sourceFrame": 58,
+          "sourceRegistrationReproducedExactly": true,
+          "fixedClipColourMappingReproducedExactly": true,
+          "alphaIdenticalToNormalized": true,
+          "clippedOpaquePixels": 0,
+          "bbox": [
+            84,
+            14,
+            165,
+            122
+          ],
+          "sha256": "5a187f826f50b11cd052f4990522498511595bd27353ba7685da48042bb48c8d"
+        },
+        {
+          "candidateFrame": 10,
+          "sourceFrame": 59,
+          "sourceRegistrationReproducedExactly": true,
+          "fixedClipColourMappingReproducedExactly": true,
+          "alphaIdenticalToNormalized": true,
+          "clippedOpaquePixels": 0,
+          "bbox": [
+            84,
+            15,
+            166,
+            121
+          ],
+          "sha256": "358e319a79ded3ae879a704343b0a6579ae76967793eba5363e2e86aa12a5d8d"
+        },
+        {
+          "candidateFrame": 11,
+          "sourceFrame": 60,
+          "sourceRegistrationReproducedExactly": true,
+          "fixedClipColourMappingReproducedExactly": true,
+          "alphaIdenticalToNormalized": true,
+          "clippedOpaquePixels": 0,
+          "bbox": [
+            84,
+            17,
+            167,
+            126
+          ],
+          "sha256": "c043f04c2fa0b321a4f5a6e1b1ea58902ae93f79860b95bd7053a3c59c9c449f"
+        },
+        {
+          "candidateFrame": 12,
+          "sourceFrame": 61,
+          "sourceRegistrationReproducedExactly": true,
+          "fixedClipColourMappingReproducedExactly": true,
+          "alphaIdenticalToNormalized": true,
+          "clippedOpaquePixels": 0,
+          "bbox": [
+            84,
+            19,
+            166,
+            128
+          ],
+          "sha256": "6006b6a85adcea97b1ca68ffd3e60dffccdb36fe57ecbf71522f2df0138fb137"
+        },
+        {
+          "candidateFrame": 13,
+          "sourceFrame": 62,
+          "sourceRegistrationReproducedExactly": true,
+          "fixedClipColourMappingReproducedExactly": true,
+          "alphaIdenticalToNormalized": true,
+          "clippedOpaquePixels": 0,
+          "bbox": [
+            84,
+            18,
+            167,
+            130
+          ],
+          "sha256": "8acac34542279a998f34b1f20a20fe9780c60876269af7540ad2fec6cf8dee46"
+        },
+        {
+          "candidateFrame": 14,
+          "sourceFrame": 63,
+          "sourceRegistrationReproducedExactly": true,
+          "fixedClipColourMappingReproducedExactly": true,
+          "alphaIdenticalToNormalized": true,
+          "clippedOpaquePixels": 0,
+          "bbox": [
+            83,
+            15,
+            169,
+            130
+          ],
+          "sha256": "c7ede1e4a0f2e2d0cf74215ecc4e7223f5e38d580655e5bca50b73e5d78642df"
+        },
+        {
+          "candidateFrame": 15,
+          "sourceFrame": 64,
+          "sourceRegistrationReproducedExactly": true,
+          "fixedClipColourMappingReproducedExactly": true,
+          "alphaIdenticalToNormalized": true,
+          "clippedOpaquePixels": 0,
+          "bbox": [
+            84,
+            13,
+            172,
+            133
+          ],
+          "sha256": "ce713403923d3998df3601041793db403a24316b284e7f8c9c1d105a19c9d57c"
+        },
+        {
+          "candidateFrame": 16,
+          "sourceFrame": 65,
+          "sourceRegistrationReproducedExactly": true,
+          "fixedClipColourMappingReproducedExactly": true,
+          "alphaIdenticalToNormalized": true,
+          "clippedOpaquePixels": 0,
+          "bbox": [
+            84,
+            12,
+            173,
+            134
+          ],
+          "sha256": "6c08f06c73bdee03d3dd0234822b8cd166a0fe0b68e1b0fd443d8b9f7539485a"
+        }
+      ]
+    }
+  ],
+  "framesAudited": 45
+}

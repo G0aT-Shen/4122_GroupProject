@@ -1,0 +1,56 @@
+using System.Linq;
+using System.Collections;
+using System.Collections.Generic;
+using Whisper.Levels;
+using Whisper.Enemy;
+using Whisper.Narrative;
+var c = UnityEngine.Object.FindFirstObjectByType<DrownedPortCampaign>();
+if (c == null || c.Narrative != null || NarrativeRuntimeOptions.Enabled) throw new Exception("Isolation failed");
+c.StartSeededRun(20261117);
+c.EnterRoom(c.Graph.MainPath[0]);
+c.PlayerHealth.Initialize(10000);
+c.PlayerObject.GetComponent<Whisper.Player.PlayerController>().enabled = false;
+c.PlayerInput.enabled = false;
+IEnumerator Probe() {
+  yield return null;
+  var actors = c.CurrentRoomObject.GetComponentsInChildren<EnemyChaser>();
+  var pilot = actors.First(e=>e.GetComponent<WebbedJuvenileAttack>() != null);
+  c.PlayerObject.transform.position = pilot.transform.position + Vector3.right * 1.2f;
+  c.PlayerObject.GetComponent<Rigidbody2D>().position = c.PlayerObject.transform.position;
+  Physics2D.SyncTransforms();
+  var starts = actors.Select(e=>e.transform.position).ToArray();
+  var frames = actors.Select(e=>new HashSet<string>()).ToArray();
+  var travel = new float[actors.Length];
+  var last = (Vector3[])starts.Clone();
+  var hp = c.PlayerHealth.ExactCurrent;
+  for (int i=0; i<200; i++) {
+    yield return new WaitForFixedUpdate();
+    for (int k=0;k<actors.Length;k++) {
+      var sr = actors[k].GetComponent<SpriteRenderer>();
+      frames[k].Add(sr.sprite != null ? sr.sprite.name : "null");
+      travel[k] += Vector3.Distance(last[k],actors[k].transform.position);
+      last[k] = actors[k].transform.position;
+    }
+  }
+  var result = new {
+    scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene().path,
+    room=c.CurrentRoom, artwork=c.CurrentArtworkId, wave=c.Wave,
+    fixedSteps=200, fixedDeltaTime=Time.fixedDeltaTime,
+    playerHpBefore=hp, playerHpAfter=c.PlayerHealth.ExactCurrent,
+    narrativeInstalled=c.Narrative != null,
+    actors = actors.Select((e,k)=>new {
+      name=e.name, health=e.GetComponent<Whisper.Core.Health>().Max,
+      ppu=e.GetComponent<SpriteRenderer>().sprite.pixelsPerUnit,
+      components=e.GetComponents<Component>().Select(x=>x.GetType().FullName).ToArray(),
+      contactEnabled=e.GetComponent<ContactDamage>()?.enabled,
+      distanceTravelled=travel[k], uniqueSprites=frames[k].Count,
+      attacks=e.GetComponent<WebbedJuvenileAttack>()?.AttackCount,
+      hits=e.GetComponent<WebbedJuvenileAttack>()?.SuccessfulHits,
+      motion=e.GetComponent<WebbedJuvenileAttack>()?.CurrentMotion
+    }).ToArray()
+  };
+  System.IO.File.WriteAllText("E:/4122Game/4122_GroupProject/Temp/CSharpConsole/AgentScratch/gap-audit-combat.json", Newtonsoft.Json.JsonConvert.SerializeObject(result,Newtonsoft.Json.Formatting.Indented));
+  Time.timeScale=0;
+}
+c.StartCoroutine(Probe());
+return "Controlled combat probe started: 200 physics steps; no narrative profile loaded";

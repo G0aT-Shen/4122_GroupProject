@@ -266,6 +266,13 @@ namespace Whisper.Tests.PlayMode
             {
                 InteractWithStation(id);
                 yield return null;
+                if (id == "study")
+                {
+                    _bridge.Movies.Skip();
+                    var deadline = Time.realtimeSinceStartup + 5;
+                    while (_bridge.MovieSequenceActive && Time.realtimeSinceStartup < deadline) yield return null;
+                    Assert.That(_bridge.MovieSequenceActive, Is.False);
+                }
                 Assert.That(Facilities.ConversationOpen, Is.False, id + " is a furniture interaction.");
                 Assert.That(id == "study" ? _bridge.Presenter.Archives?.IsOpen == true : Facilities.View.IsOpen, Is.True, id + " opens its information view directly.");
                 Assert.That(_bridge.MenuOpen, Is.True);

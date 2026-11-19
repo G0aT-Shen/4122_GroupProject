@@ -108,7 +108,7 @@ namespace Whisper.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator BossOnlySwitchesToVeilAtItsThirdPhaseAndStopsBeforeVictoryReward()
+        public IEnumerator BossOnlySwitchesToVeilAtItsThirdPhaseAndReturnsToExplorationAfterCombat()
         {
             _campaign.DebugPrepareBossBoundary(100);
             yield return new WaitForSecondsRealtime(1.5f);
@@ -135,11 +135,13 @@ namespace Whisper.Tests.PlayMode
             AssertCue(CampaignMusicCue.BossInitial, "boss_initial");
             Assert.That(_music.ActiveSource, Is.SameAs(initialSource));
             AssertPositionDidNotRewind(initialSource, initialSample);
+            yield return BishopPhaseTestSupport.SkipAll(_campaign);
             Assert.That(health.TryApplyDamage(health.Current - health.Max / 3), Is.True);
             yield return null;
             Assert.That(boss.Phase, Is.EqualTo(3));
             Assert.That(health.Current, Is.EqualTo(health.Max * 2 / 3),
                 "Revealing the true form must restore the Boss to two-thirds health exactly once.");
+            yield return BishopPhaseTestSupport.SkipAll(_campaign);
             AssertCue(CampaignMusicCue.BossTransformed, "boss_transformed");
             var transformedSource = _music.ActiveSource;
             Assert.That(explorationSource.clip, Is.SameAs(explorationClip),
@@ -167,14 +169,14 @@ namespace Whisper.Tests.PlayMode
             _campaign.DebugDefeatEncounter();
             yield return null;
             Assert.That(_campaign.Victory, Is.False, "The reward still needs claiming.");
-            Assert.That(_music.CurrentCue, Is.EqualTo(CampaignMusicCue.None));
+            AssertCue(CampaignMusicCue.Exploration, "exploration");
             yield return new WaitForSecondsRealtime(1.5f);
-            Assert.That(MusicSources().All(source => source.volume <= .0001f), Is.True);
+            Assert.That(_music.ActiveSource.volume, Is.GreaterThan(0));
             BlessingFlowTestSupport.OpenReward(_campaign);
             Assert.That(_campaign.TryChooseBlessing(0), Is.True);
             yield return null;
             Assert.That(_campaign.Victory, Is.True);
-            Assert.That(_music.CurrentCue, Is.EqualTo(CampaignMusicCue.None));
+            AssertCue(CampaignMusicCue.Exploration, "exploration");
             LogAssert.NoUnexpectedReceived();
         }
 
@@ -198,6 +200,7 @@ namespace Whisper.Tests.PlayMode
             Assert.That(boss.Phase, Is.EqualTo(3));
             Assert.That(_campaign.ActiveEnemyCount, Is.EqualTo(1));
             Assert.That(_campaign.BlessingChoiceOpen, Is.False);
+            yield return BishopPhaseTestSupport.SkipAll(_campaign);
             AssertCue(CampaignMusicCue.BossTransformed, "boss_transformed");
             Assert.That(health.TryApplyDamage(int.MaxValue), Is.True);
             yield return null;
@@ -206,7 +209,7 @@ namespace Whisper.Tests.PlayMode
             Assert.That(_campaign.ActiveEnemyCount, Is.Zero);
             Assert.That(_campaign.BlessingRewardReady, Is.True);
             Assert.That(_campaign.BlessingChoiceOpen, Is.False);
-            Assert.That(_music.CurrentCue, Is.EqualTo(CampaignMusicCue.None));
+            AssertCue(CampaignMusicCue.Exploration, "exploration");
             BlessingFlowTestSupport.OpenReward(_campaign);
             Assert.That(_campaign.TryChooseBlessing(0), Is.True);
             yield return null;

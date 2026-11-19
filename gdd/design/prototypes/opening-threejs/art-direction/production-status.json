@@ -1,0 +1,594 @@
+{
+  "updated": "2026-11-19",
+  "approvedShots": [
+    "01",
+    "02",
+    "03"
+  ],
+  "activeShot": "game-integration",
+  "latestUserInstruction": "Integrate the finished film into the game; hold black for one second and fade the menu over three seconds. Play the opening once per independent new save, then skip it when returning to that save.",
+  "gameIntegration": {
+    "scene": "Assets/_Project/Scenes/DrownedPortL01_25D/Playable.unity",
+    "bundledFilm": "Assets/StreamingAssets/Opening/opening-film.mp4",
+    "filmSha256": "9795a7f66991bb349601cfa5747146041bfacd09808f89b795305be818289898",
+    "menuGateSeconds": 108.45835,
+    "blackHoldSeconds": 1,
+    "menuFadeSeconds": 3,
+    "flow": ["New-save film", "Black hold", "Menu fade", "Start", "Original black-screen objective and recorded voice", "Existing quarantine-station home"],
+    "receiptScope": "Each save independently; explicit skip also records the viewed segment",
+    "saveSchema": 5,
+    "olderSavePolicy": "Schemas 1–4 skip the opening; loading alone does not rewrite them",
+    "quitAtMenuPolicy": "Skip the film on return, retain the objective after Start",
+    "implementationNotes": "../../../../../docs/development/opening-game-integration-2026-11-19.md",
+    "validationStatus": "51 EditMode and 8 foreground PlayMode tests passed, including measured menu timing and per-save reload behavior",
+    "evidence": "../../../../../docs/evidence/current/opening-game-integration-2026-11-19/verification.json"
+  },
+  "deliveryFormat": "List the video, numbered reference images, prompt and optional narration files individually with direct links. Do not create or offer ZIP packages.",
+  "appearanceReference": "approved/shot-01-approved-reference.png",
+  "promptLanguage": "Concise Chinese; assign each reference role, scene contents, motion and camera",
+  "pictureTextLanguage": "English",
+  "video": {
+    "width": 1280,
+    "height": 720,
+    "aspect": "16:9",
+    "fps": 30,
+    "audio": false
+  },
+  "generationUI": "Explicitly choose 16:9 landscape and 720p; reference-image aspect must not choose the output ratio",
+  "acceptanceEvidence": [
+    {
+      "shot": "01",
+      "userText": "01过了，方法可行，来做02"
+    },
+    {
+      "shot": "02",
+      "userText": "02过了，来做03"
+    },
+    {
+      "shot": "03",
+      "userText": "好了我们来做04",
+      "scope": "Shot content and revised wooden tabletop"
+    }
+  ],
+  "shot03": {
+    "contentStatus": "Accepted by user; local Three.js result is sufficient",
+    "userText": "呃我说实话不用再精细了，单看这一段以及可以了，你再把桌面纹理做的细致点，像真木头桌",
+    "videoModelGenerationRequired": false,
+    "currentRevision": "Photographic wood tabletop with normal and calibrated roughness maps",
+    "revisionStatus": "Accepted by user",
+    "acceptanceEvidence": "好了我们来做04"
+  },
+  "shot04": {
+    "status": "Refined local MP4 exported and verified; awaiting visual review",
+    "timelineStart": 20,
+    "durationSeconds": 8,
+    "content": "Father letter: Mist Harbor, missing sailors, salutation to Nate, signature Elias Ward",
+    "continuityReference": "../exports/shot-03/middle-frame.png",
+    "fatherAppearance": "Documents only; no portrait, flashback or ghost",
+    "handoff": "../exports/shot-04/README.md",
+    "videoModelGenerationPerformed": false,
+    "videoModelGenerationRequired": false,
+    "propImplementation": "../study-props.js",
+    "verification": {
+      "fullDecodeFrames": 240,
+      "width": 1280,
+      "height": 720,
+      "fps": 30,
+      "durationSeconds": 8,
+      "audioStreams": 0,
+      "firstMiddleLastInspected": true,
+      "browserPlaybackPassed": true
+    },
+    "deliveryFiles": [
+      "../exports/shot-04/shot-04-blockout-720p.mp4",
+      "../exports/shot-04/shot-04-narration.srt"
+    ]
+  },
+  "activeShots": [
+    "12"
+  ],
+  "localRenderingPolicy": "Direct local exports were requested for Shots 04, 05, 10 and 11A-11D. Shots 11A-11D preserve the existing layered home artwork and original portraits; no video-model generation or new prompts are needed.",
+  "shot05": {
+    "status": "Refined local MP4 exported and verified; awaiting visual review",
+    "timelineStart": 28,
+    "durationSeconds": 8,
+    "content": "Father journal showing chapel and north bell tower",
+    "videoModelGenerationRequired": false,
+    "videoModelGenerationPerformed": false,
+    "handoff": "../exports/shot-05/README.md",
+    "layoutConstraint": "Closed notebook must not obscure sketch title or bell tower",
+    "verification": {
+      "fullDecodeFrames": 240,
+      "width": 1280,
+      "height": 720,
+      "fps": 30,
+      "durationSeconds": 8,
+      "audioStreams": 0,
+      "firstMiddleLastInspected": true,
+      "browserPlaybackPassed": true
+    },
+    "deliveryFiles": [
+      "../exports/shot-05/shot-05-blockout-720p.mp4",
+      "../exports/shot-05/shot-05-narration.srt"
+    ]
+  },
+  "shot06": {
+    "status": "Motion preference confirmed and Chinese prompt delivered in chat; no animation implementation or video export",
+    "motionConfirmedByUser": "轻微转腕、手指小幅收拢（推荐）",
+    "proposedMethod": "Existing portrait, repaired local layers and restrained joint animation; subject to still-frame and motion checks",
+    "proposedDurationSeconds": 8,
+    "plan": "shot-06-plan.md",
+    "framingStudy": "shot-06/framing-study.png",
+    "narration": "[I chose a prosthetic arm so I could keep investigating.]",
+    "planApprovedByUser": false
+  },
+  "shot07": {
+    "status": "Reference blockout exported and verified; Chinese prompt ready; final generated video not produced",
+    "timelineStart": 44,
+    "durationSeconds": 7,
+    "content": "Nate beside a train window; passing city reveals the coast",
+    "narration": null,
+    "handoff": "../exports/shot-07/README.md",
+    "videoModelGenerationPerformed": false,
+    "verification": {
+      "decodedFrames": 210,
+      "durationSeconds": 7.0,
+      "audioStreams": 0,
+      "sampleFrames": [
+        0,
+        105,
+        209
+      ],
+      "distinctNonBlankSamples": true,
+      "fullDecodePassed": true,
+      "videoModelGenerationPerformed": false,
+      "firstMiddleLastVisuallyInspected": true,
+      "browserPlaybackReachedEnd": true,
+      "browserVideoError": null
+    },
+    "deliveryFiles": [
+      "../exports/shot-07/shot-07-blockout-720p.mp4",
+      "../exports/shot-07/01-style-reference.png",
+      "../exports/shot-07/02-nate-identity.png",
+      "../exports/shot-07/shot-07-prompt.txt"
+    ]
+  },
+  "shot08": {
+    "status": "Reference blockout exported and verified; Chinese prompt ready; final generated video not produced",
+    "timelineStart": 51,
+    "durationSeconds": 8,
+    "content": "Boat approaches the outer-reef quarantine station; mainland harbor and pointed bell tower remain beyond separate open water",
+    "narration": "[Mist Harbor. This is where my father’s trail went cold.]",
+    "handoff": "../exports/shot-08/README.md",
+    "videoModelGenerationPerformed": false,
+    "endsBeforeDocking": true,
+    "seaAnomalyRevealed": false,
+    "verification": {
+      "decodedFrames": 240,
+      "durationSeconds": 8.0,
+      "audioStreams": 0,
+      "sampleFrames": [
+        0,
+        120,
+        239
+      ],
+      "distinctNonBlankSamples": true,
+      "fullDecodePassed": true,
+      "videoModelGenerationPerformed": false,
+      "firstMiddleLastVisuallyInspected": true,
+      "browserPlaybackReachedEnd": true,
+      "browserVideoError": null
+    },
+    "deliveryFiles": [
+      "../exports/shot-08/shot-08-blockout-720p.mp4",
+      "../exports/shot-08/01-style-reference.png",
+      "../exports/shot-08/02-nate-identity.png",
+      "../exports/shot-08/shot-08-prompt.txt",
+      "../exports/shot-08/shot-08-narration.srt"
+    ]
+  },
+  "shot09": {
+    "status": "Reference blockout exported and verified; concise Chinese prompt ready; final generated video not produced",
+    "timelineStart": 59,
+    "durationSeconds": 9,
+    "content": "Immense blurred fish-shaped shadow passes from right to left beneath surface ripples; cropped boat corner anchors scale",
+    "narration": null,
+    "handoff": "../exports/shot-09/README.md",
+    "videoModelGenerationPerformed": false,
+    "creatureDetailRevealed": false,
+    "clocktowerReflection": false,
+    "verification": {
+      "decodedFrames": 270,
+      "durationSeconds": 9.0,
+      "audioStreams": 0,
+      "sampleFrames": [
+        0,
+        135,
+        269
+      ],
+      "distinctNonBlankSamples": true,
+      "fullDecodePassed": true,
+      "videoModelGenerationPerformed": false,
+      "firstMiddleLastVisuallyInspected": true,
+      "motionSampleFrames": [
+        0,
+        60,
+        135,
+        225,
+        269
+      ],
+      "headBodyTailSequenceVisuallyInspected": true,
+      "browserPlaybackReachedEnd": true,
+      "browserVideoError": null
+    },
+    "deliveryFiles": [
+      "../exports/shot-09/shot-09-blockout-720p.mp4",
+      "../exports/shot-09/01-style-reference.png",
+      "../exports/shot-09/02-shot-08-continuity.png",
+      "../exports/shot-09/shot-09-prompt.txt"
+    ]
+  },
+  "shot10": {
+    "status": "Direct local MP4 exported and verified; awaiting user visual review",
+    "timelineStart": 68,
+    "durationSeconds": 8,
+    "content": "Existing Nate portrait and field-note insert; restrained camera approach with headroom",
+    "narration": "[Father taught me to keep what I heard separate from what I saw.]",
+    "handoff": "../exports/shot-10/README.md",
+    "videoModelGenerationRequired": false,
+    "videoModelGenerationPerformed": false,
+    "verification": {
+      "decodedFrames": 240,
+      "durationSeconds": 8.0,
+      "audioStreams": 0,
+      "sampleFrames": [
+        0,
+        120,
+        239
+      ],
+      "distinctNonBlankSamples": true,
+      "fullDecodePassed": true,
+      "videoModelGenerationPerformed": false,
+      "firstMiddleLastVisuallyInspected": true,
+      "hatFullyInFrame": true,
+      "browserPlaybackReachedEnd": true,
+      "browserVideoError": null
+    },
+    "deliveryFiles": [
+      "../exports/shot-10/shot-10-blockout-720p.mp4",
+      "../exports/shot-10/shot-10-narration.srt"
+    ]
+  },
+  "shot11": {
+    "status": "Reference blockout exported and verified; concise Chinese prompt ready; final generated video not produced",
+    "timelineStart": 76,
+    "durationSeconds": 10,
+    "content": "Moored boat beside the outer-reef pier; Nate moves toward the quarantine station as camera approaches the warm doorway and windows",
+    "narration": null,
+    "handoff": "../exports/shot-11/README.md",
+    "videoModelGenerationPerformed": false,
+    "staging": "Begins after mooring with Nate ashore; ends outside the station",
+    "characterMotion": "Frontal portrait is a displacement placeholder; prompt requests natural rear or three-quarter rear walking with right-hand cane",
+    "nextShot": "11A",
+    "verification": {
+      "decodedFrames": 300,
+      "durationSeconds": 10.0,
+      "audioStreams": 0,
+      "sampleFrames": [
+        0,
+        150,
+        299
+      ],
+      "distinctNonBlankSamples": true,
+      "fullDecodePassed": true,
+      "videoModelGenerationPerformed": false,
+      "firstMiddleLastVisuallyInspected": true,
+      "mooredBoatAndPierRouteInspected": true,
+      "browserPlaybackReachedEnd": true,
+      "browserVideoError": null
+    },
+    "deliveryFiles": [
+      "../exports/shot-11/shot-11-blockout-720p.mp4",
+      "../exports/shot-11/01-style-reference.png",
+      "../exports/shot-11/02-nate-identity.png",
+      "../exports/shot-11/03-shot-08-continuity.png",
+      "../exports/shot-11/shot-11-prompt.txt"
+    ]
+  },
+  "shot11A": {
+    "status": "Direct local MP4 exported and verified; awaiting user visual review",
+    "timelineStart": 86,
+    "durationSeconds": 6,
+    "content": "Full home overview with original furniture, central lamp and ferry pier",
+    "narration": "[This old quarantine station is my foothold outside the harbor.]",
+    "handoff": "../exports/shot-11A/README.md",
+    "videoModelGenerationRequired": false,
+    "videoModelGenerationPerformed": false,
+    "existingLayeredArtPreserved": true,
+    "verification": {
+      "decodedFrames": 180,
+      "durationSeconds": 6.0,
+      "audioStreams": 0,
+      "sampleFrames": [
+        0,
+        90,
+        179
+      ],
+      "distinctNonBlankSamples": true,
+      "fullDecodePassed": true,
+      "videoModelGenerationPerformed": false,
+      "firstMiddleLastVisuallyInspected": true,
+      "browserPlaybackReachedEnd": true,
+      "browserVideoError": null,
+      "originalHomeLayersPreserved": true
+    },
+    "deliveryFiles": [
+      "../exports/shot-11A/shot-11A-blockout-720p.mp4",
+      "../exports/shot-11A/shot-11A-narration.srt",
+      "../exports/shot-11A/shot-11A-narration.txt"
+    ]
+  },
+  "shot11B": {
+    "status": "Direct local MP4 exported and verified; awaiting user visual review",
+    "timelineStart": 92,
+    "durationSeconds": 6,
+    "content": "Existing Husk portrait beside the surgery, operating chair, workbench and parts cabinet",
+    "narration": "[Husk can repair my prosthetic.\nEvery alteration has its price.]",
+    "handoff": "../exports/shot-11B/README.md",
+    "videoModelGenerationRequired": false,
+    "videoModelGenerationPerformed": false,
+    "existingLayeredArtPreserved": true,
+    "verification": {
+      "decodedFrames": 180,
+      "durationSeconds": 6.0,
+      "audioStreams": 0,
+      "sampleFrames": [
+        0,
+        90,
+        179
+      ],
+      "distinctNonBlankSamples": true,
+      "fullDecodePassed": true,
+      "videoModelGenerationPerformed": false,
+      "firstMiddleLastVisuallyInspected": true,
+      "browserPlaybackReachedEnd": true,
+      "browserVideoError": null,
+      "originalHomeLayersPreserved": true
+    },
+    "deliveryFiles": [
+      "../exports/shot-11B/shot-11B-blockout-720p.mp4",
+      "../exports/shot-11B/shot-11B-narration.srt",
+      "../exports/shot-11B/shot-11B-narration.txt"
+    ]
+  },
+  "shot11C": {
+    "status": "Direct local MP4 exported and verified; awaiting user visual review",
+    "timelineStart": 98,
+    "durationSeconds": 6,
+    "content": "Existing Raven portrait with the moored rowboat, lanterns, ropes and pier",
+    "narration": "[Raven keeps the ferry.\nThis is where I board for Mist Harbor.]",
+    "handoff": "../exports/shot-11C/README.md",
+    "videoModelGenerationRequired": false,
+    "videoModelGenerationPerformed": false,
+    "existingLayeredArtPreserved": true,
+    "verification": {
+      "decodedFrames": 180,
+      "durationSeconds": 6.0,
+      "audioStreams": 0,
+      "sampleFrames": [
+        0,
+        90,
+        179
+      ],
+      "distinctNonBlankSamples": true,
+      "fullDecodePassed": true,
+      "videoModelGenerationPerformed": false,
+      "firstMiddleLastVisuallyInspected": true,
+      "browserPlaybackReachedEnd": true,
+      "browserVideoError": null,
+      "originalHomeLayersPreserved": true
+    },
+    "deliveryFiles": [
+      "../exports/shot-11C/shot-11C-blockout-720p.mp4",
+      "../exports/shot-11C/shot-11C-narration.srt",
+      "../exports/shot-11C/shot-11C-narration.txt"
+    ]
+  },
+  "shot11D": {
+    "status": "Direct local MP4 exported and verified; awaiting user visual review",
+    "timelineStart": 104,
+    "durationSeconds": 6,
+    "content": "Slow approach to the three original shrines with curtains closed",
+    "narration": "[I don’t know what this is.]",
+    "handoff": "../exports/shot-11D/README.md",
+    "videoModelGenerationRequired": false,
+    "videoModelGenerationPerformed": false,
+    "existingLayeredArtPreserved": true,
+    "verification": {
+      "decodedFrames": 180,
+      "durationSeconds": 6.0,
+      "audioStreams": 0,
+      "sampleFrames": [
+        0,
+        90,
+        179
+      ],
+      "distinctNonBlankSamples": true,
+      "fullDecodePassed": true,
+      "videoModelGenerationPerformed": false,
+      "firstMiddleLastVisuallyInspected": true,
+      "browserPlaybackReachedEnd": true,
+      "browserVideoError": null,
+      "originalHomeLayersPreserved": true,
+      "closedCurtainsVisuallyInspected": true
+    },
+    "deliveryFiles": [
+      "../exports/shot-11D/shot-11D-blockout-720p.mp4",
+      "../exports/shot-11D/shot-11D-narration.srt",
+      "../exports/shot-11D/shot-11D-narration.txt"
+    ]
+  },
+  "shot12": {
+    "status": "Clean reference and local title ending exported and verified; awaiting user visual review",
+    "timelineStart": 116,
+    "durationSeconds": 10,
+    "content": "Nate beside the journal and original tower sketch in the quarantine station records room; sea and a distant mainland shore outside",
+    "narration": "[First, find the bell tower.\nThat is where I start looking for Father.]",
+    "cameraMotion": "Six-second approach followed by four-second hold",
+    "titleTreatment": "Controlled conventional Georgia title; scene fade starts at 6 seconds, title begins at 6.35 seconds",
+    "refinements": [
+      "Accepted wood material on the desktop",
+      "Portrait reduced and moved left to keep the journal visible",
+      "Existing refined lamp and desk props retained",
+      "Distant tower anchored to a small mainland shore",
+      "Water shader time updated during frame export"
+    ],
+    "handoff": "../exports/shot-12/README.md",
+    "videoModelGenerationPerformed": false,
+    "characterPerformance": "Existing portrait supplies identity and blocking; natural acting belongs to optional refinement",
+    "verification": {
+      "decodedFrames": 300,
+      "durationSeconds": 10.0,
+      "audioStreams": 0,
+      "sampleFrames": [
+        0,
+        150,
+        299
+      ],
+      "distinctNonBlankSamples": true,
+      "fullDecodePassed": true,
+      "videoModelGenerationPerformed": false,
+      "firstMiddleLastVisuallyInspected": true,
+      "journalAndHatFramingInspected": true,
+      "browserPlaybackReachedEnd": true,
+      "browserVideoError": null
+    },
+    "endingVerification": {
+      "decodedFrames": 300,
+      "fullDecodePassed": true,
+      "audioStreams": 0,
+      "videoModelGenerationPerformed": false,
+      "firstMiddleLastVisuallyInspected": true,
+      "englishTitleVisuallyInspected": true,
+      "browserPlaybackReachedEnd": true,
+      "browserVideoError": null
+    },
+    "deliveryFiles": [
+      "../exports/shot-12/shot-12-blockout-720p.mp4",
+      "../exports/shot-12/shot-12-ending-720p.mp4",
+      "../exports/shot-12/01-style-reference.png",
+      "../exports/shot-12/02-nate-identity.png",
+      "../exports/shot-12/03-journal-continuity.png",
+      "../exports/shot-12/04-ending-title.png",
+      "../exports/shot-12/shot-12-prompt.txt",
+      "../exports/shot-12/shot-12-narration.srt",
+      "../exports/shot-12/shot-12-narration.txt"
+    ]
+  },
+  "assembledFilm": {
+    "status": "Opening lettering added and corner watermark repaired; full 1080p export verified and delivered as a separate file",
+    "sourcePath": "C:\\Users\\Lenovo\\Desktop\\前情提要\\11月19日 (1).mp4",
+    "sourceBytes": 241584015,
+    "sourceSha256": "eacdd3b9ce589606801d936cec880f23e9b23741e5318952d46bd7a62c0f755b",
+    "durationSeconds": 116.02,
+    "width": 1920,
+    "height": 1080,
+    "fps": "59.94",
+    "audioStream": "AAC stereo 44100 Hz",
+    "review": "final-review-20261119/README.md",
+    "verification": {
+      "fullVideoDecodePassed": true,
+      "sampledStillFrames": 58,
+      "sampleIntervalSeconds": 2,
+      "fullResolutionSubtitleChecks": [
+        "train",
+        "reaction",
+        "ending"
+      ],
+      "continuousRealtimePlaybackPerformed": false,
+      "audioListeningPerformed": false,
+      "audioMixAssessed": false
+    },
+    "originalFileModified": false,
+    "containsProstheticCloseup": true,
+    "editorialChangesObserved": [
+      "Train narration names London",
+      "Sea-shadow reaction narration replaces the earlier documentary line",
+      "Records-room narration appears in closing room view",
+      "Last investigation objective appears on black"
+    ],
+    "earlierSubtitleTimingBasis": "The consolidated SRT follows the original 126-second animatic, not this 116-second edit",
+    "openingRevision": {
+      "sourcePath": "C:\\Users\\Lenovo\\Desktop\\前情提要\\11月19日 (1).mp4",
+      "sourceSha256": "eacdd3b9ce589606801d936cec880f23e9b23741e5318952d46bd7a62c0f755b",
+      "outputPath": "E:\\4122Game\\4122_GroupProject\\gdd\\design\\prototypes\\opening-threejs\\exports\\final-opening-20261119\\opening-britain-london-clean-1080p.mp4",
+      "sha256": "9795a7f66991bb349601cfa5747146041bfacd09808f89b795305be818289898",
+      "bytes": 130563804,
+      "width": 1920,
+      "height": 1080,
+      "fps": "60000/1001",
+      "durationSeconds": 116.02,
+      "decodedFrames": 6954,
+      "openingText": [
+        "BRITAIN · LONDON",
+        "The Victorian Era"
+      ],
+      "font": "Georgia Bold",
+      "openingTextTimeline": {
+        "fadeInStart": 0.6,
+        "fullyVisible": 1.25,
+        "fadeOutStart": 4.6,
+        "end": 5.3
+      },
+      "watermarkRepair": {
+        "method": "Same-frame sky texture, robust colour matching, feathered alpha and moving-roof protection",
+        "start": 0,
+        "end": 2,
+        "region": [
+          40,
+          30,
+          320,
+          140
+        ],
+        "repairFrames": 120
+      },
+      "verification": {
+        "fullVideoAndAudioDecodePassed": true,
+        "audioPacketsIdentical": true,
+        "audioPayloadHash": "SHA256=df81b346df7f707638f28101dc0130486c5614343247ed3f065aef3e50285546",
+        "openingPreviewBrowserPlaybackFinishedObserved": true,
+        "openingPreviewBrowserError": null,
+        "openingTitleAndRepairedSkyVisuallyInspected": true,
+        "fullOutputStillChecksSeconds": [
+          0,
+          0.75,
+          1.5,
+          1.95,
+          2.5,
+          5.5,
+          6.5,
+          67,
+          90,
+          105,
+          110,
+          115.5
+        ],
+        "endingBlackScreenAndSubtitlePreserved": true,
+        "audioListeningPerformed": false
+      },
+      "endingFlow": "Menu fades in over the black tail; clicking Start leads to black-screen subtitle and voice, then gameplay",
+      "endingFlowStatus": "Implemented in Unity; see gameIntegration for current timing and per-save policy",
+      "deliveryPath": "C:\\Users\\Lenovo\\Desktop\\前情提要\\11月19日 (1)_片头补字_去水印.mp4"
+    },
+    "confirmedEndingFlow": {
+      "steps": [
+        "Menu fades in over the black tail",
+        "Click Start",
+        "Black-screen subtitle and voice",
+        "Enter gameplay"
+      ],
+      "status": "Implemented in Unity; see gameIntegration for current timing and per-save policy",
+      "blackTailPreserved": true
+    }
+  }
+}

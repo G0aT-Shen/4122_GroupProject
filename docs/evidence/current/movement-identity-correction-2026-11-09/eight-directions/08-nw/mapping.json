@@ -1,0 +1,40 @@
+{
+  "number": 8,
+  "direction": "nw",
+  "label": "左上",
+  "clips": [
+    {
+      "action": "walk",
+      "resource": "CA01VideoTrial/walk_b",
+      "projectPath": "Assets/_Project/Resources/CA01VideoTrial/walk_b.png",
+      "frames": 12,
+      "fps": 18,
+      "flipX": false,
+      "independentDirection": false,
+      "fallbackFacing": "正背"
+    },
+    {
+      "action": "run",
+      "resource": "CA01VideoTrial/run_b",
+      "projectPath": "Assets/_Project/Resources/CA01VideoTrial/run_b.png",
+      "frames": 16,
+      "fps": 24,
+      "flipX": false,
+      "independentDirection": false,
+      "fallbackFacing": "正背"
+    },
+    {
+      "action": "dash",
+      "resource": "MovementFerry/dash_nw",
+      "projectPath": "Assets/_Project/Resources/MovementFerry/dash_nw",
+      "frames": 12,
+      "fps": 57.142857142857146,
+      "flipX": false,
+      "independentDirection": true
+    }
+  ],
+  "preview": "preview.gif",
+  "video": "preview.mp4",
+  "actualGameplay": "dash-gameplay-repeat3.mp4",
+  "actualGameplayNote": "Original-speed actual GameView dash excerpt repeated three times; no new gameplay simulation."
+}

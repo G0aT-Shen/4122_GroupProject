@@ -1,0 +1,470 @@
+{
+  "pixelsPerUnit": 96,
+  "bodyRootTopLeft": [
+    256,
+    364
+  ],
+  "clips": [
+    {
+      "key": "sweep_double_n",
+      "attack": "sweep_double",
+      "direction": "n",
+      "frameCount": 38,
+      "canvas": [
+        512,
+        512
+      ],
+      "pivot": [
+        0.5,
+        0.2890625
+      ],
+      "parts": [
+        {
+          "frames": 8,
+          "duration": 0.65
+        },
+        {
+          "frames": 8,
+          "duration": 0.24
+        },
+        {
+          "frames": 1,
+          "duration": 0.4
+        },
+        {
+          "frames": 8,
+          "duration": 0.24
+        },
+        {
+          "frames": 13,
+          "duration": 1.0
+        }
+      ],
+      "widthPixels": 340
+    },
+    {
+      "key": "sweep_double_s",
+      "attack": "sweep_double",
+      "direction": "s",
+      "frameCount": 38,
+      "canvas": [
+        512,
+        512
+      ],
+      "pivot": [
+        0.5,
+        0.2890625
+      ],
+      "parts": [
+        {
+          "frames": 8,
+          "duration": 0.65
+        },
+        {
+          "frames": 8,
+          "duration": 0.24
+        },
+        {
+          "frames": 1,
+          "duration": 0.4
+        },
+        {
+          "frames": 8,
+          "duration": 0.24
+        },
+        {
+          "frames": 13,
+          "duration": 1.0
+        }
+      ],
+      "widthPixels": 336
+    },
+    {
+      "key": "sweep_double_e",
+      "attack": "sweep_double",
+      "direction": "e",
+      "frameCount": 38,
+      "canvas": [
+        512,
+        512
+      ],
+      "pivot": [
+        0.5,
+        0.2890625
+      ],
+      "parts": [
+        {
+          "frames": 8,
+          "duration": 0.65
+        },
+        {
+          "frames": 8,
+          "duration": 0.24
+        },
+        {
+          "frames": 1,
+          "duration": 0.4
+        },
+        {
+          "frames": 8,
+          "duration": 0.24
+        },
+        {
+          "frames": 13,
+          "duration": 1.0
+        }
+      ],
+      "widthPixels": 283
+    },
+    {
+      "key": "tentacle_cast_n",
+      "attack": "tentacle_cast",
+      "direction": "n",
+      "frameCount": 27,
+      "canvas": [
+        512,
+        512
+      ],
+      "pivot": [
+        0.5,
+        0.2890625
+      ],
+      "parts": [
+        {
+          "frames": 12,
+          "duration": 0.9
+        },
+        {
+          "frames": 6,
+          "duration": 0.38
+        },
+        {
+          "frames": 9,
+          "duration": 0.7
+        }
+      ],
+      "widthPixels": 231
+    },
+    {
+      "key": "tentacle_cast_s",
+      "attack": "tentacle_cast",
+      "direction": "s",
+      "frameCount": 27,
+      "canvas": [
+        512,
+        512
+      ],
+      "pivot": [
+        0.5,
+        0.2890625
+      ],
+      "parts": [
+        {
+          "frames": 12,
+          "duration": 0.9
+        },
+        {
+          "frames": 6,
+          "duration": 0.38
+        },
+        {
+          "frames": 9,
+          "duration": 0.7
+        }
+      ],
+      "widthPixels": 230
+    },
+    {
+      "key": "tentacle_cast_e",
+      "attack": "tentacle_cast",
+      "direction": "e",
+      "frameCount": 27,
+      "canvas": [
+        512,
+        512
+      ],
+      "pivot": [
+        0.5,
+        0.2890625
+      ],
+      "parts": [
+        {
+          "frames": 12,
+          "duration": 0.9
+        },
+        {
+          "frames": 6,
+          "duration": 0.38
+        },
+        {
+          "frames": 9,
+          "duration": 0.7
+        }
+      ],
+      "widthPixels": 188
+    },
+    {
+      "key": "tide_call_n",
+      "attack": "tide_call",
+      "direction": "n",
+      "frameCount": 33,
+      "canvas": [
+        512,
+        512
+      ],
+      "pivot": [
+        0.5,
+        0.2890625
+      ],
+      "parts": [
+        {
+          "frames": 14,
+          "duration": 1.1
+        },
+        {
+          "frames": 6,
+          "duration": 0.35
+        },
+        {
+          "frames": 13,
+          "duration": 1.0
+        }
+      ],
+      "widthPixels": 292
+    },
+    {
+      "key": "tide_call_s",
+      "attack": "tide_call",
+      "direction": "s",
+      "frameCount": 33,
+      "canvas": [
+        512,
+        512
+      ],
+      "pivot": [
+        0.5,
+        0.2890625
+      ],
+      "parts": [
+        {
+          "frames": 14,
+          "duration": 1.1
+        },
+        {
+          "frames": 6,
+          "duration": 0.35
+        },
+        {
+          "frames": 13,
+          "duration": 1.0
+        }
+      ],
+      "widthPixels": 302
+    },
+    {
+      "key": "tide_call_e",
+      "attack": "tide_call",
+      "direction": "e",
+      "frameCount": 33,
+      "canvas": [
+        512,
+        512
+      ],
+      "pivot": [
+        0.5,
+        0.2890625
+      ],
+      "parts": [
+        {
+          "frames": 14,
+          "duration": 1.1
+        },
+        {
+          "frames": 6,
+          "duration": 0.35
+        },
+        {
+          "frames": 13,
+          "duration": 1.0
+        }
+      ],
+      "widthPixels": 195
+    },
+    {
+      "key": "bell_chant_n",
+      "attack": "bell_chant",
+      "direction": "n",
+      "frameCount": 30,
+      "canvas": [
+        512,
+        512
+      ],
+      "pivot": [
+        0.5,
+        0.2890625
+      ],
+      "parts": [
+        {
+          "frames": 15,
+          "duration": 1.2
+        },
+        {
+          "frames": 2,
+          "duration": 0.12
+        },
+        {
+          "frames": 13,
+          "duration": 1.0
+        }
+      ],
+      "widthPixels": 226
+    },
+    {
+      "key": "bell_chant_s",
+      "attack": "bell_chant",
+      "direction": "s",
+      "frameCount": 30,
+      "canvas": [
+        512,
+        512
+      ],
+      "pivot": [
+        0.5,
+        0.2890625
+      ],
+      "parts": [
+        {
+          "frames": 15,
+          "duration": 1.2
+        },
+        {
+          "frames": 2,
+          "duration": 0.12
+        },
+        {
+          "frames": 13,
+          "duration": 1.0
+        }
+      ],
+      "widthPixels": 224
+    },
+    {
+      "key": "bell_chant_e",
+      "attack": "bell_chant",
+      "direction": "e",
+      "frameCount": 30,
+      "canvas": [
+        512,
+        512
+      ],
+      "pivot": [
+        0.5,
+        0.2890625
+      ],
+      "parts": [
+        {
+          "frames": 15,
+          "duration": 1.2
+        },
+        {
+          "frames": 2,
+          "duration": 0.12
+        },
+        {
+          "frames": 13,
+          "duration": 1.0
+        }
+      ],
+      "widthPixels": 183
+    }
+  ],
+  "effects": [
+    {
+      "key": "fx_tentacle",
+      "attack": null,
+      "direction": null,
+      "frameCount": 31,
+      "canvas": [
+        256,
+        384
+      ],
+      "pivot": [
+        0.5,
+        0.125
+      ],
+      "parts": [
+        {
+          "frames": 12,
+          "duration": 0.9
+        },
+        {
+          "frames": 5,
+          "duration": 0.2
+        },
+        {
+          "frames": 4,
+          "duration": 0.18
+        },
+        {
+          "frames": 10,
+          "duration": 0.6
+        }
+      ],
+      "widthPixels": 97
+    },
+    {
+      "key": "fx_tide",
+      "attack": null,
+      "direction": null,
+      "frameCount": 19,
+      "canvas": [
+        512,
+        256
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "parts": [
+        {
+          "frames": 9,
+          "duration": 0.4
+        },
+        {
+          "frames": 2,
+          "duration": 1.0
+        },
+        {
+          "frames": 8,
+          "duration": 0.4
+        }
+      ],
+      "widthPixels": 204
+    },
+    {
+      "key": "fx_bell",
+      "attack": null,
+      "direction": null,
+      "frameCount": 22,
+      "canvas": [
+        512,
+        256
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "parts": [
+        {
+          "frames": 12,
+          "duration": 0.65
+        },
+        {
+          "frames": 10,
+          "duration": 0.45
+        }
+      ],
+      "widthPixels": 150
+    }
+  ]
+}

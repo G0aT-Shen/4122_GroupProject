@@ -1,0 +1,17 @@
+{
+  "id": "editor/test.run",
+  "args": {
+    "mode": "playMode",
+    "force": false,
+    "testNames": [
+      "Whisper.Tests.PlayMode.HomeWhiteboxPlayModeTests.AllTenAuthoredStationsAndBoardingPointAreReachableThroughRealFootColliders",
+      "Whisper.Tests.PlayMode.HomeWhiteboxPlayModeTests.InteractionUsesTheCurrentPlayerPositionAndStopsWhenHomeIsHidden",
+      "Whisper.Tests.PlayMode.HomeWhiteboxPlayModeTests.OwnedWallSlicesAreReleasedWhileSharedHomeResourcesSurvive",
+      "Whisper.Tests.PlayMode.InteractionMarkerAnchorPlayModeTests.ObjectAnchorDoesNotMoveWhenPlayerApproachesOrOverlaps",
+      "Whisper.Tests.PlayMode.InteractionMarkerAnchorPlayModeTests.SignsUseSceneSortingBelowTheActualCharacterGroup",
+      "Whisper.Tests.PlayMode.MovementFerryPlayModeTests.InvestigationCompletionSkipAndCancellationOwnOneReveal",
+      "Whisper.Tests.PlayMode.MovementFerryPlayModeTests.StudyActuallyDelaysArchiveUntilSkipAndNeverOpensTwice",
+      "Whisper.Tests.PlayMode.HomeNpcConversationPlayModeTests.DoctorInteractionShowsDedicatedPortraitAndDialogueBeforeProstheticDetails"
+    ]
+  }
+}

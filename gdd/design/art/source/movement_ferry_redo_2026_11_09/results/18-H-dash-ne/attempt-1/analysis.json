@@ -1,0 +1,26 @@
+{
+  "metadata": {
+    "ffmpeg_version": "9.0.2-essentials_build-www.gyan.dev built with gcc 16.2.0 (Rev3, Built by MSYS2 project)",
+    "codec": "h264",
+    "pix_fmt": "yuv420p(progressive)",
+    "audio_codec": "aac",
+    "fps": 24.0,
+    "source_size": [
+      768,
+      768
+    ],
+    "size": [
+      768,
+      768
+    ],
+    "rotate": 0,
+    "duration": 3.75
+  },
+  "framesDecoded": 90,
+  "sourceUrl": "https://video-product.cdn.minimax.io/h3-768p/2026/11/08/style1/461233919082832-1-faceecb9947d720f_aigc.mp4",
+  "downloadNote": "Browser UI download attempts timed out. Source copied from observed public video-element URL for local production analysis; no hidden API or credentials used.",
+  "sourceSha256": "5d9b36f9af0f11c12c7ad7901f7dacbe23cb31c39436211b32495883a9389875",
+  "runtimeIntegrated": false,
+  "userApproved": false,
+  "review": "pending"
+}

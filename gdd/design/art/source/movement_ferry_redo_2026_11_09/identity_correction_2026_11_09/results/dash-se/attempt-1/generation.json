@@ -1,0 +1,23 @@
+{
+  "author": "Shen Hanyang",
+  "kind": "animation",
+  "name": "dash-se",
+  "attempt": 1,
+  "modelDisplayName": "MiniMax H3 Highspeed",
+  "uiSettings": "1:1, 768P, 4 seconds",
+  "actualDuration": 3.75,
+  "nativeFrameCount": 90,
+  "nativeSize": [
+    768,
+    768
+  ],
+  "reference": "results/direction-se/attempt-2/video-reference-corrected-white.png",
+  "referenceSha256": "3eeb849db99ed645c096c58c83ec8375cc727403d56d65b1f7af0b562eb4d699",
+  "prompt": "prompts/dash-se-gpt-reference-attempt-1.txt",
+  "promptSha256": "21699f80a28da7ad59228fdb39c7c360902470f7f6d8afe981b21173b581cfa8",
+  "sourceURL": "https://video-product.cdn.minimax.io/h3-768p/2026/11/09/style1/461399881163063-1-12c4c87d34955e27_aigc.mp4",
+  "sourceSha256": "7317d78a3b42b82f0dbe51a756dd8dfb04140ad2a584ff4b30cc885c8fdb62da",
+  "status": "runtime_verified_pending_user_visual_acceptance",
+  "productionIntegrated": true,
+  "userApproved": false
+}

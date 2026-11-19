@@ -1,0 +1,47 @@
+{
+  "date": "2026-11-05",
+  "generator_site": "https://sotaai.org/image-studio",
+  "requested_model": "gpt-image-2",
+  "quality": "high",
+  "requested_size": "1536x1024",
+  "prompt_sources": [
+    "https://github.com/G0aT-Shen/4122_GroupProject/blob/main/gdd/design/art/概念图与视觉锚点.md#ca-05",
+    "https://github.com/G0aT-Shen/4122_GroupProject/blob/main/gdd/design/art/像素美术与UI风格圣经.md"
+  ],
+  "adaptations": [
+    "Three phase descriptions preserved; eight static directions added to match the supplied archive.",
+    "Flat magenta extraction background requested because this selected webpage exposes no transparent-output option.",
+    "Each final direction is intended to be registered to 256x256 / PPU48 / Pivot(0.5,0.08).",
+    "P2 water plane omitted from the isolated sprite; scene water and summoned tentacles remain separate effects.",
+    "P2 has a lowered wide stance, raised diagonal staff, exposed legs and calf tentacles.",
+    "P3 now has a blunt wide tooth-filled aquatic mouth, hunched monster torso, shoulder eyes, large webbed limbs and tentacles; human face is intentionally removed.",
+    "Final sources include native transparency; binary alpha is derived at threshold 128 and tiny detached components below 12 source pixels are removed."
+  ],
+  "generation_started_at": "2026-11-05T17:10:09+08:00",
+  "status": "three_phase_static_draft_prepared",
+  "selected_revisions": {
+    "p1": "original",
+    "p2": "v4-framing",
+    "p3": "v3-monster"
+  },
+  "user_corrections": [
+    "Phase 2 must visibly differ from Phase 1.",
+    "Phase 3 must be an aquatic monster; avoid bird anatomy. The more human v2 was rejected as too human."
+  ],
+  "selected_downloads": {
+    "p1": "sota-gpt-image-2-1793869846931.png",
+    "p2": "sota-gpt-image-2-1793875955179.png",
+    "p3": "sota-gpt-image-2-1793875852907.png"
+  },
+  "selected_prompts": {
+    "p1": "prompts/final/bishop-p1.txt",
+    "p2": "prompts/final/bishop-p2.txt",
+    "p3": "prompts/final/bishop-p3.txt"
+  },
+  "source_sha256": {
+    "p1": "e28279d5d309c3c72cd6fc415afff4c54d7c4f5ecec7327273aebc9e96dd7b1a",
+    "p2": "26a4e359e4a581fcb10408b70988fa32eb03383afa786ec0bec2bf2fe6eb2fa4",
+    "p3": "2c56ebd1a7c4155d72c4afe79212c1fbfb04b91d0cac6cd1f1fc20137b7f3e0e"
+  },
+  "delivery": "24 flattened static direction sprites; not layered animation or runtime integration"
+}

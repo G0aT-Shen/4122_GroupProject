@@ -1,0 +1,46 @@
+{
+  "status": "Reference board for discussion; no final art direction approved",
+  "generatedShotVariants": false,
+  "edits": "Images proportionally resized and placed on a labelled board. No style transfer, recolouring or mirroring.",
+  "references": [
+    {
+      "id": "A",
+      "file": "references/a-thomson-street-life-1877.jpg",
+      "title": "The Water-Cart, from Street Life in London (1877)",
+      "creator": "John Thomson; publication with Adolphe Smith",
+      "source": "https://commons.wikimedia.org/wiki/File:From_%27Street_Life_in_London%27,_1877,_by_John_Thomson_and_Adolphe_Smith-_(6897213773).jpg",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/From_%27Street_Life_in_London%27%2C_1877%2C_by_John_Thomson_and_Adolphe_Smith-_%286897213773%29.jpg/1280px-From_%27Street_Life_in_London%27%2C_1877%2C_by_John_Thomson_and_Adolphe_Smith-_%286897213773%29.jpg",
+      "commonsRightsLabel": "No restrictions",
+      "use": "Historical physical/material reference; sepia and composition are not locked"
+    },
+    {
+      "id": "B",
+      "file": "references/b-grimshaw-boar-lane.jpg",
+      "title": "Boar Lane, Leeds",
+      "creator": "John Atkinson Grimshaw",
+      "source": "https://commons.wikimedia.org/wiki/File:John_Atkinson_Grimshaw_-_Boar_Lane,_Leeds.jpg",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/John_Atkinson_Grimshaw_-_Boar_Lane%2C_Leeds.jpg/1280px-John_Atkinson_Grimshaw_-_Boar_Lane%2C_Leeds.jpg",
+      "commonsRightsLabel": "Public domain",
+      "use": "Painted street depth, architecture and lamplight; yellow-green cast is not locked"
+    },
+    {
+      "id": "C",
+      "file": "references/c-dore-over-london-by-rail-1872.jpg",
+      "title": "Over London - by Rail, from London: A Pilgrimage (1872)",
+      "creator": "Gustave Dore",
+      "source": "https://commons.wikimedia.org/wiki/File:Dore_London.jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Dore_London.jpg",
+      "commonsRightsLabel": "Public domain",
+      "use": "Engraved line, hatching, silhouette and value structure"
+    },
+    {
+      "id": "identity-anchor",
+      "file": "../assets/nate-ward.png",
+      "title": "Existing Nate Ward portrait",
+      "source": "Assets/_Project/Resources/UI/Dialogue/player-portrait.png",
+      "rights": "Existing project asset; original provenance is retained by the project",
+      "use": "Character identity and existing visual language"
+    }
+  ],
+  "rightsChecked": "2026-11-19, Commons imageinfo metadata"
+}

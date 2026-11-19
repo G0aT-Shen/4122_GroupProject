@@ -1,0 +1,14 @@
+{
+  "sourceUrl": "https://video-product.cdn.minimax.io/h3-768p/2026/11/09/style1/461352804188470-1-bd65a71220709512_aigc.mp4",
+  "model": "minimax/minimax-h3-highspeed",
+  "reference": "../references/18-ne-user-single-magenta.png",
+  "author": "Shen Hanyang",
+  "sha256": "864d30d7c19428969a6a7e2d736468671f9428c6761f7b9cd0c0315e8a75bd5e",
+  "uiSettings": "1:1, 768P, 4 seconds",
+  "referenceSha256": "149aaa488bc776901af67cf92c812b10704b510348da2f1f8e0b6318a87909cd",
+  "referenceBase": "revision root",
+  "prompt": "prompts/run-ne.txt",
+  "status": "technical_candidate_identity_recheck_required",
+  "statusBeforeIdentityFeedback": "integrated_runtime_validated_user_review_pending",
+  "latestIdentityFeedback": "User rejected the protagonist identity; see identity_correction_2026_11_09/feedback.json. Technical import is not art acceptance."
+}

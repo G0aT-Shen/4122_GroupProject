@@ -1,0 +1,38 @@
+{
+  "shot": "12",
+  "scene": "ending",
+  "width": 1280,
+  "height": 720,
+  "fps": 30,
+  "frameCount": 300,
+  "durationSeconds": 10,
+  "timelineStart": 116,
+  "firstSample": 116,
+  "lastSample": 125.96666666666667,
+  "audio": false,
+  "overlays": false,
+  "transitionToNextShot": false,
+  "container": "MP4",
+  "codec": "H.264",
+  "pixelFormat": "yuv420p",
+  "bytes": 3754124,
+  "sha256": "7afb32401ab35dde658611d13cbe61f258f7a09ba45613839d3710d63d038b85",
+  "verification": {
+    "decodedFrames": 300,
+    "durationSeconds": 10.0,
+    "audioStreams": 0,
+    "sampleFrames": [
+      0,
+      150,
+      299
+    ],
+    "distinctNonBlankSamples": true,
+    "fullDecodePassed": true,
+    "videoModelGenerationPerformed": false,
+    "firstMiddleLastVisuallyInspected": true,
+    "journalAndHatFramingInspected": true,
+    "browserPlaybackReachedEnd": true,
+    "browserVideoError": null
+  },
+  "cameraMotionStopsSeconds": 6
+}

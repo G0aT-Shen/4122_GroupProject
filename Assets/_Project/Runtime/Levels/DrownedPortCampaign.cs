@@ -121,6 +121,8 @@ namespace Whisper.Levels
         public HarborSoundscape Soundscape { get; private set; }
         public CampaignMusic Music { get; private set; }
         public DrownedPortBoss ActiveBoss { get; private set; }
+        public BishopPhaseTransitions BossTransitions { get; private set; }
+        public bool BossTransitionActive => BossTransitions != null && BossTransitions.Busy;
         public CampaignNarrativeBridge Narrative { get; private set; }
         public ProstheticCombatRuntime Prosthetics { get; private set; }
         public bool InHome => Narrative != null && Narrative.InHome;
@@ -271,6 +273,7 @@ namespace Whisper.Levels
         private void Start()
         {
             if (!enabled) return;
+            BossTransitions = BishopPhaseTransitions.Install(this);
             Prosthetics = player.GetComponent<ProstheticCombatRuntime>();
             if (Prosthetics == null) Prosthetics = player.AddComponent<ProstheticCombatRuntime>();
             _blessingRuntime=player.GetComponent<BlessingCombatRuntime>();
@@ -391,13 +394,14 @@ namespace Whisper.Levels
             var numberPressed = -1;
             for (var i = 0; i < 9; i++)
                 if (Pressed(keyboard == null ? null : keyboard[(Key)((int)Key.Digit1 + i)], 3 + i)) numberPressed = i;
+            if (BossTransitionActive) { ConsumePresentationInput(); return; }
             if (Narrative != null && Narrative.HandleInput(keyboard)) return;
             if (_room == null) return;
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             if (Pressed(keyboard?.f8Key, 12)) { _debugOpen = !_debugOpen; RefreshControls(); }
             if (_debugOpen) return;
 #endif
-            if (_presentationMenu || _blessingPresentation || BossDialogueActive || RoomSupplyOpen || _presentationInputFrame == Time.frameCount) return;
+            if (_presentationMenu || _blessingPresentation || BossDialogueActive || BossTransitionActive || RoomSupplyOpen || _presentationInputFrame == Time.frameCount) return;
             if (_health.IsDead || (_victory && !PostVictoryInvestigation))
             {
                 if (restart) Restart();
@@ -629,6 +633,7 @@ namespace Whisper.Levels
             roomCamera.transform.position = saved.CameraPosition; roomCamera.orthographicSize = saved.CameraSize; roomCamera.rect = saved.CameraRect;
             player.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
             _roomInstance.SetActive(true);
+            BossTransitions?.Bind(ActiveBoss);
             ActiveBoss?.ResumeAfterSanCollapse();
             _blessingRuntime?.BeginRoom(_currentNodeId, _roomInstance.transform);
             foreach (var enemy in _livingEnemies.Keys) _blessingRuntime?.RegisterEnemy(enemy);
@@ -797,6 +802,9 @@ namespace Whisper.Levels
                 var contact = enemy.GetComponent<ContactDamage>();
                 enemy.GetComponent<EnemyChaser>()?.ConfigureSanAwareness(_san, !boss);
                 if (contact != null) contact.SetElite(boss || elite && _wave == 1 && i == 0);
+                // One ordinary enemy is the playable art pilot; elites and the boss keep their own behavior.
+                if (CurrentRoom == "combat" && _wave == 1 && i == count - 1)
+                    WebbedJuvenileAttack.TryAttach(enemy, _health);
                 Action handler = () => OnEnemyDied(health);
                 _livingEnemies.Add(health, handler);
                 health.Died += handler;
@@ -807,6 +815,7 @@ namespace Whisper.Levels
                 {
                     ActiveBoss = enemy.AddComponent<DrownedPortBoss>();
                     ActiveBoss.Initialize(_health);
+                    BossTransitions?.Bind(ActiveBoss);
                 }
             }
             Say(boss ? "潮蚀主教苏醒了" : _encounter.Name + " · 第 " + _wave + "/" + TotalWaves + " 波", 2.2f);
@@ -840,6 +849,7 @@ namespace Whisper.Levels
 
         private void UnsubscribeEnemies()
         {
+            BossTransitions?.Unbind();
             ActiveBoss = null;
             foreach (var pair in _livingEnemies) if (pair.Key != null) pair.Key.Died -= pair.Value;
             _livingEnemies.Clear();
@@ -895,7 +905,7 @@ namespace Whisper.Levels
 
         public bool OpenRoomSupply()
         {
-            if (SanRecoveryVisit || SanCollapseActive || _supplyProcessing || _blessingPresentation || BossDialogueActive || _room == null || RoomCleared || _health.IsDead || _victory ||
+            if (SanRecoveryVisit || SanCollapseActive || _supplyProcessing || _blessingPresentation || BossDialogueActive || BossTransitionActive || _room == null || RoomCleared || _health.IsDead || _victory ||
                 _choiceOpen || BlessingChoiceOpen || _presentationMenu || SupplyOptions.Count == 0 ||
                 Vector2.Distance(player.transform.position, RoomInteractionPosition) > 1.6f) return false;
             _supplyOpen = true;
@@ -999,7 +1009,7 @@ namespace Whisper.Levels
 
         public bool OpenBlessingReward()
         {
-            if (SanRecoveryVisit || SanCollapseActive || _presentationMenu || _blessingPresentation || BossDialogueActive || (Narrative?.MenuOpen ?? false) ||
+            if (SanRecoveryVisit || SanCollapseActive || _presentationMenu || _blessingPresentation || BossDialogueActive || BossTransitionActive || (Narrative?.MenuOpen ?? false) ||
                 !PrepareBlessingReward()) return false;
             if (_preparedBlessingReward == null) return true;
             _blessings.OpenOffer(_currentNodeId, _preparedBlessingReward.Seed);
@@ -1018,7 +1028,7 @@ namespace Whisper.Levels
 
         public bool TryActivateBlessing(string id)
         {
-            if(_victory || SanRecoveryVisit || SanCollapseActive || _presentationMenu || _blessingPresentation || BossDialogueActive || RoomSupplyOpen || _blessingRuntime==null || ! _blessingRuntime.Has(id) || BlessingChoiceOpen || _choiceOpen) return false;
+            if(_victory || SanRecoveryVisit || SanCollapseActive || _presentationMenu || _blessingPresentation || BossDialogueActive || BossTransitionActive || RoomSupplyOpen || _blessingRuntime==null || ! _blessingRuntime.Has(id) || BlessingChoiceOpen || _choiceOpen) return false;
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             if(_debugOpen) return false;
 #endif
@@ -1050,7 +1060,7 @@ namespace Whisper.Levels
                 _choices = new[] { _interruptedRoom.NodeId };
                 _choiceOpen = true; RefreshControls(); return true;
             }
-            if (SanCollapseActive || _presentationMenu || _blessingPresentation || BossDialogueActive || RoomSupplyOpen || (Narrative?.Presenter?.MenuOpen ?? false) || _room == null || !RoomCleared || _health.IsDead || _victory || BlessingChoiceOpen) return false;
+            if (SanCollapseActive || _presentationMenu || _blessingPresentation || BossDialogueActive || BossTransitionActive || RoomSupplyOpen || (Narrative?.Presenter?.MenuOpen ?? false) || _room == null || !RoomCleared || _health.IsDead || _victory || BlessingChoiceOpen) return false;
             if (_choiceOpen) return true;
             // Reserve the one recovery until the player commits to the Boss. Opening a menu or
             // continuing deeper must never spend the only guaranteed exit from the floor.
@@ -1093,12 +1103,12 @@ namespace Whisper.Levels
                 if (_graph.GetNode(id).Depth > node.Depth && !_cleared.Contains(id)) successors.Add(RoomName(id));
             return name + (successors.Count > 0 ? "  ·  后续：" + string.Join(" / ", successors) : "  ·  路线终点");
         }
-        public void RestartRun() { if (Narrative != null) Narrative.ReturnHome(); else StartSeededRun(runSeed); }
+        public void RestartRun() { if (Narrative != null) Narrative.RequestReturnHome(); else StartSeededRun(runSeed); }
 
         public bool BeginPostVictoryInvestigation()
         {
             if (!_victory || PostVictoryInvestigation || InHome || CurrentRoom != "boss" || !RoomCleared ||
-                _health == null || _health.IsDead || SanCollapseActive || _blessingPresentation || BossDialogueActive || BlessingChoiceOpen ||
+                _health == null || _health.IsDead || SanCollapseActive || _blessingPresentation || BossDialogueActive || BossTransitionActive || BlessingChoiceOpen ||
                 _presentationMenu || RoomSupplyOpen || (Narrative?.MenuOpen ?? false)) return false;
             PostVictoryInvestigation = true;
             ConsumePresentationInput();
@@ -1158,7 +1168,7 @@ namespace Whisper.Levels
 
         private void RefreshControls()
         {
-            var paused = SanCollapseActive || _presentationMenu || _blessingPresentation || BossDialogueActive || RoomSupplyOpen || _choiceOpen || BlessingChoiceOpen || (Narrative?.MenuOpen ?? false);
+            var paused = SanCollapseActive || _presentationMenu || _blessingPresentation || BossDialogueActive || BossTransitionActive || RoomSupplyOpen || _choiceOpen || BlessingChoiceOpen || (Narrative?.MenuOpen ?? false) || (Narrative?.MovieSequenceActive ?? false);
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             paused |= _debugOpen;
 #endif
@@ -1173,14 +1183,20 @@ namespace Whisper.Levels
         private void Choose(int index)
         {
             if (!_choiceOpen || index < 0 || index >= _choices.Length) return;
-            TryTravelTo(_choices[index]);
+            RequestTravelTo(_choices[index]);
+        }
+
+        public bool RequestTravelTo(string nodeId)
+        {
+            if ((Narrative?.Travelling ?? false) || !CanTravelTo(nodeId)) return false;
+            if (Narrative?.PresentRoomTravel(nodeId) == true) return true;
+            return TryTravelTo(nodeId);
         }
 
         public bool TryTravelTo(string nodeId)
         {
-            if (_victory || SanCollapseActive || _presentationMenu || _blessingPresentation || BossDialogueActive || (Narrative?.Presenter?.MenuOpen ?? false) || !_choiceOpen || _health.IsDead || Array.IndexOf(_choices, nodeId) < 0) return false;
+            if (!CanTravelTo(nodeId)) return false;
             if (SanRecoveryVisit) return _interruptedRoom?.NodeId == nodeId && ResumeInterruptedRoom();
-            if (_cleared.Contains(nodeId) || _graph.GetNode(nodeId).Depth <= _graph.GetNode(_currentNodeId).Depth) return false;
             if (nodeId == RoomGraph.BossId && _san.Current < 40)
             {
                 if (!_bossRecoveryOffered || _fallbackUsed) return false;
@@ -1191,6 +1207,14 @@ namespace Whisper.Levels
             EnterRoom(nodeId);
             _input.SuppressGameplayThisFrame();
             return true;
+        }
+        private bool CanTravelTo(string nodeId)
+        {
+            if (_victory || SanCollapseActive || _presentationMenu || _blessingPresentation || BossDialogueActive || BossTransitionActive ||
+                (Narrative?.Presenter?.MenuOpen ?? false) || !_choiceOpen || _health.IsDead || Array.IndexOf(_choices, nodeId) < 0) return false;
+            if (SanRecoveryVisit) return _interruptedRoom?.NodeId == nodeId;
+            if (_cleared.Contains(nodeId) || _graph.GetNode(nodeId).Depth <= _graph.GetNode(_currentNodeId).Depth) return false;
+            return nodeId != RoomGraph.BossId || _san.Current >= 40 || (_bossRecoveryOffered && !_fallbackUsed);
         }
 
         private void OnPlayerDied()
@@ -1395,6 +1419,7 @@ namespace Whisper.Levels
         public void DebugDefeatEncounter()
         {
             Narrative?.SuppressDebugProgress();
+            BossTransitions?.Unbind();
             for (var wave = 0; wave < 3 && _livingEnemies.Count > 0; wave++)
                 foreach (var enemy in new List<Health>(_livingEnemies.Keys)) enemy.ApplyDamage(int.MaxValue);
         }

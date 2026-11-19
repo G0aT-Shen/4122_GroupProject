@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d1317">
+  <title>Whisper of the Drowned Port · Following the Journal</title>
+  <link rel="preload" href="./assets/fonts/MarckScript-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230d171d'/%3E%3Cpath d='M20 49V22h24v27M16 22l16-12 16 12M25 31h14M32 27v13' stroke='%23bd9d65' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+</head>
+<body>
+  <main class="viewer">
+    <header class="masthead">
+      <a class="brand" href="./"><span class="sigil">W</span><span>Whisper of the Drowned Port<small>Following the Journal</small></span></a>
+      <div class="edition"><i></i> Prologue · Full Animatic <span>11 / 2026</span></div>
+    </header>
+    <section class="screen" id="screen" aria-label="Prologue player">
+      <canvas id="film" aria-label="Animated prologue"></canvas>
+      <div class="film-grain" aria-hidden="true"></div>
+      <div class="top-matte"></div><div class="bottom-matte"></div>
+      <div class="chapter-mark" id="chapterMark"></div>
+      <div class="location-mark" id="locationMark">The Outer Reef<span>Old Quarantine Station · Records Room</span></div>
+      <div class="tour-label" id="tourLabel"><small id="tourKicker"></small><h2 id="tourTitle"></h2><p id="tourDetail"></p></div>
+      <div class="era" id="era"><span>BRITAIN</span><p>The Victorian Era</p><div></div></div>
+      <div class="film-title" id="filmTitle"><div class="title-rule"></div><p>PROLOGUE</p><h1>Whisper of the<br>Drowned Port</h1><span>Following the Journal</span></div>
+      <div class="subtitle" id="subtitle" aria-live="off"></div>
+      <div class="start-overlay" id="startOverlay"><div class="start-copy"><span class="eyebrow">PROLOGUE · 01</span><h2>Following the Journal</h2><p>A letter from home. A journal stained by the sea.<br>Across the water lies my father’s last known trail.</p><button class="start-button" id="startButton" disabled><span>Preparing the scene…</span><b>↗</b></button><small>02:06 <i>·</i> Narration in [ ] <i>·</i> Silent</small></div></div>
+      <div class="end-overlay" id="endOverlay"><span class="eyebrow">END OF PROLOGUE</span><h2>The investigation begins here.</h2><p>Prepare at the station, then cross to Mist Harbor.</p><button id="endReplay">Watch again <span>↺</span></button></div>
+      <div class="error" id="error" role="alert" hidden></div>
+    </section>
+    <section class="transport" aria-label="Playback controls">
+      <div class="timeline"><input id="seek" type="range" min="0" max="126" value="0" step="0.01" aria-label="Playback position"><div class="timeline-marks" id="timelineMarks"></div></div>
+      <div class="control-row"><div class="playback"><button class="icon-button" id="togglePlay" aria-label="Play">▶</button><button class="icon-button replay" id="replay" aria-label="Play from the beginning">↺</button><span class="time"><b id="currentTime">00:00</b><span>/</span>02:06</span></div><div class="shot-info"><span id="shotNumber">01</span><i>/</i><span id="shotName">Victorian Britain</span></div><div class="view-controls"><select id="speed" aria-label="Playback speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select><button class="icon-button" id="fullscreen" aria-label="Fullscreen">⛶</button></div></div>
+    </section>
+    <nav class="chapters" id="chapters" aria-label="Jump to a shot"></nav>
+    <footer><span>Following the Journal <i>/</i> 12 shots + home tour</span><span>Space: Play / Pause <i>·</i> ← →: Seek 5s <i>·</i> F: Fullscreen</span><div class="asset-links"><a href="./assets/nate-ward.png" target="_blank" rel="noopener">Nate ↗</a><a href="./assets/doctor.png" target="_blank" rel="noopener">Husk ↗</a><a href="./assets/ferryman.png" target="_blank" rel="noopener">Raven ↗</a></div></footer>
+  </main>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

@@ -1,0 +1,1562 @@
+{
+  "author": "Shen Hanyang",
+  "sourceSha256": "8be4b5d44dcae170a89beed6397e7e1d8f4006a4cbcc3ac4c0e78481d32d56fd",
+  "nativeFrameCount": 90,
+  "anchorFrame": 0,
+  "sourceAnchor": [
+    389.0,
+    647.0
+  ],
+  "sourceBbox": [
+    244,
+    184,
+    525,
+    648
+  ],
+  "targetStandingHeight": 116,
+  "fixedScale": 0.25,
+  "registration": "single transform for the entire video; no per-frame recenter or scaling",
+  "frameSize": [
+    256,
+    160
+  ],
+  "pixelsPerUnit": 48,
+  "pivotFromBottom": [
+    128,
+    28
+  ],
+  "selectedSourceFrames": [],
+  "frames": [
+    {
+      "sourceFrame": 0,
+      "sourceBbox": [
+        244,
+        184,
+        525,
+        648
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        92,
+        16,
+        162,
+        132
+      ],
+      "opaquePixels": 5588
+    },
+    {
+      "sourceFrame": 1,
+      "sourceBbox": [
+        244,
+        184,
+        525,
+        648
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        92,
+        16,
+        162,
+        132
+      ],
+      "opaquePixels": 5589
+    },
+    {
+      "sourceFrame": 2,
+      "sourceBbox": [
+        244,
+        184,
+        525,
+        648
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        92,
+        16,
+        162,
+        132
+      ],
+      "opaquePixels": 5588
+    },
+    {
+      "sourceFrame": 3,
+      "sourceBbox": [
+        244,
+        184,
+        525,
+        648
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        92,
+        16,
+        162,
+        132
+      ],
+      "opaquePixels": 5589
+    },
+    {
+      "sourceFrame": 4,
+      "sourceBbox": [
+        244,
+        184,
+        525,
+        648
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        92,
+        16,
+        162,
+        132
+      ],
+      "opaquePixels": 5591
+    },
+    {
+      "sourceFrame": 5,
+      "sourceBbox": [
+        244,
+        184,
+        525,
+        648
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        92,
+        16,
+        162,
+        132
+      ],
+      "opaquePixels": 5595
+    },
+    {
+      "sourceFrame": 6,
+      "sourceBbox": [
+        244,
+        184,
+        525,
+        648
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        92,
+        16,
+        162,
+        132
+      ],
+      "opaquePixels": 5594
+    },
+    {
+      "sourceFrame": 7,
+      "sourceBbox": [
+        244,
+        184,
+        525,
+        648
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        92,
+        16,
+        162,
+        132
+      ],
+      "opaquePixels": 5591
+    },
+    {
+      "sourceFrame": 8,
+      "sourceBbox": [
+        244,
+        184,
+        524,
+        648
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        92,
+        16,
+        162,
+        132
+      ],
+      "opaquePixels": 5589
+    },
+    {
+      "sourceFrame": 9,
+      "sourceBbox": [
+        227,
+        187,
+        528,
+        648
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        88,
+        17,
+        163,
+        132
+      ],
+      "opaquePixels": 5547
+    },
+    {
+      "sourceFrame": 10,
+      "sourceBbox": [
+        225,
+        189,
+        528,
+        648
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        87,
+        17,
+        163,
+        132
+      ],
+      "opaquePixels": 5507
+    },
+    {
+      "sourceFrame": 11,
+      "sourceBbox": [
+        199,
+        199,
+        535,
+        648
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        81,
+        20,
+        165,
+        132
+      ],
+      "opaquePixels": 5241
+    },
+    {
+      "sourceFrame": 12,
+      "sourceBbox": [
+        196,
+        199,
+        562,
+        648
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        80,
+        20,
+        171,
+        132
+      ],
+      "opaquePixels": 5307
+    },
+    {
+      "sourceFrame": 13,
+      "sourceBbox": [
+        195,
+        192,
+        568,
+        648
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        80,
+        18,
+        173,
+        132
+      ],
+      "opaquePixels": 5400
+    },
+    {
+      "sourceFrame": 14,
+      "sourceBbox": [
+        192,
+        184,
+        558,
+        649
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        79,
+        16,
+        170,
+        132
+      ],
+      "opaquePixels": 5432
+    },
+    {
+      "sourceFrame": 15,
+      "sourceBbox": [
+        190,
+        182,
+        542,
+        649
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        78,
+        15,
+        166,
+        132
+      ],
+      "opaquePixels": 5466
+    },
+    {
+      "sourceFrame": 16,
+      "sourceBbox": [
+        185,
+        184,
+        534,
+        633
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        77,
+        16,
+        164,
+        128
+      ],
+      "opaquePixels": 5539
+    },
+    {
+      "sourceFrame": 17,
+      "sourceBbox": [
+        184,
+        191,
+        535,
+        639
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        77,
+        18,
+        164,
+        130
+      ],
+      "opaquePixels": 5443
+    },
+    {
+      "sourceFrame": 18,
+      "sourceBbox": [
+        186,
+        199,
+        533,
+        643
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        77,
+        20,
+        164,
+        131
+      ],
+      "opaquePixels": 5375
+    },
+    {
+      "sourceFrame": 19,
+      "sourceBbox": [
+        187,
+        202,
+        536,
+        644
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        78,
+        20,
+        165,
+        131
+      ],
+      "opaquePixels": 5294
+    },
+    {
+      "sourceFrame": 20,
+      "sourceBbox": [
+        188,
+        203,
+        556,
+        643
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        78,
+        21,
+        170,
+        131
+      ],
+      "opaquePixels": 5200
+    },
+    {
+      "sourceFrame": 21,
+      "sourceBbox": [
+        188,
+        196,
+        560,
+        643
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        78,
+        19,
+        171,
+        131
+      ],
+      "opaquePixels": 5233
+    },
+    {
+      "sourceFrame": 22,
+      "sourceBbox": [
+        192,
+        185,
+        549,
+        645
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        79,
+        16,
+        168,
+        131
+      ],
+      "opaquePixels": 5256
+    },
+    {
+      "sourceFrame": 23,
+      "sourceBbox": [
+        189,
+        181,
+        532,
+        645
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        78,
+        15,
+        164,
+        131
+      ],
+      "opaquePixels": 5109
+    },
+    {
+      "sourceFrame": 24,
+      "sourceBbox": [
+        184,
+        182,
+        532,
+        626
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        77,
+        15,
+        164,
+        126
+      ],
+      "opaquePixels": 4974
+    },
+    {
+      "sourceFrame": 25,
+      "sourceBbox": [
+        182,
+        187,
+        532,
+        631
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        76,
+        17,
+        164,
+        128
+      ],
+      "opaquePixels": 4883
+    },
+    {
+      "sourceFrame": 26,
+      "sourceBbox": [
+        185,
+        196,
+        532,
+        644
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        77,
+        19,
+        164,
+        131
+      ],
+      "opaquePixels": 4880
+    },
+    {
+      "sourceFrame": 27,
+      "sourceBbox": [
+        186,
+        201,
+        532,
+        646
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        77,
+        20,
+        164,
+        131
+      ],
+      "opaquePixels": 4918
+    },
+    {
+      "sourceFrame": 28,
+      "sourceBbox": [
+        186,
+        203,
+        557,
+        647
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        77,
+        21,
+        170,
+        131
+      ],
+      "opaquePixels": 5098
+    },
+    {
+      "sourceFrame": 29,
+      "sourceBbox": [
+        187,
+        198,
+        567,
+        647
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        78,
+        19,
+        173,
+        132
+      ],
+      "opaquePixels": 5258
+    },
+    {
+      "sourceFrame": 30,
+      "sourceBbox": [
+        191,
+        187,
+        561,
+        649
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        79,
+        17,
+        171,
+        132
+      ],
+      "opaquePixels": 5390
+    },
+    {
+      "sourceFrame": 31,
+      "sourceBbox": [
+        191,
+        182,
+        546,
+        647
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        79,
+        15,
+        167,
+        132
+      ],
+      "opaquePixels": 5452
+    },
+    {
+      "sourceFrame": 32,
+      "sourceBbox": [
+        187,
+        182,
+        534,
+        640
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        78,
+        16,
+        164,
+        130
+      ],
+      "opaquePixels": 5559
+    },
+    {
+      "sourceFrame": 33,
+      "sourceBbox": [
+        183,
+        187,
+        534,
+        632
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        77,
+        17,
+        164,
+        128
+      ],
+      "opaquePixels": 5493
+    },
+    {
+      "sourceFrame": 34,
+      "sourceBbox": [
+        185,
+        197,
+        532,
+        643
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        77,
+        19,
+        164,
+        131
+      ],
+      "opaquePixels": 5362
+    },
+    {
+      "sourceFrame": 35,
+      "sourceBbox": [
+        186,
+        201,
+        533,
+        644
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        78,
+        20,
+        164,
+        131
+      ],
+      "opaquePixels": 5314
+    },
+    {
+      "sourceFrame": 36,
+      "sourceBbox": [
+        187,
+        204,
+        553,
+        644
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        78,
+        21,
+        169,
+        131
+      ],
+      "opaquePixels": 5189
+    },
+    {
+      "sourceFrame": 37,
+      "sourceBbox": [
+        188,
+        200,
+        559,
+        644
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        78,
+        20,
+        171,
+        131
+      ],
+      "opaquePixels": 5247
+    },
+    {
+      "sourceFrame": 38,
+      "sourceBbox": [
+        190,
+        187,
+        551,
+        645
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        78,
+        17,
+        169,
+        131
+      ],
+      "opaquePixels": 5253
+    },
+    {
+      "sourceFrame": 39,
+      "sourceBbox": [
+        191,
+        182,
+        532,
+        644
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        79,
+        15,
+        164,
+        131
+      ],
+      "opaquePixels": 5134
+    },
+    {
+      "sourceFrame": 40,
+      "sourceBbox": [
+        184,
+        181,
+        532,
+        627
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        77,
+        15,
+        164,
+        127
+      ],
+      "opaquePixels": 4971
+    },
+    {
+      "sourceFrame": 41,
+      "sourceBbox": [
+        182,
+        185,
+        532,
+        627
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        76,
+        16,
+        164,
+        127
+      ],
+      "opaquePixels": 4883
+    },
+    {
+      "sourceFrame": 42,
+      "sourceBbox": [
+        183,
+        193,
+        532,
+        644
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        77,
+        18,
+        164,
+        131
+      ],
+      "opaquePixels": 4897
+    },
+    {
+      "sourceFrame": 43,
+      "sourceBbox": [
+        185,
+        200,
+        532,
+        646
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        77,
+        20,
+        164,
+        131
+      ],
+      "opaquePixels": 4941
+    },
+    {
+      "sourceFrame": 44,
+      "sourceBbox": [
+        187,
+        203,
+        557,
+        647
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        78,
+        21,
+        170,
+        132
+      ],
+      "opaquePixels": 5109
+    },
+    {
+      "sourceFrame": 45,
+      "sourceBbox": [
+        188,
+        201,
+        566,
+        647
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        78,
+        20,
+        172,
+        132
+      ],
+      "opaquePixels": 5233
+    },
+    {
+      "sourceFrame": 46,
+      "sourceBbox": [
+        190,
+        189,
+        562,
+        649
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        78,
+        17,
+        171,
+        132
+      ],
+      "opaquePixels": 5373
+    },
+    {
+      "sourceFrame": 47,
+      "sourceBbox": [
+        192,
+        183,
+        549,
+        649
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        79,
+        16,
+        168,
+        132
+      ],
+      "opaquePixels": 5403
+    },
+    {
+      "sourceFrame": 48,
+      "sourceBbox": [
+        189,
+        182,
+        534,
+        646
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        78,
+        15,
+        164,
+        131
+      ],
+      "opaquePixels": 5554
+    },
+    {
+      "sourceFrame": 49,
+      "sourceBbox": [
+        186,
+        184,
+        534,
+        631
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        77,
+        16,
+        164,
+        128
+      ],
+      "opaquePixels": 5550
+    },
+    {
+      "sourceFrame": 50,
+      "sourceBbox": [
+        184,
+        193,
+        534,
+        643
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        77,
+        18,
+        164,
+        131
+      ],
+      "opaquePixels": 5437
+    },
+    {
+      "sourceFrame": 51,
+      "sourceBbox": [
+        186,
+        200,
+        532,
+        643
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        77,
+        20,
+        164,
+        130
+      ],
+      "opaquePixels": 5320
+    },
+    {
+      "sourceFrame": 52,
+      "sourceBbox": [
+        187,
+        204,
+        546,
+        644
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        78,
+        21,
+        167,
+        131
+      ],
+      "opaquePixels": 5255
+    },
+    {
+      "sourceFrame": 53,
+      "sourceBbox": [
+        188,
+        202,
+        558,
+        644
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        78,
+        20,
+        170,
+        131
+      ],
+      "opaquePixels": 5249
+    },
+    {
+      "sourceFrame": 54,
+      "sourceBbox": [
+        190,
+        191,
+        558,
+        645
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        78,
+        18,
+        170,
+        131
+      ],
+      "opaquePixels": 5298
+    },
+    {
+      "sourceFrame": 55,
+      "sourceBbox": [
+        190,
+        184,
+        545,
+        646
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        78,
+        16,
+        167,
+        131
+      ],
+      "opaquePixels": 5201
+    },
+    {
+      "sourceFrame": 56,
+      "sourceBbox": [
+        187,
+        181,
+        532,
+        640
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        78,
+        15,
+        164,
+        130
+      ],
+      "opaquePixels": 5062
+    },
+    {
+      "sourceFrame": 57,
+      "sourceBbox": [
+        183,
+        183,
+        532,
+        622
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        77,
+        16,
+        164,
+        125
+      ],
+      "opaquePixels": 4916
+    },
+    {
+      "sourceFrame": 58,
+      "sourceBbox": [
+        183,
+        191,
+        532,
+        638
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        77,
+        18,
+        164,
+        129
+      ],
+      "opaquePixels": 4867
+    },
+    {
+      "sourceFrame": 59,
+      "sourceBbox": [
+        183,
+        196,
+        532,
+        644
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        77,
+        19,
+        164,
+        131
+      ],
+      "opaquePixels": 4876
+    },
+    {
+      "sourceFrame": 60,
+      "sourceBbox": [
+        185,
+        201,
+        538,
+        647
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        77,
+        20,
+        165,
+        132
+      ],
+      "opaquePixels": 4995
+    },
+    {
+      "sourceFrame": 61,
+      "sourceBbox": [
+        187,
+        203,
+        558,
+        647
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        78,
+        21,
+        170,
+        132
+      ],
+      "opaquePixels": 5122
+    },
+    {
+      "sourceFrame": 62,
+      "sourceBbox": [
+        189,
+        196,
+        566,
+        648
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        78,
+        19,
+        172,
+        132
+      ],
+      "opaquePixels": 5295
+    },
+    {
+      "sourceFrame": 63,
+      "sourceBbox": [
+        191,
+        187,
+        562,
+        649
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        79,
+        17,
+        171,
+        132
+      ],
+      "opaquePixels": 5374
+    },
+    {
+      "sourceFrame": 64,
+      "sourceBbox": [
+        192,
+        182,
+        544,
+        649
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        79,
+        15,
+        167,
+        132
+      ],
+      "opaquePixels": 5465
+    },
+    {
+      "sourceFrame": 65,
+      "sourceBbox": [
+        188,
+        181,
+        533,
+        644
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        78,
+        15,
+        164,
+        131
+      ],
+      "opaquePixels": 5553
+    },
+    {
+      "sourceFrame": 66,
+      "sourceBbox": [
+        184,
+        188,
+        534,
+        632
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        77,
+        17,
+        164,
+        128
+      ],
+      "opaquePixels": 5470
+    },
+    {
+      "sourceFrame": 67,
+      "sourceBbox": [
+        184,
+        193,
+        534,
+        643
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        77,
+        18,
+        164,
+        131
+      ],
+      "opaquePixels": 5418
+    },
+    {
+      "sourceFrame": 68,
+      "sourceBbox": [
+        186,
+        201,
+        532,
+        643
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        77,
+        20,
+        164,
+        131
+      ],
+      "opaquePixels": 5305
+    },
+    {
+      "sourceFrame": 69,
+      "sourceBbox": [
+        188,
+        204,
+        544,
+        644
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        78,
+        21,
+        167,
+        131
+      ],
+      "opaquePixels": 5274
+    },
+    {
+      "sourceFrame": 70,
+      "sourceBbox": [
+        190,
+        201,
+        558,
+        644
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        78,
+        20,
+        170,
+        131
+      ],
+      "opaquePixels": 5255
+    },
+    {
+      "sourceFrame": 71,
+      "sourceBbox": [
+        190,
+        193,
+        559,
+        644
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        78,
+        18,
+        170,
+        131
+      ],
+      "opaquePixels": 5311
+    },
+    {
+      "sourceFrame": 72,
+      "sourceBbox": [
+        190,
+        183,
+        544,
+        646
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        78,
+        16,
+        167,
+        131
+      ],
+      "opaquePixels": 5210
+    },
+    {
+      "sourceFrame": 73,
+      "sourceBbox": [
+        188,
+        181,
+        532,
+        643
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        78,
+        15,
+        164,
+        131
+      ],
+      "opaquePixels": 5063
+    },
+    {
+      "sourceFrame": 74,
+      "sourceBbox": [
+        183,
+        184,
+        532,
+        625
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        77,
+        16,
+        164,
+        126
+      ],
+      "opaquePixels": 4907
+    },
+    {
+      "sourceFrame": 75,
+      "sourceBbox": [
+        183,
+        189,
+        532,
+        634
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        77,
+        17,
+        164,
+        128
+      ],
+      "opaquePixels": 4855
+    },
+    {
+      "sourceFrame": 76,
+      "sourceBbox": [
+        183,
+        196,
+        532,
+        644
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        77,
+        19,
+        164,
+        131
+      ],
+      "opaquePixels": 4886
+    },
+    {
+      "sourceFrame": 77,
+      "sourceBbox": [
+        185,
+        201,
+        534,
+        647
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        77,
+        20,
+        164,
+        132
+      ],
+      "opaquePixels": 4967
+    },
+    {
+      "sourceFrame": 78,
+      "sourceBbox": [
+        187,
+        203,
+        558,
+        647
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        78,
+        21,
+        170,
+        132
+      ],
+      "opaquePixels": 5129
+    },
+    {
+      "sourceFrame": 79,
+      "sourceBbox": [
+        188,
+        199,
+        565,
+        647
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        78,
+        20,
+        172,
+        132
+      ],
+      "opaquePixels": 5252
+    },
+    {
+      "sourceFrame": 80,
+      "sourceBbox": [
+        190,
+        189,
+        562,
+        649
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        78,
+        17,
+        171,
+        132
+      ],
+      "opaquePixels": 5376
+    },
+    {
+      "sourceFrame": 81,
+      "sourceBbox": [
+        192,
+        183,
+        548,
+        649
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        79,
+        16,
+        168,
+        132
+      ],
+      "opaquePixels": 5427
+    },
+    {
+      "sourceFrame": 82,
+      "sourceBbox": [
+        188,
+        182,
+        534,
+        645
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        78,
+        15,
+        164,
+        131
+      ],
+      "opaquePixels": 5561
+    },
+    {
+      "sourceFrame": 83,
+      "sourceBbox": [
+        185,
+        186,
+        534,
+        628
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        77,
+        16,
+        164,
+        127
+      ],
+      "opaquePixels": 5514
+    },
+    {
+      "sourceFrame": 84,
+      "sourceBbox": [
+        184,
+        193,
+        533,
+        643
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        77,
+        18,
+        164,
+        131
+      ],
+      "opaquePixels": 5426
+    },
+    {
+      "sourceFrame": 85,
+      "sourceBbox": [
+        186,
+        201,
+        532,
+        643
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        77,
+        20,
+        164,
+        131
+      ],
+      "opaquePixels": 5317
+    },
+    {
+      "sourceFrame": 86,
+      "sourceBbox": [
+        187,
+        204,
+        544,
+        644
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        78,
+        21,
+        167,
+        131
+      ],
+      "opaquePixels": 5264
+    },
+    {
+      "sourceFrame": 87,
+      "sourceBbox": [
+        188,
+        203,
+        557,
+        644
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        78,
+        21,
+        170,
+        131
+      ],
+      "opaquePixels": 5250
+    },
+    {
+      "sourceFrame": 88,
+      "sourceBbox": [
+        190,
+        192,
+        557,
+        645
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        78,
+        18,
+        170,
+        131
+      ],
+      "opaquePixels": 5323
+    },
+    {
+      "sourceFrame": 89,
+      "sourceBbox": [
+        190,
+        184,
+        546,
+        646
+      ],
+      "discardedPixels": 0,
+      "normalizedBbox": [
+        78,
+        16,
+        167,
+        131
+      ],
+      "opaquePixels": 5210
+    }
+  ],
+  "productionIntegrated": false
+}

@@ -1,0 +1,53 @@
+{
+  "shot": "03",
+  "acceptedPrecedingShots": [
+    "01",
+    "02"
+  ],
+  "generatedFinalVideo": false,
+  "references": [
+    {
+      "file": "shot-03-blockout-720p.mp4",
+      "role": "Video 1 - staging and camera movement",
+      "source": "Three.js study scene, timeline 14.000-19.9667s",
+      "sha256": "3c688b3928cf332fe833ce4afe2fd1c2b5282465281e5c56c74a50d37ced3901"
+    },
+    {
+      "file": "01-style-reference.png",
+      "role": "Image 1 - approved appearance",
+      "source": "../../art-direction/approved/shot-01-approved-reference.png",
+      "edits": "None; original screenshot and AI-generated label preserved",
+      "sha256": "a1c2e4c483ab0de5a14525db86fbd89fef84e53b66e310d8b9e36d63edff1a0a"
+    },
+    {
+      "file": "02-document-reference.png",
+      "role": "Image 2 - English prop layout and name/seal positions",
+      "source": "make-document-reference.py, based on evidence_apprentice_record and the current documentTexture certificate",
+      "generation": "Deterministic Pillow drawing; no AI generation",
+      "font": "Bundled Marck Script for entries; system Georgia for printed headings",
+      "sha256": "fbe3cfd5b2f7db9f115342c211045424fab30df44c0f5809d6cb448ad4a93e5c"
+    }
+  ],
+  "delivery": "Local-rendered Shot 03 with photographic wooden tabletop",
+  "contentAcceptedByUser": true,
+  "tabletopRevisionAcceptedByUser": true,
+  "materials": [
+    {
+      "surface": "Study desktop upper face",
+      "source": "../../assets/materials/wood-table/source.json",
+      "asset": "https://polyhaven.com/a/wood_table_001",
+      "license": "CC0-1.0",
+      "authors": {
+        "Dimitrios Savva": "Photography",
+        "Rico Cilliers": "Processing"
+      },
+      "maps": [
+        "color.jpg",
+        "normal-gl.jpg",
+        "roughness-desk.png"
+      ],
+      "roughnessCalibration": "round(162 + original_luminance * 0.25), 8-bit linear"
+    }
+  ],
+  "acceptanceEvidence": "好了我们来做04"
+}

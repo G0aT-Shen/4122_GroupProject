@@ -1,0 +1,149 @@
+{
+  "author": "Shen Hanyang",
+  "source": "before-runtime/Movies (immutable backup)",
+  "clips": [
+    {
+      "id": "c01_home_rise",
+      "sourceRange": [
+        1.7,
+        3.75
+      ],
+      "speed": 0.85,
+      "fadeIn": 0.18,
+      "fadeOut": 0,
+      "filters": "trim=start=1.7:end=3.75,setpts=(PTS-STARTPTS)/0.85,fps=24,setsar=1,fade=t=in:st=0:d=0.18",
+      "beforeSeconds": 5.041666666666667,
+      "afterSeconds": 2.375,
+      "frameCount": 57,
+      "fps": 24,
+      "sourceSha256": "068da0a136dfb5000c378ae3d35fe99915a951166ac1e493d4720369f7c4daef",
+      "outputSha256": "dfa517e253e34e0df3cd76e21b1df7a163b50a9f674b8149594026e25619c06d"
+    },
+    {
+      "id": "c02_investigate",
+      "sourceRange": [
+        0.75,
+        2.75
+      ],
+      "speed": 0.85,
+      "fadeIn": 0.08,
+      "fadeOut": 0.08,
+      "filters": "trim=start=0.75:end=2.75,setpts=(PTS-STARTPTS)/0.85,fps=24,setsar=1,fade=t=in:st=0:d=0.08,fade=t=out:st=2.1896078431372548:d=0.08",
+      "beforeSeconds": 5.041666666666667,
+      "afterSeconds": 2.3333333333333335,
+      "frameCount": 56,
+      "fps": 24,
+      "sourceSha256": "d2444ad8b97e5d655f7011c23c5408f0c13e2af0d05c5baee0e7eaffce3b8863",
+      "outputSha256": "3f2f4842d54699ce0c9b8b7cf7634245db9a435b0aa2f61caeb027ff0ac47652"
+    },
+    {
+      "id": "c03_board",
+      "sourceRange": [
+        0.12,
+        3.8
+      ],
+      "speed": 1.0,
+      "fadeIn": 0.08,
+      "fadeOut": 0.18,
+      "filters": "trim=start=0.12:end=3.8,setpts=(PTS-STARTPTS)/1.0,fps=24,setsar=1,fade=t=in:st=0:d=0.08,fade=t=out:st=3.416666666666666:d=0.18",
+      "beforeSeconds": 5.041666666666667,
+      "afterSeconds": 3.6666666666666665,
+      "frameCount": 88,
+      "fps": 24,
+      "sourceSha256": "66f87e7232e77b6ab15c93df231233aa41769019bdf35872a0fa6c75cc642f70",
+      "outputSha256": "0b2f4544a0543a85bb788541ac9f2a09e60b9dc4efd29850d9b117ce005c4c65"
+    },
+    {
+      "id": "c04_sit",
+      "sourceRange": [
+        0.5,
+        2.6
+      ],
+      "speed": 0.95,
+      "fadeIn": 0.1,
+      "fadeOut": 0,
+      "filters": "trim=start=0.5:end=2.6,setpts=(PTS-STARTPTS)/0.95,fps=24,setsar=1,fade=t=in:st=0:d=0.1",
+      "beforeSeconds": 5.041666666666667,
+      "afterSeconds": 2.25,
+      "frameCount": 54,
+      "fps": 24,
+      "sourceSha256": "774fbc4e7f89a43032c8d87216837ccf5749702569edaaaa689add589fac6fcd",
+      "outputSha256": "fc7bc20fa90c8bbfa299a7d38cfec6f4ae519f84d8349d81e216bf9338eb1244"
+    },
+    {
+      "id": "c05_depart",
+      "sourceRange": [
+        0.24,
+        4.8
+      ],
+      "speed": 1.05,
+      "fadeIn": 0.08,
+      "fadeOut": 0.2,
+      "filters": "trim=start=0.24:end=4.8,setpts=(PTS-STARTPTS)/1.05,fps=24,setsar=1,fade=t=in:st=0:d=0.08,fade=t=out:st=4.059523809523809:d=0.2",
+      "beforeSeconds": 5.041666666666667,
+      "afterSeconds": 4.333333333333333,
+      "frameCount": 104,
+      "fps": 24,
+      "sourceSha256": "b17bb24686f0b84247a0bcc23f866c3473fa48ab22a28c255e5982aaec1f2d7a",
+      "outputSha256": "02389b936e6ed13d3a6db135d846861704c21336fc1e226b0d361f2863088b38"
+    },
+    {
+      "id": "c06_arrive",
+      "sourceRange": [
+        0.7,
+        3.5
+      ],
+      "speed": 1.0,
+      "fadeIn": 0.12,
+      "fadeOut": 0,
+      "filters": "trim=start=0.7:end=3.5,setpts=(PTS-STARTPTS)/1.0,fps=24,setsar=1,fade=t=in:st=0:d=0.12",
+      "beforeSeconds": 3.75,
+      "afterSeconds": 2.7916666666666665,
+      "frameCount": 67,
+      "fps": 24,
+      "sourceSha256": "a2571dce29106ed2487b4c0fc0c603ce7b7044d5cc94b6ca83ab4aec1425f2cd",
+      "outputSha256": "1bb9070122c735a61da012e42ed0c167d029476135233618d013315746859c43"
+    },
+    {
+      "id": "t02_room_tide",
+      "sourceRange": [
+        0.45,
+        3.3
+      ],
+      "speed": 4.071428571428572,
+      "fadeIn": 0,
+      "fadeOut": 0,
+      "filters": "trim=start=0.45:end=3.3,setpts=(PTS-STARTPTS)/4.071428571428572,fps=24,setsar=1",
+      "beforeSeconds": 3.75,
+      "afterSeconds": 0.7083333333333334,
+      "frameCount": 17,
+      "fps": 24,
+      "sourceSha256": "0c66720174ea396afca52be699adacd97a526f9d3745df06ec89ab45168e3dcc",
+      "outputSha256": "81a055bdab52645c4cdf8285a9cbb80ba915504c3f5c2adc0ad85d39bc93e692"
+    },
+    {
+      "id": "c10_death_home",
+      "sourceRange": [
+        0,
+        1.55
+      ],
+      "concat": [
+        "death closure",
+        "0.20s full black",
+        "edited c01 home and rise"
+      ],
+      "coverSeconds": [
+        1.3,
+        1.5,
+        1.75
+      ],
+      "filters": "[0:v]trim=start=0:end=1.55,setpts=PTS-STARTPTS,fps=24,scale=1280:720,setsar=1,fade=t=out:st=1.3:d=0.2[a];color=c=black:s=1280x720:r=24:d=0.20[b];[1:v]setpts=PTS-STARTPTS,scale=1280:720,setsar=1[c];[a][b][c]concat=n=3:v=1:a=0[v]",
+      "beforeSeconds": 3.75,
+      "afterSeconds": 4.166666666666667,
+      "frameCount": 100,
+      "fps": 24,
+      "sourceSha256": "047bd70276ef6a8d9735b16581f1816cee57317e830dd4cba8ac2e851bbf4d38",
+      "outputSha256": "547b4d70b3e8ae25895bc1dbc440ad5fd3e5f17e34b5414dcf121448493d08b5"
+    }
+  ]
+}

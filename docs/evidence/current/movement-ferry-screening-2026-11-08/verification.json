@@ -1,0 +1,58 @@
+{
+  "date": "2026-11-08",
+  "scope": "素材筛选和审片材料；没有Unity运行改动或新的Unity测试",
+  "status": "passed",
+  "reportIntegrity": {
+    "clips": 35,
+    "counts": {
+      "candidate": 7,
+      "redo": 15,
+      "repair": 10,
+      "reference": 3
+    },
+    "localAssetReferencesChecked": 111,
+    "archiveHashUnchanged": true
+  },
+  "javascriptSyntax": "passed",
+  "browserChecks": {
+    "testedUrl": "http://127.0.0.1:8770/index.html",
+    "statusFilters": {
+      "candidate": 7,
+      "reference": 3,
+      "repair": 10,
+      "redo": 15
+    },
+    "search_H_dash_se": "1 / 35",
+    "seek_H_dash_se": {
+      "requestedSeconds": 2.5,
+      "observedSeconds": 2.5,
+      "seekableSeconds": [
+        0,
+        5
+      ]
+    },
+    "playback": {
+      "observedPaused": false,
+      "observedSeconds": 2.5636,
+      "readyState": 4,
+      "error": null
+    },
+    "note": "网页功能验证，不等于35段全速人工看片或游戏内验收。"
+  },
+  "protectedAssets": {
+    "count": 12163,
+    "changed": 0,
+    "added": 0,
+    "sha256Compared": true
+  },
+  "checks": {
+    "projectLayout": {
+      "exitCode": 0,
+      "output": "{\n  \"ok\": true,\n  \"files_checked\": 20869,\n  \"markdown_documents\": 181,\n  \"development_documents_credited\": 139,\n  \"local_links_checked\": 2075,\n  \"retired_paths_checked\": 73,\n  \"errors\": []\n}"
+    },
+    "diffWhitespace": {
+      "exitCode": 0,
+      "output": "warning: in the working copy of 'Assets/_Project/Resources/UI/Fonts/WhisperSans Fallback SDF.asset', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'Assets/_Project/Resources/UI/Fonts/WhisperSerif Fallback SDF.asset', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'Assets/_Project/Runtime/Presentation/CA01WeaponTrail.cs', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'Assets/_Project/Tests/PlayMode/CA01WeaponTrailPlayModeTests.cs', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'docs/evidence/current/README.md', CRLF will be replaced by LF the next time Git touches it"
+    }
+  }
+}

@@ -1,0 +1,26 @@
+using System.Linq;
+using System.IO;
+using UnityEngine.SceneManagement;
+using UnityEngine.InputSystem;
+using Whisper.Levels;
+using Whisper.Narrative;
+using Whisper.Player;
+using Whisper.Presentation;
+var campaign = UnityEngine.Object.FindFirstObjectByType<DrownedPortCampaign>();
+var result = new {
+    scene = SceneManager.GetActiveScene().path,
+    sceneDirty = SceneManager.GetActiveScene().isDirty,
+    isPlaying = Application.isPlaying,
+    captureFramerate = Time.captureFramerate,
+    timeScale = Time.timeScale,
+    profileOverride = NarrativeRuntimeOptions.ProfilePathOverride,
+    controlsEnabled = campaign != null && campaign.PlayerObject.GetComponent<PlayerController>().ControlsEnabled,
+    moviesBusy = campaign != null && campaign.Narrative.Movies.Busy,
+    departureBusy = campaign != null && campaign.Narrative.Departure.Busy,
+    temporaryWallCount = UnityEngine.Object.FindObjectsByType<BoxCollider2D>(FindObjectsSortMode.None).Count(x => x.name == "Temporary review collision wall"),
+    gamepadCount = Gamepad.all.Count,
+    currentRoom = campaign != null ? campaign.CurrentNodeId : null
+};
+var json = Newtonsoft.Json.JsonConvert.SerializeObject(result, Newtonsoft.Json.Formatting.Indented);
+File.WriteAllText("E:/4122Game/4122_GroupProject/docs/evidence/current/movement-ferry-revision-2026-11-09/runtime-final-state.json", json);
+return json;

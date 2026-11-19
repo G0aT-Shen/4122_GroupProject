@@ -227,14 +227,17 @@ namespace Whisper.Tests.PlayMode
             yield return EnterBoss();
             var health = _campaign.ActiveBoss.GetComponent<Health>();
             health.ApplyDamage(health.Max / 3 + 1);
+            yield return BishopPhaseTestSupport.SkipAll(_campaign);
             yield return null; yield return null;
             Assert.That(_bridge.CurrentLineId, Is.EqualTo("boss_phase2_01"));
             Assert.That(Time.timeScale, Is.Zero);
             health.ApplyDamage(int.MaxValue);
+            yield return BishopPhaseTestSupport.SkipAll(_campaign);
             yield return null; yield return null;
             Assert.That(_bridge.CurrentLineId, Is.EqualTo("boss_trueform_01"));
             Assert.That(Time.timeScale, Is.Zero);
             health.ApplyDamage(int.MaxValue);
+            yield return BishopPhaseTestSupport.SkipAll(_campaign);
             yield return null; yield return null;
             Assert.That(_bridge.CurrentLineId, Is.EqualTo("boss_defeated_01"));
             Assert.That(Time.timeScale, Is.Zero);
@@ -243,6 +246,8 @@ namespace Whisper.Tests.PlayMode
             Assert.That(Time.timeScale, Is.EqualTo(1));
             Assert.That(_campaign.BlessingRewardReady, Is.True);
             _campaign.RestartRun();
+            var returnDeadline = Time.realtimeSinceStartup + 5;
+            while ((!_bridge.InHome || _bridge.Travelling) && Time.realtimeSinceStartup < returnDeadline) yield return null;
             yield return null; yield return null;
             Assert.That(_bridge.BossDialogueActive, Is.False);
             Assert.That(Time.timeScale, Is.EqualTo(1));

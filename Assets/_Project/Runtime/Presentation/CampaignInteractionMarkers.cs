@@ -17,6 +17,9 @@ namespace Whisper.Presentation
         {
             public RectTransform Root;
             public UnityEngine.UI.Image Sign, Spark;
+            public bool Near;
+            public Vector3 Point;
+            public float EnteredAt;
         }
         private enum SignKind { Action, Complete, Locked, Exit }
         private readonly List<Marker> _pool = new();
@@ -34,6 +37,7 @@ namespace Whisper.Presentation
         private CourtyardPresentation _courtyard;
         private Sprite[] _signs;
         private Sprite _spark;
+        private Sprite[] _exitFrames;
         public int VisibleCount { get; private set; }
         public int TrackedCount { get; private set; }
 
@@ -168,8 +172,19 @@ namespace Whisper.Presentation
             marker.Spark.gameObject.SetActive(near && !muted);
             var width = near && !muted ? 36f : 28f;
             var height = near && !muted ? 46f : 36f;
+            if (kind == SignKind.Exit && _exitFrames?.Length > 0)
+            {
+                if (near && (!marker.Near || marker.Point != point)) marker.EnteredAt = Time.unscaledTime;
+                int frame = near ? Mathf.Min(Mathf.FloorToInt((Time.unscaledTime-marker.EnteredAt)*48), _exitFrames.Length-1) : 0;
+                marker.Sign.sprite = _exitFrames[frame]; marker.Sign.color = Color.white;
+                marker.Spark.gameObject.SetActive(false);
+                width = near ? 78 : 64; height = width * 160 / 256;
+            }
+            marker.Near = near; marker.Point = point;
             marker.Root.sizeDelta = new Vector2(width, height);
-            RectTransformUtility.ScreenPointToLocalPointInRectangle(_root, screen + Vector3.up * 64f,
+            // Exit cues belong on their ground anchor, including the closed-door sign.
+            float anchorHeight = kind == SignKind.Exit || kind == SignKind.Locked ? 0f : 64f;
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(_root, screen + Vector3.up * anchorHeight,
                 _canvas.worldCamera, out var local);
             var rect = new Rect(local - new Vector2(width, height) * .5f, new Vector2(width, height));
             // HUD and subtitles may hide a sign, but never displace its anchor.
@@ -197,6 +212,8 @@ namespace Whisper.Presentation
         {
             if (_signs != null) return;
             _signs = new Sprite[4];
+            _exitFrames = Resources.LoadAll<Sprite>("MovementFerry/exit_icon");
+            Array.Sort(_exitFrames, (a,b) => string.CompareOrdinal(a.name,b.name));
             for (var kind = 0; kind < _signs.Length; kind++) _signs[kind] = CreateSign((SignKind)kind, false);
             _spark = CreateSign(SignKind.Action, true);
         }

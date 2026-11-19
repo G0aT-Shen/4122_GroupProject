@@ -584,6 +584,7 @@ namespace Whisper.Tests.PlayMode
             Assert.That(_hud.Root.Q<TMP_Text>("bossState").text, Does.Contain("480 / 720"));
             var fill = _hud.Root.Q<RectTransform>("bossHealthBar").Find("Fill") as RectTransform;
             Assert.That(fill.anchorMax.x, Is.EqualTo(2f / 3f).Within(.001f));
+            yield return BishopPhaseTestSupport.SkipAll(_campaign);
             bossHealth.ApplyDamage(9999);
             yield return null;
             Assert.That(_hud.Root.Q<RectTransform>("bossProgress").gameObject.activeInHierarchy, Is.False);

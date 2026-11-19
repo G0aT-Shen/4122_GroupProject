@@ -1,0 +1,20 @@
+{
+  "shot": "10",
+  "delivery": "Direct local export",
+  "videoModelGenerationPerformed": false,
+  "assets": [
+    {
+      "file": "shot-10-blockout-720p.mp4",
+      "role": "Direct local-rendered video",
+      "sha256": "e7496397ce5e4d6d73cc34e137cc34fcdd920baed541331fa7320b235467e740"
+    },
+    {
+      "file": "shot-10-narration.srt",
+      "role": "Separate bracketed English editorial subtitles",
+      "sha256": "d15f69e20fd169e1d8ac2acdbfe10f9b810496c3ab5cd493026b69742c50f6a5"
+    }
+  ],
+  "scene": "../../main.js: resolve scene, timeline 68-76",
+  "portrait": "../../assets/nate-ward.png",
+  "paper": "../../art.js: notes texture; fountain-pen lettering"
+}

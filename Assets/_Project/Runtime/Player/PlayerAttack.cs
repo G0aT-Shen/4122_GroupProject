@@ -31,6 +31,9 @@ namespace Whisper.Player
         private SanState _san;
         private System.Random _sanRandom = new System.Random(412220);
         private PrototypeInput _input;
+        private AttackAimSolver _aimSolver;
+        private Vector2 _aimFallback = Vector2.right;
+        public Health AimTarget { get; private set; }
         private BlessingCombatRuntime _blessings;
         public void SetBlessingRuntime(BlessingCombatRuntime runtime) => _blessings=runtime;
         private ProstheticCombatRuntime _prosthetics;
@@ -72,6 +75,7 @@ namespace Whisper.Player
             _health = GetComponent<Health>();
             _san = GetComponent<SanState>();
             _input = GetComponent<PrototypeInput>();
+            _aimSolver = new AttackAimSolver(BlockedByWall);
             if (profile == null) _runtimeProfile = ScriptableObject.CreateInstance<CombatProfile>();
             if (enemyLayers.value == 0) enemyLayers = LayerMask.GetMask("Enemy");
         }
@@ -92,11 +96,13 @@ namespace Whisper.Player
             if (IsCharging)
             {
                 if (_startedFrame == Time.frameCount) return;
+                ResolveAim(false);
                 _chargeElapsed += Time.deltaTime;
                 if (_input.SkillReleased || _chargeElapsed >= Profile.chargeDuration) ReleaseSkillCharge();
                 return;
             }
             if (!IsAttacking || _startedFrame == Time.frameCount || Time.unscaledTime < _pauseUntil) return;
+            if (!CurrentMove.aim.snapOnFire) FaceAttackDirection(false);
             var move = CurrentMove;
             var previous = _elapsed;
             _elapsed += Time.deltaTime * AttackSpeedMultiplier;
@@ -160,7 +166,8 @@ namespace Whisper.Player
             _startedFrame = Time.frameCount;
             _chargedMove = null; _chargeElapsed = 0; ReleasedCharge = 0;
             _queuedAttack = false; _elapsed = 0; _hitTargets.Clear();
-            LockDirection();
+            BeginAim();
+            ResolveAim(CurrentMove.aim.snapOnCharge);
             ChargeStarted?.Invoke();
             return true;
         }
@@ -169,6 +176,7 @@ namespace Whisper.Player
         {
             if (!IsCharging) return false;
             if (!CanAct()) { CancelAttack(); return false; }
+            // Resolve again inside StartAttack: the release frame must use the latest target/input.
             StartSkill(ChargeProgress, true);
             return true;
         }
@@ -178,7 +186,7 @@ namespace Whisper.Player
             ReleasedCharge = Mathf.Clamp01(charge);
             var baseMove = Profile.skill;
             _chargedMove = new CombatMove {
-                label=baseMove.label, damage=Mathf.RoundToInt(Mathf.Lerp(baseMove.damage, Profile.chargedSkillDamage, ReleasedCharge)),
+                label=baseMove.label, aim=baseMove.aim, damage=Mathf.RoundToInt(Mathf.Lerp(baseMove.damage, Profile.chargedSkillDamage, ReleasedCharge)),
                 windup=baseMove.windup, active=baseMove.active, recovery=baseMove.recovery,
                 reach=baseMove.reach, radius=baseMove.radius*Mathf.Lerp(1,Profile.chargedRadiusMultiplier,ReleasedCharge),
                 knockback=baseMove.knockback*Mathf.Lerp(1,1.2f,ReleasedCharge), stagger=baseMove.stagger,
@@ -197,21 +205,46 @@ namespace Whisper.Player
             _startedFrame = Time.frameCount;
             _elapsed = 0; _lungeUsed = 0; _activeOpened = false; _queuedAttack = false; _impactConfirmed = false; _hitTargets.Clear();
             if (!skill) { ReleasedCharge = 0; _chargedMove = null; }
-            if (!keepDirection) LockDirection();
+            if (!keepDirection) BeginAim();
+            ResolveAim(CurrentMove.aim.snapOnFire, applySanDeviation: true);
             if (dashAttack) _health.EndDashInvulnerability();
             _blessings?.BeginAttack();
             Attacked?.Invoke();
         }
 
-        private void LockDirection()
+        private void BeginAim()
         {
-            var fallback = _input.Move.sqrMagnitude > .01f ? _input.Move : _controller.Facing;
-            AttackDirection = _input.AimDirection(transform.position, fallback).normalized;
-            if (AttackDirection.sqrMagnitude < .1f) AttackDirection = Vector2.right;
-            if (_san != null && _san.Current > 0 && _san.Current < 25)
+            // Keep the input baseline separate from the direction produced by soft lock.
+            _aimFallback = _input.Move.sqrMagnitude > .01f ? _input.Move.normalized : _controller.Facing;
+            if (Time.time - _finishedAt > Profile.comboGrace) AimTarget = null;
+        }
+
+        private void ResolveAim(bool snap, bool applySanDeviation = false)
+        {
+            var aim = CurrentMove.aim;
+            var settings = Profile.aimAssist;
+            var fallback = _input.Move.sqrMagnitude > .01f ? _input.Move.normalized : _aimFallback;
+            bool cursorOverride = !_input.UsesGamepad && settings.attackAtCursor;
+            var baseline = _input.AimDirection(transform.position, fallback, cursorOverride || aim.useMouseDirection || aim.manualAiming);
+            // Remember explicit input, never the solver's target direction. Releasing a stick/key
+            // during charge retains the most recent aim rather than the initial charge direction.
+            _aimFallback = baseline;
+            var result = _aimSolver.Resolve(transform.position, baseline, _health, enemyLayers,
+                IsWhirlFinisher ? null : aim, settings, AimTarget, cursorOverride);
+            AimTarget = result.Target;
+            AttackDirection = result.Direction;
+            if (applySanDeviation && _san != null && _san.Current > 0 && _san.Current < 25)
                 AttackDirection = SanGameplayRules.DeviateAttack(AttackDirection, _san.Current,
                     _sanRandom.NextDouble(), _sanRandom.NextDouble());
-            _controller.Face(AttackDirection);
+            FaceAttackDirection(snap);
+        }
+
+        private void FaceAttackDirection(bool snap)
+        {
+            var angle = Mathf.Atan2(_controller.Facing.y, _controller.Facing.x) * Mathf.Rad2Deg;
+            var targetAngle = Mathf.Atan2(AttackDirection.y, AttackDirection.x) * Mathf.Rad2Deg;
+            angle = snap ? targetAngle : Mathf.MoveTowardsAngle(angle, targetAngle, CurrentMove.aim.turnSpeed * Time.deltaTime);
+            _controller.Face(new Vector2(Mathf.Cos(angle * Mathf.Deg2Rad), Mathf.Sin(angle * Mathf.Deg2Rad)));
         }
 
         private void ResolveHits(CombatMove move)
@@ -281,6 +314,7 @@ namespace Whisper.Player
             bool wasActive = IsAttacking;
             IsAttacking = false; IsSkill = false; IsProstheticSkill = false; IsCharging = false; IsDashAttack = false; _chargeElapsed = 0; ReleasedCharge = 0;
             _chargedMove = null; _queuedAttack = false; _lastStep = -1; _finishedAt = -100;
+            AimTarget = null;
             _pauseUntil = 0;
             if (_controller != null) _controller.ClearImpactPause();
             if (wasActive) AttackEnded?.Invoke();

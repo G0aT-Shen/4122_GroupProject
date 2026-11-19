@@ -1,0 +1,29 @@
+{
+  "author": "Shen Hanyang",
+  "text": "绳还系着。雾里像有人等你。",
+  "method": "Production BeginNpcDialogue with all other sources temporarily muted; final AudioListener output measured against the same voice muted control; all mute states restored.",
+  "windows": [
+    {
+      "muted": false,
+      "clip": "ferryman_d62a88182c82e834",
+      "sourceRmsMax": 0.07272261885691135,
+      "listenerRmsMax": 0.07272261885691135,
+      "sourceGain": 0.707945764,
+      "masterGain": 1.0,
+      "firstSample": 3072,
+      "lastSample": 19968
+    },
+    {
+      "muted": true,
+      "clip": "ferryman_d62a88182c82e834",
+      "sourceRmsMax": 0.0,
+      "listenerRmsMax": 0.0,
+      "sourceGain": 0.707945764,
+      "masterGain": 1.0,
+      "firstSample": 23552,
+      "lastSample": 32256
+    }
+  ],
+  "passed": true,
+  "subjectiveListeningPerformed": false
+}

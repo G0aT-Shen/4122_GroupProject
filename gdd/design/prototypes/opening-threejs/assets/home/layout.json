@@ -1,0 +1,1646 @@
+{
+  "author": "Shen Hanyang",
+  "date": "2026-10-20",
+  "canvasPx": [
+    1536,
+    1024
+  ],
+  "pixelsPerUnit": 48,
+  "originPx": {
+    "x": 768,
+    "y": 512
+  },
+  "source": "gdd/design/art/source/home_2026_10_20/home-square-furnished.png",
+  "arrivalPx": {
+    "x": 406,
+    "y": 641
+  },
+  "walkablePolygonPx": {
+    "points": [
+      {
+        "x": 83,
+        "y": 441
+      },
+      {
+        "x": 768,
+        "y": 119
+      },
+      {
+        "x": 1459,
+        "y": 442
+      },
+      {
+        "x": 1393,
+        "y": 486
+      },
+      {
+        "x": 1307,
+        "y": 538
+      },
+      {
+        "x": 1190,
+        "y": 606
+      },
+      {
+        "x": 1192,
+        "y": 624
+      },
+      {
+        "x": 1374,
+        "y": 719
+      },
+      {
+        "x": 1376,
+        "y": 753
+      },
+      {
+        "x": 1322,
+        "y": 779
+      },
+      {
+        "x": 1110,
+        "y": 665
+      },
+      {
+        "x": 1095,
+        "y": 685
+      },
+      {
+        "x": 991,
+        "y": 738
+      },
+      {
+        "x": 891,
+        "y": 791
+      },
+      {
+        "x": 787,
+        "y": 845
+      },
+      {
+        "x": 715,
+        "y": 806
+      },
+      {
+        "x": 610,
+        "y": 751
+      },
+      {
+        "x": 510,
+        "y": 697
+      },
+      {
+        "x": 486,
+        "y": 713
+      },
+      {
+        "x": 297,
+        "y": 620
+      },
+      {
+        "x": 318,
+        "y": 604
+      },
+      {
+        "x": 238,
+        "y": 562
+      },
+      {
+        "x": 151,
+        "y": 516
+      },
+      {
+        "x": 81,
+        "y": 476
+      }
+    ]
+  },
+  "obstacles": [
+    {
+      "id": "surgery_chair",
+      "points": [
+        {
+          "x": 310,
+          "y": 341
+        },
+        {
+          "x": 331,
+          "y": 329
+        },
+        {
+          "x": 400,
+          "y": 365
+        },
+        {
+          "x": 373,
+          "y": 387
+        }
+      ]
+    },
+    {
+      "id": "workbench",
+      "points": [
+        {
+          "x": 340,
+          "y": 284
+        },
+        {
+          "x": 405,
+          "y": 253
+        },
+        {
+          "x": 438,
+          "y": 272
+        },
+        {
+          "x": 437,
+          "y": 305
+        },
+        {
+          "x": 376,
+          "y": 331
+        },
+        {
+          "x": 347,
+          "y": 311
+        }
+      ]
+    },
+    {
+      "id": "parts_cabinet",
+      "points": [
+        {
+          "x": 446,
+          "y": 252
+        },
+        {
+          "x": 487,
+          "y": 233
+        },
+        {
+          "x": 511,
+          "y": 247
+        },
+        {
+          "x": 505,
+          "y": 282
+        },
+        {
+          "x": 467,
+          "y": 299
+        },
+        {
+          "x": 445,
+          "y": 284
+        }
+      ]
+    },
+    {
+      "id": "sealed_niches",
+      "points": [
+        {
+          "x": 635,
+          "y": 176
+        },
+        {
+          "x": 680,
+          "y": 154
+        },
+        {
+          "x": 739,
+          "y": 171
+        },
+        {
+          "x": 769,
+          "y": 151
+        },
+        {
+          "x": 808,
+          "y": 172
+        },
+        {
+          "x": 852,
+          "y": 156
+        },
+        {
+          "x": 891,
+          "y": 185
+        },
+        {
+          "x": 849,
+          "y": 219
+        },
+        {
+          "x": 769,
+          "y": 193
+        },
+        {
+          "x": 685,
+          "y": 220
+        }
+      ]
+    },
+    {
+      "id": "bookshelf",
+      "points": [
+        {
+          "x": 1033,
+          "y": 248
+        },
+        {
+          "x": 1077,
+          "y": 227
+        },
+        {
+          "x": 1112,
+          "y": 244
+        },
+        {
+          "x": 1109,
+          "y": 282
+        },
+        {
+          "x": 1063,
+          "y": 304
+        },
+        {
+          "x": 1032,
+          "y": 284
+        }
+      ]
+    },
+    {
+      "id": "study_desk",
+      "points": [
+        {
+          "x": 1060,
+          "y": 301
+        },
+        {
+          "x": 1129,
+          "y": 273
+        },
+        {
+          "x": 1214,
+          "y": 315
+        },
+        {
+          "x": 1211,
+          "y": 366
+        },
+        {
+          "x": 1152,
+          "y": 391
+        },
+        {
+          "x": 1080,
+          "y": 356
+        },
+        {
+          "x": 1065,
+          "y": 341
+        }
+      ]
+    },
+    {
+      "id": "study_globe_cabinet",
+      "points": [
+        {
+          "x": 1210,
+          "y": 324
+        },
+        {
+          "x": 1230,
+          "y": 313
+        },
+        {
+          "x": 1257,
+          "y": 327
+        },
+        {
+          "x": 1255,
+          "y": 364
+        },
+        {
+          "x": 1233,
+          "y": 376
+        },
+        {
+          "x": 1209,
+          "y": 361
+        }
+      ]
+    },
+    {
+      "id": "study_chest",
+      "points": [
+        {
+          "x": 1245,
+          "y": 377
+        },
+        {
+          "x": 1274,
+          "y": 363
+        },
+        {
+          "x": 1295,
+          "y": 377
+        },
+        {
+          "x": 1290,
+          "y": 398
+        },
+        {
+          "x": 1266,
+          "y": 410
+        },
+        {
+          "x": 1244,
+          "y": 395
+        }
+      ]
+    },
+    {
+      "id": "lamp",
+      "points": [
+        {
+          "x": 741,
+          "y": 444
+        },
+        {
+          "x": 766,
+          "y": 429
+        },
+        {
+          "x": 797,
+          "y": 444
+        },
+        {
+          "x": 769,
+          "y": 468
+        }
+      ]
+    },
+    {
+      "id": "arrival_rack",
+      "points": [
+        {
+          "x": 333,
+          "y": 603
+        },
+        {
+          "x": 365,
+          "y": 585
+        },
+        {
+          "x": 391,
+          "y": 600
+        },
+        {
+          "x": 384,
+          "y": 630
+        },
+        {
+          "x": 355,
+          "y": 642
+        },
+        {
+          "x": 334,
+          "y": 623
+        }
+      ]
+    },
+    {
+      "id": "clinic_front_west",
+      "points": [
+        {
+          "x": 265,
+          "y": 374
+        },
+        {
+          "x": 385,
+          "y": 435
+        },
+        {
+          "x": 397,
+          "y": 430
+        },
+        {
+          "x": 277,
+          "y": 367
+        }
+      ]
+    },
+    {
+      "id": "clinic_front_east",
+      "points": [
+        {
+          "x": 546,
+          "y": 376
+        },
+        {
+          "x": 649,
+          "y": 324
+        },
+        {
+          "x": 649,
+          "y": 309
+        },
+        {
+          "x": 545,
+          "y": 362
+        }
+      ]
+    },
+    {
+      "id": "shrine_west",
+      "points": [
+        {
+          "x": 540,
+          "y": 249
+        },
+        {
+          "x": 646,
+          "y": 302
+        },
+        {
+          "x": 657,
+          "y": 296
+        },
+        {
+          "x": 551,
+          "y": 243
+        }
+      ]
+    },
+    {
+      "id": "shrine_east",
+      "points": [
+        {
+          "x": 883,
+          "y": 302
+        },
+        {
+          "x": 1002,
+          "y": 245
+        },
+        {
+          "x": 991,
+          "y": 239
+        },
+        {
+          "x": 874,
+          "y": 293
+        }
+      ]
+    },
+    {
+      "id": "study_front_west",
+      "points": [
+        {
+          "x": 883,
+          "y": 324
+        },
+        {
+          "x": 980,
+          "y": 374
+        },
+        {
+          "x": 991,
+          "y": 369
+        },
+        {
+          "x": 894,
+          "y": 317
+        }
+      ]
+    },
+    {
+      "id": "study_front_east",
+      "points": [
+        {
+          "x": 1147,
+          "y": 436
+        },
+        {
+          "x": 1241,
+          "y": 389
+        },
+        {
+          "x": 1240,
+          "y": 376
+        },
+        {
+          "x": 1138,
+          "y": 427
+        }
+      ]
+    },
+    {
+      "id": "pier_lantern",
+      "points": [
+        {
+          "x": 1354,
+          "y": 707
+        },
+        {
+          "x": 1370,
+          "y": 699
+        },
+        {
+          "x": 1382,
+          "y": 708
+        },
+        {
+          "x": 1379,
+          "y": 725
+        },
+        {
+          "x": 1365,
+          "y": 731
+        },
+        {
+          "x": 1354,
+          "y": 723
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "id": "ground",
+      "resource": "Home/layers/ground",
+      "rectPx": [
+        0,
+        0,
+        1536,
+        1024
+      ],
+      "footPx": {
+        "x": 768,
+        "y": 512
+      },
+      "sorting": "ground",
+      "order": -1000,
+      "group": "environment"
+    },
+    {
+      "id": "boat_front",
+      "resource": "Home/layers/boat_front",
+      "rectPx": [
+        1372,
+        762,
+        122,
+        66
+      ],
+      "footPx": {
+        "x": 1434,
+        "y": 785
+      },
+      "sorting": "fixed",
+      "order": 20,
+      "group": "boat"
+    },
+    {
+      "id": "boat_rear",
+      "resource": "Home/layers/boat_rear",
+      "rectPx": [
+        1370,
+        727,
+        125,
+        99
+      ],
+      "footPx": {
+        "x": 1434,
+        "y": 785
+      },
+      "sorting": "fixed",
+      "order": 0,
+      "group": "boat"
+    },
+    {
+      "id": "mooring_rope",
+      "resource": "Home/layers/mooring_rope",
+      "rectPx": [
+        1342,
+        753,
+        33,
+        45
+      ],
+      "footPx": {
+        "x": 1363,
+        "y": 795
+      },
+      "sorting": "y",
+      "order": 0,
+      "group": "mooring"
+    },
+    {
+      "id": "surgery_chair",
+      "resource": "Home/layers/surgery_chair",
+      "rectPx": [
+        281,
+        268,
+        128,
+        123
+      ],
+      "footPx": {
+        "x": 360,
+        "y": 380
+      },
+      "sorting": "y",
+      "order": 0,
+      "group": "environment"
+    },
+    {
+      "id": "workbench",
+      "resource": "Home/layers/workbench",
+      "rectPx": [
+        337,
+        214,
+        105,
+        117
+      ],
+      "footPx": {
+        "x": 389,
+        "y": 326
+      },
+      "sorting": "y",
+      "order": 0,
+      "group": "environment"
+    },
+    {
+      "id": "parts_cabinet",
+      "resource": "Home/layers/parts_cabinet",
+      "rectPx": [
+        441,
+        182,
+        93,
+        119
+      ],
+      "footPx": {
+        "x": 480,
+        "y": 287
+      },
+      "sorting": "y",
+      "order": 0,
+      "group": "environment"
+    },
+    {
+      "id": "sealed_niches",
+      "resource": "Home/layers/sealed_niches",
+      "rectPx": [
+        638,
+        66,
+        256,
+        158
+      ],
+      "footPx": {
+        "x": 768,
+        "y": 211
+      },
+      "sorting": "y",
+      "order": 0,
+      "group": "environment"
+    },
+    {
+      "id": "bookshelf",
+      "resource": "Home/layers/bookshelf",
+      "rectPx": [
+        1001,
+        186,
+        112,
+        118
+      ],
+      "footPx": {
+        "x": 1069,
+        "y": 295
+      },
+      "sorting": "y",
+      "order": 0,
+      "group": "environment"
+    },
+    {
+      "id": "study_desk",
+      "resource": "Home/layers/study_desk",
+      "rectPx": [
+        1060,
+        239,
+        160,
+        153
+      ],
+      "footPx": {
+        "x": 1141,
+        "y": 382
+      },
+      "sorting": "y",
+      "order": 0,
+      "group": "environment"
+    },
+    {
+      "id": "study_globe_cabinet",
+      "resource": "Home/layers/study_globe_cabinet",
+      "rectPx": [
+        1212,
+        281,
+        47,
+        97
+      ],
+      "footPx": {
+        "x": 1234,
+        "y": 371
+      },
+      "sorting": "y",
+      "order": 0,
+      "group": "environment"
+    },
+    {
+      "id": "study_chest",
+      "resource": "Home/layers/study_chest",
+      "rectPx": [
+        1243,
+        359,
+        55,
+        53
+      ],
+      "footPx": {
+        "x": 1267,
+        "y": 406
+      },
+      "sorting": "y",
+      "order": 0,
+      "group": "environment"
+    },
+    {
+      "id": "lamp",
+      "resource": "Home/layers/lamp",
+      "rectPx": [
+        741,
+        381,
+        59,
+        89
+      ],
+      "footPx": {
+        "x": 768,
+        "y": 465
+      },
+      "sorting": "y",
+      "order": 0,
+      "group": "environment"
+    },
+    {
+      "id": "arrival_rack",
+      "resource": "Home/layers/arrival_rack",
+      "rectPx": [
+        329,
+        555,
+        77,
+        91
+      ],
+      "footPx": {
+        "x": 361,
+        "y": 633
+      },
+      "sorting": "y",
+      "order": 0,
+      "group": "environment"
+    },
+    {
+      "id": "pier_lantern",
+      "resource": "Home/layers/pier_lantern",
+      "rectPx": [
+        1353,
+        665,
+        30,
+        68
+      ],
+      "footPx": {
+        "x": 1367,
+        "y": 726
+      },
+      "sorting": "y",
+      "order": 0,
+      "group": "environment"
+    },
+    {
+      "id": "clinic_front_west_0",
+      "resource": "Home/layers/clinic_front_west_0",
+      "rectPx": [
+        262,
+        335,
+        32,
+        66
+      ],
+      "footPx": {
+        "x": 278,
+        "y": 390.08
+      },
+      "sorting": "y",
+      "order": 0,
+      "group": "environment"
+    },
+    {
+      "id": "clinic_front_west_1",
+      "resource": "Home/layers/clinic_front_west_1",
+      "rectPx": [
+        294,
+        345,
+        32,
+        73
+      ],
+      "footPx": {
+        "x": 310,
+        "y": 406.34
+      },
+      "sorting": "y",
+      "order": 0,
+      "group": "environment"
+    },
+    {
+      "id": "clinic_front_west_2",
+      "resource": "Home/layers/clinic_front_west_2",
+      "rectPx": [
+        326,
+        368,
+        32,
+        66
+      ],
+      "footPx": {
+        "x": 342,
+        "y": 422.61
+      },
+      "sorting": "y",
+      "order": 0,
+      "group": "environment"
+    },
+    {
+      "id": "clinic_front_west_3",
+      "resource": "Home/layers/clinic_front_west_3",
+      "rectPx": [
+        358,
+        385,
+        32,
+        63
+      ],
+      "footPx": {
+        "x": 374,
+        "y": 438.87
+      },
+      "sorting": "y",
+      "order": 0,
+      "group": "environment"
+    },
+    {
+      "id": "clinic_front_west_4",
+      "resource": "Home/layers/clinic_front_west_4",
+      "rectPx": [
+        390,
+        401,
+        9,
+        52
+      ],
+      "footPx": {
+        "x": 398,
+        "y": 451.07
+      },
+      "sorting": "y",
+      "order": 0,
+      "group": "environment"
+    },
+    {
+      "id": "clinic_front_east_0",
+      "resource": "Home/layers/clinic_front_east_0",
+      "rectPx": [
+        537,
+        316,
+        32,
+        74
+      ],
+      "footPx": {
+        "x": 553,
+        "y": 380.38
+      },
+      "sorting": "y",
+      "order": 0,
+      "group": "environment"
+    },
+    {
+      "id": "clinic_front_east_1",
+      "resource": "Home/layers/clinic_front_east_1",
+      "rectPx": [
+        569,
+        300,
+        32,
+        79
+      ],
+      "footPx": {
+        "x": 585,
+        "y": 364.09
+      },
+      "sorting": "y",
+      "order": 0,
+      "group": "environment"
+    },
+    {
+      "id": "clinic_front_east_2",
+      "resource": "Home/layers/clinic_front_east_2",
+      "rectPx": [
+        601,
+        283,
+        32,
+        75
+      ],
+      "footPx": {
+        "x": 617,
+        "y": 347.8
+      },
+      "sorting": "y",
+      "order": 0,
+      "group": "environment"
+    },
+    {
+      "id": "clinic_front_east_3",
+      "resource": "Home/layers/clinic_front_east_3",
+      "rectPx": [
+        633,
+        280,
+        20,
+        57
+      ],
+      "footPx": {
+        "x": 649,
+        "y": 331.51
+      },
+      "sorting": "y",
+      "order": 0,
+      "group": "environment"
+    },
+    {
+      "id": "shrine_west_0",
+      "resource": "Home/layers/shrine_west_0",
+      "rectPx": [
+        532,
+        192,
+        32,
+        81
+      ],
+      "footPx": {
+        "x": 548,
+        "y": 264.82
+      },
+      "sorting": "y",
+      "order": 0,
+      "group": "environment"
+    },
+    {
+      "id": "shrine_west_1",
+      "resource": "Home/layers/shrine_west_1",
+      "rectPx": [
+        564,
+        201,
+        32,
+        89
+      ],
+      "footPx": {
+        "x": 580,
+        "y": 280.26
+      },
+      "sorting": "y",
+      "order": 0,
+      "group": "environment"
+    },
+    {
+      "id": "shrine_west_2",
+      "resource": "Home/layers/shrine_west_2",
+      "rectPx": [
+        596,
+        217,
+        32,
+        80
+      ],
+      "footPx": {
+        "x": 612,
+        "y": 295.7
+      },
+      "sorting": "y",
+      "order": 0,
+      "group": "environment"
+    },
+    {
+      "id": "shrine_west_3",
+      "resource": "Home/layers/shrine_west_3",
+      "rectPx": [
+        628,
+        233,
+        32,
+        80
+      ],
+      "footPx": {
+        "x": 644,
+        "y": 311.14
+      },
+      "sorting": "y",
+      "order": 0,
+      "group": "environment"
+    },
+    {
+      "id": "shrine_west_4",
+      "resource": "Home/layers/shrine_west_4",
+      "rectPx": [
+        660,
+        253,
+        2,
+        68
+      ],
+      "footPx": {
+        "x": 661,
+        "y": 319.34
+      },
+      "sorting": "y",
+      "order": 0,
+      "group": "environment"
+    },
+    {
+      "id": "shrine_east_0",
+      "resource": "Home/layers/shrine_east_0",
+      "rectPx": [
+        872,
+        231,
+        32,
+        85
+      ],
+      "footPx": {
+        "x": 888,
+        "y": 310.63
+      },
+      "sorting": "y",
+      "order": 0,
+      "group": "environment"
+    },
+    {
+      "id": "shrine_east_1",
+      "resource": "Home/layers/shrine_east_1",
+      "rectPx": [
+        904,
+        216,
+        32,
+        92
+      ],
+      "footPx": {
+        "x": 920,
+        "y": 295.01
+      },
+      "sorting": "y",
+      "order": 0,
+      "group": "environment"
+    },
+    {
+      "id": "shrine_east_2",
+      "resource": "Home/layers/shrine_east_2",
+      "rectPx": [
+        936,
+        200,
+        32,
+        92
+      ],
+      "footPx": {
+        "x": 952,
+        "y": 279.39
+      },
+      "sorting": "y",
+      "order": 0,
+      "group": "environment"
+    },
+    {
+      "id": "shrine_east_3",
+      "resource": "Home/layers/shrine_east_3",
+      "rectPx": [
+        968,
+        190,
+        32,
+        86
+      ],
+      "footPx": {
+        "x": 984,
+        "y": 263.76
+      },
+      "sorting": "y",
+      "order": 0,
+      "group": "environment"
+    },
+    {
+      "id": "shrine_east_4",
+      "resource": "Home/layers/shrine_east_4",
+      "rectPx": [
+        1000,
+        196,
+        10,
+        64
+      ],
+      "footPx": {
+        "x": 1009,
+        "y": 251.56
+      },
+      "sorting": "y",
+      "order": 0,
+      "group": "environment"
+    },
+    {
+      "id": "study_front_west_0",
+      "resource": "Home/layers/study_front_west_0",
+      "rectPx": [
+        875,
+        307,
+        32,
+        45
+      ],
+      "footPx": {
+        "x": 891,
+        "y": 343.05
+      },
+      "sorting": "y",
+      "order": 0,
+      "group": "environment"
+    },
+    {
+      "id": "study_front_west_1",
+      "resource": "Home/layers/study_front_west_1",
+      "rectPx": [
+        907,
+        298,
+        32,
+        72
+      ],
+      "footPx": {
+        "x": 923,
+        "y": 359.2
+      },
+      "sorting": "y",
+      "order": 0,
+      "group": "environment"
+    },
+    {
+      "id": "study_front_west_2",
+      "resource": "Home/layers/study_front_west_2",
+      "rectPx": [
+        939,
+        306,
+        32,
+        81
+      ],
+      "footPx": {
+        "x": 955,
+        "y": 375.34
+      },
+      "sorting": "y",
+      "order": 0,
+      "group": "environment"
+    },
+    {
+      "id": "study_front_west_3",
+      "resource": "Home/layers/study_front_west_3",
+      "rectPx": [
+        971,
+        322,
+        24,
+        71
+      ],
+      "footPx": {
+        "x": 987,
+        "y": 391.49
+      },
+      "sorting": "y",
+      "order": 0,
+      "group": "environment"
+    },
+    {
+      "id": "study_front_east_0",
+      "resource": "Home/layers/study_front_east_0",
+      "rectPx": [
+        1133,
+        388,
+        32,
+        61
+      ],
+      "footPx": {
+        "x": 1149,
+        "y": 442.56
+      },
+      "sorting": "y",
+      "order": 0,
+      "group": "environment"
+    },
+    {
+      "id": "study_front_east_1",
+      "resource": "Home/layers/study_front_east_1",
+      "rectPx": [
+        1165,
+        377,
+        32,
+        64
+      ],
+      "footPx": {
+        "x": 1181,
+        "y": 426.71
+      },
+      "sorting": "y",
+      "order": 0,
+      "group": "environment"
+    },
+    {
+      "id": "study_front_east_2",
+      "resource": "Home/layers/study_front_east_2",
+      "rectPx": [
+        1197,
+        367,
+        32,
+        57
+      ],
+      "footPx": {
+        "x": 1213,
+        "y": 410.85
+      },
+      "sorting": "y",
+      "order": 0,
+      "group": "environment"
+    },
+    {
+      "id": "study_front_east_3",
+      "resource": "Home/layers/study_front_east_3",
+      "rectPx": [
+        1229,
+        370,
+        18,
+        36
+      ],
+      "footPx": {
+        "x": 1245,
+        "y": 395.0
+      },
+      "sorting": "y",
+      "order": 0,
+      "group": "environment"
+    },
+    {
+      "id": "quay_west_1",
+      "resource": "Home/layers/quay_west_1",
+      "rectPx": [
+        25,
+        414,
+        138,
+        157
+      ],
+      "footPx": {
+        "x": 98,
+        "y": 505
+      },
+      "sorting": "wall",
+      "order": 0,
+      "group": "environment",
+      "depthLinePx": [
+        {
+          "x": 81,
+          "y": 476
+        },
+        {
+          "x": 151,
+          "y": 516
+        }
+      ]
+    },
+    {
+      "id": "quay_west_2",
+      "resource": "Home/layers/quay_west_2",
+      "rectPx": [
+        144,
+        476,
+        119,
+        145
+      ],
+      "footPx": {
+        "x": 211,
+        "y": 565
+      },
+      "sorting": "wall",
+      "order": 0,
+      "group": "environment",
+      "depthLinePx": [
+        {
+          "x": 151,
+          "y": 516
+        },
+        {
+          "x": 238,
+          "y": 562
+        }
+      ]
+    },
+    {
+      "id": "quay_west_3",
+      "resource": "Home/layers/quay_west_3",
+      "rectPx": [
+        244,
+        538,
+        94,
+        120
+      ],
+      "footPx": {
+        "x": 292,
+        "y": 615
+      },
+      "sorting": "wall",
+      "order": 0,
+      "group": "environment",
+      "depthLinePx": [
+        {
+          "x": 238,
+          "y": 562
+        },
+        {
+          "x": 318,
+          "y": 604
+        }
+      ]
+    },
+    {
+      "id": "quay_southwest",
+      "resource": "Home/layers/quay_southwest",
+      "rectPx": [
+        482,
+        666,
+        321,
+        282
+      ],
+      "footPx": {
+        "x": 660,
+        "y": 828
+      },
+      "sorting": "wall",
+      "order": 0,
+      "group": "environment",
+      "depthLinePx": [
+        {
+          "x": 510,
+          "y": 697
+        },
+        {
+          "x": 610,
+          "y": 751
+        },
+        {
+          "x": 715,
+          "y": 806
+        },
+        {
+          "x": 787,
+          "y": 845
+        }
+      ]
+    },
+    {
+      "id": "quay_southeast",
+      "resource": "Home/layers/quay_southeast",
+      "rectPx": [
+        792,
+        646,
+        336,
+        283
+      ],
+      "footPx": {
+        "x": 970,
+        "y": 818
+      },
+      "sorting": "wall",
+      "order": 0,
+      "group": "environment",
+      "depthLinePx": [
+        {
+          "x": 787,
+          "y": 845
+        },
+        {
+          "x": 891,
+          "y": 791
+        },
+        {
+          "x": 991,
+          "y": 738
+        },
+        {
+          "x": 1095,
+          "y": 685
+        },
+        {
+          "x": 1110,
+          "y": 665
+        }
+      ]
+    },
+    {
+      "id": "quay_east",
+      "resource": "Home/layers/quay_east",
+      "rectPx": [
+        1185,
+        421,
+        321,
+        259
+      ],
+      "footPx": {
+        "x": 1360,
+        "y": 591
+      },
+      "sorting": "wall",
+      "order": 0,
+      "group": "environment",
+      "depthLinePx": [
+        {
+          "x": 1190,
+          "y": 606
+        },
+        {
+          "x": 1307,
+          "y": 538
+        },
+        {
+          "x": 1393,
+          "y": 486
+        },
+        {
+          "x": 1459,
+          "y": 442
+        }
+      ]
+    },
+    {
+      "id": "back_walls",
+      "resource": "Home/layers/back_walls",
+      "rectPx": [
+        27,
+        17,
+        1483,
+        496
+      ],
+      "footPx": {
+        "x": 768,
+        "y": 512
+      },
+      "sorting": "fixed",
+      "order": -500,
+      "group": "environment"
+    }
+  ],
+  "stations": [
+    {
+      "id": "arrival",
+      "name": "回潮台",
+      "pointPx": {
+        "x": 406,
+        "y": 641
+      },
+      "hint": "E · 查看归来记录"
+    },
+    {
+      "id": "clinic",
+      "name": "骸的改造室",
+      "pointPx": {
+        "x": 440,
+        "y": 360
+      },
+      "hint": "E · 与骸交谈"
+    },
+    {
+      "id": "parts_cabinet",
+      "name": "黄铜零件柜",
+      "pointPx": {
+        "x": 518,
+        "y": 315
+      },
+      "hint": "E · 查看材料账册"
+    },
+    {
+      "id": "shrine",
+      "name": "封帘祷室",
+      "pointPx": {
+        "x": 768,
+        "y": 255
+      },
+      "hint": "E · 查看祷室"
+    },
+    {
+      "id": "study",
+      "name": "奈特的调查桌",
+      "pointPx": {
+        "x": 1105,
+        "y": 398
+      },
+      "hint": "E · 阅读调查手记"
+    },
+    {
+      "id": "bookshelf",
+      "name": "调查档案书架",
+      "pointPx": {
+        "x": 1006,
+        "y": 310
+      },
+      "hint": "E · 查看调查档案"
+    },
+    {
+      "id": "lamp",
+      "name": "潮灯庭院",
+      "pointPx": {
+        "x": 768,
+        "y": 500
+      },
+      "hint": "E · 查看潮灯成长"
+    },
+    {
+      "id": "pier",
+      "name": "鸦的渡口",
+      "pointPx": {
+        "x": 1259,
+        "y": 705
+      },
+      "hint": "E · 准备出发"
+    }
+  ],
+  "npcs": [
+    {
+      "id": "doctor",
+      "resource": "Home/npcs/doctor",
+      "footPx": {
+        "x": 474,
+        "y": 345
+      },
+      "scale": 0.78,
+      "spriteSizePx": [
+        160,
+        192
+      ],
+      "spritePivotPx": {
+        "x": 80,
+        "y": 20
+      }
+    },
+    {
+      "id": "ferryman",
+      "resource": "Home/npcs/ferryman",
+      "footPx": {
+        "x": 1302,
+        "y": 710
+      },
+      "scale": 0.78,
+      "spriteSizePx": [
+        160,
+        192
+      ],
+      "spritePivotPx": {
+        "x": 80,
+        "y": 20
+      }
+    }
+  ],
+  "boat": {
+    "footPx": {
+      "x": 1434,
+      "y": 785
+    },
+    "boardingPx": {
+      "x": 1330,
+      "y": 736
+    },
+    "seatPx": {
+      "x": 1450,
+      "y": 796
+    },
+    "ferrymanSeatPx": {
+      "x": 1395,
+      "y": 768
+    },
+    "departureDirectionPx": {
+      "x": 360,
+      "y": 180
+    },
+    "exitPx": {
+      "x": 1815,
+      "y": 976
+    },
+    "layers": [
+      "Home/layers/boat_rear",
+      "Home/layers/boat_front"
+    ],
+    "mooringResource": "Home/layers/mooring_rope",
+    "ferrymanBodyResource": "Home/npcs/ferryman-body",
+    "ferrymanOarResource": "Home/npcs/ferryman-oar",
+    "oarGripPx": {
+      "x": 56,
+      "y": 62
+    }
+  },
+  "limitations": [
+    "Flattened source has no hidden furniture floor; only same-image texture clones repair hidden pixels.",
+    "NPCs have one static southwest facing; body/oar separation enables modest rigid posing, not a supplied animation.",
+    "Polygon cutouts include authored contact shadows; room furniture is not intended to be freely repositioned.",
+    "Source resolution is 1536x1024; no upscaling or newly invented detail.",
+    "In-game camera, path traversal, occlusion and embarkation need runtime verification."
+  ]
+}

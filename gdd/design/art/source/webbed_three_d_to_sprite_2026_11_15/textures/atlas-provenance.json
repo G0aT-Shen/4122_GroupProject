@@ -1,0 +1,209 @@
+{
+  "method": "Existing material patches, nearest valid-pixel fill, source-palette value calibration, reduced microcontrast and mirrored repetition; no full-character projection or generative model",
+  "paletteRoleBases": {
+    "head": [
+      83,
+      111,
+      103
+    ],
+    "back": [
+      69,
+      96,
+      101
+    ],
+    "arm": [
+      70,
+      98,
+      95
+    ],
+    "haunch": [
+      79,
+      107,
+      109
+    ],
+    "palm": [
+      140,
+      139,
+      130
+    ],
+    "belly": [
+      147,
+      142,
+      127
+    ],
+    "cloth": [
+      43,
+      52,
+      75
+    ],
+    "gill": [
+      130,
+      119,
+      112
+    ]
+  },
+  "texelScale": "approximately one source pixel per native world pixel",
+  "patches": {
+    "head": {
+      "reference": "s",
+      "crop": [
+        121,
+        132,
+        135,
+        147
+      ],
+      "atlasBox": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "meanRGB": [
+        82.481689453125,
+        110.5361328125,
+        102.56005859375
+      ]
+    },
+    "back": {
+      "reference": "n",
+      "crop": [
+        112,
+        144,
+        124,
+        160
+      ],
+      "atlasBox": [
+        64,
+        0,
+        128,
+        64
+      ],
+      "meanRGB": [
+        68.6416015625,
+        95.6103515625,
+        100.6748046875
+      ]
+    },
+    "arm": {
+      "reference": "s",
+      "crop": [
+        94,
+        171,
+        99,
+        181
+      ],
+      "atlasBox": [
+        128,
+        0,
+        192,
+        64
+      ],
+      "meanRGB": [
+        69.53125,
+        97.639892578125,
+        94.62353515625
+      ]
+    },
+    "haunch": {
+      "reference": "e",
+      "crop": [
+        104,
+        168,
+        113,
+        179
+      ],
+      "atlasBox": [
+        192,
+        0,
+        256,
+        64
+      ],
+      "meanRGB": [
+        78.503173828125,
+        106.479736328125,
+        108.562744140625
+      ]
+    },
+    "palm": {
+      "reference": "s",
+      "crop": [
+        98,
+        191,
+        107,
+        197
+      ],
+      "atlasBox": [
+        0,
+        64,
+        64,
+        128
+      ],
+      "meanRGB": [
+        139.265625,
+        138.387451171875,
+        129.39013671875
+      ]
+    },
+    "belly": {
+      "reference": "s",
+      "crop": [
+        125,
+        164,
+        130,
+        168
+      ],
+      "atlasBox": [
+        64,
+        64,
+        128,
+        128
+      ],
+      "meanRGB": [
+        146.55078125,
+        141.5,
+        126.51953125
+      ]
+    },
+    "cloth": {
+      "reference": "n",
+      "crop": [
+        120,
+        171,
+        136,
+        184
+      ],
+      "atlasBox": [
+        128,
+        64,
+        192,
+        128
+      ],
+      "meanRGB": [
+        42.552734375,
+        51.544921875,
+        74.5634765625
+      ]
+    },
+    "gill": {
+      "reference": "e",
+      "crop": [
+        143,
+        153,
+        149,
+        157
+      ],
+      "atlasBox": [
+        192,
+        64,
+        256,
+        128
+      ],
+      "meanRGB": [
+        130.3125,
+        119.26171875,
+        112.23046875
+      ]
+    }
+  },
+  "atlasSHA256": "0c89f8b20247d7ac7acc7e122192bd76c9f52c1ce96d1393c48ef3d6c3bad7c9"
+}

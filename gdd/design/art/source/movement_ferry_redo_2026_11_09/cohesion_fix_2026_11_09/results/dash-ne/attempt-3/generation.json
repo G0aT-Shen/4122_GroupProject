@@ -1,0 +1,18 @@
+{
+  "author": "Shen Hanyang",
+  "kind": "animation",
+  "model": "MiniMax H3 Highspeed via ZenMux",
+  "settings": "1:1, 768P, 4 seconds",
+  "sourceURL": "https://video-product.cdn.minimax.io/h3-768p/2026/11/09/style1/461421967962484-1-46adf5bbd6011e34_aigc.mp4",
+  "sourceSha256": "12caaaa0cd147cd532ccd64d1ce6f1662d69cca748a1e797aad1fa8514d7868c",
+  "reference": "results/direction-ne/attempt-2/video-reference-white.png",
+  "referenceSha256": "fd3b4ede143660c4be384374d2f5fbbaaf37b9868b807fe75a4490cb7d2e7825",
+  "referenceNote": "Direction-ne attempt-2 reference uploaded directly to the blank composer; exact dash-only prompt checked before submission.",
+  "prompt": "dash-ne-prompt.txt",
+  "sourceReplacement": true,
+  "motionNote": "Same run/compact low dash style; new generated performance, not original source frame order.",
+  "productionIntegrated": true,
+  "userApproved": false,
+  "status": "integrated_runtime_verified_pending_user_visual_review",
+  "integratedResource": "MovementFerry/dash_ne"
+}

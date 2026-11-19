@@ -1,0 +1,51 @@
+{
+  "author": "Shen Hanyang",
+  "staticArtCandidateOnly": true,
+  "dynamicVerified": false,
+  "measurements": {
+    "legacy_back": {
+      "path": "gdd/design/art/source/movement_ferry_redo_2026_11_09/identity_correction_2026_11_09/references/legacy-walk_b-frame-0.png",
+      "sha256": "3672d280a406f6e407f9176d94e39cac212b23e835433851818ec7320f063770",
+      "size": [
+        256,
+        160
+      ],
+      "bbox": [
+        93,
+        17,
+        169,
+        132
+      ],
+      "height": 115,
+      "opaquePixels": 6030,
+      "bluegrayHeuristicMedianRGB": [
+        66.0,
+        74.0,
+        83.0
+      ],
+      "bluegrayHeuristicY": 73.08819999999999
+    },
+    "ne_reference_candidate": {
+      "path": "gdd/design/art/source/movement_ferry_redo_2026_11_09/cohesion_fix_2026_11_09/results/direction-ne/attempt-1/native-reference.png",
+      "sha256": "0a66274e0fb513c3b1a8ec9eab88ae9da5b69ef4300cc6ee00d6af20bed697c0",
+      "size": [
+        256,
+        160
+      ],
+      "bbox": [
+        93,
+        17,
+        163,
+        133
+      ],
+      "height": 116,
+      "opaquePixels": 5565,
+      "bluegrayHeuristicMedianRGB": [
+        66.0,
+        70.0,
+        80.0
+      ],
+      "bluegrayHeuristicY": 69.83089999999999
+    }
+  }
+}

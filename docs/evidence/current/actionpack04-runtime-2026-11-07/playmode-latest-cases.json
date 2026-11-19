@@ -1,0 +1,1919 @@
+{
+  "method": "Initial complete assembly run, overwritten by the final seven-case weapon fixture and the passing dialogue retry; not a single clean full rerun.",
+  "sourceOrder": [
+    "playmode-initial.json",
+    "weapon-final.json",
+    "dialogue-rerun.json"
+  ],
+  "summary": {
+    "distinctCases": 238,
+    "latestPassed": 238,
+    "latestFailed": 0
+  },
+  "results": [
+    {
+      "FullName": "Whisper.Tests.PlayMode.ActionPack04ResourcesPlayModeTests.InstalledClipsHaveIndependentDirectionsAndUsableSpriteImportSettings",
+      "Status": "Passed",
+      "Duration": 1.9391008,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.BlessingCombatRuntimePlayModeTests.BreakingMistAtFullSanPermanentlyRevealsAndNeverReconceals",
+      "Status": "Passed",
+      "Duration": 6.7207235,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.BlessingCombatRuntimePlayModeTests.BurnRefreshDoesNotPostponeNextTickAndStopsAfterSourceDies",
+      "Status": "Passed",
+      "Duration": 2.2635026,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.BlessingCombatRuntimePlayModeTests.BurningKillSplashesEightDamageToAnotherRegisteredEnemy",
+      "Status": "Passed",
+      "Duration": 0.10966,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.BlessingCombatRuntimePlayModeTests.CurtainHasSeededCriticalsWithoutMakingEveryHitCritical",
+      "Status": "Passed",
+      "Duration": 0.0106025,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.BlessingCombatRuntimePlayModeTests.DashDefenseReducesRealDamageAfterInvulnerabilityEnds",
+      "Status": "Passed",
+      "Duration": 1.6106926,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.BlessingCombatRuntimePlayModeTests.DashPreparesOneCriticalAndBuffIsConsumedByNextAttack",
+      "Status": "Passed",
+      "Duration": 0.0096481,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.BlessingCombatRuntimePlayModeTests.HunterAddsBackAttackBonusToDashCritical",
+      "Status": "Passed",
+      "Duration": 0.0115303,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.BlessingCombatRuntimePlayModeTests.LethalProtectionIsOncePerNodeAndDoesNotRefreshOnRevisit",
+      "Status": "Passed",
+      "Duration": 2.109787,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.BlessingCombatRuntimePlayModeTests.LifestealUsesCreditedDamageAndFiveKillsRecoverExactlyOnce",
+      "Status": "Passed",
+      "Duration": 0.0117549,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.BlessingCombatRuntimePlayModeTests.LowHealthActivatesReverseCandleAndShellOnlyOnceInRoom",
+      "Status": "Passed",
+      "Duration": 0.5119799,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.BlessingCombatRuntimePlayModeTests.MistChoosesAnEligibleSpawnAndNeverDuplicatesWithinTheRoom",
+      "Status": "Passed",
+      "Duration": 0.0342705,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.BlessingCombatRuntimePlayModeTests.MistHasAReadableHarmlessSilhouetteAndCyclesThroughWarnedReveals",
+      "Status": "Passed",
+      "Duration": 6.8112823,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.BlessingCombatRuntimePlayModeTests.MistPursuesWhileConcealedAndPausesOnlyDuringItsRevealWarning",
+      "Status": "Passed",
+      "Duration": 3.4624266,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.BlessingCombatRuntimePlayModeTests.MistSkipsSafeRoomsAndInteractionPointsAndHitsExposeItWithoutAContactAmbush",
+      "Status": "Passed",
+      "Duration": 0.209251,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.BlessingCombatRuntimePlayModeTests.RevealTouchesOnlyMarkedObjectsAndRecoversOncePerNode",
+      "Status": "Passed",
+      "Duration": 0.0091235,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.BlessingCombatRuntimePlayModeTests.SacrificeChargesOnlySuccessfulUsesAndRevisitsKeepRoomStacks",
+      "Status": "Passed",
+      "Duration": 0.0087154,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.BlessingCombatRuntimePlayModeTests.SanDamageBonusesUseDynamicMaximumRatioAndStrictLowBoundary",
+      "Status": "Passed",
+      "Duration": 0.0106948,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.BlessingCombatRuntimePlayModeTests.ShieldAbsorbsActualDamageAndDoesNotRefreshDuringCooldown",
+      "Status": "Passed",
+      "Duration": 0.5115589,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.BlessingCombatRuntimePlayModeTests.ThreeConsecutiveHitsPrepareOnlyTheNextHungerBonus",
+      "Status": "Passed",
+      "Duration": 0.0100237,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.BlessingCombatRuntimePlayModeTests.VeilHidesOutOfCombatAndAttackRevealsPlayer",
+      "Status": "Passed",
+      "Duration": 3.1103361,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.BossCathedralRebuildPlayModeTests.RegisteredCoverAndWallHardwareRemainReachableAndRenderAtTwoAspects",
+      "Status": "Passed",
+      "Duration": 2.6222148,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.BossModalDialoguePlayModeTests.AnExchangeUsesTheDivineLayoutAndFreezesCombatUntilTheLastManualConfirmation",
+      "Status": "Passed",
+      "Duration": 5.4647524,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.BossModalDialoguePlayModeTests.BossAndPlayerRecordingsSwitchWithTheVisibleSentenceAndStopOnDeath",
+      "Status": "Passed",
+      "Duration": 0.6775721,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.BossModalDialoguePlayModeTests.EveryPhaseCanSupersedeThePreviousExchangeAndDeathOrRestartNeverLeavesAPauseLock",
+      "Status": "Passed",
+      "Duration": 0.991158,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.BossModalDialoguePlayModeTests.KeyboardAndGamepadRequireAReleasedConfirmationForEachSentence",
+      "Status": "Passed",
+      "Duration": 1.2417248,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.BossModalDialoguePlayModeTests.PlayerAndCounterpartReuseOneLeftPortraitSlotForBothDivinePhasesAndTheBoss",
+      "Status": "Passed",
+      "Duration": 1.2727681,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.BossModalDialoguePlayModeTests.SettingsAndArchivesCoverTheSamePausedSentenceAndLeavingTheRoomReleasesTheBossPause",
+      "Status": "Passed",
+      "Duration": 0.8038999,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CA01WeaponTrailPlayModeTests.CandidateInteractionsAndDeathsUseAllEightAuthoredDirectionsAndHoldTheFinalPose",
+      "Status": "Passed",
+      "Duration": 10.2035198,
+      "Message": null,
+      "StackTrace": null,
+      "source": "weapon-final.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CA01WeaponTrailPlayModeTests.CandidateRendKeepsItsForwardFootprintWithoutTheChargeExplosion",
+      "Status": "Passed",
+      "Duration": 0.2677918,
+      "Message": null,
+      "StackTrace": null,
+      "source": "weapon-final.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CA01WeaponTrailPlayModeTests.CandidateWhirlKeepsItsCircularFootprintAndOneGroundDustImpact",
+      "Status": "Passed",
+      "Duration": 0.7743337,
+      "Message": null,
+      "StackTrace": null,
+      "source": "weapon-final.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CA01WeaponTrailPlayModeTests.ComboChangesSourceClipAndEarlyDashCancelLeavesNoWeaponTrace",
+      "Status": "Passed",
+      "Duration": 0.8182366,
+      "Message": null,
+      "StackTrace": null,
+      "source": "weapon-final.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CA01WeaponTrailPlayModeTests.RealSkillGroundImpactUsesTheRenderedWeaponTipOnceAndPendingCallbacksCannotLeak",
+      "Status": "Passed",
+      "Duration": 0.2412036,
+      "Message": null,
+      "StackTrace": null,
+      "source": "weapon-final.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CA01WeaponTrailPlayModeTests.RetiredComparisonKeysKeepCurrentContactFrameAndCancelClearsIt",
+      "Status": "Passed",
+      "Duration": 0.1859608,
+      "Message": null,
+      "StackTrace": null,
+      "source": "weapon-final.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CA01WeaponTrailPlayModeTests.SkillContactTracksTheActualMirroredHeroFrameAndHoldsDuringImpactStop",
+      "Status": "Passed",
+      "Duration": 0.8398847,
+      "Message": null,
+      "StackTrace": null,
+      "source": "weapon-final.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CampaignMusicPlayModeTests.BossOnlySwitchesToVeilAtItsThirdPhaseAndStopsBeforeVictoryReward",
+      "Status": "Passed",
+      "Duration": 3.869311,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CampaignMusicPlayModeTests.DeathFadesOutAndRapidRestartsOrHudReenableKeepExactlyTwoMusicSources",
+      "Status": "Passed",
+      "Duration": 3.5431316,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CampaignMusicPlayModeTests.EntranceThenTwoCombatWavesKeepOneCombatCueUntilTheRoomIsCleared",
+      "Status": "Passed",
+      "Duration": 2.1544549,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CampaignMusicPlayModeTests.LaterEncountersResumeCombatAfterExplorationHasReleasedItsDeck",
+      "Status": "Passed",
+      "Duration": 6.0994556,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CampaignMusicPlayModeTests.MusicSliderControlsBothCrossfadeSourcesAndMenuKeepsTheCueRunningAtLowerGain",
+      "Status": "Passed",
+      "Duration": 6.3100491,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CampaignMusicPlayModeTests.OversizedHitRevealsAndHealsTrueFormBeforeASecondHitCanDefeatIt",
+      "Status": "Passed",
+      "Duration": 0.2175625,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CampaignNarrativePlayModeTests.BossDeathIsDurableBeforeRewardAndVictoryReturnsThroughTheRealButton",
+      "Status": "Passed",
+      "Duration": 1.4260103,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CampaignNarrativePlayModeTests.CancelledConversationResumesItsLineAndOtherGodsKeepTheirOwnFirstMeeting",
+      "Status": "Passed",
+      "Duration": 1.2238485,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CampaignNarrativePlayModeTests.CompletedConversationsRevealNamesOnTheSecondMeetingWithoutChangingSeededRewards",
+      "Status": "Passed",
+      "Duration": 1.3231556,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CampaignNarrativePlayModeTests.DebugDefeatCannotCreatePermanentIncomeOrADeathFragment",
+      "Status": "Passed",
+      "Duration": 0.3176135,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CampaignNarrativePlayModeTests.DebugDivineMeetingsAdvanceLocallyWithoutWritingPermanentProgress",
+      "Status": "Passed",
+      "Duration": 1.0274075,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CampaignNarrativePlayModeTests.FailedBossRecordAndVictoryWritesRetryBeforeHomeAndSurviveReload",
+      "Status": "Passed",
+      "Duration": 1.2502115,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CampaignNarrativePlayModeTests.FailedCombatAndDeathWritesRetryAsDeathAndSettleEarnedPageOnce",
+      "Status": "Passed",
+      "Duration": 0.5085966,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CampaignNarrativePlayModeTests.GamepadArchiveReadNeedsReleaseBeforeReturningToTheList",
+      "Status": "Passed",
+      "Duration": 0.316887,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CampaignNarrativePlayModeTests.GamepadHomeMenuSelectsSettingsAndReturnsWithoutKeyboard",
+      "Status": "Passed",
+      "Duration": 0.2501772,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CampaignNarrativePlayModeTests.NewProfileStartsInWalkableHomeAndRealPanelsDepartExactlyOnce",
+      "Status": "Passed",
+      "Duration": 7.5328081,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CampaignNarrativePlayModeTests.RealCombatDeathHomePurchaseAndReloadKeepOneSettlementAnd105San",
+      "Status": "Passed",
+      "Duration": 7.5506252,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CampaignNarrativePlayModeTests.ReloadSettlesPersistedCombatIncomeOnceWithoutCountingADeath",
+      "Status": "Passed",
+      "Duration": 0.6369152,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CampaignNarrativePlayModeTests.ReopeningAnOlderGiftRefreshesItsConversationAfterAnotherGiftCompletedThatMeeting",
+      "Status": "Passed",
+      "Duration": 1.0285319,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CampaignNarrativePlayModeTests.ReturningHomeDuringDivineDialogueClearsTheVoiceModalAndWorldLock",
+      "Status": "Passed",
+      "Duration": 0.2505466,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CampaignPostVictoryPlayModeTests.BossAndNateExchangeWordsAtActualPhasesWithAnEmptyBossPortrait",
+      "Status": "Passed",
+      "Duration": 1.5459459,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CampaignPostVictoryPlayModeTests.CompletedAcquisitionExchangeRepeatsOnNextDepartureAndLateFactsOverrideIt",
+      "Status": "Passed",
+      "Duration": 10.7670437,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CampaignPostVictoryPlayModeTests.EveryBossPhaseUsesTheKnownStageAndDoesNotChangeMidEncounter",
+      "Status": "Passed",
+      "Duration": 2.9289044,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CampaignPostVictoryPlayModeTests.InvestigationReturnKeyWorksWithArchiveOpenAndResetsForNextRun",
+      "Status": "Passed",
+      "Duration": 2.6906249,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CampaignPostVictoryPlayModeTests.PostVictoryCluesStayReachableAndFixedAndCloseTheWindowOnlyAtTheFinalEvidence",
+      "Status": "Passed",
+      "Duration": 9.0783981,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CampaignPostVictoryPlayModeTests.VictoryInvestigationWaitsForAcquisitionDialogueAndKeepsWalkingWithoutCombatOrRespawn",
+      "Status": "Passed",
+      "Duration": 2.7932567,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CampaignProgressionPlayModeTests.ChestRiskAndSafeRewardAreMutuallyExclusiveAndPriceIsNeverClampedAway",
+      "Status": "Passed",
+      "Duration": 0.2239449,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CampaignProgressionPlayModeTests.LegacyCombatRewardUsesAFixedReachablePointWhenItsMetadataHasNoRewardMarker",
+      "Status": "Passed",
+      "Duration": 0.2338422,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CampaignProgressionPlayModeTests.LowSanContinuedExplorationKeepsOneRecoveryUntilBossCommit",
+      "Status": "Passed",
+      "Duration": 0.2381653,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CampaignProgressionPlayModeTests.MarkersExposeCourtyardAndSupplyInteractionThenHideForTheModal",
+      "Status": "Passed",
+      "Duration": 0.2991968,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CampaignProgressionPlayModeTests.ShopAndRestArtworkStayOpaqueWhenTheirPixelsCoverThePlayer",
+      "Status": "Passed",
+      "Duration": 0.2405965,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CampaignProgressionPlayModeTests.ShopConsumesEarnedCoinsOnceAndCancellationOrInsufficientFundsCostsNothing",
+      "Status": "Passed",
+      "Duration": 0.2506235,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CampaignStartMenuPlayModeTests.DoubleClickingStartOnlyRevealsTheExistingHomeAndPreservesProgress",
+      "Status": "Passed",
+      "Duration": 0.2432167,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CampaignStartMenuPlayModeTests.HeldEnterAtStartupNeedsReleaseBeforeAFreshKeyboardConfirmation",
+      "Status": "Passed",
+      "Duration": 0.5734045,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CampaignStartMenuPlayModeTests.HeldGamepadSubmitAtStartupNeedsReleaseBeforeAFreshGamepadConfirmation",
+      "Status": "Passed",
+      "Duration": 0.5756975,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CampaignStartMenuPlayModeTests.StartupCanvasAndSettingsKeepThePreparedHomeLockedWithoutCreatingRun",
+      "Status": "Passed",
+      "Duration": 0.2182225,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CampaignStartMenuPlayModeTests.TitleToHomeThenActualPierConversationDepartsOnceToWorldBlessing",
+      "Status": "Passed",
+      "Duration": 7.2093158,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CampaignUiPlayModeTests.ASecondGiftFromTheSameGodStillBeginsWithDialogue",
+      "Status": "Passed",
+      "Duration": 0.524724,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CampaignUiPlayModeTests.BossHudTracksHealthAndLatchedTrueFormAfterHealing",
+      "Status": "Passed",
+      "Duration": 0.5252732,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CampaignUiPlayModeTests.BrowsingDoesNotChargeAndCardClickAcceptsExactlyOnceWithAProtectedAcquisition",
+      "Status": "Passed",
+      "Duration": 0.9667007,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CampaignUiPlayModeTests.CancelReopenAndRestartsKeepTheCorrectRewardSnapshot",
+      "Status": "Passed",
+      "Duration": 0.8887284,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CampaignUiPlayModeTests.CanvasHasOneEventSystemAndReadableFontsWithControlsInsideViewport",
+      "Status": "Passed",
+      "Duration": 0.4947674,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CampaignUiPlayModeTests.ClosingSettingsPreservesRewardPauseAndDisableRestoresFallback",
+      "Status": "Passed",
+      "Duration": 0.5075348,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CampaignUiPlayModeTests.CrossGodAcceptanceKeepsItsOpeningAndClosingTheExtraExchangeKeepsTheGift",
+      "Status": "Passed",
+      "Duration": 1.8701359,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CampaignUiPlayModeTests.DialogueWaitsForConfirmationAndHeldEnterCannotSkipTheProtagonistReply",
+      "Status": "Passed",
+      "Duration": 1.6811162,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CampaignUiPlayModeTests.EveryGodNameplateOmitsTheFormerDecorativeQuote",
+      "Status": "Passed",
+      "Duration": 1.4462289,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CampaignUiPlayModeTests.ExhaustedPoolCompletesEntranceWithoutInvisibleModal",
+      "Status": "Passed",
+      "Duration": 0.5113717,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CampaignUiPlayModeTests.GamepadDirectionBrowsesAndSouthButtonConfirmsOnce",
+      "Status": "Passed",
+      "Duration": 0.5187874,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CampaignUiPlayModeTests.GamepadSelectsRoomAndRestartsAfterDeathWithoutKeyboard",
+      "Status": "Passed",
+      "Duration": 0.5668663,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CampaignUiPlayModeTests.GamepadSettingsAdjustsValuesNavigatesAndReturnsWithoutDoubleSubmit",
+      "Status": "Passed",
+      "Duration": 0.5436764,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CampaignUiPlayModeTests.GlobalCommandsSurviveMapChangesAndDisableWithTheComponent",
+      "Status": "Passed",
+      "Duration": 0.5084684,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CampaignUiPlayModeTests.HeldEscapeDoesNotOpenSettingsAfterCancellingReward",
+      "Status": "Passed",
+      "Duration": 0.5021053,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CampaignUiPlayModeTests.HudReflectsActualDashChargeSkillAndProstheticCooldowns",
+      "Status": "Passed",
+      "Duration": 0.7674364,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CampaignUiPlayModeTests.MouseHoverBrowsesAndOneClickAcceptsThroughTheInputModule",
+      "Status": "Passed",
+      "Duration": 0.9634102,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CampaignUiPlayModeTests.NumericKeyBrowsesWithoutConfirmingAndAcceptanceBlocksGameplayInput",
+      "Status": "Passed",
+      "Duration": 0.9674711,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CampaignUiPlayModeTests.SelectionCostReachingZeroSanDiscardsAcquisitionDialogueWithoutBlockingRestTransfer",
+      "Status": "Passed",
+      "Duration": 0.83566,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CampaignUiPlayModeTests.ThirdGodExchangeUsesBothHeldGodsAndNewRunDiscardsItsReceiptAndPresentation",
+      "Status": "Passed",
+      "Duration": 1.4467775,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CampaignUiPlayModeTests.ZeroSanInterruptsTheRewardWithoutClaimingItAndReturnsToRest",
+      "Status": "Passed",
+      "Duration": 0.5139945,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CombatArtworkPlayModeTests.ActualCombatRoomKeepsCollisionAndOpensGateOnlyAfterReward",
+      "Status": "Passed",
+      "Duration": 0.2339502,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CombatPlayModeTests.ArcDoesNotHitBehindAndReturnHookPullsEnemy",
+      "Status": "Passed",
+      "Duration": 0.4723295,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CombatPlayModeTests.AttackWaitsForImpactAndDeduplicatesMultipleColliders",
+      "Status": "Passed",
+      "Duration": 0.3609241,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CombatPlayModeTests.BufferedComboRunsThreeDistinctStrikesAndResets",
+      "Status": "Passed",
+      "Duration": 1.3119143,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CombatPlayModeTests.ChargeDashAndUiCancellationNeverReleaseOrSpendCooldown",
+      "Status": "Passed",
+      "Duration": 1.1491671,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CombatPlayModeTests.ChargeDoesNoEarlyDamageAndFullChargeAutoReleases",
+      "Status": "Passed",
+      "Duration": 1.2394812,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CombatPlayModeTests.CurrentMotionHoldsChargeAndContactDuringHitStop",
+      "Status": "Passed",
+      "Duration": 1.2182992,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CombatPlayModeTests.DashAttackHitsOnceAndOnlyRemovesDashProtection",
+      "Status": "Passed",
+      "Duration": 0.3169982,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CombatPlayModeTests.DashCancelsWindupWithoutPhantomHit",
+      "Status": "Passed",
+      "Duration": 0.5109426,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CombatPlayModeTests.DashInputSurvivesImpactPauseUntilCancelWindow",
+      "Status": "Passed",
+      "Duration": 0.4333031,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CombatPlayModeTests.DashMovesStopsAtWallAndHasBoundedInvulnerability",
+      "Status": "Passed",
+      "Duration": 0.2859851,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CombatPlayModeTests.DashPhasesEnemiesButStopsAtWallAndRestoresCollisionMask",
+      "Status": "Passed",
+      "Duration": 0.1713989,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CombatPlayModeTests.EffectsCanDisableAfterTheirPoolWasDestroyed",
+      "Status": "Passed",
+      "Duration": 0.016033,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CombatPlayModeTests.HeldAttackRepeatsComboAndReleaseStopsIt",
+      "Status": "Passed",
+      "Duration": 1.8867593,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CombatPlayModeTests.HurtUiAndDeathCancelBufferedActions",
+      "Status": "Passed",
+      "Duration": 0.3148818,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CombatPlayModeTests.KeyboardQPressAndReleaseActuallyDrivesCharge",
+      "Status": "Passed",
+      "Duration": 0.6391531,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CombatPlayModeTests.KeyboardSpaceActuallyStartsDashAndUiDisablesIt",
+      "Status": "Passed",
+      "Duration": 0.8759959,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CombatPlayModeTests.LateGroupHitDoesNotRepeatImpactFeedback",
+      "Status": "Passed",
+      "Duration": 0.5239098,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CombatPlayModeTests.MeleeAndSkillCannotDamageThroughWalls",
+      "Status": "Passed",
+      "Duration": 0.8528327,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CombatPlayModeTests.PartialChargeReleaseScalesDamageAndLocksDirection",
+      "Status": "Passed",
+      "Duration": 0.8912258,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CombatPlayModeTests.PressDuringWindupCarriesIntoNextComboStep",
+      "Status": "Passed",
+      "Duration": 0.2399716,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CombatPlayModeTests.SkillHasIndependentCooldownAndCannotOverlapDash",
+      "Status": "Passed",
+      "Duration": 0.5873691,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CombatPlayModeTests.TwoDashesTravelExactDistanceAndRechargeOneAtATime",
+      "Status": "Passed",
+      "Duration": 1.4951891,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CourtyardInteractionPlayModeTests.ArrivalIsWalkableAndTheSameWorldGiftOnlyOpensWhenENearbyIsPressed",
+      "Status": "Passed",
+      "Duration": 0.6965815,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CourtyardInteractionPlayModeTests.CanceledRewardRequiresAltarAndLockedGateCannotTravel",
+      "Status": "Passed",
+      "Duration": 1.0289277,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.CourtyardInteractionPlayModeTests.ClearedGateTravelsAndDisposesCourtyardPresentation",
+      "Status": "Passed",
+      "Duration": 1.0144921,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.DialogueVoicePlayModeTests.AllNpcStoryStagesResolveTheirExactCurrentSpokenText",
+      "Status": "Passed",
+      "Duration": 0.466427,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.DialogueVoicePlayModeTests.DeathAndRestartStopThePreviousRecordingWithoutAddingVoiceSources",
+      "Status": "Passed",
+      "Duration": 0.266183,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.DialogueVoicePlayModeTests.DivineExchangeSwitchesBetweenThePlayerAndNightAndRetainsOtherGodsFallback",
+      "Status": "Passed",
+      "Duration": 0.2408204,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.DialogueVoicePlayModeTests.DivineSpeechTemporarilyPreemptsAStoryAndRestoresItsPositionUnlessTheStoryWasCleared",
+      "Status": "Passed",
+      "Duration": 0.9001512,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.DialogueVoicePlayModeTests.HidingAHomeCaptionBehindAFacilityPanelResumesTheSameSentenceWithoutExtendingIt",
+      "Status": "Passed",
+      "Duration": 0.9185575,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.DialogueVoicePlayModeTests.HomeNarrativeUsesItsRecordingAndPausesItsCaptionWithTheMenu",
+      "Status": "Passed",
+      "Duration": 12.7970077,
+      "Message": null,
+      "StackTrace": null,
+      "source": "dialogue-rerun.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.DialogueVoicePlayModeTests.MawLocalCharonOpeningAndMappedReplyPlayThroughTheProductionGodEncounter",
+      "Status": "Passed",
+      "Duration": 0.8772755,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.DialogueVoicePlayModeTests.NpcPortraitKeepsItsVoiceWhileCombatIsPausedAndRestoresTheInterruptedInvestigation",
+      "Status": "Passed",
+      "Duration": 0.8207746,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.DialogueVoicePlayModeTests.NpcVoiceHonorsOverlaysAndMuteAndStopsOnDetailsCloseAndDisable",
+      "Status": "Passed",
+      "Duration": 0.6226288,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.DialogueVoicePlayModeTests.ReplacingOrEndingAStoryLineUsesTheSameSourceAndNeverReplaysUnmatchedText",
+      "Status": "Passed",
+      "Duration": 0.2372675,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.DialogueVoicePlayModeTests.SunAndLocalCharonMawResolveExactDialogueAndReachTheListenerWhileMuteKeepsSubtitles",
+      "Status": "Passed",
+      "Duration": 2.7120742,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.ForegroundOcclusionPlayModeTests.ActualDashBehindPierIsOccludedWhenBothOldHeadAndTorsoPointsMiss",
+      "Status": "Passed",
+      "Duration": 0.0161671,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.ForegroundOcclusionPlayModeTests.CoverageFollowsActualSpriteFlipAndVisualOffsetWithoutMovingThePlayer",
+      "Status": "Passed",
+      "Duration": 0.0208839,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.ForegroundOcclusionPlayModeTests.EveryAuthoredMapKeepsAllForegroundOpaqueWithLegacyFadeSettings",
+      "Status": "Passed",
+      "Duration": 0.1292137,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.ForegroundOcclusionPlayModeTests.HomeQuayDepthLeavesTheOuterPierInFrontAndKeepsInnerCoverageOpaque",
+      "Status": "Passed",
+      "Duration": 0.0872978,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.ForegroundOcclusionPlayModeTests.NativeTransparentHoleStaysOpenAndCoverageNeverFadesTheArtwork",
+      "Status": "Passed",
+      "Duration": 0.1750197,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.ForegroundOcclusionPlayModeTests.SouthPillarUsesOuterGroupDepthForCurrentSprites",
+      "Status": "Passed",
+      "Duration": 0.166351,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.HarborAudioPlayModeTests.DeathClearsVoiceAndAccentsAndDisablingStopsEverySoundscapeSource",
+      "Status": "Passed",
+      "Duration": 0.2056607,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.HarborAudioPlayModeTests.DialogueRecordingsFollowEachSpeakerAndCurrentTextAcrossMeetings",
+      "Status": "Passed",
+      "Duration": 2.0782928,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.HarborAudioPlayModeTests.DivineDialoguePlaysBeforeTheChoiceAndAcceptanceDoesNotRestartItsVoice",
+      "Status": "Passed",
+      "Duration": 0.9481785,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.HarborAudioPlayModeTests.EachGodAcquisitionSelectsItsRecordedVoiceAndVisibleSubtitle",
+      "Status": "Passed",
+      "Duration": 0.1987823,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.HarborAudioPlayModeTests.MechanicalAttacksRouteToPullAndReleaseWithoutGrowingSourcesOrRepeatingVariants",
+      "Status": "Passed",
+      "Duration": 0.1955213,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.HarborAudioPlayModeTests.RealSceneKeepsOneSoundscapeAndFourSourcesAcrossUiReenableAndRestarts",
+      "Status": "Passed",
+      "Duration": 0.2161492,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.HarborAudioPlayModeTests.RestartUnsubscribesOldBlessingServiceAndBindsTheNewRun",
+      "Status": "Passed",
+      "Duration": 0.2005011,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.HarborAudioPlayModeTests.SettingsPausePreservesWhisperSubtitleAndResumesItsAudioPosition",
+      "Status": "Passed",
+      "Duration": 4.2730122,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.HarborAudioPlayModeTests.SettingsSlidersIndependentlyMuteCurrentAmbienceVoiceAndMechanicalEffects",
+      "Status": "Passed",
+      "Duration": 0.1967843,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.HomeDeparturePlayModeTests.BoardingReachesConversationWithoutBeginningARunAndClosingReturnsToDock",
+      "Status": "Passed",
+      "Duration": 3.5830868,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.HomeDeparturePlayModeTests.CancellingDuringBoardingRestoresPhysicsInputAndDockWithoutStartingRun",
+      "Status": "Passed",
+      "Duration": 0.8082275,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.HomeDeparturePlayModeTests.DepartCommitsOneRunAtArrivalAndReturningHomeResetsTheFerry",
+      "Status": "Passed",
+      "Duration": 7.2748044,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.HomeDeparturePlayModeTests.DisablingBridgeDuringConversationRestoresPlayerWithoutStartingDisembarkation",
+      "Status": "Passed",
+      "Duration": 3.6606575,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.HomeDeparturePlayModeTests.DisablingCrossingAfterPlayerDestructionDoesNotAccessItsTransform",
+      "Status": "Passed",
+      "Duration": 2.9010162,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.HomeDeparturePlayModeTests.OrdinaryDeparturesUseTheirPreviewAndExplicitSeedsRemainReproducible",
+      "Status": "Passed",
+      "Duration": 0.3222224,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.HomeDeparturePlayModeTests.PierApproachRendersTheWholeHeroAheadOfTheOpaqueQuay",
+      "Status": "Passed",
+      "Duration": 0.2534497,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.HomeFacilityCanvasPlayModeTests.ArchivesShowCollectedArtworkWithoutRevealingFutureClues",
+      "Status": "Passed",
+      "Duration": 0.4764253,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.HomeFacilityCanvasPlayModeTests.ClinicFiltersKeepFocusOnTheTabAndOnlyModifyTheSelectedBodyPart",
+      "Status": "Passed",
+      "Duration": 2.0965892,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.HomeFacilityCanvasPlayModeTests.EscapeAndHeldAttackDoNotPassThroughFurnitureClose",
+      "Status": "Passed",
+      "Duration": 0.6536443,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.HomeFacilityCanvasPlayModeTests.FacilityCanvasScrollsAt720pAndFourByThreeWithoutClippingClose",
+      "Status": "Passed",
+      "Duration": 0.7499348,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.HomeFacilityCanvasPlayModeTests.FailedDiskWriteKeepsCurrencyAndShowsRetryFeedback",
+      "Status": "Passed",
+      "Duration": 0.9068425,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.HomeFacilityCanvasPlayModeTests.FurnitureInteractionOpensCanvasPausesAndRestoresWalking",
+      "Status": "Passed",
+      "Duration": 0.4420555,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.HomeFacilityCanvasPlayModeTests.HoldingSouthFromShrineMovesTheRealPlayerThroughItsDoor",
+      "Status": "Passed",
+      "Duration": 1.3270452,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.HomeFacilityCanvasPlayModeTests.InvestigationReadsRealArchiveAndUnlocksRouteWithEvidence",
+      "Status": "Passed",
+      "Duration": 1.3649914,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.HomeFacilityCanvasPlayModeTests.PrayerDoesNotLeakUnknownNamesAndNeedsUnlockBeforeSelection",
+      "Status": "Passed",
+      "Duration": 0.9729139,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.HomeFacilityCanvasPlayModeTests.RealCanvasButtonsUnlockMakeAndEquipWithoutDuplicateCosts",
+      "Status": "Passed",
+      "Duration": 1.16761,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.HomeFacilityCanvasPlayModeTests.RouteRequiresEvidenceAndSaveFailureKeepsPagesUntilSuccessfulRetry",
+      "Status": "Passed",
+      "Duration": 1.5562141,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.HomeFacilityCanvasPlayModeTests.SettingsFromHomeCanReturnWithoutStuckPauseOrGameplayInput",
+      "Status": "Passed",
+      "Duration": 0.4327077,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.HomeNpcConversationPlayModeTests.CancellingAndDoubleSubmittingThenReturningHomeLeavesNoNpcLockOrDeparture",
+      "Status": "Passed",
+      "Duration": 6.0783854,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.HomeNpcConversationPlayModeTests.DoctorInteractionShowsDedicatedPortraitAndDialogueBeforeProstheticDetails",
+      "Status": "Passed",
+      "Duration": 0.4314323,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.HomeNpcConversationPlayModeTests.FurnitureInteractionsOpenTheirInformationWithoutAnNpcConversation",
+      "Status": "Passed",
+      "Duration": 0.2777958,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.HomeNpcConversationPlayModeTests.HeldEnterCannotSkipDoctorDialogueOrPurchaseFromTheFollowingDetails",
+      "Status": "Passed",
+      "Duration": 1.0294775,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.HomeNpcConversationPlayModeTests.HeldGamepadSubmitCannotSkipFerrymanDialogueOrLaunchTheBoat",
+      "Status": "Passed",
+      "Duration": 3.2066391,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.HomeNpcConversationPlayModeTests.MedicalTopicAndAllLinesFitTwoAspectRatios",
+      "Status": "Passed",
+      "Duration": 7.5478875,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.HomeNpcConversationPlayModeTests.MedicalTopicUsesOnlyCollectedDocumentsAndSwitchesBothPortraitsAndExactVoices",
+      "Status": "Passed",
+      "Duration": 7.5909283,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.HomeStreamliningPlayModeTests.ArchivesShareOneBrowserRetainUnreadSelectionAndCloseDirectlyFromTheStudy",
+      "Status": "Passed",
+      "Duration": 3.3518014,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.HomeStreamliningPlayModeTests.HeldConfirmationCannotCreateASecondSaveOrSkipTheNewSaveConfirmation",
+      "Status": "Passed",
+      "Duration": 1.4529984,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.HomeStreamliningPlayModeTests.ModificationRequiresDoctorConversationAndPropsHaveNoTriggersOrShortcut",
+      "Status": "Passed",
+      "Duration": 1.2866229,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.HomeStreamliningPlayModeTests.NewSaveReloadsCleanAndLoadingOriginalRestoresItsOwnLedger",
+      "Status": "Passed",
+      "Duration": 2.5321651,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.HomeStreamliningPlayModeTests.ReadingReusesRowsAndAllRecordsFitTheScrollableBodyAtTwoAspectRatios",
+      "Status": "Passed",
+      "Duration": 2.2106787,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.HomeStreamliningPlayModeTests.SaveDeletionNeedsConfirmationAndCancelRetainsTheFile",
+      "Status": "Passed",
+      "Duration": 1.9609769,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.HomeStreamliningPlayModeTests.SaveManagerAtTheTitleFitsTwoAspectRatiosAndReturnsWithoutStartingTheGame",
+      "Status": "Passed",
+      "Duration": 1.163741,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.HomeWhiteboxPlayModeTests.AllTenAuthoredStationsAndBoardingPointAreReachableThroughRealFootColliders",
+      "Status": "Passed",
+      "Duration": 0.0244206,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.HomeWhiteboxPlayModeTests.InteractionUsesTheCurrentPlayerPositionAndStopsWhenHomeIsHidden",
+      "Status": "Passed",
+      "Duration": 0.0090956,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.HomeWhiteboxPlayModeTests.OwnedWallSlicesAreReleasedWhileSharedHomeResourcesSurvive",
+      "Status": "Passed",
+      "Duration": 0.0223966,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.InteractionMarkerAnchorPlayModeTests.ObjectAnchorDoesNotMoveWhenPlayerApproachesOrOverlaps",
+      "Status": "Passed",
+      "Duration": 0.2100648,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.InteractionMarkerAnchorPlayModeTests.SignsUseSceneSortingBelowTheActualCharacterGroup",
+      "Status": "Passed",
+      "Duration": 0.2193688,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.LocalizationContentFitPlayModeTests.EveryArchiveBodyFitsItsScrollContentAndCanReachTheBottom",
+      "Status": "Passed",
+      "Duration": 0.5311513,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.LocalizationContentFitPlayModeTests.EveryBoonAndEveryRecordedSubtitleFitProductionViews",
+      "Status": "Passed",
+      "Duration": 1.6633061,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.LocalizationEnglishOutputPlayModeTests.BossAndProtagonistEnglishPilotsReachFinalOutputAndMutePreservesTheirVisibleLines",
+      "Status": "Passed",
+      "Duration": 4.5140643,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.LocalizationEnglishOutputPlayModeTests.DoctorAndFerrymanEnglishMeetingsReachFinalOutputWhileMuteRetainsPortraitCaptions",
+      "Status": "Passed",
+      "Duration": 4.5127983,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.LocalizationEnglishOutputPlayModeTests.PublishedManifestUsesExactSourcesAndCompletePublicationCoversEveryChineseMapping",
+      "Status": "Passed",
+      "Duration": 0.3185258,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.LocalizationEnglishOutputPlayModeTests.SunAndNightEnglishFirstMeetingsReachFinalOutputWithSilentMuteControls",
+      "Status": "Passed",
+      "Duration": 4.4794432,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.LocalizationLayoutPlayModeTests.EnglishScreensAtWideAndStandardAspectRemainReadable",
+      "Status": "Passed",
+      "Duration": 5.4082348,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.LocalizationVoicePlayModeTests.AmbientNightEncounterKeepsItsRecordingAcrossPunctuationAndLanguageChanges",
+      "Status": "Passed",
+      "Duration": 0.2599521,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.LocalizationVoicePlayModeTests.DivineInterruptionSwitchesLanguageAndRestoresTheSuspendedStoryInThatLanguage",
+      "Status": "Passed",
+      "Duration": 0.7540681,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.LocalizationVoicePlayModeTests.ExpiredAmbientWhisperDoesNotReplayWithoutACaptionAfterLanguageChanges",
+      "Status": "Passed",
+      "Duration": 4.0769184,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.LocalizationVoicePlayModeTests.MissingEnglishClipStaysSilentAndCurrentIdentityRecoversWhenSwitchingBack",
+      "Status": "Passed",
+      "Duration": 0.3754358,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.LocalizationVoicePlayModeTests.NonverbalMawUsesTheSameExactTakeAndEditedEnglishLinesNeverPlayChineseFallbacks",
+      "Status": "Passed",
+      "Duration": 0.2426826,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.LocalizationVoicePlayModeTests.NpcInterruptionChangesItsOwnVoiceAndResumesTheTranslatedInvestigation",
+      "Status": "Passed",
+      "Duration": 0.6278464,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.LocalizationVoicePlayModeTests.PausedStorySwitchesToExactEnglishAndBackWithoutChangingMuteOrAddingSources",
+      "Status": "Passed",
+      "Duration": 0.7679858,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.LocalizationVoicePlayModeTests.ReenabledSoundscapeReloadsTheSelectedLanguageWithoutRecreatingSources",
+      "Status": "Passed",
+      "Duration": 0.323352,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.LocalizationVoicePlayModeTests.UnvoicedCaptionGetsFreshReadingTimeWhenItsLanguageChanges",
+      "Status": "Passed",
+      "Duration": 4.5840196,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.LocalizationVoicePlayModeTests.VisibleCaptionSurvivesTheFullReplacementRecordingIncludingMutedPlayback",
+      "Status": "Passed",
+      "Duration": 10.7224427,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.PixelVfxTrialPlayModeTests.BlessingBurnUsesCurrentPixelsOnScaledTargetsAndPreservesDamage",
+      "Status": "Passed",
+      "Duration": 1.0168081,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.PixelVfxTrialPlayModeTests.ConfirmedHitUsesCurrentPixelsDespiteRetiredPreferenceAndF10",
+      "Status": "Passed",
+      "Duration": 0.4488515,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.PixelVfxTrialPlayModeTests.LifestealTrailFollowsMovingDestinationOnThePixelGrid",
+      "Status": "Passed",
+      "Duration": 0.2650402,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.ProstheticCombatPlayModeTests.ArmDamageIsFractionalAndDoesNotBuffOrReplaceApprovedQ",
+      "Status": "Passed",
+      "Duration": 0.9350823,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.ProstheticCombatPlayModeTests.HeartLevelsAccumulateWithoutHealthCompoundingAndUseAbsoluteSanThreshold",
+      "Status": "Passed",
+      "Duration": 0.0154151,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.ProstheticCombatPlayModeTests.KeyboardAndGamepadKeepRendSeparateFromQChargeAndUiInput",
+      "Status": "Passed",
+      "Duration": 0.0233124,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.ProstheticCombatPlayModeTests.LegsRetainTwoChargesAndDiscountSecondQueuedRecovery",
+      "Status": "Passed",
+      "Duration": 0.5236568,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.ProstheticCombatPlayModeTests.LevelTwoLegExtendsTheDashProtectionAfterMovementEnds",
+      "Status": "Passed",
+      "Duration": 0.5171519,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.ProstheticCombatPlayModeTests.RendMarksOnlyItsForwardFanAndCancellationRemovesTheEffect",
+      "Status": "Passed",
+      "Duration": 0.2278426,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.ProstheticCombatPlayModeTests.RendOnlyHitsForwardAndHasItsOwnSixSecondCooldown",
+      "Status": "Passed",
+      "Duration": 0.4861129,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.ProstheticCombatPlayModeTests.RendVisualShowsTheCalibratedContactAtTheRealHitWindow",
+      "Status": "Passed",
+      "Duration": 0.4844566,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.ProstheticCombatPlayModeTests.ThirdComboHitsBehindOnlyWithLevelThreeArm",
+      "Status": "Passed",
+      "Duration": 0.9555219,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.ProstheticCombatPlayModeTests.WhirlFinisherVisualStartsAtItsCalibratedContactWithoutChangingTheCombo",
+      "Status": "Passed",
+      "Duration": 0.9555966,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.ProstheticCombatPlayModeTests.WhirlMarksEverySideOnTheFrameItDamagesBehindAndClearsAfterAttack",
+      "Status": "Passed",
+      "Duration": 1.1251703,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.RoomExpansionGameplayPlayModeTests.DrydockCargoSortsAndOccludesTheActualPlayerSilhouetteOpaquely",
+      "Status": "Passed",
+      "Duration": 0.8804169,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.RoomExpansionGameplayPlayModeTests.DrydockUpperAndLowerBridgesCarryTheRealPlayerBodyInBothDirections",
+      "Status": "Passed",
+      "Duration": 2.2349255,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.RoomExpansionGameplayPlayModeTests.EveryNewArtworkHasLiveCollisionReachableContentAndOneSettlement",
+      "Status": "Passed",
+      "Duration": 13.1141244,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.RoomExpansionGameplayPlayModeTests.MainAndAlternativeRoutesCompleteSixToEightRoomsWithoutReturning",
+      "Status": "Passed",
+      "Duration": 6.4008446,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.RoomExpansionGameplayPlayModeTests.RigidbodyEnemyRoundsAnObstacleInsteadOfStickingToItsFront",
+      "Status": "Passed",
+      "Duration": 0.7589224,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.SanApparitionActorPlayModeTests.LongFrameStrikeStopsItsWholeFootBeforeTheWallAndDisconnectedTargetNeverGetsAttacked",
+      "Status": "Passed",
+      "Duration": 0.063693,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.SanApparitionActorPlayModeTests.NearbyTargetAcrossWallRequiresARouteThenAttackKeepsItsCommittedDirection",
+      "Status": "Passed",
+      "Duration": 0.0314135,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.SanApparitionActorPlayModeTests.ResetAndDisableCancelOldWindupAndAReusedActorNeedsItsOwnWindup",
+      "Status": "Passed",
+      "Duration": 0.0099627,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.SanGameplayPlayModeTests.BlessingPriceReachingZeroCompletesOnceBeforeRecoveryAndNeverReoffersClaim",
+      "Status": "Passed",
+      "Duration": 2.0086291,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.SanGameplayPlayModeTests.BossZeroSanReturnsToRestAndResumesSameTrueFormWithoutResetOrGate",
+      "Status": "Passed",
+      "Duration": 2.0607155,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.SanGameplayPlayModeTests.StageThresholdsReachAwarenessApparitionsAndNarrowedFieldAtAbsoluteSan",
+      "Status": "Passed",
+      "Duration": 0.6336171,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.SanGameplayPlayModeTests.TrueFormGazeTicksThreeTimesAndCanBeBrokenByFacingOrCover",
+      "Status": "Passed",
+      "Duration": 3.3949344,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.SanGameplayPlayModeTests.VisitedRestIsPreferredAndCollapsingThereNeverRepeatsItsReward",
+      "Status": "Passed",
+      "Duration": 3.8210095,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.SanVisualFeedbackPlayModeTests.ApparitionsUseVisibleReachableFloorInLegacyCombatExpansionCombatEliteAndBoss",
+      "Status": "Passed",
+      "Duration": 2.2157726,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.SanVisualFeedbackPlayModeTests.AuthoredViewsUseArticulatedBonesWithoutMutatingSourceSprites",
+      "Status": "Passed",
+      "Duration": 0.3345749,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.SanVisualFeedbackPlayModeTests.BlockedPlacementRetriesPromptlyAndRejectsForegroundCoveringTheGhost",
+      "Status": "Passed",
+      "Duration": 0.8951924,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.SanVisualFeedbackPlayModeTests.LowSanShowsHarmlessArtAndOffOrModalClearsIt",
+      "Status": "Passed",
+      "Duration": 0.2548141,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.SanVisualFeedbackPlayModeTests.OpaqueApparitionPursuesAndAttacksWithoutDamageOrCombatRewards",
+      "Status": "Passed",
+      "Duration": 1.227933,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.Week3CampaignPlayModeTests.Boss39And40SnapshotsRestRecoveryAndOneTimeFallbackUseRealCampaign",
+      "Status": "Passed",
+      "Duration": 0.2563563,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.Week3CampaignPlayModeTests.DeathAndRestartRestoreSameSeedFreshRewardsAndLivePlayer",
+      "Status": "Passed",
+      "Duration": 0.9874395,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.Week3CampaignPlayModeTests.EntranceAndCombatAwardOnceAndPreviousRoomsCannotBeSelected",
+      "Status": "Passed",
+      "Duration": 1.9526862,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.Week3CampaignPlayModeTests.ForwardBranchRejoinsWithoutOfferingTheSkippedSibling",
+      "Status": "Passed",
+      "Duration": 5.2288051,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.Week3CampaignPlayModeTests.MainRouteAndBossFinishWithOneRewardPerEncounter",
+      "Status": "Passed",
+      "Duration": 5.969778,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    },
+    {
+      "FullName": "Whisper.Tests.PlayMode.Week3CampaignPlayModeTests.TreasureDoorOnlyAdvancesAndRepeatedInteractionCannotRepeatReward",
+      "Status": "Passed",
+      "Duration": 7.9496219,
+      "Message": null,
+      "StackTrace": null,
+      "source": "playmode-initial.json"
+    }
+  ]
+}

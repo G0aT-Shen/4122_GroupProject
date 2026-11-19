@@ -1,0 +1,133 @@
+{
+  "date": "2026-11-19",
+  "status": "reference_and_prompt_handoff_only_user_generates_videos",
+  "first_sample": "01_sweep_double: inspect S for two separate swings, retained twist, staff and arm continuity.",
+  "provenance": "Nearest-neighbor composition of existing user-supplied Boss art, using current palette-applied runtime idle assets.",
+  "palette": "Existing gray-teal skin, dark-purple vestments and amber heart; no new grading.",
+  "palette_manifest": "gdd/design/art/source/bishop_color_cohesion_2026_11_18/application-manifest.json",
+  "palette_manifest_sha256": "ed24295c46519d0aad7e73eb0c7edcd4eea12261f53f73a5b3eed1af8c387a52",
+  "settings": {
+    "duration_seconds": 10,
+    "aspect_ratio": "1:1",
+    "audio": false,
+    "resolution": "highest available",
+    "mode": "three reference images, not start/end frames"
+  },
+  "timeline": [
+    {
+      "seconds": [
+        0,
+        3
+      ],
+      "reference": 1,
+      "direction": "N"
+    },
+    {
+      "seconds": [
+        3,
+        6
+      ],
+      "reference": 2,
+      "direction": "S"
+    },
+    {
+      "seconds": [
+        6,
+        10
+      ],
+      "reference": 3,
+      "direction": "E"
+    }
+  ],
+  "left_direction": "Mirror E at runtime; no additional W video.",
+  "reference_canvas": [
+    1024,
+    1024
+  ],
+  "reference_root_top_left": [
+    512,
+    728
+  ],
+  "reference_transform": "256x256 RGBA nearest 2x to 512x512; paste at (256,256) over #FF00FF.",
+  "effects": "Retain suitable video slash arcs; do not overlay a duplicate slash. World-space tentacles, tide strip and bell wave are separate game effects.",
+  "inputs": [
+    {
+      "direction": "N",
+      "upload_order": 1,
+      "input": "01_bishop_p2_n_input.png",
+      "input_sha256": "7b3593eb2ad602ee0af80d2110c1cb57160b1e7b9b95b062028446801fb11fc2",
+      "source": "Assets/_Project/Resources/BishopP2Movement/idle_n.png",
+      "source_sha256": "16599e884878a4f1925849c0913acb67e50d28f9d3582f181121d0ed5b66bc00",
+      "matches_approved_palette_manifest": true,
+      "native_alpha_bbox": [
+        17,
+        17,
+        243,
+        237
+      ],
+      "saved_pixels_match_composite": true
+    },
+    {
+      "direction": "S",
+      "upload_order": 2,
+      "input": "02_bishop_p2_s_input.png",
+      "input_sha256": "c670578023ff9ef5a572ff8ac8431e0697dc15282f353f93ead53cb59bc0b4c2",
+      "source": "Assets/_Project/Resources/BishopP2Movement/idle_s.png",
+      "source_sha256": "b7cfbd8854537a96e62f92cd889e96d6e31a606ced12253ea2772720a8c85cdd",
+      "matches_approved_palette_manifest": true,
+      "native_alpha_bbox": [
+        17,
+        18,
+        241,
+        238
+      ],
+      "saved_pixels_match_composite": true
+    },
+    {
+      "direction": "E",
+      "upload_order": 3,
+      "input": "03_bishop_p2_e_input.png",
+      "input_sha256": "f548731d3e739b923a4d14e903212183876624a16d79d5444ad06aa786718f41",
+      "source": "Assets/_Project/Resources/BishopP2Movement/idle_e.png",
+      "source_sha256": "68117cc52ea434312dd27dc645e5457f87a44f2adfcc78c46bb8f39990a01129",
+      "matches_approved_palette_manifest": true,
+      "native_alpha_bbox": [
+        27,
+        14,
+        210,
+        236
+      ],
+      "saved_pixels_match_composite": true
+    }
+  ],
+  "prompts": [
+    {
+      "attack": "01_sweep_double",
+      "name": "逆潮双扫",
+      "file": "01_sweep_double_prompt.txt",
+      "characters": 355,
+      "prompt_sha256": "3152a2998e72cd9ee875557df19067de81b46f5c97934a0fbbf5de4b37b96c43"
+    },
+    {
+      "attack": "02_tentacle_cast",
+      "name": "触手穿刺",
+      "file": "02_tentacle_cast_prompt.txt",
+      "characters": 353,
+      "prompt_sha256": "7abb30369e9bae7074d358e85bbdc6bca29057215d23066b8d7452b58a7e5809"
+    },
+    {
+      "attack": "03_tide_call",
+      "name": "潮线封路",
+      "file": "03_tide_call_prompt.txt",
+      "characters": 357,
+      "prompt_sha256": "0367df1750879d28936c7b9b9f43a9e8192b47556f4b40f716068efb523b099c"
+    },
+    {
+      "attack": "04_bell_chant",
+      "name": "钟声咏唱",
+      "file": "04_bell_chant_prompt.txt",
+      "characters": 354,
+      "prompt_sha256": "c88959bbd3a4f02eab4376a40a98270c3077e8beafc3459f6aec7e3f365735a2"
+    }
+  ]
+}

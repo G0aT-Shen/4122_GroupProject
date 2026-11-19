@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>蹼裔幼体 · 三方向朝向规则小样</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c171d;color:#e4ece7;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1060px;margin:auto;padding:28px 20px}h1{font-size:26px;margin:0 0 6px}p{color:#adc0c7;margin:6px 0 16px}.stage{position:relative;border:1px solid #36515a;border-radius:16px;overflow:hidden;background:#15272e}canvas{display:block;width:100%;height:auto;touch-action:none;image-rendering:pixelated}button{font:inherit;background:#25424c;color:#ecf3ed;border:1px solid #55727a;border-radius:9px;padding:9px 16px;cursor:pointer}button:hover{background:#355965}button:focus-visible,a:focus-visible,canvas:focus-visible{outline:3px solid #f1ca75;outline-offset:3px}.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}.chip{padding:5px 12px;border-radius:20px;background:#1a3039;color:#ccdcd8}.status{font-size:15px;color:#f1ca75;min-height:24px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.card{background:#172a32;padding:16px;border-radius:12px}.card b{display:block;margin-bottom:6px}.card span{color:#adc0c7;font-size:14px}.note{border-left:3px solid #c6aa67;padding-left:12px;font-size:14px;margin-top:20px}@media(max-width:650px){h1{font-size:22px}.cards{grid-template-columns:1fr}main{padding:18px 12px}}
+</style>
+<main>
+<h1>三份原制方向，覆盖四个朝向</h1>
+<p>移动光点模拟主角走位，点击场地或按空格发起攻击。观察起手后方向锁定、收招后重新朝向主角。</p>
+<div class="stage"><canvas id="stage" width="1000" height="480" tabindex="0" aria-label="朝向规则演示；方向键移动主角光点，空格发起攻击"></canvas></div>
+<div class="controls"><button id="attack">发起一次攻击</button><button id="orbit" aria-pressed="false">自动绕行：关</button><button id="scale">显示：2 倍</button><span class="chip" id="facing">朝向：右</span></div>
+<div class="status" id="status" role="status">正在加载参考图…</div>
+<div class="cards"><div class="card"><b>上 / 下 / 右原制</b><span>左侧镜像右侧。斜向归到邻近方向，切换边界加 8° 缓冲，减少抖动。</span></div><div class="card"><b>攻击起手就锁方向</b><span>整个前摇、释放、收招不再追着主角转；收招结束后才重新选方向。</span></div><div class="card"><b>先验证右向单爪</b><span>收爪 → 快速撕出 → 落掌。动作成立后，再补上 / 下及其他状态。</span></div></div>
+<p class="note">这是静态原图的朝向规则演示，没有播放攻击动画，也未接入 Unity。指向线只表达锁定规则，不代表伤害范围。演示时间参数不作为正式命中帧。Boss 的不对称武器需单独判断镜像。</p>
+</main>
+<script>
+"use strict";
+const SOURCE_IMAGES = __SPRITES_JSON__;
+const DIRECTIONS = {e:{x:1,y:0,label:"右"},s:{x:0,y:1,label:"下"},w:{x:-1,y:0,label:"左（右向镜像）"},n:{x:0,y:-1,label:"上"}};
+const TIMING = {windup:450, active:120, recovery:330};
+function chooseFacing(dx,dy,previous){
+  const length=Math.hypot(dx,dy);
+  if(length<1) return previous || "s";
+  if(previous){
+    const vector=DIRECTIONS[previous];
+    if((dx*vector.x+dy*vector.y)/length >= Math.cos(53*Math.PI/180)) return previous;
+  }
+  return Math.abs(dx)>=Math.abs(dy) ? (dx>=0?"e":"w") : (dy>=0?"s":"n");
+}
+function createState(){return {target:{x:730,y:270},facing:"e",attackStart:null,lockedFacing:null,orbit:false,scale:2};}
+function beginAttack(state,now,root){
+  if(state.attackStart!==null) return false;
+  state.facing=chooseFacing(state.target.x-root.x,state.target.y-root.y,state.facing);
+  state.lockedFacing=state.facing;state.attackStart=now;return true;
+}
+function advanceState(state,now,root){
+  if(state.attackStart!==null && now-state.attackStart >= TIMING.windup+TIMING.active+TIMING.recovery){state.attackStart=null;state.lockedFacing=null;}
+  if(state.attackStart===null) state.facing=chooseFacing(state.target.x-root.x,state.target.y-root.y,state.facing);
+  else state.facing=state.lockedFacing;
+}
+function phase(state,now){
+  if(state.attackStart===null) return "待机 · 朝向主角";
+  const age=now-state.attackStart;
+  if(age<TIMING.windup) return "前摇 · 方向已锁定";
+  if(age<TIMING.windup+TIMING.active) return "释放 · 保持原方向";
+  return "收招 · 等待重新选方向";
+}
+const canvas=document.getElementById("stage"),ctx=canvas.getContext("2d");
+const root={x:500,y:285},state=createState(),images={};
+let loaded=false,previousStatus="";
+Promise.all(Object.entries(SOURCE_IMAGES).map(([key,url])=>new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>{images[key]=image;resolve();};image.onerror=reject;image.src=url;}))).then(()=>{loaded=true;requestAnimationFrame(draw);}).catch(()=>{document.getElementById("status").textContent="参考图加载失败，请重新打开此本地文件。";});
+function pointFromEvent(event){const rect=canvas.getBoundingClientRect();return {x:Math.max(24,Math.min(976,(event.clientX-rect.left)*1000/rect.width)),y:Math.max(30,Math.min(450,(event.clientY-rect.top)*480/rect.height))};}
+canvas.addEventListener("pointermove",event=>{if(!state.orbit) state.target=pointFromEvent(event);});
+canvas.addEventListener("pointerdown",event=>{if(!state.orbit) state.target=pointFromEvent(event);canvas.focus({preventScroll:true});beginAttack(state,performance.now(),root);});
+document.getElementById("attack").addEventListener("click",()=>beginAttack(state,performance.now(),root));
+document.getElementById("orbit").addEventListener("click",event=>{state.orbit=!state.orbit;event.currentTarget.textContent=`自动绕行：${state.orbit?"开":"关"}`;event.currentTarget.setAttribute("aria-pressed",String(state.orbit));});
+document.getElementById("scale").addEventListener("click",event=>{state.scale=state.scale===2?1:2;event.currentTarget.textContent=`显示：${state.scale} 倍`;});
+canvas.addEventListener("keydown",event=>{const deltas={ArrowLeft:[-18,0],ArrowRight:[18,0],ArrowUp:[0,-18],ArrowDown:[0,18]};if(event.code==="Space"){event.preventDefault();beginAttack(state,performance.now(),root);}else if(deltas[event.key]){event.preventDefault();state.orbit=false;document.getElementById("orbit").textContent="自动绕行：关";document.getElementById("orbit").setAttribute("aria-pressed","false");const [dx,dy]=deltas[event.key];state.target.x=Math.max(24,Math.min(976,state.target.x+dx));state.target.y=Math.max(30,Math.min(450,state.target.y+dy));}});
+function draw(now){
+  if(!loaded)return;
+  if(state.orbit)state.target={x:root.x+220*Math.cos(now/1500),y:root.y+145*Math.sin(now/1500)};
+  advanceState(state,now,root);
+  ctx.clearRect(0,0,1000,480);ctx.fillStyle="#15272e";ctx.fillRect(0,0,1000,480);
+  ctx.strokeStyle="#203740";ctx.lineWidth=1;ctx.beginPath();for(let x=20;x<1000;x+=40){ctx.moveTo(x,0);ctx.lineTo(x,480);}for(let y=5;y<480;y+=40){ctx.moveTo(0,y);ctx.lineTo(1000,y);}ctx.stroke();
+  ctx.setLineDash([5,8]);ctx.strokeStyle="#52656a";ctx.beginPath();ctx.moveTo(root.x-230,root.y-230);ctx.lineTo(root.x+180,root.y+180);ctx.moveTo(root.x+230,root.y-230);ctx.lineTo(root.x-180,root.y+180);ctx.stroke();ctx.setLineDash([]);
+  const direction=DIRECTIONS[state.facing],locked=state.attackStart!==null;
+  ctx.strokeStyle=locked?"#edc779":"#79bdac";ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(root.x,root.y);ctx.lineTo(root.x+direction.x*155,root.y+direction.y*155);ctx.stroke();
+  const ex=root.x+direction.x*155,ey=root.y+direction.y*155;ctx.fillStyle=ctx.strokeStyle;ctx.beginPath();ctx.moveTo(ex+direction.x*10,ey+direction.y*10);ctx.lineTo(ex-direction.y*7,ey+direction.x*7);ctx.lineTo(ex+direction.y*7,ey-direction.x*7);ctx.closePath();ctx.fill();
+  ctx.save();ctx.imageSmoothingEnabled=false;ctx.translate(root.x,root.y);if(state.facing==="w")ctx.scale(-1,1);ctx.drawImage(images[state.facing==="w"?"e":state.facing],-128*state.scale,-208*state.scale,256*state.scale,256*state.scale);ctx.restore();
+  ctx.strokeStyle="#88bcd7";ctx.lineWidth=2;ctx.beginPath();ctx.arc(state.target.x,state.target.y,13,0,Math.PI*2);ctx.stroke();ctx.fillStyle="#a6d4e8";ctx.beginPath();ctx.arc(state.target.x,state.target.y,4,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle="#c6dadd";ctx.font="15px system-ui";ctx.fillText("主角",state.target.x+20,state.target.y+5);ctx.fillStyle="#9aadb4";ctx.fillText("虚线：四向分区参考 / 箭头：当前攻击朝向",22,450);
+  const status=phase(state,now),text=`${status}；显示朝向：${direction.label}。静态图规则演示。`;
+  if(text!==previousStatus){document.getElementById("status").textContent=text;document.getElementById("facing").textContent=`朝向：${direction.label}`;previousStatus=text;}
+  requestAnimationFrame(draw);
+}
+</script>
+</html>

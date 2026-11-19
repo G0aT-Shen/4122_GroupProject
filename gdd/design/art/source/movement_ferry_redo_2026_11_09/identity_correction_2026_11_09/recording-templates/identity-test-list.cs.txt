@@ -1,0 +1,10 @@
+using UnityEditor.TestTools.TestRunner.Api;
+using System.Collections.Generic;
+var api=ScriptableObject.CreateInstance<TestRunnerApi>();
+api.RetrieveTestList(TestMode.PlayMode, root=>{
+    var rows=new List<string>();
+    void Walk(ITestAdaptor item){if(!item.IsSuite)rows.Add(item.FullName);foreach(var child in item.Children)Walk(child);}
+    Walk(root);
+    System.IO.File.WriteAllText("E:/4122Game/4122_GroupProject/docs/evidence/current/movement-identity-correction-2026-11-09/test-discovery.txt",string.Join("\n",rows));
+});
+return "Requested actual Unity PlayMode discovery list.";

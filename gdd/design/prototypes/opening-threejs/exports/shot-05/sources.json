@@ -1,0 +1,28 @@
+{
+  "shot": "05",
+  "acceptedPrecedingShots": [
+    "01",
+    "02",
+    "03"
+  ],
+  "references": [
+    {
+      "file": "shot-05-blockout-720p.mp4",
+      "role": "Current local-rendered deliverable",
+      "sha256": "26947c9f6ea437547edc174325d0d4e29f83ca6e7fa5bebd4d7fd43105f20bfa",
+      "timelineStart": 28,
+      "durationSeconds": 8
+    }
+  ],
+  "delivery": "Direct local render with refined study props; individual files only",
+  "videoModelGenerationRequired": false,
+  "videoModelGenerationPerformed": false,
+  "propSource": {
+    "file": "../../study-props.js",
+    "generation": "Locally authored deterministic Three.js geometry and materials",
+    "sha256": "69dccc36400fc6e3690e0acf5a10c26a4fd0b68864b269bfdaa3cc1b94e9898f",
+    "materials": "Green enamel, brass, dark glass, leather, paper, wax",
+    "reflections": "Locally generated soft environment restricted to prop materials"
+  },
+  "materialSource": "../../assets/materials/wood-table/source.json"
+}

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>医生动画、摆渡与地图内回家</title>
+<style>
+:root{color-scheme:dark;font-family:"Microsoft YaHei",sans-serif;background:#101b22;color:#e8e2d2}body{margin:0;padding:26px}main{max-width:1400px;margin:auto}h1{color:#d6b575;font-size:30px;margin:0 0 10px}p{color:#abbab9;line-height:1.75;margin:10px 0 18px}nav{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}button{font:inherit;color:#eee4ca;background:#223943;border:1px solid #53716e;border-radius:7px;padding:12px 20px;cursor:pointer}button:hover,button:focus{background:#38574e;outline:2px solid #d6b575}video{width:100%;display:block;background:#091016;border:1px solid #455c60;border-radius:9px}figure{margin:26px 0;padding:18px;background:#172a33;border:1px solid #344d55;border-radius:9px}figcaption{font-size:21px;color:#d6b575;margin:0 0 15px}img{width:100%;height:auto;display:block;border-radius:5px}.status{font-size:16px;color:#c5d3c5}.note{font-size:14px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}.pair span{display:block;color:#c5d3c5;margin-bottom:9px}@media(max-width:760px){body{padding:15px}.pair{grid-template-columns:1fr}}
+</style><main>
+<h1>医生动画、摆渡与地图内回家</h1>
+<p>鸟嘴医生现有 121 帧已接入：改造保存成功后，收起菜单，在地图原位置播放；结束或跳过后返回改造页。保留当前主角、比例、脚点和完整地图镜头。</p>
+<p>按最新反馈恢复旧版摆渡影片：登船 → 入座 → 对话 → 启程 → 抵达。登船与入座只播动画，对话框出现后才开声；启程继续探索 BGM。回家保留已认可的地图内局部起身。</p>
+<nav><button id="doctor">医生完整流程</button><button id="detail">医生动作放大</button><button id="full">摆渡流程 · 含音乐与对白</button><button id="home">只看回家</button><button id="slow">0.5 倍速</button><button id="normal">正常速度</button><button id="mid">暂停看动作</button></nav>
+<video id="player" controls playsinline preload="metadata" poster="doctor/map-frame.jpg" src="doctor/doctor-runtime.mp4"></video>
+<p class="status" id="status">医生实机：原有对白 → 改造成功 → 地图动画 → 自动返回 → 装配动画 → 跳过 → 关闭后恢复控制。</p>
+<p class="note">医生预览为 140 张真实 GameView 帧，未录制声音；相关测试 27/27。仅复用医生素材，没有替换主角，也没有新增医生配音。</p>
+<p class="note">314 张真实 GameView 帧；相关运行测试 26/26 通过。预览声轨依据实机播放时刻与增益同步原 BGM／配音，并非 AudioListener 现场录音，未混入环境音。归家起身复用主角既有动作。</p>
+<figure><figcaption>商店门槛遮挡修复</figcaption><div class="pair"><div><span>修复前 · 门槛遮住人物</span><img src="door-before.png" alt="修复前人物被门槛截断"></div><div><span>修复后 · 人物完整，墙与货物保持不透明</span><img src="door-after.png" alt="修复后人物完整显示"></div></div></figure>
+<figure><figcaption>出口只保留一套引导</figcaption><img src="guide-single.png" alt="庭院后门只保留金色出口引导"></figure>
+<p class="note">此前地图内摆渡小样保留为历史对照，当前摆渡使用旧版影片流程。医生已接入原有 C12 动作；不包含旧 C12 的另一套主角姿势或双人手术镜头。</p>
+</main><script>
+(() => {
+  const player=document.querySelector('#player');
+  const caption=document.querySelector('#status');
+  const showClip=(source,message)=>{
+    player.src=source;
+    player.load();
+    caption.textContent=message;
+    player.play().catch(()=>{caption.textContent=message+' 请点击视频内的播放按钮。';});
+  };
+  document.querySelector('#doctor').addEventListener('click',()=>showClip('doctor/doctor-runtime.mp4','医生实机：制作后完整播放、自动返回，装配后跳过，关闭后交还控制。无声预览。'));
+  document.querySelector('#detail').addEventListener('click',()=>showClip('doctor/doctor-closeup.mp4','同一实机画面的医生局部放大，便于检查动作；游戏相机不做此放大。'));
+  document.querySelector('#full').addEventListener('click',()=>showClip('ferry-restored/restored-sequences.mp4','最终流程：登船 → 入座 → 对话 → 启程 → 抵达 → 地图内归家。'));
+  document.querySelector('#home').addEventListener('click',()=>showClip('ferry-restored/homecoming-sample.mp4','归家起身：地图保持可见，人物在归来点恢复站立。'));
+  document.querySelector('#slow').addEventListener('click',()=>{player.playbackRate=0.5;caption.textContent='当前速度：0.5 倍速。';});
+  document.querySelector('#normal').addEventListener('click',()=>{player.playbackRate=1;caption.textContent='当前速度：正常速度。';});
+  document.querySelector('#mid').addEventListener('click',()=>{
+    player.pause();
+    player.currentTime=player.src.endsWith('homecoming-sample.mp4') ? 0.9 : player.src.endsWith('doctor-runtime.mp4') ? 3.6 : player.src.endsWith('doctor-closeup.mp4') ? 1.6 : 5.2;
+    caption.textContent='已暂停：查看当前动画。';
+  });
+})();
+</script></html>

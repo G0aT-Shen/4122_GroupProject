@@ -76,6 +76,12 @@ namespace Whisper.Editor
                     var order = YSortRenderer.CalculateSortingOrder(footY, 1000, 100);
                     AddLayer(root, piece.name, folder + "/" + piece.file, order, center, true);
                 }
+                if (id == "shop_01_manifest_exchange" && File.Exists(folder + "/doorway_backdrop.png"))
+                {
+                    var goods = root.transform.Find("right_wall_goods");
+                    AddLayer(root, "Doorway floor behind actors", folder + "/doorway_backdrop.png", -4800,
+                        goods.localPosition, false);
+                }
                 PrefabUtility.SaveAsPrefabAsset(root, Root + "/PlayablePrefabs/" + id + ".prefab");
             }
             finally { UnityEngine.Object.DestroyImmediate(root); }
@@ -108,6 +114,15 @@ namespace Whisper.Editor
             AssetDatabase.Refresh();
             ValidateRoomSources(ChapelPipeNetwork.RoomId);
             BuildPrefab(ChapelPipeNetwork.RoomId);
+            AssetDatabase.SaveAssets();
+        }
+
+        public static void RebuildShopDoor()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("Exit Play Mode first.");
+            AssetDatabase.Refresh();
+            ValidateRoomSources("shop_01_manifest_exchange");
+            BuildPrefab("shop_01_manifest_exchange");
             AssetDatabase.SaveAssets();
         }
 

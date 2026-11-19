@@ -16,6 +16,10 @@ namespace Whisper.Enemy
         private SanTransactions _sanTransactions;
         private bool _elite;
         private BlessingCombatRuntime _targetBlessings;
+        private BishopP1Attack _bossAttackOwner;
+        private BishopP2Attack _bossPhaseTwoAttackOwner;
+        public void SetBossAttackOwner(BishopP1Attack owner) => _bossAttackOwner = owner;
+        public void SetBossPhaseTwoAttackOwner(BishopP2Attack owner) => _bossPhaseTwoAttackOwner = owner;
 
         public void SetElite(bool elite) => _elite = elite;
 
@@ -30,7 +34,9 @@ namespace Whisper.Enemy
 
         private void OnCollisionStay2D(Collision2D collision)
         {
-            if (!isActiveAndEnabled || _health.IsDead || targetHealth == null || targetHealth.IsDead || targetHealth.IsInvulnerable)
+            if (!isActiveAndEnabled || _health.IsDead || targetHealth == null || targetHealth.IsDead || targetHealth.IsInvulnerable ||
+                (_bossAttackOwner != null && _bossAttackOwner.HandlesPhaseOne) ||
+                (_bossPhaseTwoAttackOwner != null && _bossPhaseTwoAttackOwner.HandlesPhaseTwo))
             {
                 return;
             }

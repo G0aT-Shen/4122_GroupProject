@@ -1,0 +1,37 @@
+{
+  "shot": "11",
+  "scene": "arrival",
+  "width": 1280,
+  "height": 720,
+  "fps": 30,
+  "frameCount": 300,
+  "durationSeconds": 10,
+  "timelineStart": 76,
+  "firstSample": 76,
+  "lastSample": 85.96666666666667,
+  "audio": false,
+  "overlays": false,
+  "transitionToNextShot": false,
+  "container": "MP4",
+  "codec": "H.264",
+  "pixelFormat": "yuv420p",
+  "bytes": 3485673,
+  "sha256": "e91dd8bee1458d4dbcbba15adfcd025b50f6a881e9bb6825100aa39ea64195d4",
+  "verification": {
+    "decodedFrames": 300,
+    "durationSeconds": 10.0,
+    "audioStreams": 0,
+    "sampleFrames": [
+      0,
+      150,
+      299
+    ],
+    "distinctNonBlankSamples": true,
+    "fullDecodePassed": true,
+    "videoModelGenerationPerformed": false,
+    "firstMiddleLastVisuallyInspected": true,
+    "mooredBoatAndPierRouteInspected": true,
+    "browserPlaybackReachedEnd": true,
+    "browserVideoError": null
+  }
+}

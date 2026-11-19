@@ -1,0 +1,38 @@
+{
+  "shot": "11",
+  "generatedFinalVideo": false,
+  "assets": [
+    {
+      "file": "01-style-reference.png",
+      "role": "Image 1: approved film appearance",
+      "source": "../../art-direction/approved/shot-01-approved-reference.png",
+      "sha256": "a1c2e4c483ab0de5a14525db86fbd89fef84e53b66e310d8b9e36d63edff1a0a"
+    },
+    {
+      "file": "02-nate-identity.png",
+      "role": "Image 2: unchanged character identity",
+      "source": "../../assets/nate-ward.png",
+      "sha256": "feb321741555ecdbe87d5edda197c15f0282886f4af2096aa006209927d4719f"
+    },
+    {
+      "file": "03-shot-08-continuity.png",
+      "role": "Image 3: station and boat continuity only",
+      "source": "../shot-08/middle-frame.png",
+      "sha256": "b8636eb0009347d19fb08399c9ef0330dae2bbad8c6ad28b954593d31eb812a4"
+    },
+    {
+      "file": "shot-11-blockout-720p.mp4",
+      "role": "Video 1: pier layout, route and camera",
+      "source": "../../main.js: arrival scene, timeline 76-86",
+      "sha256": "e91dd8bee1458d4dbcbba15adfcd025b50f6a881e9bb6825100aa39ea64195d4"
+    },
+    {
+      "file": "shot-11-prompt.txt",
+      "role": "Concise Chinese instructions",
+      "source": "Authored for Shot 11",
+      "sha256": "9597410c885e137af9d682803d92936af39d70b7e7b6d80a36c8403ff71bb5ae"
+    }
+  ],
+  "stationSign": "Seamen’s Quarantine Station / The Outer Reef",
+  "characterMotion": "2D portrait blocking; natural walking requested in model prompt"
+}

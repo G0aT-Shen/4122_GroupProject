@@ -1,0 +1,178 @@
+{
+  "author": "Shen Hanyang",
+  "productionIntegrated": false,
+  "selectedSourceFrames": [
+    24,
+    25,
+    26,
+    27,
+    30,
+    36,
+    48,
+    60,
+    68,
+    72,
+    76,
+    82
+  ],
+  "count": 12,
+  "intendedDurationSeconds": 0.21,
+  "intendedRetimedFps": 57.142857142857146,
+  "perFrameTransform": false,
+  "sourceFilesChanged": false,
+  "sourceSha256": "7317d78a3b42b82f0dbe51a756dd8dfb04140ad2a584ff4b30cc885c8fdb62da",
+  "reason": "Retain one standing boundary, lowering transition, held dash pose and recovery; reduce duplicate standing samples.",
+  "validation": {
+    "staticReview": "All 90 native-scale normalized frames, raw main pose 30, corresponding standing reference; selected 12 at native and 4x.",
+    "candidateFramesSameAsNormalized": true,
+    "selectedFramesClippedPixels": 0,
+    "continuousPlaybackObserved": false,
+    "unityRuntimeObserved": false
+  },
+  "mapping": [
+    {
+      "candidateFrame": 0,
+      "sourceFrame": 24,
+      "sha256": "f0c6c2ced99ce2981727614774605fae55ee77e8a0e68f5d98bde61b27400081",
+      "normalizedBbox": [
+        97,
+        16,
+        180,
+        132
+      ],
+      "discardedPixels": 0
+    },
+    {
+      "candidateFrame": 1,
+      "sourceFrame": 25,
+      "sha256": "ce806218445282c6ae01fcdc82e4c7424e517bcd63c00c7f8cea0302b0cb1ce0",
+      "normalizedBbox": [
+        93,
+        21,
+        183,
+        132
+      ],
+      "discardedPixels": 0
+    },
+    {
+      "candidateFrame": 2,
+      "sourceFrame": 26,
+      "sha256": "0fe2aa4de137240ca2bb4133f8ba6f9857aa760a6266485f2fa22e5e8256ac0b",
+      "normalizedBbox": [
+        85,
+        29,
+        190,
+        131
+      ],
+      "discardedPixels": 0
+    },
+    {
+      "candidateFrame": 3,
+      "sourceFrame": 27,
+      "sha256": "bbe3838a32e4d4d069dc63681b654abae60e2ba90b7f5abbcf1794d3e936442b",
+      "normalizedBbox": [
+        85,
+        29,
+        190,
+        131
+      ],
+      "discardedPixels": 0
+    },
+    {
+      "candidateFrame": 4,
+      "sourceFrame": 30,
+      "sha256": "8681ff405567a2689bc0f2a61cd5eee7b109c4acc071c5db3e7eedfa4f734f9c",
+      "normalizedBbox": [
+        85,
+        40,
+        199,
+        130
+      ],
+      "discardedPixels": 0
+    },
+    {
+      "candidateFrame": 5,
+      "sourceFrame": 36,
+      "sha256": "35cdf0f999dfb7d1a9866ff7f95b436c95db4454035e5ae65547c077b657097a",
+      "normalizedBbox": [
+        84,
+        40,
+        199,
+        130
+      ],
+      "discardedPixels": 0
+    },
+    {
+      "candidateFrame": 6,
+      "sourceFrame": 48,
+      "sha256": "02255fc4ec7f87d9037b56a240fb89136c658b924198b3b3094c72efd520974d",
+      "normalizedBbox": [
+        84,
+        40,
+        199,
+        130
+      ],
+      "discardedPixels": 0
+    },
+    {
+      "candidateFrame": 7,
+      "sourceFrame": 60,
+      "sha256": "fb13cd4e361393e8d4b719dbee290c36d5f590bc069e81ad2766b05761de39fc",
+      "normalizedBbox": [
+        83,
+        40,
+        199,
+        130
+      ],
+      "discardedPixels": 0
+    },
+    {
+      "candidateFrame": 8,
+      "sourceFrame": 68,
+      "sha256": "de9691f87c784ccfe3ed21856f60265c06e8d45d8555a2c54dc12b1c0cd4ce7e",
+      "normalizedBbox": [
+        85,
+        34,
+        196,
+        131
+      ],
+      "discardedPixels": 0
+    },
+    {
+      "candidateFrame": 9,
+      "sourceFrame": 72,
+      "sha256": "714d2c86ebe4d7109d32faa4b7a115bb2bae232acfa151c07480ee0c3cc3041a",
+      "normalizedBbox": [
+        89,
+        29,
+        192,
+        132
+      ],
+      "discardedPixels": 0
+    },
+    {
+      "candidateFrame": 10,
+      "sourceFrame": 76,
+      "sha256": "37062f47f154492bc40acee9e76e36e42f7b4b4528e1db5e068fe636f3774378",
+      "normalizedBbox": [
+        96,
+        17,
+        182,
+        132
+      ],
+      "discardedPixels": 0
+    },
+    {
+      "candidateFrame": 11,
+      "sourceFrame": 82,
+      "sha256": "69507143cb2a2d9069db8eb824bb4a4094233458e4742a7603edf4a746539389",
+      "normalizedBbox": [
+        97,
+        16,
+        180,
+        132
+      ],
+      "discardedPixels": 0
+    }
+  ]
+}

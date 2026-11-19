@@ -1,0 +1,27 @@
+{
+  "sourceAttempt": 2,
+  "sourceFrames": [
+    27,
+    30,
+    36,
+    41,
+    44,
+    59,
+    61,
+    62,
+    73
+  ],
+  "sourceFps": 24,
+  "playbackFps": 40,
+  "effectiveDurationSeconds": 0.225,
+  "normalization": "Fixed affine: source /4, offset(32,-12), canvas256x160, foot(128,132). No per-frame tracking or shape repair.",
+  "alpha": "Magenta unmix + 0.10 noise floor + red/blue excess despill above12; partial alpha for cyan ghost. No black key.",
+  "preview": "Static real combat plate; root moves140 native pixels while invisible; 3 repeats in6 seconds. This is an offline composite, not a Unity capture.",
+  "transparentFrames": [
+    44,
+    59
+  ],
+  "sourceIssue": "Source motion is slower than requested and contains a long invisible interval. Selected source poses retimed; settling color flicker omitted.",
+  "runtimeIntegrated": false,
+  "userApproved": false
+}

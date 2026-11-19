@@ -16,6 +16,10 @@ namespace Whisper.Levels
         private float _nextAttack, _strikeAt;
         private bool _telegraphing;
         private bool _trueForm;
+        private int _reportedPhase = 1;
+        private Whisper.Enemy.BishopP1Attack _phaseOneAttacks;
+        private Whisper.Enemy.BishopP2Attack _phaseTwoAttacks;
+        public event System.Action<int> PhaseChanged;
         private BlessingCombatRuntime _targetBlessings;
         private SanState _targetSan;
         private PlayerController _targetController;
@@ -38,6 +42,9 @@ namespace Whisper.Levels
                 _sanTransactions = new SanTransactions(san);
             }
             _targetController = target != null ? target.GetComponent<PlayerController>() : null;
+            Whisper.Presentation.BishopMovement.TryAttach(this);
+            _phaseOneAttacks = Whisper.Enemy.BishopP1Attack.TryAttach(this, target);
+            _phaseTwoAttacks = Whisper.Enemy.BishopP2Attack.TryAttach(this, target);
         }
 
         private void Awake()
@@ -75,6 +82,8 @@ namespace Whisper.Levels
 
         private void OnDisable()
         {
+            _phaseOneAttacks?.Suspend();
+            _phaseTwoAttacks?.Suspend();
             _self.DamageResolving -= PreserveTrueFormThreshold;
             _self.Damaged -= RevealTrueForm;
             StopGaze();
@@ -89,14 +98,20 @@ namespace Whisper.Levels
 
         private void RevealTrueForm(int damage)
         {
-            if (_trueForm || _self.IsDead || _self.ExactCurrent > _self.Max / 3f + .0001f) return;
-            // Latch before healing: health/UI events can re-enter, and phase must never fall back to P2.
-            _trueForm = true;
-            _telegraphing = false;
-            _ring.enabled = false;
-            _nextAttack = Time.time + 1.2f;
-            _nextGaze = Time.time + 2f;
-            _self.HealExact(_self.Max * 2f / 3f - _self.ExactCurrent);
+            if (_self.IsDead) return;
+            if (!_trueForm && _self.ExactCurrent <= _self.Max / 3f + .0001f)
+            {
+                // Latch before healing: health/UI events can re-enter, and phase must never fall back to P2.
+                _trueForm = true;
+                _telegraphing = false;
+                _ring.enabled = false;
+                _nextAttack = Time.time + 1.2f;
+                _nextGaze = Time.time + 2f;
+                _self.HealExact(_self.Max * 2f / 3f - _self.ExactCurrent);
+            }
+            if (Phase <= _reportedPhase) return;
+            _reportedPhase = Phase;
+            PhaseChanged?.Invoke(_reportedPhase);
         }
 
         private void Update()
@@ -104,6 +119,8 @@ namespace Whisper.Levels
             if (_self.IsDead || _target == null || _target.IsDead) { StopGaze(); return; }
             if (_targetSan != null && _targetSan.Current == 0) { StopGaze(); return; }
             if (Time.timeScale <= 0) return;
+            if (_phaseOneAttacks != null && _phaseOneAttacks.HandlesPhaseOne) return;
+            if (_phaseTwoAttacks != null && _phaseTwoAttacks.HandlesPhaseTwo) return;
             if(_targetBlessings!=null && _targetBlessings.IsHidden)
             { StopGaze(); _telegraphing=false; _ring.enabled=false; _nextAttack=Time.time+1; return; }
             UpdateGaze();
@@ -173,6 +190,8 @@ namespace Whisper.Levels
 
         public void ResumeAfterSanCollapse()
         {
+            _phaseOneAttacks?.Suspend();
+            _phaseTwoAttacks?.Suspend();
             StopGaze(); _telegraphing = false; _ring.enabled = false;
             _nextAttack = Time.time + 1.2f; _nextGaze = Time.time + 2f;
         }
