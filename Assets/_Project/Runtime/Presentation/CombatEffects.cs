@@ -208,9 +208,10 @@ namespace Whisper.Presentation
                 var alpha=1f-Mathf.SmoothStep(.35f,.7f,number.age);
                 var rect=new Rect(Mathf.Round(p.x)-40,Mathf.Round(Screen.height-p.y)-18,80,36);
                 _numberStyle.normal.textColor=new Color(.055f,.078f,.125f,alpha);
-                GUI.Label(new Rect(rect.x+1,rect.y+1,rect.width,rect.height),number.amount.ToString("0.#"),_numberStyle);
+                var text = GameLocalization.Present(number.amount.ToString("0.#"));
+                GUI.Label(new Rect(rect.x+1,rect.y+1,rect.width,rect.height),text,_numberStyle);
                 _numberStyle.normal.textColor=number.amount>=4?new Color(.95f,.78f,.47f,alpha):new Color(.85f,.82f,.75f,alpha);
-                GUI.Label(rect,number.amount.ToString("0.#"),_numberStyle);
+                GUI.Label(rect,text,_numberStyle);
             }
             GUI.matrix=oldMatrix;
         }

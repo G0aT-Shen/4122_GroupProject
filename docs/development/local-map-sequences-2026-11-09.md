@@ -8,9 +8,9 @@
 
 ## 直接查看
 
-- [最终审片页](../evidence/current/local-map-sequences-2026-11-09/review.html)，可切换完整流程、单独回家、倍速和暂停入座。当前本机播放入口为 http://127.0.0.1:8873/review.html 。
-- [最终实机流程，21.26秒](../evidence/current/local-map-sequences-2026-11-09/ferry-restored/restored-sequences.mp4)、[单独回家](../evidence/current/local-map-sequences-2026-11-09/ferry-restored/homecoming-sample.mp4)、[六阶段实机接触表](../evidence/current/local-map-sequences-2026-11-09/ferry-restored/contact.jpg)。
-- [商店后门修复前后](../evidence/current/local-map-sequences-2026-11-09/door-comparison.jpg)、[庭院单套引导](../evidence/current/local-map-sequences-2026-11-09/guide-single.png)。
+- [最终审片页](https://github.com/G0aT-Shen/4122_GroupProject/blob/67889d918b86311a437a171ee5157693e683c9e9/docs/evidence/current/local-map-sequences-2026-11-09/review.html)，可切换完整流程、单独回家、倍速和暂停入座。当前本机播放入口为 http://127.0.0.1:8873/review.html 。
+- [最终实机流程，21.26秒](https://github.com/G0aT-Shen/4122_GroupProject/blob/67889d918b86311a437a171ee5157693e683c9e9/docs/evidence/current/local-map-sequences-2026-11-09/ferry-restored/restored-sequences.mp4)、[单独回家](https://github.com/G0aT-Shen/4122_GroupProject/blob/67889d918b86311a437a171ee5157693e683c9e9/docs/evidence/current/local-map-sequences-2026-11-09/ferry-restored/homecoming-sample.mp4)、[六阶段实机接触表](https://github.com/G0aT-Shen/4122_GroupProject/blob/67889d918b86311a437a171ee5157693e683c9e9/docs/evidence/current/local-map-sequences-2026-11-09/ferry-restored/contact.jpg)。
+- [商店后门修复前后](https://github.com/G0aT-Shen/4122_GroupProject/blob/67889d918b86311a437a171ee5157693e683c9e9/docs/evidence/current/local-map-sequences-2026-11-09/door-comparison.jpg)、[庭院单套引导](https://github.com/G0aT-Shen/4122_GroupProject/blob/67889d918b86311a437a171ee5157693e683c9e9/docs/evidence/current/local-map-sequences-2026-11-09/guide-single.png)。
 
 画面来自314张实际 GameView 帧。预览音轨按实机日志中的播放时间和增益，同步原探索 BGM 与 NPC WAV；它不是系统音轨或 AudioListener 现场录音，未加入环境音，不能代替游戏混音试听。实机另记录音乐源和最终输出 RMS，启程阶段有非零信号。
 
@@ -29,22 +29,22 @@
 
 ## 验证
 
-最终相关PlayMode **26通过、0失败、0跳过**，runId `915344ef-4f18-4689-b27e-30a40564c2aa`，88.97秒，覆盖HomeDeparture、MovementFerry和CampaignMusic三组。[原始结果](../evidence/current/local-map-sequences-2026-11-09/tests-restored-final.json)。不是全项目重跑，也不与以前的19／20项相加。
+最终相关PlayMode **26通过、0失败、0跳过**，runId `915344ef-4f18-4689-b27e-30a40564c2aa`，88.97秒，覆盖HomeDeparture、MovementFerry和CampaignMusic三组。[原始结果](https://github.com/G0aT-Shen/4122_GroupProject/blob/67889d918b86311a437a171ee5157693e683c9e9/docs/evidence/current/local-map-sequences-2026-11-09/tests-restored-final.json)。不是全项目重跑，也不与以前的19／20项相加。
 
 测试验证了登船／入座顺序及全程无NPC语音、窗口后开声、窗口首帧前关闭不会迟到开声、入座背景在菜单下、离港与抵达BGM、真实出航存档一次、重复请求拒绝、取消／禁用恢复物理输入、保存失败后重试，以及地图归家结算一次／取消切场不迟到提交。音乐测试还覆盖普通战斗波次、两阶段Boss音乐、战后探索、菜单音量与双音轨资源回收。
 
 先前地图版20项运行中有1项旧Esc合成输入测试失败；两个不匹配的筛选请求实际执行0项，未计作通过。本次26项使用真实反射得到的完整方法列表，包含该Esc测试并通过。
 
-[最终实机审计](../evidence/current/local-map-sequences-2026-11-09/ferry-restored/runtime-audit.json)中：登船／入座87帧没有配音；对白50个活动语音帧全部已有可见窗口；启程110帧全部为探索音乐活动状态，0帧NPC语音，音乐源峰值RMS0.151711、最终混合输出峰值RMS0.155184。末尾恢复家园、一次crossing、物理及输入正常。记录器使用隔离进度路径，没有写用户正式存档。
+[最终实机审计](https://github.com/G0aT-Shen/4122_GroupProject/blob/67889d918b86311a437a171ee5157693e683c9e9/docs/evidence/current/local-map-sequences-2026-11-09/ferry-restored/runtime-audit.json)中：登船／入座87帧没有配音；对白50个活动语音帧全部已有可见窗口；启程110帧全部为探索音乐活动状态，0帧NPC语音，音乐源峰值RMS0.151711、最终混合输出峰值RMS0.155184。末尾恢复家园、一次crossing、物理及输入正常。记录器使用隔离进度路径，没有写用户正式存档。
 
-[旧资源校验](../evidence/current/local-map-sequences-2026-11-09/preserved-assets.json)：CA01旧资源76个文件、过场影片及meta共16个文件SHA256全部与先前快照一致。原片和剪辑资源保留。
+[旧资源校验](https://github.com/G0aT-Shen/4122_GroupProject/blob/67889d918b86311a437a171ee5157693e683c9e9/docs/evidence/current/local-map-sequences-2026-11-09/preserved-assets.json)：CA01旧资源76个文件、过场影片及meta共16个文件SHA256全部与先前快照一致。原片和剪辑资源保留。
 
-浏览器已实际验证完整播放、单独归家、0.5倍／正常倍速与5.2秒入座定位；[页面截图](../evidence/current/local-map-sequences-2026-11-09/review-page.png)。本机播放器支持HTTP Range，避免拖动视频回到0秒。
+浏览器已实际验证完整播放、单独归家、0.5倍／正常倍速与5.2秒入座定位；[页面截图](https://github.com/G0aT-Shen/4122_GroupProject/blob/67889d918b86311a437a171ee5157693e683c9e9/docs/evidence/current/local-map-sequences-2026-11-09/review-page.png)。本机播放器支持HTTP Range，避免拖动视频回到0秒。
 
-独立只读复核见[复核记录](../evidence/current/local-map-sequences-2026-11-09/independent-review.md)。此前发现出航淡出前过早切Idle的重入问题已修复；最终等待淡出结束且清空协程后才恢复Idle。
+独立只读复核见[复核记录](https://github.com/G0aT-Shen/4122_GroupProject/blob/67889d918b86311a437a171ee5157693e683c9e9/docs/evidence/current/local-map-sequences-2026-11-09/independent-review.md)。此前发现出航淡出前过早切Idle的重入问题已修复；最终等待淡出结束且清空协程后才恢复Idle。
 
 ## 交付边界
 
 用户已经认可地图内回家效果；本次摆渡恢复和声音时序仍以用户当前体验为准。没有声称逐句试听、完整战斗整局或全部地图逐门走查；医生复用已有素材接入，没有制作新的医生素材或新版Windows构建。
 
-[交付状态](../evidence/current/local-map-sequences-2026-11-09/delivery-state.json)：已退出PlayMode，正式Playable场景clean，编译／导入空闲，timeScale=1、captureFramerate=0，临时ProfilePathOverride已清空；未改用户保存音量。
+[交付状态](https://github.com/G0aT-Shen/4122_GroupProject/blob/67889d918b86311a437a171ee5157693e683c9e9/docs/evidence/current/local-map-sequences-2026-11-09/delivery-state.json)：已退出PlayMode，正式Playable场景clean，编译／导入空闲，timeScale=1、captureFramerate=0，临时ProfilePathOverride已清空；未改用户保存音量。

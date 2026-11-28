@@ -1,9 +1,0 @@
-{
-  "content": [
-    {
-      "type": "text",
-      "text": "5 results\nname|status|durationMs|message\nWhisper.Tests.PlayMode.CombatPlayModeTests.DashInputSurvivesImpactPauseUntilCancelWindow|Passed|440|null\nWhisper.Tests.PlayMode.CombatPlayModeTests.DashMovesStopsAtWallAndHasBoundedInvulnerability|Passed|294|null\nWhisper.Tests.PlayMode.CombatPlayModeTests.DashPhasesEnemiesButStopsAtWallAndRestoresCollisionMask|Passed|176|null\nWhisper.Tests.PlayMode.CombatPlayModeTests.KeyboardSpaceActuallyStartsDashAndUiDisablesIt|Passed|895|null\nWhisper.Tests.PlayMode.CombatPlayModeTests.TwoDashesTravelExactDistanceAndRechargeOneAtATime|Passed|1497|null"
-    }
-  ],
-  "isError": false
-}

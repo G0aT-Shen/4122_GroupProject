@@ -18,7 +18,7 @@ namespace Whisper.Narrative
         public bool PresentInvestigation(Action reveal)
         {
             if (Travelling || reveal == null) return false;
-            if (Movies == null || !MovementMoviePlayer.Available("c02_investigate"))
+            if (!InHome || Movies == null || !MovementMoviePlayer.Available("c02_investigate"))
             { InvestigationPanelsOpened++; reveal(); return true; }
             int operation = ++_movieOperation;
             _movieRoutine = StartCoroutine(InvestigateMovie(operation, reveal));
@@ -81,6 +81,7 @@ namespace Whisper.Narrative
         private IEnumerator TravelMovie(int operation, string nodeId)
         {
             bool travelled = false;
+            _campaign.PreloadTravelEnemyTextures(nodeId);
             yield return Movies.Play("t02_room_tide", () => CommitMovie(() => travelled = _campaign.TryTravelTo(nodeId)), duration: .7f);
             if (operation != _movieOperation) yield break;
             if (!travelled) _campaign.ShowNotice("目的地当前不可进入，请重新选择。", 3);

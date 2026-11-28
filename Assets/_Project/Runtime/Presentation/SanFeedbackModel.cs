@@ -25,16 +25,33 @@ namespace Whisper.Presentation
             return intensity == SanEffectIntensity.Low ? strength * .45f : strength;
         }
 
+        internal static string ObscureText(string text)
+        {
+            if (string.IsNullOrEmpty(text) || text.Length <= 1) return text;
+            char[] output = null;
+            bool inTag = false;
+            int wordCharacters = 0;
+            for (int i = 0; i < text.Length; i++)
+            {
+                char c = text[i];
+                if (c == '<' && text.IndexOf('>', i + 1) >= 0) inTag = true;
+                if (inTag)
+                {
+                    if (c == '>') inTag = false;
+                    continue;
+                }
+                if (!char.IsLetterOrDigit(c)) continue;
+                if (wordCharacters++ % 6 != 1 || ((c >= 'A' && c <= 'Z') && text.Length < 5)) continue;
+                output ??= text.ToCharArray();
+                output[i] = '░';
+            }
+            return output == null ? text : new string(output);
+        }
+
         public static string ObscureHint(string hint, int san, SanEffectIntensity intensity, bool suppressed)
         {
             if (suppressed || san >= 50 || intensity != SanEffectIntensity.Medium || string.IsNullOrEmpty(hint)) return hint;
-            var chars = hint.ToCharArray();
-            // Stable missing strokes, never flashing; preserve key names, punctuation and the readable majority.
-            for (var i = 4; i < chars.Length; i += 7)
-                if ((chars[i] >= '\u4e00' && chars[i] <= '\u9fff') ||
-                    (i + 1 < chars.Length && char.IsLower(chars[i]) && char.IsLetter(chars[i - 1]) && char.IsLetter(chars[i + 1])))
-                    chars[i] = '░';
-            return new string(chars);
+            return ObscureText(hint);
         }
     }
 }

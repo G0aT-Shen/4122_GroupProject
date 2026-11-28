@@ -59,7 +59,9 @@ namespace Whisper.Tests.PlayMode
             Assert.That(_attack.TryAttack(), Is.True);
             Assert.That(_owner.GetComponent<ContactDamage>().enabled, Is.False);
             Assert.That(_owner.GetComponent<SpriteRenderer>().sprite.pixelsPerUnit, Is.EqualTo(48));
-            Assert.That(_owner.GetComponent<SpriteRenderer>().sprite.pivot, Is.EqualTo(new Vector2(128, 48)));
+            var sprite = _owner.GetComponent<SpriteRenderer>().sprite;
+            Assert.That(sprite.pivot.x, Is.EqualTo(80).Within(.01f));
+            Assert.That(sprite.pivot.y, Is.EqualTo(38).Within(.01f));
             yield return new WaitForSeconds(.45f);
             Assert.That(_target.Current, Is.EqualTo(100), "Windup must not damage by touch.");
             yield return new WaitForSeconds(.35f);
@@ -108,7 +110,7 @@ namespace Whisper.Tests.PlayMode
         {
             PlaceTarget(Vector2.right * 1.25f); Assert.That(_attack.TryAttack(), Is.True);
             var advance = typeof(WebbedJuvenileAttack).GetMethod("AdvanceAttack", BindingFlags.NonPublic | BindingFlags.Instance);
-            advance.Invoke(_attack, new object[] { .75f });
+            advance.Invoke(_attack, new object[] { .82f });
             Assert.That(_target.Current, Is.EqualTo(99));
             advance.Invoke(_attack, new object[] { .1f });
             Assert.That(_target.Current, Is.EqualTo(99));

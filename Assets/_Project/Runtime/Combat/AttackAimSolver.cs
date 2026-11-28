@@ -21,7 +21,8 @@ namespace Whisper.Combat
         public AttackAimSolver(Func<Vector2, bool> blocked) => _blocked = blocked;
 
         public AttackAim Resolve(Vector2 origin, Vector2 baseline, Health owner, LayerMask enemies,
-            WeaponAimProfile profile, AimAssistSettings settings, Health current, bool cursorOverride = false)
+            WeaponAimProfile profile, AimAssistSettings settings, Health current, bool cursorOverride = false,
+            bool cursorSoftLock = false)
         {
             baseline = baseline.sqrMagnitude > .0001f ? baseline.normalized : Vector2.right;
             if (profile == null || settings == null || !settings.enabled || !profile.autoLock ||
@@ -29,6 +30,7 @@ namespace Whisper.Combat
                 return new AttackAim(baseline, null);
 
             _seen.Clear();
+            var arc = cursorSoftLock ? Mathf.Min(profile.arc, settings.mouseArc) : profile.arc;
             var filter = new ContactFilter2D { useLayerMask = true, layerMask = enemies, useTriggers = false };
             Physics2D.OverlapCircle(origin, profile.range, filter, _candidates);
             Health best = null;
@@ -43,9 +45,9 @@ namespace Whisper.Combat
                 var offset = (Vector2)target.transform.position - origin;
                 var distance = offset.magnitude;
                 var angle = distance > .0001f ? Vector2.Angle(baseline, offset) : 0;
-                if (distance > profile.range || angle > profile.arc || (_blocked != null && _blocked(target.transform.position))) continue;
+                if (distance > profile.range || angle > arc || (_blocked != null && _blocked(target.transform.position))) continue;
                 var score = settings.distanceWeight * (1 - Mathf.Clamp01(distance / profile.range)) +
-                    settings.angleWeight * (1 - Mathf.Clamp01(angle / Mathf.Max(1, profile.arc))) +
+                    settings.angleWeight * (1 - Mathf.Clamp01(angle / Mathf.Max(1, arc))) +
                     (target == current ? settings.currentTargetBonus : 0) -
                     (target.IsInvulnerable ? settings.invulnerablePenalty : 0);
                 if (target == current) currentScore = score;

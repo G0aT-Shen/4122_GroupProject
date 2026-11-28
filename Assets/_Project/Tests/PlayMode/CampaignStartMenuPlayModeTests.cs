@@ -171,6 +171,56 @@ namespace Whisper.Tests.PlayMode
         }
 
         [UnityTest]
+        public IEnumerator PauseCanCancelThenBankOneExpeditionAndReturnToTheTitle()
+        {
+            yield return ReleaseInputs();
+            Menu.StartButton.onClick.Invoke();
+            yield return null;
+            _campaign.StartSeededRun(473);
+            yield return null;
+            var hud = _campaign.GetComponentInChildren<CampaignHudController>();
+            var earned = _bridge.Progress.State.OraclePages;
+            Assert.That(_bridge.Progress.RecordFirstCombatClear(), Is.True);
+            var id = _bridge.Progress.State.ActiveRunId;
+            UnityEngine.UI.Button Control(string name) =>
+                hud.Root.GetComponentsInChildren<UnityEngine.UI.Button>().Single(b => b.name == name);
+
+            InputSystem.QueueStateEvent(_keyboard, new KeyboardState(Key.Escape));
+            yield return null;
+            yield return ReleaseInputs();
+            Control("ReturnToTitle").onClick.Invoke();
+            yield return null;
+            Assert.That(hud.FocusedControlName, Is.EqualTo("modalCancel"));
+            Control("modalCancel").onClick.Invoke();
+            yield return null;
+            Assert.That(_bridge.Progress.State.ActiveRunId, Is.EqualTo(id));
+            Assert.That(_campaign.PresentationMenuOpen, Is.False, "Keep playing resumes the current expedition.");
+            InputSystem.QueueStateEvent(_keyboard, new KeyboardState(Key.Escape));
+            yield return null;
+            yield return ReleaseInputs();
+            Control("ReturnToTitle").onClick.Invoke();
+            yield return null;
+            var confirm = Control("Choice");
+            confirm.onClick.Invoke();
+            confirm.onClick.Invoke();
+            yield return null;
+            AssertTitleLock();
+            Assert.That(_bridge.InHome, Is.True);
+            var saved = new NarrativeProgressStore(_profilePath).Load();
+            Assert.That(saved.ActiveRunId, Is.Empty);
+            Assert.That(saved.LastRunEndReason, Is.EqualTo("Interrupted"));
+            Assert.That(saved.SettledRunIds.Count(x => x == id), Is.EqualTo(1));
+            Assert.That(saved.OraclePages, Is.EqualTo(earned + 1));
+            yield return ReleaseInputs();
+            Menu.StartButton.onClick.Invoke();
+            yield return null;
+            Assert.That(Menu.IsOpen, Is.False);
+            Assert.That(_campaign.PresentationMenuOpen, Is.False);
+            Assert.That(_campaign.StartNextDeparture(), Is.True);
+            Assert.That(_bridge.Progress.State.ActiveRunId, Is.Not.EqualTo(id));
+        }
+
+        [UnityTest]
         public IEnumerator TitleToHomeThenActualPierConversationDepartsOnceToWorldBlessing()
         {
             yield return ReleaseInputs();

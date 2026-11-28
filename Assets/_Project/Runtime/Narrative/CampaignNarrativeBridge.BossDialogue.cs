@@ -78,7 +78,7 @@ namespace Whisper.Narrative
         {
             if (IsBossLine(line))
             {
-                Presenter.ShowBossDialogue(line.Entry.Speaker, line.Entry.Text, !_queue.Exists(IsBossLine));
+                Presenter.ShowBossDialogue(line.Entry.Speaker, line.Entry.Text, !_queue.Exists(IsBossLine), _bossDialoguePhase);
                 Presenter.BossDialogueView.SetInteractionEnabled(Time.unscaledTime >= _bossReadyAt);
                 return;
             }

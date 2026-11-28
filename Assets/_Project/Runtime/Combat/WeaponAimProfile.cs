@@ -11,7 +11,7 @@ namespace Whisper.Combat
         // Maximum deviation on EACH side, independent of the damage fan's total width.
         [Range(0, 360)] public float arc = 90;
         public bool manualAiming;
-        // OPEN in the Hades report: keep cursor-based soft lock opt-in.
+        // Use the cursor as the center of the soft-lock cone for mouse and keyboard.
         public bool useMouseDirection;
         public string[] ignoreUnitTypes = Array.Empty<string>();
         public bool snapOnFire = true;
@@ -25,6 +25,7 @@ namespace Whisper.Combat
         public bool enabled = true;
         public bool attackAtCursor;
         public bool dashAtCursor;
+        [Range(0, 180)] public float mouseArc = 35;
         // INFERRED: tunable priorities, not recovered Hades engine constants.
         [Min(0)] public float distanceWeight = .6f;
         [Min(0)] public float angleWeight = .3f;

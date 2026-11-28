@@ -37,6 +37,7 @@ namespace Whisper.Tests.PlayMode
             _directory = Path.Combine(Path.GetTempPath(), "WhisperHomeStreamlining", Guid.NewGuid().ToString("N"));
             _slots = new SaveSlotStore(_directory);
             var progress = new NarrativeProgressService(new NarrativeProgressStore(_slots.ActiveProgressPath));
+            Assert.That(progress.MarkOpeningObjectiveSeen(), Is.True);
             Assert.That(progress.CollectArchive("profile_nate_ward"), Is.True);
             Assert.That(progress.CollectArchive(NarrativeCatalog.MissingRegister), Is.True);
             Assert.That(progress.BeginRun("old-test-run"), Is.True);
@@ -103,6 +104,10 @@ namespace Whisper.Tests.PlayMode
         [UnityTest] public IEnumerator ArchivesShareOneBrowserRetainUnreadSelectionAndCloseDirectlyFromTheStudy()
         {
             Bridge.Facilities.Open("study"); yield return Ready();
+            Bridge.Movies.Skip();
+            var deadline = Time.realtimeSinceStartup + 5;
+            while (Bridge.Presenter.Archives?.IsOpen != true && Time.realtimeSinceStartup < deadline) yield return null;
+            Assert.That(Bridge.Presenter.Archives?.IsOpen, Is.True);
             Bridge.Presenter.FilterArchives("evidence"); yield return Ready();
             var view = Bridge.Presenter.Archives;
             Assert.That(view.CurrentFilter, Is.EqualTo("evidence"));

@@ -1,7 +1,0 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Opening Film</title>
-<style>body{background:#131a1e;color:#dbd5c2;font:16px Georgia,serif;margin:28px auto;max-width:1440px;padding:0 24px}video{width:100%;max-height:80vh;background:#000}button,a{font:inherit;color:inherit;background:#263139;border:1px solid #665b46;padding:10px 16px;margin:12px 8px 12px 0;cursor:pointer}p{color:#a8a99f}h1{font-size:24px;font-weight:normal}</style>
-<h1>Opening Film</h1>
-<video id="film" controls preload="metadata" poster="clean-check-2.50.png" src="opening-preview-1080p.mp4"></video>
-<div><button id="preview">Play opening</button><button id="still">Show opening frame</button><button id="full">Play full film</button><a href="opening-britain-london-clean-1080p.mp4" download>Download film</a></div>
-<p id="status">Opening preview</p>
-<script>const film=document.querySelector('#film'),status=document.querySelector('#status');document.querySelector('#preview').onclick=()=>{film.src='opening-preview-1080p.mp4';film.muted=true;film.play();status.textContent='Opening preview';};document.querySelector('#still').onclick=()=>{film.pause();film.currentTime=2.5;};document.querySelector('#full').onclick=()=>{film.src='opening-britain-london-clean-1080p.mp4';film.muted=false;film.play();status.textContent='Full film';};film.addEventListener('ended',()=>status.textContent+=' · Playback finished');</script></html>

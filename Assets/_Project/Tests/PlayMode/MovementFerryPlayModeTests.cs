@@ -168,6 +168,25 @@ namespace Whisper.Tests.PlayMode
             _bridge.Movies.Skip(); yield return null;
             Assert.That(_bridge.InvestigationPanelsOpened, Is.EqualTo(1));
         }
+
+        [UnityTest] public IEnumerator RunClueOpensItsArchiveWithoutTheStudyMovie()
+        {
+            const int seed = 412209;
+            _campaign.StartSeededRun(seed);
+            Assert.That(_bridge.InHome, Is.False);
+            var rest = RoomGraphGenerator.Generate(seed).Nodes.First(node => node.Kind == RoomKind.Rest);
+            var enterRoom = typeof(DrownedPortCampaign).GetMethod("EnterRoom",
+                System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+            enterRoom.Invoke(_campaign, new object[] { rest.Id });
+            yield return null;
+            Assert.That(_bridge.HasRoomClue, Is.True);
+            _campaign.PlayerObject.transform.position = _bridge.CluePosition;
+            Assert.That(_bridge.TryRoomClueInteraction(), Is.True);
+            Assert.That(_bridge.Progress.HasArchive("evidence_medical_notes"), Is.True);
+            Assert.That(_bridge.Presenter.Archives.IsOpen, Is.True);
+            Assert.That(_bridge.MovieSequenceActive, Is.False);
+            Assert.That(_bridge.Movies.Busy, Is.False);
+        }
         private static IEnumerator Until(Func<bool> predicate, float timeout)
         {
             float deadline = Time.realtimeSinceStartup + timeout;

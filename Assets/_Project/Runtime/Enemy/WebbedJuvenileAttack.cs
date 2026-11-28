@@ -5,7 +5,7 @@ using Whisper.Presentation;
 
 namespace Whisper.Enemy
 {
-    /// <summary>Eight-way cutout locomotion and a locked four-way single-claw attack.</summary>
+    /// <summary>Foot-aligned locomotion and a locked four-way single-claw attack.</summary>
     [DisallowMultipleComponent]
     [RequireComponent(typeof(EnemyChaser), typeof(Health), typeof(SpriteRenderer))]
     public sealed class WebbedJuvenileAttack : MonoBehaviour
@@ -21,10 +21,12 @@ namespace Whisper.Enemy
         private SanTransactions _san;
         private readonly RaycastHit2D[] _obstructions = new RaycastHit2D[32];
         private Collider2D _targetCollider;
-        private Vector2 _idleFacing = Vector2.down;
-        private float _elapsed, _readyAt, _approachSide, _stridePhase;
+        private HarborEnemyFrames _frames;
+        private HarborEnemyFrames.Clip _attackClip;
+        private Vector2 _idleFacing = Vector2.down, _movementFacing = Vector2.down;
+        private float _elapsed, _readyAt, _stridePhase;
         private Vector2 _lastPosition;
-        private string _movementDirection = "s";
+        private const float StrideWorldUnits = .9f;
         private bool _moving;
         private bool _hit, _configured;
         public bool IsAttacking { get; private set; }
@@ -37,7 +39,7 @@ namespace Whisper.Enemy
 
         public static WebbedJuvenileAttack TryAttach(GameObject owner, Health target)
         {
-            if (owner == null || target == null || !WebbedJuvenileFrames.Ready) return null;
+            if (owner == null || target == null) return null;
             var pilot = owner.GetComponent<WebbedJuvenileAttack>();
             if (pilot == null) pilot = owner.AddComponent<WebbedJuvenileAttack>();
             pilot.Configure(target);
@@ -55,6 +57,7 @@ namespace Whisper.Enemy
         public void Configure(Health target)
         {
             if (_configured) return;
+            _frames = HarborEnemyFrames.Load("webbed");
             _target = target;
             _targetCollider = target.GetComponent<Collider2D>();
             _targetBlessings = target.GetComponent<BlessingCombatRuntime>();
@@ -90,38 +93,26 @@ namespace Whisper.Enemy
                 return;
             }
             var delta = (Vector2)(_target.transform.position - transform.position);
-            if (WebbedJuvenileMotion.Ready) _chaser.ClearAttackApproach();
-            else
-            {
-                // Keep the old side-only fallback if optional directional assets fail.
-                if (Mathf.Abs(delta.x) > .25f) _approachSide = delta.x > 0 ? -1 : 1;
-                if (_approachSide == 0) _approachSide = 1;
-                if (!_chaser.TrySetAttackApproach(new Vector2(_approachSide * 1.25f, 0)) &&
-                    !_chaser.TrySetAttackApproach(new Vector2(-_approachSide * 1.25f, 0)) &&
-                    !_chaser.TrySetAttackApproach(new Vector2(_approachSide * .9f, 0)) &&
-                    !_chaser.TrySetAttackApproach(new Vector2(-_approachSide * .9f, 0))) _chaser.ClearAttackApproach();
-            }
-            if (delta.sqrMagnitude > .0001f) _idleFacing = delta.normalized;
+            if (delta.sqrMagnitude > .0001f) _idleFacing = Cardinal(delta);
             ShowLocomotion();
             if (Time.time >= _readyAt && delta.sqrMagnitude <= 1.65f*1.65f) TryAttack();
         }
 
         private void AdvanceAttack(float deltaTime)
         {
-                var previous = _elapsed;
-                _elapsed += deltaTime;
-                AnimationFrame = Mathf.Min(WebbedJuvenileFrames.FrameCount - 1,
-                    Mathf.FloorToInt(_elapsed * WebbedJuvenileFrames.FramesPerSecond));
-                ShowAttackFrame();
-                if (previous < WebbedJuvenileFrames.ActiveEndFrame / WebbedJuvenileFrames.FramesPerSecond &&
-                    _elapsed >= WebbedJuvenileFrames.ActiveStartFrame / WebbedJuvenileFrames.FramesPerSecond && !_hit) TryHit();
-                if (_elapsed >= WebbedJuvenileFrames.Duration)
-                {
-                    IsAttacking = false;
-                    _chaser.SetAttackMotionLocked(false);
-                    _readyAt = Time.time + repeatDelay;
-                    ShowIdle();
-                }
+            var previous = _elapsed;
+            _elapsed += deltaTime;
+            AnimationFrame = Mathf.Min(_attackClip.count - 1, Mathf.FloorToInt(_elapsed * _frames.Fps));
+            Show(_attackClip, AnimationFrame, LockedDirection);
+            if (!_hit && previous < (_attackClip.hit + 1f) / _frames.Fps && AnimationFrame >= _attackClip.hit)
+                TryHit();
+            if (_elapsed >= (float)_attackClip.count / _frames.Fps)
+            {
+                IsAttacking = false;
+                _chaser.SetAttackMotionLocked(false);
+                _readyAt = Time.time + repeatDelay;
+                ShowIdle();
+            }
         }
 
         public bool TryAttack()
@@ -129,17 +120,13 @@ namespace Whisper.Enemy
             if (!isActiveAndEnabled || !CanAct || IsAttacking || Time.time < _readyAt) return false;
             var delta = (Vector2)(_target.transform.position - transform.position);
             if (delta.sqrMagnitude > 1.65f*1.65f || Blocked()) return false;
-            if (!WebbedJuvenileMotion.Ready && (Mathf.Abs(delta.y) > .55f || Mathf.Abs(delta.x) < .45f)) return false;
-            if (delta.sqrMagnitude < .0001f) delta = _idleFacing;
-            LockedDirection = Mathf.Abs(delta.x) >= Mathf.Abs(delta.y)
-                ? (delta.x >= 0 ? Vector2.right : Vector2.left)
-                : (delta.y >= 0 ? Vector2.up : Vector2.down);
+            LockedDirection = delta.sqrMagnitude < .0001f ? _idleFacing : Cardinal(delta);
             _idleFacing = LockedDirection;
-            _movementDirection = WebbedJuvenileMotion.Direction(LockedDirection);
+            _attackClip = _frames.Get("attack_" + Suffix(LockedDirection));
             IsAttacking = true; _elapsed = 0; _hit = false; AnimationFrame = 0; AttackCount++;
             _chaser.SetAttackMotionLocked(true);
             _lastPosition = transform.position;
-            ShowAttackFrame();
+            Show(_attackClip, 0, LockedDirection);
             return true;
         }
 
@@ -171,21 +158,20 @@ namespace Whisper.Enemy
         private void ShowIdle()
         {
             if (!_configured) return;
-            _movementDirection = WebbedJuvenileMotion.Direction(_idleFacing,_movementDirection);
-            _renderer.sprite = WebbedJuvenileMotion.Idle(_movementDirection) ?? WebbedJuvenileFrames.Idle(_idleFacing);
-            _renderer.flipX = !WebbedJuvenileMotion.Ready && Mathf.Abs(_idleFacing.x) >= Mathf.Abs(_idleFacing.y) && _idleFacing.x < 0;
-            CurrentMotion = "idle_" + _movementDirection; DisplayedFrame = 0;
+            Show(_frames.Get("idle_" + Suffix(_idleFacing)), 0, _idleFacing);
         }
 
         private void ShowLocomotion()
         {
             // FixedUpdate owns distance; extra render frames retain the walking
             // pose instead of inserting idle between physics steps.
-            if (!WebbedJuvenileMotion.Ready || !_moving)
-            { ShowIdle(); return; }
-            DisplayedFrame = Mathf.FloorToInt(_stridePhase*WebbedJuvenileMotion.WalkFrameCount);
-            _renderer.sprite = WebbedJuvenileMotion.Walk(_movementDirection,DisplayedFrame);
-            _renderer.flipX = false; CurrentMotion = "walk_" + _movementDirection;
+            if (!_moving)
+            {
+                ShowIdle();
+                return;
+            }
+            var walk = _frames.Get("walk_" + Suffix(_movementFacing));
+            Show(walk, Mathf.FloorToInt(_stridePhase * walk.count), _movementFacing);
         }
 
         private void FixedUpdate()
@@ -195,17 +181,23 @@ namespace Whisper.Enemy
             var displacement = position - _lastPosition; _lastPosition = position;
             _moving = CanAct && !IsAttacking && displacement.sqrMagnitude >= .0000001f && displacement.sqrMagnitude <= .25f;
             if (!_moving) return;
-            _movementDirection = WebbedJuvenileMotion.Direction(displacement,_movementDirection);
-            _stridePhase = Mathf.Repeat(_stridePhase + displacement.magnitude/WebbedJuvenileMotion.StrideWorldUnits,1);
+            _movementFacing = Cardinal(displacement);
+            _stridePhase = Mathf.Repeat(_stridePhase + displacement.magnitude / StrideWorldUnits, 1);
         }
 
-        private void ShowAttackFrame()
+        private void Show(HarborEnemyFrames.Clip clip, int frame, Vector2 facing)
         {
-            _renderer.sprite = WebbedJuvenileFrames.Attack(LockedDirection,AnimationFrame);
-            _renderer.flipX = LockedDirection.x < 0;
-            DisplayedFrame = AnimationFrame;
-            CurrentMotion = "attack_" + WebbedJuvenileMotion.Direction(LockedDirection);
+            _renderer.sprite = _frames.Frame(clip, frame);
+            _renderer.flipX = facing.x < 0;
+            DisplayedFrame = frame;
+            CurrentMotion = clip.name;
         }
+
+        private static Vector2 Cardinal(Vector2 direction) => Mathf.Abs(direction.x) >= Mathf.Abs(direction.y)
+            ? (direction.x >= 0 ? Vector2.right : Vector2.left)
+            : (direction.y >= 0 ? Vector2.up : Vector2.down);
+
+        private static string Suffix(Vector2 facing) => facing.y > 0 ? "n" : facing.y < 0 ? "s" : "e";
 
         private void OnDamaged(int amount) { CancelAttack(); _readyAt = Time.time + .45f; }
         private void CancelAttack()

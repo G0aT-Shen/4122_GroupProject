@@ -208,13 +208,13 @@ namespace Whisper.Presentation
             var prayer = state.SelectedPrayer.HasValue ? NarrativeCatalog.GodName(state.SelectedPrayer.Value) : "随机神系";
             var summary = $"神谕残页 {state.OraclePages}   /   深潜残渣 {state.DeepResidue}\n下次出发理智 {Progress.NextRunSanMaximum}/{Progress.NextRunSanMaximum}   ·   起始祈愿：{prayer}";
             if (_page == "clinic") { RenderClinic(); return; }
+            if (_page == "lamp") { RenderLamp(preserveScroll); return; }
             _view.Begin(Title(_page), summary, _message, preserveScroll,
                 dockside: _page == "pier" && _bridge.Departure?.AwaitingDeparture == true);
             switch (_page)
             {
                 case "cabinet": RenderCabinet(); break;
                 case "shrine": RenderShrine(); break;
-                case "lamp": RenderLamp(); break;
                 case "pier": RenderPier(); break;
                 case "arrival": RenderArrival(); break;
                 default:
@@ -340,13 +340,23 @@ namespace Whisper.Presentation
             }
         }
 
-        private void RenderLamp()
+        private void RenderLamp(bool preserveScroll)
         {
             var upgraded = Progress.State.SanUpgrade > 0;
-            _view.Section("添灯芯", upgraded ? "新铜线已经固定。永久理智上限 +5；装备义肢的上限代价单独计算。"
-                : "消耗 1 张神谕残页，永久理智上限 +5。每局首次真实普通战斗的残页在归家时结算。",
-                new HomeFacilityAction(upgraded ? "灯芯已添" : "添灯芯 · 1 残页", () => Mutate(Progress.TryPurchaseSanUpgrade, "灯芯已添，下一次出发理智上限已增加。"),
-                    !upgraded && Progress.State.OraclePages >= NarrativeProgressService.SanUpgradeCost));
+            var cost = NarrativeProgressService.SanUpgradeCost;
+            var pages = Progress.State.OraclePages;
+            var current = Progress.NextRunSanMaximum;
+            _view.BeginSide("添灯芯", "潮灯庭院", _message, preserveScroll);
+            _view.SetSideIcon(Resources.Load<Sprite>("Home/layers/lamp"));
+            _view.AddRule();
+            _view.AddStat("下次出发理智上限", upgraded ? current.ToString() :
+                $"{current} → {current + NarrativeProgressService.SanUpgradeAmount}");
+            _view.AddStat("所需神谕残页", upgraded ? "—" : cost.ToString());
+            _view.AddStat("现有神谕残页", pages.ToString());
+            var label = upgraded ? "灯芯已添" : pages < cost ? "残页不足" : "添灯芯 · 1 残页";
+            _view.AddSideAction(label, () => Mutate(Progress.TryPurchaseSanUpgrade, "灯芯已添，下一次出发理智上限已增加。"),
+                !upgraded && pages >= cost);
+            _view.Section("", "每局首次真实普通战斗的残页在归家时结算。");
         }
 
         private void RenderPier()

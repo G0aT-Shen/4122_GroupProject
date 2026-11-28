@@ -1,9 +1,0 @@
-{
-  "content": [
-    {
-      "type": "text",
-      "text": "[1/2] editor | select isPlaying isPaused isCompiling isUpdating\n1 result\nisPlaying|isPaused|isCompiling|isUpdating\nfalse|false|false|false\n\n[2/2] scenes | select name path isDirty\n1 result\nname|path|isDirty\nPlayable|Assets/_Project/Scenes/DrownedPortL01_25D/Playable.unity|false"
-    }
-  ],
-  "isError": false
-}

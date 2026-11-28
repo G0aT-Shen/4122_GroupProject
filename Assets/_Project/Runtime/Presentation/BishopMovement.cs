@@ -19,6 +19,7 @@ namespace Whisper.Presentation
         private YSortRenderer _sorting;
         private BishopP1Attack _attacks;
         private BishopP2Attack _phaseTwoAttacks;
+        private BishopP3Attack _phaseThreeAttacks;
         private Sprite _legacySprite;
         private bool _legacyFlip, _moving, _showingFrames;
         private int _displayPhase;
@@ -30,6 +31,7 @@ namespace Whisper.Presentation
         public int DisplayedPhase => _displayPhase;
         public void SetAttackPresentation(BishopP1Attack attacks) => _attacks = attacks;
         public void SetPhaseTwoAttackPresentation(BishopP2Attack attacks) => _phaseTwoAttacks = attacks;
+        public void SetPhaseThreeAttackPresentation(BishopP3Attack attacks) => _phaseThreeAttacks = attacks;
 
         public static BishopMovement TryAttach(DrownedPortBoss boss)
         {
@@ -99,6 +101,15 @@ namespace Whisper.Presentation
                 _renderer.sprite = _phaseTwoAttacks.CurrentSprite;
                 _renderer.flipX = Facing == "w";
                 CurrentMotion = _phaseTwoAttacks.CurrentMotion;
+                return;
+            }
+            if (_phaseThreeAttacks != null && _phaseThreeAttacks.IsAttacking && phase == 3)
+            {
+                _moving = false; _phase = 0;
+                Facing = _phaseThreeAttacks.Facing; DisplayedFrame = _phaseThreeAttacks.AnimationFrame;
+                _renderer.sprite = _phaseThreeAttacks.CurrentSprite;
+                _renderer.flipX = Facing == "w";
+                CurrentMotion = _phaseThreeAttacks.CurrentMotion;
                 return;
             }
             if (!_moving) Facing = BishopMovementFrames.Direction(_chaser.Facing, Facing);

@@ -16,6 +16,7 @@ MonoBehaviour:
     enabled: 1
     attackAtCursor: 0
     dashAtCursor: 0
+    mouseArc: 35
     distanceWeight: 0.6
     angleWeight: 0.3
     currentTargetBonus: 0.15
@@ -28,7 +29,7 @@ MonoBehaviour:
       range: 2.1
       arc: 90
       manualAiming: 0
-      useMouseDirection: 0
+      useMouseDirection: 1
       ignoreUnitTypes: []
       snapOnFire: 1
       snapOnCharge: 0
@@ -55,7 +56,7 @@ MonoBehaviour:
       range: 2.2
       arc: 90
       manualAiming: 0
-      useMouseDirection: 0
+      useMouseDirection: 1
       ignoreUnitTypes: []
       snapOnFire: 1
       snapOnCharge: 0
@@ -82,7 +83,7 @@ MonoBehaviour:
       range: 3
       arc: 135
       manualAiming: 0
-      useMouseDirection: 0
+      useMouseDirection: 1
       ignoreUnitTypes: []
       snapOnFire: 1
       snapOnCharge: 0
@@ -110,7 +111,7 @@ MonoBehaviour:
       range: 3.5
       arc: 150
       manualAiming: 0
-      useMouseDirection: 0
+      useMouseDirection: 1
       ignoreUnitTypes: []
       snapOnFire: 1
       snapOnCharge: 0
@@ -138,7 +139,7 @@ MonoBehaviour:
       range: 3.4
       arc: 100
       manualAiming: 0
-      useMouseDirection: 0
+      useMouseDirection: 1
       ignoreUnitTypes: []
       snapOnFire: 1
       snapOnCharge: 0

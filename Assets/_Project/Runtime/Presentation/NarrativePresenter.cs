@@ -29,14 +29,6 @@ namespace Whisper.Presentation
             Filter = filter; Icon = icon; IsUtility = isUtility; }
     }
 
-    public readonly struct HomeStationLabel
-    {
-        public readonly string Id, Name;
-        public readonly Vector3 WorldPosition;
-        public HomeStationLabel(string id, string name, Vector3 worldPosition)
-        { Id = id; Name = name; WorldPosition = worldPosition; }
-    }
-
     /// <summary>Canvas presentation of narrative data; the campaign owns pause and progression.</summary>
     public sealed partial class NarrativePresenter : MonoBehaviour
     {
@@ -47,11 +39,9 @@ namespace Whisper.Presentation
         public ArchiveCanvasView Archives => _archives;
         private Canvas _canvas;
         private UnityEngine.UI.GraphicRaycaster _raycaster;
-        private RectTransform _root, _safeArea, _home, _subtitle, _stationRoot;
-        private TextMeshProUGUI _homeSummary, _speaker, _subtitleText;
+        private RectTransform _root, _safeArea, _home, _subtitle, _prompt;
+        private TextMeshProUGUI _homeLabel, _promptText, _speaker, _subtitleText;
         private UnityEngine.UI.Button _archive, _return;
-        private Camera _stationCamera;
-        private readonly List<StationView> _stations = new();
         private readonly List<RectTransform> _reservedAreas = new();
         private readonly List<RaycastResult> _pointerHits = new();
         private PointerEventData _pointer;
@@ -60,13 +50,7 @@ namespace Whisper.Presentation
         private int _lastCommandFrame = -1;
         private readonly Vector3[] _corners = new Vector3[4];
 
-        private sealed class StationView
-        {
-            public HomeStationLabel Data;
-            public RectTransform Root;
-            public TextMeshProUGUI Text;
-            public bool Nearby;
-        }
+        private string _nearbyHint;
 
         public event Action<string> ActionRequested;
         public bool MenuOpen { get; private set; }
@@ -82,6 +66,8 @@ namespace Whisper.Presentation
         public bool BossDialogueVisible => BossDialogueView != null && BossDialogueView.IsVisible;
         private bool _bossDialogueActive, _bossDialogueLastLine;
         private string _bossDialogueSpeaker, _bossDialogueText;
+        private const string BishopSpeaker = "潮蚀主教";
+        private Texture2D _bossDialoguePortrait;
 
         public bool PointerOverUi
         {
@@ -137,12 +123,23 @@ namespace Whisper.Presentation
             _raycaster = GetComponent<UnityEngine.UI.GraphicRaycaster>();
             _safeArea = CanvasUi.Rect("NarrativeSafeArea", transform, Vector2.zero, Vector2.one,
                 new Vector2(24, 24), new Vector2(-24, -24));
-            var home = CanvasUi.Image("NarrativeHomeStatus", _safeArea, CanvasUi.Ink);
-            _home = home.rectTransform;
-            CanvasUi.Place(_home, new Vector2(0, 1), new Vector2(0, 1), new Vector2(0, -166), new Vector2(600, 0));
-            _homeSummary = CanvasUi.Text("HomeSummary", _home, "", 26, CanvasUi.Paper);
-            _homeSummary.alignment = TextAlignmentOptions.TopLeft;
-            CanvasUi.Place(_homeSummary.rectTransform, Vector2.zero, Vector2.one, new Vector2(22, 16), new Vector2(-22, -16));
+            var home = CanvasUi.Button("HomeMenuButton", _safeArea, "", () => Request("home_menu"));
+            _home = (RectTransform)home.transform;
+            HarborBrass.Frame(home.image);
+            CanvasUi.Place(_home, Vector2.one, Vector2.one, new Vector2(-282, -68), Vector2.zero);
+            var compass = HarborBrass.Compass(_home);
+            CanvasUi.Place(compass.rectTransform, Vector2.zero, Vector2.up, new Vector2(16, 12), new Vector2(51, -12));
+            _homeLabel = home.GetComponentInChildren<TextMeshProUGUI>();
+            _homeLabel.font = CanvasUi.Font(true);
+            HarborBrass.Size(_homeLabel, 29, 24);
+            CanvasUi.Place(_homeLabel.rectTransform, Vector2.zero, Vector2.one, new Vector2(54, 5), new Vector2(-14, -5));
+            var prompt = CanvasUi.Image("HomeInteraction", _safeArea, Color.white);
+            _prompt = prompt.rectTransform;
+            HarborBrass.Frame(prompt);
+            _prompt.anchorMin = _prompt.anchorMax = _prompt.pivot = Vector2.one * .5f;
+            _promptText = CanvasUi.Text("Interaction", _prompt, "", 26, HarborBrass.Ivory);
+            _promptText.alignment = TextAlignmentOptions.Center;
+            CanvasUi.Place(_promptText.rectTransform, Vector2.zero, Vector2.one, new Vector2(14, 3), new Vector2(-14, -3));
             var subtitle = CanvasUi.Image("NarrativeSubtitle", _safeArea, new Color32(8, 14, 23, 244));
             _subtitle = subtitle.rectTransform;
             CanvasUi.Place(_subtitle, new Vector2(.1f, 0), new Vector2(.9f, 0),
@@ -164,9 +161,8 @@ namespace Whisper.Presentation
                 new Vector2(-212, -194), new Vector2(0, -132));
             _return = CanvasUi.Button("NarrativeReturn", _safeArea, "返回“家”", () => Request("return_home"));
             CanvasUi.Place((RectTransform)_return.transform, new Vector2(1, 0), new Vector2(1, 0),
-                new Vector2(-242, 220), new Vector2(0, 288));
-            _stationRoot = CanvasUi.Rect("NarrativeStationLabels", _safeArea, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
-            _reservedAreas.AddRange(new[] { _home, _subtitle, (RectTransform)_archive.transform, (RectTransform)_return.transform });
+                new Vector2(-215, 26), new Vector2(-26, 80));
+            _reservedAreas.AddRange(new[] { _home, _prompt, _subtitle, (RectTransform)_archive.transform, (RectTransform)_return.transform });
             Show(_home, false); Show(_subtitle, false); Show(_return.transform, false);
         }
 
@@ -178,11 +174,11 @@ namespace Whisper.Presentation
             ActionRequested?.Invoke(id);
         }
 
-        public void ShowHomeStatus(string summary, bool visible)
+        public void ShowHomeStatus(string interactionHint, bool visible)
         {
             Initialize();
             _homeVisible = visible;
-            _homeSummary.text = summary ?? "";
+            _nearbyHint = interactionHint ?? "";
             RefreshVisibility();
         }
 
@@ -190,6 +186,7 @@ namespace Whisper.Presentation
         {
             Initialize();
             _bossDialogueActive = false;
+            _bossDialoguePortrait = null;
             BossDialogueView?.Hide();
             _speaker.text = speaker ?? "";
             _subtitleText.text = text ?? "";
@@ -199,16 +196,41 @@ namespace Whisper.Presentation
             if (!SubtitleVisible) RestoreHudLayout();
         }
 
-        public void ShowBossDialogue(string speaker, string text, bool lastLine)
+        public void ShowBossDialogue(string speaker, string text, bool lastLine, int phase)
         {
             Initialize();
             _bossDialogueActive = true;
             _bossDialogueSpeaker = speaker ?? "";
             _bossDialogueText = text ?? "";
             _bossDialogueLastLine = lastLine;
+            _bossDialoguePortrait = speaker == BishopSpeaker
+                ? Resources.Load<Texture2D>($"UI/Dialogue/bishop-phase-{Mathf.Clamp(phase, 1, 3)}")
+                : null;
             SubtitleVisible = !string.IsNullOrEmpty(text);
             RestoreHudLayout();
             RefreshVisibility();
+        }
+
+        public void OpenHomeDirectory(int pages, int residue, int sanity)
+        {
+            Initialize();
+            _archives?.Close();
+            _panel.BeginSide("家中菜单", "海员检疫站");
+            _menuCommands.Clear();
+            foreach (var action in new[] { new NarrativeAction("archive", "调查档案"),
+                         new NarrativeAction("settings", "设置"), new NarrativeAction("saves", "存档管理") })
+            {
+                var button = _panel.AddSideAction(action.Label, () => Request(action.Id));
+                _menuCommands[button] = action.Id;
+            }
+            _panel.AddRule();
+            _panel.AddStat("神谕残页", pages.ToString());
+            _panel.AddStat("深潜残渣", residue.ToString());
+            _panel.AddStat("下次出发理智", $"{sanity} / {sanity}");
+            MenuOpen = true;
+            RestoreHudLayout();
+            RefreshVisibility();
+            ArmMenuNavigation();
         }
 
         public void OpenPanel(string title, string body, IReadOnlyList<NarrativeAction> actions)
@@ -258,7 +280,17 @@ namespace Whisper.Presentation
             ArmArchiveNavigation();
         }
 
-        public void SelectArchive(string id, bool isRead) => _archives?.Select(id, isRead);
+        public void SelectArchive(string id, bool isRead, bool focus = false)
+        {
+            if (_archives == null) return;
+            _archives.Select(id, isRead);
+            if (!focus) return;
+            var row = _archives.RecordButton(id);
+            var index = _menuButtons.IndexOf(row);
+            if (index < 0) return;
+            _menuFocusIndex = index;
+            PaintMenuFocus();
+        }
 
         public void SetArchiveActions(params NarrativeAction[] actions)
         {
@@ -277,45 +309,12 @@ namespace Whisper.Presentation
         {
             Initialize();
             _returnAvailable = available;
-            CanvasUi.Place(_subtitle, new Vector2(.1f, 0), new Vector2(.9f, 0),
-                new Vector2(0, 220), new Vector2(available ? -264 : 0, 414));
+            bool investigation = _campaign?.PostVictoryInvestigation == true;
+            CanvasUi.Place(_subtitle, new Vector2(.14f, 0), new Vector2(.86f, 0),
+                new Vector2(0, investigation ? 98 : 220), new Vector2(0, investigation ? 220 : 414));
+            CanvasUi.Place(_subtitleText.rectTransform, Vector2.zero, Vector2.one, new Vector2(26, 12),
+                new Vector2(-26, investigation && string.IsNullOrEmpty(_speaker.text) ? -12 : -48));
             RefreshVisibility();
-        }
-
-        public void SetStationLabels(IReadOnlyList<HomeStationLabel> labels, Camera camera)
-        {
-            Initialize();
-            _stationCamera = camera;
-            var count = labels?.Count ?? 0;
-            while (_stations.Count > count)
-            {
-                var last = _stations.Count - 1;
-                var station = _stations[last];
-                _reservedAreas.Remove(station.Root);
-                station.Root.gameObject.SetActive(false);
-                Destroy(station.Root.gameObject);
-                _stations.RemoveAt(last);
-            }
-            for (var i = 0; i < count; i++)
-            {
-                if (i == _stations.Count)
-                {
-                    var root = CanvasUi.Rect("StationLabel", _stationRoot, Vector2.zero, Vector2.one,
-                        Vector2.zero, Vector2.zero);
-                    root.anchorMin = root.anchorMax = root.pivot = Vector2.one * .5f;
-                    var text = CanvasUi.Text("Label", root, "", 21, CanvasUi.Paper);
-                    text.alignment = TextAlignmentOptions.Center;
-                    text.outlineColor = new Color32(8, 14, 23, 240);
-                    text.outlineWidth = .26f;
-                    CanvasUi.Place(text.rectTransform, Vector2.zero, Vector2.one, new Vector2(4, 2), new Vector2(-4, -2));
-                    _stations.Add(new StationView { Root = root, Text = text });
-                    _reservedAreas.Add(root);
-                }
-                _stations[i].Data = labels[i];
-                _stations[i].Nearby = false;
-                _stations[i].Text.text = labels[i].Name ?? "";
-            }
-            UpdateStationPositions();
         }
 
         private void LateUpdate()
@@ -329,7 +328,7 @@ namespace Whisper.Presentation
                 _safeArea.anchorMax = new Vector2(safe.xMax / Screen.width, safe.yMax / Screen.height);
             }
             RefreshVisibility();
-            if (_homeVisible && !MenuOpen) UpdateStationPositions();
+            if (_home.gameObject.activeInHierarchy) UpdateHomePrompt();
             ReserveHudSubtitleSpace();
         }
 
@@ -341,23 +340,25 @@ namespace Whisper.Presentation
                 _campaign.BlessingChoiceOpen || _campaign.BlessingPresentationActive || _campaign.RoomChoiceOpen ||
                 _campaign.RoomSupplyOpen || _campaign.PresentationMenuOpen || _campaign.DebugPanelOpen));
             Show(_home, _homeVisible && !blocked);
-            Show(_stationRoot, _homeVisible && !blocked);
+            Show(_prompt, _homeVisible && !blocked && !string.IsNullOrEmpty(_nearbyHint));
             var subtitleBlocked = MenuOpen || (_campaign != null && ((_campaign.StartMenu?.IsOpen ?? false) ||
                 (_campaign.Narrative?.Travelling ?? false) || _campaign.BlessingPresentationActive ||
-                (_bossDialogueActive && (_campaign.PresentationMenuOpen || _campaign.DebugPanelOpen))));
+                (_campaign.PresentationMenuOpen || _campaign.DebugPanelOpen)));
             Show(_subtitle, SubtitleVisible && !_bossDialogueActive && !subtitleBlocked);
             if (_bossDialogueActive && SubtitleVisible && !blocked && !subtitleBlocked)
             {
+                var bishopSpeaking = _bossDialogueSpeaker == BishopSpeaker;
                 BossDialogueView.ShowConversation(_bossDialogueSpeaker,
-                    _bossDialogueSpeaker == "潮蚀主教" ? "潮 蚀 主 教" : "传 奇 调 查 员",
-                    _bossDialogueText, _bossDialogueLastLine, _bossDialogueSpeaker != "潮蚀主教");
+                    bishopSpeaking ? "潮 蚀 主 教" : "传 奇 调 查 员",
+                    _bossDialogueText, _bossDialogueLastLine, !bishopSpeaking, _bossDialoguePortrait);
                 BossDialogueView.SetGamepadHints(Gamepad.current != null &&
                     (Keyboard.current == null || Gamepad.current.lastUpdateTime > Keyboard.current.lastUpdateTime));
             }
             else BossDialogueView?.Hide();
-            Show(_return.transform, _returnAvailable && !blocked);
-            Show(_archive.transform, !blocked && !_bossDialogueActive && (_campaign == null || _campaign.InHome ||
-                (!_campaign.PlayerHealth.IsDead && !_campaign.Victory)));
+            bool victoryModal = _campaign != null && _campaign.Victory && !_campaign.PostVictoryInvestigation;
+            Show(_return.transform, _returnAvailable && !blocked && !victoryModal);
+            Show(_archive.transform, !blocked && !_bossDialogueActive && (_campaign == null || (!_campaign.InHome &&
+                !_campaign.PlayerHealth.IsDead && !_campaign.Victory && !_campaign.InBossFight && !_campaign.UsesCompactRoomHud)));
         }
 
         private void ReserveHudSubtitleSpace()
@@ -380,33 +381,28 @@ namespace Whisper.Presentation
             _reservedSubtitleSpace = false;
         }
 
-        private void UpdateStationPositions()
+        private void UpdateHomePrompt()
         {
-            if (_stationCamera == null) return;
-            var player = _campaign != null ? _campaign.PlayerObject : null;
-            foreach (var station in _stations)
-            {
-                // A small leave margin prevents flickering when walking along the reveal boundary.
-                var radius = station.Nearby ? 3.8f : 3.5f;
-                station.Nearby = player != null && Vector2.Distance(player.transform.position, station.Data.WorldPosition) <= radius;
-                var screen = _stationCamera.WorldToScreenPoint(station.Data.WorldPosition + Vector3.up * 2.6f);
-                var visible = station.Nearby && screen.z > 0 && screen.x >= 0 && screen.x <= Screen.width && screen.y >= 0 && screen.y <= Screen.height;
-                Show(station.Root, visible);
-                if (!visible) continue;
-                RectTransformUtility.ScreenPointToLocalPointInRectangle(_safeArea, screen, null, out var point);
-                var translated = GameLocalization.Translate(station.Text.text);
-                var maxWidth = GameLocalization.IsEnglish ? Mathf.Min(460, _safeArea.rect.width * .45f) : 280;
-                var width = Mathf.Clamp(station.Text.GetPreferredValues(translated).x + 12, 120, maxWidth);
-                var height = Mathf.Max(36, station.Text.GetPreferredValues(translated, width - 12, 0).y + 8);
-                var bounds = new Rect(point.x - width * .5f, point.y + 8, width, height);
-                if (_home.gameObject.activeInHierarchy && bounds.Overlaps(LocalRect(_home))) bounds.y = LocalRect(_home).yMin - height - 10;
-                if (_subtitle.gameObject.activeInHierarchy && bounds.Overlaps(LocalRect(_subtitle))) bounds.y = LocalRect(_subtitle).yMax + 10;
-                var area = _safeArea.rect;
-                bounds.x = Mathf.Clamp(bounds.x, area.xMin, Mathf.Max(area.xMin, area.xMax - width));
-                bounds.y = Mathf.Clamp(bounds.y, area.yMin, Mathf.Max(area.yMin, area.yMax - height));
-                station.Root.sizeDelta = new Vector2(width, height);
-                station.Root.anchoredPosition = bounds.center;
-            }
+            var pad = _campaignHud != null && _campaignHud.UsingGamepad;
+            _homeLabel.text = pad ? "家中菜单  /  Start" : "家中菜单  /  Esc";
+            if (!_prompt.gameObject.activeSelf || _campaign == null) return;
+            var displayed = GameLocalization.Translate(_nearbyHint);
+            if (pad && displayed.StartsWith("E", StringComparison.Ordinal)) displayed = "X" + displayed.Substring(1);
+            _promptText.text = displayed;
+            var area = _safeArea.rect;
+            var width = Mathf.Min(area.width, _promptText.GetPreferredValues(displayed).x + 42);
+            var height = Mathf.Max(52, _promptText.GetPreferredValues(displayed, width - 28, 0).y + 12);
+            var world = _campaign.PlayerObject.transform.position + Vector3.up * 1.95f;
+            var screen = _campaign.RoomCamera.WorldToScreenPoint(world);
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(_safeArea, screen, null, out var point);
+            var bounds = new Rect(point.x - width / 2, point.y + 8, width, height);
+            if (_subtitle.gameObject.activeInHierarchy && bounds.Overlaps(LocalRect(_subtitle)))
+                bounds.y = LocalRect(_subtitle).yMax + 8;
+            bounds.x = Mathf.Clamp(bounds.x, area.xMin, area.xMax - width);
+            bounds.y = Mathf.Clamp(bounds.y, area.yMin, area.yMax - height);
+            if (bounds.Overlaps(LocalRect(_home))) bounds.y = LocalRect(_home).yMin - height - 8;
+            _prompt.sizeDelta = bounds.size;
+            _prompt.anchoredPosition = bounds.center;
         }
 
         private Rect LocalRect(RectTransform rect)

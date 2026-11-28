@@ -25,4 +25,4 @@
 
 统一通过 `ContentIconCatalog` 连接世界调查物、档案列表与阅读页、神明卡片、领取反馈、世界拾取物、HUD、已获赐福与祈愿。未收录档案和未知神的祈愿不展示对应图像，图标不拦截交互。原撤回草稿留在 `withdrawn-import/` 作为历史记录。
 
-已完成两种比例的游戏内界面与18种卡片排版检查、机关开闭近景及相关回归测试，范围和原始证据见[整合记录](../evidence/current/generated-content-integration-2026-10-24/README.md)。实际接入完成不等于用户已认可本轮审美；最终视觉与体验仍以用户反馈为准。
+已完成两种比例的游戏内界面与18种卡片排版检查、机关开闭近景及相关回归测试，范围和原始证据见[整合记录](https://github.com/G0aT-Shen/4122_GroupProject/blob/67889d918b86311a437a171ee5157693e683c9e9/docs/evidence/current/generated-content-integration-2026-10-24/README.md)。实际接入完成不等于用户已认可本轮审美；最终视觉与体验仍以用户反馈为准。

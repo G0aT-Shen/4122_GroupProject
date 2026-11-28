@@ -18,4 +18,4 @@
 
 候选、持有、费用、18条描述对应战斗触发和Canvas界面均已接入。独立迷雾／隐藏敌人、完整构筑平衡及叠加互斥仍需验收，不能据此将M-07标成全部完成；当前状态以[基线](../current-baseline.md)与[任务板](../../gdd/production/Must任务板与接口收口.md)为准。
 
-验收覆盖入口与每类战斗领奖、同神三候选、三神共存、持有一神概率约3/7、取消与重复确认、重开；证据见 [当前验证](../evidence/current/README.md)，接口见 [房图与赐福接口](../development/房图与赐福接口.md)。
+验收覆盖入口与每类战斗领奖、同神三候选、三神共存、持有一神概率约3/7、取消与重复确认、重开；证据见 [当前验证](https://github.com/G0aT-Shen/4122_GroupProject/blob/67889d918b86311a437a171ee5157693e683c9e9/docs/evidence/current/README.md)，接口见 [房图与赐福接口](../development/房图与赐福接口.md)。

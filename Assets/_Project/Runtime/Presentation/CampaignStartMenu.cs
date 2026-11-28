@@ -17,6 +17,12 @@ namespace Whisper.Presentation
         private enum Page { Main, Settings, Quit }
         private DrownedPortCampaign _campaign;
         private RectTransform _root, _main, _settings, _quit;
+        private JournalSettingsPage _journalSettings;
+        private RectTransform _folio;
+        private TextMeshProUGUI _journalHint, _panelHint, _englishByline;
+        private readonly List<GameObject> _ribbons = new();
+        private static readonly Color JournalInk = new Color32(47, 51, 45, 255);
+        private static readonly Color SealInk = new Color32(129, 48, 40, 255);
         private CanvasGroup _inputGroup;
         private TextMeshProUGUI _hint, _quitMessage;
         private readonly List<UnityEngine.UI.Selectable> _focus = new();
@@ -78,26 +84,30 @@ namespace Whisper.Presentation
             _root = background.rectTransform;
             _inputGroup = _root.gameObject.AddComponent<CanvasGroup>();
             _main = CanvasUi.Rect("MainMenu", _root, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
-            var eyebrow = CanvasUi.Text("Eyebrow", _main, "D R O W N E D   P O R T", 22, CanvasUi.Brass);
-            CanvasUi.Place(eyebrow.rectTransform, new Vector2(.12f, .76f), new Vector2(.85f, .81f), Vector2.zero, Vector2.zero);
-            var title = CanvasUi.Text("Title", _main, "雾港低语", 82, CanvasUi.Paper, true);
-            CanvasUi.Place(title.rectTransform, new Vector2(.12f, .61f), new Vector2(.85f, .76f), Vector2.zero, Vector2.zero);
-            var subtitle = CanvasUi.Text("Subtitle", _main, "灯还亮着。", 26, CanvasUi.Muted);
-            CanvasUi.Place(subtitle.rectTransform, new Vector2(.12f, .55f), new Vector2(.75f, .60f), Vector2.zero, Vector2.zero);
-            var rule = CanvasUi.Image("TitleRule", _main, CanvasUi.Brass);
-            CanvasUi.Place(rule.rectTransform, new Vector2(.12f, .53f), new Vector2(.65f, .53f), Vector2.zero, new Vector2(0, 2));
+            _folio = CanvasUi.Rect("JournalSpread", _main, Vector2.one * .5f, Vector2.one * .5f,
+                new Vector2(-800, -450), new Vector2(800, 450));
+            CanvasUi.Artwork("InvestigatorDesk", _folio, "JournalDesk", Color.white);
+            FitJournal();
+            JournalText("Signature", "N. E. Ward", 210, 144, 350, 65, 24).fontStyle = FontStyles.Italic;
+            JournalText("Title", "雾港低语", 207, 236, 518, 142, 80);
+            _englishByline = JournalText("EnglishTitle", "Whisper of the Drowned Port", 215, 358, 500, 51, 24);
+            _englishByline.fontStyle = FontStyles.Italic;
+            var caption = JournalText("PhotoCaption", "雾港外 · 检疫站", 868, 465, 450, 65, 23);
+            caption.rectTransform.localRotation = Quaternion.Euler(0, 0, -4);
+            JournalText("SketchCaption", "父亲的钟楼手稿", 848, 618, 225, 50, 23);
             var state = _campaign.Narrative.Progress.State;
             var continuing = !string.IsNullOrEmpty(state.LastRunId) || state.SettledRunIds.Count > 0;
-            StartButton = MainButton("EnterHome", continuing ? "继续" : "开始游戏", .39f, EnterHome);
-            SettingsButton = MainButton("Settings", "设置", .30f, OpenSettings);
-            SavesButton = MainButton("ManageSaves", "存档管理", .21f, () => _campaign.Narrative.Saves.Open());
-            QuitButton = MainButton("QuitGame", "退出游戏", .12f, OpenExitConfirmation);
-            _hint = CanvasUi.Text("InputHint", _root, "↑ ↓ 选择 · Enter 确认", 22, CanvasUi.Muted);
-            CanvasUi.Place(_hint.rectTransform, new Vector2(.12f, .06f), new Vector2(.9f, .11f), Vector2.zero, Vector2.zero);
+            StartButton = MainButton("EnterHome", continuing ? "继续" : "开始游戏", 465, EnterHome);
+            SettingsButton = MainButton("Settings", "设置", 526, OpenSettings);
+            SavesButton = MainButton("ManageSaves", "存档管理", 587, () => _campaign.Narrative.Saves.Open());
+            QuitButton = MainButton("QuitGame", "退出游戏", 648, OpenExitConfirmation);
+            _journalHint = JournalText("JournalInputHint", "↑ ↓ 选择 · Enter 确认", 215, 706, 507, 64, 21);
+            _panelHint = CanvasUi.Text("InputHint", _root, "↑ ↓ 选择 · Enter 确认", 22, CanvasUi.Muted);
+            CanvasUi.Place(_panelHint.rectTransform, new Vector2(.12f, .06f), new Vector2(.9f, .11f), Vector2.zero, Vector2.zero);
 
-            _settings = Panel("SettingsPage", "设置");
-            var body = CanvasUi.Rect("SettingsBody", _settings, new Vector2(0, .17f), new Vector2(1, .83f),
-                new Vector2(50, 0), new Vector2(-50, 0));
+            _journalSettings = JournalSettingsPage.Create("SettingsPage", _root, "设置");
+            _settings = (RectTransform)_journalSettings.transform;
+            var body = _journalSettings.Body;
             AddVolume(body, 0, "MasterVolume", "主音量", () => PresentationSettings.MasterVolume, PresentationSettings.SetMasterVolume);
             AddVolume(body, 1, "MusicVolume", "音乐", () => PresentationSettings.MusicVolume, PresentationSettings.SetMusicVolume);
             AddVolume(body, 2, "EffectsVolume", "音效", () => PresentationSettings.EffectsVolume, PresentationSettings.SetEffectsVolume);
@@ -116,8 +126,9 @@ namespace Whisper.Presentation
                 PresentationSettings.SetLanguage(GameLocalization.IsEnglish ? GameLanguage.SimplifiedChinese : GameLanguage.English)));
             CanvasUi.Place((RectTransform)LanguageButton.transform, new Vector2(.52f, 0), Vector2.one, new Vector2(0, 7), new Vector2(0, -7));
             _settingsRefreshers.Add(() => LanguageButton.GetComponentInChildren<TMP_Text>(true).text = GameLocalization.LanguageName);
+            _journalSettings.StyleRows();
             var back = CanvasUi.Button("BackToTitle", _settings, "返回", () => Invoke(ReturnToMain));
-            CanvasUi.Place((RectTransform)back.transform, new Vector2(0, 0), new Vector2(1, .1f), new Vector2(50, 24), new Vector2(-50, 24));
+            _journalSettings.PlaceBack(back);
 
             _quit = Panel("QuitConfirmation", "退出游戏");
             _quitMessage = CanvasUi.Text("Question", _quit, "确定退出游戏？", 32, CanvasUi.Paper);
@@ -132,11 +143,49 @@ namespace Whisper.Presentation
 
         private UnityEngine.UI.Button MainButton(string name, string label, float y, Action action)
         {
-            var button = CanvasUi.Button(name, _main, label, () => Invoke(action));
-            CanvasUi.Place((RectTransform)button.transform, new Vector2(.12f, y), new Vector2(.39f, y + .075f), Vector2.zero, Vector2.zero);
-            button.GetComponentInChildren<TMP_Text>().fontSize = 30;
+            var button = CanvasUi.Button(name, _folio, label, () => Invoke(action));
+            JournalPlace((RectTransform)button.transform, 191, y - 28, 467, 56);
+            var text = button.GetComponentInChildren<TMP_Text>();
+            text.font = CanvasUi.Font(true);
+            text.fontSize = 30;
+            text.alignment = TextAlignmentOptions.MidlineLeft;
+            CanvasUi.Place(text.rectTransform, Vector2.zero, Vector2.one, new Vector2(48, 0), Vector2.zero);
+            button.image.color = Color.clear;
+            button.targetGraphic = text;
+            var colors = button.colors;
+            colors.normalColor = colors.disabledColor = JournalInk;
+            colors.highlightedColor = colors.selectedColor = colors.pressedColor = SealInk;
+            button.colors = colors;
+            text.color = Color.white;
+            var ribbon = CanvasUi.Image("Ribbon", button.transform, SealInk);
+            CanvasUi.Place(ribbon.rectTransform, new Vector2(0, .5f), new Vector2(0, .5f), new Vector2(7, -17), new Vector2(20, 17));
+            _ribbons.Add(ribbon.gameObject);
             return button;
         }
+
+        private static void JournalPlace(RectTransform rect, float x, float y, float width, float height)
+        {
+            CanvasUi.Place(rect, Vector2.up, Vector2.up, new Vector2(x, -y-height), new Vector2(x+width, -y));
+        }
+
+        private TextMeshProUGUI JournalText(string name, string value, float x, float y, float width, float height, float size)
+        {
+            var label = CanvasUi.Text(name, _folio, value, size, JournalInk, true);
+            JournalPlace(label.rectTransform, x, y, width, height);
+            label.enableAutoSizing = true;
+            label.fontSizeMin = size * .56f;
+            label.fontSizeMax = size;
+            return label;
+        }
+
+        private void FitJournal()
+        {
+            if (_folio == null) return;
+            var bounds = ((RectTransform)transform).rect;
+            _folio.localScale = Vector3.one * Mathf.Min(bounds.width / 1600f, bounds.height / 900f);
+        }
+
+        private void OnRectTransformDimensionsChange() => FitJournal();
 
         private RectTransform Panel(string name, string title)
         {
@@ -194,7 +243,10 @@ namespace Whisper.Presentation
         }
 
         private void RefreshSettings()
-        { foreach (var refresh in _settingsRefreshers) refresh(); }
+        {
+            _englishByline.gameObject.SetActive(!GameLocalization.IsEnglish);
+            foreach (var refresh in _settingsRefreshers) refresh();
+        }
 
         public void EnterHome()
         {
@@ -226,6 +278,24 @@ namespace Whisper.Presentation
             if (rearm) { _released = false; _openedFrame = Time.frameCount; }
         }
 
+        internal bool ReturnFromGameplay()
+        {
+            if (IsOpen || _campaign.Narrative == null) return false;
+            if (!_campaign.InHome) _campaign.Narrative.ReturnHome();
+            if (!_campaign.InHome) return false; // A failed settlement must keep the run available for retry.
+            PresentationSettings.Save();
+            _root.gameObject.SetActive(true);
+            _inputGroup.alpha = 1;
+            _inputGroup.blocksRaycasts = true;
+            _openingInputBlocked = false;
+            _focusVisible = true;
+            StartButton.GetComponentInChildren<TMP_Text>().text = "继续";
+            ShowPage(Page.Main);
+            _ownsLock = true;
+            _campaign.SetPresentationMenu(true);
+            return true;
+        }
+
         public void OpenSettings() { if (IsOpen) ShowPage(Page.Settings); }
         public void OpenExitConfirmation() { if (IsOpen) ShowPage(Page.Quit); }
         public void ReturnToMain() { if (IsOpen) { PresentationSettings.Save(); ShowPage(Page.Main); } }
@@ -244,11 +314,14 @@ namespace Whisper.Presentation
             _main.gameObject.SetActive(page == Page.Main);
             _settings.gameObject.SetActive(page == Page.Settings);
             _quit.gameObject.SetActive(page == Page.Quit);
+            _panelHint.gameObject.SetActive(page == Page.Quit);
+            _hint = page == Page.Settings ? _journalSettings.Hint : page == Page.Main ? _journalHint : _panelHint;
             _focus.Clear(); _outlines.Clear();
             var panel = page == Page.Main ? _main : page == Page.Settings ? _settings : _quit;
             foreach (var control in panel.GetComponentsInChildren<UnityEngine.UI.Selectable>())
             {
                 _focus.Add(control);
+                if (page == Page.Main) continue;
                 var focusObject = control.targetGraphic != null ? control.targetGraphic.gameObject : control.gameObject;
                 var outline = focusObject.GetComponent<UnityEngine.UI.Outline>() ?? focusObject.AddComponent<UnityEngine.UI.Outline>();
                 outline.effectColor = CanvasUi.Brass; outline.effectDistance = new Vector2(2, -2);
@@ -324,7 +397,19 @@ namespace Whisper.Presentation
         }
 
         private void PaintFocus()
-        { for (var i = 0; i < _outlines.Count; i++) _outlines[i].enabled = _focusVisible && i == _focused; }
+        {
+            if (_page == Page.Main)
+            {
+                for (var i = 0; i < _ribbons.Count; i++)
+                {
+                    var selected = _focusVisible ? i == _focused : Mouse.current != null &&
+                        RectTransformUtility.RectangleContainsScreenPoint((RectTransform)_focus[i].transform, Mouse.current.position.ReadValue());
+                    if (selected && !_focusVisible) _focused = i;
+                    if (_ribbons[i].activeSelf != selected) _ribbons[i].SetActive(selected);
+                }
+            }
+            else for (var i = 0; i < _outlines.Count; i++) _outlines[i].enabled = _focusVisible && i == _focused;
+        }
 
         private void LateUpdate()
         { if (IsOpen && _campaign?.PlayerInput != null) _campaign.PlayerInput.PointerBlocked = true; }

@@ -22,4 +22,4 @@
 - 保留当前主分支 `ProstheticStrikeEffects` 的撕裂前向扇形与回旋整圈地面反馈。新帧尚无对应的逐帧武器拖尾标定，不能套用旧角色的拖尾；回旋落点灰尘仍须发出。
 - `integrationReady=true` 表示获授权的技术候选接入，`approved/keyframesApproved=false` 继续如实保留。已有筛选指出 32 段中 8 段需修整、17 段建议重做；死亡底色、武器体量、额外轮廓与手臂连接等仍需素材返工及用户体验判断。程序接入和测试通过不代表这些素材已获美术认可。
 
-验证、实际运行画面和限制见[接入证据](../evidence/current/actionpack04-runtime-2026-11-07/README.md)。
+验证、实际运行画面和限制见[接入证据](https://github.com/G0aT-Shen/4122_GroupProject/blob/67889d918b86311a437a171ee5157693e683c9e9/docs/evidence/current/actionpack04-runtime-2026-11-07/README.md)。

@@ -1,9 +1,0 @@
-{
-  "content": [
-    {
-      "type": "text",
-      "text": "[1/2] testResults | select status durationMs\n0 results\nstatus|durationMs\n\n[2/2] testResults | where status != \"Passed\" | select name status message\n0 results\nname|status|message"
-    }
-  ],
-  "isError": false
-}

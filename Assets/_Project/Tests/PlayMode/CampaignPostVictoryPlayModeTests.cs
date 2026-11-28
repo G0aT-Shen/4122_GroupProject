@@ -283,6 +283,7 @@ namespace Whisper.Tests.PlayMode
             Assert.That(_bridge.Presenter.MenuOpen, Is.True);
             Assert.That(_campaign.PlayerInput.GameplayActive, Is.False);
             yield return Press(Key.R);
+            yield return FinishMovies();
             Assert.That(_campaign.InHome, Is.True);
             Assert.That(_campaign.PostVictoryInvestigation, Is.False);
             Assert.That(_campaign.Victory, Is.False);
@@ -341,7 +342,7 @@ namespace Whisper.Tests.PlayMode
                     Assert.That(_bridge.ListeningWindowClosed, Is.False, "First victory cannot resolve the entire mystery.");
                     Assert.That(_bridge.ExamineEvidence(InvestigationCatalog.FatherDeathRecord), Is.False);
                     _campaign.RestartRun();
-                    yield return null; yield return null;
+                    yield return FinishMovies();
                     _bridge.Facilities.Open("study");
                     yield return FinishMovies();
                     yield return new WaitForSecondsRealtime(.2f);
@@ -475,7 +476,7 @@ namespace Whisper.Tests.PlayMode
             Assert.That(seal.transform.localScale.y, Is.EqualTo(1).Within(.001f));
 
             _campaign.RestartRun();
-            yield return null;
+            yield return FinishMovies();
             Assert.That(_campaign.InHome, Is.True);
             foreach (var id in newIds) Assert.That(_bridge.Progress.HasArchive(id), Is.True, id);
             yield return LoadPlayable();
@@ -528,8 +529,8 @@ namespace Whisper.Tests.PlayMode
                 yield return BishopPhaseTestSupport.SkipAll(_campaign);
                 yield return null; yield return null;
                 Assert.That(_bridge.CurrentLineId, Is.EqualTo("boss_multirun_" + prefix + "defeated_01"));
-                Assert.That(_bridge.Presenter.BossPortraitPlaceholder.texture, Is.Null);
-                Assert.That(_bridge.Presenter.BossPortraitPlaceholder.enabled, Is.False);
+                Assert.That(_bridge.Presenter.BossPortraitPlaceholder.texture.name, Is.EqualTo("bishop-phase-3"));
+                Assert.That(_bridge.Presenter.BossPortraitPlaceholder.isActiveAndEnabled, Is.True);
                 _campaign.RestartRun();
                 yield return null; yield return null;
             }
@@ -577,7 +578,7 @@ namespace Whisper.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator BossAndNateExchangeWordsAtActualPhasesWithAnEmptyBossPortrait()
+        public IEnumerator BossAndNateExchangeWordsAtActualPhasesWithTheirPortraits()
         {
             _campaign.StartSeededRun(5);
             yield return BlessingFlowTestSupport.ShowCandidates(_campaign);
@@ -586,8 +587,8 @@ namespace Whisper.Tests.PlayMode
             EnterBoss();
             yield return null; yield return null;
             Assert.That(_bridge.CurrentLineId, Is.EqualTo("boss_arrival_01"));
-            Assert.That(_bridge.Presenter.BossPortraitPlaceholder.texture, Is.Null);
-            Assert.That(_bridge.Presenter.BossPortraitPlaceholder.enabled, Is.False);
+            Assert.That(_bridge.Presenter.BossPortraitPlaceholder.texture.name, Is.EqualTo("bishop-phase-1"));
+            Assert.That(_bridge.Presenter.BossPortraitPlaceholder.isActiveAndEnabled, Is.True);
             Assert.That(_bridge.Presenter.BossPortraitPlaceholder.transform.parent.gameObject.activeInHierarchy, Is.True);
             Assert.That(_campaign.PlayerObject.GetComponent<PlayerController>().ControlsEnabled, Is.False);
             Assert.That(Time.timeScale, Is.Zero, "Boss dialogue pauses combat until the exchange is finished.");

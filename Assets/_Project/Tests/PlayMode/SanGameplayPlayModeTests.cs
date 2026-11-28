@@ -156,7 +156,7 @@ namespace Whisper.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator TrueFormGazeTicksThreeTimesAndCanBeBrokenByFacingOrCover()
+        public IEnumerator TrueFormGazeUsesAuthoredWindowAndCanBeDodged()
         {
             var target = _campaign.PlayerObject;
             var enemy = new GameObject("Isolated true form gaze", typeof(Health));
@@ -167,16 +167,15 @@ namespace Whisper.Tests.PlayMode
             target.transform.position = new Vector3(100, 100, 0); player.Face(Vector2.up);
             health.ApplyDamage(480);
             _campaign.PlayerSan.Initialize(100, 100);
-            typeof(DrownedPortBoss).GetField("_nextGaze", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(boss, Time.time);
-            Assert.That(boss.PlayerExposedToGaze(), Is.True);
-            yield return new WaitForSeconds(3.2f);
-            Assert.That(_campaign.PlayerSan.Current, Is.EqualTo(70));
+            var gaze = enemy.GetComponent<BishopP3Attack>();
+            Assert.That(gaze, Is.Not.Null);
+            typeof(BishopP3Attack).GetField("automaticAttacks", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(gaze, false);
+            typeof(BishopP3Attack).GetField("_readyAt", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(gaze, 0f);
+            Assert.That(gaze.TryAttack(BishopP3AttackKind.Gaze), Is.True);
+            yield return new WaitForSeconds(4.35f);
+            Assert.That(_campaign.PlayerSan.Current, Is.EqualTo(100));
             Assert.That(boss.IsGazing, Is.False);
-            player.Face(Vector2.down); Assert.That(boss.PlayerExposedToGaze(), Is.False);
-            player.Face(Vector2.up);
-            var cover = new GameObject("Gaze cover", typeof(BoxCollider2D)); cover.transform.position = new Vector3(100, 102.5f, 0);
-            Physics2D.SyncTransforms(); Assert.That(boss.PlayerExposedToGaze(), Is.False);
-            Object.Destroy(cover); Object.Destroy(enemy);
+            Object.Destroy(enemy);
         }
 
         [UnityTest]

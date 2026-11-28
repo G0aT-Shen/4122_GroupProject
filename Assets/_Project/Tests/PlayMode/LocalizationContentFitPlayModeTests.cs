@@ -251,7 +251,7 @@ namespace Whisper.Tests.PlayMode
                 if (record.overflow || record.untranslated) _failures.Add(record);
             }
             foreach (var panel in root.GetComponentsInChildren<RectTransform>())
-                if (panel.name == "Speaker" || panel.name == "DeityNameplate" || panel.name == "ContractDetails")
+                if (panel.name == "Speaker" || panel.name == "DeityNameplate" || panel.name == "Inscription" || panel.name == "Acceptance")
                     InspectPanelGeometry(id, panel);
         }
 

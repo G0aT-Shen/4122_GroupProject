@@ -9,7 +9,8 @@ namespace Whisper.Editor
         private void OnPreprocessTexture()
         {
             bool phaseTwo = assetPath.StartsWith("Assets/_Project/Resources/BishopP2Attacks/");
-            if ((!phaseTwo && !assetPath.StartsWith("Assets/_Project/Resources/BishopP1Attacks/")) || !assetPath.EndsWith(".png")) return;
+            bool phaseThree = assetPath.StartsWith("Assets/_Project/Resources/BishopP3Attacks/");
+            if ((!phaseTwo && !phaseThree && !assetPath.StartsWith("Assets/_Project/Resources/BishopP1Attacks/")) || !assetPath.EndsWith(".png")) return;
             var importer = (TextureImporter)assetImporter;
             importer.textureType = TextureImporterType.Sprite;
             importer.spriteImportMode = SpriteImportMode.Single;
@@ -25,7 +26,7 @@ namespace Whisper.Editor
             importer.ReadTextureSettings(settings);
             settings.spriteAlignment = (int)SpriteAlignment.Custom;
             settings.spritePivot = new Vector2(.5f, 148f / 512f); // same world root as movement (128,236)
-            if (phaseTwo && assetPath.Contains("/fx_"))
+            if ((phaseTwo || phaseThree) && assetPath.Contains("/fx_"))
                 settings.spritePivot = assetPath.Contains("/fx_tentacle/") ? new Vector2(.5f, .125f) : Vector2.one * .5f;
             settings.spriteMeshType = SpriteMeshType.FullRect;
             importer.SetTextureSettings(settings);

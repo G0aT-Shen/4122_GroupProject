@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using Whisper.Narrative;
 
 namespace Whisper.Presentation
 {
@@ -13,11 +14,12 @@ namespace Whisper.Presentation
             public string Id;
             public UnityEngine.UI.Button Button;
             public UnityEngine.UI.Image Icon;
+            public UnityEngine.UI.LayoutElement Layout;
             public TMP_Text Title, Status;
         }
 
-        private string[] Filters = { "all", "unread", "evidence", "fragment", "profile", "route" };
-        private string[] FilterNames = { "全部", "未读", "线索", "残章", "人物", "航路" };
+        private string[] Filters = { "all", "unread", "evidence", "fragment", "profile", "route", BestiaryCatalog.Filter };
+        private string[] FilterNames = { "全部", "未读", "线索", "残章", "人物", "航路", "怪物图鉴" };
         private readonly List<NarrativeArchiveView> _entries = new();
         private readonly List<Row> _rows = new();
         private readonly List<UnityEngine.UI.Button> _buttons = new();
@@ -29,7 +31,10 @@ namespace Whisper.Presentation
         private string _summary;
         private int _actionGeneration, _focused;
         private UnityEngine.UI.ScrollRect _listScroll, _readingScroll;
-        private UnityEngine.UI.Image _artwork;
+        private UnityEngine.UI.Scrollbar _bestiaryScrollbar;
+        private UnityEngine.UI.Image _artwork, _portrait;
+        private RectTransform _portraitMat;
+        private int _monsterCount;
         private TMP_Text _count, _empty, _title, _category, _body;
         private Action<string> _request;
         private string _filter = "all", _selected;
@@ -88,6 +93,13 @@ namespace Whisper.Presentation
             CanvasUi.Place(reading, new Vector2(.34f, 0), Vector2.one, new Vector2(12, 100), new Vector2(-30, -170));
             _artwork = CanvasUi.Image("ArchiveArtwork", reading, Color.white);
             CanvasUi.Place(_artwork.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(24, -116), new Vector2(116, -24));
+            _portraitMat = CanvasUi.Image("BestiaryPortraitMat", reading, new Color32(57, 67, 67, 255)).rectTransform;
+            CanvasUi.Place(_portraitMat, Vector2.zero, new Vector2(.34f, 1), new Vector2(26, 24), new Vector2(-8, -146));
+            var portraitGround = CanvasUi.Image("BestiaryPortraitGround", _portraitMat, new Color32(40, 52, 54, 255));
+            CanvasUi.Place(portraitGround.rectTransform, Vector2.zero, Vector2.one, new Vector2(1, 1), new Vector2(-1, -1));
+            _portrait = CanvasUi.Image("BestiaryPortrait", portraitGround.transform, Color.white);
+            CanvasUi.Place(_portrait.rectTransform, Vector2.zero, Vector2.one, new Vector2(9, 9), new Vector2(-9, -9));
+            _portraitMat.gameObject.SetActive(false);
             _title = CanvasUi.Text("ArchiveRecordTitle", reading, "", 32, CanvasUi.Paper, true);
             CanvasUi.Place(_title.rectTransform, new Vector2(0, 1), Vector2.one, new Vector2(136, -89), new Vector2(-24, -22));
             _category = CanvasUi.Text("ArchiveRecordCategory", reading, "", 22, CanvasUi.Brass);
@@ -95,6 +107,21 @@ namespace Whisper.Presentation
             var bodyRoot = CanvasUi.Rect("ArchiveReadingScroll", reading, Vector2.zero, Vector2.one, new Vector2(26, 24), new Vector2(-26, -146));
             _bodyRoot = bodyRoot;
             _readingScroll = Scroll(bodyRoot, "ArchiveBodyScroll", out var bodyContent);
+            if (!modifications)
+            {
+                var track = CanvasUi.Image("BestiaryReadingScrollbar", reading, new Color32(41, 53, 57, 255));
+                CanvasUi.Place(track.rectTransform, Vector2.right, Vector2.one, new Vector2(-17, 24), new Vector2(-9, -146));
+                track.raycastTarget = true;
+                var slide = CanvasUi.Rect("SlidingArea", track.transform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
+                var handle = CanvasUi.Image("Handle", slide, CanvasUi.Brass);
+                _bestiaryScrollbar = track.gameObject.AddComponent<UnityEngine.UI.Scrollbar>();
+                _bestiaryScrollbar.handleRect = handle.rectTransform;
+                _bestiaryScrollbar.targetGraphic = handle;
+                _bestiaryScrollbar.direction = UnityEngine.UI.Scrollbar.Direction.BottomToTop;
+                _bestiaryScrollbar.navigation = new UnityEngine.UI.Navigation { mode = UnityEngine.UI.Navigation.Mode.None };
+                _readingScroll.verticalScrollbarVisibility = UnityEngine.UI.ScrollRect.ScrollbarVisibility.AutoHide;
+                track.gameObject.SetActive(false);
+            }
             _body = CanvasUi.Text("ArchiveBody", bodyContent, "", 27, CanvasUi.Paper);
             _body.alignment = TextAlignmentOptions.TopLeft; _body.lineSpacing = 9;
             CanvasUi.Place(_body.rectTransform, new Vector2(0, 1), Vector2.one, Vector2.zero, Vector2.zero);
@@ -121,11 +148,14 @@ namespace Whisper.Presentation
         {
             _entries.Clear();
             if (entries != null) _entries.AddRange(entries);
+            _monsterCount = 0;
+            foreach (var entry in _entries)
+                if (entry.Filter == BestiaryCatalog.Filter) _monsterCount++;
             _root.gameObject.SetActive(true);
-            if (filter != null) _filter = ValidFilter(filter);
+            _filter = ValidFilter(filter ?? _filter);
             if (selectedId != null) _selected = selectedId;
             if (selectedId != null && !_modifications && Contains(_selected) && !SelectionMatches()) _filter = "all";
-            if (!SelectionMatches()) _selected = null;
+            RestoreSelection();
             SetActions();
             RebuildDirectory();
             ShowReading();
@@ -134,25 +164,39 @@ namespace Whisper.Presentation
         public void Filter(string filter)
         {
             _filter = ValidFilter(filter);
-            if (!SelectionMatches()) _selected = null;
+            RestoreSelection();
             SetActions();
             RebuildDirectory();
             ShowReading();
             _listScroll.verticalNormalizedPosition = 1;
         }
 
-        private string ValidFilter(string value) => Array.IndexOf(Filters, value) >= 0 ? value : "all";
+        private string ValidFilter(string value) =>
+            Array.IndexOf(Filters, value) >= 0 && (value != BestiaryCatalog.Filter || _monsterCount > 0) ? value : "all";
+
+        private void RestoreSelection()
+        {
+            if (SelectionMatches()) return;
+            _selected = _filter == BestiaryCatalog.Filter
+                ? _entries.Find(entry => entry.Filter == BestiaryCatalog.Filter).Id : null;
+        }
+
         private bool SelectionMatches() { foreach (var entry in _entries) if (entry.Id == _selected) return Matches(entry); return false; }
         private bool Contains(string id) { foreach (var entry in _entries) if (entry.Id == id) return true; return false; }
-        private bool Matches(NarrativeArchiveView entry) => _filter == "all" || (_modifications ? entry.Filter == _filter : _filter switch
+        private bool Matches(NarrativeArchiveView entry)
         {
-            "unread" => !entry.IsUtility && !entry.IsRead,
-            "route" => entry.Filter == "route",
-            "fragment" => entry.Id.StartsWith("fragment_", StringComparison.Ordinal),
-            "profile" => entry.Id.StartsWith("profile_", StringComparison.Ordinal),
-            "evidence" => entry.Filter != "route" && !entry.Id.StartsWith("fragment_", StringComparison.Ordinal) && !entry.Id.StartsWith("profile_", StringComparison.Ordinal),
-            _ => true
-        });
+            if (entry.Filter == BestiaryCatalog.Filter || _filter == BestiaryCatalog.Filter)
+                return entry.Filter == _filter;
+            return _filter == "all" || (_modifications ? entry.Filter == _filter : _filter switch
+            {
+                "unread" => !entry.IsUtility && !entry.IsRead,
+                "route" => entry.Filter == "route",
+                "fragment" => entry.Id.StartsWith("fragment_", StringComparison.Ordinal),
+                "profile" => entry.Id.StartsWith("profile_", StringComparison.Ordinal),
+                "evidence" => entry.Filter != "route" && !entry.Id.StartsWith("fragment_", StringComparison.Ordinal) && !entry.Id.StartsWith("profile_", StringComparison.Ordinal),
+                _ => true
+            });
+        }
 
         private void RebuildDirectory()
         {
@@ -165,8 +209,12 @@ namespace Whisper.Presentation
                 row.Id = entry.Id; row.Button.gameObject.SetActive(true);
                 row.Title.text = entry.Title;
                 ContentIconCatalog.Apply(row.Icon, entry.Icon ?? ContentIconCatalog.Clue(entry.Id));
-                row.Title.rectTransform.offsetMin = new Vector2(row.Icon.enabled ? 78 : 18, 36);
-                row.Status.rectTransform.offsetMin = new Vector2(row.Icon.enabled ? 78 : 18, 9);
+                var bestiary = entry.Filter == BestiaryCatalog.Filter;
+                row.Layout.preferredHeight = bestiary ? 72 : 88;
+                row.Title.rectTransform.offsetMin = new Vector2(row.Icon.enabled ? 78 : 18, bestiary ? 25 : 36);
+                row.Title.rectTransform.offsetMax = new Vector2(-12, bestiary ? -3 : -8);
+                row.Status.rectTransform.offsetMin = new Vector2(row.Icon.enabled ? 78 : 18, bestiary ? 7 : 9);
+                row.Status.rectTransform.offsetMax = new Vector2(-12, bestiary ? -38 : -49);
                 PaintRow(row, entry);
                 _commands[row.Button] = "read:" + entry.Id;
             }
@@ -182,7 +230,7 @@ namespace Whisper.Presentation
             var row = new Row();
             row.Button = CanvasUi.Button("ArchiveRecord", _listContent, "", () =>
             { if (row.Button.gameObject.activeInHierarchy) Send("read:" + row.Id); });
-            row.Button.gameObject.AddComponent<UnityEngine.UI.LayoutElement>().preferredHeight = 88;
+            row.Layout = row.Button.gameObject.AddComponent<UnityEngine.UI.LayoutElement>();
             row.Title = row.Button.GetComponentInChildren<TMP_Text>();
             row.Title.alignment = TextAlignmentOptions.MidlineLeft; row.Title.fontSize = 24;
             row.Title.textWrappingMode = TextWrappingModes.NoWrap; row.Title.overflowMode = TextOverflowModes.Ellipsis;
@@ -206,7 +254,7 @@ namespace Whisper.Presentation
         {
             var unread = 0; var collected = 0;
             foreach (var entry in _entries) if (!entry.IsUtility) { collected++; if (!entry.IsRead) unread++; }
-            _count.text = _summary ?? $"已收录 {collected} · 未读 {unread}";
+            _count.text = _summary ?? (_filter == BestiaryCatalog.Filter ? $"共 {_monsterCount} 种" : $"已收录 {collected} · 未读 {unread}");
             for (var i = 0; i < _filters.Count; i++)
             {
                 _filters[i].GetComponentInChildren<TMP_Text>().text = FilterNames[i] + (Filters[i] == "unread" ? $" {unread}" : "");
@@ -237,16 +285,36 @@ namespace Whisper.Presentation
             _title.text = "选择一份记录"; _category.text = "";
             _body.text = "从左侧目录选择已收录的线索、残章或人物记录。";
             _artwork.enabled = false;
+            _portraitMat.gameObject.SetActive(false);
+            if (_bestiaryScrollbar != null)
+            {
+                _readingScroll.verticalScrollbar = null;
+                _bestiaryScrollbar.gameObject.SetActive(false);
+            }
+            _bodyRoot.anchorMin = Vector2.zero;
+            _body.lineSpacing = 9;
+            _body.fontSize = 27;
             CanvasUi.Place(_title.rectTransform, new Vector2(0, 1), Vector2.one, new Vector2(26, -89), new Vector2(-24, -22));
             foreach (var entry in _entries)
             {
                 if (entry.Id != _selected) continue;
                 _title.text = entry.Title; _category.text = entry.Category; _body.text = entry.Text;
-                ContentIconCatalog.Apply(_artwork, entry.Icon ?? ContentIconCatalog.Clue(entry.Id));
+                if (entry.Filter == BestiaryCatalog.Filter)
+                {
+                    ContentIconCatalog.Apply(_portrait, entry.Icon);
+                    _portraitMat.gameObject.SetActive(_portrait.enabled);
+                    if (_portrait.enabled) _bodyRoot.anchorMin = new Vector2(.34f, 0);
+                    _body.lineSpacing = 11;
+                    _body.fontSize = 29;
+                    _readingScroll.verticalScrollbar = _bestiaryScrollbar;
+                }
+                else ContentIconCatalog.Apply(_artwork, entry.Icon ?? ContentIconCatalog.Clue(entry.Id));
                 CanvasUi.Place(_title.rectTransform, new Vector2(0, 1), Vector2.one, new Vector2(_artwork.enabled ? 136 : 26, -89), new Vector2(-24, -22));
                 CanvasUi.Place(_category.rectTransform, new Vector2(0, 1), Vector2.one, new Vector2(_artwork.enabled ? 136 : 26, -125), new Vector2(-24, -90));
                 break;
             }
+            _readingScroll.StopMovement();
+            _readingScroll.content.anchoredPosition = Vector2.zero;
             _readingScroll.verticalNormalizedPosition = 1;
         }
 
@@ -281,7 +349,12 @@ namespace Whisper.Presentation
             var previous = _focused < _buttons.Count ? _buttons[_focused] : null;
             _buttons.Clear();
             foreach (var row in _rows) if (row.Button.gameObject.activeSelf) _buttons.Add(row.Button);
-            _buttons.AddRange(_filters);
+            for (var i = 0; i < _filters.Count; i++)
+            {
+                var available = Filters[i] != BestiaryCatalog.Filter || _monsterCount > 0;
+                _filters[i].gameObject.SetActive(available);
+                if (available) _buttons.Add(_filters[i]);
+            }
             foreach (var button in _actionButtons) if (button.gameObject.activeSelf) _buttons.Add(button);
             if (CloseButton != null) _buttons.Add(CloseButton);
             _focused = previous != null && _buttons.Contains(previous) ? _buttons.IndexOf(previous) : 0;

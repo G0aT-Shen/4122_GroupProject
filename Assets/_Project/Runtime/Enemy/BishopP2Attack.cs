@@ -110,7 +110,7 @@ namespace Whisper.Enemy
             if (IsAttacking)
             {
                 var previous = _elapsed; _elapsed += Time.deltaTime;
-                _warning.enabled = _elapsed < _windup;
+                _warning.enabled = ShowsRangeWarning && _elapsed < _windup;
                 if (CurrentAttack == BishopP2AttackKind.DoubleSweep)
                 {
                     Sweep(previous, _elapsed, 1, ref _firstHit, false);
@@ -246,10 +246,11 @@ namespace Whisper.Enemy
             { if (slowing) _controller.SetMoveSpeedModifier(this, .75f); else _controller.RemoveMoveSpeedModifier(this); }
             _slowing = slowing;
         }
+        private bool ShowsRangeWarning => CurrentAttack == BishopP2AttackKind.Bell || CurrentAttack == BishopP2AttackKind.Tide;
+
         private void ShowWarning()
         {
-            if (CurrentAttack == BishopP2AttackKind.Tentacle) return;
-            var origin = (Vector2)transform.position;
+            if (!ShowsRangeWarning) return;
             _warning.sortingOrder = _renderer.sortingOrder - 1;
             if (CurrentAttack == BishopP2AttackKind.Tide)
             {
@@ -258,16 +259,15 @@ namespace Whisper.Enemy
                 _warning.SetPosition(1, new Vector2(_plannedTide.xMax, _plannedTide.yMin));
                 _warning.SetPosition(2, _plannedTide.max);
                 _warning.SetPosition(3, new Vector2(_plannedTide.xMin, _plannedTide.yMax));
-                _warning.enabled = true; return;
             }
-            bool bell = CurrentAttack == BishopP2AttackKind.Bell;
-            _warning.positionCount = bell ? 48 : 27;
-            if (!bell) _warning.SetPosition(0, origin);
-            int count = bell ? 48 : 26;
-            for (int i = 0; i < count; i++)
+            else
             {
-                float angle = bell ? i * 360f / count : Mathf.Lerp(-75, 75, i / 25f);
-                _warning.SetPosition(i + (bell ? 0 : 1), origin + (Vector2)(Quaternion.Euler(0, 0, angle) * LockedDirection) * (bell ? BellRange : sweepReach));
+                _warning.positionCount = 48;
+                for (int i = 0; i < _warning.positionCount; i++)
+                {
+                    float angle = i * 2f * Mathf.PI / _warning.positionCount;
+                    _warning.SetPosition(i, (Vector2)transform.position + new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * BellRange);
+                }
             }
             _warning.enabled = true;
         }

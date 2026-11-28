@@ -17,10 +17,12 @@ namespace Whisper.Presentation
         {
             public RectTransform Root;
             public UnityEngine.UI.Image Sign, Spark;
+            public TMPro.TMP_Text Key;
             public bool Near;
             public Vector3 Point;
             public float EnteredAt;
         }
+        private bool _interactionKeyShown;
         private enum SignKind { Action, Complete, Locked, Exit }
         private readonly List<Marker> _pool = new();
         private readonly List<Exit> _exits = new();
@@ -95,6 +97,7 @@ namespace Whisper.Presentation
         {
             foreach (var marker in _pool) marker.Root.gameObject.SetActive(false);
             VisibleCount = TrackedCount = 0;
+            _interactionKeyShown = false;
             if (_campaign == null || _campaign.PlayerHealth == null || _campaign.PlayerHealth.IsDead || (_campaign.Victory && !_campaign.PostVictoryInvestigation) || _campaign.SanCollapseActive ||
                 _campaign.RoomSupplyOpen || _campaign.RoomChoiceOpen || _campaign.BlessingChoiceOpen || _campaign.BlessingPresentationActive ||
                 _campaign.PresentationMenuOpen || _campaign.DebugPanelOpen ||
@@ -114,7 +117,10 @@ namespace Whisper.Presentation
             }
             if (_campaign.Narrative != null && !_campaign.SanRecoveryVisit)
                 foreach (var clue in _campaign.Narrative.InvestigationPoints)
-                    Show(clue.Position, Vector2.Distance(player, clue.Position) <= 1.9f, SignKind.Action);
+                {
+                    bool near = Vector2.Distance(player, clue.Position) <= 1.9f;
+                    if (near || !_campaign.PostVictoryInvestigation) Show(clue.Position, near, SignKind.Action);
+                }
             if (_courtyard != null)
             {
                 // Each point keeps its authored anchor as the player moves.
@@ -161,7 +167,12 @@ namespace Whisper.Presentation
                 var spark = CanvasUi.Image("Nearby interaction glint", root, new Color(1, .89f, .59f));
                 spark.sprite = _spark;
                 CanvasUi.Place(spark.rectTransform, new Vector2(.5f, .5f), new Vector2(.5f, .5f), new Vector2(6, 8), new Vector2(18, 20));
-                _pool.Add(new Marker { Root = root, Sign = sign, Spark = spark });
+                var cap = CanvasUi.Image("Keycap", root, CanvasUi.Brass);
+                var inset = CanvasUi.Image("Keycap inset", cap.transform, CanvasUi.Ink);
+                CanvasUi.Place(inset.rectTransform, Vector2.zero, Vector2.one, Vector2.one, -Vector2.one);
+                var key = CanvasUi.Text("InteractionKey", inset.transform, "", 15, CanvasUi.Paper);
+                key.alignment = TMPro.TextAlignmentOptions.Center;
+                _pool.Add(new Marker { Root = root, Sign = sign, Spark = spark, Key = key });
             }
             var marker = _pool[VisibleCount];
             marker.Root.gameObject.SetActive(true);
@@ -191,6 +202,17 @@ namespace Whisper.Presentation
             foreach (var reserved in _reserved)
                 if (rect.Overlaps(reserved)) { marker.Root.gameObject.SetActive(false); return; }
             marker.Root.anchoredPosition = local;
+            var showKey = _campaign.UsesCompactRoomHud && near && !muted && !_interactionKeyShown;
+            var capRect = (RectTransform)marker.Key.transform.parent.parent;
+            capRect.gameObject.SetActive(showKey);
+            if (showKey)
+            {
+                var putLeft = rect.xMax + 24 > _root.rect.xMax;
+                var anchor = new Vector2(putLeft ? 0 : 1, .5f);
+                CanvasUi.Place(capRect, anchor, anchor, new Vector2(putLeft ? -22 : 2, -10), new Vector2(putLeft ? -2 : 22, 10));
+                marker.Key.text = _hud != null && _hud.UsingGamepad ? "X" : "E";
+                _interactionKeyShown = true;
+            }
             VisibleCount++;
         }
 

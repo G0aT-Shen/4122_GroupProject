@@ -1,9 +1,0 @@
-{
-  "content": [
-    {
-      "type": "text",
-      "text": "10 results\nname|status|durationMs|message\nWhisper.Tests.PlayMode.ProstheticCombatPlayModeTests.HeartLevelsAccumulateWithoutHealthCompoundingAndUseAbsoluteSanThreshold|Passed|17|null\nWhisper.Tests.PlayMode.ProstheticCombatPlayModeTests.KeyboardAndGamepadKeepRendSeparateFromQChargeAndUiInput|Passed|25|null\nWhisper.Tests.PlayMode.ProstheticCombatPlayModeTests.LegsRetainTwoChargesAndDiscountSecondQueuedRecovery|Passed|524|null\nWhisper.Tests.PlayMode.ProstheticCombatPlayModeTests.LevelTwoLegExtendsTheDashProtectionAfterMovementEnds|Passed|533|null\nWhisper.Tests.PlayMode.ProstheticCombatPlayModeTests.RendMarksOnlyItsForwardFanAndCancellationRemovesTheEffect|Passed|232|null\nWhisper.Tests.PlayMode.ProstheticCombatPlayModeTests.RendOnlyHitsForwardAndHasItsOwnSixSecondCooldown|Passed|487|null\nWhisper.Tests.PlayMode.ProstheticCombatPlayModeTests.RendVisualShowsTheCalibratedContactAtTheRealHitWindow|Passed|485|null\nWhisper.Tests.PlayMode.ProstheticCombatPlayModeTests.ThirdComboHitsBehindOnlyWithLevelThreeArm|Passed|956|null\nWhisper.Tests.PlayMode.ProstheticCombatPlayModeTests.WhirlFinisherVisualStartsAtItsCalibratedContactWithoutChangingTheCombo|Passed|956|null\nWhisper.Tests.PlayMode.ProstheticCombatPlayModeTests.WhirlMarksEverySideOnTheFrameItDamagesBehindAndClearsAfterAttack|Passed|1126|null"
-    }
-  ],
-  "isError": false
-}

@@ -18,7 +18,11 @@ namespace Whisper.Presentation
     /// <summary>Shared, scrollable Canvas surface for real home facilities.</summary>
     public sealed class HomeCanvasPanel : MonoBehaviour
     {
-        private RectTransform _shade, _panel, _content;
+        private RectTransform _shade, _panel, _content, _scrollRoot;
+        private TextMeshProUGUI _eyebrow, _navigationHint;
+        private UnityEngine.UI.Image _compass;
+        private bool _sidePage, _compactPage;
+        private Sprite _compassSprite;
         private UnityEngine.UI.Image _backdrop, _headerIcon;
         private TextMeshProUGUI _title, _summary, _message;
         private UnityEngine.UI.ScrollRect _scroll;
@@ -51,6 +55,12 @@ namespace Whisper.Presentation
             var panel = CanvasUi.Image("HomeFacilityPanel", _shade, CanvasUi.Ink);
             _panel = panel.rectTransform;
             CanvasUi.Place(_panel, new Vector2(.12f, .08f), new Vector2(.88f, .92f), Vector2.zero, Vector2.zero);
+            HarborBrass.Frame(panel);
+            _compass = HarborBrass.Compass(panel.transform);
+            _compassSprite = _compass.sprite;
+            CanvasUi.Place(_compass.rectTransform, Vector2.up, Vector2.up, new Vector2(38, -83), new Vector2(78, -43));
+            _eyebrow = CanvasUi.Text("Location", panel.transform, "", 24, HarborBrass.Gold, true);
+            TopRect(_eyebrow.rectTransform, new Vector2(96, -88), new Vector2(-34, -39));
             var rule = CanvasUi.Image("TopRule", panel.transform, CanvasUi.Brass);
             CanvasUi.Place(rule.rectTransform, new Vector2(0, 1), Vector2.one, new Vector2(0, -3), Vector2.zero);
             _title = CanvasUi.Text("Title", panel.transform, "", 39, CanvasUi.Paper, true);
@@ -67,6 +77,7 @@ namespace Whisper.Presentation
 
             var scrollRoot = CanvasUi.Rect("FacilityScroll", panel.transform, Vector2.zero, Vector2.one,
                 new Vector2(36, 105), new Vector2(-36, -218));
+            _scrollRoot = scrollRoot;
             var viewport = CanvasUi.Image("Viewport", scrollRoot, Color.white);
             viewport.raycastTarget = true;
             viewport.gameObject.AddComponent<UnityEngine.UI.Mask>().showMaskGraphic = false;
@@ -85,6 +96,7 @@ namespace Whisper.Presentation
             _close = CanvasUi.Button("CloseFacility", panel.transform, "Esc  /  返回“家”", close);
             CanvasUi.Place((RectTransform)_close.transform, Vector2.zero, new Vector2(.31f, 0), new Vector2(36, 28), new Vector2(0, 82));
             var hint = CanvasUi.Text("NavigationHint", panel.transform, "滚轮翻阅 · ↑ ↓ 切换 · Enter 确认", 21, CanvasUi.Muted);
+            _navigationHint = hint;
             hint.alignment = TextAlignmentOptions.Right;
             CanvasUi.Place(hint.rectTransform, new Vector2(.35f, 0), new Vector2(1, 0), new Vector2(10, 28), new Vector2(-36, 82));
             _shade.gameObject.SetActive(false);
@@ -92,10 +104,23 @@ namespace Whisper.Presentation
 
         public void Begin(string title, string summary, string message, bool preserveScroll, bool dockside = false)
         {
-            CanvasUi.Place(_panel, new Vector2(dockside ? .025f : .12f, .08f),
-                new Vector2(dockside ? .43f : .88f, .92f), Vector2.zero, Vector2.zero);
+            _compactPage = false;
+            _sidePage = !ExternalNavigation || dockside;
+            _compass.gameObject.SetActive(false);
+            _eyebrow.gameObject.SetActive(false);
+            _navigationHint.gameObject.SetActive(!_sidePage);
+            _summary.gameObject.SetActive(!string.IsNullOrEmpty(summary));
+            _message.gameObject.SetActive(!string.IsNullOrEmpty(message));
+            HarborBrass.Size(_title, 44, 32);
+            HarborBrass.ButtonFace(_close);
+            CanvasUi.Place((RectTransform)_close.transform, Vector2.zero, new Vector2(_sidePage ? .70f : .35f, 0), new Vector2(36, 25), new Vector2(0, 84));
+            var contentTop = string.IsNullOrEmpty(summary) ? 99 : 180;
+            if (!string.IsNullOrEmpty(message)) contentTop += 76;
+            TopRect(_message.rectTransform, new Vector2(36, -contentTop + 4), new Vector2(-36, -contentTop + 76));
+            CanvasUi.Place(_scrollRoot, Vector2.zero, Vector2.one, new Vector2(36, 102), new Vector2(-36, -contentTop));
+            LayoutPanel();
             var shadeColor = _backdrop.color;
-            shadeColor.a = dockside ? .15f : .78f;
+            shadeColor.a = _sidePage ? .27f : .68f;
             _backdrop.color = shadeColor;
             _generation++;
             _buttons.Clear();
@@ -113,6 +138,96 @@ namespace Whisper.Presentation
             _message.text = message ?? "";
             _shade.gameObject.SetActive(true);
             if (!preserveScroll) { _scroll.StopMovement(); _content.anchoredPosition = Vector2.zero; }
+        }
+
+        private void OnRectTransformDimensionsChange() => LayoutPanel();
+
+        private void LayoutPanel()
+        {
+            if (_panel == null || _shade == null) return;
+            if (!_sidePage)
+            {
+                CanvasUi.Place(_panel, new Vector2(.12f, .08f), new Vector2(.88f, .92f), Vector2.zero, Vector2.zero);
+                return;
+            }
+            var size = _shade.rect.size;
+            var inset = Mathf.Clamp(size.x * .027f, 24, 60);
+            var width = Mathf.Clamp(size.x * (_compactPage ? .32f : .43f),
+                _compactPage ? 535 : 680, _compactPage ? 640 : 860);
+            width = Mathf.Min(width, size.x - inset * 2);
+            var height = Mathf.Min(size.y * .90f, _compactPage ? 810 : 970);
+            var bottom = (size.y - height) * .5f;
+            CanvasUi.Place(_panel, Vector2.zero, Vector2.zero, new Vector2(inset, bottom),
+                new Vector2(inset + width, bottom + height));
+        }
+
+        internal void BeginSide(string title, string location, string message = "", bool preserveScroll = false)
+        {
+            Begin(title, "", message, preserveScroll);
+            _compactPage = _sidePage = true;
+            LayoutPanel();
+            _navigationHint.gameObject.SetActive(false);
+            _compass.sprite = _compassSprite;
+            CanvasUi.Place(_compass.rectTransform, Vector2.up, Vector2.up, new Vector2(38, -83), new Vector2(78, -43));
+            TopRect(_eyebrow.rectTransform, new Vector2(96, -88), new Vector2(-34, -39));
+            _compass.gameObject.SetActive(true);
+            _eyebrow.gameObject.SetActive(true);
+            _eyebrow.text = location;
+            _backdrop.color = new Color(.025f, .055f, .063f, .28f);
+            TopRect(_title.rectTransform, new Vector2(38, -187), new Vector2(-35, -102));
+            HarborBrass.Size(_title, 56, 39);
+            var hasMessage = !string.IsNullOrEmpty(message);
+            TopRect(_message.rectTransform, new Vector2(38, -257), new Vector2(-35, -184));
+            CanvasUi.Place(_scrollRoot, Vector2.zero, Vector2.one, new Vector2(38, 104),
+                new Vector2(-36, hasMessage ? -264 : -210));
+            CanvasUi.Place((RectTransform)_close.transform, Vector2.zero, Vector2.zero, new Vector2(38, 26), new Vector2(275, 80));
+            _close.image.color = new Color32(36, 51, 52, 255);
+        }
+
+        internal void SetSideIcon(Sprite icon)
+        {
+            if (icon == null) return;
+            _compass.sprite = icon;
+            CanvasUi.Place(_compass.rectTransform, new Vector2(1, 1), Vector2.one,
+                new Vector2(-139, -170), new Vector2(-42, -32));
+            TopRect(_title.rectTransform, new Vector2(38, -187), new Vector2(-150, -102));
+            TopRect(_eyebrow.rectTransform, new Vector2(38, -88), new Vector2(-155, -39));
+        }
+
+        internal UnityEngine.UI.Button AddSideAction(string label, Action execute, bool enabled = true)
+        {
+            var generation = _generation;
+            var button = CanvasUi.Button("FacilityAction", _content, label, () =>
+            {
+                if (enabled && IsOpen && generation == _generation) execute();
+            });
+            HarborBrass.ButtonFace(button);
+            button.interactable = enabled;
+            var face = button.GetComponentInChildren<TMP_Text>();
+            face.alignment = TextAlignmentOptions.MidlineLeft;
+            CanvasUi.Place(face.rectTransform, Vector2.zero, Vector2.one, new Vector2(22, 4), new Vector2(-12, -4));
+            button.gameObject.AddComponent<UnityEngine.UI.LayoutElement>().preferredHeight = 64;
+            _buttons.Add(button);
+            return button;
+        }
+
+        internal void AddRule()
+        {
+            var rule = CanvasUi.Image("BrassRule", _content, new Color32(115, 107, 85, 255));
+            rule.gameObject.AddComponent<UnityEngine.UI.LayoutElement>().preferredHeight = 2;
+        }
+
+        internal void AddStat(string label, string value)
+        {
+            var row = CanvasUi.Rect("LedgerRow", _content, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
+            row.gameObject.AddComponent<UnityEngine.UI.LayoutElement>().preferredHeight = 40;
+            var name = CanvasUi.Text("Name", row, label, 26, HarborBrass.Quiet);
+            HarborBrass.Size(name, 26, 22);
+            CanvasUi.Place(name.rectTransform, Vector2.zero, new Vector2(.64f, 1), new Vector2(2, 0), Vector2.zero);
+            var amount = CanvasUi.Text("Value", row, value, 28, HarborBrass.Ivory, true);
+            amount.alignment = TextAlignmentOptions.MidlineRight;
+            HarborBrass.Size(amount, 28, 22);
+            CanvasUi.Place(amount.rectTransform, new Vector2(.64f, 0), Vector2.one, Vector2.zero, new Vector2(-3, 0));
         }
 
         public void Section(string title, string body, params HomeFacilityAction[] actions)
@@ -163,16 +278,21 @@ namespace Whisper.Presentation
             }
             if (actions == null || actions.Length == 0) return;
             var row = CanvasUi.Rect("Actions", panel.transform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
-            row.gameObject.AddComponent<UnityEngine.UI.LayoutElement>().preferredHeight = 58;
-            var horizontal = row.gameObject.AddComponent<UnityEngine.UI.HorizontalLayoutGroup>();
-            horizontal.spacing = 14; horizontal.childControlWidth = horizontal.childControlHeight = true;
-            horizontal.childForceExpandWidth = horizontal.childForceExpandHeight = true;
+            var stacked = _sidePage && actions.Length > 1;
+            row.gameObject.AddComponent<UnityEngine.UI.LayoutElement>().preferredHeight = stacked ? actions.Length * 64 - 8 : 58;
+            UnityEngine.UI.HorizontalOrVerticalLayoutGroup group = stacked
+                ? row.gameObject.AddComponent<UnityEngine.UI.VerticalLayoutGroup>()
+                : row.gameObject.AddComponent<UnityEngine.UI.HorizontalLayoutGroup>();
+            group.spacing = 8;
+            group.childControlWidth = group.childControlHeight = true;
+            group.childForceExpandWidth = group.childForceExpandHeight = true;
             var generation = _generation;
             foreach (var action in actions)
             {
                 var captured = action;
                 var button = CanvasUi.Button("FacilityAction", row, action.Label, () =>
                 { if (generation == _generation && IsOpen && captured.Enabled) captured.Execute?.Invoke(); });
+                HarborBrass.ButtonFace(button);
                 button.interactable = action.Enabled;
                 _buttons.Add(button);
             }

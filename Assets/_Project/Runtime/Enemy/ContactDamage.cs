@@ -18,8 +18,10 @@ namespace Whisper.Enemy
         private BlessingCombatRuntime _targetBlessings;
         private BishopP1Attack _bossAttackOwner;
         private BishopP2Attack _bossPhaseTwoAttackOwner;
+        private BishopP3Attack _bossPhaseThreeAttackOwner;
         public void SetBossAttackOwner(BishopP1Attack owner) => _bossAttackOwner = owner;
         public void SetBossPhaseTwoAttackOwner(BishopP2Attack owner) => _bossPhaseTwoAttackOwner = owner;
+        public void SetBossPhaseThreeAttackOwner(BishopP3Attack owner) => _bossPhaseThreeAttackOwner = owner;
 
         public void SetElite(bool elite) => _elite = elite;
 
@@ -36,7 +38,8 @@ namespace Whisper.Enemy
         {
             if (!isActiveAndEnabled || _health.IsDead || targetHealth == null || targetHealth.IsDead || targetHealth.IsInvulnerable ||
                 (_bossAttackOwner != null && _bossAttackOwner.HandlesPhaseOne) ||
-                (_bossPhaseTwoAttackOwner != null && _bossPhaseTwoAttackOwner.HandlesPhaseTwo))
+                (_bossPhaseTwoAttackOwner != null && _bossPhaseTwoAttackOwner.HandlesPhaseTwo) ||
+                (_bossPhaseThreeAttackOwner != null && _bossPhaseThreeAttackOwner.HandlesPhaseThree))
             {
                 return;
             }

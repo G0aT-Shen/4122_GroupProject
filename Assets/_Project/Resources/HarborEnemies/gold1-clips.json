@@ -1,0 +1,70 @@
+{
+  "columns": 10,
+  "cell": 160,
+  "fps": 12,
+  "ppu": 48,
+  "footX": 80,
+  "footY": 122,
+  "clips": [
+    {
+      "name": "idle_n",
+      "first": 0,
+      "count": 1,
+      "hit": -1
+    },
+    {
+      "name": "walk_n",
+      "first": 1,
+      "count": 12,
+      "hit": -1
+    },
+    {
+      "name": "attack_n",
+      "first": 13,
+      "count": 24,
+      "hit": 12
+    },
+    {
+      "name": "idle_s",
+      "first": 37,
+      "count": 1,
+      "hit": -1
+    },
+    {
+      "name": "walk_s",
+      "first": 38,
+      "count": 12,
+      "hit": -1
+    },
+    {
+      "name": "attack_s",
+      "first": 50,
+      "count": 22,
+      "hit": 10
+    },
+    {
+      "name": "idle_e",
+      "first": 72,
+      "count": 1,
+      "hit": -1
+    },
+    {
+      "name": "walk_e",
+      "first": 73,
+      "count": 12,
+      "hit": -1
+    },
+    {
+      "name": "attack_e",
+      "first": 85,
+      "count": 21,
+      "hit": 10
+    },
+    {
+      "name": "change",
+      "first": 106,
+      "count": 43,
+      "hit": -1
+    }
+  ]
+}

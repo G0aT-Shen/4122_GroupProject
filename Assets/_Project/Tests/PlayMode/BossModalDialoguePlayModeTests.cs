@@ -161,7 +161,7 @@ namespace Whisper.Tests.PlayMode
             Assert.That(presenter.BossDialogueVisible, Is.True);
             Assert.That(presenter.BossDialogueView.Root.Find("BlessingChoices").gameObject.activeSelf, Is.False);
             Assert.That(_hud.Root.Find("safeHud").gameObject.activeInHierarchy, Is.False, "Boss dialogue keeps the same uncluttered composition as the divine dialogue.");
-            Assert.That(presenter.BossPortraitPlaceholder.texture, Is.Null);
+            AssertBossPortrait(1);
             Assert.That(Time.timeScale, Is.Zero);
             Assert.That(_campaign.PlayerObject.GetComponent<PlayerController>().ControlsEnabled, Is.False);
             var gameTime = Time.time;
@@ -230,16 +230,23 @@ namespace Whisper.Tests.PlayMode
             yield return BishopPhaseTestSupport.SkipAll(_campaign);
             yield return null; yield return null;
             Assert.That(_bridge.CurrentLineId, Is.EqualTo("boss_phase2_01"));
+            AssertBossPortrait(2);
+            yield return new WaitForSecondsRealtime(.25f);
+            Capture("boss-modal-phase2");
             Assert.That(Time.timeScale, Is.Zero);
             health.ApplyDamage(int.MaxValue);
             yield return BishopPhaseTestSupport.SkipAll(_campaign);
             yield return null; yield return null;
             Assert.That(_bridge.CurrentLineId, Is.EqualTo("boss_trueform_01"));
+            AssertBossPortrait(3);
+            yield return new WaitForSecondsRealtime(.25f);
+            Capture("boss-modal-trueform");
             Assert.That(Time.timeScale, Is.Zero);
             health.ApplyDamage(int.MaxValue);
             yield return BishopPhaseTestSupport.SkipAll(_campaign);
             yield return null; yield return null;
             Assert.That(_bridge.CurrentLineId, Is.EqualTo("boss_defeated_01"));
+            AssertBossPortrait(3);
             Assert.That(Time.timeScale, Is.Zero);
             Assert.That(_campaign.OpenBlessingReward(), Is.False, "The reward cannot open a competing divine UI over the unfinished Boss exchange.");
             yield return BlessingFlowTestSupport.FinishBossDialogue(_campaign);
@@ -252,6 +259,7 @@ namespace Whisper.Tests.PlayMode
             Assert.That(_bridge.BossDialogueActive, Is.False);
             Assert.That(Time.timeScale, Is.EqualTo(1));
             yield return EnterBoss("boss_multirun_repeatarrival_01");
+            AssertBossPortrait(1);
             _campaign.PlayerHealth.Initialize(_campaign.PlayerHealth.Max);
             _campaign.PlayerHealth.ApplyDamage(int.MaxValue);
             yield return null; yield return null;
@@ -336,15 +344,24 @@ namespace Whisper.Tests.PlayMode
             _campaign.Blessings.CancelPending();
             yield return EnterBoss();
             var bossSlot = _bridge.Presenter.BossPortraitPlaceholder;
-            Assert.That(bossSlot.texture, Is.Null);
+            AssertBossPortrait(1);
             Assert.That(bossSlot.uvRect, Is.EqualTo(new Rect(0, 0, 1, 1)));
             yield return Advance();
             Assert.That(_bridge.Presenter.BossPortraitPlaceholder, Is.SameAs(bossSlot));
             Assert.That(bossSlot.texture, Is.SameAs(expectedPlayer));
             yield return Advance();
-            Assert.That(bossSlot.texture, Is.Null);
+            AssertBossPortrait(1);
             Assert.That(bossSlot.uvRect, Is.EqualTo(new Rect(0, 0, 1, 1)));
             LogAssert.NoUnexpectedReceived();
+        }
+
+        private void AssertBossPortrait(int phase)
+        {
+            var portrait = _bridge.Presenter.BossPortraitPlaceholder;
+            var expected = Resources.Load<Texture2D>($"UI/Dialogue/bishop-phase-{phase}");
+            Assert.That(expected, Is.Not.Null);
+            Assert.That(portrait.texture, Is.SameAs(expected));
+            Assert.That(portrait.isActiveAndEnabled, Is.True);
         }
     }
 }

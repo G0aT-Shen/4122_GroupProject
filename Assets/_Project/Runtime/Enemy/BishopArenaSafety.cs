@@ -32,6 +32,31 @@ namespace Whisper.Enemy
             for (int i = 0; i < count; i++) if (Wall(_spots[i])) return false;
             return true;
         }
+        public bool TryPounce(Vector2 from, Vector2 requested, float radius, out Vector2 landing)
+        {
+            var delta = Vector2.ClampMagnitude(requested - from, 2.6f);
+            landing = from;
+            if (delta.sqrMagnitude < .000001f) return false;
+            Physics2D.CircleCast(from, radius, delta.normalized, Filter, _hits, delta.magnitude + .04f);
+            float distance = delta.magnitude;
+            foreach (var hit in _hits)
+                if (Wall(hit.collider)) distance = Mathf.Min(distance, Mathf.Max(0, hit.distance - .04f));
+            // Walk the whole swept volume, including room boundaries without physics colliders.
+            int steps = Mathf.Max(1, Mathf.CeilToInt(distance / .08f));
+            for (int i = 1; i <= steps; i++)
+            {
+                var point = from + delta.normalized * (distance * i / steps);
+                if (!Clear(point, radius)) break;
+                landing = point;
+            }
+            return Vector2.Distance(from, landing) >= .2f;
+        }
+        public Vector2 SafePounceStep(Vector2 from, Vector2 to, float radius)
+        {
+            if ((to - from).sqrMagnitude < .000001f) return from;
+            TryPounce(from, to, radius, out var safe);
+            return safe;
+        }
         public bool TryCover(Vector2 boss, Vector2 player, float radius, float speed, Rect? water,
             out Vector2 cover, out float windup)
         {

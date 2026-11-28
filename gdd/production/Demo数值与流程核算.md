@@ -57,4 +57,4 @@
 
 现有`SanGameplayPlayModeTests`与`SanGameplayRulesTests`覆盖崩溃、恢复和整数边界；本次整理未重跑Unity测试，不将代码核对冒充新运行证据，完整人工体验仍须发布前验证。
 
-完整交易契约见[Must任务板与San接口](Must任务板与接口收口.md)，运行验证与限制见[证据总览](../../docs/evidence/current/README.md)。
+完整交易契约见[Must任务板与San接口](Must任务板与接口收口.md)，运行验证与限制见[证据总览](https://github.com/G0aT-Shen/4122_GroupProject/blob/67889d918b86311a437a171ee5157693e683c9e9/docs/evidence/current/README.md)。

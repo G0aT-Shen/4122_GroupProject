@@ -134,6 +134,9 @@ namespace Whisper.Presentation
 
         private void Update()
         {
+            GameLocalization.UpdateSanText(this, _campaign != null && _campaign.PlayerSan != null &&
+                !_campaign.InHome && _campaign.StartMenu?.IsOpen != true &&
+                _campaign.PlayerSan.Current < 50 && PresentationSettings.SanIntensity == SanEffectIntensity.Medium);
             if (_campaign == null || _vignette == null) return;
             var modal = _campaign.SanRecoveryVisit || _campaign.InHome || _campaign.PlayerHealth.IsDead || _campaign.Victory ||
                 _campaign.PresentationMenuOpen || _campaign.RoomChoiceOpen || _campaign.RoomSupplyOpen ||
@@ -368,11 +371,14 @@ namespace Whisper.Presentation
         }
         private void OnDisable()
         {
+            GameLocalization.UpdateSanText(this, false);
             HideVisions(); VignetteStrength = TunnelStrength = 0;
             if (_vignette != null) _vignette.color = Color.clear;
             if (_tunnel != null) _tunnel.color = Color.clear;
             if (_collapseShade != null) _collapseShade.color = Color.clear;
         }
+
+
         private void OnDestroy()
         {
             if (_edgeTexture != null) Destroy(_edgeTexture);

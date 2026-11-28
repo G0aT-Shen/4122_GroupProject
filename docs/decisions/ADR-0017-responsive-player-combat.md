@@ -18,6 +18,6 @@
 
 两次冲刺属于主动选择的初始能力；不是宣称 Hades 的初始角色就具有双冲刺。0.21 / 0.24 / 0.74 秒是参考其数据选择的起点，位移、武器时序和伤害按本项目单位设计，不声称逐帧复刻。
 
-敌人暂不加入出招预警、同步顿帧、护甲或新的硬直规则；因此目前仍有接触伤害，完整攻防体验受此限制。后续实施范围见 [敌人修改建议](../development/enemy-combat-followup-2026-10-16.md)。
+敌人暂不加入出招预警、同步顿帧、护甲或新的硬直规则；因此目前仍有接触伤害，完整攻防体验受此限制。后续实施范围见 [敌人修改建议](https://github.com/G0aT-Shen/4122_GroupProject/blob/67889d918b86311a437a171ee5157693e683c9e9/docs/development/enemy-combat-followup-2026-10-16.md)。
 
-参数和操作见 [现行潮钩杖流程](../../gdd/design/gdd/09_潮钩杖战斗流程.md)，测试与实机记录见 [交付证据](../evidence/current/player-combat-rework-2026-10-16.md)。
+参数和操作见 [现行潮钩杖流程](../../gdd/design/gdd/09_潮钩杖战斗流程.md)，测试与实机记录见 [交付证据](https://github.com/G0aT-Shen/4122_GroupProject/blob/67889d918b86311a437a171ee5157693e683c9e9/docs/evidence/current/player-combat-rework-2026-10-16.md)。

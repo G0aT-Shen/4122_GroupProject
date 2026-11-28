@@ -11,6 +11,7 @@ namespace Whisper.Presentation
         private static readonly Dictionary<string, Sprite> Sprites = new();
 
         public static Sprite Clue(string archiveId) => Load("clues", archiveId);
+        public static Sprite Monster(string monsterId) => Load("monsters", monsterId);
         public static Sprite Blessing(string blessingId) => Load("blessings", blessingId);
         public static Sprite Deity(BlessingGod god) => Load("deities", god switch
         {

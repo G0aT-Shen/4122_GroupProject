@@ -45,7 +45,6 @@ namespace Whisper.Narrative
             public bool TrySave(NarrativeProgress progress, out string error)
             { _state = progress; error = ""; return true; }
         }
-        private readonly List<HomeStationLabel> _labels = new();
         private DrownedPortCampaign _campaign;
         private NarrativeCatalog _catalog;
         private BlessingService _blessings;
@@ -120,7 +119,6 @@ namespace Whisper.Narrative
             Movies = MovementMoviePlayer.Install(gameObject);
             Departure = gameObject.AddComponent<HomeDepartureSequence>();
             Departure.Initialize(this);
-            if (InHome) Presenter.SetStationLabels(_labels, _campaign.RoomCamera);
             RefreshHome();
             if (!string.IsNullOrEmpty(Progress.LastError)) _campaign.ShowNotice("进度暂未写入，稍后可重试。", 5);
         }
@@ -148,7 +146,6 @@ namespace Whisper.Narrative
             ClearLines();
             Presenter?.ClosePanel();
             Presenter?.ShowHomeStatus("", false);
-            Presenter?.SetStationLabels(Array.Empty<HomeStationLabel>(), _campaign.RoomCamera);
             Presenter?.SetReturnAvailable(false);
             return true;
         }
@@ -345,8 +342,21 @@ namespace Whisper.Narrative
             var camera = _campaign.RoomCamera;
             var bounds = Home.WorldBounds;
             camera.rect = new Rect(0, 0, 1, 1);
-            camera.orthographicSize = Mathf.Max(bounds.extents.y + .8f, (bounds.extents.x + .8f) / Mathf.Max(.1f, camera.aspect));
-            camera.transform.position = new Vector3(bounds.center.x, bounds.center.y, camera.transform.position.z);
+            var aspect = Mathf.Max(.1f, camera.aspect);
+            var overview = Mathf.Max(bounds.extents.y + .8f, (bounds.extents.x + .8f) / aspect);
+            // The ferry's boarding and conversation share a wider frame with both actors in view.
+            var halfHeight = overview / (Departure?.Busy == true ? 1f : 1.36f);
+            camera.orthographicSize = halfHeight;
+            var target = bounds.center;
+            if (Departure?.Busy != true)
+            {
+                var player = _campaign.PlayerObject.transform.position;
+                var travelX = Mathf.Max(0, bounds.extents.x + .8f - halfHeight * aspect);
+                var travelY = Mathf.Max(0, bounds.extents.y + .8f - halfHeight);
+                target.x += Mathf.Clamp(player.x - target.x, -travelX, travelX);
+                target.y += Mathf.Clamp(player.y - target.y, -travelY, travelY);
+            }
+            camera.transform.position = new Vector3(target.x, target.y, camera.transform.position.z);
         }
 
         public void RoomEntered(string kind, string node)
@@ -480,7 +490,13 @@ namespace Whisper.Narrative
             Departure?.Cancel();
             Facilities?.Close();
             var starting = _campaign.CurrentRoomObject == null && Home == null;
-            if (!SettleRun(_pendingEndReason ?? NarrativeRunEndReason.Interrupted) && !starting) return;
+            var previousEndReason = _pendingEndReason;
+            if (!SettleRun(previousEndReason ?? NarrativeRunEndReason.Interrupted) && !starting)
+            {
+                // A failed voluntary exit can be cancelled; the live run can still end in victory or death.
+                _pendingEndReason = previousEndReason;
+                return;
+            }
             _debugRun = false;
             InHome = true;
             ResetInvestigationRoom();
@@ -492,11 +508,6 @@ namespace Whisper.Narrative
             Home.Interacted += OnHomeInteracted;
             _campaign.PlayerObject.transform.position = Home.ArrivalPoint;
             _campaign.PlayerObject.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
-            _labels.Clear();
-            foreach (var station in Home.Stations)
-                if (station.Id == "clinic" || station.Id == "shrine" || station.Id == "study" || station.Id == "pier")
-                    _labels.Add(new HomeStationLabel(station.Id, station.Name, station.Position));
-            Presenter?.SetStationLabels(_labels, _campaign.RoomCamera);
             Collect("profile_nate_ward");
             RefreshHome();
             _campaign.RefreshNarrativeControls();
@@ -517,7 +528,7 @@ namespace Whisper.Narrative
             if (!InHome || Home == null) return;
             Home.SetProgress(Progress.State.SanUpgrade > 0, Progress.State.Archives.Count, Progress.State.BossDefeated);
             if (Presenter == null) return;
-            Presenter.ShowHomeStatus($"神谕残页 {Progress.State.OraclePages} · 深潜残渣 {Progress.State.DeepResidue} · 下次出发理智 {Progress.NextRunSanMaximum}/{Progress.NextRunSanMaximum}\n{Home.InteractionHint}", !MenuOpen && !Travelling);
+            Presenter.ShowHomeStatus(Home.InteractionHint, !MenuOpen && !Travelling);
         }
 
         private void HomeMenuChanged()
@@ -542,8 +553,11 @@ namespace Whisper.Narrative
             Facilities?.Open(id);
         }
 
-        private void OpenHomeMenu() => OpenPanel(DrownedPortCampaign.HomeTitle, "灯还亮着。船系在原来的地方。",
-            new NarrativeAction("archive", "调查档案"), new NarrativeAction("settings", "设置"), new NarrativeAction("saves", "存档管理"));
+        private void OpenHomeMenu()
+        {
+            Presenter.OpenHomeDirectory(Progress.State.OraclePages, Progress.State.DeepResidue, Progress.NextRunSanMaximum);
+            MenuChanged();
+        }
 
         private void OpenLamp()
         {
@@ -581,6 +595,12 @@ namespace Whisper.Narrative
 
         private void OpenArchive(string id)
         {
+            if (id.StartsWith(BestiaryCatalog.IdPrefix, StringComparison.Ordinal))
+            {
+                if (InHome && Presenter.Archives?.IsOpen == true && Presenter.Archives.CurrentFilter == BestiaryCatalog.Filter)
+                    Presenter.SelectArchive(id, true, focus: true);
+                return;
+            }
             if (id == RouteArchiveId || id == ReviewArchiveId)
             {
                 if (!InHome || (id == ReviewArchiveId && !Progress.State.BossDefeated)) return;
@@ -635,6 +655,7 @@ namespace Whisper.Narrative
                     Presenter.ClosePanel();
                     if (returnPage != null && InHome) Facilities.Open(returnPage);
                     MenuChanged(); break;
+                case "home_menu": if (InHome && !MenuOpen && !Travelling) OpenHomeMenu(); break;
                 case "archive": OpenArchives(); break;
                 case "saves": Saves.Open(); break;
                 case "depart":

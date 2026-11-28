@@ -25,6 +25,7 @@ namespace Whisper.Enemy
             root.transform.position = origin;
             var visual = new GameObject("Prayer orb"); visual.transform.SetParent(root.transform, false);
             visual.transform.localPosition = Vector3.up * 1.2f;
+            visual.transform.localScale = Vector3.one * 2f;
             var renderer = visual.AddComponent<SpriteRenderer>();
             renderer.sprite = OrbSprite();
             renderer.sortingLayerID = owner.GetComponent<SpriteRenderer>().sortingLayerID;

@@ -8,7 +8,7 @@ using Whisper.Blessings;
 namespace Whisper.Presentation
 {
     /// <summary>The presentation of a divine encounter; the presenter owns selection and transactions.</summary>
-    public sealed class DivineBlessingCanvasView : MonoBehaviour
+    public sealed partial class DivineBlessingCanvasView : MonoBehaviour
     {
         private static readonly Color Ink = Hex("E8E1D1"), Muted = Hex("A8B4BA"), Gold = Hex("CAB27C");
         private static readonly Color Panel = Hex("101923", .97f), Border = Hex("716650"), Cost = Hex("E5ADB6");
@@ -16,14 +16,12 @@ namespace Whisper.Presentation
         private readonly List<CardView> _cards = new();
         private Action<int> _select, _commit;
         private Action _accept, _cancel, _advance;
-        private RectTransform _choice, _dialogue, _hero, _header, _detail, _footer, _nameplate, _dialoguePanel;
+        private RectTransform _choice, _dialogue, _hero, _nameplate, _dialoguePanel;
         private RectTransform _sourcePlaceholder, _acquired, _acquiredPlaceholder;
         private UnityEngine.UI.RawImage _portrait;
         private UnityEngine.UI.Image _shade;
         private CanvasGroup _visibility;
-        private TextMeshProUGUI _eyebrow, _title, _heroName, _heroCaption, _choiceHint;
-        private TextMeshProUGUI _detailKicker, _detailName, _detailKind, _detailEffect, _detailNotes, _detailCost;
-        private TextMeshProUGUI _sanLabel, _sanValue, _sanExplanation, _inputHint;
+        private TextMeshProUGUI _heroName, _heroCaption;
         private TextMeshProUGUI _dialogueName, _dialogueIdentity, _dialogueText;
         private TextMeshProUGUI _acquiredKicker, _acquiredName, _acquiredSource;
         private RectTransform _dialogueNameplate;
@@ -63,11 +61,15 @@ namespace Whisper.Presentation
 
         public void SetGamepadHints(bool gamepad)
         {
+            if (_gamepadHints == gamepad) return;
             _gamepadHints = gamepad;
-            if (_inputHint != null) _inputHint.text = gamepad
-                ? "方向键 / 左摇杆 选择       A 接受       B 返回"
-                : _directSelection ? "↑ ↓ / 1–3 选择       点击卡牌 / Enter 接受       Esc 返回"
-                : "↑ ↓ / 1–3 选择       Enter 接受       Esc 返回";
+            RefreshHints();
+        }
+
+        private void RefreshHints()
+        {
+            var gamepad = _gamepadHints;
+            RefreshChoiceHints();
             RefreshAdvanceLabel();
             if (DialogueCancelButton != null)
                 DialogueCancelButton.GetComponentInChildren<TMP_Text>().text = (gamepad ? "B  /  " : "") +
@@ -85,46 +87,22 @@ namespace Whisper.Presentation
             _shade.color = new Color(.018f, .028f, .045f, .68f);
             _shade.raycastTarget = true;
             _visibility = Root.gameObject.AddComponent<CanvasGroup>();
+            _altarGround = Artwork("AltarBackdrop", Root);
+            Stretch(_altarGround.rectTransform);
             _hero = Rect("DeityPresence", Root);
+            _shrine = Artwork("ShrineArch", _hero);
             _conversationPortraitSlot = FramedPanel("ConversationPortraitSlot", _hero, new Color(.025f, .04f, .06f, .7f));
             _conversationPortraitSlot.gameObject.SetActive(false);
             _portrait = Rect("Portrait", _hero).gameObject.AddComponent<UnityEngine.UI.RawImage>();
             _portrait.raycastTarget = false;
-            _sourcePlaceholder = Image("DeityEmblem", _hero, Color.white).rectTransform;
             _nameplate = FramedPanel("DeityNameplate", _hero, new Color(.025f, .04f, .06f, .87f));
+            _sourcePlaceholder = Image("DeityEmblem", _nameplate, Color.white).rectTransform;
             _heroName = Text("DeityName", _nameplate, 48, Ink, true);
-            _heroName.alignment = TextAlignmentOptions.Center;
+            _heroName.alignment = TextAlignmentOptions.MidlineLeft;
             _heroCaption = Text("DeityIdentity", _nameplate, 20, Gold);
-            _heroCaption.alignment = TextAlignmentOptions.Center;
+            _heroCaption.alignment = TextAlignmentOptions.MidlineLeft;
 
-            _choice = Rect("BlessingChoices", Root); Stretch(_choice);
-            _header = Rect("Heading", _choice);
-            _eyebrow = Text("Eyebrow", _header, 21, Gold);
-            _eyebrow.text = "神 明 的 赠 予";
-            _title = Text("Title", _header, 50, Ink, true);
-            Rule("HeadingRule", _header, Gold);
-            _choiceHint = Text("ChoiceHint", _header, 24, Muted);
-            _choiceHint.text = "选择一项赐福，缔结你的契约";
-
-            for (var i = 0; i < 3; i++) CreateCard(i);
-            _detail = FramedPanel("ContractDetails", _choice, Panel);
-            _detailKicker = Text("Kicker", _detail, 20, Gold); _detailKicker.text = "契 约 细 则";
-            _detailName = Text("Name", _detail, 40, Ink, true);
-            _detailKind = Text("Kind", _detail, 22, Gold);
-            _detailEffect = Text("Effect", _detail, 27, Ink);
-            _detailNotes = Text("Conditions", _detail, 23, Muted);
-            _detailCost = Text("CostBreakdown", _detail, 24, Ink);
-            _detailCost.lineSpacing = 3;
-            Rule("DetailRule", _detail, Border);
-
-            _footer = FramedPanel("Acceptance", _choice, Panel);
-            _sanLabel = Text("SanLabel", _footer, 20, Gold); _sanLabel.text = "理 智  /  SAN";
-            _sanValue = Text("SanPreview", _footer, 40, Ink, true);
-            _sanExplanation = Text("SanExplanation", _footer, 21, Muted);
-            AcceptButton = Button("AcceptBlessing", _footer, "接受赐福", true, () => _accept?.Invoke());
-            CancelButton = Button("CancelBlessing", _footer, "暂不接受", false, () => _cancel?.Invoke());
-            _inputHint = Text("InputHint", _choice, 20, Muted);
-            _inputHint.text = "↑ ↓ / 1–3 选择       Enter 接受       Esc 返回";
+            CreateAltar();
 
             _dialogue = Rect("DivineIntroduction", Root); Stretch(_dialogue);
             _dialoguePanel = FramedPanel("Words", _dialogue, Panel);
@@ -181,9 +159,9 @@ namespace Whisper.Presentation
             _isDialogue = dialogue; _isAcquired = false; _introduction = introduction ?? "";
             _accent = offer.God switch
             {
-                BlessingGod.KindledSun => Hex("D99D58"),
-                BlessingGod.MutedNight => Hex("8CB1C2"),
-                _ => Hex("BF6083")
+                BlessingGod.KindledSun => Hex("E8BB70"),
+                BlessingGod.MutedNight => Hex("BAD5EF"),
+                _ => Hex("DBACBF")
             };
             _counterpartPortrait = offer.God switch
             {
@@ -194,56 +172,20 @@ namespace Whisper.Presentation
             _shade.color = new Color(.018f, .028f, .045f, .68f);
             _acquired.gameObject.SetActive(false);
             _hero.gameObject.SetActive(true);
+            _altarGround.gameObject.SetActive(!dialogue);
+            _shrine.gameObject.SetActive(!dialogue);
             _choice.gameObject.SetActive(!dialogue); _dialogue.gameObject.SetActive(dialogue);
             ApplySpeakerPortrait();
-            _sourcePlaceholder.gameObject.SetActive(!dialogue && _portrait.texture == null);
+            _sourcePlaceholder.gameObject.SetActive(!dialogue);
             ContentIconCatalog.Apply(_sourcePlaceholder.GetComponent<UnityEngine.UI.Image>(), ContentIconCatalog.Deity(offer.God));
             _nameplate.gameObject.SetActive(!dialogue);
             _heroName.text = _godName;
             _heroCaption.text = Identity(offer.God);
-            _title.text = _godName + "的赐福";
             _dialogueName.text = _dialogueSpeaker ?? _godName;
             _dialogueIdentity.text = _dialogueRole ?? Identity(offer.God);
             _dialogueText.text = _introduction;
-            SetGamepadHints(_gamepadHints);
-            _eyebrow.color = _accent;
-            while (_cards.Count < offer.Candidates.Count) CreateCard(_cards.Count);
-            for (var i = 0; i < _cards.Count; i++)
-            {
-                var card = _cards[i];
-                card.Root.gameObject.SetActive(i < offer.Candidates.Count);
-                if (i >= offer.Candidates.Count) continue;
-                var definition = offer.Candidates[i];
-                var active = i == _selected;
-                card.Background.color = active ? Color.Lerp(Panel, _accent, .17f) : Panel;
-                foreach (var border in card.Borders) border.color = active ? Gold : Border;
-                card.SelectedBar.color = active ? _accent : Color.clear;
-                card.Title.text = definition.Name;
-                card.Rarity.text = Rarity(definition.Rarity) + (definition.IsActive ? " · 主动" : " · 被动");
-                card.Effect.text = definition.Description;
-                card.Cost.text = "领取 " + definition.SelectionSanCost + " San";
-                if (definition.IsActive && definition.ActiveSanCost > 0)
-                    card.Cost.text += "     ·     主动另耗 " + definition.ActiveSanCost + " San / 次";
-                card.Cost.color = definition.SelectionSanCost > 0 ? Cost : Muted;
-                card.Number.text = (i + 1).ToString("00");
-                ContentIconCatalog.Apply(card.Icon.GetComponent<UnityEngine.UI.Image>(), ContentIconCatalog.Blessing(definition.Id));
-                card.Button.interactable = _interactionEnabled && !dialogue;
-            }
-            var current = offer.Candidates[_selected];
-            _detailName.text = current.Name;
-            _detailKind.text = Rarity(current.Rarity) + "  ·  " + (current.IsActive ? "主动赐福" : "被动赐福");
-            _detailKind.color = _accent;
-            _detailEffect.text = current.Description;
-            _detailNotes.text = Notes(current);
-            _detailCost.text = "领取代价    <color=#E8E1D1>" + current.SelectionSanCost + " San</color>";
-            if (current.IsActive)
-                _detailCost.text += "\n主动发动    <color=#E5ADB6>" + current.ActiveSanCost + " San / 次</color>";
-            var after = Mathf.Max(0, _san - current.SelectionSanCost);
-            _sanValue.text = _san + "  <color=#A8B4BA>→</color>  <color=" +
-                (after < _san ? "#E5ADB6" : "#E8E1D1") + ">" + after + "</color>" +
-                "  <size=55%><color=#A8B4BA>/ " + _maxSan + "</color></size>";
-            _sanExplanation.text = current.SelectionSanCost == 0 ? "领取不消耗理智" :
-                "领取代价 " + current.SelectionSanCost + " San · 实扣 " + Mathf.Min(_san, current.SelectionSanCost);
+            RefreshHints();
+            if (!dialogue) PopulateAltar(offer);
             SetInteractionEnabled(_interactionEnabled);
             Root.gameObject.SetActive(true);
             if (changedStage)
@@ -256,7 +198,8 @@ namespace Whisper.Presentation
         }
 
         /// <summary>The same dialogue composition without a blessing offer, cards, or name reveal.</summary>
-        public void ShowConversation(string speaker, string role, string text, bool lastLine, bool player = false)
+        public void ShowConversation(string speaker, string role, string text, bool lastLine, bool player = false,
+            Texture2D counterpartPortrait = null)
         {
             if (Root == null) return;
             var changedStage = !IsVisible || !_standaloneDialogue;
@@ -272,7 +215,9 @@ namespace Whisper.Presentation
             _dialogueIdentity.text = role ?? "";
             _dialogueText.text = _introduction;
             _speakingPlayer = player;
-            _counterpartPortrait = null;
+            _counterpartPortrait = counterpartPortrait;
+            _altarGround.gameObject.SetActive(false);
+            _shrine.gameObject.SetActive(false);
             _choice.gameObject.SetActive(false);
             _acquired.gameObject.SetActive(false);
             _dialogue.gameObject.SetActive(true);
@@ -281,7 +226,7 @@ namespace Whisper.Presentation
             _sourcePlaceholder.gameObject.SetActive(false);
             // Both actors occupy this same left-hand RawImage. No counterpart art is used for a missing player.
             ApplySpeakerPortrait();
-            SetGamepadHints(_gamepadHints);
+            RefreshHints();
             SetInteractionEnabled(_interactionEnabled);
             Root.gameObject.SetActive(true);
             if (changedStage)
@@ -296,10 +241,7 @@ namespace Whisper.Presentation
         public void SetDirectSelection(bool direct)
         {
             _directSelection = direct;
-            if (AcceptButton != null) AcceptButton.gameObject.SetActive(!direct);
-            if (_choiceHint != null) _choiceHint.text = direct
-                ? "选择一项赐福 · 点击卡牌即可接受" : "选择一项赐福，缔结你的契约";
-            SetGamepadHints(_gamepadHints);
+            RefreshHints();
             if (IsVisible) Layout();
         }
 
@@ -330,6 +272,8 @@ namespace Whisper.Presentation
             _isAcquired = true;
             _fadingIn = false;
             _stageStarted = Time.unscaledTime;
+            _altarGround.gameObject.SetActive(false);
+            _shrine.gameObject.SetActive(false);
             _choice.gameObject.SetActive(false);
             _dialogue.gameObject.SetActive(false);
             _hero.gameObject.SetActive(false);
@@ -372,40 +316,6 @@ namespace Whisper.Presentation
             if (IsVisible && (Root.rect.size != _lastSize || _lastLanguage != GameLocalization.Language)) Layout();
         }
 
-        private void CreateCard(int index)
-        {
-            var root = FramedPanel("Blessing" + (index + 1), _choice, Panel);
-            var button = root.gameObject.AddComponent<UnityEngine.UI.Button>();
-            button.targetGraphic = root.GetComponent<UnityEngine.UI.Image>();
-            button.targetGraphic.raycastTarget = true;
-            button.transition = UnityEngine.UI.Selectable.Transition.None;
-            button.navigation = new UnityEngine.UI.Navigation { mode = UnityEngine.UI.Navigation.Mode.None };
-            button.onClick.AddListener(() =>
-            {
-                if (!_interactionEnabled || _isDialogue || _isAcquired) return;
-                if (_directSelection && _commit != null) _commit(index);
-                else _select?.Invoke(index);
-            });
-            root.gameObject.AddComponent<DivineBlessingCardHover>().Selected = () =>
-            {
-                if (_interactionEnabled && !_isDialogue && !_isAcquired) _select?.Invoke(index);
-            };
-            var card = new CardView
-            {
-                Root = root, Button = button, Background = root.GetComponent<UnityEngine.UI.Image>(),
-                Borders = BorderImages(root), SelectedBar = Image("SelectedBar", root, Color.clear),
-                Icon = Image("BlessingIcon", root, Color.white).rectTransform,
-                Title = Text("Name", root, 37, Ink, true), Rarity = Text("Rarity", root, 22, Gold),
-                Effect = Text("Effect", root, 27, Ink),
-                Cost = Text("Cost", root, 22, Muted), Number = Text("Number", root, 21, Gold)
-            };
-            card.Effect.lineSpacing = 0;
-            card.Cost.textWrappingMode = TextWrappingModes.NoWrap;
-            card.Rarity.alignment = TextAlignmentOptions.TopRight;
-            card.Number.alignment = TextAlignmentOptions.BottomRight;
-            _cards.Add(card); _cardButtons.Add(button);
-        }
-
         private void Layout()
         {
             if (Root == null) return;
@@ -430,86 +340,15 @@ namespace Whisper.Presentation
                 return;
             }
             if (_offer == null && !_standaloneDialogue) return;
-            var m = 52 * scale; var gap = 26 * scale;
-            var left = compact ? w * .25f : w * .33f;
-            var contentX = left + gap;
-            var contentW = w - contentX - m;
-            var headerH = (compact ? 132 : 162) * scale;
-            var footerH = 142 * scale;
-            var footerY = h - m - footerH;
-            var top = m + headerH + gap;
-            var detailH = compact ? 230 * scale : footerY - top - gap;
-            var detailY = compact ? footerY - gap - detailH : top;
-            var cardAreaH = compact ? detailY - top - gap : footerY - top - gap;
-            var cardW = compact ? contentW : contentW * .63f;
-            var count = _offer != null ? Mathf.Max(1, _offer.Candidates.Count) : 0;
-            var cardGap = (compact ? 26 : 14) * scale;
-            var layoutCount = Mathf.Max(1, count);
-            var cardH = Mathf.Min(214 * scale, (cardAreaH - cardGap * (layoutCount - 1)) / layoutCount);
-            Place(_header, contentX, m, contentW, headerH);
-            PlaceText(_eyebrow, 0, 0, contentW, 32 * scale, 21 * scale);
-            PlaceText(_title, 0, (compact ? 30 : 40) * scale, contentW, (compact ? 68 : 76) * scale, (compact ? 44 : 50) * scale);
-            Place(_header.Find("HeadingRule") as RectTransform, 0, (compact ? 105 : 118) * scale, contentW, scale);
-            PlaceText(_choiceHint, 0, (compact ? 118 : 135) * scale, contentW, 35 * scale, 24 * scale);
-
-            for (var i = 0; i < count; i++)
+            if (!_isDialogue)
             {
-                var c = _cards[i]; var padding = (compact ? 16 : 24) * scale;
-                Place(c.Root, contentX, top + i * (cardH + cardGap), cardW, cardH);
-                Place(c.SelectedBar.rectTransform, 0, 0, 4 * scale, cardH);
-                var iconSize = Mathf.Min((compact ? 42 : 54) * scale, cardH * .29f);
-                Place(c.Icon, padding, padding, iconSize, iconSize);
-                var tx = padding + iconSize + 21 * scale;
-                PlaceText(c.Title, tx, padding - 2 * scale, cardW - tx - 184 * scale, (compact ? 50 : 56) * scale, (compact ? 33 : 37) * scale);
-                PlaceText(c.Rarity, cardW - 202 * scale, padding + 7 * scale, 176 * scale, 35 * scale, 24 * scale);
-                // The active/passive label shares the rarity row, leaving two full lines for effects.
-                var effectY = (compact ? 66 : 80) * scale;
-                var costY = cardH - (compact ? 47 : 41) * scale;
-                PlaceText(c.Effect, padding, effectY, cardW - padding * 2,
-                    Mathf.Max(35 * scale, costY - effectY - 6 * scale), compact ? 30 * scale : 27 * scale);
-                PlaceText(c.Cost, padding, costY, cardW - padding * 2 - 38 * scale,
-                    (compact ? 42 : 36) * scale, (compact ? 27 : 24) * scale);
-                PlaceText(c.Number, cardW - 62 * scale, costY, 36 * scale, 32 * scale, 21 * scale);
-                if (GameLocalization.IsEnglish)
-                {
-                    // English rarity labels share the cost row so the title and effect can use the full width.
-                    PlaceText(c.Title, tx, padding - 2 * scale, cardW - tx - padding, 56 * scale, (compact ? 33 : 37) * scale);
-                    PlaceText(c.Rarity, cardW - 345 * scale, costY, 265 * scale, 36 * scale, 24 * scale);
-                    PlaceText(c.Cost, padding, costY, cardW - padding - 355 * scale, 36 * scale, 24 * scale);
-                    var englishEffectY = (compact ? 66 : 68) * scale;
-                    PlaceText(c.Effect, padding, englishEffectY, cardW - padding * 2,
-                        Mathf.Max(35 * scale, costY - englishEffectY - 4 * scale), compact ? 30 * scale : 27 * scale);
-                }
+                LayoutAltar(w, h);
+                return;
             }
-            var detailX = compact ? contentX : contentX + cardW + gap;
-            var detailW = compact ? contentW : contentW - cardW - gap;
-            Place(_detail, detailX, detailY, detailW, detailH);
-            LayoutDetails(detailW, detailH, scale, compact);
-            Place(_footer, contentX, footerY, contentW, footerH);
-            LayoutFooter(contentW, footerH, scale);
-            PlaceText(_inputHint, contentX, h - m + 13 * scale, contentW, 29 * scale, 19 * scale);
-
-            var heroW = compact ? left + 26 * scale : left + 50 * scale;
-            Place(_hero, 0, 0, heroW, h);
-            var nameW = heroW - 60 * scale;
-            var nameY = _isDialogue ? h - 220 * scale : h * .73f;
-            var portraitY = _isDialogue ? 20 * scale : m;
-            var portraitH = _isDialogue ? h - 45 * scale : Mathf.Max(1, nameY - portraitY - 18 * scale);
-            var portraitW = _isDialogue ? w * (compact ? .43f : .44f) : heroW - 20 * scale;
-            FitPortrait(_portrait.rectTransform, (_isDialogue ? -8 : 10) * scale, portraitY, portraitW, portraitH);
-            Place(_conversationPortraitSlot, 34 * scale, 70 * scale, w * (compact ? .24f : .28f), h * .75f);
-            var sourceSize = (compact ? 90 : 128) * scale;
-            Place(_sourcePlaceholder, (heroW - sourceSize) * .5f, nameY - sourceSize - 46 * scale, sourceSize, sourceSize);
-            var heroNameH = GameLocalization.IsEnglish
-                ? MeasuredHeight(_heroName, nameW - 16 * scale, 44 * scale, 68 * scale, scale) : 68 * scale;
-            var heroCaptionY = 17 * scale + heroNameH;
-            var heroCaptionH = GameLocalization.IsEnglish
-                ? MeasuredHeight(_heroCaption, nameW - 16 * scale, 19 * scale, 30 * scale, scale) : 30 * scale;
-            Place(_nameplate, 30 * scale, nameY, nameW, heroCaptionY + heroCaptionH + 3 * scale);
-            PlaceText(_heroName, 8 * scale, 9 * scale, nameW - 16 * scale, heroNameH, 44 * scale);
-            PlaceText(_heroCaption, 8 * scale, heroCaptionY, nameW - 16 * scale, heroCaptionH, 19 * scale);
-
+            var m = 52 * scale; var gap = 26 * scale;
             var dx = w * (compact ? .32f : .36f); var dw = w - dx - m;
+            Place(_hero, 0, 0, w * (compact ? .25f : .33f), h);
+            Place(_conversationPortraitSlot, 34 * scale, 70 * scale, w * (compact ? .24f : .28f), h * .75f);
             var dy = h * .58f; var dh = 212 * scale;
             Place(_dialoguePanel, dx, dy, dw, dh);
             var speakerW = GameLocalization.IsEnglish ? Mathf.Min(560 * scale, dw - 70 * scale) : 310 * scale;
@@ -520,63 +359,25 @@ namespace Whisper.Presentation
                 ? MeasuredHeight(_dialogueName, speakerTextW, 44 * scale, 68 * scale, scale) : 68 * scale;
             var speakerNameY = 24 * scale + identityH;
             var speakerH = speakerNameY + speakerNameH + 8 * scale;
+            var buttonY = dy + dh + 22 * scale;
+            var buttonH = 70 * scale;
+            if (_standaloneDialogue && !_speakingPlayer)
+            {
+                var dialogueCenterY = (dy - speakerH + buttonY + buttonH) * .5f;
+                FitPortrait(_portrait.rectTransform, 16 * scale, 20 * scale, dx - 32 * scale, h - 45 * scale,
+                    dialogueCenterY);
+            }
+            else
+                FitPortrait(_portrait.rectTransform, -8 * scale, 20 * scale, w * (compact ? .43f : .44f), h - 45 * scale);
             Place(_dialogueNameplate, dx + 35 * scale, dy - speakerH, speakerW, speakerH);
             PlaceText(_dialogueIdentity, 26 * scale, 21 * scale, speakerTextW, identityH, 20 * scale);
             PlaceText(_dialogueName, 26 * scale, speakerNameY, speakerTextW, speakerNameH, 44 * scale);
             PlaceText(_dialogueText, 38 * scale, 38 * scale, dw - 76 * scale, dh - 70 * scale, 34 * scale);
             var backW = 210 * scale;
-            Place(DialogueCancelButton.transform as RectTransform, dx, dy + dh + 22 * scale, backW, 70 * scale);
-            Place(AdvanceButton.transform as RectTransform, dx + backW + gap, dy + dh + 22 * scale, dw - backW - gap, 70 * scale);
+            Place(DialogueCancelButton.transform as RectTransform, dx, buttonY, backW, buttonH);
+            Place(AdvanceButton.transform as RectTransform, dx + backW + gap, buttonY, dw - backW - gap, buttonH);
             SetButtonFont(AdvanceButton, 28 * scale);
             SetButtonFont(DialogueCancelButton, 25 * scale);
-        }
-
-        private void LayoutDetails(float w, float h, float s, bool compact)
-        {
-            var pad = 28 * s;
-            PlaceText(_detailKicker, pad, pad, w - pad * 2, 30 * s, 20 * s);
-            if (compact)
-            {
-                var left = w * .31f;
-                PlaceText(_detailName, pad, 60 * s, left - pad, 56 * s, 34 * s);
-                PlaceText(_detailKind, pad, 116 * s, left - pad, 33 * s, 22 * s);
-                PlaceText(_detailEffect, left + pad, 27 * s, w - left - 2 * pad, 80 * s, 25 * s);
-                PlaceText(_detailNotes, left + pad, 112 * s, w - left - 2 * pad, h - 126 * s, 22 * s);
-                PlaceText(_detailCost, pad, 154 * s, left - pad, 68 * s, 22 * s);
-                Place(_detail.Find("DetailRule") as RectTransform, left, pad, s, h - pad * 2);
-            }
-            else if (GameLocalization.IsEnglish)
-            {
-                // Measure the displayed English before placing each following row. Long titles
-                // and conditions keep their authored font sizes without covering adjacent text.
-                var textW = w - 2 * pad;
-                var nameH = MeasuredHeight(_detailName, textW, 38 * s, 61 * s, s);
-                var kindH = MeasuredHeight(_detailKind, textW, 22 * s, 35 * s, s);
-                var effectH = MeasuredHeight(_detailEffect, textW, 27 * s, 0, s);
-                var notesH = MeasuredHeight(_detailNotes, textW, 22 * s, 0, s);
-                var costH = MeasuredHeight(_detailCost, textW, 22 * s, 0, s);
-                var y = 65 * s;
-                PlaceText(_detailName, pad, y, textW, nameH, 38 * s);
-                y += nameH + 6 * s;
-                PlaceText(_detailKind, pad, y, textW, kindH, 22 * s);
-                y += kindH + 6 * s;
-                Place(_detail.Find("DetailRule") as RectTransform, pad, y, textW, s);
-                y += 13 * s;
-                PlaceText(_detailEffect, pad, y, textW, effectH, 27 * s);
-                y += effectH + 12 * s;
-                PlaceText(_detailNotes, pad, y, textW, notesH, 22 * s);
-                y += notesH + 12 * s;
-                PlaceText(_detailCost, pad, Mathf.Max(y, h - pad - costH), textW, costH, 22 * s);
-            }
-            else
-            {
-                PlaceText(_detailName, pad, 85 * s, w - 2 * pad, 61 * s, 38 * s);
-                PlaceText(_detailKind, pad, 156 * s, w - 2 * pad, 35 * s, 22 * s);
-                Place(_detail.Find("DetailRule") as RectTransform, pad, 214 * s, w - pad * 2, s);
-                PlaceText(_detailEffect, pad, 247 * s, w - pad * 2, 139 * s, 27 * s);
-                PlaceText(_detailNotes, pad, 390 * s, w - pad * 2, Mathf.Max(65 * s, h - 500 * s), 22 * s);
-                PlaceText(_detailCost, pad, h - 100 * s, w - pad * 2, 78 * s, 22 * s);
-            }
         }
 
         private static float MeasuredHeight(TMP_Text label, float width, float fontSize, float minimum, float scale)
@@ -588,29 +389,15 @@ namespace Whisper.Presentation
             return Mathf.Max(minimum, Mathf.Ceil(preferred) + 2 * scale);
         }
 
-        private void LayoutFooter(float w, float h, float s)
-        {
-            var pad = 25 * s;
-            var acceptW = _directSelection ? 0 : Mathf.Min(270 * s, w * .25f);
-            var cancelW = Mathf.Min(188 * s, w * .18f);
-            var acceptX = w - pad - acceptW;
-            var cancelX = acceptX - (_directSelection ? 0 : 18 * s) - cancelW;
-            var valueW = cancelX - 2 * pad;
-            PlaceText(_sanLabel, pad, 18 * s, valueW, 29 * s, 19 * s);
-            PlaceText(_sanValue, pad, 48 * s, valueW, 60 * s, 40 * s);
-            PlaceText(_sanExplanation, pad, 109 * s, Mathf.Max(valueW, 310 * s), 29 * s, 19 * s);
-            Place(AcceptButton.transform as RectTransform, acceptX, 38 * s, acceptW, 69 * s);
-            Place(CancelButton.transform as RectTransform, cancelX, 42 * s, cancelW, 61 * s);
-            SetButtonFont(AcceptButton, 28 * s); SetButtonFont(CancelButton, 24 * s);
-        }
-
-        private void FitPortrait(RectTransform target, float x, float y, float w, float h)
+        private void FitPortrait(RectTransform target, float x, float y, float w, float h, float? centerY = null)
         {
             if (_portrait.texture == null) { Place(target, x, y, w, h); return; }
             var ratio = _isDialogue && _speakingPlayer && _playerPortraitAspect > 0 ? _playerPortraitAspect :
                 (float)_portrait.texture.width / _portrait.texture.height;
             var fw = Mathf.Min(w, h * ratio); var fh = fw / ratio;
-            Place(target, x + (w - fw) * .5f, y + h - fh, fw, fh);
+            var bottomAlignedY = y + h - fh;
+            var top = centerY.HasValue ? Mathf.Clamp(centerY.Value - fh * .5f, y, bottomAlignedY) : bottomAlignedY;
+            Place(target, x + (w - fw) * .5f, top, fw, fh);
         }
 
         private static string Rarity(BlessingRarity value) => value switch
@@ -621,14 +408,19 @@ namespace Whisper.Presentation
 
         public void SetDialogueSpeaker(string name, bool player, bool lastLine)
         {
+            var role = player ? "传 奇 调 查 员" : (_offer != null ? Identity(_offer.God) : "");
+            if (_speakingPlayer == player && _dialogueSpeaker == name && _dialogueRole == role && _lastDialogueLine == lastLine) return;
             _speakingPlayer = player;
             _dialogueSpeaker = name;
-            _dialogueRole = player ? "传 奇 调 查 员" : (_offer != null ? Identity(_offer.God) : "");
+            _dialogueRole = role;
             _lastDialogueLine = lastLine;
             if (_dialogueName != null) _dialogueName.text = name;
             if (_dialogueIdentity != null) _dialogueIdentity.text = _dialogueRole;
-            ApplySpeakerPortrait();
-            if (IsVisible) Layout();
+            if (IsVisible && _isDialogue)
+            {
+                ApplySpeakerPortrait();
+                Layout();
+            }
             RefreshAdvanceLabel();
         }
 
@@ -649,18 +441,6 @@ namespace Whisper.Presentation
             var label = _lastDialogueLine ? (_standaloneDialogue ? "结束对话" : _postAcquisitionDialogue ? "收起" : "查看赐福") : "继续对话";
             AdvanceButton.GetComponentInChildren<TMP_Text>().text = (_gamepadHints ? "A  /  " : "") + label;
         }
-
-        private static string Notes(BlessingDefinition card) => card.EffectType switch
-        {
-            "RoomAttackSacrifice" => "每次发动须至少持有 10 San。\n最多 3 层，离开房间后清除。\n领取与主动发动分别扣费。",
-            "LowSanAttack" => "按当前 San 占当前上限的比例判定。\n严格低于 30% 时生效。",
-            "HighSanAttack" => "按当前 San 占当前上限的比例判定。\n达到 75% 时生效。",
-            "LifeSteal" => "以实际造成的伤害为基数恢复生命。\n领取后持续生效。",
-            "RevealAndRecover" => "主动发动不消耗 San。\n进入新房间后可再次使用。",
-            "PreventRoomDeath" => "每个房间仅生效一次。\n进入新房间后重置。",
-            "LowHealthShield" => "生命比例低于 50% 时触发。\n每个房间至多一次。",
-            _ => card.IsActive ? "接受赐福后，可在战斗界面主动发动。" : "领取后自动生效。\n具体触发条件见上方效果。"
-        };
 
         private static RectTransform Rect(string name, Transform parent)
         {
@@ -749,14 +529,6 @@ namespace Whisper.Presentation
         private static Color Hex(string hex, float alpha = 1)
         { ColorUtility.TryParseHtmlString("#" + hex, out var value); value.a = alpha; return value; }
 
-        private sealed class CardView
-        {
-            public RectTransform Root, Icon;
-            public UnityEngine.UI.Button Button;
-            public UnityEngine.UI.Image Background, SelectedBar;
-            public UnityEngine.UI.Image[] Borders;
-            public TextMeshProUGUI Title, Rarity, Effect, Cost, Number;
-        }
     }
 
     internal sealed class DivineBlessingCardHover : MonoBehaviour, IPointerEnterHandler, ISelectHandler

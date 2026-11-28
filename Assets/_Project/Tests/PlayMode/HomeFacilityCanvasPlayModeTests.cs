@@ -235,7 +235,8 @@ namespace Whisper.Tests.PlayMode
             yield return ReadyToClick();
             Assert.That(_bridge.Progress.HasArchive(NarrativeCatalog.ClocktowerSketch), Is.True);
             _bridge.Presenter.Archives.RecordButton(NarrativeCatalog.ClocktowerSketch).onClick.Invoke();
-            Assert.That(_bridge.Presenter.Archives.ReadingBody.text, Does.Contain("是他的笔迹"));
+            Assert.That(_bridge.Presenter.Archives.ReadingBody.text,
+                Is.EqualTo(_bridge.Catalog.GetArchive(NarrativeCatalog.ClocktowerSketch).Text));
             Assert.That(new NarrativeProgressStore(_path).Load().ReadArchives, Does.Contain(NarrativeCatalog.ClocktowerSketch));
             yield return ReadyToClick();
             _bridge.Presenter.FilterArchives("route");

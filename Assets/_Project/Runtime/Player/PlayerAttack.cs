@@ -225,12 +225,13 @@ namespace Whisper.Player
             var settings = Profile.aimAssist;
             var fallback = _input.Move.sqrMagnitude > .01f ? _input.Move.normalized : _aimFallback;
             bool cursorOverride = !_input.UsesGamepad && settings.attackAtCursor;
-            var baseline = _input.AimDirection(transform.position, fallback, cursorOverride || aim.useMouseDirection || aim.manualAiming);
+            bool cursorSoftLock = !_input.UsesGamepad && aim.useMouseDirection;
+            var baseline = _input.AimDirection(transform.position, fallback, cursorOverride || cursorSoftLock || aim.manualAiming);
             // Remember explicit input, never the solver's target direction. Releasing a stick/key
             // during charge retains the most recent aim rather than the initial charge direction.
             _aimFallback = baseline;
             var result = _aimSolver.Resolve(transform.position, baseline, _health, enemyLayers,
-                IsWhirlFinisher ? null : aim, settings, AimTarget, cursorOverride);
+                IsWhirlFinisher ? null : aim, settings, AimTarget, cursorOverride, cursorSoftLock);
             AimTarget = result.Target;
             AttackDirection = result.Direction;
             if (applySanDeviation && _san != null && _san.Current > 0 && _san.Current < 25)
@@ -268,13 +269,18 @@ namespace Whisper.Player
                 var blessed = _blessings!=null ? _blessings.ResolveHit(target,move.damage,IsSkill) : default;
                 var damage = _blessings!=null ? blessed.Damage : move.damage;
                 if (!IsSkill && _prosthetics != null) damage *= _prosthetics.NormalDamageMultiplier;
+                var trueForm = target.GetComponent<BishopP3Attack>();
+                bool heartHit = trueForm != null && trueForm.CanHitHeart(transform.position, LastAttackCenter, radius);
+                if (heartHit) damage *= 1.5f;
                 if (!target.TryApplyDamage(damage,_health,DamageKind.Direct)) continue;
+                if (heartHit) trueForm.ConfirmHeartHit();
                 _hitTargets.Add(target);
                 _blessings?.ConfirmHit(target,position,blessed);
                 var chaser = target.GetComponent<EnemyChaser>();
                 if (chaser != null) chaser.ReceiveImpact(move.pull ? -offset : offset, move.knockback, move.stagger);
-                HitConfirmed?.Invoke(target, position, Mathf.CeilToInt(damage));
-                DamageConfirmed?.Invoke(target,position,damage);
+                var impactPosition = heartHit ? trueForm.HeartVisualPoint : position;
+                HitConfirmed?.Invoke(target, impactPosition, Mathf.CeilToInt(damage));
+                DamageConfirmed?.Invoke(target,impactPosition,damage);
                 if (!_impactConfirmed)
                 {
                     _impactConfirmed = true;

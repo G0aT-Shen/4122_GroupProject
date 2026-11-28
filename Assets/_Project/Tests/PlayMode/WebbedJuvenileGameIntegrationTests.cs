@@ -32,10 +32,11 @@ namespace Whisper.Tests.PlayMode
             yield return null;
             campaign.Narrative?.SuppressDebugProgress();
             var pilots = Object.FindObjectsByType<WebbedJuvenileAttack>(FindObjectsSortMode.None);
-            Assert.That(pilots.Length, Is.EqualTo(1), "Only one first-wave ordinary enemy is the pilot.");
-            Assert.That(campaign.ActiveEnemyCount, Is.EqualTo(3));
+            Assert.That(pilots.Length, Is.EqualTo(1), "The first-wave juvenile must use its dedicated combat controller.");
+            Assert.That(campaign.ActiveEnemyCount, Is.EqualTo(4));
             var pilot = pilots[0];
-            Assert.That(pilot.enabled, Is.True, "The candidate must be visible and enabled in the actual encounter.");
+            Assert.That(pilot.enabled, Is.True);
+            Assert.That(pilot.GetComponent<SpriteRenderer>().sprite.texture.name, Is.EqualTo("webbed"));
             foreach (var chaser in Object.FindObjectsByType<EnemyChaser>(FindObjectsSortMode.None))
                 if (chaser.gameObject != pilot.gameObject) chaser.gameObject.SetActive(false);
             var player = Object.FindAnyObjectByType<PlayerController>();

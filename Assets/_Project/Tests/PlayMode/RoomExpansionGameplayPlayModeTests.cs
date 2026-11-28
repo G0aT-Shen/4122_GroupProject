@@ -114,6 +114,16 @@ namespace Whisper.Tests.PlayMode
                 yield return null;
                 Assert.That(_campaign.CurrentArtworkId, Is.EqualTo(artwork));
                 var room = ReadRoom();
+                if (room.type == "treasure")
+                {
+                    var playerOrder = _player.GetComponentInChildren<SortingGroup>().sortingOrder;
+                    var treads = _campaign.CurrentRoomObject.transform.Find("stair_treads").GetComponent<SpriteRenderer>();
+                    var walls = _campaign.CurrentRoomObject.transform.Find("foreground").GetComponent<SpriteRenderer>();
+                    Assert.That(treads.sortingOrder, Is.LessThan(playerOrder));
+                    Assert.That(walls.sortingOrder, Is.GreaterThan(playerOrder));
+                    Assert.That(walls.GetComponent<EntranceLayerOccluder>().Covers(ToWorld(room, new Vector2(148, 265))), Is.False,
+                        "The exit tread pixel must be removed from the always-front artwork.");
+                }
                 Assert.That(_campaign.CurrentRoom, Is.EqualTo(room.type), artwork);
                 Assert.That(_campaign.CurrentRoomObject, Is.Not.Null, artwork);
                 var nav = _campaign.CurrentRoomObject.GetComponent<RoomNavigation2D>();
@@ -554,7 +564,15 @@ namespace Whisper.Tests.PlayMode
                 {
                     var firstWave = _campaign.CurrentRoomObject.GetComponentsInChildren<EnemyChaser>()
                         .Select(enemy => enemy.GetComponent<Health>()).Where(health => !health.IsDead).ToArray();
-                    foreach (var enemy in firstWave) enemy.ApplyDamage(int.MaxValue);
+                    foreach (var enemy in firstWave)
+                    {
+                        enemy.ApplyDamage(int.MaxValue);
+                        if (enemy.GetComponent<HarborEnemy>() is { IsTransforming: true } gold)
+                        {
+                            while (gold.IsTransforming) yield return null;
+                            enemy.ApplyDamage(int.MaxValue);
+                        }
+                    }
                     yield return null;
                     Assert.That(_campaign.Wave, Is.EqualTo(2));
                     var plan = EncounterPlan.Create(_campaign.RunSeed, _campaign.Graph.GetNode(_campaign.CurrentNodeId));
@@ -647,6 +665,8 @@ namespace Whisper.Tests.PlayMode
             Assert.That(nav.TryFindPath(from, to, radius, path), Is.True, reason);
             Assert.That(path, Is.Not.Empty, reason);
             Assert.That(Vector2.Distance(path[path.Count - 1], to), Is.LessThan(.06f), reason + " reaches destination");
+            // Legacy plaza navigation is derived from its collision CSV.
+            if (room.walkablePolygonPx == null) return;
             var outer = room.walkablePolygonPx.Select(pixel => ToWorld(room, pixel)).ToArray();
             var obstacles = (room.obstaclePolygonsPx ?? Array.Empty<Obstacle>())
                 .Select(obstacle => obstacle.points.Select(pixel => ToWorld(room, pixel)).ToArray()).ToArray();

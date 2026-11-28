@@ -85,11 +85,17 @@ namespace Whisper.Tests.PlayMode
             Time.timeScale = _oldTime;
         }
 
-        private static IEnumerator Until(Func<bool> predicate, float seconds = 18)
+        private IEnumerator Until(Func<bool> predicate, float seconds = 18)
         {
             float deadline = Time.realtimeSinceStartup + seconds;
-            while (!predicate() && Time.realtimeSinceStartup < deadline) yield return null;
-            Assert.That(predicate(), Is.True, "Timed out waiting for the real movie / campaign state.");
+            var video = Films.Movies.GetComponent<VideoPlayer>();
+            long highestFrame = -1; double highestTime = 0; bool prepared = false, playing = false;
+            while (!predicate() && Time.realtimeSinceStartup < deadline)
+            {
+                highestFrame = Math.Max(highestFrame, video.frame); highestTime = Math.Max(highestTime, video.time);
+                prepared |= video.isPrepared; playing |= video.isPlaying; yield return null;
+            }
+            Assert.That(predicate(), Is.True, "Timed out: movie=" + Films.Movies.CurrentMovie + " maxFrame=" + highestFrame + " maxTime=" + highestTime + " prepared=" + prepared + " playing=" + playing + " completed=" + Films.Movies.CompletedCount + " decoderTimeout=" + Films.Movies.LastPlaybackTimedOut);
         }
 
         private void EnterPhaseTwo() => BossHealth.ApplyDamage(BossHealth.Max / 3);
@@ -288,7 +294,7 @@ namespace Whisper.Tests.PlayMode
             }
             Assert.That(Films.Busy, Is.False);
             Assert.That(sawOpeningBlend && sawClosingBlend && sawBlackCut && sawWorldBlend, Is.True,
-                "Actual playback must fade in/out, render black, then reveal the new world while protected.");
+                "Actual playback must fade in/out, render black, then reveal the new world while protected. opening=" + sawOpeningBlend + " closing=" + sawClosingBlend + " black=" + sawBlackCut + " world=" + sawWorldBlend + " success=" + Films.Movies.LastPlaybackSucceeded + " timeout=" + Films.Movies.LastPlaybackTimedOut);
             Assert.That(Films.Movies.LastPlaybackSucceeded, Is.True);
             Assert.That(Films.Movies.CoverOpacity, Is.Zero);
             Assert.That(Controller.ControlsEnabled, Is.True);

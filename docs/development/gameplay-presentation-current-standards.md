@@ -12,7 +12,7 @@
 
 世界交互使用小箭头、靠近星光和完成／锁定图形，取消悬浮文字提示牌。交互、线索、奖励与出口位置固定，不跟随玩家；模态界面隐藏世界标识，图标不拦截射线。完成勾的辨识仍须在实际灯火背景检查。
 
-2026-11-09 后续修正：出口环及锁门图标直接贴在门位的地面投影，不再向上抬144／64像素；允许人物和实体自然遮挡。医生交互站点按用户截图脚点移至家图 `(440,360)`。调查桌初访与已有草图重访均实测先播C02后开档案；书架与Tab仍是直接档案入口。8项相关检查及实机证据见[交互点与出口贴地记录](interaction-ground-fix-2026-11-09.md)。此要求覆盖较早报告中抬高出口以避帽子的做法。
+2026-11-09 后续修正：出口环及锁门图标直接贴在门位的地面投影，不再向上抬144／64像素；允许人物和实体自然遮挡。医生交互站点按用户截图脚点移至家图 `(440,360)`。调查桌初访与已有草图重访均实测先播C02后开档案；书架与Tab仍是直接档案入口。8项相关检查及实机证据见[交互点与出口贴地记录](https://github.com/G0aT-Shen/4122_GroupProject/blob/67889d918b86311a437a171ee5157693e683c9e9/docs/development/interaction-ground-fix-2026-11-09.md)。此要求覆盖较早报告中抬高出口以避帽子的做法。
 
 2026-11-09 用户最新验收：回家的地图内局部效果认可并保留，起身复用同一主角既有倒地动作反播；摆渡人恢复旧版影片，顺序固定为C03登船→C04入座→真实对白窗口→C05启程→C06抵达。登船、入座不提前配音，窗口显示后再开始原台词；启程结束对白，背景音乐继续。非普通战斗／Boss战／对白的阶段正常播放探索BGM；战斗、Boss及对白混音照旧。不能把局部登船小样或复用起身称作专用坐姿／起身新动画已完成。一个出口只保留一套引导，庭院旧绿色地面环已移除，由金色交互标识统一负责。效果与证据见[局部过场记录](local-map-sequences-2026-11-09.md)。
 
@@ -39,6 +39,6 @@ San归零已实现，不能继续列为待做：当前价格／命中事务先�
 
 幻视暗黑手绘半写实，不恢复像素硬边；源稿在gdd/design/art/source/san_visions_2026_10_20，运行资源在Resources/SanVisions，不能把这16个八向幻视图当成主角全八向动作已经完成。安全房、菜单、过场、死亡、回返与崩溃期间隐藏幻视；设置可降强或关闭视觉，攻击偏移、警戒与崩溃等玩法不随之关闭。
 
-正式敌人美术、完整近战出招和实体手柄体验仍有待完成项目，详见[敌人后续建议](enemy-combat-followup-2026-10-16.md)与[当前基线](../current-baseline.md)。旧程序追击／接触伤害和画面技术测试不能代表完整战斗节奏达标。
+正式敌人美术、完整近战出招和实体手柄体验仍有待完成项目，详见[敌人后续建议](https://github.com/G0aT-Shen/4122_GroupProject/blob/67889d918b86311a437a171ee5157693e683c9e9/docs/development/enemy-combat-followup-2026-10-16.md)与[当前基线](../current-baseline.md)。旧程序追击／接触伤害和画面技术测试不能代表完整战斗节奏达标。
 
-实现来源：DrownedPortCampaign、SanGameplayRules、MistRevealRoomContent、SanVisualFeedback与SanApparitionActor。历史实机记录见[玩法联调](../evidence/current/game-improvements-implementation-2026-10-20/README.md)及[幻视动作](../evidence/current/san-apparition-animation-2026-10-22/README.md)。本轮仅整理文档，未启动Unity，未新增试玩、试听或测试通过声明。
+实现来源：DrownedPortCampaign、SanGameplayRules、MistRevealRoomContent、SanVisualFeedback与SanApparitionActor。历史实机记录见[玩法联调](https://github.com/G0aT-Shen/4122_GroupProject/blob/67889d918b86311a437a171ee5157693e683c9e9/docs/evidence/current/game-improvements-implementation-2026-10-20/README.md)及[幻视动作](https://github.com/G0aT-Shen/4122_GroupProject/blob/67889d918b86311a437a171ee5157693e683c9e9/docs/evidence/current/san-apparition-animation-2026-10-22/README.md)。本轮仅整理文档，未启动Unity，未新增试玩、试听或测试通过声明。

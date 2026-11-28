@@ -164,6 +164,10 @@ namespace Whisper.Tests.PlayMode
             Assert.That(_attack.TryAttack(BishopAttackKind.BrineCast), Is.True);
             yield return new WaitForSeconds(.83f);
             Assert.That(_attack.ProjectileCount, Is.EqualTo(3));
+            var projectiles = _root.GetComponentsInChildren<BishopBrineProjectile>();
+            Assert.That(projectiles.Length, Is.EqualTo(3));
+            foreach (var projectile in projectiles)
+                Assert.That(projectile.GetComponentInChildren<SpriteRenderer>().transform.localScale, Is.EqualTo(Vector3.one * 2));
             yield return new WaitForSeconds(2);
             Assert.That(_attack.ProjectileCount, Is.Zero);
             Assert.That(_target.Current, Is.EqualTo(98)); Assert.That(_san.Current, Is.EqualTo(100));
@@ -213,7 +217,7 @@ namespace Whisper.Tests.PlayMode
             Assert.That(_target.Current, Is.EqualTo(100));
         }
         [UnityTest]
-        public IEnumerator ContactIsSuppressedForBothAuthoredPhases()
+        public IEnumerator ContactIsSuppressedForAllAuthoredPhases()
         {
             var playerBody = _player.AddComponent<Rigidbody2D>(); playerBody.gravityScale = 0;
             playerBody.constraints = RigidbodyConstraints2D.FreezeAll;
@@ -225,7 +229,7 @@ namespace Whisper.Tests.PlayMode
             Assert.That(_target.Current, Is.EqualTo(100), "P2 now owns formal attacks instead of invisible contact damage.");
             _health.ApplyDamage(29);
             yield return new WaitForSeconds(.2f);
-            Assert.That(_target.Current, Is.LessThan(100), "P3 retains its existing contact prototype until its attacks are authored.");
+            Assert.That(_target.Current, Is.EqualTo(100), "P3 also owns formal attacks and has no invisible contact hit.");
         }
         [UnityTest]
         public IEnumerator AutomaticSelectionUsesAllThreeMovesInOrder()

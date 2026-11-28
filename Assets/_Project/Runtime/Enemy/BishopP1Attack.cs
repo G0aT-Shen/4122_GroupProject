@@ -31,8 +31,8 @@ namespace Whisper.Enemy
         private float _elapsed, _readyAt;
         private bool _hit, _released, _ownsMotionLock;
         private int _meleeCount;
-        private LineRenderer _warning;
-        private Material _warningMaterial;
+
+
         private readonly List<RaycastHit2D> _walls = new();
         private readonly List<BishopBrineProjectile> _projectiles = new();
         public bool HandlesPhaseOne => isActiveAndEnabled && Ready && _boss != null && _boss.Phase == 1;
@@ -70,15 +70,6 @@ namespace Whisper.Enemy
         {
             _boss = GetComponent<DrownedPortBoss>(); _chaser = GetComponent<EnemyChaser>();
             _health = GetComponent<Health>(); _contact = GetComponent<ContactDamage>();
-            var owner = new GameObject("Bishop directional attack warning");
-            owner.transform.SetParent(transform, false);
-            _warning = owner.AddComponent<LineRenderer>();
-            _warning.useWorldSpace = true; _warning.loop = true;
-            _warning.startWidth = _warning.endWidth = .035f;
-            _warningMaterial = new Material(Shader.Find("Sprites/Default"));
-            _warning.sharedMaterial = _warningMaterial;
-            _warning.startColor = _warning.endColor = new Color(.88f, .54f, .25f, .85f);
-            _warning.enabled = false;
         }
         private void OnEnable() { _boss.PhaseChanged += OnPhaseChanged; _health.Died += Suspend; }
         private void OnPhaseChanged(int phase) { if (phase != 1) Suspend(); }
@@ -93,7 +84,7 @@ namespace Whisper.Enemy
             {
                 var before = _elapsed;
                 _elapsed += Time.deltaTime;
-                _warning.enabled = _elapsed < _clip.windup;
+
                 // Crossing checks also preserve the hit event on a long render frame.
                 if (before < _clip.windup + _clip.active && _elapsed >= _clip.windup)
                 {
@@ -130,7 +121,7 @@ namespace Whisper.Enemy
             if (_clip == null) return false;
             _elapsed = 0; _hit = false; _released = false; IsAttacking = true; AttackCount++;
             _chaser.SetAttackMotionLocked(true); _ownsMotionLock = true;
-            ShowWarning();
+
             return true;
         }
         private void TryMeleeHit(float previousElapsed, float elapsed)
@@ -195,35 +186,10 @@ namespace Whisper.Enemy
             volley.Hit = true; SuccessfulHits++;
             return true;
         }
-        private void ShowWarning()
-        {
-            var renderer = GetComponent<SpriteRenderer>();
-            _warning.sortingLayerID = renderer.sortingLayerID;
-            _warning.sortingOrder = renderer.sortingOrder - 1;
-            var origin = (Vector2)transform.position;
-            if (CurrentAttack == BishopAttackKind.Thrust)
-            {
-                var side = new Vector2(-LockedDirection.y, LockedDirection.x) * thrustWidth * .5f;
-                _warning.positionCount = 4;
-                _warning.SetPositions(new[] { (Vector3)(origin + side), (Vector3)(origin + LockedDirection * thrustReach + side),
-                    (Vector3)(origin + LockedDirection * thrustReach - side), (Vector3)(origin - side) });
-            }
-            else
-            {
-                var angle = CurrentAttack == BishopAttackKind.Sweep ? 75 : 22;
-                var axis = CurrentAttack == BishopAttackKind.Sweep ? LockedDirection : LockedAim;
-                var reach = CurrentAttack == BishopAttackKind.Sweep ? sweepReach : 1.6f;
-                _warning.positionCount = 26;
-                _warning.SetPosition(0, origin);
-                for (int i = 0; i < 25; i++)
-                    _warning.SetPosition(i + 1, origin + (Vector2)(Quaternion.Euler(0, 0, Mathf.Lerp(-angle, angle, i / 24f)) * axis) * reach);
-            }
-            _warning.enabled = true;
-        }
         private void EndAction()
         {
             IsAttacking = false;
-            if (_warning != null) _warning.enabled = false;
+
             if (_ownsMotionLock && _chaser != null) _chaser.SetAttackMotionLocked(false);
             _ownsMotionLock = false;
         }
@@ -243,7 +209,7 @@ namespace Whisper.Enemy
         private void OnDestroy()
         {
             if (_contact != null) _contact.SetBossAttackOwner(null);
-            if (_warningMaterial != null) Destroy(_warningMaterial);
+
         }
     }
 }

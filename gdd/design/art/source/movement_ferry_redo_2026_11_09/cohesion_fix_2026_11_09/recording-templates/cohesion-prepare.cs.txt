@@ -1,6 +1,0 @@
-using Whisper.Narrative;
-using UnityEngine.SceneManagement;
-NarrativeRuntimeOptions.Enabled = true;
-NarrativeRuntimeOptions.ProfilePathOverride = "E:/4122Game/4122_GroupProject/Temp/CSharpConsole/AgentScratch/cohesion-review-profile/progress.json";
-SceneManager.LoadSceneAsync("Assets/_Project/Scenes/DrownedPortL01_25D/Playable.unity");
-return "Reloading production scene with disposable review profile.";
