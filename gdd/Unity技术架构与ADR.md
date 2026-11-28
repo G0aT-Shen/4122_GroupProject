@@ -8,7 +8,7 @@
 
 ## 当前实现与目标架构的边界
 
-2026-10-20地图增量：入口后正常路线6–8房（含特殊房，不计入口与Boss），保留3房后San≥40提前Boss及单向推进。原入口与首战沉水广场保留，11套PPU48新增环境已接入独立JSON多边形碰撞、门位、交互、遮挡及`RoomNavigation2D`敌人绕障寻路；运行目录为原8项兼容引用加11项新增引用。以下描述保留较早架构边界，当前实现与验证见[项目基线](../docs/current-baseline.md)和[地图玩法证据](../docs/evidence/current/room-expansion-gameplay-2026-10-20/README.md)，深度难度缩放仍未实现。
+2026-10-20地图增量：入口后正常路线6–8房（含特殊房，不计入口与Boss），保留3房后San≥40提前Boss及单向推进。原入口与首战沉水广场保留，11套PPU48新增环境已接入独立JSON多边形碰撞、门位、交互、遮挡及`RoomNavigation2D`敌人绕障寻路；运行目录为原8项兼容引用加11项新增引用。以下描述保留较早架构边界，当前实现与验证见[项目基线](../docs/current-baseline.md)和[地图玩法证据](https://github.com/G0aT-Shen/4122_GroupProject/blob/67889d918b86311a437a171ee5157693e683c9e9/docs/evidence/current/room-expansion-gameplay-2026-10-20/README.md)，深度难度缩放仍未实现。
 
 当前代码位于 `Assets/_Project/Runtime/`，编辑器工具位于 `Assets/_Project/Editor/`。`DrownedPortCampaign`按节点ID保存清房和奖励，正式房间采用分层美术与独立碰撞数据；`RoomGraph`和`BlessingService`提供单向分支与汇合、入口／战后同神最多三选一、持有及成本接口，18条赐福已连接战斗效果，完整构筑平衡仍待验收。开始菜单、HUD、档案、对白、家具与赐福均已使用Canvas／uGUI／TextMeshPro；旧IMGUI和UI Toolkit仍用于技术场景或兼容路径，不是当前正式界面。
 

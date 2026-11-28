@@ -17,6 +17,7 @@ namespace Whisper.Narrative
         private void AddHomeArchiveEntries(List<NarrativeArchiveView> entries)
         {
             if (!InHome) return;
+            BestiaryCatalog.AddEntries(entries);
             var state = Progress.State;
             var body = new StringBuilder();
             if (!string.IsNullOrEmpty(_archiveMessage)) body.Append(_archiveMessage).Append("\n\n");

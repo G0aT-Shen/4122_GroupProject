@@ -1,6 +1,70 @@
 {
   "entries": [
     {
+      "source": "潮蚀主教·真身",
+      "text": "The Drowned Bishop · True Form"
+    },
+    {
+      "source": "避开视线",
+      "text": "Break line of sight"
+    },
+    {
+      "source": "破雾",
+      "text": "Dispel Mist"
+    },
+    {
+      "source": "献祭",
+      "text": "Sacrifice"
+    },
+    {
+      "source": "画面与语言",
+      "text": "Display & Language"
+    },
+    {
+      "source": "声音",
+      "text": "Audio"
+    },
+    {
+      "source": "生命",
+      "text": "Health"
+    },
+    {
+      "source": "理智",
+      "text": "Sanity"
+    },
+    {
+      "source": "潜行",
+      "text": "Hidden"
+    },
+    {
+      "source": "下击必暴击",
+      "text": "Next hit guaranteed critical"
+    },
+    {
+      "source": "闪避减伤",
+      "text": "Dodge protection"
+    },
+    {
+      "source": "冲刺",
+      "text": "Dash"
+    },
+    {
+      "source": "回充",
+      "text": "Refill"
+    },
+    {
+      "source": "就绪",
+      "text": "Ready"
+    },
+    {
+      "source": "雾港外 · 检疫站",
+      "text": "Outer Harbor Quarantine Station"
+    },
+    {
+      "source": "父亲的钟楼手稿",
+      "text": "Father's bell tower sketch"
+    },
+    {
       "source": "燧日",
       "text": "The Kindled Sun"
     },
@@ -2679,6 +2743,154 @@
     {
       "source": "饥渴回声 · 连续命中同一目标3次后，下一次攻击伤害+35%。（领取 0 理智）",
       "text": "Ravenous Echo · After hitting the same target 3 times in a row, your next attack deals +35% damage. (Claim: 0 Sanity)"
+    },
+    {
+      "source": "领取后理智",
+      "text": "Sanity after claim"
+    },
+    {
+      "source": "十字键 / 摇杆浏览",
+      "text": "D-Pad / Stick to browse"
+    },
+    {
+      "source": "← → / 1–2 浏览",
+      "text": "← → / 1–2 Browse"
+    },
+    {
+      "source": "← → / 1–3 浏览",
+      "text": "← → / 1–3 Browse"
+    },
+    {
+      "source": "选择一项赐福 · 点击彩窗接受",
+      "text": "Choose one boon · Click a window to accept"
+    },
+    {
+      "source": "选择一项赐福",
+      "text": "Choose one boon"
+    },
+    {
+      "source": "A  /  接受",
+      "text": "A  /  Accept"
+    },
+    {
+      "source": "Enter  /  接受",
+      "text": "Enter  /  Accept"
+    },
+    {
+      "source": "B  /  暂不接受",
+      "text": "B  /  Decline"
+    },
+    {
+      "source": "Esc  /  暂不接受",
+      "text": "Esc  /  Decline"
+    },
+    {
+      "source": "领取代价",
+      "text": "Claim cost"
+    },
+    {
+      "source": "发动需至少 {0} San，每次另扣 {1} San。层数在离开房间时清除。",
+      "text": "Requires {0} SAN to activate. Pay {1} SAN per use. Stacks expire on leaving the room."
+    },
+    {
+      "source": "发动不消耗理智，每个房间可用一次。",
+      "text": "Free to activate. Once per room."
+    },
+    {
+      "source": "返回主菜单",
+      "text": "Main Menu"
+    },
+    {
+      "source": "确认返回主菜单",
+      "text": "Return to Main Menu"
+    },
+    {
+      "source": "本次出航将在这里结束。已获神谕残页与深潜残渣会入账，房间进度和本局赐福将清除。",
+      "text": "End this expedition? Earned Oracle Pages and Deep Residue will be banked. Room progress and boons from this run will be lost."
+    },
+    {
+      "source": "燧日的赐福",
+      "text": "Boons of the Kindled Sun"
+    },
+    {
+      "source": "缄夜的赐福",
+      "text": "Boons of the Muted Night"
+    },
+    {
+      "source": "噬渊的赐福",
+      "text": "Boons of the Devouring Maw"
+    },
+    {
+      "source": "家中菜单",
+      "text": "Home Menu"
+    },
+    {
+      "source": "家中菜单  /  Esc",
+      "text": "Home Menu  /  Esc"
+    },
+    {
+      "source": "家中菜单  /  Start",
+      "text": "Home Menu  /  Start"
+    },
+    {
+      "source": "海员检疫站",
+      "text": "Seafarers’ Quarantine Station"
+    },
+    {
+      "source": "神谕残页",
+      "text": "Oracle Pages"
+    },
+    {
+      "source": "深潜残渣",
+      "text": "Deep Residue"
+    },
+    {
+      "source": "下次出发理智",
+      "text": "Departure sanity"
+    },
+    {
+      "source": "下次出发理智上限",
+      "text": "Departure sanity limit"
+    },
+    {
+      "source": "所需神谕残页",
+      "text": "Oracle Pages required"
+    },
+    {
+      "source": "现有神谕残页",
+      "text": "Oracle Pages owned"
+    },
+    {
+      "source": "残页不足",
+      "text": "Not enough Oracle Pages"
+    },
+    {
+      "source": "每局首次真实普通战斗的残页在归家时结算。",
+      "text": "The page earned from the first regular battle is banked when you return home."
+    },
+    {
+      "source": "返回主菜单？",
+      "text": "Return to the main menu?"
+    },
+    {
+      "source": "已获得的神谕残页与深潜残渣将入账。",
+      "text": "Earned Oracle Pages and Deep Residue will be banked."
+    },
+    {
+      "source": "本局的房间进度和赐福将清除。",
+      "text": "Room progress and boons from this expedition will be lost."
+    },
+    {
+      "source": "继续本局",
+      "text": "Keep playing"
+    },
+    {
+      "source": "结束并返回",
+      "text": "End expedition"
+    },
+    {
+      "source": "返回家中",
+      "text": "Return home"
     }
   ]
 }

@@ -2,3 +2,5 @@
 *.py text eol=lf
 *.md text eol=lf
 *.yml text eol=lf
+Assets/StreamingAssets/Opening/opening-film.mp4 filter=lfs diff=lfs merge=lfs -text
+gdd/design/prototypes/opening-threejs/exports/final-opening-20261119/opening-britain-london-clean-1080p.mp4 filter=lfs diff=lfs merge=lfs -text

@@ -17,4 +17,4 @@
 | [ADR-0017](ADR-0017-responsive-player-combat.md) | 连击、提前取消、双冲刺和每挥反馈预算 |
 | [ADR-0018](ADR-0018-forward-only-rooms.md) | 单向分支汇合，删除返回旧房 |
 
-范围与扩展边界统一见[Demo必做清单](../../gdd/production/Demo必做清单.md)，数值验收见[任务板与San契约](../../gdd/production/Must任务板与接口收口.md)。UI现状见[当前基线](../current-baseline.md)及[Canvas接入证据](../evidence/current/canvas-ui-2026-10-20/README.md)，像素质量见[Art Bible](../../gdd/design/art/像素美术与UI风格圣经.md)。更新规则时同步真源、实现与验收，避免保留互相矛盾的现行入口。
+范围与扩展边界统一见[Demo必做清单](../../gdd/production/Demo必做清单.md)，数值验收见[任务板与San契约](../../gdd/production/Must任务板与接口收口.md)。UI现状见[当前基线](../current-baseline.md)及[Canvas接入证据](https://github.com/G0aT-Shen/4122_GroupProject/blob/67889d918b86311a437a171ee5157693e683c9e9/docs/evidence/current/canvas-ui-2026-10-20/README.md)，像素质量见[Art Bible](../../gdd/design/art/像素美术与UI风格圣经.md)。更新规则时同步真源、实现与验收，避免保留互相矛盾的现行入口。

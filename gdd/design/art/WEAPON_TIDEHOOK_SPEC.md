@@ -22,4 +22,4 @@
 
 当前武器参考与视频输入继续保留，修改通过 `source/ca01_video_generation/prepare_video_inputs.py`整理；运行时动作通过 `tools/prepare_ca01_video_trial.py`及 `CA01VideoTrialBuilder.Build()`导入。拖尾保持同画布与翻转，贴合实际武器轨迹；手臂连接应自然，不能用特效遮盖关节或握持问题。当前视频的武器伸缩和部分背面形变仍待后续素材修订。
 
-完整[攻击流程](../gdd/09_潮钩杖战斗流程.md)及[验证证据](../../../docs/evidence/current/ca01-tidehook-2026-10-05.md)包含动画、握点、透明和运行检查。
+完整[攻击流程](../gdd/09_潮钩杖战斗流程.md)及[验证证据](https://github.com/G0aT-Shen/4122_GroupProject/blob/67889d918b86311a437a171ee5157693e683c9e9/docs/evidence/current/ca01-tidehook-2026-10-05.md)包含动画、握点、透明和运行检查。

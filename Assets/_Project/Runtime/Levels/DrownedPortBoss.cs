@@ -16,14 +16,20 @@ namespace Whisper.Levels
         private float _nextAttack, _strikeAt;
         private bool _telegraphing;
         private bool _trueForm;
+        private int _reportedPhase = 1;
+        private Whisper.Enemy.BishopP1Attack _phaseOneAttacks;
+        private Whisper.Enemy.BishopP2Attack _phaseTwoAttacks;
+        private Whisper.Enemy.BishopP3Attack _phaseThreeAttacks;
+        public event System.Action<int> PhaseChanged;
         private BlessingCombatRuntime _targetBlessings;
         private SanState _targetSan;
-        private PlayerController _targetController;
+        private Vector2 _gazeStart, _gazeEnd;
         private LineRenderer _gaze;
         private readonly List<RaycastHit2D> _gazeObstructions = new();
         private float _nextGaze, _gazeTickAt;
         private int _gazeTicks;
-        public bool IsGazing => _gazeTicks > 0;
+        public bool IsGazing => _phaseThreeAttacks != null && _phaseThreeAttacks.HandlesPhaseThree ? _phaseThreeAttacks.IsGazing : _gazeTicks > 0;
+
         public const float GazeRange = 12f;
 
         public int Phase => _trueForm ? 3 : _self.Current > _self.Max * 2 / 3 ? 1 : 2;
@@ -37,7 +43,11 @@ namespace Whisper.Levels
                 _targetSan = san;
                 _sanTransactions = new SanTransactions(san);
             }
-            _targetController = target != null ? target.GetComponent<PlayerController>() : null;
+
+            Whisper.Presentation.BishopMovement.TryAttach(this);
+            _phaseOneAttacks = Whisper.Enemy.BishopP1Attack.TryAttach(this, target);
+            _phaseTwoAttacks = Whisper.Enemy.BishopP2Attack.TryAttach(this, target);
+            _phaseThreeAttacks = Whisper.Enemy.BishopP3Attack.TryAttach(this, target);
         }
 
         private void Awake()
@@ -75,6 +85,9 @@ namespace Whisper.Levels
 
         private void OnDisable()
         {
+            _phaseOneAttacks?.Suspend();
+            _phaseTwoAttacks?.Suspend();
+            _phaseThreeAttacks?.Suspend();
             _self.DamageResolving -= PreserveTrueFormThreshold;
             _self.Damaged -= RevealTrueForm;
             StopGaze();
@@ -89,14 +102,20 @@ namespace Whisper.Levels
 
         private void RevealTrueForm(int damage)
         {
-            if (_trueForm || _self.IsDead || _self.ExactCurrent > _self.Max / 3f + .0001f) return;
-            // Latch before healing: health/UI events can re-enter, and phase must never fall back to P2.
-            _trueForm = true;
-            _telegraphing = false;
-            _ring.enabled = false;
-            _nextAttack = Time.time + 1.2f;
-            _nextGaze = Time.time + 2f;
-            _self.HealExact(_self.Max * 2f / 3f - _self.ExactCurrent);
+            if (_self.IsDead) return;
+            if (!_trueForm && _self.ExactCurrent <= _self.Max / 3f + .0001f)
+            {
+                // Latch before healing: health/UI events can re-enter, and phase must never fall back to P2.
+                _trueForm = true;
+                _telegraphing = false;
+                _ring.enabled = false;
+                _nextAttack = Time.time + 1.2f;
+                _nextGaze = Time.time + 2f;
+                _self.HealExact(_self.Max * 2f / 3f - _self.ExactCurrent);
+            }
+            if (Phase <= _reportedPhase) return;
+            _reportedPhase = Phase;
+            PhaseChanged?.Invoke(_reportedPhase);
         }
 
         private void Update()
@@ -104,6 +123,9 @@ namespace Whisper.Levels
             if (_self.IsDead || _target == null || _target.IsDead) { StopGaze(); return; }
             if (_targetSan != null && _targetSan.Current == 0) { StopGaze(); return; }
             if (Time.timeScale <= 0) return;
+            if (_phaseOneAttacks != null && _phaseOneAttacks.HandlesPhaseOne) return;
+            if (_phaseTwoAttacks != null && _phaseTwoAttacks.HandlesPhaseTwo) return;
+            if (_phaseThreeAttacks != null && _phaseThreeAttacks.HandlesPhaseThree) { StopGaze(); return; }
             if(_targetBlessings!=null && _targetBlessings.IsHidden)
             { StopGaze(); _telegraphing=false; _ring.enabled=false; _nextAttack=Time.time+1; return; }
             UpdateGaze();
@@ -124,15 +146,15 @@ namespace Whisper.Levels
                     Mathf.Sin(angle) * radius / transform.localScale.y, 0));
             }
             _ring.startColor = _ring.endColor = new Color(.93f, .42f, .28f, .9f);
-            _ring.enabled = true;
+            _ring.enabled = Phase == 2;
         }
 
         public bool PlayerExposedToGaze()
         {
-            if (_target == null || _targetController == null || _target.IsDead) return false;
-            var towardBoss = (Vector2)(transform.position - _target.transform.position);
-            if (towardBoss.sqrMagnitude > GazeRange * GazeRange ||
-                Vector2.Dot(_targetController.Facing, towardBoss.normalized) <= .15f) return false;
+            if (_phaseThreeAttacks != null && _phaseThreeAttacks.HandlesPhaseThree) return _phaseThreeAttacks.IsPlayerExposed();
+            if (_target == null || _target.IsDead || !IsGazing) return false;
+            var bodyPoint = (Vector2)_target.transform.position + Vector2.up * .8f;
+            if (Whisper.Enemy.BishopP3Attack.DistanceToBeamSquared(bodyPoint, _gazeStart, _gazeEnd) > .4f * .4f) return false;
             var origin = (Vector2)transform.position;
             var delta = (Vector2)_target.transform.position - origin;
             Physics2D.Raycast(origin, delta.normalized, new ContactFilter2D { useTriggers = false }, _gazeObstructions, delta.magnitude);
@@ -146,25 +168,26 @@ namespace Whisper.Levels
             if (!_trueForm || _targetSan == null) return;
             if (IsGazing)
             {
-                if (!PlayerExposedToGaze()) { StopGaze(); return; }
-                _gaze.SetPosition(0, transform.position + Vector3.up * 1.4f);
-                _gaze.SetPosition(1, _target.transform.position + Vector3.up * .8f);
+
                 while (_gazeTicks > 0 && Time.time >= _gazeTickAt)
                 {
                     _gazeTicks--;
                     _gazeTickAt += 1f;
-                    _targetSan.ApplyEnvironmentLoss(10, SanSource.Anomaly);
+                    if (PlayerExposedToGaze()) _targetSan.ApplyEnvironmentLoss(10, SanSource.Anomaly);
                     if (_targetSan.Current == 0) { StopGaze(); return; }
                 }
                 if (_gazeTicks == 0) StopGaze();
             }
-            else if (Time.time >= _nextGaze && PlayerExposedToGaze())
+            else if (Time.time >= _nextGaze && Vector2.Distance(transform.position, _target.transform.position) <= GazeRange)
             {
                 _gazeTicks = 3;
                 _gazeTickAt = Time.time + 1f;
                 _nextGaze = Time.time + 8f;
-                _gaze.SetPosition(0, transform.position + Vector3.up * 1.4f);
-                _gaze.SetPosition(1, _target.transform.position + Vector3.up * .8f);
+                _gazeStart = (Vector2)transform.position + Vector2.up * 1.4f;
+                var aim = (Vector2)_target.transform.position + Vector2.up * .8f;
+                _gazeEnd = _gazeStart + (aim - _gazeStart).normalized * GazeRange;
+                _gaze.SetPosition(0, _gazeStart);
+                _gaze.SetPosition(1, _gazeEnd);
                 _gaze.enabled = true;
             }
         }
@@ -173,6 +196,9 @@ namespace Whisper.Levels
 
         public void ResumeAfterSanCollapse()
         {
+            _phaseOneAttacks?.Suspend();
+            _phaseTwoAttacks?.Suspend();
+            _phaseThreeAttacks?.Suspend();
             StopGaze(); _telegraphing = false; _ring.enabled = false;
             _nextAttack = Time.time + 1.2f; _nextGaze = Time.time + 2f;
         }

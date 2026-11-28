@@ -19,6 +19,8 @@ namespace Whisper.Presentation
         private bool _modalConfirmReleased, _focusVisible;
         public string FocusedControlName => _modalFocus.Count > 0 && _focusIndex < _modalFocus.Count ? _modalFocus[_focusIndex].name : null;
 
+        internal bool UsingGamepad => _usingGamepad;
+
         private void UpdateInputHints()
         {
             var pad = Gamepad.current;
@@ -46,9 +48,9 @@ namespace Whisper.Presentation
             _focusContext = context;
             _modalFocus.Clear();
             _focusOutlines.Clear();
-            var container = _menu == Menu.Settings ? _settings : _modalBody;
+            var container = _menu == Menu.Settings ? _settings : _menu == Menu.ReturnToTitle ? _returnDialog : _modalBody;
             foreach (var control in container.GetComponentsInChildren<Selectable>())
-                if (control.IsInteractable() && control.gameObject.activeInHierarchy) AddModalFocus(control);
+                if (control != _cancel && control.IsInteractable() && control.gameObject.activeInHierarchy) AddModalFocus(control);
             if (_cancel.gameObject.activeInHierarchy) AddModalFocus(_cancel);
             _focusIndex = changed ? 0 : Mathf.Clamp(_focusIndex, 0, Mathf.Max(0, _modalFocus.Count - 1));
             if (changed)
@@ -66,7 +68,8 @@ namespace Whisper.Presentation
         private void AddModalFocus(Selectable control)
         {
             _modalFocus.Add(control);
-            var outline = control.GetComponent<Outline>() ?? control.gameObject.AddComponent<Outline>();
+            var graphic = control is Slider slider && slider.targetGraphic != null ? slider.targetGraphic.gameObject : control.gameObject;
+            var outline = graphic.GetComponent<Outline>() ?? graphic.AddComponent<Outline>();
             outline.effectColor = CanvasUi.Brass;
             outline.effectDistance = new Vector2(3, -3);
             outline.useGraphicAlpha = false;
@@ -77,6 +80,8 @@ namespace Whisper.Presentation
         {
             for (var i = 0; i < _focusOutlines.Count; i++)
                 if (_focusOutlines[i] != null) _focusOutlines[i].enabled = _focusVisible && i == _focusIndex;
+            if (_menu == Menu.Settings)
+                SetText(_journalSettings.Hint, _usingGamepad ? "方向键 / 左摇杆 选择 · ← → 调整 · A 确认 · B 返回" : "↑ ↓ 选择 · ← → 调整 · Enter 确认 · Esc 返回");
             if (_cancel != null)
                 ButtonText(_cancel, _usingGamepad ? "B  /  返回" : "Esc  /  返回");
         }
@@ -91,6 +96,8 @@ namespace Whisper.Presentation
 
         private bool HandleModalInput()
         {
+            if (_campaign.Narrative?.Travelling == true)
+            { EventSystem.current?.SetSelectedGameObject(null); return true; }
             if (_shade == null || !_shade.gameObject.activeInHierarchy || _campaign.RoomSupplyOpen || _campaign.DebugPanelOpen) return false;
             var keyboard = Keyboard.current;
             var pad = Gamepad.current;
@@ -103,7 +110,7 @@ namespace Whisper.Presentation
             if (Time.frameCount <= _modalOpenedFrame) { _campaign.ConsumePresentationInput(); return true; }
             var cancel = (keyboard?.escapeKey.wasPressedThisFrame ?? false) || (pad?.buttonEast.wasPressedThisFrame ?? false) ||
                 (_menu == Menu.Settings && (pad?.startButton.wasPressedThisFrame ?? false));
-            if (cancel && _cancel.gameObject.activeInHierarchy) { CancelModal(); return true; }
+            if (cancel && (_menu == Menu.ReturnToTitle || _cancel.gameObject.activeInHierarchy)) { CancelModal(); return true; }
             var direction = ReadModalDirection(keyboard, pad);
             if (direction != 0)
             {

@@ -2,7 +2,7 @@
 
 > 开发记录署名：Shen Hanyang
 
-核对：2026-10-28。本文保留当前验收缺口和 San 事务接口；实现详情以[当前基线](../../docs/current-baseline.md)、[运行证据](../../docs/evidence/current/README.md)和代码为准，范围以[Demo必做清单](Demo必做清单.md)为准。已移除仍把义肢、存档和正式界面写作未实现的10月3日任务状态。
+核对：2026-10-28。本文保留当前验收缺口和 San 事务接口；实现详情以[当前基线](../../docs/current-baseline.md)、[运行证据](https://github.com/G0aT-Shen/4122_GroupProject/blob/67889d918b86311a437a171ee5157693e683c9e9/docs/evidence/current/README.md)和代码为准，范围以[Demo必做清单](Demo必做清单.md)为准。已移除仍把义肢、存档和正式界面写作未实现的10月3日任务状态。
 
 | 编号 | 已有实现与证据 | 尚需完成或验证 |
 | --- | --- | --- |

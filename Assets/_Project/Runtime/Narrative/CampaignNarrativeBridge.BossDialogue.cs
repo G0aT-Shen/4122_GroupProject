@@ -61,9 +61,9 @@ namespace Whisper.Narrative
             RefreshBossDialoguePause();
         }
 
-        private void UpdateBossExchange()
+        private void UpdateBossExchange(bool afterTransition = false)
         {
-            if (InHome || _campaign.PlayerHealth.IsDead || _campaign.Victory || _campaign.SanRecoveryVisit || _campaign.CurrentRoom != "boss" ||
+            if ((_campaign.BossTransitionActive && !afterTransition) || InHome || _campaign.PlayerHealth.IsDead || _campaign.Victory || _campaign.SanRecoveryVisit || _campaign.CurrentRoom != "boss" ||
                 _campaign.ActiveBoss == null || _campaign.ActiveBoss.GetComponent<Whisper.Core.Health>().IsDead) return;
             var phase = _campaign.ActiveBoss.Phase;
             if (phase <= _bossDialoguePhase) return;
@@ -72,11 +72,13 @@ namespace Whisper.Narrative
             else if (phase == 2) QueueBossBeat("Phase2");
         }
 
+        public void PresentBossPhaseAfterTransition() => UpdateBossExchange(true);
+
         private void PresentStoryLine(PendingLine line)
         {
             if (IsBossLine(line))
             {
-                Presenter.ShowBossDialogue(line.Entry.Speaker, line.Entry.Text, !_queue.Exists(IsBossLine));
+                Presenter.ShowBossDialogue(line.Entry.Speaker, line.Entry.Text, !_queue.Exists(IsBossLine), _bossDialoguePhase);
                 Presenter.BossDialogueView.SetInteractionEnabled(Time.unscaledTime >= _bossReadyAt);
                 return;
             }
@@ -119,7 +121,7 @@ namespace Whisper.Narrative
 
         public bool AdvanceBossDialogue()
         {
-            if (!BossDialogueActive || !IsBossLine(_current) || Presenter == null || !Presenter.BossDialogueVisible ||
+            if (_campaign.BossTransitionActive || !BossDialogueActive || !IsBossLine(_current) || Presenter == null || !Presenter.BossDialogueVisible ||
                 MenuOpen || _campaign.PresentationMenuOpen || _campaign.DebugPanelOpen || _campaign.BlessingChoiceOpen ||
                 _campaign.BlessingPresentationActive || Time.frameCount <= _bossOpenedFrame || Time.unscaledTime < _bossReadyAt ||
                 _bossCommandFrame == Time.frameCount) return false;

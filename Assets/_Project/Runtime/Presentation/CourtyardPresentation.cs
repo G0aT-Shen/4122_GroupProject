@@ -20,7 +20,6 @@ namespace Whisper.Presentation
         private DrownedPortCampaign _campaign;
         private PlayerController _controller;
         private Transform _player;
-        private SpriteRenderer _exit;
         private Place _nearest;
         private float _artScale;
         private PhysicsMaterial2D _stone;
@@ -87,7 +86,7 @@ namespace Whisper.Presentation
             AddPlace("lamp", new Vector2(492, 675), 1.25f, "E · 调整煤气灯芯");
             AddPlace("exit", new Vector2(873, 370), 1.4f, "E · 检查后门");
             AddPlace("harbor", new Vector2(861, 616), 1.25f, "E · 查看港口入口");
-            _exit = Create("exit", ToWorld(new Vector2(873, 370)), new Vector3(1.8f, 1.8f, 1), Color.white, 800);
+            // CampaignInteractionMarkers owns the one exit sign at this anchor.
             _stone = new PhysicsMaterial2D("Courtyard wet stone") { friction = 0, bounciness = 0 };
             foreach (var collider in GetComponentsInChildren<Collider2D>())
             {
@@ -143,7 +142,6 @@ namespace Whisper.Presentation
             }
             foreach (var animation in _animations)
                 animation.renderer.sprite = animation.frames[(int)((Time.time + animation.phase) / animation.interval) % animation.frames.Length];
-            _exit.color = _campaign.RoomCleared ? new Color(.58f, .85f, .72f, 1) : new Color(.75f, .52f, .34f, .55f);
             foreach (var place in _places)
                 if (place.id == "exit") place.hint = _campaign.RoomCleared ? "E · 选择下一间房" : "后门封闭 · 先调查中央祭印";
         }

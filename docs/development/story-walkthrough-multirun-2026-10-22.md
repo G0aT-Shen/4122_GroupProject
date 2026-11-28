@@ -2,7 +2,7 @@
 
 > 开发记录署名：Shen Hanyang
 
-更新：2026-10-28。本页保留现行主线顺序、作者确定答案与体验验收，不再复制已过时的全量台词。逐字正文与对白以[运行剧情目录](../../Assets/_Project/Resources/Narrative/catalog.json)、[调查门槛](../../Assets/_Project/Resources/Narrative/investigation.json)及[医师核对](../../Assets/_Project/Resources/Narrative/doctor_records.json)为准；22份完整档案的制作记录见[正文与核对记录](../evidence/current/archive-documents-doctor-2026-10-25/README.md)。
+更新：2026-10-28。本页保留现行主线顺序、作者确定答案与体验验收，不再复制已过时的全量台词。逐字正文与对白以[运行剧情目录](../../Assets/_Project/Resources/Narrative/catalog.json)、[调查门槛](../../Assets/_Project/Resources/Narrative/investigation.json)及[医师核对](../../Assets/_Project/Resources/Narrative/doctor_records.json)为准；22份完整档案的制作记录见[正文与核对记录](https://github.com/G0aT-Shen/4122_GroupProject/blob/67889d918b86311a437a171ee5157693e683c9e9/docs/evidence/current/archive-documents-doctor-2026-10-25/README.md)。
 
 ## 主线按实际事实推进
 

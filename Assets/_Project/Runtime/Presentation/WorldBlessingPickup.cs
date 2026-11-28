@@ -33,7 +33,6 @@ namespace Whisper.Presentation
             var visual = new GameObject("Replaceable deity icon");
             visual.transform.SetParent(owner.transform, false);
             visual.transform.localPosition = Vector3.up * .85f;
-            visual.transform.localScale = Vector3.one * .75f;
             pickup._icon = visual.AddComponent<SpriteRenderer>();
             pickup._texture = new Texture2D(1, 1, TextureFormat.RGBA32, false)
             { name = "Blessing placeholder square", filterMode = FilterMode.Point };
@@ -58,10 +57,6 @@ namespace Whisper.Presentation
             if (_icon == null) return;
             _icon.sprite = icon != null ? icon : _placeholder;
             _tint = icon != null ? Color.white : GodColor(Offer.God);
-            // Keep the authored square canvas at the existing 0.75 world-unit footprint.
-            _icon.transform.localScale = icon != null
-                ? Vector3.one * (.75f / Mathf.Max(icon.bounds.size.x, icon.bounds.size.y))
-                : Vector3.one * .75f;
             Refresh();
         }
 

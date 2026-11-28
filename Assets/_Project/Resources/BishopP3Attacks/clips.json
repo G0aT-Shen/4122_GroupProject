@@ -1,0 +1,487 @@
+{
+  "pixelsPerUnit": 96,
+  "bodyRootTopLeft": [
+    256,
+    364
+  ],
+  "clips": [
+    {
+      "key": "sweep_n",
+      "attack": "sweep",
+      "direction": "n",
+      "frameCount": 33,
+      "canvas": [
+        512,
+        512
+      ],
+      "pivot": [
+        0.5,
+        0.2890625
+      ],
+      "parts": [
+        {
+          "frames": 11,
+          "duration": 0.8
+        },
+        {
+          "frames": 7,
+          "duration": 0.2
+        },
+        {
+          "frames": 15,
+          "duration": 1.1
+        }
+      ],
+      "widthPixels": 320,
+      "heightPixels": 268
+    },
+    {
+      "key": "sweep_s",
+      "attack": "sweep",
+      "direction": "s",
+      "frameCount": 33,
+      "canvas": [
+        512,
+        512
+      ],
+      "pivot": [
+        0.5,
+        0.2890625
+      ],
+      "parts": [
+        {
+          "frames": 11,
+          "duration": 0.8
+        },
+        {
+          "frames": 7,
+          "duration": 0.2
+        },
+        {
+          "frames": 15,
+          "duration": 1.1
+        }
+      ],
+      "widthPixels": 362,
+      "heightPixels": 280
+    },
+    {
+      "key": "sweep_e",
+      "attack": "sweep",
+      "direction": "e",
+      "frameCount": 33,
+      "canvas": [
+        512,
+        512
+      ],
+      "pivot": [
+        0.5,
+        0.2890625
+      ],
+      "parts": [
+        {
+          "frames": 11,
+          "duration": 0.8
+        },
+        {
+          "frames": 7,
+          "duration": 0.2
+        },
+        {
+          "frames": 15,
+          "duration": 1.1
+        }
+      ],
+      "widthPixels": 352,
+      "heightPixels": 281
+    },
+    {
+      "key": "claw_rend_n",
+      "attack": "claw_rend",
+      "direction": "n",
+      "frameCount": 36,
+      "canvas": [
+        512,
+        512
+      ],
+      "pivot": [
+        0.5,
+        0.2890625
+      ],
+      "parts": [
+        {
+          "frames": 8,
+          "duration": 0.55
+        },
+        {
+          "frames": 7,
+          "duration": 0.18
+        },
+        {
+          "frames": 1,
+          "duration": 0.3
+        },
+        {
+          "frames": 7,
+          "duration": 0.18
+        },
+        {
+          "frames": 13,
+          "duration": 0.9
+        }
+      ],
+      "widthPixels": 295,
+      "heightPixels": 210
+    },
+    {
+      "key": "claw_rend_s",
+      "attack": "claw_rend",
+      "direction": "s",
+      "frameCount": 36,
+      "canvas": [
+        512,
+        512
+      ],
+      "pivot": [
+        0.5,
+        0.2890625
+      ],
+      "parts": [
+        {
+          "frames": 8,
+          "duration": 0.55
+        },
+        {
+          "frames": 7,
+          "duration": 0.18
+        },
+        {
+          "frames": 1,
+          "duration": 0.3
+        },
+        {
+          "frames": 7,
+          "duration": 0.18
+        },
+        {
+          "frames": 13,
+          "duration": 0.9
+        }
+      ],
+      "widthPixels": 276,
+      "heightPixels": 211
+    },
+    {
+      "key": "claw_rend_e",
+      "attack": "claw_rend",
+      "direction": "e",
+      "frameCount": 36,
+      "canvas": [
+        512,
+        512
+      ],
+      "pivot": [
+        0.5,
+        0.2890625
+      ],
+      "parts": [
+        {
+          "frames": 8,
+          "duration": 0.55
+        },
+        {
+          "frames": 7,
+          "duration": 0.18
+        },
+        {
+          "frames": 1,
+          "duration": 0.3
+        },
+        {
+          "frames": 7,
+          "duration": 0.18
+        },
+        {
+          "frames": 13,
+          "duration": 0.9
+        }
+      ],
+      "widthPixels": 339,
+      "heightPixels": 213
+    },
+    {
+      "key": "pounce_n",
+      "attack": "pounce",
+      "direction": "n",
+      "frameCount": 52,
+      "canvas": [
+        512,
+        512
+      ],
+      "pivot": [
+        0.5,
+        0.2890625
+      ],
+      "parts": [
+        {
+          "frames": 12,
+          "duration": 0.95
+        },
+        {
+          "frames": 9,
+          "duration": 0.45
+        },
+        {
+          "frames": 3,
+          "duration": 0.18
+        },
+        {
+          "frames": 12,
+          "duration": 1.4
+        },
+        {
+          "frames": 3,
+          "duration": 0.25
+        },
+        {
+          "frames": 8,
+          "duration": 2.0
+        },
+        {
+          "frames": 5,
+          "duration": 0.35
+        }
+      ],
+      "widthPixels": 239,
+      "heightPixels": 261
+    },
+    {
+      "key": "pounce_s",
+      "attack": "pounce",
+      "direction": "s",
+      "frameCount": 52,
+      "canvas": [
+        512,
+        512
+      ],
+      "pivot": [
+        0.5,
+        0.2890625
+      ],
+      "parts": [
+        {
+          "frames": 12,
+          "duration": 0.95
+        },
+        {
+          "frames": 9,
+          "duration": 0.45
+        },
+        {
+          "frames": 3,
+          "duration": 0.18
+        },
+        {
+          "frames": 12,
+          "duration": 1.4
+        },
+        {
+          "frames": 3,
+          "duration": 0.25
+        },
+        {
+          "frames": 8,
+          "duration": 2.0
+        },
+        {
+          "frames": 5,
+          "duration": 0.35
+        }
+      ],
+      "widthPixels": 246,
+      "heightPixels": 265
+    },
+    {
+      "key": "pounce_e",
+      "attack": "pounce",
+      "direction": "e",
+      "frameCount": 52,
+      "canvas": [
+        512,
+        512
+      ],
+      "pivot": [
+        0.5,
+        0.2890625
+      ],
+      "parts": [
+        {
+          "frames": 12,
+          "duration": 0.95
+        },
+        {
+          "frames": 9,
+          "duration": 0.45
+        },
+        {
+          "frames": 3,
+          "duration": 0.18
+        },
+        {
+          "frames": 12,
+          "duration": 1.4
+        },
+        {
+          "frames": 3,
+          "duration": 0.25
+        },
+        {
+          "frames": 8,
+          "duration": 2.0
+        },
+        {
+          "frames": 5,
+          "duration": 0.35
+        }
+      ],
+      "widthPixels": 236,
+      "heightPixels": 262
+    },
+    {
+      "key": "gaze_n",
+      "attack": "gaze",
+      "direction": "n",
+      "frameCount": 30,
+      "canvas": [
+        512,
+        512
+      ],
+      "pivot": [
+        0.5,
+        0.2890625
+      ],
+      "parts": [
+        {
+          "frames": 10,
+          "duration": 0.7
+        },
+        {
+          "frames": 12,
+          "duration": 3.0
+        },
+        {
+          "frames": 8,
+          "duration": 0.55
+        }
+      ],
+      "widthPixels": 224,
+      "heightPixels": 363
+    },
+    {
+      "key": "gaze_s",
+      "attack": "gaze",
+      "direction": "s",
+      "frameCount": 30,
+      "canvas": [
+        512,
+        512
+      ],
+      "pivot": [
+        0.5,
+        0.2890625
+      ],
+      "parts": [
+        {
+          "frames": 10,
+          "duration": 0.7
+        },
+        {
+          "frames": 12,
+          "duration": 3.0
+        },
+        {
+          "frames": 8,
+          "duration": 0.55
+        }
+      ],
+      "widthPixels": 280,
+      "heightPixels": 367
+    },
+    {
+      "key": "gaze_e",
+      "attack": "gaze",
+      "direction": "e",
+      "frameCount": 30,
+      "canvas": [
+        512,
+        512
+      ],
+      "pivot": [
+        0.5,
+        0.2890625
+      ],
+      "parts": [
+        {
+          "frames": 10,
+          "duration": 0.7
+        },
+        {
+          "frames": 12,
+          "duration": 3.0
+        },
+        {
+          "frames": 8,
+          "duration": 0.55
+        }
+      ],
+      "widthPixels": 366,
+      "heightPixels": 223
+    }
+  ],
+  "effects": [
+    {
+      "key": "fx_warning",
+      "attack": null,
+      "direction": null,
+      "frameCount": 10,
+      "canvas": [
+        512,
+        256
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "parts": [
+        {
+          "frames": 10,
+          "duration": 0.95
+        }
+      ],
+      "widthPixels": 151,
+      "heightPixels": 47
+    },
+    {
+      "key": "fx_impact",
+      "attack": null,
+      "direction": null,
+      "frameCount": 13,
+      "canvas": [
+        512,
+        256
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "parts": [
+        {
+          "frames": 13,
+          "duration": 0.55
+        }
+      ],
+      "widthPixels": 194,
+      "heightPixels": 115
+    }
+  ]
+}

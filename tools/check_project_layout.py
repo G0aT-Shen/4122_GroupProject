@@ -97,7 +97,7 @@ AUTHORITIES = {
     'gdd/design/art/像素美术与UI风格圣经.md': [],
     'docs/current-baseline.md': ['6000.6.2f1', '种子房图首片'],
     'docs/handoffs/DEVELOPMENT.md': ['2026-10-05'],
-    'docs/core-flow.md': ['San≥40', 'Schema4'],
+    'docs/core-flow.md': ['San≥40', 'Schema5'],
     'docs/development/home-archive-save-current-standards.md': [],
     'docs/development/房图与赐福接口.md': ['三位神明', '1.5'],
     'docs/decisions/ADR-0015-blessing-reward-selection.md': [],

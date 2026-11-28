@@ -188,6 +188,12 @@ namespace Whisper.Tests.PlayMode
             Assert.That(Body.simulated, Is.False);
             Assert.That(Controller.ControlsEnabled, Is.False);
             Assert.That(_campaign.PlayerInput.UiActive, Is.True);
+            var heldPicture = _bridge.Movies.GetComponentsInChildren<UnityEngine.UI.RawImage>(true).Single(picture => picture.name == "Silent movie");
+            Assert.That(heldPicture.isActiveAndEnabled, Is.True, "Keep the authored seated pose behind the dialogue window.");
+            Assert.That(heldPicture.canvas.sortingOrder, Is.LessThan(_bridge.Facilities.ConversationView.GetComponentInParent<Canvas>().sortingOrder));
+            Assert.That(Departure.UsesMapPresentation, Is.False);
+            Assert.That(_bridge.Movies.Busy, Is.False);
+            Assert.That(_campaign.RoomCamera.orthographicSize, Is.GreaterThan(10), "Retain the whole home map during the conversation.");
 
             _bridge.Facilities.Close();
             yield return Until(() => !Departure.Busy, 4, "Disembarking after closing the conversation");
@@ -201,6 +207,7 @@ namespace Whisper.Tests.PlayMode
             Assert.That(Vector3.Distance(home.Boat.position, boat), Is.LessThan(.001f));
             Assert.That(Vector3.Distance(home.Ferryman.position, ferryman), Is.LessThan(.001f));
             Assert.That(_runStarts, Is.Zero);
+            Assert.That(heldPicture.isActiveAndEnabled, Is.False, "Leaving the boat releases the seated presentation.");
         }
 
         [UnityTest]
@@ -224,6 +231,48 @@ namespace Whisper.Tests.PlayMode
             Assert.That(callbackCount, Is.Zero);
             Assert.That(_runStarts, Is.Zero);
             Assert.That(_bridge.Progress.State.ActiveRunId, Is.Empty);
+        }
+
+        [UnityTest]
+        public IEnumerator ClosingConversationBeforeItsFirstRenderedFrameCancelsPendingVoice()
+        {
+            _bridge.Facilities.OpenNpc("doctor");
+            Assert.That(_bridge.Facilities.ConversationOpen, Is.True);
+            Assert.That(_campaign.Soundscape.VoiceSource.isPlaying, Is.False);
+            _bridge.Facilities.Close();
+            yield return null; yield return null;
+            Assert.That(_campaign.Soundscape.VoiceSource.isPlaying, Is.False);
+        }
+
+        [UnityTest]
+        public IEnumerator FailedDepartureCannotReenterUntilFadeCompletesAndCanThenCancelRetry()
+        {
+            yield return BoardThroughStation();
+            var backup = _profileDirectory + ".blocked-backup";
+            Directory.Move(_profileDirectory, backup);
+            File.WriteAllText(_profileDirectory, "Temporary departure save failure");
+            try
+            {
+                Assert.That(Departure.Depart(), Is.True);
+                yield return Until(() => Departure.Phase == HomeDepartureSequence.DeparturePhase.Arriving, 24, "Failed departure arrival");
+                Assert.That(_bridge.InHome, Is.True);
+                Assert.That(Departure.Board(null), Is.False, "A retry cannot replace the still-running fade coroutine.");
+                Assert.That(Controller.ControlsEnabled, Is.False);
+                yield return Until(() => !Departure.Busy, 3, "Failed departure fade completion");
+                Assert.That(_runStarts, Is.Zero);
+                Assert.That(_bridge.Progress.State.ActiveRunId, Is.Empty);
+                Assert.That(Departure.Board(null), Is.True);
+                Departure.Cancel();
+                yield return new WaitForSecondsRealtime(.8f);
+                Assert.That(Departure.Phase, Is.EqualTo(HomeDepartureSequence.DeparturePhase.Idle));
+                Assert.That(Body.simulated, Is.True);
+                Assert.That(Controller.ControlsEnabled, Is.True);
+            }
+            finally
+            {
+                if (File.Exists(_profileDirectory)) File.Delete(_profileDirectory);
+                if (Directory.Exists(backup)) Directory.Move(backup, _profileDirectory);
+            }
         }
 
         [UnityTest]
@@ -308,7 +357,26 @@ namespace Whisper.Tests.PlayMode
             Assert.That(_bridge.Progress.State.ActiveRunId, Is.Empty, "The run must not commit before the sailing arrival.");
             Assert.That(_runStarts, Is.Zero);
 
-            yield return Until(() => !_bridge.InHome && !Departure.Busy, 8, "Sailing arrival");
+            yield return null;
+            Assert.That(_bridge.Movies.CurrentMovie, Is.EqualTo("c05_depart"));
+            Assert.That(_campaign.Soundscape.VoiceSource.isPlaying, Is.False, "Departing must stop the seated voice and start no new voice.");
+            var sailingMovies = new System.Collections.Generic.List<string>();
+            var sailingBegan = Time.realtimeSinceStartup;
+            while (Departure.Phase == HomeDepartureSequence.DeparturePhase.Sailing && Time.realtimeSinceStartup - sailingBegan < 24)
+            {
+                var movie = _bridge.Movies.CurrentMovie;
+                if (movie != null && (sailingMovies.Count == 0 || sailingMovies[sailingMovies.Count - 1] != movie)) sailingMovies.Add(movie);
+                Assert.That(_campaign.Soundscape.VoiceSource.isPlaying, Is.False);
+                if (Time.realtimeSinceStartup - sailingBegan > 1.5f)
+                {
+                    Assert.That(_campaign.Music.CurrentCue, Is.EqualTo(CampaignMusicCue.Exploration));
+                    Assert.That(_campaign.Music.ActiveSource.isPlaying, Is.True);
+                    Assert.That(_campaign.Music.ActiveSource.volume, Is.EqualTo(PresentationSettings.MusicVolume).Within(.01f));
+                }
+                yield return null;
+            }
+            Assert.That(sailingMovies, Is.EqualTo(new[] { "c05_depart", "c06_arrive" }));
+            yield return Until(() => !_bridge.InHome && !Departure.Busy, 24, "Sailing arrival");
             Assert.That(_campaign.CurrentNodeId, Is.EqualTo(RoomGraph.EntranceId));
             Assert.That(_campaign.BlessingRewardReady, Is.True, "The first blessing waits in the courtyard for a world interaction.");
             Assert.That(_campaign.BlessingChoiceOpen, Is.False);
@@ -359,11 +427,28 @@ namespace Whisper.Tests.PlayMode
             Physics2D.SyncTransforms();
             Assert.That(_bridge.Home.TryInteract(), Is.True);
             Assert.That(Departure.Phase, Is.EqualTo(HomeDepartureSequence.DeparturePhase.Boarding));
+            Assert.That(_campaign.Soundscape.VoiceSource.isPlaying, Is.False, "Boarding owns no voice turn.");
+            yield return new WaitForSecondsRealtime(.5f);
+            Assert.That(_bridge.Facilities.ConversationOpen, Is.False);
+            Assert.That(_campaign.Soundscape.VoiceSource.isPlaying, Is.False);
             Assert.That(_bridge.Home.TryInteract(), Is.False, "Home interactions are suspended during boarding.");
             Assert.That(_bridge.Progress.State.ActiveRunId, Is.Empty);
-            yield return Until(() => Departure.AwaitingDeparture && _bridge.Facilities.MenuOpen, 8, "Boarding and seated conversation");
+            var observedMovies = new System.Collections.Generic.List<string>();
+            var boardingDeadline = Time.realtimeSinceStartup + 28;
+            while (!Departure.AwaitingDeparture && Time.realtimeSinceStartup < boardingDeadline)
+            {
+                var movie = _bridge.Movies.CurrentMovie;
+                if (movie != null && (observedMovies.Count == 0 || observedMovies[observedMovies.Count - 1] != movie)) observedMovies.Add(movie);
+                Assert.That(_bridge.Facilities.ConversationOpen, Is.False, "The dialogue waits for both boarding and sitting to finish.");
+                Assert.That(_campaign.Soundscape.VoiceSource.isPlaying, Is.False, "Authored boarding and sitting have no NPC voice.");
+                yield return null;
+            }
+            Assert.That(observedMovies, Is.EqualTo(new[] { "c03_board", "c04_sit" }));
+            yield return Until(() => Departure.AwaitingDeparture && _bridge.Facilities.MenuOpen, 28, "Boarding and seated conversation");
             Assert.That(_bridge.Facilities.ConversationOpen, Is.True);
             yield return null;
+            yield return null;
+            Assert.That(_campaign.Soundscape.VoiceSource.isPlaying, Is.True, "Only the rendered NPC dialogue starts its recording.");
             yield return new WaitForSecondsRealtime(.21f);
             _bridge.Facilities.ConversationView.ContinueButton.onClick.Invoke();
             yield return Until(() => _bridge.Facilities.View.IsOpen, 3, "Ferryman preparation details after conversation");

@@ -26,7 +26,7 @@ namespace Whisper.Tests.PlayMode
         private Keyboard _keyboard;
         private Gamepad _gamepad;
         private string _profileDirectory, _profilePath, _previousPath;
-        private bool _previousEnabled, _previousShowStartMenu;
+        private bool _previousEnabled, _previousShowStartMenu, _previousShowOpeningFilm;
         private int _runStarts;
         private InputSettings.BackgroundBehavior _background;
 #if UNITY_EDITOR
@@ -42,11 +42,13 @@ namespace Whisper.Tests.PlayMode
         {
             _previousEnabled = NarrativeRuntimeOptions.Enabled;
             _previousShowStartMenu = NarrativeRuntimeOptions.ShowStartMenu;
+            _previousShowOpeningFilm = NarrativeRuntimeOptions.ShowOpeningFilm;
             _previousPath = NarrativeRuntimeOptions.ProfilePathOverride;
             _profileDirectory = Path.Combine(Path.GetTempPath(), "WhisperStartMenuTests", Guid.NewGuid().ToString("N"));
             _profilePath = Path.Combine(_profileDirectory, "progress.json");
             NarrativeRuntimeOptions.Enabled = true;
             NarrativeRuntimeOptions.ShowStartMenu = true;
+            NarrativeRuntimeOptions.ShowOpeningFilm = false; // This fixture exercises the menu independently of the opening film.
             NarrativeRuntimeOptions.ProfilePathOverride = _profilePath;
             Time.timeScale = 1;
             _background = InputSystem.settings.backgroundBehavior;
@@ -98,6 +100,7 @@ namespace Whisper.Tests.PlayMode
             {
                 NarrativeRuntimeOptions.Enabled = _previousEnabled;
                 NarrativeRuntimeOptions.ShowStartMenu = _previousShowStartMenu;
+                NarrativeRuntimeOptions.ShowOpeningFilm = _previousShowOpeningFilm;
                 NarrativeRuntimeOptions.ProfilePathOverride = _previousPath;
                 if (_keyboard != null) InputSystem.RemoveDevice(_keyboard);
                 if (_gamepad != null) InputSystem.RemoveDevice(_gamepad);
@@ -165,6 +168,56 @@ namespace Whisper.Tests.PlayMode
             Assert.That(Departure.Phase, Is.EqualTo(HomeDepartureSequence.DeparturePhase.Idle));
             Assert.That(Time.timeScale, Is.EqualTo(1));
             AssertNoRun();
+        }
+
+        [UnityTest]
+        public IEnumerator PauseCanCancelThenBankOneExpeditionAndReturnToTheTitle()
+        {
+            yield return ReleaseInputs();
+            Menu.StartButton.onClick.Invoke();
+            yield return null;
+            _campaign.StartSeededRun(473);
+            yield return null;
+            var hud = _campaign.GetComponentInChildren<CampaignHudController>();
+            var earned = _bridge.Progress.State.OraclePages;
+            Assert.That(_bridge.Progress.RecordFirstCombatClear(), Is.True);
+            var id = _bridge.Progress.State.ActiveRunId;
+            UnityEngine.UI.Button Control(string name) =>
+                hud.Root.GetComponentsInChildren<UnityEngine.UI.Button>().Single(b => b.name == name);
+
+            InputSystem.QueueStateEvent(_keyboard, new KeyboardState(Key.Escape));
+            yield return null;
+            yield return ReleaseInputs();
+            Control("ReturnToTitle").onClick.Invoke();
+            yield return null;
+            Assert.That(hud.FocusedControlName, Is.EqualTo("modalCancel"));
+            Control("modalCancel").onClick.Invoke();
+            yield return null;
+            Assert.That(_bridge.Progress.State.ActiveRunId, Is.EqualTo(id));
+            Assert.That(_campaign.PresentationMenuOpen, Is.False, "Keep playing resumes the current expedition.");
+            InputSystem.QueueStateEvent(_keyboard, new KeyboardState(Key.Escape));
+            yield return null;
+            yield return ReleaseInputs();
+            Control("ReturnToTitle").onClick.Invoke();
+            yield return null;
+            var confirm = Control("Choice");
+            confirm.onClick.Invoke();
+            confirm.onClick.Invoke();
+            yield return null;
+            AssertTitleLock();
+            Assert.That(_bridge.InHome, Is.True);
+            var saved = new NarrativeProgressStore(_profilePath).Load();
+            Assert.That(saved.ActiveRunId, Is.Empty);
+            Assert.That(saved.LastRunEndReason, Is.EqualTo("Interrupted"));
+            Assert.That(saved.SettledRunIds.Count(x => x == id), Is.EqualTo(1));
+            Assert.That(saved.OraclePages, Is.EqualTo(earned + 1));
+            yield return ReleaseInputs();
+            Menu.StartButton.onClick.Invoke();
+            yield return null;
+            Assert.That(Menu.IsOpen, Is.False);
+            Assert.That(_campaign.PresentationMenuOpen, Is.False);
+            Assert.That(_campaign.StartNextDeparture(), Is.True);
+            Assert.That(_bridge.Progress.State.ActiveRunId, Is.Not.EqualTo(id));
         }
 
         [UnityTest]

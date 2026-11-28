@@ -7,7 +7,7 @@ namespace Whisper.Narrative
 {
     public sealed class NarrativeProgressStore : INarrativeProgressStore
     {
-        public const int CurrentSchemaVersion = 4;
+        public const int CurrentSchemaVersion = 5;
         public const string SaveFormat = "Whisper.NarrativeProgress";
         public string FilePath { get; }
         public bool WritesBlocked { get; private set; }
@@ -131,6 +131,8 @@ namespace Whisper.Narrative
                 // existing names and growth survive, while each god's new dialogue starts at its first encounter.
                 if (envelope.schemaVersion < 1 || envelope.schemaVersion > CurrentSchemaVersion || !Valid(envelope.data))
                 { error = "永久档案版本或进度无效。"; return false; }
+                // Existing saves predate the film. Only a newly created v5 profile needs the opening.
+                if (envelope.schemaVersion < 5) envelope.data.openingPresentationStage = 2;
                 progress = new NarrativeProgress(envelope.data);
                 return true;
             }
@@ -145,7 +147,8 @@ namespace Whisper.Narrative
 
         private static bool Valid(NarrativeProgressData data)
         {
-            if (data == null || data.deathCount < 0 || data.oraclePages < 0 || data.sanUpgrade < 0 || data.sanUpgrade > 1 ||
+            if (data == null || data.openingPresentationStage < 0 || data.openingPresentationStage > 2 ||
+                data.deathCount < 0 || data.oraclePages < 0 || data.sanUpgrade < 0 || data.sanUpgrade > 1 ||
                 data.deepResidue < 0 || data.activeRunDeepResidue < 0 || data.lastRunDeepResidue < 0 ||
                 data.prostheticArmLevel < 0 || data.prostheticArmLevel > 3 || data.prostheticLegLevel < 0 || data.prostheticLegLevel > 3 ||
                 data.prostheticHeartLevel < 0 || data.prostheticHeartLevel > 3 ||

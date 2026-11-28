@@ -121,6 +121,8 @@ namespace Whisper.Levels
         public HarborSoundscape Soundscape { get; private set; }
         public CampaignMusic Music { get; private set; }
         public DrownedPortBoss ActiveBoss { get; private set; }
+        public BishopPhaseTransitions BossTransitions { get; private set; }
+        public bool BossTransitionActive => BossTransitions != null && BossTransitions.Busy;
         public CampaignNarrativeBridge Narrative { get; private set; }
         public ProstheticCombatRuntime Prosthetics { get; private set; }
         public bool InHome => Narrative != null && Narrative.InHome;
@@ -136,6 +138,10 @@ namespace Whisper.Levels
         public bool BlessingRewardReady => _preparedBlessingReward != null && !RoomCleared &&
             _blessings != null && !_blessings.IsClaimed(_currentNodeId);
         public bool BlessingPresentationActive => _blessingPresentation;
+        public bool InRegularCombatRoom => !InHome && (CurrentRoom == "combat" || CurrentRoom == "elite");
+        public bool UsesCompactRoomHud => !InHome && (InRegularCombatRoom || CurrentRoom == "entrance" || Victory);
+        public bool RoomHasMist => _encounter?.HasRoomMist == true;
+        public bool InBossFight => !InHome && CurrentRoom == "boss" && ActiveBoss != null && !RoomCleared && !Victory;
         public bool BossDialogueActive => Narrative?.BossDialogueActive ?? false;
         public IReadOnlyList<RoomSupplyOffer> SupplyOptions => RoomSupplyOffer.For(CurrentRoom);
         public event Action RoomSupplyChanged;
@@ -177,6 +183,7 @@ namespace Whisper.Levels
         public bool RoomChoiceOpen => _choiceOpen;
         public string RoomTitle => InHome ? HomeTitle : _room?.name ?? "";
         public int Wave => _wave;
+        public bool NoticeDuplicatesRoomHud { get; private set; }
         public string Notice => Time.unscaledTime < _noticeUntil ? _notice : "";
         public string InteractionHint
         {
@@ -192,7 +199,7 @@ namespace Whisper.Levels
                 if (_courtyard != null && !string.IsNullOrEmpty(_courtyard.InteractionHint)) return _courtyard.InteractionHint;
                 if (RoomCleared) return "靠近出口按 E 选择下一间房";
                 if (BlessingRewardReady) return "靠近赐福，按 E 接受";
-                return IsCombatRoom(CurrentRoom) ? "击败所有敌人，领取战后赐福" : "靠近房间地点按 E 调查";
+                return IsCombatRoom(CurrentRoom) ? "" : "靠近房间地点按 E 调查";
             }
         }
         private CampaignHudController _runtimeHud;
@@ -271,6 +278,7 @@ namespace Whisper.Levels
         private void Start()
         {
             if (!enabled) return;
+            BossTransitions = BishopPhaseTransitions.Install(this);
             Prosthetics = player.GetComponent<ProstheticCombatRuntime>();
             if (Prosthetics == null) Prosthetics = player.AddComponent<ProstheticCombatRuntime>();
             _blessingRuntime=player.GetComponent<BlessingCombatRuntime>();
@@ -391,13 +399,14 @@ namespace Whisper.Levels
             var numberPressed = -1;
             for (var i = 0; i < 9; i++)
                 if (Pressed(keyboard == null ? null : keyboard[(Key)((int)Key.Digit1 + i)], 3 + i)) numberPressed = i;
+            if (BossTransitionActive) { ConsumePresentationInput(); return; }
             if (Narrative != null && Narrative.HandleInput(keyboard)) return;
             if (_room == null) return;
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             if (Pressed(keyboard?.f8Key, 12)) { _debugOpen = !_debugOpen; RefreshControls(); }
             if (_debugOpen) return;
 #endif
-            if (_presentationMenu || _blessingPresentation || BossDialogueActive || RoomSupplyOpen || _presentationInputFrame == Time.frameCount) return;
+            if (_presentationMenu || _blessingPresentation || BossDialogueActive || BossTransitionActive || RoomSupplyOpen || _presentationInputFrame == Time.frameCount) return;
             if (_health.IsDead || (_victory && !PostVictoryInvestigation))
             {
                 if (restart) Restart();
@@ -522,6 +531,12 @@ namespace Whisper.Levels
                 FrameArtwork(true);
             }
             else roomCamera.orthographicSize = _room.canvasPx[1] / 32f + 1.25f;
+            if (RoomHasMist && !SanRecoveryVisit)
+            {
+                var half = ToWorld(new Vector2(_room.canvasPx[0], 0));
+                var mistBounds = _coverArtwork ? _artBounds : new Bounds(Vector3.zero, (Vector3)half * 2);
+                RoomMist.Create(_roomInstance.transform, mistBounds);
+            }
             _wave = 0;
             _notice = "";
             RefreshControls();
@@ -623,12 +638,14 @@ namespace Whisper.Levels
             _exitTriggers.Clear(); _exitTriggers.AddRange(saved.Exits);
             _livingEnemies.Clear();
             foreach (var pair in saved.Enemies)
-                if (pair.Key != null && !pair.Key.IsDead) { _livingEnemies.Add(pair.Key, pair.Value); pair.Key.Died += pair.Value; }
+                if (pair.Key != null && (!pair.Key.IsDead || pair.Key.GetComponent<HarborEnemy>()?.IsTransforming == true))
+                { _livingEnemies.Add(pair.Key, pair.Value); pair.Key.Died += pair.Value; }
             SanRecoveryVisit = false; _interruptedRoom = null;
             player.transform.position = saved.PlayerPosition;
             roomCamera.transform.position = saved.CameraPosition; roomCamera.orthographicSize = saved.CameraSize; roomCamera.rect = saved.CameraRect;
             player.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
             _roomInstance.SetActive(true);
+            BossTransitions?.Bind(ActiveBoss);
             ActiveBoss?.ResumeAfterSanCollapse();
             _blessingRuntime?.BeginRoom(_currentNodeId, _roomInstance.transform);
             foreach (var enemy in _livingEnemies.Keys) _blessingRuntime?.RegisterEnemy(enemy);
@@ -708,7 +725,7 @@ namespace Whisper.Levels
                     }
                 if (_room.id == ChapelPipeNetwork.RoomId)
                     ChapelPipeNetwork.AddBellFootprint(root.transform, ToWorld, navigationObstacles);
-                if (_roomInstance.GetComponent<ExpansionRoomArtwork>() != null)
+                if (IsCombatRoom(CurrentRoom) || _roomInstance.GetComponent<ExpansionRoomArtwork>() != null)
                 {
                     var outer = new Vector2[_room.walkablePolygonPx.Length];
                     Array.Copy(points, outer, outer.Length);
@@ -741,6 +758,7 @@ namespace Whisper.Levels
                 new Vector2(0, centerY - halfY), new Vector2(-halfX, centerY),
                 new Vector2(0, centerY + halfY)
             };
+            var blockedCells = new List<Vector2[]>();
             var rows = csv.Split(new[] {'\r', '\n'}, StringSplitOptions.RemoveEmptyEntries);
             for (var v = 1; v < rows.Length - 1; v++)
             {
@@ -763,8 +781,11 @@ namespace Whisper.Levels
                         new Vector2(0, .38f), new Vector2(.9f, 0),
                         new Vector2(0, -.38f), new Vector2(-.9f, 0)
                     };
+                    blockedCells.Add(Array.ConvertAll(footprint.points, point => point + (Vector2)obstacle.transform.position));
                 }
             }
+            if (IsCombatRoom(CurrentRoom))
+                _roomInstance.AddComponent<RoomNavigation2D>().Configure(boundary.points, blockedCells.ToArray());
         }
 
         private static bool IsCombatRoom(string id) => id == "combat" || id == "elite" || id == "boss";
@@ -776,40 +797,146 @@ namespace Whisper.Levels
             var boss = CurrentRoom == "boss";
             var elite = CurrentRoom == "elite";
             var count = _encounter.Waves[_wave - 1];
-            var markers = _room.markers.enemies;
-            for (var i = 0; i < count; i++)
+            var positions = boss ? new List<Vector2> { ToWorld(_room.markers.bishop.screenFootPx) } :
+                FindWaveSpawns(count, elite && _wave == 1);
+            var clearPoints = RoomHasMist ? InteractionClearPoints() : null;
+            for (var i = 0; i < positions.Count; i++)
             {
-                var enemy = Instantiate(enemyTemplate, _roomInstance.transform);
-                enemy.name = boss ? "Drowned Bishop" : elite && _wave == 1 && i == 0 ? "Bell Keeper" : "Drowned " + _wave + "-" + (i + 1);
-                var marker = boss ? _room.markers.bishop : elite && _wave == 1 && i == 0
-                    ? _room.markers.elite : markers[_encounter.SpawnMarker(_wave, i, markers.Length)];
-                enemy.transform.position = ToWorld(marker.screenFootPx);
-                var appearance = enemy.GetComponent<SpriteRenderer>();
-                if (appearance != null)
-                {
-                    appearance.sprite = boss ? bishopSprite : elite && _wave == 1 && i == 0 ? keeperSprite : drownedSprite;
-                    appearance.color = Color.white;
-                }
-                enemy.SetActive(true);
+                var isElite = elite && _wave == 1 && i == 0;
+                var enemy = CreateEncounterEnemy(positions[i],
+                    boss ? bossHealth : isElite ? eliteEnemyHealth : normalEnemyHealth,
+                    boss ? bishopSprite : isElite ? keeperSprite : drownedSprite, boss, isElite);
                 var health = enemy.GetComponent<Health>();
-                health.Initialize(boss ? bossHealth : elite && _wave == 1 && i == 0 ? eliteEnemyHealth : normalEnemyHealth);
-                if (boss || elite && _wave == 1 && i == 0) enemy.transform.localScale *= boss ? 2f : 1.45f;
-                var contact = enemy.GetComponent<ContactDamage>();
-                enemy.GetComponent<EnemyChaser>()?.ConfigureSanAwareness(_san, !boss);
-                if (contact != null) contact.SetElite(boss || elite && _wave == 1 && i == 0);
-                Action handler = () => OnEnemyDied(health);
-                _livingEnemies.Add(health, handler);
-                health.Died += handler;
+                if (boss) enemy.name = "Drowned Bishop";
+                else if (isElite)
+                {
+                    enemy.name = "金冠执事 · 一阶段";
+                    enemy.AddComponent<HarborEnemy>().Configure("gold", _health);
+                }
+                else if (CurrentRoom == "combat" && _wave == 1 && i == positions.Count - 1)
+                {
+                    enemy.name = "蹼裔幼体";
+                    WebbedJuvenileAttack.TryAttach(enemy, _health);
+                }
+                else if (CurrentRoom == "combat" && _currentNodeId == _graph.MainPath[0] && _wave == 2 && i == 0)
+                {
+                    enemy.name = "海德拉产卵母体";
+                    enemy.AddComponent<HarborEnemy>().Configure("mother", _health, SpawnDreamMaggot);
+                }
+                else
+                {
+                    var poolIndex = CurrentRoom == "combat" && _wave == 1 ? i % 2 : i % 3;
+                    var kind = poolIndex switch { 0 => "drowned", 1 => "echo", _ => "webbed" };
+                    enemy.name = kind switch { "drowned" => "溺名者", "echo" => "雾礁应声者", _ => "蹼裔幼体" };
+                    if (kind == "webbed") WebbedJuvenileAttack.TryAttach(enemy, _health);
+                    else enemy.AddComponent<HarborEnemy>().Configure(kind, _health);
+                }
+                RegisterEncounterEnemy(health);
                 MistRevealRoomContent.ConfigureEnemy(_roomInstance.transform, health, _health, _wave, i,
-                    CurrentRoom == "combat", _currentNodeId, InteractionClearPoints());
-                _blessingRuntime?.RegisterEnemy(health);
+                    RoomHasMist, _currentNodeId, clearPoints);
                 if (boss)
                 {
                     ActiveBoss = enemy.AddComponent<DrownedPortBoss>();
                     ActiveBoss.Initialize(_health);
+                    BossTransitions?.Bind(ActiveBoss);
                 }
             }
-            Say(boss ? "潮蚀主教苏醒了" : _encounter.Name + " · 第 " + _wave + "/" + TotalWaves + " 波", 2.2f);
+            if (positions.Count == 0) { AdvanceClearedWave(); return; }
+            Say(boss ? "潮蚀主教苏醒了" : _encounter.Name + " · 第 " + _wave + "/" + TotalWaves + " 波", 2.2f, boss || _wave == 1);
+        }
+
+        private List<Vector2> FindWaveSpawns(int count, bool includesElite)
+        {
+            var random = _encounter.SpawnRandom(_wave);
+            var markers = new List<Marker>(_room.markers.enemies ?? Array.Empty<Marker>());
+            if (includesElite) markers.Add(_room.markers.elite);
+            var anchors = new List<Vector2>();
+            foreach (var marker in markers)
+                if (marker?.screenFootPx != null) anchors.Add(ToWorld(marker.screenFootPx));
+            var result = new List<Vector2>(count);
+            if (anchors.Count == 0) return result;
+            var nav = _roomInstance.GetComponent<RoomNavigation2D>();
+            var playerPosition = (Vector2)player.transform.position;
+            var reserved = InteractionClearPoints();
+            var colliders = new Collider2D[16];
+            var filter = new ContactFilter2D { useTriggers = false };
+            var path = new List<Vector2>();
+            Physics2D.SyncTransforms();
+            for (int slot = 0; slot < count; slot++)
+            {
+                // Try offsets around authored positions, then widen the search before falling back to the anchors.
+                int first = random.Next(anchors.Count);
+                for (int attempt = 0; attempt < 84 + anchors.Count; attempt++)
+                {
+                    var anchor = anchors[(first + attempt) % anchors.Count];
+                    float angle = (float)random.NextDouble() * 2 * Mathf.PI;
+                    float distance = attempt < 42 ? Mathf.Lerp(.25f, 2.2f, (float)random.NextDouble()) :
+                        attempt < 84 ? Mathf.Lerp(1f, 4f, (float)random.NextDouble()) : 0f;
+                    var point = anchor + new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * distance;
+                    var center = point + Vector2.up * .08f;
+                    const float radius = .5f;
+                    float playerClearance = attempt < 42 ? 2.4f : 1.35f;
+                    if ((point - playerPosition).sqrMagnitude < playerClearance * playerClearance ||
+                        result.Exists(other => (other - point).sqrMagnitude < 1.15f * 1.15f) ||
+                        Array.Exists(reserved, other => (other - point).sqrMagnitude < .95f * .95f)) continue;
+                    if (nav != null && (!nav.IsWalkable(center, radius) ||
+                        !nav.TryFindPath(center, playerPosition, radius, path))) continue;
+                    if (Physics2D.OverlapCircle(center, radius, filter, colliders) != 0) continue;
+                    result.Add(point);
+                    break;
+                }
+            }
+            return result;
+        }
+
+        private GameObject CreateEncounterEnemy(Vector2 position, int maximum, Sprite sprite, bool boss, bool elite)
+        {
+            var enemy = Instantiate(enemyTemplate, _roomInstance.transform);
+            enemy.transform.position = new Vector3(position.x, position.y, enemyTemplate.transform.position.z);
+            if (enemy.TryGetComponent<SpriteRenderer>(out var renderer))
+            {
+                renderer.sprite = sprite;
+                renderer.color = Color.white;
+            }
+            enemy.SetActive(true);
+            enemy.GetComponent<Health>().Initialize(maximum);
+            enemy.GetComponent<EnemyChaser>()?.ConfigureSanAwareness(_san, !boss);
+            enemy.GetComponent<ContactDamage>()?.SetElite(boss || elite);
+            if (boss) enemy.transform.localScale *= 2f;
+            return enemy;
+        }
+
+        private void RegisterEncounterEnemy(Health health)
+        {
+            Action handler = () => OnEnemyDied(health);
+            _livingEnemies.Add(health, handler);
+            health.Died += handler;
+            _blessingRuntime?.RegisterEnemy(health);
+        }
+
+        private Health SpawnDreamMaggot(HarborEnemy mother, Vector2 position)
+        {
+            if (_roomInstance == null || mother.transform.parent != _roomInstance.transform ||
+                !mother.IsProducing || !_livingEnemies.ContainsKey(mother.GetComponent<Health>())) return null;
+            var nav = _roomInstance.GetComponent<RoomNavigation2D>();
+            const float radius = .18f;
+            for (int i = 0; i < 13; i++)
+            {
+                float angle = i * Mathf.PI / 3f;
+                float distance = i == 0 ? 0 : i <= 6 ? .48f : .84f;
+                var candidate = position + new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * distance;
+                var centre = candidate + Vector2.up * .08f;
+                if (nav != null && nav.IsConfigured && !nav.IsWalkable(centre, radius)) continue;
+                var colliders = Physics2D.OverlapCircleAll(centre, radius);
+                if (Array.Exists(colliders, collider => !collider.isTrigger)) continue;
+                var enemy = CreateEncounterEnemy(candidate, Mathf.Max(1, normalEnemyHealth / 3), drownedSprite, false, false);
+                enemy.name = "拉莱耶梦蛆";
+                enemy.AddComponent<HarborEnemy>().Configure("dream", _health);
+                var health = enemy.GetComponent<Health>();
+                RegisterEncounterEnemy(health);
+                return health;
+            }
+            return null;
         }
 
         private Vector2[] InteractionClearPoints()
@@ -829,10 +956,16 @@ namespace Whisper.Levels
         private void OnEnemyDied(Health enemy)
         {
             if (!_livingEnemies.TryGetValue(enemy, out var handler)) return;
+            if (enemy.TryGetComponent<HarborEnemy>(out var actor) && actor.BeginTransformation()) return;
             enemy.Died -= handler;
             _livingEnemies.Remove(enemy);
             enemy.gameObject.SetActive(false);
             if (_livingEnemies.Count > 0) return;
+            AdvanceClearedWave();
+        }
+
+        private void AdvanceClearedWave()
+        {
             if (CurrentRoom == "boss") { Narrative?.BossDefeated(); PrepareBlessingReward(); return; }
             if (_wave < TotalWaves) SpawnWave();
             else { Narrative?.CombatCleared(CurrentRoom); PrepareBlessingReward(); }
@@ -840,6 +973,7 @@ namespace Whisper.Levels
 
         private void UnsubscribeEnemies()
         {
+            BossTransitions?.Unbind();
             ActiveBoss = null;
             foreach (var pair in _livingEnemies) if (pair.Key != null) pair.Key.Died -= pair.Value;
             _livingEnemies.Clear();
@@ -890,12 +1024,12 @@ namespace Whisper.Levels
                     Say("潮蚀主教已被击败", 10f);
                     return;
             }
-            Say("房间已完成，靠近出口按 E", 3.5f);
+            Say("房间已完成，靠近出口按 E", 3.5f, true);
         }
 
         public bool OpenRoomSupply()
         {
-            if (SanRecoveryVisit || SanCollapseActive || _supplyProcessing || _blessingPresentation || BossDialogueActive || _room == null || RoomCleared || _health.IsDead || _victory ||
+            if (SanRecoveryVisit || SanCollapseActive || _supplyProcessing || _blessingPresentation || BossDialogueActive || BossTransitionActive || _room == null || RoomCleared || _health.IsDead || _victory ||
                 _choiceOpen || BlessingChoiceOpen || _presentationMenu || SupplyOptions.Count == 0 ||
                 Vector2.Distance(player.transform.position, RoomInteractionPosition) > 1.6f) return false;
             _supplyOpen = true;
@@ -999,7 +1133,7 @@ namespace Whisper.Levels
 
         public bool OpenBlessingReward()
         {
-            if (SanRecoveryVisit || SanCollapseActive || _presentationMenu || _blessingPresentation || BossDialogueActive || (Narrative?.MenuOpen ?? false) ||
+            if (SanRecoveryVisit || SanCollapseActive || _presentationMenu || _blessingPresentation || BossDialogueActive || BossTransitionActive || (Narrative?.MenuOpen ?? false) ||
                 !PrepareBlessingReward()) return false;
             if (_preparedBlessingReward == null) return true;
             _blessings.OpenOffer(_currentNodeId, _preparedBlessingReward.Seed);
@@ -1018,7 +1152,7 @@ namespace Whisper.Levels
 
         public bool TryActivateBlessing(string id)
         {
-            if(_victory || SanRecoveryVisit || SanCollapseActive || _presentationMenu || _blessingPresentation || BossDialogueActive || RoomSupplyOpen || _blessingRuntime==null || ! _blessingRuntime.Has(id) || BlessingChoiceOpen || _choiceOpen) return false;
+            if(_victory || SanRecoveryVisit || SanCollapseActive || _presentationMenu || _blessingPresentation || BossDialogueActive || BossTransitionActive || RoomSupplyOpen || _blessingRuntime==null || ! _blessingRuntime.Has(id) || BlessingChoiceOpen || _choiceOpen) return false;
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             if(_debugOpen) return false;
 #endif
@@ -1050,7 +1184,7 @@ namespace Whisper.Levels
                 _choices = new[] { _interruptedRoom.NodeId };
                 _choiceOpen = true; RefreshControls(); return true;
             }
-            if (SanCollapseActive || _presentationMenu || _blessingPresentation || BossDialogueActive || RoomSupplyOpen || (Narrative?.Presenter?.MenuOpen ?? false) || _room == null || !RoomCleared || _health.IsDead || _victory || BlessingChoiceOpen) return false;
+            if (SanCollapseActive || _presentationMenu || _blessingPresentation || BossDialogueActive || BossTransitionActive || RoomSupplyOpen || (Narrative?.Presenter?.MenuOpen ?? false) || _room == null || !RoomCleared || _health.IsDead || _victory || BlessingChoiceOpen) return false;
             if (_choiceOpen) return true;
             // Reserve the one recovery until the player commits to the Boss. Opening a menu or
             // continuing deeper must never spend the only guaranteed exit from the floor.
@@ -1093,12 +1227,12 @@ namespace Whisper.Levels
                 if (_graph.GetNode(id).Depth > node.Depth && !_cleared.Contains(id)) successors.Add(RoomName(id));
             return name + (successors.Count > 0 ? "  ·  后续：" + string.Join(" / ", successors) : "  ·  路线终点");
         }
-        public void RestartRun() { if (Narrative != null) Narrative.ReturnHome(); else StartSeededRun(runSeed); }
+        public void RestartRun() { if (Narrative != null) Narrative.RequestReturnHome(); else StartSeededRun(runSeed); }
 
         public bool BeginPostVictoryInvestigation()
         {
             if (!_victory || PostVictoryInvestigation || InHome || CurrentRoom != "boss" || !RoomCleared ||
-                _health == null || _health.IsDead || SanCollapseActive || _blessingPresentation || BossDialogueActive || BlessingChoiceOpen ||
+                _health == null || _health.IsDead || SanCollapseActive || _blessingPresentation || BossDialogueActive || BossTransitionActive || BlessingChoiceOpen ||
                 _presentationMenu || RoomSupplyOpen || (Narrative?.MenuOpen ?? false)) return false;
             PostVictoryInvestigation = true;
             ConsumePresentationInput();
@@ -1158,7 +1292,7 @@ namespace Whisper.Levels
 
         private void RefreshControls()
         {
-            var paused = SanCollapseActive || _presentationMenu || _blessingPresentation || BossDialogueActive || RoomSupplyOpen || _choiceOpen || BlessingChoiceOpen || (Narrative?.MenuOpen ?? false);
+            var paused = SanCollapseActive || _presentationMenu || _blessingPresentation || BossDialogueActive || BossTransitionActive || RoomSupplyOpen || _choiceOpen || BlessingChoiceOpen || (Narrative?.MenuOpen ?? false) || (Narrative?.MovieSequenceActive ?? false);
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             paused |= _debugOpen;
 #endif
@@ -1173,14 +1307,29 @@ namespace Whisper.Levels
         private void Choose(int index)
         {
             if (!_choiceOpen || index < 0 || index >= _choices.Length) return;
-            TryTravelTo(_choices[index]);
+            RequestTravelTo(_choices[index]);
+        }
+
+        public bool RequestTravelTo(string nodeId)
+        {
+            if ((Narrative?.Travelling ?? false) || !CanTravelTo(nodeId)) return false;
+            if (Narrative?.PresentRoomTravel(nodeId) == true) return true;
+            return TryTravelTo(nodeId);
+        }
+
+        internal void PreloadTravelEnemyTextures(string nodeId)
+        {
+            if (SanRecoveryVisit || !CanTravelTo(nodeId) || _graph.GetNode(nodeId).Kind != RoomKind.Combat) return;
+            // Ordinary first waves alternate drowned and echo, with a webbed juvenile in the final slot.
+            HarborEnemyFrames.PreloadTexture("drowned");
+            HarborEnemyFrames.PreloadTexture("echo");
+            HarborEnemyFrames.PreloadTexture("webbed");
         }
 
         public bool TryTravelTo(string nodeId)
         {
-            if (_victory || SanCollapseActive || _presentationMenu || _blessingPresentation || BossDialogueActive || (Narrative?.Presenter?.MenuOpen ?? false) || !_choiceOpen || _health.IsDead || Array.IndexOf(_choices, nodeId) < 0) return false;
+            if (!CanTravelTo(nodeId)) return false;
             if (SanRecoveryVisit) return _interruptedRoom?.NodeId == nodeId && ResumeInterruptedRoom();
-            if (_cleared.Contains(nodeId) || _graph.GetNode(nodeId).Depth <= _graph.GetNode(_currentNodeId).Depth) return false;
             if (nodeId == RoomGraph.BossId && _san.Current < 40)
             {
                 if (!_bossRecoveryOffered || _fallbackUsed) return false;
@@ -1191,6 +1340,14 @@ namespace Whisper.Levels
             EnterRoom(nodeId);
             _input.SuppressGameplayThisFrame();
             return true;
+        }
+        private bool CanTravelTo(string nodeId)
+        {
+            if (_victory || SanCollapseActive || _presentationMenu || _blessingPresentation || BossDialogueActive || BossTransitionActive ||
+                (Narrative?.Presenter?.MenuOpen ?? false) || !_choiceOpen || _health.IsDead || Array.IndexOf(_choices, nodeId) < 0) return false;
+            if (SanRecoveryVisit) return _interruptedRoom?.NodeId == nodeId;
+            if (_cleared.Contains(nodeId) || _graph.GetNode(nodeId).Depth <= _graph.GetNode(_currentNodeId).Depth) return false;
+            return nodeId != RoomGraph.BossId || _san.Current >= 40 || (_bossRecoveryOffered && !_fallbackUsed);
         }
 
         private void OnPlayerDied()
@@ -1212,8 +1369,9 @@ namespace Whisper.Levels
             RestartRun();
         }
 
-        private void Say(string message, float seconds)
+        private void Say(string message, float seconds, bool duplicatesRoomHud = false)
         {
+            NoticeDuplicatesRoomHud = duplicatesRoomHud;
             _notice = message;
             _noticeUntil = Time.unscaledTime + seconds;
         }
@@ -1276,25 +1434,6 @@ namespace Whisper.Levels
                 if (CrispHud.Button(new Rect(viewWidth / 2f - 85, viewHeight / 2f - 3, 170, 38), Narrative != null ? "R · 回“家”" : "R · 重新开始")) Restart();
                 if (_victory && CrispHud.Button(new Rect(viewWidth / 2f - 85, viewHeight / 2f + 43, 170, 38), "调查遗留物")) BeginPostVictoryInvestigation();
             }
-            else if (BlessingChoiceOpen)
-            {
-                var offer = _blessings.PendingOffer;
-                var w = Mathf.Min(550f, viewWidth - left - right);
-                var h = 330f;
-                var x = viewWidth / 2f - w / 2f;
-                var y = viewHeight / 2f - h / 2f;
-                CrispHud.Box(new Rect(x, y, w, h), DisplayGodName(offer.God) + " · 选择一项赐福");
-                for (var i = 0; i < offer.Candidates.Count; i++)
-                {
-                    var card = offer.Candidates[i];
-                    var rarity = card.Rarity == BlessingRarity.Common ? "普通" : card.Rarity == BlessingRarity.Rare ? "稀有" : "传说";
-                    if (CrispHud.Button(new Rect(x + 20, y + 36 + 84 * i, w - 40, 36),
-                        (i + 1) + " · " + card.Name + " · " + rarity + " · 选择消耗 " + card.SelectionSanCost + " San"))
-                        TryChooseBlessing(i);
-                    CrispHud.Label(new Rect(x + 24, y + 74 + 84 * i, w - 48, 38), card.Description, _cardDescriptionStyle);
-                }
-                if (CrispHud.Button(new Rect(x + 20, y + h - 32, w - 40, 24), "Esc · 暂不领取")) _blessings.CancelPending();
-            }
             else if (_choiceOpen)
             {
                 var w = Mathf.Min(380f, viewWidth - left - right);
@@ -1315,14 +1454,17 @@ namespace Whisper.Levels
                 var hint = RoomCleared ? IsNearExit() ? "E · 选择下一间房" : "前往出口" :
                     CurrentRoom == "entrance" ? "靠近中央祭印 · E 调查" :
                     (IsCombatRoom(CurrentRoom) && ActiveEnemyCount == 0) ? "E · 领取赐福" :
-                    IsCombatRoom(CurrentRoom) ? "击败所有敌人" : "靠近发光地点并按 E";
+                    IsCombatRoom(CurrentRoom) ? "" : "靠近发光地点并按 E";
                 if (_courtyard != null && !string.IsNullOrEmpty(_courtyard.InteractionHint)) hint = _courtyard.InteractionHint;
                 var hintWidth = Mathf.Min(340f, viewWidth - left - right);
                 var hintX = viewWidth / 2f - hintWidth / 2f;
                 var hintY = viewHeight - bottom - 48f;
                 if (hintX < left + controlsWidth + 12f) hintY = controlsY - 54f;
-                CrispHud.Box(new Rect(hintX, hintY, hintWidth, 42f), GUIContent.none);
-                CrispHud.Label(new Rect(hintX + 8f, hintY + 6f, hintWidth - 16f, 30f), hint, _hintStyle);
+                if (!string.IsNullOrEmpty(hint))
+                {
+                    CrispHud.Box(new Rect(hintX, hintY, hintWidth, 42f), GUIContent.none);
+                    CrispHud.Label(new Rect(hintX + 8f, hintY + 6f, hintWidth - 16f, 30f), hint, _hintStyle);
+                }
             }
             if (Time.unscaledTime < _noticeUntil)
             {
@@ -1395,8 +1537,18 @@ namespace Whisper.Levels
         public void DebugDefeatEncounter()
         {
             Narrative?.SuppressDebugProgress();
+            BossTransitions?.Unbind();
             for (var wave = 0; wave < 3 && _livingEnemies.Count > 0; wave++)
-                foreach (var enemy in new List<Health>(_livingEnemies.Keys)) enemy.ApplyDamage(int.MaxValue);
+                foreach (var enemy in new List<Health>(_livingEnemies.Keys))
+                {
+                    enemy.GetComponent<HarborEnemy>()?.FinishTransformationForDebugClear();
+                    enemy.ApplyDamage(int.MaxValue);
+                    if (enemy.GetComponent<HarborEnemy>()?.IsTransforming == true)
+                    {
+                        enemy.GetComponent<HarborEnemy>().FinishTransformationForDebugClear();
+                        enemy.ApplyDamage(int.MaxValue);
+                    }
+                }
         }
 
         private void DrawDebugPanel(float viewWidth, float top, float right)

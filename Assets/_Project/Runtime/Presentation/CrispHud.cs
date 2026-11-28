@@ -52,7 +52,7 @@ namespace Whisper.Presentation
             Mathf.Round(rect.width * Scale), Mathf.Round(rect.height * Scale));
         public static void Label(Rect rect, string text, GUIStyle style)
         {
-            text = GameLocalization.Translate(text);
+            text = GameLocalization.Present(text);
             var pixelRect = Pixels(rect);
             var resolved = Resolve(style);
             var color = resolved.normal.textColor;
@@ -61,13 +61,13 @@ namespace Whisper.Presentation
             resolved.normal.textColor = color;
             GUI.Label(pixelRect, text, resolved);
         }
-        public static void Label(Rect rect, string text) => GUI.Label(Pixels(rect), GameLocalization.Translate(text), _field);
-        public static bool Button(Rect rect, string text) => GUI.Button(Pixels(rect), GameLocalization.Translate(text), _button);
+        public static void Label(Rect rect, string text) => GUI.Label(Pixels(rect), GameLocalization.Present(text), _field);
+        public static bool Button(Rect rect, string text) => GUI.Button(Pixels(rect), GameLocalization.Present(text), _button);
         public static string TextField(Rect rect, string text) => GUI.TextField(Pixels(rect), text, _field);
         public static void Box(Rect rect, string text)
         {
             Box(rect, GUIContent.none);
-            GUI.Label(Pixels(new Rect(rect.x + 8, rect.y + 8, rect.width - 16, 28)), GameLocalization.Translate(text), _box);
+            GUI.Label(Pixels(new Rect(rect.x + 8, rect.y + 8, rect.width - 16, 28)), GameLocalization.Present(text), _box);
         }
         public static void Box(Rect rect, GUIContent content)
         {

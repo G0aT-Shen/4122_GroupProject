@@ -66,6 +66,16 @@ namespace Whisper.Presentation
             return image;
         }
 
+        public static UnityEngine.UI.RawImage Artwork(string name, Transform parent, string resource, Color tint)
+        {
+            var rect = Rect(name, parent, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
+            var image = rect.gameObject.AddComponent<UnityEngine.UI.RawImage>();
+            image.texture = Resources.Load<Texture2D>("UI/" + resource);
+            image.color = tint;
+            image.raycastTarget = false;
+            return image;
+        }
+
         public static TextMeshProUGUI Text(string name, Transform parent, string value, float size,
             Color color, bool title = false)
         {

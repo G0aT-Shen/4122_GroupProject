@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Text.RegularExpressions;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -155,7 +156,7 @@ namespace Whisper.Presentation
             var godName = known ? NarrativeCatalog.GodName(_displayedBlessing.God) : "？？？";
             var line = CurrentGodDialogueLine;
             _blessingView.Show(_displayedBlessing, _selectedBlessing, _campaign.PlayerSan.Current, _campaign.PlayerSan.Maximum,
-                godName, true, line.Text, true);
+                godName, true, AcquisitionLineText(line), true);
             _blessingView.SetDialogueSpeaker(line.IsPlayer ? "奈特·沃德" : godName, line.IsPlayer,
                 _acquisitionLineIndex == _acquisitionConversation.Lines.Count - 1);
             _blessingView.SetInteractionEnabled(Time.unscaledTime >= _blessingReadyAt);
@@ -273,8 +274,33 @@ namespace Whisper.Presentation
         private void PlayCurrentGodLine()
         {
             var line = CurrentGodDialogueLine;
+            var text = AcquisitionDialogue && line != null ? AcquisitionLineText(line) : line?.Text;
             _campaign.Soundscape?.BeginDivineEncounter(_displayedBlessing.God, _displayedBlessing.RewardId,
-                line?.VoiceResource, line?.Text, line?.IsPlayer == true);
+                text == line?.Text ? line?.VoiceResource : null, text, line?.IsPlayer == true);
+        }
+
+        private string AcquisitionLineText(GodDialogueLine line)
+        {
+            var text = line.Text;
+            var localized = GameLocalization.Translate(text);
+            HideUnknownName(BlessingGod.KindledSun, "光中的那位", "the one in the light");
+            HideUnknownName(BlessingGod.MutedNight, "留下寒意的那位", "the one who left the cold");
+            HideUnknownName(BlessingGod.DevouringMaw, "低吟的那位", "the one who whispers");
+            return GameLocalization.IsEnglish && localized != GameLocalization.Translate(line.Text) ? localized : text;
+
+            void HideUnknownName(BlessingGod god, string alias, string englishAlias)
+            {
+                if (GodProgress.IsGodKnown(god)) return;
+                var name = NarrativeCatalog.GodName(god);
+                text = text.Replace(name, alias);
+                localized = localized.Replace(name, GameLocalization.IsEnglish ? englishAlias : alias);
+                if (!GameLocalization.IsEnglish) return;
+                var englishName = GameLocalization.Translate(name);
+                if (englishName.StartsWith("The ", System.StringComparison.Ordinal)) englishName = englishName.Substring(4);
+                localized = Regex.Replace(localized, @"\b(?:the )?" + Regex.Escape(englishName) + @"\b",
+                    match => match.Index == 0 ? "T" + englishAlias.Substring(1) : englishAlias,
+                    RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+            }
         }
 
         public void AcceptBlessing()

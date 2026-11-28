@@ -17,6 +17,7 @@ namespace Whisper.Player
         private InputAction _interact, _pause, _archives, _mist, _sacrifice, _owned;
         private InputAction _dash, _skill, _prosthetic, _aimPointer, _aimStick;
         private Camera _camera;
+        public bool UsesGamepad { get; private set; }
 
         private int _suppressedFrame = -1;
         private bool AcceptGameplay => GameplayActive && _suppressedFrame != Time.frameCount;
@@ -84,6 +85,7 @@ namespace Whisper.Player
             }
             _aimPointer = _gameplay.FindAction("AimPointer");
             _aimStick = _gameplay.FindAction("AimStick");
+            foreach (var action in _gameplay.actions) action.performed += TrackInputDevice;
             _camera = Camera.main;
         }
 
@@ -138,13 +140,25 @@ namespace Whisper.Player
 
         private bool GlobalPressed(InputAction action) => isActiveAndEnabled && action != null && action.enabled && action.WasPressedThisFrame();
 
-        public Vector2 AimDirection(Vector2 origin, Vector2 fallback)
+        private void TrackInputDevice(InputAction.CallbackContext context)
+        {
+            if ((context.action == _aimStick && context.ReadValue<Vector2>().sqrMagnitude <= .16f) ||
+                (context.action == _move && context.ReadValue<Vector2>().sqrMagnitude <= .01f)) return;
+            UsesGamepad = context.control?.device is Gamepad;
+        }
+
+        public Vector2 AimDirection(Vector2 origin, Vector2 fallback, bool useCursor = false)
         {
             if (!GameplayActive) return fallback;
-            var stick = _aimStick != null ? _aimStick.ReadValue<Vector2>() : Vector2.zero;
+            if (!UsesGamepad && useCursor) return CursorDirection(origin, fallback);
+            var stick = UsesGamepad && _aimStick != null ? _aimStick.ReadValue<Vector2>() : Vector2.zero;
             if (stick.sqrMagnitude > .16f) return stick.normalized;
-            // Keyboard attacks follow movement; mouse attacks aim at the pointer.
-            if (_attack.activeControl?.device is Mouse && _aimPointer != null)
+            return fallback;
+        }
+
+        public Vector2 CursorDirection(Vector2 origin, Vector2 fallback)
+        {
+            if (GameplayActive && _aimPointer != null)
             {
                 if (_camera == null) _camera = Camera.main;
                 if (_camera != null)

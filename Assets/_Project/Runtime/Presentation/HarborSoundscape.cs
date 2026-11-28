@@ -454,12 +454,13 @@ namespace Whisper.Presentation
         private void ApplyVolumes()
         {
             if (_sea == null) return;
-            var ambient = PresentationSettings.AmbienceVolume;
+            var cinematicGain = _campaign?.StartMenu?.Opening?.OwnsPresentation == true ? 0f : 1f;
+            var ambient = PresentationSettings.AmbienceVolume * cinematicGain;
             _sea.volume = Gain(_ambienceDb) * ambient;
             _creak.volume = Gain(_ambienceDb - 1f) * ambient;
             _bell.volume = Gain(_ambienceDb + 2f) * ambient;
             var speakerDb = _activeSpeaker is "燧日" or "遂日" ? SunVoiceBoostDb : 0f;
-            _voice.volume = Gain((_impactDuck > 0 ? -9f : -3f) + speakerDb) * PresentationSettings.VoiceVolume;
+            _voice.volume = Gain((_impactDuck > 0 ? -9f : -3f) + speakerDb) * PresentationSettings.VoiceVolume * cinematicGain;
         }
 
         private void OnDisable()

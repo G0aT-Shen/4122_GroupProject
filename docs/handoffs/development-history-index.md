@@ -127,7 +127,7 @@
 - [当前ADR索引](../decisions/README.md)：范围、输入、San、伪3D、赐福、PPU和主角战斗决策；旧ADR表中的“当前”按该ADR日期解释。
 - [当前企划与制作标准](../README.md)：设计目标与当前实现分开，发生冲突先核对基线和有效ADR。
 - [阶段导出](https://github.com/G0aT-Shen/4122_GroupProject/blob/47f928c0800760a78d5e2bcca8411260f860c5e6/docs/exports/README.md)：英文单页/讲稿、六人分工、10月9日修订PPT及六人英文讲稿；材料存在不等于其中所有目标已实现。
-- [当前验证索引](../evidence/current/README.md)：最新全量与专项结果入口；自动测试不能替代人工体验。
+- [当前验证索引](https://github.com/G0aT-Shen/4122_GroupProject/blob/67889d918b86311a437a171ee5157693e683c9e9/docs/evidence/current/README.md)：最新全量与专项结果入口；自动测试不能替代人工体验。
 
 ## 复核与维护方式
 

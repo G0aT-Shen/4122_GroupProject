@@ -62,7 +62,7 @@ namespace Whisper.Prosthetics
             var basis = profile.combo[profile.combo.Length - 1];
             return new CombatMove
             {
-                label = "Prosthetic Rend", damage = basis.damage,
+                label = "Prosthetic Rend", aim = basis.aim, damage = basis.damage,
                 windup = basis.windup, active = basis.active, recovery = basis.recovery,
                 reach = basis.reach, radius = basis.radius, shape = MeleeShape.Arc, arcDegrees = 110,
                 knockback = basis.knockback, stagger = basis.stagger, pull = false,

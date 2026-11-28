@@ -91,6 +91,7 @@ namespace Whisper.Tests.PlayMode
             var rig = Object.Instantiate(prefab, _player.transform, false);
             _hero = rig.GetComponent<SpriteRenderer>();
             _effects = _player.AddComponent<CombatEffects>();
+            if (Object.FindFirstObjectByType<AudioListener>() == null) _player.AddComponent<AudioListener>();
             _player.SetActive(true);
             _health.Initialize(30);
             _video = rig.GetComponent<CA01VideoMotionTrial>();
@@ -123,6 +124,100 @@ namespace Whisper.Tests.PlayMode
             yield return null;
             InputSystem.settings.backgroundBehavior = _previousBackground;
             InputSystem.settings.editorInputBehaviorInPlayMode = _previousEditorInput;
+        }
+
+        [UnityTest]
+        public IEnumerator CandidateInteractionsAndDeathsUseAllEightAuthoredDirectionsAndHoldTheFinalPose()
+        {
+            var directions = new[] { Vector2.right, new Vector2(1, 1), Vector2.up, new Vector2(-1, 1),
+                Vector2.left, new Vector2(-1, -1), Vector2.down, new Vector2(1, -1) };
+            foreach (var facing in directions)
+            {
+                Assert.That(ActionPack04Library.TryGet("interact", facing, out _), Is.True);
+                Assert.That(ActionPack04Library.TryGet("death", facing, out var death), Is.True);
+                yield return null;
+                _health.Initialize(30);
+                _video.ResetPreview();
+                _controller.Face(facing);
+                var direction = ActionPack04Library.Direction(facing.x, facing.y);
+                _video.PlayInteract();
+                yield return new WaitForEndOfFrame();
+                Assert.That(_video.CurrentClip, Is.EqualTo("pack04/interact_" + direction));
+                Assert.That(_hero.flipX || _hero.flipY, Is.False);
+                var heldFrame = _video.CurrentFrame;
+                try
+                {
+                    Time.timeScale = 0;
+                    yield return null;
+                    yield return new WaitForEndOfFrame();
+                    Assert.That(_video.CurrentFrame, Is.EqualTo(heldFrame), "Presentation pause must hold the new frame.");
+                }
+                finally { Time.timeScale = 1; }
+                yield return new WaitForSeconds(.45f);
+                Assert.That(_video.CurrentClip, Does.Not.StartWith("pack04/interact_"));
+                Assert.That(_health.TryApplyDamage(100), Is.True);
+                yield return new WaitForEndOfFrame();
+                Assert.That(_video.CurrentClip, Is.EqualTo("pack04/death_" + direction));
+                Assert.That(_hero.flipX || _hero.flipY, Is.False);
+                yield return new WaitForSeconds(death.Duration + .05f);
+                yield return new WaitForEndOfFrame();
+                Assert.That(_video.CurrentFrame, Is.EqualTo(death.Spec.endFrame));
+                var finalPose = _hero.sprite;
+                yield return null;
+                Assert.That(_hero.sprite, Is.SameAs(finalPose));
+            }
+            LogAssert.NoUnexpectedReceived();
+        }
+
+        [UnityTest]
+        public IEnumerator CandidateRendKeepsItsForwardFootprintWithoutTheChargeExplosion()
+        {
+            var runtime = _player.AddComponent<Whisper.Prosthetics.ProstheticCombatRuntime>();
+            runtime.Bind(2, 0, 0);
+            Assert.That(ActionPack04Library.TryGet("rend", Vector2.left, out var clip), Is.True);
+            yield return null;
+            _controller.Face(Vector2.left);
+            _attack.ActiveWindowOpened += () => _attack.PauseForImpact(.4f);
+            Assert.That(_attack.TryProstheticSkill(), Is.True);
+            yield return Until(() => _controller.IsImpactPaused);
+            yield return new WaitForEndOfFrame();
+            Assert.That(_video.CurrentClip, Is.EqualTo("pack04/rend_w"));
+            Assert.That(_video.CurrentFrame, Is.EqualTo(clip.Spec.contactFrame));
+            Assert.That(_hero.flipX || _hero.flipY, Is.False);
+            var footprint = _player.GetComponent<ProstheticStrikeEffects>();
+            Assert.That(footprint.Visible, Is.True);
+            Assert.That(footprint.IsWhirl, Is.False);
+            Assert.That(LivePoolEffects("skill"), Is.Empty, "C must keep its forward fan instead of Q's circular explosion.");
+            Assert.That(_trail.TrailRenderer.enabled, Is.False, "The old weapon overlay is not registered to these new pixels.");
+            _attack.CancelAttack();
+            Assert.That(footprint.Visible, Is.False);
+            LogAssert.NoUnexpectedReceived();
+        }
+
+        [UnityTest]
+        public IEnumerator CandidateWhirlKeepsItsCircularFootprintAndOneGroundDustImpact()
+        {
+            var runtime = _player.AddComponent<Whisper.Prosthetics.ProstheticCombatRuntime>();
+            runtime.Bind(3, 0, 0);
+            Assert.That(ActionPack04Library.TryGet("whirl", Vector2.up, out var clip), Is.True);
+            yield return null;
+            _controller.Face(Vector2.up);
+            _attack.ActiveWindowOpened += () => { if (_attack.IsWhirlFinisher) _attack.PauseForImpact(.4f); };
+            Assert.That(_attack.TryAttack(Time.time), Is.True);
+            Assert.That(_attack.TryAttack(Time.time), Is.True);
+            yield return Until(() => _attack.ComboIndex == 1);
+            Assert.That(_attack.TryAttack(Time.time), Is.True);
+            yield return Until(() => _attack.ComboIndex == 2 && _controller.IsImpactPaused);
+            yield return new WaitForEndOfFrame();
+            Assert.That(_video.CurrentClip, Is.EqualTo("pack04/whirl_n"));
+            Assert.That(_video.CurrentFrame, Is.EqualTo(clip.Spec.contactFrame));
+            var footprint = _player.GetComponent<ProstheticStrikeEffects>();
+            Assert.That(footprint.Visible && footprint.IsWhirl, Is.True);
+            Assert.That(LivePoolEffects("dust").Count, Is.EqualTo(1), "A new body sprite must not discard the ground-impact effect.");
+            Assert.That(_trail.TrailRenderer.enabled, Is.False);
+            _attack.CancelAttack();
+            Assert.That(footprint.Visible, Is.False);
+            LogAssert.NoUnexpectedReceived();
         }
 
         private void LoadSourceFrames()
@@ -289,6 +384,10 @@ namespace Whisper.Tests.PlayMode
         [UnityTest]
         public IEnumerator RealSkillGroundImpactUsesTheRenderedWeaponTipOnceAndPendingCallbacksCannotLeak()
         {
+            // Subscribe effects after the Animator and motion callbacks. The renderer can still
+            // contain the Animator's intermediate sprite until the motion's LateUpdate runs.
+            _effects.enabled = false;
+            _effects.enabled = true;
             _controller.Face(Vector2.left);
             _attack.ActiveWindowOpened += () => _attack.PauseForImpact(.3f);
             Assert.That(_attack.TrySkill(), Is.True);

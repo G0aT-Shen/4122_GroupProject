@@ -111,10 +111,10 @@ namespace Whisper.Tests.PlayMode
             Assert.That(Time.timeScale, Is.EqualTo(1));
             // Allow the restored gameplay HUD to render after the acquisition coroutine ends.
             yield return null;
-            var held = _hud.Root.GetComponentsInChildren<UnityEngine.UI.Image>()
-                .Where(image => image.name.StartsWith("HeldDeity") && image.enabled).ToArray();
+            var held = _hud.Root.GetComponentsInChildren<UnityEngine.UI.Image>(true)
+                .Where(image => image.name.StartsWith("HeldDeity") && image.enabled && image.sprite == ContentIconCatalog.Deity(offer.God)).ToArray();
             Assert.That(held.Length, Is.EqualTo(1));
-            Assert.That(held[0].sprite, Is.SameAs(ContentIconCatalog.Deity(offer.God)));
+            Assert.That(held[0].gameObject.activeInHierarchy, Is.False, "The compact courtyard keeps held deities in the blessing menu.");
             LogAssert.NoUnexpectedReceived();
         }
         [UnityTest] public IEnumerator CanvasHasOneEventSystemAndReadableFontsWithControlsInsideViewport()
@@ -296,6 +296,37 @@ namespace Whisper.Tests.PlayMode
             Assert.That(_hud.AcquisitionDialogue, Is.False);
             Assert.That(_campaign.BlessingPresentationActive, Is.False);
             LogAssert.NoUnexpectedReceived();
+        }
+
+        [UnityTest] public IEnumerator CrossGodDialogueUsesAnAliasUntilTheHeldGodIsKnown()
+        {
+            _campaign.Blessings.CancelPending();
+            var night = _campaign.Blessings.OpenOffer("spoiler-held", 21, BlessingGod.MutedNight);
+            Assert.That(_campaign.Blessings.TryConfirm(night.RewardId, night.Candidates[0].Id), Is.True);
+            _campaign.Blessings.OpenOffer("spoiler-joining", 22, BlessingGod.KindledSun);
+            yield return BlessingFlowTestSupport.ShowCandidates(_campaign);
+            var narrative = EncounterProgress();
+            Assert.That(narrative.IsGodKnown(BlessingGod.MutedNight), Is.False);
+            _hud.BlessingView.AcceptButton.onClick.Invoke();
+            yield return WaitForAcquisitionDialogue();
+            _hud.BlessingView.AdvanceButton.onClick.Invoke();
+            yield return null;
+            var text = _hud.BlessingView.GetComponentsInChildren<TMP_Text>()
+                .Single(label => label.name == "Introduction");
+            var previous = GameLocalization.Language;
+            try
+            {
+                PresentationSettings.SetLanguage(GameLanguage.SimplifiedChinese);
+                yield return null;
+                Assert.That(text.text, Does.Contain("留下寒意的那位").And.Not.Contain("缄夜"));
+                PresentationSettings.SetLanguage(GameLanguage.English);
+                yield return null;
+                Assert.That(text.text, Does.Contain("the one who left the cold").And.Not.Contain("Muted Night"));
+                Assert.That(narrative.RevealGod(BlessingGod.MutedNight), Is.True);
+                yield return null;
+                Assert.That(GameLocalization.Translate(text.text), Does.Contain("Muted Night"));
+            }
+            finally { PresentationSettings.SetLanguage(previous); }
         }
 
         [UnityTest] public IEnumerator SelectionCostReachingZeroSanDiscardsAcquisitionDialogueWithoutBlockingRestTransfer()
@@ -541,6 +572,9 @@ namespace Whisper.Tests.PlayMode
         [UnityTest] public IEnumerator HudReflectsActualDashChargeSkillAndProstheticCooldowns()
         {
             Assert.That(_campaign.TryChooseBlessing(0), Is.True);
+            var rest = _campaign.Graph.Nodes.First(node => node.Kind == RoomKind.Rest);
+            typeof(DrownedPortCampaign).GetMethod("EnterRoom", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)
+                .Invoke(_campaign, new object[] { rest.Id });
             yield return null;
             var controller = _campaign.PlayerObject.GetComponent<PlayerController>();
             var attack = _campaign.PlayerObject.GetComponent<PlayerAttack>();
@@ -576,14 +610,27 @@ namespace Whisper.Tests.PlayMode
             yield return null;
             var bossHealth = _campaign.ActiveBoss.GetComponent<Health>();
             Assert.That(_hud.Root.Q<RectTransform>("bossProgress").gameObject.activeInHierarchy, Is.True);
-            Assert.That(_hud.Root.Q<TMP_Text>("bossState").text, Does.Contain("720 / 720"));
-            bossHealth.ApplyDamage(490);
+            Assert.That(_hud.Root.Q<TMP_Text>("bossName").text, Is.EqualTo("潮蚀主教"));
+            Assert.That(_hud.Root.Q<RectTransform>("CombatActions").gameObject.activeInHierarchy, Is.False);
+            Assert.That(_hud.Root.Q<RectTransform>("openSettings").gameObject.activeInHierarchy, Is.False);
+            var rail = _hud.Root.Q<RectTransform>("bossHealthBar");
+            var fill = (RectTransform)rail.Find("Fill");
+            var chip = (RectTransform)rail.Find("DamageTrail");
+            Assert.That(fill.anchorMax.x, Is.EqualTo(1));
+            bossHealth.ApplyDamage(72);
+            yield return null;
+            Assert.That(fill.anchorMax.x, Is.EqualTo(.9f).Within(.001f));
+            if (!CombatEffects.ReducedMotion)
+                Assert.That(chip.anchorMax.x, Is.GreaterThan(fill.anchorMax.x));
+            yield return new WaitForSeconds(.6f);
+            Assert.That(chip.anchorMax.x, Is.EqualTo(fill.anchorMax.x).Within(.001f));
+            bossHealth.ApplyDamage(418);
             yield return null;
             Assert.That(_campaign.ActiveBoss.Phase, Is.EqualTo(3));
-            Assert.That(_hud.Root.Q<TMP_Text>("bossName").text, Does.Contain("真身").And.Contain("回血已触发"));
-            Assert.That(_hud.Root.Q<TMP_Text>("bossState").text, Does.Contain("480 / 720"));
-            var fill = _hud.Root.Q<RectTransform>("bossHealthBar").Find("Fill") as RectTransform;
+            Assert.That(_hud.Root.Q<TMP_Text>("bossName").text, Is.EqualTo("潮蚀主教·真身"));
             Assert.That(fill.anchorMax.x, Is.EqualTo(2f / 3f).Within(.001f));
+            Assert.That(chip.anchorMax.x, Is.EqualTo(fill.anchorMax.x).Within(.001f));
+            yield return BishopPhaseTestSupport.SkipAll(_campaign);
             bossHealth.ApplyDamage(9999);
             yield return null;
             Assert.That(_hud.Root.Q<RectTransform>("bossProgress").gameObject.activeInHierarchy, Is.False);

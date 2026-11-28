@@ -41,4 +41,4 @@ Should 项不得成为 Must 路径的恢复预算、Boss 门禁、存档或完�
 - San 强赐福选择成本与主动效果成本分别记录。Must San 收支预算不依赖 Should 事件房。
 - 已过期周计划移出当前版本；不以旧排期或旧任务状态代替当下实现和验收。
 
-当前原入口和沉水广场保留，11套新增PPU48环境已接入独立碰撞、门位、交互、遮挡及新房敌人绕障寻路；不据此标记M-05/M-10或完整体验全部通过。实际状态与证据见[当前基线](../../docs/current-baseline.md)和[地图玩法接入](../../docs/evidence/current/room-expansion-gameplay-2026-10-20/README.md)。
+当前原入口和沉水广场保留，11套新增PPU48环境已接入独立碰撞、门位、交互、遮挡及新房敌人绕障寻路；不据此标记M-05/M-10或完整体验全部通过。实际状态与证据见[当前基线](../../docs/current-baseline.md)和[地图玩法接入](https://github.com/G0aT-Shen/4122_GroupProject/blob/67889d918b86311a437a171ee5157693e683c9e9/docs/evidence/current/room-expansion-gameplay-2026-10-20/README.md)。

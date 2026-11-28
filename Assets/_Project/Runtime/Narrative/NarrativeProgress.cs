@@ -22,6 +22,7 @@ namespace Whisper.Narrative
     [Serializable]
     internal sealed class NarrativeProgressData
     {
+        public int openingPresentationStage; // 0: new file, 1: film seen, 2: objective finished.
         public List<string> knownGodNames = new List<string>();
         public List<string> completedGodConversations = new List<string>();
         public List<GodConversationReceiptData> lastGodConversations = new List<GodConversationReceiptData>();
@@ -54,6 +55,8 @@ namespace Whisper.Narrative
     public sealed class NarrativeProgress
     {
         private readonly NarrativeProgressData _data;
+        public bool OpeningFilmSeen => _data.openingPresentationStage >= 1;
+        public bool OpeningObjectiveSeen => _data.openingPresentationStage >= 2;
         public ReadOnlyCollection<BlessingGod> KnownGodNames { get; }
         public ReadOnlyCollection<string> CompletedGodConversations { get; }
         public ReadOnlyCollection<string> Archives { get; }
@@ -151,6 +154,7 @@ namespace Whisper.Narrative
 
         private static NarrativeProgressData Copy(NarrativeProgressData data) => new NarrativeProgressData
         {
+            openingPresentationStage = data.openingPresentationStage,
             knownGodNames = CopyIds(data.knownGodNames), archives = CopyIds(data.archives),
             completedGodConversations = CopyIds(data.completedGodConversations),
             completedAcquisitionExchanges = CopyIds(data.completedAcquisitionExchanges),
@@ -227,6 +231,18 @@ namespace Whisper.Narrative
         public bool IsGodKnown(BlessingGod god) => State.KnownGodNames.Contains(god);
         public bool HasArchive(string id) => State.Archives.Contains(id);
         public bool IsRead(string id) => State.ReadArchives.Contains(id);
+        public bool MarkOpeningFilmSeen() => Commit(data =>
+        {
+            if (data.openingPresentationStage >= 1) return false;
+            data.openingPresentationStage = 1;
+            return true;
+        });
+        public bool MarkOpeningObjectiveSeen() => Commit(data =>
+        {
+            if (data.openingPresentationStage >= 2) return false;
+            data.openingPresentationStage = 2;
+            return true;
+        });
         public bool IsCurrentGodConversationOffer(GodConversation conversation) => conversation != null &&
             !_completedOffers.Contains(conversation) && State.IsCurrentGodConversationOffer(conversation);
 

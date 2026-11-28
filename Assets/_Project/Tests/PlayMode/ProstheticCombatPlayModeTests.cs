@@ -103,6 +103,53 @@ namespace Whisper.Tests.PlayMode
         }
 
         [UnityTest]
+        public IEnumerator RendVisualShowsTheCalibratedContactAtTheRealHitWindow()
+        {
+            var visualObject = new GameObject("Calibrated visual", typeof(Animator), typeof(SpriteRenderer));
+            visualObject.transform.SetParent(_player.transform, false);
+            var visual = visualObject.AddComponent<CA01VideoMotionTrial>();
+            _runtime.Bind(2, 0, 0); _controller.Face(new Vector2(-1, 1));
+            int contacts = 0;
+            _attack.ActiveWindowOpened += () =>
+            {
+                Assert.That(ActionPack04Library.TryGet("rend", _attack.AttackDirection, out var clip), Is.True);
+                Assert.That(visual.CurrentClip, Is.EqualTo("pack04/rend_" + ActionPack04Library.Direction(_attack.AttackDirection.x, _attack.AttackDirection.y)));
+                Assert.That(visual.CurrentFrame, Is.EqualTo(clip.Spec.contactFrame)); contacts++;
+            };
+            Assert.That(_attack.TryProstheticSkill(), Is.True);
+            yield return Until(() => !_attack.IsAttacking);
+            Assert.That(contacts, Is.EqualTo(1));
+            Assert.That(visualObject.GetComponent<SpriteRenderer>().flipX, Is.False);
+            Assert.That(_profile.combo[2].damage, Is.EqualTo(4));
+            LogAssert.NoUnexpectedReceived();
+        }
+
+        [UnityTest]
+        public IEnumerator WhirlFinisherVisualStartsAtItsCalibratedContactWithoutChangingTheCombo()
+        {
+            var visualObject = new GameObject("Calibrated finisher visual", typeof(Animator), typeof(SpriteRenderer));
+            visualObject.transform.SetParent(_player.transform, false);
+            var visual = visualObject.AddComponent<CA01VideoMotionTrial>();
+            _runtime.Bind(3, 0, 0); int contacts = 0;
+            _attack.ActiveWindowOpened += () =>
+            {
+                if (!_attack.IsWhirlFinisher) return;
+                Assert.That(ActionPack04Library.TryGet("whirl", _attack.AttackDirection, out var clip), Is.True);
+                Assert.That(visual.CurrentFrame, Is.EqualTo(clip.Spec.contactFrame));
+                Assert.That(visual.CurrentClip, Does.StartWith("pack04/whirl_")); contacts++;
+            };
+            Assert.That(_attack.TryAttack(Time.time), Is.True);
+            yield return Until(() => _attack.Phase == "RECOVERY"); _attack.TryAttack(Time.time);
+            yield return Until(() => _attack.ComboIndex == 1);
+            yield return Until(() => _attack.Phase == "RECOVERY"); _attack.TryAttack(Time.time);
+            yield return Until(() => _attack.ComboIndex == 2);
+            yield return Until(() => !_attack.IsAttacking);
+            Assert.That(contacts, Is.EqualTo(1));
+            Assert.That(_profile.combo[2].windup, Is.EqualTo(.16f));
+            LogAssert.NoUnexpectedReceived();
+        }
+
+        [UnityTest]
         public IEnumerator ArmDamageIsFractionalAndDoesNotBuffOrReplaceApprovedQ()
         {
             _runtime.Bind(1, 0, 0); var front = Target(Vector2.right * 1.2f);

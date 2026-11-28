@@ -28,7 +28,7 @@ namespace Whisper.Presentation
         }
         private sealed class Preprocessor : ITextPreprocessor
         {
-            public string PreprocessText(string text) => Translate(text);
+            public string PreprocessText(string text) => Present(text);
         }
 
         public static readonly ITextPreprocessor TextPreprocessor = new Preprocessor();
@@ -38,6 +38,28 @@ namespace Whisper.Presentation
         private static readonly List<Template> Templates = new();
         private static Node _root;
         public static event Action Changed;
+        internal static event Action TextMaskChanged;
+        private static UnityEngine.Object _maskOwner;
+
+        internal static string Present(string text)
+        {
+            var translated = Translate(text);
+            return _maskOwner != null ? SanFeedbackModel.ObscureText(translated) : translated;
+        }
+
+        internal static void UpdateSanText(UnityEngine.Object owner, bool masked)
+        {
+            if (masked && _maskOwner != owner)
+            {
+                _maskOwner = owner;
+                TextMaskChanged?.Invoke();
+            }
+            else if (!masked && _maskOwner == owner)
+            {
+                _maskOwner = null;
+                TextMaskChanged?.Invoke();
+            }
+        }
         public static GameLanguage Language => PresentationSettings.Language;
         public static bool IsEnglish => Language == GameLanguage.English;
         public static string LanguageName => IsEnglish ? "English" : "简体中文";
@@ -128,7 +150,7 @@ namespace Whisper.Presentation
             if (_english != null) return;
             _english = new Dictionary<string, string>(StringComparer.Ordinal);
             _root = new Node();
-            foreach (var resource in new[] { "Localization/en_narrative", "Localization/en_ui", "Localization/en_extra" })
+            foreach (var resource in new[] { "Localization/en_narrative", "Localization/en_ui", "Localization/en_extra", "Localization/en_bestiary" })
             {
                 var asset = Resources.Load<TextAsset>(resource);
                 if (asset == null) continue;
@@ -187,14 +209,23 @@ namespace Whisper.Presentation
     {
         private TMP_Text _label;
         private void Awake() { _label = GetComponent<TMP_Text>(); }
-        private void OnEnable() { GameLocalization.Changed += Refresh; Refresh(); }
-        private void OnDisable() { GameLocalization.Changed -= Refresh; }
+        private void OnEnable()
+        {
+            GameLocalization.Changed += Refresh;
+            GameLocalization.TextMaskChanged += Refresh;
+            Refresh();
+        }
+        private void OnDisable()
+        {
+            GameLocalization.Changed -= Refresh;
+            GameLocalization.TextMaskChanged -= Refresh;
+        }
         private void Refresh()
         {
             if (_label == null) return;
             _label.havePropertiesChanged = true;
             _label.SetAllDirty();
-            _label.ForceMeshUpdate();
+            _label.ForceMeshUpdate(forceTextReparsing: true);
         }
     }
 }

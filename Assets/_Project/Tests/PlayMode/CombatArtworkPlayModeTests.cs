@@ -25,7 +25,7 @@ namespace Whisper.Tests.PlayMode
             var artwork = Object.FindAnyObjectByType<CombatRoomArtwork>();
             Assert.That(artwork, Is.Not.Null);
             Assert.That(campaign.CurrentRoom, Is.EqualTo("combat"));
-            Assert.That(campaign.ActiveEnemyCount, Is.EqualTo(3));
+            Assert.That(campaign.ActiveEnemyCount, Is.EqualTo(4));
             Assert.That(artwork.ArtworkBounds.size, Is.EqualTo(new Vector3(40, 28, 0)));
             Assert.That(artwork.GetComponentsInChildren<PolygonCollider2D>().Length, Is.EqualTo(6));
             Assert.That(artwork.GetComponentsInChildren<EdgeCollider2D>().Length, Is.EqualTo(1));

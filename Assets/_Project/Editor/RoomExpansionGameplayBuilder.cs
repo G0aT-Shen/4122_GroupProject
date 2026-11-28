@@ -13,7 +13,13 @@ namespace Whisper.Editor
     public static class RoomExpansionGameplayBuilder
     {
         private const string Root = "Assets/_Project/Art/Environment/RoomExpansion48";
-        [Serializable] private sealed class Slice { public string file, name; public int[] rect; public float footYPx; }
+        [Serializable] private sealed class Slice
+        {
+            public string file, name;
+            public int[] rect;
+            public float footYPx;
+            public bool behindActors;
+        }
         [Serializable] private sealed class Slices { public string id; public int[] canvasPx; public Slice[] pieces; }
 
         [MenuItem("Whisper/Levels/Integrate Expansion Rooms Into Playable")]
@@ -73,8 +79,14 @@ namespace Whisper.Editor
                     var center = new Vector2((rect[0] + rect[2]) * .5f - slices.canvasPx[0] * .5f,
                         slices.canvasPx[1] * .5f - (rect[1] + rect[3]) * .5f) / 48f;
                     var footY = (slices.canvasPx[1] * .5f - piece.footYPx) / 48f;
-                    var order = YSortRenderer.CalculateSortingOrder(footY, 1000, 100);
-                    AddLayer(root, piece.name, folder + "/" + piece.file, order, center, true);
+                    var order = piece.behindActors ? -4800 : YSortRenderer.CalculateSortingOrder(footY, 1000, 100);
+                    AddLayer(root, piece.name, folder + "/" + piece.file, order, center, !piece.behindActors);
+                }
+                if (id == "shop_01_manifest_exchange" && File.Exists(folder + "/doorway_backdrop.png"))
+                {
+                    var goods = root.transform.Find("right_wall_goods");
+                    AddLayer(root, "Doorway floor behind actors", folder + "/doorway_backdrop.png", -4800,
+                        goods.localPosition, false);
                 }
                 PrefabUtility.SaveAsPrefabAsset(root, Root + "/PlayablePrefabs/" + id + ".prefab");
             }
@@ -108,6 +120,15 @@ namespace Whisper.Editor
             AssetDatabase.Refresh();
             ValidateRoomSources(ChapelPipeNetwork.RoomId);
             BuildPrefab(ChapelPipeNetwork.RoomId);
+            AssetDatabase.SaveAssets();
+        }
+
+        public static void RebuildShopDoor()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("Exit Play Mode first.");
+            AssetDatabase.Refresh();
+            ValidateRoomSources("shop_01_manifest_exchange");
+            BuildPrefab("shop_01_manifest_exchange");
             AssetDatabase.SaveAssets();
         }
 

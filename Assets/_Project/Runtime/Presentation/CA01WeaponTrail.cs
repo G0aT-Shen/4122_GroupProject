@@ -24,6 +24,7 @@ namespace Whisper.Presentation
         private static readonly Dictionary<Sprite, Frame> Frames = new();
         private static bool _loaded, _ready;
         private SpriteRenderer _hero;
+        private CA01VideoMotionTrial _motion;
         private PlayerAttack _attack;
         private Health _health;
         private CombatEffects _effects;
@@ -34,6 +35,19 @@ namespace Whisper.Presentation
         public int SourceFrame { get; private set; } = -1;
         public Sprite SourceSprite { get; private set; }
         public bool Available { get { EnsureLoaded(); return _ready; } }
+        public bool CanTrackCurrentSprite
+        {
+            get
+            {
+                // The character can install its motion component after this component's Awake.
+                if (_motion == null) _motion = GetComponent<CA01VideoMotionTrial>();
+                // Animator.Update(0) can temporarily replace the renderer during attack callbacks.
+                // The motion sampler owns the sprite that will actually be displayed in LateUpdate.
+                var source = _motion != null && _motion.isActiveAndEnabled && _motion.SampledSprite != null
+                    ? _motion.SampledSprite : _hero != null ? _hero.sprite : null;
+                return Available && source != null && Frames.ContainsKey(source);
+            }
+        }
         public Vector3 TipWorldPosition { get; private set; }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -77,11 +91,24 @@ namespace Whisper.Presentation
                 Frames.Clear(); _ready = false;
                 Debug.LogWarning("[Weapon trace] " + issue.Message + "; keeping the existing effects path.");
             }
+            // The optional diagonal set never changes or invalidates legacy registrations.
+            foreach (var facing in new[] { new Vector2(1,1), new Vector2(-1,1), new Vector2(-1,-1), new Vector2(1,-1) })
+            {
+                if (!M2CharacterDiagonals.TryGet("charge_release", facing, out var diagonal)) continue;
+                var spec = diagonal.Spec;
+                var clip = new Clip { name = "m2_" + spec.direction, family = "m2-diagonal", sourceClip = "charge_release_" + spec.direction,
+                    sourceResource = spec.resource, resource = spec.trailResource, count = spec.count, width = 256, height = 160,
+                    visible = spec.visible, tipX = spec.tipX, tipY = spec.tipY };
+                for (int i = 0; i < diagonal.Frames.Length; i++)
+                    Frames.Add(diagonal.Frames[i], new Frame { clip = clip, index = i, overlay = diagonal.Trails[i] });
+            }
+            _ready = Frames.Count > 0;
         }
 
         private void Awake()
         {
             _hero = GetComponent<SpriteRenderer>();
+            _motion = GetComponent<CA01VideoMotionTrial>();
             _attack = GetComponentInParent<PlayerAttack>(); _health = GetComponentInParent<Health>();
             _effects = GetComponentInParent<CombatEffects>();
             var child = new GameObject("CA01 frame-locked weapon trail");

@@ -4,7 +4,7 @@
 
 这是项目当前的 2.5D 房间地图资源。地图由入口、战斗、赐福、精英、休整、商店、宝箱和 Boss 八个房间组成。入口“潮蚀庭院”使用 1280×820 单张组合图 `rooms/entrance_harbor.png`，以房间 JSON 中的多边形定义墙沿、21 处实体底座和前后门触发范围；其余七房仍使用分层贴图及逻辑碰撞 CSV。
 
-入口图直接截取原图 `(0,15)-(1280,835)`，不加模糊背景、暗边或横向拉伸。JSON 使用这张裁切图的像素坐标；世界坐标为 `(x-640,410-y) × 0.4292683 / 16`。相机按实际 Sprite Bounds 覆盖窗口，宽高比变化时裁切上下或左右，并在贴图边界内跟随角色。碰撞对照图见 `docs/evidence/screenshots/entrance-collision-overlay.png`（仓库根目录）。Unity Game View 试玩使用 Free Aspect 和 Fit/1×，避免固定 QHD 预览产生编辑器留边。
+入口图直接截取原图 `(0,15)-(1280,835)`，不加模糊背景、暗边或横向拉伸。JSON 使用这张裁切图的像素坐标；世界坐标为 `(x-640,410-y) × 0.4292683 / 16`。相机按实际 Sprite Bounds 覆盖窗口，宽高比变化时裁切上下或左右，并在贴图边界内跟随角色。Unity Game View 试玩使用 Free Aspect 和 Fit/1×，避免固定 QHD 预览产生编辑器留边。
 
 2026-10-03 补上庭院视觉层：`Assets/_Project/Resources/Courtyard/` 包含由原图生成的锐化底图、7 个独立墙体 / 高道具遮挡切片、灯焰、水波、静态光池、互动标记及加粗战斗特效。`CourtyardPresentation` 在可玩场景按原 JSON 坐标创建这些层；人物受遮挡时切片降至 42% 透明度。其余七房 PNG 仍属于 `ENV-PROTOTYPE`。本次增强没有增加原图分辨率或补画新材质细节，不代表正式高精度环境交付完成。
 
@@ -28,5 +28,3 @@ Unity 导入约定：
 - `Whisper > Levels > Build Drowned Port Previews`
 - `Whisper > Levels > Build Entrance Room`
 - `Whisper > Levels > Build Playable Drowned Port`
-
-最新入口房和战斗房画面见 [`docs/evidence/drowned-port-playable/`](../../../../../docs/evidence/drowned-port-playable/)。

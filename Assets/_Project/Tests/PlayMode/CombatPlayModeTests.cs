@@ -16,7 +16,7 @@ using Object = UnityEngine.Object;
 namespace Whisper.Tests.PlayMode
 {
     // Covers the real tide-hook rig together with input, timing, charge and collision behavior.
-    public sealed class CombatPlayModeTests
+    public sealed partial class CombatPlayModeTests
     {
         private GameObject _player;
         private PlayerAttack _attack;

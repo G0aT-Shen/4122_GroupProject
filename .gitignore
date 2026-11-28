@@ -81,6 +81,15 @@ AGENTS.md
 __pycache__/
 *.pyc
 
+# Disposable validation frames and Blender automatic backups (2026-11-19 cleanup).
+/docs/evidence/current/**/frames/frame_*.png
+/docs/evidence/current/**/frames/frame_*.jpg
+/docs/evidence/current/**/*-frames/frame_*.png
+/docs/evidence/current/**/*-frames/frame_*.jpg
+*.blend[0-9]*
+/gdd/design/prototypes/opening-threejs/.render-frames/
+/gdd/design/prototypes/opening-threejs/**/.sky-repair-frames/
+
 # Preserved local third-party source reference; active package is in Vendor.
 /tools/local-reference/
 
