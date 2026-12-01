@@ -210,7 +210,8 @@ namespace Whisper.Presentation
                 var putLeft = rect.xMax + 24 > _root.rect.xMax;
                 var anchor = new Vector2(putLeft ? 0 : 1, .5f);
                 CanvasUi.Place(capRect, anchor, anchor, new Vector2(putLeft ? -22 : 2, -10), new Vector2(putLeft ? -2 : 22, 10));
-                marker.Key.text = _hud != null && _hud.UsingGamepad ? "X" : "E";
+                var key = _campaign.PlayerInput?.Bindings?.Display("Interact", _hud != null && _hud.UsingGamepad) ?? "E";
+                marker.Key.text = key;
                 _interactionKeyShown = true;
             }
             VisibleCount++;

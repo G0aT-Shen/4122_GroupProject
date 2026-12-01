@@ -14,7 +14,7 @@ namespace Whisper.Presentation
         [Serializable] public sealed class ClipSpec
         {
             public string action, direction, resource, trailResource, source;
-            public int count, contactFrame, activeEndFrame;
+            public int count, contactFrame, activeEndFrame, trailPadX, trailPadY;
             public float fps;
             public float[] tipX, tipY;
             public bool[] visible;
@@ -58,7 +58,8 @@ namespace Whisper.Presentation
                     !ids.Add(spec.action + "_" + spec.direction))
                     throw new InvalidOperationException("Invalid or duplicate diagonal character clip.");
                 if (spec.action != "charge_release") continue;
-                if (spec.contactFrame < 1 || spec.activeEndFrame < spec.contactFrame || spec.activeEndFrame >= spec.count ||
+                if (spec.trailPadX < 0 || spec.trailPadX > 128 || spec.trailPadY < 0 || spec.trailPadY > 96 ||
+                    spec.contactFrame < 1 || spec.activeEndFrame < spec.contactFrame || spec.activeEndFrame >= spec.count ||
                     spec.trailResource != ResourceRoot + "/charge_release_" + spec.direction + "/trail" ||
                     spec.tipX?.Length != spec.count || spec.tipY?.Length != spec.count || spec.visible?.Length != spec.count)
                     throw new InvalidOperationException("Diagonal release requires frame-locked weapon markers.");
@@ -82,7 +83,7 @@ namespace Whisper.Presentation
             try
             {
                 var frames = LoadFrames(spec.resource, spec.count);
-                var trails = spec.action == "charge_release" ? LoadFrames(spec.trailResource, spec.count) : null;
+                var trails = spec.action == "charge_release" ? LoadFrames(spec.trailResource, spec.count,spec.trailPadX,spec.trailPadY) : null;
                 clip = new Clip(spec, frames, trails); _clips.Add(id, clip); return true;
             }
             catch (Exception error)
@@ -92,15 +93,15 @@ namespace Whisper.Presentation
                 return false;
             }
         }
-        private static Sprite[] LoadFrames(string resource, int count)
+        private static Sprite[] LoadFrames(string resource, int count, int padX=0, int padY=0)
         {
             var frames = Resources.LoadAll<Sprite>(resource);
             Array.Sort(frames, (a, b) => string.CompareOrdinal(a.name, b.name));
             if (frames.Length != count) throw new InvalidOperationException("Frame count mismatch: " + resource);
             foreach (var frame in frames)
-                if (frame.rect.size != new Vector2(256, 160) || !Mathf.Approximately(frame.pixelsPerUnit, 48) ||
-                    Vector2.Distance(frame.pivot, new Vector2(128, 28)) > .01f)
-                    throw new InvalidOperationException("Expected 256x160 PPU48 foot pivot: " + resource);
+                if (frame.rect.size != new Vector2(256 + padX * 2,160 + padY * 2) || !Mathf.Approximately(frame.pixelsPerUnit,48) ||
+                    Vector2.Distance(frame.pivot,new Vector2(128 + padX,28 + padY)) > .01f)
+                    throw new InvalidOperationException("Incorrect PPU48 source registration: " + resource);
             return frames;
         }
         private static void EnsureLoaded()

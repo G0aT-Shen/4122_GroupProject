@@ -1,0 +1,32 @@
+{
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0,
+    "cases": [
+        {
+            "name": "Whisper.Tests.PlayMode.CA01DashTrailPlayModeTests.EightDirectionsCaptureTheAuthoredPoseAndLeaveItInWorldSpace",
+            "status": "Passed",
+            "message": ""
+        },
+        {
+            "name": "Whisper.Tests.PlayMode.CA01DashTrailPlayModeTests.ReducedMotionDisableAndBlockedDashLeaveNoGhostStack",
+            "status": "Passed",
+            "message": ""
+        },
+        {
+            "name": "Whisper.Tests.PlayMode.PixelVfxTrialPlayModeTests.BlessingBurnUsesCurrentPixelsOnScaledTargetsAndPreservesDamage",
+            "status": "Passed",
+            "message": ""
+        },
+        {
+            "name": "Whisper.Tests.PlayMode.PixelVfxTrialPlayModeTests.ConfirmedHitUsesCurrentPixelsDespiteRetiredPreferenceAndF10",
+            "status": "Passed",
+            "message": ""
+        },
+        {
+            "name": "Whisper.Tests.PlayMode.PixelVfxTrialPlayModeTests.LifestealTrailFollowsMovingDestinationOnThePixelGrid",
+            "status": "Passed",
+            "message": ""
+        }
+    ]
+}

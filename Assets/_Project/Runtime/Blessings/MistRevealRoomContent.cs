@@ -17,15 +17,12 @@ namespace Whisper.Blessings
         public const float ExposedSeconds = 2.6f;
         public const float RevealGraceSeconds = .8f;
         private const float ClearRadius = 3.2f;
-        private const float EffectPixelsPerUnit = 128f;
         private Health _enemy, _player;
         private Rigidbody2D _body;
         private SpriteRenderer _original, _silhouette, _fog, _warning;
         private bool _originalEnabled;
         private readonly List<Behaviour> _threats = new();
         private readonly List<bool> _threatEnabled = new();
-        private readonly List<Texture2D> _textures = new();
-        private readonly List<Sprite> _sprites = new();
         private Vector2[] _clearPoints;
         private float _phaseUntil, _readyAt;
         private bool _configured, _approachRevealed, _threatsRestored;
@@ -98,7 +95,7 @@ namespace Whisper.Blessings
                 _silhouette.sprite = _original.sprite;
                 _silhouette.flipX = _original.flipX; _silhouette.flipY = _original.flipY;
             }
-            _silhouette.color = new Color(.58f, .76f, .75f, .72f);
+            _silhouette.color = new Color(.58f, .76f, .75f, .53f);
             _warning = Child("Mist emergence warning", 3);
             _warning.sprite = BuildWarning();
             var top = _original != null && _original.sprite != null
@@ -106,59 +103,21 @@ namespace Whisper.Blessings
             _warning.transform.localPosition = Vector3.up * (top + .22f);
         }
 
-        private Sprite MakeSprite(string label, int width, int height, Color32[] pixels)
-        {
-            var texture = new Texture2D(width, height, TextureFormat.RGBA32, false)
-            { name = label, filterMode = FilterMode.Bilinear, wrapMode = TextureWrapMode.Clamp, hideFlags = HideFlags.HideAndDontSave };
-            texture.SetPixels32(pixels); texture.Apply(false, true); _textures.Add(texture);
-            var sprite = Sprite.Create(texture, new Rect(0, 0, width, height), new Vector2(.5f, .5f), EffectPixelsPerUnit, 0, SpriteMeshType.FullRect);
-            sprite.name = label; sprite.hideFlags = HideFlags.HideAndDontSave; _sprites.Add(sprite);
-            return sprite;
-        }
-
         private Sprite BuildMist()
         {
-            const int width = 480, height = 320;
-            var pixels = new Color32[width * height];
-            for (var y = 0; y < height; y++)
-            for (var x = 0; x < width; x++)
-            {
-                // Soft painterly density; the texture is static, so there is no flicker or crawling noise.
-                var px = (x + .5f - width * .5f) / (width * .48f);
-                var py = (y + .5f - height * .5f) / (height * .46f);
-                var noise = Mathf.PerlinNoise(px * 1.7f + 3.1f, py * 2.1f + 6.7f);
-                var edge = px * px + py * py + (noise - .5f) * .20f;
-                var opacity = (1f - Fade(.35f, 1f, edge)) * Mathf.Lerp(.38f, .72f, noise);
-                var shade = Color.Lerp(new Color(.17f, .25f, .29f), new Color(.35f, .45f, .48f), noise);
-                shade.a = opacity;
-                pixels[y * width + x] = shade;
-            }
-            return MakeSprite("Soft local mist", width, height, pixels);
+            var frames = Whisper.Presentation.PixelVfxLibrary.Load("room_mist");
+            _fog.gameObject.AddComponent<Whisper.Presentation.PixelFxSprite>().Bind("room_mist",8);
+            _fog.color = new Color(1,1,1,.40f);
+            _fog.transform.localScale = new Vector3(.70f, .94f, 1);
+            return frames != null && frames.Length > 0 ? frames[0] : null;
         }
 
         private Sprite BuildWarning()
         {
-            const int width = 48, height = 64;
-            var pixels = new Color32[width * height];
-            for (var y = 0; y < height; y++)
-            for (var x = 0; x < width; x++)
-            {
-                var px = (x + .5f - width * .5f) / width;
-                var py = (y + .5f) / height;
-                var stem = Mathf.Max(Mathf.Abs(px) - .055f, Mathf.Abs(py - .64f) - .22f);
-                var dot = new Vector2(px, py - .21f).magnitude - .055f;
-                var distance = Mathf.Min(stem, dot);
-                var opacity = 1f - Fade(0, .025f, distance);
-                var core = 1f - Fade(-.025f, 0, distance);
-                var shade = Color.Lerp(new Color(.09f, .13f, .16f), Color.white, core);
-                shade.a = opacity;
-                pixels[y * width + x] = shade;
-            }
-            return MakeSprite("Mist warning marker", width, height, pixels);
+            var frames = Whisper.Presentation.PixelVfxLibrary.Load("mist_warning");
+            _warning.gameObject.AddComponent<Whisper.Presentation.PixelFxSprite>().Bind("mist_warning",12);
+            return frames != null && frames.Length > 0 ? frames[0] : null;
         }
-
-        private static float Fade(float from, float to, float value) =>
-            Mathf.SmoothStep(0, 1, Mathf.InverseLerp(from, to, value));
 
         private void SetThreats(bool enabled, bool allowMovement = false)
         {
@@ -259,8 +218,6 @@ namespace Whisper.Blessings
         private void OnDestroy()
         {
             if (_enemy != null) _enemy.Damaged -= OnDamaged;
-            foreach (var sprite in _sprites) if (sprite != null) Destroy(sprite);
-            foreach (var texture in _textures) if (texture != null) Destroy(texture);
         }
     }
 }

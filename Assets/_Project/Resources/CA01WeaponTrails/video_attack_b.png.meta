@@ -164,11 +164,11 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 320
-        width: 256
-        height: 160
+        y: 704
+        width: 512
+        height: 352
       alignment: 9
-      pivot: {x: 0.5, y: 0.175}
+      pivot: {x: 0.5, y: 0.35227272}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -185,12 +185,12 @@ TextureImporter:
       name: video_attack_b_001
       rect:
         serializedVersion: 2
-        x: 256
-        y: 320
-        width: 256
-        height: 160
+        x: 512
+        y: 704
+        width: 512
+        height: 352
       alignment: 9
-      pivot: {x: 0.5, y: 0.175}
+      pivot: {x: 0.5, y: 0.35227272}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -207,12 +207,12 @@ TextureImporter:
       name: video_attack_b_002
       rect:
         serializedVersion: 2
-        x: 512
-        y: 320
-        width: 256
-        height: 160
+        x: 1024
+        y: 704
+        width: 512
+        height: 352
       alignment: 9
-      pivot: {x: 0.5, y: 0.175}
+      pivot: {x: 0.5, y: 0.35227272}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -229,12 +229,12 @@ TextureImporter:
       name: video_attack_b_003
       rect:
         serializedVersion: 2
-        x: 768
-        y: 320
-        width: 256
-        height: 160
+        x: 1536
+        y: 704
+        width: 512
+        height: 352
       alignment: 9
-      pivot: {x: 0.5, y: 0.175}
+      pivot: {x: 0.5, y: 0.35227272}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -252,11 +252,11 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 160
-        width: 256
-        height: 160
+        y: 352
+        width: 512
+        height: 352
       alignment: 9
-      pivot: {x: 0.5, y: 0.175}
+      pivot: {x: 0.5, y: 0.35227272}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -273,12 +273,12 @@ TextureImporter:
       name: video_attack_b_005
       rect:
         serializedVersion: 2
-        x: 256
-        y: 160
-        width: 256
-        height: 160
+        x: 512
+        y: 352
+        width: 512
+        height: 352
       alignment: 9
-      pivot: {x: 0.5, y: 0.175}
+      pivot: {x: 0.5, y: 0.35227272}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -295,12 +295,12 @@ TextureImporter:
       name: video_attack_b_006
       rect:
         serializedVersion: 2
-        x: 512
-        y: 160
-        width: 256
-        height: 160
+        x: 1024
+        y: 352
+        width: 512
+        height: 352
       alignment: 9
-      pivot: {x: 0.5, y: 0.175}
+      pivot: {x: 0.5, y: 0.35227272}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -317,12 +317,12 @@ TextureImporter:
       name: video_attack_b_007
       rect:
         serializedVersion: 2
-        x: 768
-        y: 160
-        width: 256
-        height: 160
+        x: 1536
+        y: 352
+        width: 512
+        height: 352
       alignment: 9
-      pivot: {x: 0.5, y: 0.175}
+      pivot: {x: 0.5, y: 0.35227272}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -341,10 +341,10 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 256
-        height: 160
+        width: 512
+        height: 352
       alignment: 9
-      pivot: {x: 0.5, y: 0.175}
+      pivot: {x: 0.5, y: 0.35227272}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -361,12 +361,12 @@ TextureImporter:
       name: video_attack_b_009
       rect:
         serializedVersion: 2
-        x: 256
+        x: 512
         y: 0
-        width: 256
-        height: 160
+        width: 512
+        height: 352
       alignment: 9
-      pivot: {x: 0.5, y: 0.175}
+      pivot: {x: 0.5, y: 0.35227272}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -383,12 +383,12 @@ TextureImporter:
       name: video_attack_b_010
       rect:
         serializedVersion: 2
-        x: 512
+        x: 1024
         y: 0
-        width: 256
-        height: 160
+        width: 512
+        height: 352
       alignment: 9
-      pivot: {x: 0.5, y: 0.175}
+      pivot: {x: 0.5, y: 0.35227272}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -405,12 +405,12 @@ TextureImporter:
       name: video_attack_b_011
       rect:
         serializedVersion: 2
-        x: 768
+        x: 1536
         y: 0
-        width: 256
-        height: 160
+        width: 512
+        height: 352
       alignment: 9
-      pivot: {x: 0.5, y: 0.175}
+      pivot: {x: 0.5, y: 0.35227272}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []

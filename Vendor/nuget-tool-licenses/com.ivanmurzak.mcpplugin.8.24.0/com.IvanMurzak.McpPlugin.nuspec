@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>com.IvanMurzak.McpPlugin</id>
+    <version>8.24.0</version>
+    <authors>Ivan Murzak</authors>
+    <license type="file">LICENSE</license>
+    <licenseUrl>https://aka.ms/deprecateLicenseUrl</licenseUrl>
+    <readme>README.md</readme>
+    <projectUrl>https://github.com/IvanMurzak/MCP-Plugin-dotnet</projectUrl>
+    <description>McpPlugin is a .NET Library project for integration MCP server features into any dotnet application. It connects automatically with MCP server and exposes it's API over TCP connection in runtime. When MCP server interacts with AI. This library maintains a local application.</description>
+    <copyright>Copyright © Ivan Murzak 2025</copyright>
+    <tags>AI MCP Plugin Networking</tags>
+    <repository type="git" url="https://github.com/IvanMurzak/MCP-Plugin-dotnet" commit="14a86f9f13196cb83673b7209d0a3a07ab890471" />
+    <dependencies>
+      <group targetFramework="net8.0">
+        <dependency id="com.IvanMurzak.McpPlugin.Common" version="8.24.0" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.AspNetCore.SignalR.Client" version="8.0.33" exclude="Build,Analyzers" />
+        <dependency id="R3" version="1.3.1" exclude="Build,Analyzers" />
+        <dependency id="com.IvanMurzak.ReflectorNet" version="5.5.3" exclude="Build,Analyzers" />
+      </group>
+      <group targetFramework="net9.0">
+        <dependency id="com.IvanMurzak.McpPlugin.Common" version="8.24.0" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.AspNetCore.SignalR.Client" version="8.0.33" exclude="Build,Analyzers" />
+        <dependency id="R3" version="1.3.1" exclude="Build,Analyzers" />
+        <dependency id="com.IvanMurzak.ReflectorNet" version="5.5.3" exclude="Build,Analyzers" />
+      </group>
+      <group targetFramework=".NETStandard2.1">
+        <dependency id="com.IvanMurzak.McpPlugin.Common" version="8.24.0" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.AspNetCore.SignalR.Client" version="8.0.33" exclude="Build,Analyzers" />
+        <dependency id="R3" version="1.3.1" exclude="Build,Analyzers" />
+        <dependency id="com.IvanMurzak.ReflectorNet" version="5.5.3" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+</package>

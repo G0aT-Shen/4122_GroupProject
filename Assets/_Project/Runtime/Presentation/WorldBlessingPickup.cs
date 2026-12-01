@@ -13,6 +13,7 @@ namespace Whisper.Presentation
         private Texture2D _texture;
         private Color _tint;
         private float _createdAt;
+        private SpriteRenderer _sparkles;
 
         public BlessingOffer Offer { get; private set; }
         public BlessingGod God => Offer.God;
@@ -40,6 +41,10 @@ namespace Whisper.Presentation
             pickup._texture.Apply();
             pickup._placeholder = Sprite.Create(pickup._texture, new Rect(0, 0, 1, 1), Vector2.one * .5f, 1);
             pickup.SetIcon(ContentIconCatalog.Deity(offer.God));
+            var sparks = new GameObject("PixelFX reward motes");
+            sparks.transform.SetParent(owner.transform,false); sparks.transform.localPosition=Vector3.up*.85f;
+            pickup._sparkles=sparks.AddComponent<SpriteRenderer>();
+            sparks.AddComponent<PixelFxSprite>().Bind("world_pickup",16);
             pickup.Refresh();
             return pickup;
         }
@@ -71,6 +76,11 @@ namespace Whisper.Presentation
                 !_campaign.BlessingPresentationActive && !_campaign.RoomChoiceOpen && !_campaign.RoomSupplyOpen &&
                 !_campaign.PresentationMenuOpen && !_campaign.DebugPanelOpen &&
                 !(_campaign.Narrative?.MenuOpen ?? false) && !(_campaign.Narrative?.Travelling ?? false);
+            if (_sparkles != null)
+            {
+                _sparkles.enabled = _icon.enabled;
+                _sparkles.sortingOrder = YSortRenderer.CalculateSortingOrder(transform.position.y,1000,100)+11;
+            }
             if (!_icon.enabled) return;
             var age = Time.unscaledTime - _createdAt;
             var color = _tint;

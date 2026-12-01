@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="4" result="Passed" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-01 18:23:18Z" end-time="2026-12-01 18:23:45Z" duration="27.5146431">
+  <test-suite type="TestSuite" id="1480" name="My project" fullname="My project" runstate="Runnable" testcasecount="417" result="Passed" start-time="2026-12-01 18:23:18Z" end-time="2026-12-01 18:23:45Z" duration="27.514643" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1475" name="Whisper.Combat.PlayModeTests.dll" fullname="E:/4122Game/4122_GroupProject/Library/ScriptAssemblies/Whisper.Combat.PlayModeTests.dll" runstate="Runnable" testcasecount="417" result="Passed" start-time="2026-12-01 18:23:18Z" end-time="2026-12-01 18:23:45Z" duration="27.487139" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="33452" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1476" name="Whisper" fullname="Whisper" runstate="Runnable" testcasecount="417" result="Passed" start-time="2026-12-01 18:23:18Z" end-time="2026-12-01 18:23:45Z" duration="27.482718" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1477" name="Tests" fullname="Whisper.Tests" runstate="Runnable" testcasecount="417" result="Passed" start-time="2026-12-01 18:23:18Z" end-time="2026-12-01 18:23:45Z" duration="27.478379" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="SetUpFixture" id="1389" name="PlayMode" fullname="Whisper.Tests.PlayMode.NarrativeBaselineIsolation" classname="Whisper.Tests.PlayMode.NarrativeBaselineIsolation" runstate="Runnable" testcasecount="417" result="Passed" start-time="2026-12-01 18:23:18Z" end-time="2026-12-01 18:23:45Z" duration="27.473936" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1141" name="CampaignNarrativePlayModeTests" fullname="Whisper.Tests.PlayMode.CampaignNarrativePlayModeTests" classname="Whisper.Tests.PlayMode.CampaignNarrativePlayModeTests" runstate="Runnable" testcasecount="16" result="Passed" start-time="2026-12-01 18:23:18Z" end-time="2026-12-01 18:23:20Z" duration="2.284398" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1155" name="BishopGroundRecordDisappearsWhenReadAndNeverRespawnsAcrossRunsOrReload" fullname="Whisper.Tests.PlayMode.CampaignNarrativePlayModeTests.BishopGroundRecordDisappearsWhenReadAndNeverRespawnsAcrossRunsOrReload" methodname="BishopGroundRecordDisappearsWhenReadAndNeverRespawnsAcrossRunsOrReload" classname="Whisper.Tests.PlayMode.CampaignNarrativePlayModeTests" runstate="Runnable" seed="212786078" result="Passed" start-time="2026-12-01 18:23:18Z" end-time="2026-12-01 18:23:19Z" duration="1.884689" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1154" name="PreviouslyCollectedUnreadBishopRecordDoesNotRespawn" fullname="Whisper.Tests.PlayMode.CampaignNarrativePlayModeTests.PreviouslyCollectedUnreadBishopRecordDoesNotRespawn" methodname="PreviouslyCollectedUnreadBishopRecordDoesNotRespawn" classname="Whisper.Tests.PlayMode.CampaignNarrativePlayModeTests" runstate="Runnable" seed="1101011037" result="Passed" start-time="2026-12-01 18:23:20Z" end-time="2026-12-01 18:23:20Z" duration="0.378509" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1323" name="HomeNpcConversationPlayModeTests" fullname="Whisper.Tests.PlayMode.HomeNpcConversationPlayModeTests" classname="Whisper.Tests.PlayMode.HomeNpcConversationPlayModeTests" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-12-01 18:23:20Z" end-time="2026-12-01 18:23:45Z" duration="25.182604" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1330" name="ChartedRouteOpensAboveTheHeldFerryFilmAndReturnsWithoutLosingDeparture" fullname="Whisper.Tests.PlayMode.HomeNpcConversationPlayModeTests.ChartedRouteOpensAboveTheHeldFerryFilmAndReturnsWithoutLosingDeparture" methodname="ChartedRouteOpensAboveTheHeldFerryFilmAndReturnsWithoutLosingDeparture" classname="Whisper.Tests.PlayMode.HomeNpcConversationPlayModeTests" runstate="Runnable" seed="1784025443" result="Passed" start-time="2026-12-01 18:23:20Z" end-time="2026-12-01 18:23:29Z" duration="9.294343" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1329" name="FerrymanOmitsRouteUntilTheNextDepartureHasActuallyBeenCharted" fullname="Whisper.Tests.PlayMode.HomeNpcConversationPlayModeTests.FerrymanOmitsRouteUntilTheNextDepartureHasActuallyBeenCharted" methodname="FerrymanOmitsRouteUntilTheNextDepartureHasActuallyBeenCharted" classname="Whisper.Tests.PlayMode.HomeNpcConversationPlayModeTests" runstate="Runnable" seed="1237963852" result="Passed" start-time="2026-12-01 18:23:29Z" end-time="2026-12-01 18:23:45Z" duration="15.881751" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[Saving results to: C:/Users/Lenovo/AppData/LocalLow/DefaultCompany/My project\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

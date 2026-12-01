@@ -1,0 +1,12 @@
+{
+    "result": "Failed",
+    "unityVersion": "6000.6.2f1",
+    "executable": "C:\\Users\\Lenovo\\WhisperValidation\\stage4\\candidate\\Whisper.exe",
+    "startedUtc": "2026-12-01T17:46:51.0764207Z",
+    "endedUtc": "2026-12-01T17:46:57.1443545Z",
+    "error": "System.InvalidOperationException: Candidate build failed: Failed\r\n  at Whisper.Editor.CandidateBuild.Windows (System.String directory) [0x0011e] in E:\\4122Game\\4122_GroupProject\\Assets\\_Project\\Editor\\CandidateBuild.cs:40 ",
+    "bytes": 0,
+    "errors": 3,
+    "warnings": 1,
+    "seconds": 6.0388718
+}

@@ -10,6 +10,7 @@ namespace Whisper.Blessings
         private Health _health, _source;
         private SpriteRenderer _flame, _body;
         private Sprite[] _frames;
+        private int _fps;
         private CombatEffects _feedback;
         private float _nextTick, _started, _expires;
         private bool _burning;
@@ -23,7 +24,9 @@ namespace Whisper.Blessings
             // Preserve the current effect's native pixel size on enlarged elites and bosses.
             visual.transform.localScale=new Vector3(1f/transform.lossyScale.x,1f/transform.lossyScale.y,1);
             _flame=visual.AddComponent<SpriteRenderer>(); _flame.color=Color.white; _flame.enabled=false;
-            _frames=PixelVfxLibrary.Load("burn");
+            var clip = ReviewedBlessingClips.Get(ReviewedBlessingClips.FireTail);
+            _frames = clip?.Frames;
+            _fps = clip?.fps ?? 30;
         }
         public void Ignite(Health source, string id)
         {
@@ -33,6 +36,7 @@ namespace Whisper.Blessings
             if(!_burning) { _nextTick=Time.time+1; _started=Time.time; }
             _burning=true; _expires=Time.time+3;
             _flame.enabled=_frames!=null;
+            if (_frames != null) _flame.sprite = _frames[(int)((Time.time - _started) * _fps) % _frames.Length];
         }
         private void Update()
         {
@@ -40,7 +44,7 @@ namespace Whisper.Blessings
             if(_health.IsDead || _source==null || _source.IsDead) { Clear(); return; }
             if(_frames!=null)
             {
-                _flame.sprite=_frames[Mathf.Min(_frames.Length-1,2+(int)((Time.time-_started)*8)%5)];
+                _flame.sprite=_frames[(int)((Time.time - _started) * _fps) % _frames.Length];
                 var point=transform.position+Vector3.up*.65f;
                 point.x=Mathf.Round(point.x*48)/48; point.y=Mathf.Round(point.y*48)/48;
                 _flame.transform.position=point;

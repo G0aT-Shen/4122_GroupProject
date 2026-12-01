@@ -342,20 +342,20 @@ namespace Whisper.Presentation
 
         private void RenderLamp(bool preserveScroll)
         {
-            var upgraded = Progress.State.SanUpgrade > 0;
-            var cost = NarrativeProgressService.SanUpgradeCost;
+            var level = Progress.State.SanUpgrade;
+            var cost = Progress.NextSanUpgradeCost;
             var pages = Progress.State.OraclePages;
             var current = Progress.NextRunSanMaximum;
             _view.BeginSide("添灯芯", "潮灯庭院", _message, preserveScroll);
             _view.SetSideIcon(Resources.Load<Sprite>("Home/layers/lamp"));
             _view.AddRule();
-            _view.AddStat("下次出发理智上限", upgraded ? current.ToString() :
-                $"{current} → {current + NarrativeProgressService.SanUpgradeAmount}");
-            _view.AddStat("所需神谕残页", upgraded ? "—" : cost.ToString());
+            _view.AddStat("灯芯等级", $"{level} → {level + 1}");
+            _view.AddStat("下次出发理智上限", $"{current} → {(long)current + NarrativeProgressService.SanUpgradeAmount}");
+            _view.AddStat("所需神谕残页", cost.ToString());
             _view.AddStat("现有神谕残页", pages.ToString());
-            var label = upgraded ? "灯芯已添" : pages < cost ? "残页不足" : "添灯芯 · 1 残页";
-            _view.AddSideAction(label, () => Mutate(Progress.TryPurchaseSanUpgrade, "灯芯已添，下一次出发理智上限已增加。"),
-                !upgraded && pages >= cost);
+            var label = pages < cost ? "残页不足" : $"添灯芯 · {cost} 残页";
+            _view.AddSideAction(label, () => Mutate(() => Progress.TryPurchaseSanUpgrade(level), "灯芯已添，下一次出发理智上限已增加。"),
+                pages >= cost && level < NarrativeProgressService.MaxRepresentableLampLevel);
             _view.Section("", "每局首次真实普通战斗的残页在归家时结算。");
         }
 
@@ -365,9 +365,12 @@ namespace Whisper.Presentation
             var aboard = _bridge.Departure != null && _bridge.Departure.AwaitingDeparture;
             var equipment = Enum.GetValues(typeof(ProstheticSlot)).Cast<ProstheticSlot>()
                 .Where(state.IsEquipped).Select(slot => ProstheticName(slot) + " Lv" + state.ProstheticLevel(slot));
+            var departure = new HomeFacilityAction(aboard ? "请鸦启程" : "登船准备出发", () => Request("depart"));
+            var actions = _bridge.HasRouteIntelFor(_bridge.Campaign.NextDepartureSeed)
+                ? new[] { departure, new HomeFacilityAction("阅读航路", () => Request("archive_route")) }
+                : new[] { departure };
             _view.Section("准备摘要", $"下次出发理智：{Progress.NextRunSanMaximum}/{Progress.NextRunSanMaximum}\n已装配：{(equipment.Any() ? string.Join(" / ", equipment) : "无")}\n调查目标：{InvestigationGoal(state)}",
-                new HomeFacilityAction(aboard ? "请鸦启程" : "登船准备出发", () => Request("depart")),
-                new HomeFacilityAction("阅读航路", () => Request("archive_route"), state.RouteResearchUnlocked));
+                actions);
         }
 
         private static string InvestigationGoal(NarrativeProgress state) => state.StoryStage switch

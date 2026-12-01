@@ -293,7 +293,7 @@ namespace Whisper.Presentation
             }
             _bodyRoot.anchorMin = Vector2.zero;
             _body.lineSpacing = 9;
-            _body.fontSize = 27;
+            ReadableBodyText.SetBaseSize(_body, 27);
             CanvasUi.Place(_title.rectTransform, new Vector2(0, 1), Vector2.one, new Vector2(26, -89), new Vector2(-24, -22));
             foreach (var entry in _entries)
             {
@@ -305,7 +305,7 @@ namespace Whisper.Presentation
                     _portraitMat.gameObject.SetActive(_portrait.enabled);
                     if (_portrait.enabled) _bodyRoot.anchorMin = new Vector2(.34f, 0);
                     _body.lineSpacing = 11;
-                    _body.fontSize = 29;
+                    ReadableBodyText.SetBaseSize(_body, 29);
                     _readingScroll.verticalScrollbar = _bestiaryScrollbar;
                 }
                 else ContentIconCatalog.Apply(_artwork, entry.Icon ?? ContentIconCatalog.Clue(entry.Id));

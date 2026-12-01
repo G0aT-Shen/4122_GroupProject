@@ -1,0 +1,312 @@
+{
+  "passed": 57,
+  "failed": 4,
+  "skipped": 0,
+  "cases": [
+    {
+      "name": "Whisper.Tests.PlayMode.BishopP1AttackPlayModeTests.AllDirectionsKeepScaleAnchorAndWestMirror",
+      "status": "Passed",
+      "message": ""
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopP1AttackPlayModeTests.AutomaticSelectionUsesAllThreeMovesInOrder",
+      "status": "Passed",
+      "message": ""
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopP1AttackPlayModeTests.BrineCannotTunnelThroughThinWall",
+      "status": "Passed",
+      "message": ""
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopP1AttackPlayModeTests.CastReleasesThreeVisibleProjectilesAndVolleyHitsOnce",
+      "status": "Passed",
+      "message": ""
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopP1AttackPlayModeTests.ContactIsSuppressedForAllAuthoredPhases",
+      "status": "Passed",
+      "message": ""
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopP1AttackPlayModeTests.DashProtectionPreventsBothHealthAndSanLoss",
+      "status": "Passed",
+      "message": ""
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopP1AttackPlayModeTests.LockedFacingAndMotionSurviveTargetMovementAndImpact",
+      "status": "Passed",
+      "message": ""
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopP1AttackPlayModeTests.PauseFreezesActionAndResumeGracePreventsStaleHit",
+      "status": "Passed",
+      "message": ""
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopP1AttackPlayModeTests.PhaseChangeAndBossDisableCancelActionAndLiveProjectiles",
+      "status": "Passed",
+      "message": ""
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopP1AttackPlayModeTests.SweepHasWindupHitsOnceAndPaysFiveSan",
+      "status": "Passed",
+      "message": ""
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopP1AttackPlayModeTests.SweepReachesItsFarSideAfterTheBladeCrossesTheFront",
+      "status": "Passed",
+      "message": ""
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopP1AttackPlayModeTests.ThrustMissesSidestepAndSuccessfulThrustAddsNoSanLoss",
+      "status": "Passed",
+      "message": ""
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopP1AttackPlayModeTests.WallInsertedDuringWindupBlocksTheActiveHit",
+      "status": "Passed",
+      "message": ""
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopP2AttackPlayModeTests.AuthoredFramesKeepPivotAndWestMirrorsEast",
+      "status": "Passed",
+      "message": ""
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopP2AttackPlayModeTests.BellRequiresReachableActualCover",
+      "status": "Passed",
+      "message": ""
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopP2AttackPlayModeTests.DashInvulnerabilityPreventsHealthAndSanForBothSwings",
+      "status": "Passed",
+      "message": ""
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopP2AttackPlayModeTests.DisablingTheBossCancelsTheMarkedTentacle",
+      "status": "Passed",
+      "message": ""
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopP2AttackPlayModeTests.DoubleSweepHasTwoDistinctHitsAndAnEmptyGap",
+      "status": "Passed",
+      "message": ""
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopP2AttackPlayModeTests.ExposedBellCostsSanOnceWithoutHealthDamage",
+      "status": "Passed",
+      "message": ""
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopP2AttackPlayModeTests.NarrowRoomRejectsTideThatWouldRemoveTheDryRoute",
+      "status": "Passed",
+      "message": ""
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopP2AttackPlayModeTests.PauseFreezesActionAndSanRecoveryClearsItWithGrace",
+      "status": "Passed",
+      "message": ""
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopP2AttackPlayModeTests.PhaseThreeImmediatelyClearsWaterAndPlayerSlow",
+      "status": "Passed",
+      "message": ""
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopP2AttackPlayModeTests.RealPillarBlocksBellSanDamage",
+      "status": "Passed",
+      "message": ""
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopP2AttackPlayModeTests.SecondSwingKeepsItsFacingAndCannotHitBehind",
+      "status": "Passed",
+      "message": ""
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopP2AttackPlayModeTests.TentacleHitsOnlyAfterEmergingAndOnlyOnce",
+      "status": "Passed",
+      "message": ""
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopP2AttackPlayModeTests.TentacleLocksTheMarkedPointAndCanBeWalkedOutOf",
+      "status": "Passed",
+      "message": ""
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopP2AttackPlayModeTests.TideExpiresAndRemovesItsModifier",
+      "status": "Passed",
+      "message": ""
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopP2AttackPlayModeTests.TideSlowsOnlyInsideItsFootprintAndAddsNoDamage",
+      "status": "Passed",
+      "message": ""
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopP2AttackPlayModeTests.WallAddedAfterCommitBlocksBothSwings",
+      "status": "Passed",
+      "message": ""
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CA01DashTrailPlayModeTests.EightDirectionsCaptureTheAuthoredPoseAndLeaveItInWorldSpace",
+      "status": "Passed",
+      "message": ""
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CA01DashTrailPlayModeTests.ReducedMotionDisableAndBlockedDashLeaveNoGhostStack",
+      "status": "Passed",
+      "message": ""
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CA01WeaponTrailPlayModeTests.CandidateInteractionsAndDeathsUseAllEightAuthoredDirectionsAndHoldTheFinalPose",
+      "status": "Passed",
+      "message": ""
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CA01WeaponTrailPlayModeTests.CandidateRendKeepsItsForwardFootprintWithoutTheChargeExplosion",
+      "status": "Passed",
+      "message": ""
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CA01WeaponTrailPlayModeTests.CandidateWhirlKeepsItsCircularFootprintAndOneGroundDustImpact",
+      "status": "Passed",
+      "message": ""
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CA01WeaponTrailPlayModeTests.ComboChangesSourceClipAndEarlyDashCancelLeavesNoWeaponTrace",
+      "status": "Passed",
+      "message": ""
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CA01WeaponTrailPlayModeTests.RealSkillGroundImpactUsesTheRenderedWeaponTipOnceAndPendingCallbacksCannotLeak",
+      "status": "Passed",
+      "message": ""
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CA01WeaponTrailPlayModeTests.RetiredComparisonKeysKeepCurrentContactFrameAndCancelClearsIt",
+      "status": "Passed",
+      "message": ""
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CA01WeaponTrailPlayModeTests.SkillContactTracksTheActualMirroredHeroFrameAndHoldsDuringImpactStop",
+      "status": "Passed",
+      "message": ""
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.HarborEnemyPlayModeTests.DrownedTakesDamageWithoutLosingAttackOrStaggering",
+      "status": "Passed",
+      "message": ""
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.HarborEnemyPlayModeTests.EchoReleasesBothProjectileTypesFromOutsideMeleeRange",
+      "status": "Passed",
+      "message": ""
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.HarborEnemyPlayModeTests.GoldFirstDeathPlaysInPlaceAndSecondFormResumesCombat",
+      "status": "Passed",
+      "message": ""
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.HarborEnemyPlayModeTests.MotherProducesUpToFiveMaggotsAtThreeSecondIntervals",
+      "status": "Failed",
+      "message": "  Expected: 5\r\n  But was:  1\r\n"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.M2CharacterDiagonalsPlayModeTests.AllFourReleasesUseRealContactFramesAndHoldThroughImpactPause",
+      "status": "Failed",
+      "message": "  Expected: True\r\n  But was:  False\r\n"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.M2CharacterDiagonalsPlayModeTests.CardinalPosesRetainExactLegacySpritesAndSideMirroring",
+      "status": "Passed",
+      "message": ""
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.M2CharacterDiagonalsPlayModeTests.DamageInterruptsChargeIntoDiagonalHitThenReturnsToMovement",
+      "status": "Failed",
+      "message": "  Expected string length 9 but was 5. Strings differ at index 0.\r\n  Expected: \"m2/hit_sw\"\r\n  But was:  \"hit_f\"\r\n  -----------^\r\n"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.M2CharacterDiagonalsPlayModeTests.OnlyMissingDiagonalResourcesAreInstalledWithValidSprites",
+      "status": "Passed",
+      "message": ""
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.M2CharacterDiagonalsPlayModeTests.ReaimAcrossLegacyAndDiagonalDirectionsKeepsChargeProgress",
+      "status": "Failed",
+      "message": "  Expected string length 8 but was 12. Strings differ at index 0.\r\n  Expected: \"charge_b\"\r\n  But was:  \"m2/charge_ne\"\r\n  -----------^\r\n"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.PixelVfxTrialPlayModeTests.BlessingBurnUsesCurrentPixelsOnScaledTargetsAndPreservesDamage",
+      "status": "Passed",
+      "message": ""
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.PixelVfxTrialPlayModeTests.ConfirmedHitUsesCurrentPixelsDespiteRetiredPreferenceAndF10",
+      "status": "Passed",
+      "message": ""
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.PixelVfxTrialPlayModeTests.LifestealTrailFollowsMovingDestinationOnThePixelGrid",
+      "status": "Passed",
+      "message": ""
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.ProstheticCombatPlayModeTests.ArmDamageIsFractionalAndDoesNotBuffOrReplaceApprovedQ",
+      "status": "Passed",
+      "message": ""
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.ProstheticCombatPlayModeTests.HeartLevelsAccumulateWithoutHealthCompoundingAndUseAbsoluteSanThreshold",
+      "status": "Passed",
+      "message": ""
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.ProstheticCombatPlayModeTests.KeyboardAndGamepadKeepRendSeparateFromQChargeAndUiInput",
+      "status": "Passed",
+      "message": ""
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.ProstheticCombatPlayModeTests.LegsRetainTwoChargesAndDiscountSecondQueuedRecovery",
+      "status": "Passed",
+      "message": ""
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.ProstheticCombatPlayModeTests.LevelTwoLegExtendsTheDashProtectionAfterMovementEnds",
+      "status": "Passed",
+      "message": ""
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.ProstheticCombatPlayModeTests.RendMarksOnlyItsForwardFanAndCancellationRemovesTheEffect",
+      "status": "Passed",
+      "message": ""
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.ProstheticCombatPlayModeTests.RendOnlyHitsForwardAndHasItsOwnSixSecondCooldown",
+      "status": "Passed",
+      "message": ""
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.ProstheticCombatPlayModeTests.RendVisualShowsTheCalibratedContactAtTheRealHitWindow",
+      "status": "Passed",
+      "message": ""
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.ProstheticCombatPlayModeTests.ThirdComboHitsBehindOnlyWithLevelThreeArm",
+      "status": "Passed",
+      "message": ""
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.ProstheticCombatPlayModeTests.WhirlFinisherVisualStartsAtItsCalibratedContactWithoutChangingTheCombo",
+      "status": "Passed",
+      "message": ""
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.ProstheticCombatPlayModeTests.WhirlMarksEverySideOnTheFrameItDamagesBehindAndClearsAfterAttack",
+      "status": "Passed",
+      "message": ""
+    }
+  ]
+}

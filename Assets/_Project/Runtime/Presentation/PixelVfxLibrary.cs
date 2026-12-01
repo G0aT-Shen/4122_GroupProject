@@ -51,6 +51,8 @@ namespace Whisper.Presentation
 
         public static Sprite[] Load(string name)
         {
+            var reviewed = ReviewedBlessingClips.Get(name);
+            if (reviewed != null) return reviewed.Frames;
             EnsureLoaded(); return Frames.TryGetValue(name, out var frames) ? frames : null;
         }
 

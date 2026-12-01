@@ -22,3 +22,7 @@
 采用用户指定的最新三声部女高音增强版：128 BPM、120 秒，女高音圣咏、真人合唱、管风琴与战鼓。对应工作室 `boss-sacred-full-vocal-lift-20261021-v1/mix-loop.wav`，由周期带限重采样转换为 48 kHz / 24-bit 交付副本 `mix-loop-game-48k24.wav`。不改变总混增益；转换不增加原始分辨率。保留 `boss_initial.wav.meta` 的 GUID 和原有 Streaming 导入配置。
 
 Boss 第 1、2 阶段持续使用该曲，第 3 阶段切换《Veil》。女高音为 f-r-a-g-i-l-e 的两条录音编成三个声部，合唱由 Shane Vincent（ShangusBurger）在 GameSoundCon 2024 录制。原录音均以 CC0 公开发布。[女高音来源](../../../../../gdd/design/art/SOPRANO-SOURCES.md) · [合唱来源](../../../../../gdd/design/art/CHOIR-SOURCES.md)
+
+## 2026-12-02 循环衔接
+
+《Veil》原文件、时长和 Streaming 导入设置保留。运行时在尾部与开头使用两部音源，按 DSP 时钟重叠 1.2 秒等功率淡化，避免整首结束后直接跳回开头。10.8 秒的接缝小样与波形分析见[第四阶段验证记录](../../../../../docs/evidence/improvement-step4-2026-12-02/README.md)；尚待用户主观试听。

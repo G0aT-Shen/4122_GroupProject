@@ -113,6 +113,7 @@ namespace Whisper.Presentation
             _message.gameObject.SetActive(!string.IsNullOrEmpty(message));
             HarborBrass.Size(_title, 44, 32);
             HarborBrass.ButtonFace(_close);
+            HarborBrass.Size(_close.GetComponentInChildren<TMP_Text>(), 29, 17);
             CanvasUi.Place((RectTransform)_close.transform, Vector2.zero, new Vector2(_sidePage ? .70f : .35f, 0), new Vector2(36, 25), new Vector2(0, 84));
             var contentTop = string.IsNullOrEmpty(summary) ? 99 : 180;
             if (!string.IsNullOrEmpty(message)) contentTop += 76;
@@ -137,10 +138,22 @@ namespace Whisper.Presentation
             _summary.text = summary;
             _message.text = message ?? "";
             _shade.gameObject.SetActive(true);
+            FitSummary();
             if (!preserveScroll) { _scroll.StopMovement(); _content.anchoredPosition = Vector2.zero; }
         }
 
-        private void OnRectTransformDimensionsChange() => LayoutPanel();
+        private void OnRectTransformDimensionsChange() { LayoutPanel(); FitSummary(); }
+
+        private void FitSummary()
+        {
+            if (_summary == null || _scrollRoot == null || _compactPage || string.IsNullOrEmpty(_summary.text)) return;
+            float width = Mathf.Max(1, _panel.rect.width - 72);
+            float height = Mathf.Max(74, _summary.GetPreferredValues(GameLocalization.Translate(_summary.text), width, float.PositiveInfinity).y + 5);
+            TopRect(_summary.rectTransform, new Vector2(36, -91 - height), new Vector2(-36, -91));
+            float contentTop = 106 + height + (string.IsNullOrEmpty(_message.text) ? 0 : 76);
+            TopRect(_message.rectTransform, new Vector2(36, -contentTop + 4), new Vector2(-36, -contentTop + 76));
+            _scrollRoot.offsetMax = new Vector2(-36, -contentTop);
+        }
 
         private void LayoutPanel()
         {
@@ -181,6 +194,7 @@ namespace Whisper.Presentation
             CanvasUi.Place(_scrollRoot, Vector2.zero, Vector2.one, new Vector2(38, 104),
                 new Vector2(-36, hasMessage ? -264 : -210));
             CanvasUi.Place((RectTransform)_close.transform, Vector2.zero, Vector2.zero, new Vector2(38, 26), new Vector2(275, 80));
+            HarborBrass.Size(_close.GetComponentInChildren<TMP_Text>(), 26, 17);
             _close.image.color = new Color32(36, 51, 52, 255);
         }
 

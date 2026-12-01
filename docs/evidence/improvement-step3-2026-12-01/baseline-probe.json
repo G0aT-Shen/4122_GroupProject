@@ -1,0 +1,132 @@
+{
+    "unityVersion": "6000.6.2f1",
+    "graphicsDevice": "NVIDIA GeForce RTX 4070 Laptop GPU",
+    "error": "",
+    "editor": false,
+    "development": false,
+    "complete": true,
+    "width": 1280,
+    "height": 720,
+    "samples": [
+        {
+            "label": "run0-before-boss",
+            "textures": 518,
+            "p1Frames": 0,
+            "p2Frames": 0,
+            "p3Frames": 0,
+            "textureBytes": 156782727,
+            "allocatedBytes": 485785758,
+            "managedBytes": 7229440,
+            "operationMs": 0.0,
+            "maxFrameMs": 16.673002392053604
+        },
+        {
+            "label": "run0-entered-p1",
+            "textures": 1717,
+            "p1Frames": 168,
+            "p2Frames": 456,
+            "p3Frames": 476,
+            "textureBytes": 156863427,
+            "allocatedBytes": 495485086,
+            "managedBytes": 7409664,
+            "operationMs": 959.7417,
+            "maxFrameMs": 967.292070388794
+        },
+        {
+            "label": "run0-phase2",
+            "textures": 1780,
+            "p1Frames": 168,
+            "p2Frames": 456,
+            "p3Frames": 476,
+            "textureBytes": 157912002,
+            "allocatedBytes": 502759661,
+            "managedBytes": 7544832,
+            "operationMs": 248.42450000000002,
+            "maxFrameMs": 49.48030039668083
+        },
+        {
+            "label": "run0-phase3",
+            "textures": 1893,
+            "p1Frames": 168,
+            "p2Frames": 456,
+            "p3Frames": 476,
+            "textureBytes": 157912002,
+            "allocatedBytes": 503939230,
+            "managedBytes": 7700480,
+            "operationMs": 261.9411,
+            "maxFrameMs": 62.77479976415634
+        },
+        {
+            "label": "run0-after-leaving",
+            "textures": 1880,
+            "p1Frames": 168,
+            "p2Frames": 456,
+            "p3Frames": 476,
+            "textureBytes": 157835394,
+            "allocatedBytes": 504070223,
+            "managedBytes": 7938048,
+            "operationMs": 0.0,
+            "maxFrameMs": 16.66709966957569
+        },
+        {
+            "label": "run1-before-boss",
+            "textures": 1892,
+            "p1Frames": 168,
+            "p2Frames": 456,
+            "p3Frames": 476,
+            "textureBytes": 157835398,
+            "allocatedBytes": 504135838,
+            "managedBytes": 8155136,
+            "operationMs": 0.0,
+            "maxFrameMs": 16.709694638848305
+        },
+        {
+            "label": "run1-entered-p1",
+            "textures": 1893,
+            "p1Frames": 168,
+            "p2Frames": 456,
+            "p3Frames": 476,
+            "textureBytes": 157912002,
+            "allocatedBytes": 504266910,
+            "managedBytes": 8085504,
+            "operationMs": 7.1576,
+            "maxFrameMs": 16.701601445674896
+        },
+        {
+            "label": "run1-phase2",
+            "textures": 1893,
+            "p1Frames": 168,
+            "p2Frames": 456,
+            "p3Frames": 476,
+            "textureBytes": 157912002,
+            "allocatedBytes": 504266989,
+            "managedBytes": 8167424,
+            "operationMs": 216.1345,
+            "maxFrameMs": 16.6671983897686
+        },
+        {
+            "label": "run1-phase3",
+            "textures": 1893,
+            "p1Frames": 168,
+            "p2Frames": 456,
+            "p3Frames": 476,
+            "textureBytes": 157912002,
+            "allocatedBytes": 504266910,
+            "managedBytes": 8249344,
+            "operationMs": 216.0293,
+            "maxFrameMs": 16.66729710996151
+        },
+        {
+            "label": "run1-after-leaving",
+            "textures": 1880,
+            "p1Frames": 168,
+            "p2Frames": 456,
+            "p3Frames": 476,
+            "textureBytes": 157835394,
+            "allocatedBytes": 504266831,
+            "managedBytes": 8359936,
+            "operationMs": 0.0,
+            "maxFrameMs": 16.674702987074852
+        }
+    ]
+}

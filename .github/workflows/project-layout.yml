@@ -18,3 +18,5 @@ jobs:
           python-version: '3.12'
       - name: Check layout, links, document credit and retired material
         run: python tools/check_project_layout.py --tracked-only
+      - name: Check portable and pinned local package dependencies
+        run: python tools/check_portable_dependencies.py

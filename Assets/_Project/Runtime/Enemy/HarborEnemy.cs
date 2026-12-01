@@ -29,6 +29,12 @@ namespace Whisper.Enemy
         private SanTransactions _san;
         private Func<HarborEnemy, Vector2, Health> _produce;
         private Vector2 _birthOffset, _lockedFacing = Vector2.down;
+        private Vector2 _lockedAim;
+        private bool _echoUsesSoundWave;
+        private SpriteRenderer _echoCue;
+        private Sprite[] _echoFrames;
+        private Vector2 EchoMuzzle => _lockedFacing.y > 0 ? new Vector2(.4f, 1.14f) :
+            _lockedFacing.y < 0 ? new Vector2(.2f, .68f) : new Vector2(.6f * _lockedFacing.x, .56f);
         private readonly RaycastHit2D[] _walls = new RaycastHit2D[24];
         private float _elapsed, _recovery, _walkDistance;
         private float _walkCycleDistance = .9f;
@@ -67,6 +73,17 @@ namespace Whisper.Enemy
             _produce = produce;
             _reach = kind == "gold" ? 1.8f : kind == "dream" ? 1.1f : 1.45f;
             _damage = kind == "gold" ? 2 : 1;
+            if (kind == "echo")
+            {
+                var cue = new GameObject("Echo mouth windup");
+                cue.transform.SetParent(transform, false);
+                _echoCue = cue.AddComponent<SpriteRenderer>();
+                _echoCue.sortingLayerID = _renderer.sortingLayerID;
+                _echoCue.enabled = false;
+                _reach = 5.5f;
+                _chaser.SetRangedSpacing(4.5f, 2.8f);
+            }
+            else if (kind == "drowned") _chaser.SetSuperArmor();
 
             if (TryGetComponent<ContactDamage>(out var contact)) contact.enabled = false;
             transform.localScale = Vector3.one;
@@ -129,7 +146,11 @@ namespace Whisper.Enemy
                 if (AdvanceClip()) CompleteTransformation();
                 return;
             }
-            if (_health.IsDead || _target.IsDead) return;
+            if (_health.IsDead || _target.IsDead)
+            {
+                if (_echoCue != null) _echoCue.enabled = false;
+                return;
+            }
 
             if (_action == ActionState.Birth)
             {
@@ -151,10 +172,12 @@ namespace Whisper.Enemy
             if (_action == ActionState.Attack)
             {
                 bool finished = AdvanceClip();
+                if (Kind == "echo") UpdateEchoCue();
                 if (!_resolved && DisplayedFrame >= _clip.hit)
                 {
                     _resolved = true;
-                    TryHit();
+                    if (Kind == "echo") ReleaseEchoAttack();
+                    else TryHit();
                 }
                 if (finished) FinishAction(.55f);
                 return;
@@ -192,6 +215,12 @@ namespace Whisper.Enemy
                 !Blocked(delta))
             {
                 var aim = delta.sqrMagnitude > .0001f ? Cardinal(delta) : facing;
+                if (Kind == "echo")
+                {
+                    _lockedAim = delta.sqrMagnitude > .0001f ? delta.normalized : aim;
+                    _echoUsesSoundWave = UnityEngine.Random.value < .5f;
+                    _echoFrames = PixelVfxLibrary.Load(_echoUsesSoundWave ? "echo_wave" : "brine_orb");
+                }
                 StartAction(ActionState.Attack, _frames.Get("attack_" + Suffix(aim)), aim);
             }
         }
@@ -226,6 +255,7 @@ namespace Whisper.Enemy
         private void FinishAction(float recovery)
         {
             _action = ActionState.None;
+            if (_echoCue != null) _echoCue.enabled = false;
             _recovery = recovery;
             _lastPosition = _body.position;
             _chaser.SetAttackMotionLocked(false);
@@ -239,7 +269,55 @@ namespace Whisper.Enemy
             Vector2 nearest = _targetCollider != null ? _targetCollider.ClosestPoint(origin) : origin + delta;
             if (Vector2.Angle(_lockedFacing, delta) > 47f || Vector2.Distance(origin, nearest) > _reach ||
                 (_targetBlessings != null && _targetBlessings.IsHidden) || Blocked(delta)) return;
-            if (_target.TryApplyDamage(_damage, _health, DamageKind.Direct)) _san?.EnemyHit(Kind == "gold");
+            var blow = Kind switch
+            {
+                "drowned" => FatalAttack.DrownedStrike,
+                "dream" => FatalAttack.DreamBite,
+                "gold" => Phase == 1 ? FatalAttack.GoldFirst : FatalAttack.GoldSecond,
+                _ => FatalAttack.Contact
+            };
+            ApplyDamageAndSan(blow, Kind == "gold");
+        }
+
+        private void UpdateEchoCue()
+        {
+            int remaining = _clip.hit - DisplayedFrame;
+            _echoCue.enabled = remaining > 0 && remaining <= 6 && _echoFrames?.Length > 0;
+            if (!_echoCue.enabled) return;
+            float progress = (7 - remaining) / 6f;
+            _echoCue.sprite = _echoFrames[Mathf.Min(_echoFrames.Length - 1, (int)(progress * (_echoFrames.Length - 1)))];
+            _echoCue.sortingOrder = _renderer.sortingOrder + 1;
+            _echoCue.transform.localPosition = EchoMuzzle;
+            _echoCue.transform.localRotation = Quaternion.Euler(0, 0, _echoUsesSoundWave ? Vector2.SignedAngle(Vector2.right, _lockedAim) : 0);
+            _echoCue.transform.localScale = Vector3.one * Mathf.Lerp(.16f, .5f, progress);
+        }
+
+        private void OnDisable() { if (_echoCue != null) _echoCue.enabled = false; }
+
+        private void ReleaseEchoAttack()
+        {
+            if (!CanFireEcho()) return;
+            var blow = _echoUsesSoundWave ? FatalAttack.EchoWave : FatalAttack.EchoOrb;
+            Vector2 launchOffset = _lockedAim * .28f;
+            if (Blocked(launchOffset)) return;
+            BishopBrineProjectile.Create(this, _health, _target, _body.position + launchOffset,
+                _lockedAim, EchoMuzzle - launchOffset, _echoUsesSoundWave, CanFireEcho, () => ApplyEchoHit(blow));
+        }
+
+        private bool CanFireEcho() => this != null && isActiveAndEnabled && _chaser.isActiveAndEnabled &&
+            _target != null && _target.gameObject.activeInHierarchy &&
+            (_targetBlessings == null || !_targetBlessings.IsHidden);
+
+        private void ApplyEchoHit(FatalAttack blow)
+        {
+            ApplyDamageAndSan(blow, false);
+        }
+
+        private void ApplyDamageAndSan(FatalAttack blow, bool elite)
+        {
+            var before = _target.ExactCurrent;
+            if (_target.TryApplyDamage(_damage, _health, DamageKind.Direct, blow) && _target.ExactCurrent < before)
+                _san?.EnemyHit(elite);
         }
 
         private bool Blocked(Vector2 delta)
@@ -266,7 +344,7 @@ namespace Whisper.Enemy
 
         private void OnDamaged(int _)
         {
-            if (IsAttacking) FinishAction(.45f);
+            if (Kind != "drowned" && IsAttacking) FinishAction(.45f);
         }
 
         private void OnEnable()

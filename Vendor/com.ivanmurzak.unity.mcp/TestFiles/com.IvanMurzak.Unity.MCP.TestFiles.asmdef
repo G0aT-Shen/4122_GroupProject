@@ -1,0 +1,20 @@
+{
+  "name": "com.IvanMurzak.Unity.MCP.TestFiles",
+  "rootNamespace": "",
+  "references": [],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [
+    "UNITY_MCP_READY",
+    "UNITY_MCP_DEPS_47",
+    "!UNITY_MCP_EXCLUDE_FROM_COMPILATION"
+  ],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="27" result="Passed" total="27" passed="27" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-01 15:47:32Z" end-time="2026-12-01 15:47:39Z" duration="7.2296368">
+  <test-suite type="TestSuite" id="1000" name="My project" fullname="My project" runstate="Runnable" testcasecount="352" result="Passed" start-time="2026-12-01 15:47:32Z" end-time="2026-12-01 15:47:39Z" duration="7.229637" total="27" passed="27" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1459" name="Whisper.EditModeTests.dll" fullname="E:/4122Game/4122_GroupProject/Library/ScriptAssemblies/Whisper.EditModeTests.dll" runstate="Runnable" testcasecount="352" result="Passed" start-time="2026-12-01 15:47:32Z" end-time="2026-12-01 15:47:39Z" duration="7.213038" total="27" passed="27" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="33452" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1460" name="Whisper" fullname="Whisper" runstate="Runnable" testcasecount="352" result="Passed" start-time="2026-12-01 15:47:32Z" end-time="2026-12-01 15:47:39Z" duration="7.210958" total="27" passed="27" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1461" name="Tests" fullname="Whisper.Tests" runstate="Runnable" testcasecount="352" result="Passed" start-time="2026-12-01 15:47:32Z" end-time="2026-12-01 15:47:39Z" duration="7.209359" total="27" passed="27" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1462" name="EditMode" fullname="Whisper.Tests.EditMode" runstate="Runnable" testcasecount="320" result="Passed" start-time="2026-12-01 15:47:32Z" end-time="2026-12-01 15:47:39Z" duration="7.206517" total="27" passed="27" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1066" name="ActionPack04CompactionTests" fullname="Whisper.Tests.EditMode.ActionPack04CompactionTests" classname="Whisper.Tests.EditMode.ActionPack04CompactionTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-01 15:47:32Z" end-time="2026-12-01 15:47:39Z" duration="7.161752" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1067" name="CompactedActionsKeepEverySampleAndCombatLandmarkAtAllSpeeds" fullname="Whisper.Tests.EditMode.ActionPack04CompactionTests.CompactedActionsKeepEverySampleAndCombatLandmarkAtAllSpeeds" methodname="CompactedActionsKeepEverySampleAndCombatLandmarkAtAllSpeeds" classname="Whisper.Tests.EditMode.ActionPack04CompactionTests" runstate="Runnable" seed="1196810518" result="Passed" start-time="2026-12-01 15:47:32Z" end-time="2026-12-01 15:47:33Z" duration="1.277932" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1068" name="EveryRetainedImageAndImportAnchorMatchesItsArchivedOriginal" fullname="Whisper.Tests.EditMode.ActionPack04CompactionTests.EveryRetainedImageAndImportAnchorMatchesItsArchivedOriginal" methodname="EveryRetainedImageAndImportAnchorMatchesItsArchivedOriginal" classname="Whisper.Tests.EditMode.ActionPack04CompactionTests" runstate="Runnable" seed="1211202590" result="Passed" start-time="2026-12-01 15:47:33Z" end-time="2026-12-01 15:47:39Z" duration="5.871372" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1080" name="ActionPack04LibraryTests" fullname="Whisper.Tests.EditMode.ActionPack04LibraryTests" classname="Whisper.Tests.EditMode.ActionPack04LibraryTests" runstate="Runnable" testcasecount="16" result="Passed" start-time="2026-12-01 15:47:39Z" end-time="2026-12-01 15:47:39Z" duration="0.010878" total="16" passed="16" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1091" name="AnApprovedEightDirectionActionPasses" fullname="Whisper.Tests.EditMode.ActionPack04LibraryTests.AnApprovedEightDirectionActionPasses" methodname="AnApprovedEightDirectionActionPasses" classname="Whisper.Tests.EditMode.ActionPack04LibraryTests" runstate="Runnable" seed="1678541230" result="Passed" start-time="2026-12-01 15:47:39Z" end-time="2026-12-01 15:47:39Z" duration="0.001722" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1094" name="AttackContactMarkersMustBeInsideTheDeliveredFrames" fullname="Whisper.Tests.EditMode.ActionPack04LibraryTests.AttackContactMarkersMustBeInsideTheDeliveredFrames" methodname="AttackContactMarkersMustBeInsideTheDeliveredFrames" classname="Whisper.Tests.EditMode.ActionPack04LibraryTests" runstate="Runnable" seed="1973645643" result="Passed" start-time="2026-12-01 15:47:39Z" end-time="2026-12-01 15:47:39Z" duration="0.001790" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1097" name="AttackMarkersCannotEscapeTheTrimmedVisualSpan" fullname="Whisper.Tests.EditMode.ActionPack04LibraryTests.AttackMarkersCannotEscapeTheTrimmedVisualSpan" methodname="AttackMarkersCannotEscapeTheTrimmedVisualSpan" classname="Whisper.Tests.EditMode.ActionPack04LibraryTests" runstate="Runnable" seed="967992849" result="Passed" start-time="2026-12-01 15:47:39Z" end-time="2026-12-01 15:47:39Z" duration="0.000203" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1096" name="CandidateIntegrationRequiresExplicitDeliveryAndClipReadiness" fullname="Whisper.Tests.EditMode.ActionPack04LibraryTests.CandidateIntegrationRequiresExplicitDeliveryAndClipReadiness" methodname="CandidateIntegrationRequiresExplicitDeliveryAndClipReadiness" classname="Whisper.Tests.EditMode.ActionPack04LibraryTests" runstate="Runnable" seed="1029679840" result="Passed" start-time="2026-12-01 15:47:39Z" end-time="2026-12-01 15:47:39Z" duration="0.000169" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1090" name="FacingResolvesToEightIndependentDirections" fullname="Whisper.Tests.EditMode.ActionPack04LibraryTests.FacingResolvesToEightIndependentDirections" classname="Whisper.Tests.EditMode.ActionPack04LibraryTests" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-12-01 15:47:39Z" end-time="2026-12-01 15:47:39Z" duration="0.002682" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1081" name="FacingResolvesToEightIndependentDirections(1,0,&quot;e&quot;)" fullname="Whisper.Tests.EditMode.ActionPack04LibraryTests.FacingResolvesToEightIndependentDirections(1,0,&quot;e&quot;)" methodname="FacingResolvesToEightIndependentDirections" classname="Whisper.Tests.EditMode.ActionPack04LibraryTests" runstate="Runnable" seed="1788413215" result="Passed" start-time="2026-12-01 15:47:39Z" end-time="2026-12-01 15:47:39Z" duration="0.000366" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1082" name="FacingResolvesToEightIndependentDirections(1,1,&quot;ne&quot;)" fullname="Whisper.Tests.EditMode.ActionPack04LibraryTests.FacingResolvesToEightIndependentDirections(1,1,&quot;ne&quot;)" methodname="FacingResolvesToEightIndependentDirections" classname="Whisper.Tests.EditMode.ActionPack04LibraryTests" runstate="Runnable" seed="2031571796" result="Passed" start-time="2026-12-01 15:47:39Z" end-time="2026-12-01 15:47:39Z" duration="0.000032" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1083" name="FacingResolvesToEightIndependentDirections(0,1,&quot;n&quot;)" fullname="Whisper.Tests.EditMode.ActionPack04LibraryTests.FacingResolvesToEightIndependentDirections(0,1,&quot;n&quot;)" methodname="FacingResolvesToEightIndependentDirections" classname="Whisper.Tests.EditMode.ActionPack04LibraryTests" runstate="Runnable" seed="1344081022" result="Passed" start-time="2026-12-01 15:47:39Z" end-time="2026-12-01 15:47:39Z" duration="0.000021" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1084" name="FacingResolvesToEightIndependentDirections(-1,1,&quot;nw&quot;)" fullname="Whisper.Tests.EditMode.ActionPack04LibraryTests.FacingResolvesToEightIndependentDirections(-1,1,&quot;nw&quot;)" methodname="FacingResolvesToEightIndependentDirections" classname="Whisper.Tests.EditMode.ActionPack04LibraryTests" runstate="Runnable" seed="667333775" result="Passed" start-time="2026-12-01 15:47:39Z" end-time="2026-12-01 15:47:39Z" duration="0.000022" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1085" name="FacingResolvesToEightIndependentDirections(-1,0,&quot;w&quot;)" fullname="Whisper.Tests.EditMode.ActionPack04LibraryTests.FacingResolvesToEightIndependentDirections(-1,0,&quot;w&quot;)" methodname="FacingResolvesToEightIndependentDirections" classname="Whisper.Tests.EditMode.ActionPack04LibraryTests" runstate="Runnable" seed="495122277" result="Passed" start-time="2026-12-01 15:47:39Z" end-time="2026-12-01 15:47:39Z" duration="0.000021" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1086" name="FacingResolvesToEightIndependentDirections(-1,-1,&quot;sw&quot;)" fullname="Whisper.Tests.EditMode.ActionPack04LibraryTests.FacingResolvesToEightIndependentDirections(-1,-1,&quot;sw&quot;)" methodname="FacingResolvesToEightIndependentDirections" classname="Whisper.Tests.EditMode.ActionPack04LibraryTests" runstate="Runnable" seed="1158199354" result="Passed" start-time="2026-12-01 15:47:39Z" end-time="2026-12-01 15:47:39Z" duration="0.000021" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1087" name="FacingResolvesToEightIndependentDirections(0,-1,&quot;s&quot;)" fullname="Whisper.Tests.EditMode.ActionPack04LibraryTests.FacingResolvesToEightIndependentDirections(0,-1,&quot;s&quot;)" methodname="FacingResolvesToEightIndependentDirections" classname="Whisper.Tests.EditMode.ActionPack04LibraryTests" runstate="Runnable" seed="316451362" result="Passed" start-time="2026-12-01 15:47:39Z" end-time="2026-12-01 15:47:39Z" duration="0.000022" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1088" name="FacingResolvesToEightIndependentDirections(1,-1,&quot;se&quot;)" fullname="Whisper.Tests.EditMode.ActionPack04LibraryTests.FacingResolvesToEightIndependentDirections(1,-1,&quot;se&quot;)" methodname="FacingResolvesToEightIndependentDirections" classname="Whisper.Tests.EditMode.ActionPack04LibraryTests" runstate="Runnable" seed="1818365567" result="Passed" start-time="2026-12-01 15:47:39Z" end-time="2026-12-01 15:47:39Z" duration="0.000021" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1089" name="FacingResolvesToEightIndependentDirections(0,0,&quot;s&quot;)" fullname="Whisper.Tests.EditMode.ActionPack04LibraryTests.FacingResolvesToEightIndependentDirections(0,0,&quot;s&quot;)" methodname="FacingResolvesToEightIndependentDirections" classname="Whisper.Tests.EditMode.ActionPack04LibraryTests" runstate="Runnable" seed="605446847" result="Passed" start-time="2026-12-01 15:47:39Z" end-time="2026-12-01 15:47:39Z" duration="0.000019" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1092" name="MissingDirectionsAndDuplicateDirectionsFail" fullname="Whisper.Tests.EditMode.ActionPack04LibraryTests.MissingDirectionsAndDuplicateDirectionsFail" methodname="MissingDirectionsAndDuplicateDirectionsFail" classname="Whisper.Tests.EditMode.ActionPack04LibraryTests" runstate="Runnable" seed="1088346370" result="Passed" start-time="2026-12-01 15:47:39Z" end-time="2026-12-01 15:47:39Z" duration="0.000918" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1095" name="TechnicalIntegrationDoesNotForgeArtApproval" fullname="Whisper.Tests.EditMode.ActionPack04LibraryTests.TechnicalIntegrationDoesNotForgeArtApproval" methodname="TechnicalIntegrationDoesNotForgeArtApproval" classname="Whisper.Tests.EditMode.ActionPack04LibraryTests" runstate="Runnable" seed="1378760655" result="Passed" start-time="2026-12-01 15:47:39Z" end-time="2026-12-01 15:47:39Z" duration="0.000380" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1093" name="UnapprovedKeyframesAndClipsFail" fullname="Whisper.Tests.EditMode.ActionPack04LibraryTests.UnapprovedKeyframesAndClipsFail" methodname="UnapprovedKeyframesAndClipsFail" classname="Whisper.Tests.EditMode.ActionPack04LibraryTests" runstate="Runnable" seed="1749297829" result="Passed" start-time="2026-12-01 15:47:39Z" end-time="2026-12-01 15:47:39Z" duration="0.000181" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1098" name="ActionPack04SamplingTests" fullname="Whisper.Tests.EditMode.ActionPack04SamplingTests" classname="Whisper.Tests.EditMode.ActionPack04SamplingTests" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-12-01 15:47:39Z" end-time="2026-12-01 15:47:39Z" duration="0.004509" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="ParameterizedMethod" id="1101" name="ContactAndActiveEndFollowCombatWindowsRatherThanSourceSeconds" fullname="Whisper.Tests.EditMode.ActionPack04SamplingTests.ContactAndActiveEndFollowCombatWindowsRatherThanSourceSeconds" classname="Whisper.Tests.EditMode.ActionPack04SamplingTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-01 15:47:39Z" end-time="2026-12-01 15:47:39Z" duration="0.000940" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1099" name="ContactAndActiveEndFollowCombatWindowsRatherThanSourceSeconds(0.16f,0.11f,0.2f)" fullname="Whisper.Tests.EditMode.ActionPack04SamplingTests.ContactAndActiveEndFollowCombatWindowsRatherThanSourceSeconds(0.16f,0.11f,0.2f)" methodname="ContactAndActiveEndFollowCombatWindowsRatherThanSourceSeconds" classname="Whisper.Tests.EditMode.ActionPack04SamplingTests" runstate="Runnable" seed="128192212" result="Passed" start-time="2026-12-01 15:47:39Z" end-time="2026-12-01 15:47:39Z" duration="0.000446" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1100" name="ContactAndActiveEndFollowCombatWindowsRatherThanSourceSeconds(0.08f,0.055f,0.1f)" fullname="Whisper.Tests.EditMode.ActionPack04SamplingTests.ContactAndActiveEndFollowCombatWindowsRatherThanSourceSeconds(0.08f,0.055f,0.1f)" methodname="ContactAndActiveEndFollowCombatWindowsRatherThanSourceSeconds" classname="Whisper.Tests.EditMode.ActionPack04SamplingTests" runstate="Runnable" seed="8656157" result="Passed" start-time="2026-12-01 15:47:39Z" end-time="2026-12-01 15:47:39Z" duration="0.000031" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="ParameterizedMethod" id="1109" name="InvalidClockValuesCannotSelectAnArbitraryFrame" fullname="Whisper.Tests.EditMode.ActionPack04SamplingTests.InvalidClockValuesCannotSelectAnArbitraryFrame" classname="Whisper.Tests.EditMode.ActionPack04SamplingTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-01 15:47:39Z" end-time="2026-12-01 15:47:39Z" duration="0.000957" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1106" name="InvalidClockValuesCannotSelectAnArbitraryFrame(-1.0f)" fullname="Whisper.Tests.EditMode.ActionPack04SamplingTests.InvalidClockValuesCannotSelectAnArbitraryFrame(-1.0f)" methodname="InvalidClockValuesCannotSelectAnArbitraryFrame" classname="Whisper.Tests.EditMode.ActionPack04SamplingTests" runstate="Runnable" seed="79645203" result="Passed" start-time="2026-12-01 15:47:39Z" end-time="2026-12-01 15:47:39Z" duration="0.000337" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1107" name="InvalidClockValuesCannotSelectAnArbitraryFrame(float.NaN)" fullname="Whisper.Tests.EditMode.ActionPack04SamplingTests.InvalidClockValuesCannotSelectAnArbitraryFrame(float.NaN)" methodname="InvalidClockValuesCannotSelectAnArbitraryFrame" classname="Whisper.Tests.EditMode.ActionPack04SamplingTests" runstate="Runnable" seed="1230572505" result="Passed" start-time="2026-12-01 15:47:39Z" end-time="2026-12-01 15:47:39Z" duration="0.000032" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1108" name="InvalidClockValuesCannotSelectAnArbitraryFrame(float.PositiveInfinity)" fullname="Whisper.Tests.EditMode.ActionPack04SamplingTests.InvalidClockValuesCannotSelectAnArbitraryFrame(float.PositiveInfinity)" methodname="InvalidClockValuesCannotSelectAnArbitraryFrame" classname="Whisper.Tests.EditMode.ActionPack04SamplingTests" runstate="Runnable" seed="484089828" result="Passed" start-time="2026-12-01 15:47:39Z" end-time="2026-12-01 15:47:39Z" duration="0.000025" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1102" name="LargeElapsedTimeClampsAtTheSettledPose" fullname="Whisper.Tests.EditMode.ActionPack04SamplingTests.LargeElapsedTimeClampsAtTheSettledPose" methodname="LargeElapsedTimeClampsAtTheSettledPose" classname="Whisper.Tests.EditMode.ActionPack04SamplingTests" runstate="Runnable" seed="1772836210" result="Passed" start-time="2026-12-01 15:47:39Z" end-time="2026-12-01 15:47:39Z" duration="0.000081" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1105" name="LegacyDeliveryKeepsItsSourceFpsWhenNoDurationOverrideExists" fullname="Whisper.Tests.EditMode.ActionPack04SamplingTests.LegacyDeliveryKeepsItsSourceFpsWhenNoDurationOverrideExists" methodname="LegacyDeliveryKeepsItsSourceFpsWhenNoDurationOverrideExists" classname="Whisper.Tests.EditMode.ActionPack04SamplingTests" runstate="Runnable" seed="1097691516" result="Passed" start-time="2026-12-01 15:47:39Z" end-time="2026-12-01 15:47:39Z" duration="0.000170" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1103" name="SamplingIsMonotonicAcrossAllThreePhases" fullname="Whisper.Tests.EditMode.ActionPack04SamplingTests.SamplingIsMonotonicAcrossAllThreePhases" methodname="SamplingIsMonotonicAcrossAllThreePhases" classname="Whisper.Tests.EditMode.ActionPack04SamplingTests" runstate="Runnable" seed="627284602" result="Passed" start-time="2026-12-01 15:47:39Z" end-time="2026-12-01 15:47:39Z" duration="0.000905" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1104" name="TimedInteractionPreservesTheExistingShortPresentationDuration" fullname="Whisper.Tests.EditMode.ActionPack04SamplingTests.TimedInteractionPreservesTheExistingShortPresentationDuration" methodname="TimedInteractionPreservesTheExistingShortPresentationDuration" classname="Whisper.Tests.EditMode.ActionPack04SamplingTests" runstate="Runnable" seed="1025679652" result="Passed" start-time="2026-12-01 15:47:39Z" end-time="2026-12-01 15:47:39Z" duration="0.000150" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[Saving results to: C:/Users/Lenovo/AppData/LocalLow/DefaultCompany/My project\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

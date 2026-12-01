@@ -113,14 +113,14 @@ namespace Whisper.Presentation
             if (_readoutPlayer != null)
             {
                 var refill = _readoutPlayer.DashRechargeRemaining;
-                SetText(_dashState, (_usingGamepad ? "A  " : "Space  ") + $"冲刺  {_readoutPlayer.DashCharges} / {_readoutPlayer.MaxDashCharges}" +
+                SetText(_dashState, (BindingHint("Dash", _usingGamepad) + "  ") + $"冲刺  {_readoutPlayer.DashCharges} / {_readoutPlayer.MaxDashCharges}" +
                     (refill > 0 ? $"   ·   回充 {refill:0.0}s" : "   ·   就绪"));
             }
             if (_readoutAttack == null) return;
-            var key = _usingGamepad ? "LT" : "Q";
+            var key = BindingHint("Skill", _usingGamepad);
             SetText(_skillState, _readoutAttack.IsCharging ? $"{key} 蓄力  {_readoutAttack.ChargeProgress:P0}" :
                 _readoutAttack.SkillCooldownRemaining > 0 ? $"{key} 蓄力   ·   冷却 {_readoutAttack.SkillCooldownRemaining:0.0}s" : $"{key} 蓄力   ·   就绪");
-            var rendKey = _usingGamepad ? "LB" : "C";
+            var rendKey = BindingHint("Prosthetic", _usingGamepad);
             SetText(_prostheticState, _readoutAttack.ProstheticCooldownRemaining > 0
                 ? $"{rendKey} 撕裂   ·   冷却 {_readoutAttack.ProstheticCooldownRemaining:0.0}s" : $"{rendKey} 撕裂   ·   就绪");
         }

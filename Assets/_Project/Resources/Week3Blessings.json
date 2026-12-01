@@ -12,10 +12,10 @@
     {"id":"night_veil","name":"垂帘","god":"MutedNight","rarity":"Common","selectionSanCost":0,"activeSanCost":0,"isActive":false,"effectType":"OutOfCombatStealth","description":"脱离战斗3秒后进入隐身，移动速度+10%。"},
     {"id":"night_shroud","name":"静夜帷幕","god":"MutedNight","rarity":"Rare","selectionSanCost":10,"activeSanCost":0,"isActive":false,"effectType":"DefenseAfterDash","description":"闪避后1.5秒内受到的伤害降低40%。"},
     {"id":"night_hunter","name":"无声猎手","god":"MutedNight","rarity":"Common","selectionSanCost":0,"activeSanCost":0,"isActive":false,"effectType":"BackCriticalDamage","description":"从敌人背后命中时，暴击伤害+25%。"},
-    {"id":"maw_feast","name":"贪食","god":"DevouringMaw","rarity":"Common","selectionSanCost":0,"activeSanCost":0,"isActive":false,"effectType":"LifeSteal","description":"造成伤害的5%转化为生命。"},
+    {"id":"maw_feast","name":"贪食","god":"DevouringMaw","rarity":"Common","selectionSanCost":0,"activeSanCost":0,"isActive":false,"effectType":"LifeSteal","description":"伤害的5%转化为生命；召唤物不触发。"},
     {"id":"maw_sacrifice","name":"献祭","god":"DevouringMaw","rarity":"Rare","selectionSanCost":10,"activeSanCost":10,"isActive":true,"effectType":"RoomAttackSacrifice","description":"主动消耗10 San，本房攻击力+30%，可叠加3层。"},
     {"id":"maw_echo","name":"深渊回响","god":"DevouringMaw","rarity":"Legendary","selectionSanCost":10,"activeSanCost":0,"isActive":false,"effectType":"LowSanAttack","description":"当前San低于上限的30%时，伤害+80%。"},
-    {"id":"maw_tide","name":"暗潮","god":"DevouringMaw","rarity":"Common","selectionSanCost":0,"activeSanCost":0,"isActive":false,"effectType":"RecoveryEveryFiveKills","description":"每击杀5个敌人，回复3 San。"},
+    {"id":"maw_tide","name":"暗潮","god":"DevouringMaw","rarity":"Common","selectionSanCost":0,"activeSanCost":0,"isActive":false,"effectType":"RecoveryEveryFiveKills","description":"每击杀5个非召唤敌人，回复3 San。"},
     {"id":"maw_shell","name":"吞潮甲壳","god":"DevouringMaw","rarity":"Rare","selectionSanCost":10,"activeSanCost":0,"isActive":false,"effectType":"LowHealthShield","description":"生命低于50%时获得15点可恢复护盾，每房最多触发1次。"},
     {"id":"maw_hunger","name":"饥渴回声","god":"DevouringMaw","rarity":"Common","selectionSanCost":0,"activeSanCost":0,"isActive":false,"effectType":"RepeatedTargetAttack","description":"连续命中同一目标3次后，下一次攻击伤害+35%。"}
   ]

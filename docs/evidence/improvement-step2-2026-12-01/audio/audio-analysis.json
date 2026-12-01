@@ -1,0 +1,207 @@
+{
+  "source": "stage2-combat-take03.mp4",
+  "analysis": "objective waveform / source code only; not listened",
+  "sampleRate": 48000,
+  "channels": 2,
+  "durationSeconds": 22.976,
+  "peakDbFS": -14.676763049331356,
+  "rmsDbFS": -34.65666678165655,
+  "clippedSamplesAtMinus0_01dB": 0,
+  "silenceThresholdDbFS": -55,
+  "silenceIntervalsAtLeast100ms": [
+    [
+      0.0,
+      0.17
+    ],
+    [
+      0.37,
+      0.57
+    ],
+    [
+      1.64,
+      1.75
+    ],
+    [
+      4.22,
+      4.33
+    ],
+    [
+      5.22,
+      5.34
+    ],
+    [
+      5.52,
+      6.95
+    ],
+    [
+      7.12,
+      8.25
+    ],
+    [
+      8.6,
+      8.7
+    ],
+    [
+      9.78,
+      9.88
+    ],
+    [
+      10.89,
+      12.28
+    ],
+    [
+      12.69,
+      13.2
+    ],
+    [
+      13.37,
+      13.5
+    ],
+    [
+      14.02,
+      14.12
+    ],
+    [
+      16.19,
+      16.3
+    ],
+    [
+      17.82,
+      17.93
+    ]
+  ],
+  "stereoCorrelation": 1.0,
+  "selectedSourceMatches": [
+    {
+      "event": "dash",
+      "expectedActiveApprox": 0.183,
+      "candidates": [
+        {
+          "asset": "sfx_dash.wav",
+          "pitch": 1.0,
+          "onset": 0.18138,
+          "correlation": 0.37949,
+          "duration": 0.2
+        }
+      ]
+    },
+    {
+      "event": "miss normal1",
+      "expectedActiveApprox": 1.752,
+      "candidates": [
+        {
+          "asset": "sfx_cane_swing.wav",
+          "pitch": 1.0,
+          "onset": 1.76,
+          "correlation": 0.62488,
+          "duration": 0.16
+        }
+      ]
+    },
+    {
+      "event": "miss normal2",
+      "expectedActiveApprox": 2.0,
+      "candidates": [
+        {
+          "asset": "sfx_cane_swing.wav",
+          "pitch": 1.15,
+          "onset": 2.00537,
+          "correlation": 0.28625,
+          "duration": 0.13912
+        }
+      ]
+    },
+    {
+      "event": "miss normal3",
+      "expectedActiveApprox": 2.31,
+      "candidates": [
+        {
+          "asset": "sfx_cane_swing.wav",
+          "pitch": 0.8,
+          "onset": 2.336,
+          "correlation": 0.22294,
+          "duration": 0.2
+        }
+      ]
+    },
+    {
+      "event": "Rend",
+      "expectedActiveApprox": 8.26,
+      "candidates": [
+        {
+          "asset": "sfx_cane_swing.wav",
+          "pitch": 1.1,
+          "onset": 8.288,
+          "correlation": 0.37578,
+          "duration": 0.14538
+        }
+      ]
+    },
+    {
+      "event": "Q hit",
+      "expectedActiveApprox": 12.31,
+      "candidates": [
+        {
+          "asset": "sfx_brass_breaker.wav",
+          "pitch": 0.75,
+          "onset": 12.35463,
+          "correlation": -0.2255,
+          "duration": 0.42662
+        },
+        {
+          "asset": "sfx_brass_breaker.wav",
+          "pitch": 0.82,
+          "onset": 12.31813,
+          "correlation": -0.37581,
+          "duration": 0.39012
+        }
+      ]
+    },
+    {
+      "event": "normal2 hit",
+      "expectedActiveApprox": 9.533,
+      "candidates": [
+        {
+          "asset": "sfx_cane_swing.wav",
+          "pitch": 1.15,
+          "onset": 9.546,
+          "correlation": 0.13611,
+          "duration": 0.13912
+        },
+        {
+          "asset": "sfx_cane_swing.wav",
+          "pitch": 0.985,
+          "onset": 9.55363,
+          "correlation": -0.12035,
+          "duration": 0.16237
+        }
+      ]
+    },
+    {
+      "event": "normal3 hit",
+      "expectedActiveApprox": 10.51,
+      "candidates": [
+        {
+          "asset": "sfx_cane_swing.wav",
+          "pitch": 0.8,
+          "onset": 10.4945,
+          "correlation": 0.09314,
+          "duration": 0.2
+        },
+        {
+          "asset": "sfx_cane_swing.wav",
+          "pitch": 0.82,
+          "onset": 10.51737,
+          "correlation": 0.26298,
+          "duration": 0.195
+        }
+      ]
+    }
+  ],
+  "attackWindowAudit": {
+    "started": 56,
+    "hurtBeforeInferredActive": 2,
+    "notCancelledAndBelowMinus55DbFS": [],
+    "note": "Contact inferred from shipped windup; overlapping sound means non-silence alone cannot prove each individual voice."
+  }
+}

@@ -1,0 +1,871 @@
+{
+  "purpose": "Pinned editor-only dependencies required for a clean first compilation",
+  "packages": [
+    {
+      "package": "Microsoft.AspNetCore.Connections.Abstractions",
+      "version": "8.0.33",
+      "source": "https://api.nuget.org/v3-flatcontainer/microsoft.aspnetcore.connections.abstractions/8.0.33/microsoft.aspnetcore.connections.abstractions.8.0.33.nupkg",
+      "packageSha256": "8766347152ae939be0d714e15e3d7bc8439e5b33b0c53465d59880d4fb53c6b5",
+      "dlls": [
+        {
+          "path": "Assets/Plugins/NuGet/Microsoft.AspNetCore.Connections.Abstractions.dll",
+          "sha256": "f44503ddd0044163852b43e6bbb827846f3309540b06842c0dbf98726933424e",
+          "packagePaths": [
+            "lib/netstandard2.1/Microsoft.AspNetCore.Connections.Abstractions.dll"
+          ]
+        }
+      ],
+      "notices": [
+        "Vendor/nuget-tool-licenses/microsoft.aspnetcore.connections.abstractions.8.0.33/Microsoft.AspNetCore.Connections.Abstractions.nuspec",
+        "Vendor/nuget-tool-licenses/microsoft.aspnetcore.connections.abstractions.8.0.33/THIRD-PARTY-NOTICES.TXT"
+      ]
+    },
+    {
+      "package": "Microsoft.AspNetCore.Http.Connections.Client",
+      "version": "8.0.33",
+      "source": "https://api.nuget.org/v3-flatcontainer/microsoft.aspnetcore.http.connections.client/8.0.33/microsoft.aspnetcore.http.connections.client.8.0.33.nupkg",
+      "packageSha256": "1ed999ff79ebdedf5b20825dfa9de7c416997726a22cecb236b7a1ae9dc1072a",
+      "dlls": [
+        {
+          "path": "Assets/Plugins/NuGet/Microsoft.AspNetCore.Http.Connections.Client.dll",
+          "sha256": "c18029f7889d257e79a7973f3313fdd870cec7d055efa645688f6c5489d01445",
+          "packagePaths": [
+            "lib/netstandard2.1/Microsoft.AspNetCore.Http.Connections.Client.dll"
+          ]
+        }
+      ],
+      "notices": [
+        "Vendor/nuget-tool-licenses/microsoft.aspnetcore.http.connections.client.8.0.33/Microsoft.AspNetCore.Http.Connections.Client.nuspec",
+        "Vendor/nuget-tool-licenses/microsoft.aspnetcore.http.connections.client.8.0.33/THIRD-PARTY-NOTICES.TXT"
+      ]
+    },
+    {
+      "package": "Microsoft.AspNetCore.Http.Connections.Common",
+      "version": "8.0.33",
+      "source": "https://api.nuget.org/v3-flatcontainer/microsoft.aspnetcore.http.connections.common/8.0.33/microsoft.aspnetcore.http.connections.common.8.0.33.nupkg",
+      "packageSha256": "b912ef3ed9b20d93b0bb3cf1257c5bad5d33b98a0feb049184d2826e65ee5dfa",
+      "dlls": [
+        {
+          "path": "Assets/Plugins/NuGet/Microsoft.AspNetCore.Http.Connections.Common.dll",
+          "sha256": "5857f84a99dc89a8a31b87a1a47ad9bdc868d17eb8e030a7ec76ac14463d5963",
+          "packagePaths": [
+            "lib/netstandard2.0/Microsoft.AspNetCore.Http.Connections.Common.dll"
+          ]
+        }
+      ],
+      "notices": [
+        "Vendor/nuget-tool-licenses/microsoft.aspnetcore.http.connections.common.8.0.33/Microsoft.AspNetCore.Http.Connections.Common.nuspec",
+        "Vendor/nuget-tool-licenses/microsoft.aspnetcore.http.connections.common.8.0.33/THIRD-PARTY-NOTICES.TXT"
+      ]
+    },
+    {
+      "package": "Microsoft.AspNetCore.SignalR.Client",
+      "version": "8.0.33",
+      "source": "https://api.nuget.org/v3-flatcontainer/microsoft.aspnetcore.signalr.client/8.0.33/microsoft.aspnetcore.signalr.client.8.0.33.nupkg",
+      "packageSha256": "e7216454a787e0bf25220143ca31427867f387e96c26eb713d1932d248c513db",
+      "dlls": [
+        {
+          "path": "Assets/Plugins/NuGet/Microsoft.AspNetCore.SignalR.Client.dll",
+          "sha256": "feb664a39475c88ed103e9ab53ef21cedfd0368b14ba6b11a5ba324d8c9b0734",
+          "packagePaths": [
+            "lib/netstandard2.0/Microsoft.AspNetCore.SignalR.Client.dll"
+          ]
+        }
+      ],
+      "notices": [
+        "Vendor/nuget-tool-licenses/microsoft.aspnetcore.signalr.client.8.0.33/Microsoft.AspNetCore.SignalR.Client.nuspec",
+        "Vendor/nuget-tool-licenses/microsoft.aspnetcore.signalr.client.8.0.33/THIRD-PARTY-NOTICES.TXT"
+      ]
+    },
+    {
+      "package": "Microsoft.AspNetCore.SignalR.Client.Core",
+      "version": "8.0.33",
+      "source": "https://api.nuget.org/v3-flatcontainer/microsoft.aspnetcore.signalr.client.core/8.0.33/microsoft.aspnetcore.signalr.client.core.8.0.33.nupkg",
+      "packageSha256": "1239df87ddce6a8a936258cdd01dac7c51f50cf971060c515936035c28a834c9",
+      "dlls": [
+        {
+          "path": "Assets/Plugins/NuGet/Microsoft.AspNetCore.SignalR.Client.Core.dll",
+          "sha256": "df603a4581adaef09de7ba35551bd612776da3ee8578849a7a1d6f8dd1101f23",
+          "packagePaths": [
+            "lib/netstandard2.1/Microsoft.AspNetCore.SignalR.Client.Core.dll"
+          ]
+        }
+      ],
+      "notices": [
+        "Vendor/nuget-tool-licenses/microsoft.aspnetcore.signalr.client.core.8.0.33/Microsoft.AspNetCore.SignalR.Client.Core.nuspec",
+        "Vendor/nuget-tool-licenses/microsoft.aspnetcore.signalr.client.core.8.0.33/THIRD-PARTY-NOTICES.TXT"
+      ]
+    },
+    {
+      "package": "Microsoft.AspNetCore.SignalR.Common",
+      "version": "8.0.33",
+      "source": "https://api.nuget.org/v3-flatcontainer/microsoft.aspnetcore.signalr.common/8.0.33/microsoft.aspnetcore.signalr.common.8.0.33.nupkg",
+      "packageSha256": "50ac72cc58bd7956ea0659bfca32d4e40f527a01b6546411453626353ffdd3d9",
+      "dlls": [
+        {
+          "path": "Assets/Plugins/NuGet/Microsoft.AspNetCore.SignalR.Common.dll",
+          "sha256": "4b3745a3647cfc35896a64b0417b072c4cf01e2aa9ea6556a48a5c7041deeffd",
+          "packagePaths": [
+            "lib/netstandard2.0/Microsoft.AspNetCore.SignalR.Common.dll"
+          ]
+        }
+      ],
+      "notices": [
+        "Vendor/nuget-tool-licenses/microsoft.aspnetcore.signalr.common.8.0.33/Microsoft.AspNetCore.SignalR.Common.nuspec",
+        "Vendor/nuget-tool-licenses/microsoft.aspnetcore.signalr.common.8.0.33/THIRD-PARTY-NOTICES.TXT"
+      ]
+    },
+    {
+      "package": "Microsoft.AspNetCore.SignalR.Protocols.Json",
+      "version": "8.0.33",
+      "source": "https://api.nuget.org/v3-flatcontainer/microsoft.aspnetcore.signalr.protocols.json/8.0.33/microsoft.aspnetcore.signalr.protocols.json.8.0.33.nupkg",
+      "packageSha256": "4fd9a49d23da2e8feab4b0b4a4fa615e09fc60ee55242d22b488bb2be29c86b3",
+      "dlls": [
+        {
+          "path": "Assets/Plugins/NuGet/Microsoft.AspNetCore.SignalR.Protocols.Json.dll",
+          "sha256": "e2c234dd82b4433c96c1eb1bff9748e9bcede916da8f88d22b003976a7a768b4",
+          "packagePaths": [
+            "lib/netstandard2.0/Microsoft.AspNetCore.SignalR.Protocols.Json.dll"
+          ]
+        }
+      ],
+      "notices": [
+        "Vendor/nuget-tool-licenses/microsoft.aspnetcore.signalr.protocols.json.8.0.33/Microsoft.AspNetCore.SignalR.Protocols.Json.nuspec",
+        "Vendor/nuget-tool-licenses/microsoft.aspnetcore.signalr.protocols.json.8.0.33/THIRD-PARTY-NOTICES.TXT"
+      ]
+    },
+    {
+      "package": "Microsoft.Bcl.AsyncInterfaces",
+      "version": "8.0.0",
+      "source": "https://api.nuget.org/v3-flatcontainer/microsoft.bcl.asyncinterfaces/8.0.0/microsoft.bcl.asyncinterfaces.8.0.0.nupkg",
+      "packageSha256": "f5a5a68b03092ab2abf68843d4a4aea25dfbcbe8dd0f13c625cb779b6fc1927c",
+      "dlls": [
+        {
+          "path": "Assets/Plugins/NuGet/Microsoft.Bcl.AsyncInterfaces.dll",
+          "sha256": "136d5965cf4768e8420b547a8bddea882921f426c371833d558a858a2f0c235a",
+          "packagePaths": [
+            "lib/netstandard2.1/Microsoft.Bcl.AsyncInterfaces.dll"
+          ]
+        }
+      ],
+      "notices": [
+        "Vendor/nuget-tool-licenses/microsoft.bcl.asyncinterfaces.8.0.0/Microsoft.Bcl.AsyncInterfaces.nuspec",
+        "Vendor/nuget-tool-licenses/microsoft.bcl.asyncinterfaces.8.0.0/LICENSE.TXT",
+        "Vendor/nuget-tool-licenses/microsoft.bcl.asyncinterfaces.8.0.0/THIRD-PARTY-NOTICES.TXT"
+      ]
+    },
+    {
+      "package": "Microsoft.Bcl.Memory",
+      "version": "10.0.14",
+      "source": "https://api.nuget.org/v3-flatcontainer/microsoft.bcl.memory/10.0.14/microsoft.bcl.memory.10.0.14.nupkg",
+      "packageSha256": "8d3d9c76b23df5de477c41ad3b001bb7a1cb49cf1b08a1dd4851950763bc53a5",
+      "dlls": [
+        {
+          "path": "Assets/Plugins/NuGet/Microsoft.Bcl.Memory.dll",
+          "sha256": "a65746976b3444fb9c8b427094de4592edcc835e8678d6c91a85c1e4bbf585d2",
+          "packagePaths": [
+            "lib/netstandard2.1/Microsoft.Bcl.Memory.dll"
+          ]
+        }
+      ],
+      "notices": [
+        "Vendor/nuget-tool-licenses/microsoft.bcl.memory.10.0.14/Microsoft.Bcl.Memory.nuspec",
+        "Vendor/nuget-tool-licenses/microsoft.bcl.memory.10.0.14/THIRD-PARTY-NOTICES.TXT"
+      ]
+    },
+    {
+      "package": "Microsoft.Bcl.TimeProvider",
+      "version": "8.0.1",
+      "source": "https://api.nuget.org/v3-flatcontainer/microsoft.bcl.timeprovider/8.0.1/microsoft.bcl.timeprovider.8.0.1.nupkg",
+      "packageSha256": "4d045a5a3935699bbe8e7feb47ca0ebfc049106df58ba98f91fdc190847b0be7",
+      "dlls": [
+        {
+          "path": "Assets/Plugins/NuGet/Microsoft.Bcl.TimeProvider.dll",
+          "sha256": "44cf869c35153c510505052ad85364f7591a791342bd5e4f52c8dc6dd181d84f",
+          "packagePaths": [
+            "lib/netstandard2.0/Microsoft.Bcl.TimeProvider.dll"
+          ]
+        }
+      ],
+      "notices": [
+        "Vendor/nuget-tool-licenses/microsoft.bcl.timeprovider.8.0.1/Microsoft.Bcl.TimeProvider.nuspec",
+        "Vendor/nuget-tool-licenses/microsoft.bcl.timeprovider.8.0.1/LICENSE.TXT",
+        "Vendor/nuget-tool-licenses/microsoft.bcl.timeprovider.8.0.1/THIRD-PARTY-NOTICES.TXT"
+      ]
+    },
+    {
+      "package": "Microsoft.CodeAnalysis.Analyzers",
+      "version": "3.3.4",
+      "source": "https://api.nuget.org/v3-flatcontainer/microsoft.codeanalysis.analyzers/3.3.4/microsoft.codeanalysis.analyzers.3.3.4.nupkg",
+      "packageSha256": "a83cd37d90520af014bbd833ab693e2cebe1ebf791bc9f7ef9508d724fd9a671",
+      "dlls": [],
+      "notices": [
+        "Vendor/nuget-tool-licenses/microsoft.codeanalysis.analyzers.3.3.4/Microsoft.CodeAnalysis.Analyzers.nuspec",
+        "Vendor/nuget-tool-licenses/microsoft.codeanalysis.analyzers.3.3.4/ThirdPartyNotices.txt"
+      ]
+    },
+    {
+      "package": "Microsoft.CodeAnalysis.CSharp",
+      "version": "4.8.0",
+      "source": "https://api.nuget.org/v3-flatcontainer/microsoft.codeanalysis.csharp/4.8.0/microsoft.codeanalysis.csharp.4.8.0.nupkg",
+      "packageSha256": "3263a75c9bddfdecece543dcab218b9db673e66f9579da517c1fa415979eaa45",
+      "dlls": [
+        {
+          "path": "Assets/Plugins/NuGet/Microsoft.CodeAnalysis.CSharp.dll",
+          "sha256": "bc4e4cfe276fb97e70978e1d484e806c5a1c9301d1f9752c6d39840840118723",
+          "packagePaths": [
+            "lib/netstandard2.0/Microsoft.CodeAnalysis.CSharp.dll"
+          ]
+        }
+      ],
+      "notices": [
+        "Vendor/nuget-tool-licenses/microsoft.codeanalysis.csharp.4.8.0/Microsoft.CodeAnalysis.CSharp.nuspec",
+        "Vendor/nuget-tool-licenses/microsoft.codeanalysis.csharp.4.8.0/ThirdPartyNotices.rtf"
+      ]
+    },
+    {
+      "package": "Microsoft.CodeAnalysis.Common",
+      "version": "4.8.0",
+      "source": "https://api.nuget.org/v3-flatcontainer/microsoft.codeanalysis.common/4.8.0/microsoft.codeanalysis.common.4.8.0.nupkg",
+      "packageSha256": "dc81229d54d9abafda6a331503c5d344edcb4c812dd0fba11b22131892edab3e",
+      "dlls": [
+        {
+          "path": "Assets/Plugins/NuGet/Microsoft.CodeAnalysis.dll",
+          "sha256": "aab3674134122f9c04fcb55a2d1af2d19342cf92a1e593159236dfbce05de59c",
+          "packagePaths": [
+            "lib/netstandard2.0/Microsoft.CodeAnalysis.dll"
+          ]
+        }
+      ],
+      "notices": [
+        "Vendor/nuget-tool-licenses/microsoft.codeanalysis.common.4.8.0/Microsoft.CodeAnalysis.Common.nuspec",
+        "Vendor/nuget-tool-licenses/microsoft.codeanalysis.common.4.8.0/ThirdPartyNotices.rtf"
+      ]
+    },
+    {
+      "package": "Microsoft.Extensions.Caching.Abstractions",
+      "version": "8.0.0",
+      "source": "https://api.nuget.org/v3-flatcontainer/microsoft.extensions.caching.abstractions/8.0.0/microsoft.extensions.caching.abstractions.8.0.0.nupkg",
+      "packageSha256": "c46a4aaf2c10bd4d569bf5a895823180760415f824346789f8619ce434f7a612",
+      "dlls": [
+        {
+          "path": "Assets/Plugins/NuGet/Microsoft.Extensions.Caching.Abstractions.dll",
+          "sha256": "c2597940e5ca6d717b378456905fec1945c30d7989d65f6a0e712a747df0c85c",
+          "packagePaths": [
+            "lib/netstandard2.0/Microsoft.Extensions.Caching.Abstractions.dll"
+          ]
+        }
+      ],
+      "notices": [
+        "Vendor/nuget-tool-licenses/microsoft.extensions.caching.abstractions.8.0.0/Microsoft.Extensions.Caching.Abstractions.nuspec",
+        "Vendor/nuget-tool-licenses/microsoft.extensions.caching.abstractions.8.0.0/LICENSE.TXT",
+        "Vendor/nuget-tool-licenses/microsoft.extensions.caching.abstractions.8.0.0/THIRD-PARTY-NOTICES.TXT"
+      ]
+    },
+    {
+      "package": "Microsoft.Extensions.Configuration.Abstractions",
+      "version": "8.0.0",
+      "source": "https://api.nuget.org/v3-flatcontainer/microsoft.extensions.configuration.abstractions/8.0.0/microsoft.extensions.configuration.abstractions.8.0.0.nupkg",
+      "packageSha256": "e1e0690e47fb309a334d99cec10bf071f81129019c3577b42bf905fa1e5197ca",
+      "dlls": [
+        {
+          "path": "Assets/Plugins/NuGet/Microsoft.Extensions.Configuration.Abstractions.dll",
+          "sha256": "01bc4348be66184ee5c453157e078d11be6451d7e684db9d38035149cd2212d9",
+          "packagePaths": [
+            "lib/netstandard2.0/Microsoft.Extensions.Configuration.Abstractions.dll"
+          ]
+        }
+      ],
+      "notices": [
+        "Vendor/nuget-tool-licenses/microsoft.extensions.configuration.abstractions.8.0.0/Microsoft.Extensions.Configuration.Abstractions.nuspec",
+        "Vendor/nuget-tool-licenses/microsoft.extensions.configuration.abstractions.8.0.0/LICENSE.TXT",
+        "Vendor/nuget-tool-licenses/microsoft.extensions.configuration.abstractions.8.0.0/THIRD-PARTY-NOTICES.TXT"
+      ]
+    },
+    {
+      "package": "Microsoft.Extensions.DependencyInjection",
+      "version": "8.0.1",
+      "source": "https://api.nuget.org/v3-flatcontainer/microsoft.extensions.dependencyinjection/8.0.1/microsoft.extensions.dependencyinjection.8.0.1.nupkg",
+      "packageSha256": "3bd8348d64be8df1a84f7caa2b06582462fe8c64887926f09afa262830b78535",
+      "dlls": [
+        {
+          "path": "Assets/Plugins/NuGet/Microsoft.Extensions.DependencyInjection.dll",
+          "sha256": "e23df94fc2bca057bd88d87c18afc22fb41281f41d3b38430c483ee6fc95d53b",
+          "packagePaths": [
+            "lib/netstandard2.1/Microsoft.Extensions.DependencyInjection.dll"
+          ]
+        }
+      ],
+      "notices": [
+        "Vendor/nuget-tool-licenses/microsoft.extensions.dependencyinjection.8.0.1/Microsoft.Extensions.DependencyInjection.nuspec",
+        "Vendor/nuget-tool-licenses/microsoft.extensions.dependencyinjection.8.0.1/LICENSE.TXT",
+        "Vendor/nuget-tool-licenses/microsoft.extensions.dependencyinjection.8.0.1/THIRD-PARTY-NOTICES.TXT"
+      ]
+    },
+    {
+      "package": "Microsoft.Extensions.DependencyInjection.Abstractions",
+      "version": "8.0.2",
+      "source": "https://api.nuget.org/v3-flatcontainer/microsoft.extensions.dependencyinjection.abstractions/8.0.2/microsoft.extensions.dependencyinjection.abstractions.8.0.2.nupkg",
+      "packageSha256": "51f2df1100245f10da54f0bb7e813f277155117777d4fbbab902214e27372606",
+      "dlls": [
+        {
+          "path": "Assets/Plugins/NuGet/Microsoft.Extensions.DependencyInjection.Abstractions.dll",
+          "sha256": "6c479c61bd03ac7cac4421e5a5689359cb83634e06895eb2d93b4b6df2773dc0",
+          "packagePaths": [
+            "lib/netstandard2.1/Microsoft.Extensions.DependencyInjection.Abstractions.dll"
+          ]
+        }
+      ],
+      "notices": [
+        "Vendor/nuget-tool-licenses/microsoft.extensions.dependencyinjection.abstractions.8.0.2/Microsoft.Extensions.DependencyInjection.Abstractions.nuspec",
+        "Vendor/nuget-tool-licenses/microsoft.extensions.dependencyinjection.abstractions.8.0.2/LICENSE.TXT",
+        "Vendor/nuget-tool-licenses/microsoft.extensions.dependencyinjection.abstractions.8.0.2/THIRD-PARTY-NOTICES.TXT"
+      ]
+    },
+    {
+      "package": "Microsoft.Extensions.Diagnostics.Abstractions",
+      "version": "8.0.1",
+      "source": "https://api.nuget.org/v3-flatcontainer/microsoft.extensions.diagnostics.abstractions/8.0.1/microsoft.extensions.diagnostics.abstractions.8.0.1.nupkg",
+      "packageSha256": "7790d55e103ca89158f586e1663b13aace70e640eec45e6ff860ff59947540bd",
+      "dlls": [
+        {
+          "path": "Assets/Plugins/NuGet/Microsoft.Extensions.Diagnostics.Abstractions.dll",
+          "sha256": "adb1206b247f42fb5611d8798d9f44b7be1bd6d2a6976d87ff95ef2e6c17b6db",
+          "packagePaths": [
+            "lib/netstandard2.0/Microsoft.Extensions.Diagnostics.Abstractions.dll"
+          ]
+        }
+      ],
+      "notices": [
+        "Vendor/nuget-tool-licenses/microsoft.extensions.diagnostics.abstractions.8.0.1/Microsoft.Extensions.Diagnostics.Abstractions.nuspec",
+        "Vendor/nuget-tool-licenses/microsoft.extensions.diagnostics.abstractions.8.0.1/LICENSE.TXT",
+        "Vendor/nuget-tool-licenses/microsoft.extensions.diagnostics.abstractions.8.0.1/THIRD-PARTY-NOTICES.TXT"
+      ]
+    },
+    {
+      "package": "Microsoft.Extensions.Features",
+      "version": "8.0.33",
+      "source": "https://api.nuget.org/v3-flatcontainer/microsoft.extensions.features/8.0.33/microsoft.extensions.features.8.0.33.nupkg",
+      "packageSha256": "62e49a3473062b85532998e2189f6ba480f52d289385c26f2a6580fbea759ab9",
+      "dlls": [
+        {
+          "path": "Assets/Plugins/NuGet/Microsoft.Extensions.Features.dll",
+          "sha256": "dc32dbaa554e385dc503d47c11bb8e6aeaf8246f6fbfc2b43c575ad682dacee6",
+          "packagePaths": [
+            "lib/netstandard2.0/Microsoft.Extensions.Features.dll"
+          ]
+        }
+      ],
+      "notices": [
+        "Vendor/nuget-tool-licenses/microsoft.extensions.features.8.0.33/Microsoft.Extensions.Features.nuspec",
+        "Vendor/nuget-tool-licenses/microsoft.extensions.features.8.0.33/THIRD-PARTY-NOTICES.TXT"
+      ]
+    },
+    {
+      "package": "Microsoft.Extensions.FileProviders.Abstractions",
+      "version": "8.0.0",
+      "source": "https://api.nuget.org/v3-flatcontainer/microsoft.extensions.fileproviders.abstractions/8.0.0/microsoft.extensions.fileproviders.abstractions.8.0.0.nupkg",
+      "packageSha256": "b904979ade3b5f61c6a159e26af8cb2026cfb43d9179039840c832de5d31b8c5",
+      "dlls": [
+        {
+          "path": "Assets/Plugins/NuGet/Microsoft.Extensions.FileProviders.Abstractions.dll",
+          "sha256": "e6074cf1392c6d77d379efcb241cc8e0ac984d27ebf16ad17b979bd49ab2b4c3",
+          "packagePaths": [
+            "lib/netstandard2.0/Microsoft.Extensions.FileProviders.Abstractions.dll"
+          ]
+        }
+      ],
+      "notices": [
+        "Vendor/nuget-tool-licenses/microsoft.extensions.fileproviders.abstractions.8.0.0/Microsoft.Extensions.FileProviders.Abstractions.nuspec",
+        "Vendor/nuget-tool-licenses/microsoft.extensions.fileproviders.abstractions.8.0.0/LICENSE.TXT",
+        "Vendor/nuget-tool-licenses/microsoft.extensions.fileproviders.abstractions.8.0.0/THIRD-PARTY-NOTICES.TXT"
+      ]
+    },
+    {
+      "package": "Microsoft.Extensions.Hosting.Abstractions",
+      "version": "8.0.1",
+      "source": "https://api.nuget.org/v3-flatcontainer/microsoft.extensions.hosting.abstractions/8.0.1/microsoft.extensions.hosting.abstractions.8.0.1.nupkg",
+      "packageSha256": "fdb2152fdbaf050855fca4268c0d598d1ef8b0c7da02505bd79b155ec1831150",
+      "dlls": [
+        {
+          "path": "Assets/Plugins/NuGet/Microsoft.Extensions.Hosting.Abstractions.dll",
+          "sha256": "d39cfc54d4b0419a5c05bbc4915553bb6295134c66f904ae546e8fdbcec7c23d",
+          "packagePaths": [
+            "lib/netstandard2.1/Microsoft.Extensions.Hosting.Abstractions.dll"
+          ]
+        }
+      ],
+      "notices": [
+        "Vendor/nuget-tool-licenses/microsoft.extensions.hosting.abstractions.8.0.1/Microsoft.Extensions.Hosting.Abstractions.nuspec",
+        "Vendor/nuget-tool-licenses/microsoft.extensions.hosting.abstractions.8.0.1/LICENSE.TXT",
+        "Vendor/nuget-tool-licenses/microsoft.extensions.hosting.abstractions.8.0.1/THIRD-PARTY-NOTICES.TXT"
+      ]
+    },
+    {
+      "package": "Microsoft.Extensions.Logging",
+      "version": "8.0.1",
+      "source": "https://api.nuget.org/v3-flatcontainer/microsoft.extensions.logging/8.0.1/microsoft.extensions.logging.8.0.1.nupkg",
+      "packageSha256": "be47d5c38b50120f3a5e0d7cbfa40ed106f862ccf4363c79eddd5770dba3e885",
+      "dlls": [
+        {
+          "path": "Assets/Plugins/NuGet/Microsoft.Extensions.Logging.dll",
+          "sha256": "64c8cbe07b84a8b319ee37b444386c67308178517c86de366a9a45c668ceec23",
+          "packagePaths": [
+            "lib/netstandard2.1/Microsoft.Extensions.Logging.dll"
+          ]
+        }
+      ],
+      "notices": [
+        "Vendor/nuget-tool-licenses/microsoft.extensions.logging.8.0.1/Microsoft.Extensions.Logging.nuspec",
+        "Vendor/nuget-tool-licenses/microsoft.extensions.logging.8.0.1/LICENSE.TXT",
+        "Vendor/nuget-tool-licenses/microsoft.extensions.logging.8.0.1/THIRD-PARTY-NOTICES.TXT"
+      ]
+    },
+    {
+      "package": "Microsoft.Extensions.Logging.Abstractions",
+      "version": "8.0.3",
+      "source": "https://api.nuget.org/v3-flatcontainer/microsoft.extensions.logging.abstractions/8.0.3/microsoft.extensions.logging.abstractions.8.0.3.nupkg",
+      "packageSha256": "e4c498d5a13051b4577a148f1d8c3470167215c507e2392069b75dc61322bb74",
+      "dlls": [
+        {
+          "path": "Assets/Plugins/NuGet/Microsoft.Extensions.Logging.Abstractions.dll",
+          "sha256": "79f67ff002712d6589370db25f751d3f53fb49ef1a6d750d1c62419ef3a4392c",
+          "packagePaths": [
+            "lib/netstandard2.0/Microsoft.Extensions.Logging.Abstractions.dll"
+          ]
+        }
+      ],
+      "notices": [
+        "Vendor/nuget-tool-licenses/microsoft.extensions.logging.abstractions.8.0.3/Microsoft.Extensions.Logging.Abstractions.nuspec",
+        "Vendor/nuget-tool-licenses/microsoft.extensions.logging.abstractions.8.0.3/LICENSE.TXT",
+        "Vendor/nuget-tool-licenses/microsoft.extensions.logging.abstractions.8.0.3/THIRD-PARTY-NOTICES.TXT"
+      ]
+    },
+    {
+      "package": "Microsoft.Extensions.Options",
+      "version": "8.0.2",
+      "source": "https://api.nuget.org/v3-flatcontainer/microsoft.extensions.options/8.0.2/microsoft.extensions.options.8.0.2.nupkg",
+      "packageSha256": "02372575d75d76d37ff5a1fda60ec2944672716b451cb8bd20f7b518684d432b",
+      "dlls": [
+        {
+          "path": "Assets/Plugins/NuGet/Microsoft.Extensions.Options.dll",
+          "sha256": "4f80160a712ef065a64ec3c23e87746130462377fe39f82b35673d1567281001",
+          "packagePaths": [
+            "lib/netstandard2.1/Microsoft.Extensions.Options.dll"
+          ]
+        }
+      ],
+      "notices": [
+        "Vendor/nuget-tool-licenses/microsoft.extensions.options.8.0.2/Microsoft.Extensions.Options.nuspec",
+        "Vendor/nuget-tool-licenses/microsoft.extensions.options.8.0.2/LICENSE.TXT",
+        "Vendor/nuget-tool-licenses/microsoft.extensions.options.8.0.2/THIRD-PARTY-NOTICES.TXT"
+      ]
+    },
+    {
+      "package": "Microsoft.Extensions.Primitives",
+      "version": "8.0.0",
+      "source": "https://api.nuget.org/v3-flatcontainer/microsoft.extensions.primitives/8.0.0/microsoft.extensions.primitives.8.0.0.nupkg",
+      "packageSha256": "154f2a8f70d1f1b0dd73573e59e199c7f3c265eaaa9ddc1e64cf5ea5ca578d2a",
+      "dlls": [
+        {
+          "path": "Assets/Plugins/NuGet/Microsoft.Extensions.Primitives.dll",
+          "sha256": "6d492e7919789c7ab3d4afb5d2e5841cc0e2f28b07bf561bd1fcf8945e2170b3",
+          "packagePaths": [
+            "lib/netstandard2.0/Microsoft.Extensions.Primitives.dll"
+          ]
+        }
+      ],
+      "notices": [
+        "Vendor/nuget-tool-licenses/microsoft.extensions.primitives.8.0.0/Microsoft.Extensions.Primitives.nuspec",
+        "Vendor/nuget-tool-licenses/microsoft.extensions.primitives.8.0.0/LICENSE.TXT",
+        "Vendor/nuget-tool-licenses/microsoft.extensions.primitives.8.0.0/THIRD-PARTY-NOTICES.TXT"
+      ]
+    },
+    {
+      "package": "R3",
+      "version": "1.3.1",
+      "source": "https://api.nuget.org/v3-flatcontainer/r3/1.3.1/r3.1.3.1.nupkg",
+      "packageSha256": "1bfc054cb16e86e78c847ad0ef9154c285a9bfb15331d9c2fa9e76ab58d3fa9a",
+      "dlls": [
+        {
+          "path": "Assets/Plugins/NuGet/R3.dll",
+          "sha256": "4ac9ec66b56f4cbd139e4c7f99a6e0df6e4bb4c2707635880df8dd04ace291eb",
+          "packagePaths": [
+            "lib/netstandard2.1/R3.dll"
+          ]
+        }
+      ],
+      "notices": [
+        "Vendor/nuget-tool-licenses/r3.1.3.1/R3.nuspec"
+      ]
+    },
+    {
+      "package": "System.Buffers",
+      "version": "4.5.1",
+      "source": "https://api.nuget.org/v3-flatcontainer/system.buffers/4.5.1/system.buffers.4.5.1.nupkg",
+      "packageSha256": "c30b3dd2c7e2f4cee4b823d692fd42118309b42ab1f5007f923d329a5b0d6b12",
+      "dlls": [
+        {
+          "path": "Assets/Plugins/NuGet/System.Buffers.dll",
+          "sha256": "c65fff603b283dc966d1a8b730c11d5e5e750e8021bd24640612f6cc3f2c6fb7",
+          "packagePaths": [
+            "lib/netstandard2.0/System.Buffers.dll"
+          ]
+        }
+      ],
+      "notices": [
+        "Vendor/nuget-tool-licenses/system.buffers.4.5.1/System.Buffers.nuspec",
+        "Vendor/nuget-tool-licenses/system.buffers.4.5.1/LICENSE.TXT",
+        "Vendor/nuget-tool-licenses/system.buffers.4.5.1/THIRD-PARTY-NOTICES.TXT"
+      ]
+    },
+    {
+      "package": "System.Collections.Immutable",
+      "version": "7.0.0",
+      "source": "https://api.nuget.org/v3-flatcontainer/system.collections.immutable/7.0.0/system.collections.immutable.7.0.0.nupkg",
+      "packageSha256": "f5a9f6c1bc6e7b6aabb6e818112f5ac2c85083e29f26a6a386786ce3991021d9",
+      "dlls": [
+        {
+          "path": "Assets/Plugins/NuGet/System.Collections.Immutable.dll",
+          "sha256": "1255194f6ec9c1874085cdab24495fcd1430958018350d7b6630fd04b44bcb81",
+          "packagePaths": [
+            "lib/netstandard2.0/System.Collections.Immutable.dll"
+          ]
+        }
+      ],
+      "notices": [
+        "Vendor/nuget-tool-licenses/system.collections.immutable.7.0.0/System.Collections.Immutable.nuspec",
+        "Vendor/nuget-tool-licenses/system.collections.immutable.7.0.0/LICENSE.TXT",
+        "Vendor/nuget-tool-licenses/system.collections.immutable.7.0.0/THIRD-PARTY-NOTICES.TXT"
+      ]
+    },
+    {
+      "package": "System.ComponentModel.Annotations",
+      "version": "5.0.0",
+      "source": "https://api.nuget.org/v3-flatcontainer/system.componentmodel.annotations/5.0.0/system.componentmodel.annotations.5.0.0.nupkg",
+      "packageSha256": "d29493d541e0a5e13ac49ad87f947e53b0302251f7ad50b74a982e8a523f3008",
+      "dlls": [
+        {
+          "path": "Assets/Plugins/NuGet/System.ComponentModel.Annotations.dll",
+          "sha256": "c46069e29ad23fee7f5d2ced736ffea27b0177f82341296d9af6325acf821c69",
+          "packagePaths": [
+            "lib/netstandard2.1/System.ComponentModel.Annotations.dll"
+          ]
+        }
+      ],
+      "notices": [
+        "Vendor/nuget-tool-licenses/system.componentmodel.annotations.5.0.0/System.ComponentModel.Annotations.nuspec",
+        "Vendor/nuget-tool-licenses/system.componentmodel.annotations.5.0.0/LICENSE.TXT",
+        "Vendor/nuget-tool-licenses/system.componentmodel.annotations.5.0.0/THIRD-PARTY-NOTICES.TXT"
+      ]
+    },
+    {
+      "package": "System.Diagnostics.DiagnosticSource",
+      "version": "8.0.1",
+      "source": "https://api.nuget.org/v3-flatcontainer/system.diagnostics.diagnosticsource/8.0.1/system.diagnostics.diagnosticsource.8.0.1.nupkg",
+      "packageSha256": "ce6c078dc26029c6e49307a91f4dfc421727b16309707cacf8f11b1460b4260a",
+      "dlls": [
+        {
+          "path": "Assets/Plugins/NuGet/System.Diagnostics.DiagnosticSource.dll",
+          "sha256": "989b1797b5cacdf19e7130eddd8ae51f0d79595d6020cbaf51910c1c3637cec9",
+          "packagePaths": [
+            "lib/netstandard2.0/System.Diagnostics.DiagnosticSource.dll"
+          ]
+        }
+      ],
+      "notices": [
+        "Vendor/nuget-tool-licenses/system.diagnostics.diagnosticsource.8.0.1/System.Diagnostics.DiagnosticSource.nuspec",
+        "Vendor/nuget-tool-licenses/system.diagnostics.diagnosticsource.8.0.1/LICENSE.TXT",
+        "Vendor/nuget-tool-licenses/system.diagnostics.diagnosticsource.8.0.1/THIRD-PARTY-NOTICES.TXT"
+      ]
+    },
+    {
+      "package": "System.IO.Pipelines",
+      "version": "8.0.0",
+      "source": "https://api.nuget.org/v3-flatcontainer/system.io.pipelines/8.0.0/system.io.pipelines.8.0.0.nupkg",
+      "packageSha256": "2dda41d6ce2f433b0e3836b188ab2d2e4b39ed7f434c3e43e9c3f1f03135c301",
+      "dlls": [
+        {
+          "path": "Assets/Plugins/NuGet/System.IO.Pipelines.dll",
+          "sha256": "3702e2403cf265588d1544a292ea17c01d337cdb91b5bdd64690894331345ad4",
+          "packagePaths": [
+            "lib/netstandard2.0/System.IO.Pipelines.dll"
+          ]
+        }
+      ],
+      "notices": [
+        "Vendor/nuget-tool-licenses/system.io.pipelines.8.0.0/System.IO.Pipelines.nuspec",
+        "Vendor/nuget-tool-licenses/system.io.pipelines.8.0.0/LICENSE.TXT",
+        "Vendor/nuget-tool-licenses/system.io.pipelines.8.0.0/THIRD-PARTY-NOTICES.TXT"
+      ]
+    },
+    {
+      "package": "System.Memory",
+      "version": "4.5.5",
+      "source": "https://api.nuget.org/v3-flatcontainer/system.memory/4.5.5/system.memory.4.5.5.nupkg",
+      "packageSha256": "10f43da352a29fb2b3188e4edd4dcf5100194c8b526e4f61fe2e2b5623775a22",
+      "dlls": [
+        {
+          "path": "Assets/Plugins/NuGet/System.Memory.dll",
+          "sha256": "11590d8bb3b12f29f4202b3ef8593229a5cd6debb61e76cba9ac5493a82ee382",
+          "packagePaths": [
+            "lib/netstandard2.0/System.Memory.dll"
+          ]
+        }
+      ],
+      "notices": [
+        "Vendor/nuget-tool-licenses/system.memory.4.5.5/System.Memory.nuspec",
+        "Vendor/nuget-tool-licenses/system.memory.4.5.5/LICENSE.TXT",
+        "Vendor/nuget-tool-licenses/system.memory.4.5.5/THIRD-PARTY-NOTICES.TXT"
+      ]
+    },
+    {
+      "package": "System.Numerics.Vectors",
+      "version": "4.4.0",
+      "source": "https://api.nuget.org/v3-flatcontainer/system.numerics.vectors/4.4.0/system.numerics.vectors.4.4.0.nupkg",
+      "packageSha256": "6ae5d02b67e52ff2699c1feb11c01c526e2f60c09830432258e0809486aabb65",
+      "dlls": [
+        {
+          "path": "Assets/Plugins/NuGet/System.Numerics.Vectors.dll",
+          "sha256": "2324ee5a35674269225e2aa20957ce8830dbca0cffb918bd593f7a3222dee480",
+          "packagePaths": [
+            "lib/netstandard2.0/System.Numerics.Vectors.dll"
+          ]
+        }
+      ],
+      "notices": [
+        "Vendor/nuget-tool-licenses/system.numerics.vectors.4.4.0/System.Numerics.Vectors.nuspec",
+        "Vendor/nuget-tool-licenses/system.numerics.vectors.4.4.0/LICENSE.TXT",
+        "Vendor/nuget-tool-licenses/system.numerics.vectors.4.4.0/THIRD-PARTY-NOTICES.TXT"
+      ]
+    },
+    {
+      "package": "System.Reflection.Metadata",
+      "version": "7.0.0",
+      "source": "https://api.nuget.org/v3-flatcontainer/system.reflection.metadata/7.0.0/system.reflection.metadata.7.0.0.nupkg",
+      "packageSha256": "1b000a4219213c1613aa645d1bd73db5aaab292283c325203848562cac5634f2",
+      "dlls": [
+        {
+          "path": "Assets/Plugins/NuGet/System.Reflection.Metadata.dll",
+          "sha256": "c03b73b3ae01363313d151ad9fb77c3dff378814bdeb12b9b435a6d50f40b833",
+          "packagePaths": [
+            "lib/netstandard2.0/System.Reflection.Metadata.dll"
+          ]
+        }
+      ],
+      "notices": [
+        "Vendor/nuget-tool-licenses/system.reflection.metadata.7.0.0/System.Reflection.Metadata.nuspec",
+        "Vendor/nuget-tool-licenses/system.reflection.metadata.7.0.0/LICENSE.TXT",
+        "Vendor/nuget-tool-licenses/system.reflection.metadata.7.0.0/THIRD-PARTY-NOTICES.TXT"
+      ]
+    },
+    {
+      "package": "System.Runtime.CompilerServices.Unsafe",
+      "version": "6.1.2",
+      "source": "https://api.nuget.org/v3-flatcontainer/system.runtime.compilerservices.unsafe/6.1.2/system.runtime.compilerservices.unsafe.6.1.2.nupkg",
+      "packageSha256": "5f6a7f53af3465f92beb6da873ebe0e496206c313313b98badee4355a6b25937",
+      "dlls": [
+        {
+          "path": "Assets/Plugins/NuGet/System.Runtime.CompilerServices.Unsafe.dll",
+          "sha256": "fd67abc4c4af10affbcd42fd68a2a7bc361b26714afe6965d4d0d139459d8297",
+          "packagePaths": [
+            "lib/netstandard2.0/System.Runtime.CompilerServices.Unsafe.dll"
+          ]
+        }
+      ],
+      "notices": [
+        "Vendor/nuget-tool-licenses/system.runtime.compilerservices.unsafe.6.1.2/System.Runtime.CompilerServices.Unsafe.nuspec"
+      ]
+    },
+    {
+      "package": "System.Text.Encoding.CodePages",
+      "version": "7.0.0",
+      "source": "https://api.nuget.org/v3-flatcontainer/system.text.encoding.codepages/7.0.0/system.text.encoding.codepages.7.0.0.nupkg",
+      "packageSha256": "782293570ba60f4e7564472825c0d54469c8180b04bcaa5f1f7c9d2a5b87c66a",
+      "dlls": [
+        {
+          "path": "Assets/Plugins/NuGet/System.Text.Encoding.CodePages.dll",
+          "sha256": "eaf68151619943ab2dc46247f2d22a29de0ea3805a56de0c32b75af12f89e74c",
+          "packagePaths": [
+            "lib/netstandard2.0/System.Text.Encoding.CodePages.dll"
+          ]
+        }
+      ],
+      "notices": [
+        "Vendor/nuget-tool-licenses/system.text.encoding.codepages.7.0.0/System.Text.Encoding.CodePages.nuspec",
+        "Vendor/nuget-tool-licenses/system.text.encoding.codepages.7.0.0/LICENSE.TXT",
+        "Vendor/nuget-tool-licenses/system.text.encoding.codepages.7.0.0/THIRD-PARTY-NOTICES.TXT"
+      ]
+    },
+    {
+      "package": "System.Text.Encodings.Web",
+      "version": "8.0.0",
+      "source": "https://api.nuget.org/v3-flatcontainer/system.text.encodings.web/8.0.0/system.text.encodings.web.8.0.0.nupkg",
+      "packageSha256": "21442442457da68d4b0b442caab8a5ab03733ef9dcfb8795beafa10afabc7ef1",
+      "dlls": [
+        {
+          "path": "Assets/Plugins/NuGet/System.Text.Encodings.Web.dll",
+          "sha256": "5ad1f348223f281c34b9b857445a1c3412a430026ef049aeac641c53a92408be",
+          "packagePaths": [
+            "lib/netstandard2.0/System.Text.Encodings.Web.dll"
+          ]
+        }
+      ],
+      "notices": [
+        "Vendor/nuget-tool-licenses/system.text.encodings.web.8.0.0/System.Text.Encodings.Web.nuspec",
+        "Vendor/nuget-tool-licenses/system.text.encodings.web.8.0.0/LICENSE.TXT",
+        "Vendor/nuget-tool-licenses/system.text.encodings.web.8.0.0/THIRD-PARTY-NOTICES.TXT"
+      ]
+    },
+    {
+      "package": "System.Text.Json",
+      "version": "8.0.6",
+      "source": "https://api.nuget.org/v3-flatcontainer/system.text.json/8.0.6/system.text.json.8.0.6.nupkg",
+      "packageSha256": "a83dd61778d03bdf932ee056c09873de228302b26a7118b2ec476b09086bb5eb",
+      "dlls": [
+        {
+          "path": "Assets/Plugins/NuGet/System.Text.Json.dll",
+          "sha256": "f80c939be592939ca3bbbc9ddf61bb137ce201ec38d70005915cb70acf2d4cc3",
+          "packagePaths": [
+            "lib/netstandard2.0/System.Text.Json.dll"
+          ]
+        }
+      ],
+      "notices": [
+        "Vendor/nuget-tool-licenses/system.text.json.8.0.6/System.Text.Json.nuspec",
+        "Vendor/nuget-tool-licenses/system.text.json.8.0.6/LICENSE.TXT",
+        "Vendor/nuget-tool-licenses/system.text.json.8.0.6/THIRD-PARTY-NOTICES.TXT"
+      ]
+    },
+    {
+      "package": "System.Threading.Channels",
+      "version": "8.0.0",
+      "source": "https://api.nuget.org/v3-flatcontainer/system.threading.channels/8.0.0/system.threading.channels.8.0.0.nupkg",
+      "packageSha256": "7394d8a0b3570cbae82c83e795fc8c1e4ee767bd1001c91cfdced5d7df580a18",
+      "dlls": [
+        {
+          "path": "Assets/Plugins/NuGet/System.Threading.Channels.dll",
+          "sha256": "31c7e3704c0477c53d9306362dc6abe741088efb7a7b4e46cded0169cf7bb0b2",
+          "packagePaths": [
+            "lib/netstandard2.1/System.Threading.Channels.dll"
+          ]
+        }
+      ],
+      "notices": [
+        "Vendor/nuget-tool-licenses/system.threading.channels.8.0.0/System.Threading.Channels.nuspec",
+        "Vendor/nuget-tool-licenses/system.threading.channels.8.0.0/LICENSE.TXT",
+        "Vendor/nuget-tool-licenses/system.threading.channels.8.0.0/THIRD-PARTY-NOTICES.TXT"
+      ]
+    },
+    {
+      "package": "System.Threading.Tasks.Extensions",
+      "version": "4.5.4",
+      "source": "https://api.nuget.org/v3-flatcontainer/system.threading.tasks.extensions/4.5.4/system.threading.tasks.extensions.4.5.4.nupkg",
+      "packageSha256": "a304a963cc0796c5179f9c6b7d8022bbce3b2fa7c029eb6196f631f7b462d678",
+      "dlls": [
+        {
+          "path": "Assets/Plugins/NuGet/System.Threading.Tasks.Extensions.dll",
+          "sha256": "09901f63ebc4b8f0897b0128fb230c146529aee5c5cc90d7a7872e66a976bb5f",
+          "packagePaths": [
+            "lib/netstandard2.0/System.Threading.Tasks.Extensions.dll"
+          ]
+        }
+      ],
+      "notices": [
+        "Vendor/nuget-tool-licenses/system.threading.tasks.extensions.4.5.4/System.Threading.Tasks.Extensions.nuspec",
+        "Vendor/nuget-tool-licenses/system.threading.tasks.extensions.4.5.4/LICENSE.TXT",
+        "Vendor/nuget-tool-licenses/system.threading.tasks.extensions.4.5.4/THIRD-PARTY-NOTICES.TXT"
+      ]
+    },
+    {
+      "package": "com.IvanMurzak.McpPlugin",
+      "version": "8.24.0",
+      "source": "https://api.nuget.org/v3-flatcontainer/com.ivanmurzak.mcpplugin/8.24.0/com.ivanmurzak.mcpplugin.8.24.0.nupkg",
+      "packageSha256": "5858a9d6a98fd70fb7df0f3fbeec938f4c3449c0ae5f91911d1e681704cffd77",
+      "dlls": [
+        {
+          "path": "Assets/Plugins/NuGet/McpPlugin.dll",
+          "sha256": "b5f2314c067edc8f7d2ea9edbbede3360011a6f79ccc971c78b03d289f0aef1a",
+          "packagePaths": [
+            "lib/netstandard2.1/McpPlugin.dll"
+          ]
+        }
+      ],
+      "notices": [
+        "Vendor/nuget-tool-licenses/com.ivanmurzak.mcpplugin.8.24.0/com.IvanMurzak.McpPlugin.nuspec",
+        "Vendor/nuget-tool-licenses/com.ivanmurzak.mcpplugin.8.24.0/LICENSE"
+      ]
+    },
+    {
+      "package": "com.IvanMurzak.McpPlugin.Common",
+      "version": "8.24.0",
+      "source": "https://api.nuget.org/v3-flatcontainer/com.ivanmurzak.mcpplugin.common/8.24.0/com.ivanmurzak.mcpplugin.common.8.24.0.nupkg",
+      "packageSha256": "ffa86715546a8b4d614720fa8e55987e34215402617b0c4da12f29982f02c3e8",
+      "dlls": [
+        {
+          "path": "Assets/Plugins/NuGet/McpPlugin.Common.dll",
+          "sha256": "6ce8c6c41a1afc0b5405004165098e0532d1613da663670e6c1c53b893ad23a0",
+          "packagePaths": [
+            "lib/netstandard2.1/McpPlugin.Common.dll"
+          ]
+        }
+      ],
+      "notices": [
+        "Vendor/nuget-tool-licenses/com.ivanmurzak.mcpplugin.common.8.24.0/com.IvanMurzak.McpPlugin.Common.nuspec",
+        "Vendor/nuget-tool-licenses/com.ivanmurzak.mcpplugin.common.8.24.0/LICENSE"
+      ]
+    },
+    {
+      "package": "com.IvanMurzak.ReflectorNet",
+      "version": "5.5.3",
+      "source": "https://api.nuget.org/v3-flatcontainer/com.ivanmurzak.reflectornet/5.5.3/com.ivanmurzak.reflectornet.5.5.3.nupkg",
+      "packageSha256": "754c34568fc029c3df1fd1b31a9315c3e12d803e04726ea802f046a49294776f",
+      "dlls": [
+        {
+          "path": "Assets/Plugins/NuGet/ReflectorNet.dll",
+          "sha256": "b5c9923f6de05901132032f74b9cf75f081b4fc565605caefeb12b9e0128e25c",
+          "packagePaths": [
+            "lib/netstandard2.1/ReflectorNet.dll"
+          ]
+        }
+      ],
+      "notices": [
+        "Vendor/nuget-tool-licenses/com.ivanmurzak.reflectornet.5.5.3/com.IvanMurzak.ReflectorNet.nuspec",
+        "Vendor/nuget-tool-licenses/com.ivanmurzak.reflectornet.5.5.3/LICENSE"
+      ]
+    },
+    {
+      "package": "com.IvanMurzak.Rql",
+      "version": "0.4.0",
+      "source": "https://api.nuget.org/v3-flatcontainer/com.ivanmurzak.rql/0.4.0/com.ivanmurzak.rql.0.4.0.nupkg",
+      "packageSha256": "562620df7523fec3a9c098a0fc66950db834333c41f980e6309d3d2a0b00f3c3",
+      "dlls": [
+        {
+          "path": "Assets/Plugins/NuGet/Rql.Contracts.dll",
+          "sha256": "438dce80f4bffaa22e5d2f6d0454055c71198cd0dafa76570af5e3f028fc7e0b",
+          "packagePaths": [
+            "lib/netstandard2.1/Rql.Contracts.dll"
+          ]
+        },
+        {
+          "path": "Assets/Plugins/NuGet/Rql.Execution.dll",
+          "sha256": "52663e6e66337a5a389686d9a48d8f4202e36a77d83a8090127af680ef32b1ef",
+          "packagePaths": [
+            "lib/netstandard2.1/Rql.Execution.dll"
+          ]
+        },
+        {
+          "path": "Assets/Plugins/NuGet/Rql.Parser.dll",
+          "sha256": "44ba9a5b746c059bbfca22b1764d162ca214adbf7f4539d42b5c4cfc9cb400ab",
+          "packagePaths": [
+            "lib/netstandard2.1/Rql.Parser.dll"
+          ]
+        }
+      ],
+      "notices": [
+        "Vendor/nuget-tool-licenses/com.ivanmurzak.rql.0.4.0/com.IvanMurzak.Rql.nuspec",
+        "Vendor/nuget-tool-licenses/com.ivanmurzak.rql.0.4.0/LICENSE.md"
+      ]
+    }
+  ]
+}

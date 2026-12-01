@@ -270,6 +270,8 @@ namespace Whisper.Presentation
             _settings = (RectTransform)_journalSettings.transform;
             SetupSettings();
             _journalSettings.StyleRows();
+            _journalSettings.AddOptions(_campaign.PlayerInput?.Bindings);
+            _journalSettings.ControlsChanged += () => { ClearModalFocus(); _dirty = true; };
             _returnToTitle = _journalSettings.AddReturnToTitle(() =>
             {
                 if (_menu != Menu.Settings || _campaign.StartMenu == null || !Command()) return;
@@ -326,6 +328,7 @@ namespace Whisper.Presentation
         private void OnDisable()
         {
             Ready = false;
+            ReleaseDefeatImage();
             if (_canvas != null) _canvas.enabled = false;
             HideBlessingView();
             if (_campaign != null)
@@ -371,6 +374,7 @@ namespace Whisper.Presentation
                 return;
             }
             UpdateInputHints();
+            RefreshDefeatShortcut();
             if (_campaign.RoomSupplyOpen) return;
             // Query before player Update, including the first pointer-down frame.
             var blocked = _campaign.DebugPanelOpen || (_campaign.Narrative?.Presenter?.PointerOverUi ?? false) ||
@@ -389,6 +393,11 @@ namespace Whisper.Presentation
             if (!HandleModalInput()) OnBlessingInput();
         }
         private void LateUpdate() { if (Ready && _campaign != null) Refresh(); }
+
+        private (int, int) _heldSnapshot = (-1, -1);
+        private (float, bool, bool, bool, int, int, int, bool, bool, bool) _statusSnapshot;
+        private bool _statusInitialized;
+        private readonly System.Runtime.CompilerServices.ConditionalWeakTable<UnityEngine.UI.Button, TMP_Text> _buttonCaptions = new();
 
         private void Refresh()
         {
@@ -411,12 +420,12 @@ namespace Whisper.Presentation
             var inCombat = bossFight || (regularCombatRoom && !_campaign.RoomCleared);
             var narrativeMenu = _campaign.Narrative?.MenuOpen ?? false;
             // The encounter has its own information hierarchy; avoid HUD text behind the portrait/cards.
-            Show(_safeArea, !home && !_campaign.RoomSupplyOpen && !_campaign.BossDialogueActive && !_campaign.BlessingChoiceOpen && !BlessingTransitionBusy && !AcquisitionDialogue && !(_campaign.Narrative?.Travelling ?? false) && !(_campaign.Narrative?.Facilities?.MenuOpen ?? false));
+            Show(_safeArea, !home && !health.IsDead && !_campaign.RoomSupplyOpen && !_campaign.BossDialogueActive && !_campaign.BlessingChoiceOpen && !BlessingTransitionBusy && !AcquisitionDialogue && !(_campaign.Narrative?.Travelling ?? false) && !(_campaign.Narrative?.Facilities?.MenuOpen ?? false));
             Show(_statsPanel, !home); Show(_tint, !home); Show(_openOwned, !home && !compactHud); Show(_held, !home && !compactHud);
             Show(_settingsButton, !compactHud);
             SetText(_controlsHint, ControlsHint(home));
             ButtonText(_settingsButton, _usingGamepad ? "Start  /  设置" : "Esc  /  设置");
-            ButtonText(_openOwned, _usingGamepad ? "十字键 ↑  /  赐福" : "I  /  已获赐福");
+            ButtonText(_openOwned, OwnedShortcut());
             SetText(_room, _campaign.RoomTitle);
             if (_statsDirty)
             {
@@ -428,7 +437,7 @@ namespace Whisper.Presentation
                 SetBar(_sanBar, _sanModel.Percent * .01f);
                 ApplySanAppearance(_sanModel.Current);
             }
-            SetText(_hint, _campaign.InteractionHint);
+            SetText(_hint, _campaign.PlayerInput?.PresentHint(_campaign.InteractionHint) ?? _campaign.InteractionHint);
             SetText(_notice, _campaign.Notice);
             var showGuide = home;
             Show(_controlsHint, showGuide);
@@ -446,7 +455,9 @@ namespace Whisper.Presentation
                 new Vector2(43, whisperBottom), new Vector2(-16, whisperBottom + 72));
             SetText(_godWhisper, _campaign.Soundscape != null && !(_campaign.Narrative?.StoryOccupiesVoice ?? false) ? _campaign.Soundscape.Subtitle : "");
             Show(_godWhisper, !string.IsNullOrEmpty(_godWhisper.text));
-            SetText(_held, $"打捞铜币 {_campaign.RunCoins}   ·   赐福 {_binding.Owned.Count}");
+            var heldSnapshot = (_campaign.RunCoins, _binding.Owned.Count);
+            if (_heldSnapshot != heldSnapshot)
+            { _heldSnapshot = heldSnapshot; SetText(_held, $"打捞铜币 {heldSnapshot.Item1}   ·   赐福 {heldSnapshot.Item2}"); }
             for (var i = 0; i < _heldGodIcons.Count; i++)
             {
                 var visible = i < _binding.HeldGods.Count;
@@ -459,16 +470,23 @@ namespace Whisper.Presentation
                 SetText(_godNames[i], _campaign.DisplayGodName(god));
             }
             var runtime = _campaign.BlessingRuntime;
-            var status = runtime == null ? "" : (runtime.Shield > 0 ? $"护盾 {runtime.Shield:0.#}" : "") + (runtime.IsHidden ? " · 潜行" : "") +
-                (runtime.NextCriticalReady ? " · 下击必暴击" : "") + (runtime.DashDefenseActive ? " · 闪避减伤" : "");
-            status = status.TrimStart(' ', '·');
-            if (!compactHud && _campaign.Wave > 0 && !_campaign.RoomCleared)
-                status = $"第 {_campaign.Wave} 波 · 敌人 {_campaign.ActiveEnemyCount}" + (string.IsNullOrEmpty(status) ? "" : " · " + status);
-            if (compactHud)
-                status = regularCombatRoom && _campaign.Wave > 0 && !_campaign.RoomCleared ? $"第 {_campaign.Wave}/{_campaign.TotalWaves} 波" : "";
-            SetText(_status, status);
-            Show(_shieldStatus, compactHud && runtime != null && runtime.Shield > 0);
-            if (_shieldStatus.gameObject.activeSelf) SetText(_shieldStatus, $"护盾 {runtime.Shield:0.#}");
+            var statusSnapshot = (runtime?.Shield ?? 0, runtime?.IsHidden == true, runtime?.NextCriticalReady == true,
+                runtime?.DashDefenseActive == true, _campaign.Wave, _campaign.ActiveEnemyCount, _campaign.TotalWaves,
+                _campaign.RoomCleared, compactHud, regularCombatRoom);
+            if (!_statusInitialized || _statusSnapshot != statusSnapshot)
+            {
+                _statusInitialized = true; _statusSnapshot = statusSnapshot;
+                var status = runtime == null ? "" : (runtime.Shield > 0 ? $"护盾 {runtime.Shield:0.#}" : "") + (runtime.IsHidden ? " · 潜行" : "") +
+                    (runtime.NextCriticalReady ? " · 下击必暴击" : "") + (runtime.DashDefenseActive ? " · 闪避减伤" : "");
+                status = status.TrimStart(' ', '·');
+                if (!compactHud && _campaign.Wave > 0 && !_campaign.RoomCleared)
+                    status = $"第 {_campaign.Wave} 波 · 敌人 {_campaign.ActiveEnemyCount}" + (string.IsNullOrEmpty(status) ? "" : " · " + status);
+                if (compactHud)
+                    status = regularCombatRoom && _campaign.Wave > 0 && !_campaign.RoomCleared ? $"第 {_campaign.Wave}/{_campaign.TotalWaves} 波" : "";
+                SetText(_status, status);
+                Show(_shieldStatus, compactHud && runtime != null && runtime.Shield > 0);
+                if (_shieldStatus.gameObject.activeSelf) SetText(_shieldStatus, $"护盾 {runtime.Shield:0.#}");
+            }
             var headingHeight = string.IsNullOrEmpty(_status.text) ? 63 : 112;
             ((RectTransform)_room.transform.parent).offsetMin = new Vector2(-230, -16 - headingHeight);
             RefreshRoomHeading(compactHud);
@@ -477,9 +495,9 @@ namespace Whisper.Presentation
                 !_campaign.DebugPanelOpen && !health.IsDead && !_campaign.Victory;
             var hasSacrifice = runtime != null && runtime.Has("maw_sacrifice");
             _mistBadge.Refresh(runtime != null && runtime.Has("sun_break_mist"), active, runtime != null && !runtime.RoomRevealed,
-                _usingGamepad ? "←" : "Z", hasSacrifice ? 1 : 0);
+                BindingHint("Mist", _usingGamepad), hasSacrifice ? 1 : 0);
             _sacrificeBadge.Refresh(hasSacrifice, active, runtime != null && san.Current >= 10 && runtime.SacrificeStacks < 3,
-                _usingGamepad ? "→" : "X", 0);
+                BindingHint("Sacrifice", _usingGamepad), 0);
             _audio.Refresh(san.Current, home || Time.timeScale == 0 || health.IsDead || _campaign.Victory);
             var end = !home && (health.IsDead || (_campaign.Victory && !_campaign.PostVictoryInvestigation && !BlessingAcquisitionActive));
             if (_dirty || !ReferenceEquals(_renderedOffer, _binding.Offer) || _renderedNode != _campaign.CurrentNodeId ||
@@ -505,7 +523,11 @@ namespace Whisper.Presentation
         }
         private static void SetBar(UnityEngine.UI.Image fill, float fraction) => fill.rectTransform.anchorMax = new Vector2(Mathf.Clamp01(fraction), 1);
         private static void SetText(TMP_Text label, string text) { if (label.text != text) label.text = text; }
-        private static void ButtonText(UnityEngine.UI.Button button, string text) => SetText(button.GetComponentInChildren<TMP_Text>(true), text);
+        private void ButtonText(UnityEngine.UI.Button button, string text)
+        {
+            var label = _buttonCaptions.GetValue(button, b => b.GetComponentInChildren<TMP_Text>(true));
+            SetText(label, text);
+        }
         private static void Show(Component element, bool visible)
         { if (element != null && element.gameObject.activeSelf != visible) element.gameObject.SetActive(visible); }
         private bool Command()
@@ -543,6 +565,7 @@ namespace Whisper.Presentation
 
         private void CancelModal()
         {
+            if (_menu == Menu.Settings && _journalSettings.BackWithinOptions()) return;
             if (!Command()) return;
             if (_menu == Menu.ReturnToTitle) _menu = Menu.Settings;
             else if (_menu != Menu.None)
@@ -565,7 +588,15 @@ namespace Whisper.Presentation
         }
         private void RenderModal(bool end)
         {
+            if (_defeatRecord != null)
+            {
+                _defeatRecord.gameObject.SetActive(false);
+                Destroy(_defeatRecord.gameObject);
+                _defeatRecord = null;
+                _defeatReturn = null;
+            }
             ClearModalBody();
+            if (!end) ReleaseDefeatImage();
             var visible = !_campaign.RoomSupplyOpen && (_menu != Menu.None || (!_campaign.InHome && (end || (_binding.Offer == null && _campaign.RoomChoiceOpen))));
             var settingsOpen = _menu == Menu.Settings;
             Show(_returnToTitle, settingsOpen && _campaign.StartMenu != null);
@@ -580,7 +611,8 @@ namespace Whisper.Presentation
             Show(_shade, visible);
             var returning = _menu == Menu.ReturnToTitle;
             Show(_returnDialog, returning);
-            Show(_modalPanel, !settingsOpen && !returning);
+            bool defeat = end && _menu == Menu.None && _campaign.PlayerHealth.IsDead;
+            Show(_modalPanel, !settingsOpen && !returning && !defeat);
             Show(_settings, settingsOpen);
             Show(_modalBody.parent.parent, _menu != Menu.Settings); Show(_cancel, !end || _menu != Menu.None);
             if (!visible) { ClearModalFocus(); return; }
@@ -607,8 +639,15 @@ namespace Whisper.Presentation
             }
             if (end)
             {
-                SetText(_modalTitle, _campaign.Victory ? "潮蚀主教已被击败" : "缄默者倒下了");
-                AddButton(_campaign.Narrative != null ? "R  /  回“家”" : "R  /  重新开始", () => { if (Command()) _campaign.RestartRun(); });
+                if (_campaign.PlayerHealth.IsDead)
+                {
+                    BuildDefeatRecord();
+                    RefreshModalFocus("defeat");
+                    return;
+                }
+                SetText(_modalTitle, "潮蚀主教已被击败");
+                AddButton((_usingGamepad ? "A" : BindingHint("Restart", false)) +
+                    (_campaign.Narrative != null ? "  /  回“家”" : "  /  重新开始"), () => { if (Command()) _campaign.RestartRun(); });
                 if (_campaign.Victory && !_campaign.PlayerHealth.IsDead)
                     AddButton("调查遗留物", () => { if (Command() && _campaign.BeginPostVictoryInvestigation()) _dirty = true; });
                 RefreshModalFocus("end");

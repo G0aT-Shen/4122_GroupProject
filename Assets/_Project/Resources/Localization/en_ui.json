@@ -533,8 +533,8 @@
       "text": "Not met; at least one piece of environmental evidence is required"
     },
     {
-      "source": "\n整理费用：神谕残页 ×{0}；现有 {1}。\n\n整理后永久解锁航路情报，出发前可随时在此查看。",
-      "text": "\nResearch cost: Oracle Fragments ×{0}; available: {1}.\n\nResearch permanently unlocks route intelligence. You can review it here before any departure."
+      "source": "\n整理费用：神谕残页 ×{0}；现有 {1}。\n\n每次查阅消耗 1 张残页。关闭档案后，再次查阅需重新付费。",
+      "text": "\nResearch cost: Oracle Fragments ×{0}; available: {1}.\n\nEach reading costs 1 Oracle Page. Close the archive and you must pay to read the chart again."
     },
     {
       "source": "潮蚀教区 · 航路",
@@ -2305,12 +2305,12 @@
       "text": "Research cost: Oracle Fragments ×{0}; available: {1}."
     },
     {
-      "source": "整理后永久解锁航路情报，出发前可随时在此查看。",
-      "text": "Research permanently unlocks route intelligence. You can review it here before any departure."
+      "source": "每次查阅消耗 1 张残页。关闭档案后，再次查阅需重新付费。",
+      "text": "Each reading costs 1 Oracle Page. Close the archive and you must pay to read the chart again."
     },
     {
-      "source": "整理费用：神谕残页 ×{0}；现有 {1}。\n\n整理后永久解锁航路情报，出发前可随时在此查看。",
-      "text": "Research cost: Oracle Fragments ×{0}; available: {1}.\n\nResearch permanently unlocks route intelligence. You can review it here before any departure."
+      "source": "整理费用：神谕残页 ×{0}；现有 {1}。\n\n每次查阅消耗 1 张残页。关闭档案后，再次查阅需重新付费。",
+      "text": "Research cost: Oracle Fragments ×{0}; available: {1}.\n\nEach reading costs 1 Oracle Page. Close the archive and you must pay to read the chart again."
     },
     {
       "source": "神谕残页 {0} · 深潜残渣 {1} · 下次出发理智 {2}/{3}",
@@ -2697,12 +2697,12 @@
       "text": "Silent Hunter · Critical damage +25% when striking an enemy from behind. (Claim: 0 Sanity)"
     },
     {
-      "source": "贪食 · 造成伤害的5%转化为生命。",
-      "text": "Gluttony · Restore health equal to 5% of damage dealt."
+      "source": "贪食 · 伤害的5%转化为生命；召唤物不触发。",
+      "text": "Gluttony · Restore health equal to 5% of damage dealt, excluding summoned enemies."
     },
     {
-      "source": "贪食 · 造成伤害的5%转化为生命。（领取 0 理智）",
-      "text": "Gluttony · Restore health equal to 5% of damage dealt. (Claim: 0 Sanity)"
+      "source": "贪食 · 伤害的5%转化为生命；召唤物不触发。（领取 0 理智）",
+      "text": "Gluttony · Restore health equal to 5% of damage dealt, excluding summoned enemies. (Claim: 0 Sanity)"
     },
     {
       "source": "献祭 · 主动消耗10 San，本房攻击力+30%，可叠加3层。",
@@ -2721,12 +2721,12 @@
       "text": "Abyssal Echo · Below 30% of maximum San, deal +80% damage. (Claim: 10 Sanity)"
     },
     {
-      "source": "暗潮 · 每击杀5个敌人，回复3 San。",
-      "text": "Undertow · Restore 3 San for every 5 enemies killed."
+      "source": "暗潮 · 每击杀5个非召唤敌人，回复3 San。",
+      "text": "Undertow · Restore 3 San for every 5 non-summoned enemies killed."
     },
     {
-      "source": "暗潮 · 每击杀5个敌人，回复3 San。（领取 0 理智）",
-      "text": "Undertow · Restore 3 San for every 5 enemies killed. (Claim: 0 Sanity)"
+      "source": "暗潮 · 每击杀5个非召唤敌人，回复3 San。（领取 0 理智）",
+      "text": "Undertow · Restore 3 San for every 5 non-summoned enemies killed. (Claim: 0 Sanity)"
     },
     {
       "source": "吞潮甲壳 · 生命低于50%时获得15点可恢复护盾，每房最多触发1次。",
@@ -2891,6 +2891,18 @@
     {
       "source": "返回家中",
       "text": "Return home"
+    },
+    {
+      "source": "灯芯等级",
+      "text": "Wick level"
+    },
+    {
+      "source": "灯芯等级：{0}",
+      "text": "Wick level: {0}"
+    },
+    {
+      "source": "添灯芯 · {0} 残页",
+      "text": "Add a wick · {0} Oracle Pages"
     }
   ]
 }

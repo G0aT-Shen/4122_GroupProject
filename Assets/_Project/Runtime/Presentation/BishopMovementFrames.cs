@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -17,14 +18,23 @@ namespace Whisper.Presentation
         }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        private static void Reset() => Phases.Clear();
+        private static void Reset() => Release();
+
+        private static int _generation;
+        public static void Release() { _generation++; Phases.Clear(); }
+        public static bool IsLoaded(int phase) => Phases.TryGetValue(phase, out var clips) && clips.Ready;
 
         public static bool IsReady(int phase)
         {
-            if (phase < 1 || phase > 3) return false;
-            if (Phases.TryGetValue(phase, out var loaded)) return loaded.Ready;
+            if (!IsLoaded(phase)) { var load = Prepare(phase); while (load.MoveNext()) { } }
+            return IsLoaded(phase);
+        }
+
+        public static IEnumerator Prepare(int phase)
+        {
+            if (phase < 1 || phase > 3 || IsLoaded(phase)) yield break;
+            int generation = _generation;
             var clips = new ClipSet();
-            Phases[phase] = clips;
             foreach (var direction in Directions)
             {
                 var root = "BishopP" + phase + "Movement/";
@@ -36,9 +46,11 @@ namespace Whisper.Presentation
                 var expected = phase == 1 ? (direction == "e" ? 32 : 28) : phase == 2 ? 20 :
                     direction == "n" ? 42 : direction == "s" ? 29 : 39;
                 clips.Ready &= frames.Length == expected;
+                yield return null;
+                if (generation != _generation) yield break;
             }
             if (!clips.Ready) Debug.LogWarning($"Bishop P{phase} movement assets incomplete; retaining legacy boss appearance.");
-            return clips.Ready;
+            if (generation == _generation) Phases[phase] = clips;
         }
 
         private static string SourceDirection(string direction) => direction == "w" ? "e" : direction;

@@ -17,6 +17,31 @@ namespace Whisper.Presentation
         private int _focusIndex, _modalOpenedFrame, _heldNavigation;
         private float _nextNavigationAt;
         private bool _modalConfirmReleased, _focusVisible;
+        private readonly Dictionary<(string, bool), string> _bindingCaptions = new();
+        private int _bindingRevision = -1;
+        private (bool, bool, bool, int) _controlHintState;
+        private string _controlHint;
+        private (bool, int) _ownedHintState;
+        private string _ownedHint;
+        private string OwnedShortcut()
+        {
+            var state = (_usingGamepad, _campaign.PlayerInput?.Bindings?.Revision ?? 0);
+            if (_ownedHint == null || state != _ownedHintState)
+            {
+                _ownedHintState = state;
+                _ownedHint = BindingHint("Owned", _usingGamepad) + "  /  已获赐福";
+            }
+            return _ownedHint;
+        }
+        private string BindingHint(string command, bool pad)
+        {
+            var bindings = _campaign.PlayerInput?.Bindings;
+            if (bindings == null) return command;
+            if (_bindingRevision != bindings.Revision) { _bindingRevision = bindings.Revision; _bindingCaptions.Clear(); }
+            var key = (command, pad);
+            if (!_bindingCaptions.TryGetValue(key, out var text)) _bindingCaptions[key] = text = bindings.Display(command, pad);
+            return text;
+        }
         public string FocusedControlName => _modalFocus.Count > 0 && _focusIndex < _modalFocus.Count ? _modalFocus[_focusIndex].name : null;
 
         internal bool UsingGamepad => _usingGamepad;
@@ -35,11 +60,17 @@ namespace Whisper.Presentation
 
         private string ControlsHint(bool home)
         {
-            if (_usingGamepad) return home
-                ? "左摇杆 移动 · X 调查 / 交谈 · Select 档案 · Start 菜单"
-                : "左摇杆 移动 · 按住 RB 连击 · A 冲刺 · LT 蓄力" + (_campaign.Prosthetics?.HasRend == true ? " · LB 撕裂" : "") + " · Start 设置";
-            return home ? "WASD 移动 · E 调查 / 交谈 · Tab 档案 · Esc “家”的菜单"
-                : "WASD 移动 · 按住 J / 左键连击 · 空格冲刺 · Q 蓄力" + (_campaign.Prosthetics?.HasRend == true ? " · C 撕裂" : "") + " · Tab 档案 · Esc 设置";
+            var state = (home, _usingGamepad, _campaign.Prosthetics?.HasRend == true, _campaign.PlayerInput?.Bindings?.Revision ?? 0);
+            if (_controlHint != null && state == _controlHintState) return _controlHint;
+            _controlHintState = state;
+            var interact = BindingHint("Interact", _usingGamepad);
+            var dash = BindingHint("Dash", _usingGamepad);
+            var attack = BindingHint("Attack", _usingGamepad);
+            var skill = BindingHint("Skill", _usingGamepad);
+            var rend = BindingHint("Prosthetic", _usingGamepad);
+            _controlHint = (home ? (_usingGamepad ? "左摇杆" : BindingHint("Move/up", false) + "/" + BindingHint("Move/left", false) + "/" + BindingHint("Move/down", false) + "/" + BindingHint("Move/right", false)) + " 移动 · " + interact + " 调查 / 交谈 · " + BindingHint("Archives", _usingGamepad) + " 档案"
+                : attack + " 普攻 · " + dash + " 冲刺 · " + skill + " 蓄力斩" + (state.Item3 ? " · " + rend + " 撕裂" : "")) + (_usingGamepad ? " · Start 设置" : " · Esc 设置");
+            return _controlHint;
         }
 
         private void RefreshModalFocus(string context)
@@ -48,7 +79,8 @@ namespace Whisper.Presentation
             _focusContext = context;
             _modalFocus.Clear();
             _focusOutlines.Clear();
-            var container = _menu == Menu.Settings ? _settings : _menu == Menu.ReturnToTitle ? _returnDialog : _modalBody;
+            var container = _menu == Menu.Settings ? _settings : _menu == Menu.ReturnToTitle ? _returnDialog :
+                context == "defeat" ? _defeatRecord : _modalBody;
             foreach (var control in container.GetComponentsInChildren<Selectable>())
                 if (control != _cancel && control.IsInteractable() && control.gameObject.activeInHierarchy) AddModalFocus(control);
             if (_cancel.gameObject.activeInHierarchy) AddModalFocus(_cancel);
@@ -99,6 +131,7 @@ namespace Whisper.Presentation
             if (_campaign.Narrative?.Travelling == true)
             { EventSystem.current?.SetSelectedGameObject(null); return true; }
             if (_shade == null || !_shade.gameObject.activeInHierarchy || _campaign.RoomSupplyOpen || _campaign.DebugPanelOpen) return false;
+            if (_campaign.PlayerInput?.Bindings?.CapturingInput == true) { _campaign.ConsumePresentationInput(); return true; }
             var keyboard = Keyboard.current;
             var pad = Gamepad.current;
             // This modal owns submit/navigation. Clear native selection to prevent InputSystemUIInputModule
@@ -134,7 +167,7 @@ namespace Whisper.Presentation
                 if (_modalFocus[_focusIndex] is Button button && button.IsInteractable()) button.onClick.Invoke();
             }
             // Existing numeric room shortcuts and R remain valid, while all other modal input is consumed.
-            var shortcut = _menu == Menu.None && ((keyboard?.rKey.wasPressedThisFrame ?? false) ||
+            var shortcut = _menu == Menu.None && ((_campaign.PlayerInput?.RestartPressed ?? false) ||
                 (keyboard != null && (keyboard.digit1Key.wasPressedThisFrame || keyboard.digit2Key.wasPressedThisFrame || keyboard.digit3Key.wasPressedThisFrame)));
             if (!shortcut) _campaign.ConsumePresentationInput();
             return true;

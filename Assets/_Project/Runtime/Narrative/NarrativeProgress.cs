@@ -42,7 +42,6 @@ namespace Whisper.Narrative
         public List<string> activeRunResidueSources = new List<string>();
         public List<string> unlockedPrayers = new List<string>();
         public string selectedPrayer = "";
-        public bool routeResearchUnlocked;
         public string activeRunId = "";
         public int activeRunEarnedPages;
         public bool activeRunBossDefeated;
@@ -89,7 +88,6 @@ namespace Whisper.Narrative
         public ReadOnlyCollection<BlessingGod> UnlockedPrayers { get; }
         public BlessingGod? SelectedPrayer => Enum.TryParse(_data.selectedPrayer, out BlessingGod god) &&
             Enum.IsDefined(typeof(BlessingGod), god) ? god : null;
-        public bool RouteResearchUnlocked => _data.routeResearchUnlocked;
         public int ProstheticLevel(ProstheticSlot slot) => slot switch
         { ProstheticSlot.Arm => ProstheticArmLevel, ProstheticSlot.Leg => ProstheticLegLevel, ProstheticSlot.Heart => ProstheticHeartLevel, _ => 0 };
         public bool IsEquipped(ProstheticSlot slot) => slot switch
@@ -168,7 +166,7 @@ namespace Whisper.Narrative
             equippedArm = data.equippedArm, equippedLeg = data.equippedLeg, equippedHeart = data.equippedHeart,
             deepResidue = data.deepResidue, activeRunDeepResidue = data.activeRunDeepResidue, lastRunDeepResidue = data.lastRunDeepResidue,
             activeRunResidueSources = CopyIds(data.activeRunResidueSources), unlockedPrayers = CopyIds(data.unlockedPrayers),
-            selectedPrayer = data.selectedPrayer ?? "", routeResearchUnlocked = data.routeResearchUnlocked,
+            selectedPrayer = data.selectedPrayer ?? "",
             activeRunId = data.activeRunId ?? "", activeRunEarnedPages = data.activeRunEarnedPages,
             activeRunBossDefeated = data.activeRunBossDefeated,
             lastRunId = data.lastRunId ?? "", lastRunEndReason = data.lastRunEndReason ?? "",
@@ -206,7 +204,8 @@ namespace Whisper.Narrative
     {
         public const int BaseSanMaximum = 100;
         public const int SanUpgradeAmount = 5;
-        public const int SanUpgradeCost = 1;
+        internal const int MaxRepresentableLampLevel = (int.MaxValue - BaseSanMaximum) / SanUpgradeAmount;
+        public int NextSanUpgradeCost => State.SanUpgrade + 1;
         // Home integration trial prices; these are not the GDD's frozen module acquisition rules.
         public const int PrayerUnlockCost = 1;
         public const int RouteResearchCost = 1;
@@ -395,13 +394,16 @@ namespace Whisper.Narrative
 
         public bool MarkRead(string id) => Commit(data => data.archives.Contains(id) && Add(data.readArchives, id));
 
-        public bool TryPurchaseSanUpgrade() => Commit(data =>
+        public bool TryPurchaseSanUpgrade() => TryPurchaseSanUpgrade(State.SanUpgrade);
+
+        public bool TryPurchaseSanUpgrade(int expectedLevel) => Commit(data =>
         {
-            // This whitebox exposes one permanent tier, purchased while at home.
-            if (!string.IsNullOrEmpty(data.activeRunId) || data.sanUpgrade != 0 || data.oraclePages < SanUpgradeCost)
-                return false;
-            data.oraclePages -= SanUpgradeCost;
-            data.sanUpgrade = 1;
+            if (!string.IsNullOrEmpty(data.activeRunId) || data.sanUpgrade != expectedLevel ||
+                data.sanUpgrade >= MaxRepresentableLampLevel) return false;
+            var cost = data.sanUpgrade + 1;
+            if (data.oraclePages < cost) return false;
+            data.oraclePages -= cost;
+            data.sanUpgrade++;
             return true;
         });
 
@@ -485,14 +487,13 @@ namespace Whisper.Narrative
             (HasArchive(NarrativeCatalog.CatchLedger) || HasArchive(NarrativeCatalog.MissingRegister) ||
              HasArchive(NarrativeCatalog.MedicalNotes) || HasArchive(NarrativeCatalog.ChapelMargin));
 
-        public bool TryUnlockRouteResearch() => Commit(data =>
+        public bool TryPurchaseRouteReading() => Commit(data =>
         {
-            if (!string.IsNullOrEmpty(data.activeRunId) || data.routeResearchUnlocked || data.oraclePages < RouteResearchCost ||
+            if (!string.IsNullOrEmpty(data.activeRunId) || data.oraclePages < RouteResearchCost ||
                 !data.archives.Contains(NarrativeCatalog.ClocktowerSketch) ||
                 !(data.archives.Contains(NarrativeCatalog.CatchLedger) || data.archives.Contains(NarrativeCatalog.MissingRegister) ||
                   data.archives.Contains(NarrativeCatalog.MedicalNotes) || data.archives.Contains(NarrativeCatalog.ChapelMargin))) return false;
             data.oraclePages -= RouteResearchCost;
-            data.routeResearchUnlocked = true;
             return true;
         });
 

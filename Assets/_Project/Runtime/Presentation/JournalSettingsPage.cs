@@ -5,7 +5,7 @@ using UnityEngine.UI;
 namespace Whisper.Presentation
 {
     /// <summary>The title and pause menus bind their existing controls to the same journal spread.</summary>
-    public sealed class JournalSettingsPage : MonoBehaviour
+    public sealed partial class JournalSettingsPage : MonoBehaviour
     {
         private static readonly Color Ink = new Color32(42, 45, 41, 255);
         private static readonly Color Burgundy = new Color32(118, 45, 40, 255);

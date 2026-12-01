@@ -37,6 +37,7 @@ namespace Whisper.Presentation
         private bool _fadingIn;
         private Vector2 _lastSize;
         private GameLanguage _lastLanguage;
+        private bool _lastLargeText;
         private Color _accent;
         private Texture2D _sun, _night, _maw, _playerPortrait, _counterpartPortrait;
         private bool _speakingPlayer;
@@ -313,7 +314,7 @@ namespace Whisper.Presentation
                 SetTransition(Mathf.SmoothStep(0, 1, progress));
                 if (progress >= 1) _fadingIn = false;
             }
-            if (IsVisible && (Root.rect.size != _lastSize || _lastLanguage != GameLocalization.Language)) Layout();
+            if (IsVisible && (Root.rect.size != _lastSize || _lastLanguage != GameLocalization.Language || _lastLargeText != PresentationSettings.LargeText)) Layout();
         }
 
         private void Layout()
@@ -323,6 +324,7 @@ namespace Whisper.Presentation
             if (w < 1 || h < 1) return;
             _lastSize = Root.rect.size;
             _lastLanguage = GameLocalization.Language;
+            _lastLargeText = PresentationSettings.LargeText;
             var compact = w / h < 1.5f;
             var scale = Mathf.Clamp(Mathf.Min(w / 1920f, h / 1080f), .7f, 1.25f);
             if (_isAcquired)
@@ -349,7 +351,9 @@ namespace Whisper.Presentation
             var dx = w * (compact ? .32f : .36f); var dw = w - dx - m;
             Place(_hero, 0, 0, w * (compact ? .25f : .33f), h);
             Place(_conversationPortraitSlot, 34 * scale, 70 * scale, w * (compact ? .24f : .28f), h * .75f);
-            var dy = h * .58f; var dh = 212 * scale;
+            float proseSize = 34 * scale * (PresentationSettings.LargeText ? 1.2f : 1);
+            var dh = MeasuredHeight(_dialogueText, dw - 76 * scale, proseSize, 142 * scale, scale) + 70 * scale;
+            var dy = Mathf.Min(h * .58f, h - dh - 120 * scale);
             Place(_dialoguePanel, dx, dy, dw, dh);
             var speakerW = GameLocalization.IsEnglish ? Mathf.Min(560 * scale, dw - 70 * scale) : 310 * scale;
             var speakerTextW = speakerW - 52 * scale;
@@ -372,7 +376,7 @@ namespace Whisper.Presentation
             Place(_dialogueNameplate, dx + 35 * scale, dy - speakerH, speakerW, speakerH);
             PlaceText(_dialogueIdentity, 26 * scale, 21 * scale, speakerTextW, identityH, 20 * scale);
             PlaceText(_dialogueName, 26 * scale, speakerNameY, speakerTextW, speakerNameH, 44 * scale);
-            PlaceText(_dialogueText, 38 * scale, 38 * scale, dw - 76 * scale, dh - 70 * scale, 34 * scale);
+            PlaceText(_dialogueText, 38 * scale, 38 * scale, dw - 76 * scale, dh - 70 * scale, proseSize);
             var backW = 210 * scale;
             Place(DialogueCancelButton.transform as RectTransform, dx, buttonY, backW, buttonH);
             Place(AdvanceButton.transform as RectTransform, dx + backW + gap, buttonY, dw - backW - gap, buttonH);

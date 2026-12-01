@@ -104,11 +104,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 652991bcc4a177044a639d08d2a73c7c, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Whisper.Runtime::Whisper.Presentation.ForegroundOccluder2D
-  normalAlpha: 1
-  occludedAlpha: 0.28
-  fadeSpeed: 7
 --- !u!114 &3696174168704301793
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -119,7 +116,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 76561fe7f6a854d4fa4e252e3bb37742, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Whisper.Runtime::Whisper.Presentation.EntranceLayerOccluder
   footY: -8
   alwaysInFront: 1
@@ -227,11 +224,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 652991bcc4a177044a639d08d2a73c7c, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Whisper.Runtime::Whisper.Presentation.ForegroundOccluder2D
-  normalAlpha: 1
-  occludedAlpha: 0.28
-  fadeSpeed: 7
 --- !u!114 &8045810979139721478
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -242,7 +236,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 76561fe7f6a854d4fa4e252e3bb37742, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Whisper.Runtime::Whisper.Presentation.EntranceLayerOccluder
   footY: -3
   alwaysInFront: 0
@@ -819,11 +813,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 652991bcc4a177044a639d08d2a73c7c, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Whisper.Runtime::Whisper.Presentation.ForegroundOccluder2D
-  normalAlpha: 1
-  occludedAlpha: 0.28
-  fadeSpeed: 7
 --- !u!114 &2056241434298828437
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -834,7 +825,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 76561fe7f6a854d4fa4e252e3bb37742, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Whisper.Runtime::Whisper.Presentation.EntranceLayerOccluder
   footY: -8
   alwaysInFront: 1
@@ -942,11 +933,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 652991bcc4a177044a639d08d2a73c7c, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Whisper.Runtime::Whisper.Presentation.ForegroundOccluder2D
-  normalAlpha: 1
-  occludedAlpha: 0.28
-  fadeSpeed: 7
 --- !u!114 &1958512178673846451
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -957,7 +945,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 76561fe7f6a854d4fa4e252e3bb37742, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Whisper.Runtime::Whisper.Presentation.EntranceLayerOccluder
   footY: -2.5
   alwaysInFront: 0
@@ -1065,11 +1053,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 652991bcc4a177044a639d08d2a73c7c, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Whisper.Runtime::Whisper.Presentation.ForegroundOccluder2D
-  normalAlpha: 1
-  occludedAlpha: 0.28
-  fadeSpeed: 7
 --- !u!114 &260886214129792618
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1080,7 +1065,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 76561fe7f6a854d4fa4e252e3bb37742, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Whisper.Runtime::Whisper.Presentation.EntranceLayerOccluder
   footY: 2
   alwaysInFront: 0
@@ -1188,11 +1173,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 652991bcc4a177044a639d08d2a73c7c, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Whisper.Runtime::Whisper.Presentation.ForegroundOccluder2D
-  normalAlpha: 1
-  occludedAlpha: 0.28
-  fadeSpeed: 7
 --- !u!114 &3482618032782978418
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1203,7 +1185,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 76561fe7f6a854d4fa4e252e3bb37742, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Whisper.Runtime::Whisper.Presentation.EntranceLayerOccluder
   footY: -4.5
   alwaysInFront: 0
@@ -1264,7 +1246,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a20d163a7ea4b404bbe245b28475de9d, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Whisper.Runtime::Whisper.Presentation.CombatRoomArtwork
   exitGate: {fileID: 7716803115933702662}
   gateClosed: {fileID: 21300000, guid: 9cdd619384f5d254f86455e81d701d90, type: 3}
@@ -19626,11 +19608,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 652991bcc4a177044a639d08d2a73c7c, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Whisper.Runtime::Whisper.Presentation.ForegroundOccluder2D
-  normalAlpha: 1
-  occludedAlpha: 0.28
-  fadeSpeed: 7
 --- !u!114 &3973932740758291838
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -19641,7 +19620,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 76561fe7f6a854d4fa4e252e3bb37742, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Whisper.Runtime::Whisper.Presentation.EntranceLayerOccluder
   footY: 4.5
   alwaysInFront: 0
@@ -19749,11 +19728,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 652991bcc4a177044a639d08d2a73c7c, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Whisper.Runtime::Whisper.Presentation.ForegroundOccluder2D
-  normalAlpha: 1
-  occludedAlpha: 0.28
-  fadeSpeed: 7
 --- !u!114 &832550826192982808
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -19764,7 +19740,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 76561fe7f6a854d4fa4e252e3bb37742, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Whisper.Runtime::Whisper.Presentation.EntranceLayerOccluder
   footY: 0
   alwaysInFront: 0
@@ -20046,11 +20022,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 652991bcc4a177044a639d08d2a73c7c, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Whisper.Runtime::Whisper.Presentation.ForegroundOccluder2D
-  normalAlpha: 1
-  occludedAlpha: 0.28
-  fadeSpeed: 7
 --- !u!114 &8451613793661821555
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20061,7 +20034,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 76561fe7f6a854d4fa4e252e3bb37742, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Whisper.Runtime::Whisper.Presentation.EntranceLayerOccluder
   footY: -8
   alwaysInFront: 1
@@ -20169,11 +20142,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 652991bcc4a177044a639d08d2a73c7c, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Whisper.Runtime::Whisper.Presentation.ForegroundOccluder2D
-  normalAlpha: 1
-  occludedAlpha: 0.28
-  fadeSpeed: 7
 --- !u!114 &8996963015404368394
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20184,7 +20154,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 76561fe7f6a854d4fa4e252e3bb37742, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Whisper.Runtime::Whisper.Presentation.EntranceLayerOccluder
   footY: 2
   alwaysInFront: 0
@@ -20292,11 +20262,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 652991bcc4a177044a639d08d2a73c7c, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Whisper.Runtime::Whisper.Presentation.ForegroundOccluder2D
-  normalAlpha: 1
-  occludedAlpha: 0.28
-  fadeSpeed: 7
 --- !u!114 &1906446785649779819
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20307,7 +20274,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 76561fe7f6a854d4fa4e252e3bb37742, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Whisper.Runtime::Whisper.Presentation.EntranceLayerOccluder
   footY: 0
   alwaysInFront: 0

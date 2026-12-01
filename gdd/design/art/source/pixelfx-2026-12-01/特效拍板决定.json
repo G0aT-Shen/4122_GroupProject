@@ -1,0 +1,735 @@
+{
+  "format": "whispers-vfx-review-2026-12-01-v1",
+  "items": {
+    "b-sun_brand-proc": {
+      "choice": "replace",
+      "memo": "用火球的拖尾来制作燃烧效果",
+      "fx": "fire/fireball"
+    },
+    "h-attack-trail": {
+      "choice": "adjust",
+      "memo": "武器是从身前左往右的，刀光是从背后绕过去的",
+      "fx": ""
+    },
+    "h-attack2-trail": {
+      "choice": "adjust",
+      "memo": "武器从上往下，刀光没衔接好",
+      "fx": ""
+    },
+    "h-attack3-trail": {
+      "choice": "adjust",
+      "memo": "刀光不符合武器轨迹",
+      "fx": ""
+    },
+    "h-charge_release-trail": {
+      "choice": "replace",
+      "memo": "记得贴合武器轨迹",
+      "fx": "melee/heavy-cleave"
+    },
+    "h-charge-diagonal": {
+      "choice": "replace",
+      "memo": "记得贴合武器轨迹",
+      "fx": "melee/heavy-cleave"
+    },
+    "h-dash-strike": {
+      "choice": "adjust",
+      "memo": "同意见",
+      "fx": ""
+    },
+    "h-fallback-slash-3": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "h-fallback-slash-2": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "h-fallback-slash-1": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "h-ground-heavy": {
+      "choice": "adjust",
+      "memo": "调色成黄色，符合泥土颜色",
+      "fx": ""
+    },
+    "h-ground-skill": {
+      "choice": "adjust",
+      "memo": "调整为泥土颜色",
+      "fx": ""
+    },
+    "h-ground-skill-dust": {
+      "choice": "adjust",
+      "memo": "同上",
+      "fx": ""
+    },
+    "h-dash-wind": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "h-dash-dust": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "h-dash-echo": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "h-rend": {
+      "choice": "replace",
+      "memo": "用我选的",
+      "fx": "melee/claw-swipe"
+    },
+    "h-whirl": {
+      "choice": "replace",
+      "memo": "",
+      "fx": "melee/spin-slash"
+    },
+    "h-hit-impact": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "h-hit-dust": {
+      "choice": "adjust",
+      "memo": "调为血色",
+      "fx": ""
+    },
+    "h-hurt": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "h-hurt-tint": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "h-hit-stop": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "h-knockback": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "h-camera-hit": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "h-camera-hurt": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "h-damage-number": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "h-damage-number-heavy": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "h-charge-meter": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "h-shadow": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "b-sun_brand-acquire": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "b-sun_embers-acquire": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "b-sun_embers-proc": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "b-sun_reverse_candle-acquire": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "b-sun_reverse_candle-proc": {
+      "choice": "replace",
+      "memo": "",
+      "fx": "fire/fire-ring"
+    },
+    "b-sun_break_mist-acquire": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "b-sun_break_mist-proc": {
+      "choice": "replace",
+      "memo": "",
+      "fx": "holy/holy-pillar"
+    },
+    "b-sun_ember_shield-acquire": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "b-sun_ember_shield-proc": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "b-sun_warmth-acquire": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "b-sun_warmth-proc": {
+      "choice": "replace",
+      "memo": "",
+      "fx": "fire/fire-ring"
+    },
+    "b-night_curtain-acquire": {
+      "choice": "replace",
+      "memo": "时间可以x1.5",
+      "fx": "shadow/curse"
+    },
+    "b-night_curtain-proc": {
+      "choice": "adjust",
+      "memo": "同上",
+      "fx": ""
+    },
+    "b-night_shadow-acquire": {
+      "choice": "adjust",
+      "memo": "同上",
+      "fx": ""
+    },
+    "b-night_shadow-proc": {
+      "choice": "replace",
+      "memo": "",
+      "fx": "shadow/dark-explosion"
+    },
+    "b-night_slumber-acquire": {
+      "choice": "adjust",
+      "memo": "同上",
+      "fx": ""
+    },
+    "b-night_slumber-proc": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "b-night_veil-acquire": {
+      "choice": "adjust",
+      "memo": "同上",
+      "fx": ""
+    },
+    "b-night_veil-proc": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "b-night_shroud-acquire": {
+      "choice": "adjust",
+      "memo": "同上",
+      "fx": ""
+    },
+    "b-night_shroud-proc": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "b-night_hunter-acquire": {
+      "choice": "adjust",
+      "memo": "同上",
+      "fx": ""
+    },
+    "b-night_hunter-proc": {
+      "choice": "replace",
+      "memo": "",
+      "fx": "shadow/dark-explosion"
+    },
+    "b-maw_feast-acquire": {
+      "choice": "adjust",
+      "memo": "1.5s",
+      "fx": ""
+    },
+    "b-maw_feast-proc": {
+      "choice": "replace",
+      "memo": "保留原版的速度",
+      "fx": "shadow/life-steal"
+    },
+    "b-maw_sacrifice-acquire": {
+      "choice": "adjust",
+      "memo": "",
+      "fx": ""
+    },
+    "b-maw_sacrifice-proc": {
+      "choice": "replace",
+      "memo": "保留原版速度",
+      "fx": "shadow/hex-sigil"
+    },
+    "b-maw_echo-acquire": {
+      "choice": "adjust",
+      "memo": "",
+      "fx": ""
+    },
+    "b-maw_echo-proc": {
+      "choice": "replace",
+      "memo": "",
+      "fx": "shadow/void-orb"
+    },
+    "b-maw_tide-acquire": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "b-maw_tide-proc": {
+      "choice": "adjust",
+      "memo": "保留原版速度",
+      "fx": ""
+    },
+    "b-maw_shell-acquire": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "b-maw_shell-proc": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "b-maw_hunger-acquire": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "b-maw_hunger-proc": {
+      "choice": "replace",
+      "memo": "",
+      "fx": "shadow/curse"
+    },
+    "b-sun_brand-burn": {
+      "choice": "replace",
+      "memo": "用尾迹来做燃烧效果",
+      "fx": "fire/fireball"
+    },
+    "b-sun_reverse_candle-burn": {
+      "choice": "replace",
+      "memo": "用尾迹来做燃烧效果",
+      "fx": "fire/fireball"
+    },
+    "b-sun-embers-secondary": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "b-night-shadow-prime": {
+      "choice": "adjust",
+      "memo": "和之前的修改同步",
+      "fx": ""
+    },
+    "b-sun-ember-shield-state": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "b-maw-shell-state": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "b-night-shroud-state": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "b-night-shadow-state": {
+      "choice": "adjust",
+      "memo": "和之前的同步",
+      "fx": ""
+    },
+    "b-maw-sacrifice-state": {
+      "choice": "replace",
+      "memo": "选取时钟转动，但是改为倒转",
+      "fx": "arcane/time-stop"
+    },
+    "b-night-veil-hidden": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "b-night-slumber-hidden": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "b-sun-debug": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "b-night-debug": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "b-maw-debug": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "b-shield-unused": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "b-heal-unused": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "e-juvenile": {
+      "choice": "adjust",
+      "memo": "小怪都按照你的想法来变奏",
+      "fx": ""
+    },
+    "e-drowned": {
+      "choice": "adjust",
+      "memo": "",
+      "fx": ""
+    },
+    "e-dream": {
+      "choice": "adjust",
+      "memo": "",
+      "fx": ""
+    },
+    "e-echo-cast": {
+      "choice": "adjust",
+      "memo": "",
+      "fx": ""
+    },
+    "e-mother-birth": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "e-gold1-attack": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "e-gold-change": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "e-gold2-attack": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "e-brine": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "e-wave": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "e-p1-sweep": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "e-p1-thrust": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "e-p1-brine-cast": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "e-p2-sweep-double": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "e-p2-tentacle-cast": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "e-p2-tide-call": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "e-p2-bell-chant": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "e-p3-sweep": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "e-p3-claw-rend": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "e-p3-pounce": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "e-p3-gaze": {
+      "choice": "adjust",
+      "memo": "扣除san判定变大，大概以主教面朝方向90度",
+      "fx": ""
+    },
+    "e-p2-fx-tentacle": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "e-p2-fx-tide": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "e-p2-fx-bell": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "e-p3-fx-impact": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "e-p3-fx-warning": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "e-p2-tide-warning": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "e-p2-bell-warning": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "e-p3-heart": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "e-old-boss-ring": {
+      "choice": "adjust",
+      "memo": "不要了",
+      "fx": ""
+    },
+    "e-old-boss-gaze": {
+      "choice": "adjust",
+      "memo": "不要了",
+      "fx": ""
+    },
+    "e-boss-heart": {
+      "choice": "adjust",
+      "memo": "不要了",
+      "fx": ""
+    },
+    "e-boss-gaze": {
+      "choice": "keep",
+      "memo": "保留粗度，替换现在的凝视",
+      "fx": ""
+    },
+    "e-transition-2": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "e-transition-3": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "w-room-mist": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "w-mist-enemy": {
+      "choice": "adjust",
+      "memo": "可以再透明点",
+      "fx": ""
+    },
+    "w-mist-warning": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "w-reveal-room": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "w-courtyard-lamps": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "w-courtyard-ripple": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "w-occlusion": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "w-gate": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "w-san-vignette": {
+      "choice": "adjust",
+      "memo": "再调狠点按照现有疯狂的效果来",
+      "fx": ""
+    },
+    "w-san-tunnel": {
+      "choice": "adjust",
+      "memo": "范围再进一步收缩，加入血红色边界，营造疯狂感",
+      "fx": ""
+    },
+    "w-san-collapse": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "w-san-ghost": {
+      "choice": "adjust",
+      "memo": "按照隐雾来遮掩",
+      "fx": ""
+    },
+    "w-san-witness": {
+      "choice": "adjust",
+      "memo": "同溺亡形",
+      "fx": ""
+    },
+    "w-san-text": {
+      "choice": "keep",
+      "memo": "保留 ░",
+      "fx": ""
+    },
+    "w-san-hud": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "w-interact": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "w-exit": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "w-pickup": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "w-boon-ui": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "w-doctor": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "w-chapel": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "w-intro": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "w-ferry": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "w-return": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "w-tide": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "w-heading": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "w-dash-hud": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "w-boss-hud": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "v-hero-material": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    },
+    "h-swing-lunge": {
+      "choice": "keep",
+      "memo": "",
+      "fx": ""
+    }
+  }
+}

@@ -139,7 +139,7 @@ namespace Whisper.Enemy
             var nearest = _targetCollider != null ? _targetCollider.ClosestPoint(origin) : (Vector2)_target.transform.position;
             if (Vector2.Distance(origin, nearest) > attackReach || Blocked()) return;
             var before = _target.ExactCurrent;
-            if (!_target.TryApplyDamage(damage, _health, DamageKind.Direct)) return;
+            if (!_target.TryApplyDamage(damage, _health, DamageKind.Direct, FatalAttack.JuvenileClaw)) return;
             _hit = true;
             SuccessfulHits++;
             if (_target.ExactCurrent < before) _san?.EnemyHit(false);

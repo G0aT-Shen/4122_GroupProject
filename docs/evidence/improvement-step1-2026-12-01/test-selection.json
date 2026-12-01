@@ -1,0 +1,14 @@
+{
+  "id": "editor/test.run",
+  "args": {
+    "testNames": [
+      "Whisper.Tests.PlayMode.BlessingCombatRuntimePlayModeTests.HarborMeleeShieldAbsorptionOnlyChargesSanForActualHealthLoss",
+      "Whisper.Tests.PlayMode.BlessingCombatRuntimePlayModeTests.EchoWaveAndOrbShieldAbsorptionOnlyChargeSanForActualHealthLoss",
+      "Whisper.Tests.PlayMode.BlessingCombatRuntimePlayModeTests.MawShellAlsoProtectsSanFromMeleeAndProjectiles",
+      "Whisper.Tests.PlayMode.BlessingCombatRuntimePlayModeTests.ShieldAbsorbsActualDamageAndDoesNotRefreshDuringCooldown",
+      "Whisper.Tests.PlayMode.BlessingCombatRuntimePlayModeTests.LowHealthActivatesReverseCandleAndShellOnlyOnceInRoom",
+      "Whisper.Tests.PlayMode.BlessingCombatRuntimePlayModeTests.DashDefenseReducesRealDamageAfterInvulnerabilityEnds"
+    ],
+    "mode": "playMode"
+  }
+}

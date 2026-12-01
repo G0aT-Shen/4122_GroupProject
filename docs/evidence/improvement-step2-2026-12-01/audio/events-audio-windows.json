@@ -1,0 +1,422 @@
+[
+  {
+    "time": 0.183,
+    "event": "DASH_START pos=(2.10, -4.58)",
+    "peakDbFSNext400ms": -23.6804527687795,
+    "rmsDbFSNext400ms": -41.589208937578725
+  },
+  {
+    "time": 0.483,
+    "event": "ATTACK type=NORMAL combo=0 charge=0 dir=(0.85, -0.53) arc=140",
+    "peakDbFSNext400ms": -18.93323445288742,
+    "rmsDbFSNext400ms": -34.836055571056356
+  },
+  {
+    "time": 0.733,
+    "event": "ATTACK type=NORMAL combo=1 charge=0 dir=(0.90, -0.43) arc=110",
+    "peakDbFSNext400ms": -16.95060499284713,
+    "rmsDbFSNext400ms": -34.10259808919564
+  },
+  {
+    "time": 1.017,
+    "event": "ATTACK type=NORMAL combo=2 charge=0 dir=(0.90, -0.43) arc=85",
+    "peakDbFSNext400ms": -17.01052083043272,
+    "rmsDbFSNext400ms": -32.48133212289067
+  },
+  {
+    "time": 1.483,
+    "event": "PLAYER_HURT hp=19 amount=1",
+    "peakDbFSNext400ms": -20.476162829642636,
+    "rmsDbFSNext400ms": -36.75535641215334
+  },
+  {
+    "time": 1.667,
+    "event": "ATTACK type=NORMAL combo=0 charge=0 dir=(0.90, -0.43) arc=140",
+    "peakDbFSNext400ms": -18.77526259517445,
+    "rmsDbFSNext400ms": -35.96941135238811
+  },
+  {
+    "time": 1.9,
+    "event": "ATTACK type=NORMAL combo=1 charge=0 dir=(0.90, -0.43) arc=110",
+    "peakDbFSNext400ms": -18.100054270351936,
+    "rmsDbFSNext400ms": -36.23791949133761
+  },
+  {
+    "time": 2.15,
+    "event": "ATTACK type=NORMAL combo=2 charge=0 dir=(0.90, -0.43) arc=85",
+    "peakDbFSNext400ms": -16.97302502587088,
+    "rmsDbFSNext400ms": -32.40651305749425
+  },
+  {
+    "time": 2.65,
+    "event": "ATTACK type=NORMAL combo=0 charge=0 dir=(0.90, -0.43) arc=140",
+    "peakDbFSNext400ms": -19.74609713413223,
+    "rmsDbFSNext400ms": -35.53442990799547
+  },
+  {
+    "time": 2.883,
+    "event": "ATTACK type=NORMAL combo=1 charge=0 dir=(0.90, -0.43) arc=110",
+    "peakDbFSNext400ms": -17.089792863672685,
+    "rmsDbFSNext400ms": -35.58998086145749
+  },
+  {
+    "time": 3.133,
+    "event": "ATTACK type=NORMAL combo=2 charge=0 dir=(0.90, -0.43) arc=85",
+    "peakDbFSNext400ms": -17.050066412541867,
+    "rmsDbFSNext400ms": -32.44552207126329
+  },
+  {
+    "time": 3.633,
+    "event": "ATTACK type=NORMAL combo=0 charge=0 dir=(0.90, -0.43) arc=140",
+    "peakDbFSNext400ms": -20.265920841767144,
+    "rmsDbFSNext400ms": -35.44830296023942
+  },
+  {
+    "time": 3.867,
+    "event": "ATTACK type=NORMAL combo=1 charge=0 dir=(0.90, -0.43) arc=110",
+    "peakDbFSNext400ms": -17.120183061788005,
+    "rmsDbFSNext400ms": -34.26679727768034
+  },
+  {
+    "time": 4.067,
+    "event": "PLAYER_HURT hp=18 amount=1",
+    "peakDbFSNext400ms": -19.108473720936512,
+    "rmsDbFSNext400ms": -35.82020227677367
+  },
+  {
+    "time": 4.25,
+    "event": "ATTACK type=NORMAL combo=0 charge=0 dir=(0.91, -0.42) arc=140",
+    "peakDbFSNext400ms": -19.598053115661003,
+    "rmsDbFSNext400ms": -35.51977571704213
+  },
+  {
+    "time": 4.483,
+    "event": "ATTACK type=NORMAL combo=1 charge=0 dir=(0.90, -0.43) arc=110",
+    "peakDbFSNext400ms": -18.35509498068411,
+    "rmsDbFSNext400ms": -35.72360652636995
+  },
+  {
+    "time": 4.733,
+    "event": "ATTACK type=NORMAL combo=2 charge=0 dir=(0.90, -0.43) arc=85",
+    "peakDbFSNext400ms": -16.952471120180135,
+    "rmsDbFSNext400ms": -32.49400205734455
+  },
+  {
+    "time": 5.233,
+    "event": "ATTACK type=NORMAL combo=0 charge=0 dir=(0.90, -0.44) arc=140",
+    "peakDbFSNext400ms": -20.26865440265141,
+    "rmsDbFSNext400ms": -37.89066836539459
+  },
+  {
+    "time": 6.5,
+    "event": "Q_CHARGE_STARTED dir=(0.91, -0.42)",
+    "peakDbFSNext400ms": -240.0,
+    "rmsDbFSNext400ms": -240.0
+  },
+  {
+    "time": 6.967,
+    "event": "PLAYER_HURT hp=17 amount=1",
+    "peakDbFSNext400ms": -22.426972658393467,
+    "rmsDbFSNext400ms": -41.570598038845546
+  },
+  {
+    "time": 8.1,
+    "event": "ATTACK type=REND combo=2 charge=0 dir=(0.91, -0.42) arc=110",
+    "peakDbFSNext400ms": -16.97302502587088,
+    "rmsDbFSNext400ms": -33.155226104826276
+  },
+  {
+    "time": 8.617,
+    "event": "ATTACK type=NORMAL combo=0 charge=0 dir=(0.90, -0.43) arc=140",
+    "peakDbFSNext400ms": -14.985204832991158,
+    "rmsDbFSNext400ms": -32.41260830230014
+  },
+  {
+    "time": 8.883,
+    "event": "ATTACK type=NORMAL combo=1 charge=0 dir=(0.90, -0.45) arc=110",
+    "peakDbFSNext400ms": -14.985204832991158,
+    "rmsDbFSNext400ms": -30.55062246681562
+  },
+  {
+    "time": 8.983,
+    "event": "PLAYER_HURT hp=16 amount=1",
+    "peakDbFSNext400ms": -16.258664750431347,
+    "rmsDbFSNext400ms": -30.629576841335762
+  },
+  {
+    "time": 9.167,
+    "event": "ATTACK type=NORMAL combo=0 charge=0 dir=(0.90, -0.44) arc=140",
+    "peakDbFSNext400ms": -20.208713897512215,
+    "rmsDbFSNext400ms": -33.86984897647357
+  },
+  {
+    "time": 9.433,
+    "event": "ATTACK type=NORMAL combo=1 charge=0 dir=(1.00, -0.02) arc=110",
+    "peakDbFSNext400ms": -14.87577951221661,
+    "rmsDbFSNext400ms": -32.410018381221995
+  },
+  {
+    "time": 9.617,
+    "event": "PLAYER_HURT hp=15 amount=1",
+    "peakDbFSNext400ms": -14.87577951221661,
+    "rmsDbFSNext400ms": -33.200347807043485
+  },
+  {
+    "time": 9.8,
+    "event": "ATTACK type=NORMAL combo=0 charge=0 dir=(0.97, -0.24) arc=140",
+    "peakDbFSNext400ms": -20.122259538841476,
+    "rmsDbFSNext400ms": -35.04711187857667
+  },
+  {
+    "time": 10.067,
+    "event": "ATTACK type=NORMAL combo=1 charge=0 dir=(0.84, -0.54) arc=110",
+    "peakDbFSNext400ms": -18.902810990476762,
+    "rmsDbFSNext400ms": -35.0072127809498
+  },
+  {
+    "time": 10.35,
+    "event": "ATTACK type=NORMAL combo=2 charge=0 dir=(0.68, -0.73) arc=85",
+    "peakDbFSNext400ms": -17.459708294351934,
+    "rmsDbFSNext400ms": -31.602721090353395
+  },
+  {
+    "time": 10.733,
+    "event": "PLAYER_HURT hp=14 amount=1",
+    "peakDbFSNext400ms": -21.662442853962276,
+    "rmsDbFSNext400ms": -41.28725975623047
+  },
+  {
+    "time": 11.5,
+    "event": "Q_CHARGE_STARTED dir=(0.65, -0.76)",
+    "peakDbFSNext400ms": -240.0,
+    "rmsDbFSNext400ms": -240.0
+  },
+  {
+    "time": 12.15,
+    "event": "ATTACK type=Q combo=2 charge=1 dir=(0.60, -0.80) arc=140",
+    "peakDbFSNext400ms": -14.676763049331356,
+    "rmsDbFSNext400ms": -29.689336893471673
+  },
+  {
+    "time": 13.2,
+    "event": "ATTACK type=NORMAL combo=0 charge=0 dir=(0.58, -0.81) arc=140",
+    "peakDbFSNext400ms": -20.35106384092995,
+    "rmsDbFSNext400ms": -35.97816113898474
+  },
+  {
+    "time": 13.233,
+    "event": "PLAYER_HURT hp=13 amount=1",
+    "peakDbFSNext400ms": -20.35106384092995,
+    "rmsDbFSNext400ms": -36.20372959973152
+  },
+  {
+    "time": 13.417,
+    "event": "ATTACK type=NORMAL combo=0 charge=0 dir=(0.57, -0.82) arc=140",
+    "peakDbFSNext400ms": -20.241357429719706,
+    "rmsDbFSNext400ms": -34.980541192679226
+  },
+  {
+    "time": 13.683,
+    "event": "ATTACK type=NORMAL combo=1 charge=0 dir=(0.91, -0.41) arc=110",
+    "peakDbFSNext400ms": -18.416728515992396,
+    "rmsDbFSNext400ms": -34.283572878098326
+  },
+  {
+    "time": 13.967,
+    "event": "ATTACK type=NORMAL combo=2 charge=0 dir=(0.90, -0.43) arc=85",
+    "peakDbFSNext400ms": -17.072744988449134,
+    "rmsDbFSNext400ms": -31.92567205661112
+  },
+  {
+    "time": 14.533,
+    "event": "ATTACK type=NORMAL combo=0 charge=0 dir=(0.91, -0.42) arc=140",
+    "peakDbFSNext400ms": -20.40088743627049,
+    "rmsDbFSNext400ms": -35.39766793423531
+  },
+  {
+    "time": 14.8,
+    "event": "ATTACK type=NORMAL combo=1 charge=0 dir=(0.91, -0.41) arc=110",
+    "peakDbFSNext400ms": -16.95993964139528,
+    "rmsDbFSNext400ms": -34.529764311029865
+  },
+  {
+    "time": 15.05,
+    "event": "ATTACK type=NORMAL combo=2 charge=0 dir=(0.90, -0.43) arc=85",
+    "peakDbFSNext400ms": -16.95993964139528,
+    "rmsDbFSNext400ms": -32.692341924348256
+  },
+  {
+    "time": 15.55,
+    "event": "ATTACK type=NORMAL combo=0 charge=0 dir=(0.90, -0.43) arc=140",
+    "peakDbFSNext400ms": -20.323507061350014,
+    "rmsDbFSNext400ms": -36.41280603410137
+  },
+  {
+    "time": 15.783,
+    "event": "ATTACK type=NORMAL combo=1 charge=0 dir=(0.90, -0.43) arc=110",
+    "peakDbFSNext400ms": -17.647713245364372,
+    "rmsDbFSNext400ms": -33.86617051056605
+  },
+  {
+    "time": 16.033,
+    "event": "ATTACK type=NORMAL combo=2 charge=0 dir=(0.90, -0.43) arc=85",
+    "peakDbFSNext400ms": -17.956412744037518,
+    "rmsDbFSNext400ms": -36.12515823963197
+  },
+  {
+    "time": 16.033,
+    "event": "PLAYER_HURT hp=12 amount=1",
+    "peakDbFSNext400ms": -17.956412744037518,
+    "rmsDbFSNext400ms": -36.12515823963197
+  },
+  {
+    "time": 16.217,
+    "event": "ATTACK type=NORMAL combo=0 charge=0 dir=(0.90, -0.43) arc=140",
+    "peakDbFSNext400ms": -19.769297327994447,
+    "rmsDbFSNext400ms": -35.91395911452252
+  },
+  {
+    "time": 16.45,
+    "event": "ATTACK type=NORMAL combo=1 charge=0 dir=(0.90, -0.43) arc=110",
+    "peakDbFSNext400ms": -19.388021371159674,
+    "rmsDbFSNext400ms": -35.47773256624429
+  },
+  {
+    "time": 16.7,
+    "event": "ATTACK type=NORMAL combo=2 charge=0 dir=(0.90, -0.43) arc=85",
+    "peakDbFSNext400ms": -16.948739266357716,
+    "rmsDbFSNext400ms": -31.801532113474433
+  },
+  {
+    "time": 17.2,
+    "event": "ATTACK type=NORMAL combo=0 charge=0 dir=(0.90, -0.43) arc=140",
+    "peakDbFSNext400ms": -18.900475132014908,
+    "rmsDbFSNext400ms": -35.499775096901104
+  },
+  {
+    "time": 17.433,
+    "event": "ATTACK type=NORMAL combo=1 charge=0 dir=(0.90, -0.43) arc=110",
+    "peakDbFSNext400ms": -16.57269960904802,
+    "rmsDbFSNext400ms": -34.56106545495442
+  },
+  {
+    "time": 17.667,
+    "event": "PLAYER_HURT hp=11 amount=1",
+    "peakDbFSNext400ms": -16.57269960904802,
+    "rmsDbFSNext400ms": -36.13514244283494
+  },
+  {
+    "time": 17.85,
+    "event": "ATTACK type=NORMAL combo=0 charge=0 dir=(0.90, -0.44) arc=140",
+    "peakDbFSNext400ms": -20.315257046826282,
+    "rmsDbFSNext400ms": -35.47098674317139
+  },
+  {
+    "time": 18.083,
+    "event": "ATTACK type=NORMAL combo=1 charge=0 dir=(0.90, -0.44) arc=110",
+    "peakDbFSNext400ms": -19.994170365807054,
+    "rmsDbFSNext400ms": -35.68313065790286
+  },
+  {
+    "time": 18.333,
+    "event": "ATTACK type=NORMAL combo=2 charge=0 dir=(0.90, -0.44) arc=85",
+    "peakDbFSNext400ms": -15.500165800199039,
+    "rmsDbFSNext400ms": -31.108940341054478
+  },
+  {
+    "time": 18.6,
+    "event": "PLAYER_HURT hp=10 amount=1",
+    "peakDbFSNext400ms": -17.491423125161994,
+    "rmsDbFSNext400ms": -33.107170037042025
+  },
+  {
+    "time": 18.783,
+    "event": "ATTACK type=NORMAL combo=0 charge=0 dir=(0.90, -0.45) arc=140",
+    "peakDbFSNext400ms": -18.70875644860587,
+    "rmsDbFSNext400ms": -35.82751389796813
+  },
+  {
+    "time": 19.017,
+    "event": "ATTACK type=NORMAL combo=1 charge=0 dir=(0.90, -0.44) arc=110",
+    "peakDbFSNext400ms": -17.034980191401395,
+    "rmsDbFSNext400ms": -33.8076543977049
+  },
+  {
+    "time": 19.267,
+    "event": "ATTACK type=NORMAL combo=2 charge=0 dir=(0.90, -0.44) arc=85",
+    "peakDbFSNext400ms": -17.034980191401395,
+    "rmsDbFSNext400ms": -32.38989051619848
+  },
+  {
+    "time": 19.767,
+    "event": "ATTACK type=NORMAL combo=0 charge=0 dir=(0.90, -0.44) arc=140",
+    "peakDbFSNext400ms": -18.83764323840999,
+    "rmsDbFSNext400ms": -35.84688446869847
+  },
+  {
+    "time": 20.0,
+    "event": "ATTACK type=NORMAL combo=1 charge=0 dir=(0.90, -0.44) arc=110",
+    "peakDbFSNext400ms": -18.83764323840999,
+    "rmsDbFSNext400ms": -35.29994793163715
+  },
+  {
+    "time": 20.25,
+    "event": "ATTACK type=NORMAL combo=2 charge=0 dir=(0.89, -0.45) arc=85",
+    "peakDbFSNext400ms": -16.96928433260115,
+    "rmsDbFSNext400ms": -32.31021796255841
+  },
+  {
+    "time": 20.75,
+    "event": "ATTACK type=NORMAL combo=0 charge=0 dir=(0.88, -0.47) arc=140",
+    "peakDbFSNext400ms": -20.498592511927384,
+    "rmsDbFSNext400ms": -35.9666093035852
+  },
+  {
+    "time": 20.983,
+    "event": "ATTACK type=NORMAL combo=1 charge=0 dir=(0.88, -0.48) arc=110",
+    "peakDbFSNext400ms": -16.865193675429307,
+    "rmsDbFSNext400ms": -33.39683203854726
+  },
+  {
+    "time": 21.167,
+    "event": "PLAYER_HURT hp=9 amount=1",
+    "peakDbFSNext400ms": -17.269877308532873,
+    "rmsDbFSNext400ms": -33.65437707595782
+  },
+  {
+    "time": 21.35,
+    "event": "ATTACK type=NORMAL combo=0 charge=0 dir=(0.88, -0.48) arc=140",
+    "peakDbFSNext400ms": -19.353504591437908,
+    "rmsDbFSNext400ms": -35.271640406387085
+  },
+  {
+    "time": 21.583,
+    "event": "ATTACK type=NORMAL combo=1 charge=0 dir=(0.88, -0.48) arc=110",
+    "peakDbFSNext400ms": -16.956204578066142,
+    "rmsDbFSNext400ms": -34.53196490734748
+  },
+  {
+    "time": 21.833,
+    "event": "ATTACK type=NORMAL combo=2 charge=0 dir=(0.88, -0.47) arc=85",
+    "peakDbFSNext400ms": -16.956204578066142,
+    "rmsDbFSNext400ms": -32.14805769279481
+  },
+  {
+    "time": 22.333,
+    "event": "ATTACK type=NORMAL combo=0 charge=0 dir=(0.88, -0.48) arc=140",
+    "peakDbFSNext400ms": -20.326258808446703,
+    "rmsDbFSNext400ms": -36.4729775649966
+  },
+  {
+    "time": 22.567,
+    "event": "ATTACK type=NORMAL combo=1 charge=0 dir=(0.88, -0.48) arc=110",
+    "peakDbFSNext400ms": -16.415140172564676,
+    "rmsDbFSNext400ms": -34.56113089521481
+  },
+  {
+    "time": 22.817,
+    "event": "ATTACK type=NORMAL combo=2 charge=0 dir=(0.87, -0.49) arc=85",
+    "peakDbFSNext400ms": -16.415140172564676,
+    "rmsDbFSNext400ms": -33.944768804620935
+  }
+]

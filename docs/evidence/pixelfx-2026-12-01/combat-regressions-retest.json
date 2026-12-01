@@ -1,0 +1,92 @@
+{
+    "passed": 17,
+    "failed": 0,
+    "skipped": 0,
+    "cases": [
+        {
+            "name": "Whisper.Tests.PlayMode.BishopP1AttackPlayModeTests.CastReleasesThreeVisibleProjectilesAndVolleyHitsOnce",
+            "status": "Passed",
+            "message": ""
+        },
+        {
+            "name": "Whisper.Tests.PlayMode.M2CharacterDiagonalsPlayModeTests.AllFourReleasesUseRealContactFramesAndHoldThroughImpactPause",
+            "status": "Passed",
+            "message": ""
+        },
+        {
+            "name": "Whisper.Tests.PlayMode.M2CharacterDiagonalsPlayModeTests.CardinalPosesRetainExactLegacySpritesAndSideMirroring",
+            "status": "Passed",
+            "message": ""
+        },
+        {
+            "name": "Whisper.Tests.PlayMode.M2CharacterDiagonalsPlayModeTests.DamageInterruptsChargeIntoDiagonalHitThenReturnsToMovement",
+            "status": "Passed",
+            "message": ""
+        },
+        {
+            "name": "Whisper.Tests.PlayMode.M2CharacterDiagonalsPlayModeTests.OnlyMissingDiagonalResourcesAreInstalledWithValidSprites",
+            "status": "Passed",
+            "message": ""
+        },
+        {
+            "name": "Whisper.Tests.PlayMode.M2CharacterDiagonalsPlayModeTests.ReaimAcrossLegacyAndDiagonalDirectionsKeepsChargeProgress",
+            "status": "Passed",
+            "message": ""
+        },
+        {
+            "name": "Whisper.Tests.PlayMode.ProstheticCombatPlayModeTests.ArmDamageIsFractionalAndDoesNotBuffOrReplaceApprovedQ",
+            "status": "Passed",
+            "message": ""
+        },
+        {
+            "name": "Whisper.Tests.PlayMode.ProstheticCombatPlayModeTests.HeartLevelsAccumulateWithoutHealthCompoundingAndUseAbsoluteSanThreshold",
+            "status": "Passed",
+            "message": ""
+        },
+        {
+            "name": "Whisper.Tests.PlayMode.ProstheticCombatPlayModeTests.KeyboardAndGamepadKeepRendSeparateFromQChargeAndUiInput",
+            "status": "Passed",
+            "message": ""
+        },
+        {
+            "name": "Whisper.Tests.PlayMode.ProstheticCombatPlayModeTests.LegsRetainTwoChargesAndDiscountSecondQueuedRecovery",
+            "status": "Passed",
+            "message": ""
+        },
+        {
+            "name": "Whisper.Tests.PlayMode.ProstheticCombatPlayModeTests.LevelTwoLegExtendsTheDashProtectionAfterMovementEnds",
+            "status": "Passed",
+            "message": ""
+        },
+        {
+            "name": "Whisper.Tests.PlayMode.ProstheticCombatPlayModeTests.RendMarksOnlyItsForwardFanAndCancellationRemovesTheEffect",
+            "status": "Passed",
+            "message": ""
+        },
+        {
+            "name": "Whisper.Tests.PlayMode.ProstheticCombatPlayModeTests.RendOnlyHitsForwardAndHasItsOwnSixSecondCooldown",
+            "status": "Passed",
+            "message": ""
+        },
+        {
+            "name": "Whisper.Tests.PlayMode.ProstheticCombatPlayModeTests.RendVisualShowsTheCalibratedContactAtTheRealHitWindow",
+            "status": "Passed",
+            "message": ""
+        },
+        {
+            "name": "Whisper.Tests.PlayMode.ProstheticCombatPlayModeTests.ThirdComboHitsBehindOnlyWithLevelThreeArm",
+            "status": "Passed",
+            "message": ""
+        },
+        {
+            "name": "Whisper.Tests.PlayMode.ProstheticCombatPlayModeTests.WhirlFinisherVisualStartsAtItsCalibratedContactWithoutChangingTheCombo",
+            "status": "Passed",
+            "message": ""
+        },
+        {
+            "name": "Whisper.Tests.PlayMode.ProstheticCombatPlayModeTests.WhirlMarksEverySideOnTheFrameItDamagesBehindAndClearsAfterAttack",
+            "status": "Passed",
+            "message": ""
+        }
+    ]
+}

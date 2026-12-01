@@ -18,9 +18,25 @@ namespace Whisper.Player
         private InputAction _dash, _skill, _prosthetic, _aimPointer, _aimStick;
         private Camera _camera;
         public bool UsesGamepad { get; private set; }
+        public PlayerBindings Bindings { get; private set; }
+        private readonly System.Collections.Generic.Dictionary<string, string> _hintCache = new();
+        private int _hintRevision = -1;
+        private bool _hintPad;
+        public string PresentHint(string text)
+        {
+            if (string.IsNullOrEmpty(text) || Bindings == null) return text;
+            if (_hintRevision != Bindings.Revision || _hintPad != UsesGamepad)
+            { _hintRevision = Bindings.Revision; _hintPad = UsesGamepad; _hintCache.Clear(); }
+            if (_hintCache.TryGetValue(text, out var hint)) return hint;
+            var interact = Bindings.Display("Interact", UsesGamepad);
+            hint = text.Replace("E ·", interact + " ·").Replace("按 E", "按 " + interact)
+                .Replace("R ·", Bindings.Display("Restart", false) + " ·");
+            if (_hintCache.Count > 128) _hintCache.Clear();
+            return _hintCache[text] = hint;
+        }
 
         private int _suppressedFrame = -1;
-        private bool AcceptGameplay => GameplayActive && _suppressedFrame != Time.frameCount;
+        private bool AcceptGameplay => GameplayActive && Bindings?.CapturingInput != true && _suppressedFrame != Time.frameCount;
         public void SuppressGameplayThisFrame() => _suppressedFrame = Time.frameCount;
         public Vector2 Move => AcceptGameplay && _move != null && _move.enabled ? _move.ReadValue<Vector2>() : Vector2.zero;
         // UI Toolkit pointer events do not consume InputAction presses automatically.
@@ -85,7 +101,10 @@ namespace Whisper.Player
             }
             _aimPointer = _gameplay.FindAction("AimPointer");
             _aimStick = _gameplay.FindAction("AimStick");
+            Bindings = gameObject.AddComponent<PlayerBindings>();
+            Bindings.Initialize(_runtimeActions);
             foreach (var action in _gameplay.actions) action.performed += TrackInputDevice;
+            foreach (var action in _global.actions) action.performed += TrackInputDevice;
             _camera = Camera.main;
         }
 
@@ -138,7 +157,7 @@ namespace Whisper.Player
             return action;
         }
 
-        private bool GlobalPressed(InputAction action) => isActiveAndEnabled && action != null && action.enabled && action.WasPressedThisFrame();
+        private bool GlobalPressed(InputAction action) => Bindings?.CapturingInput != true && isActiveAndEnabled && action != null && action.enabled && action.WasPressedThisFrame();
 
         private void TrackInputDevice(InputAction.CallbackContext context)
         {

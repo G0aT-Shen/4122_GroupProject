@@ -16,7 +16,7 @@ namespace Whisper.Presentation
         [Serializable] private sealed class Clip
         {
             public string name, family, sourceClip, sourceResource, resource;
-            public int count, width, height;
+            public int count, width, height, padX, padY;
             public bool[] visible;
             public float[] tipX, tipY;
         }
@@ -78,7 +78,9 @@ namespace Whisper.Presentation
                         throw new ArgumentException("Incomplete weapon trace " + clip.name);
                     for (int i = 0; i < source.Length; i++)
                     {
-                        if ((source[i].pivot - overlays[i].pivot).sqrMagnitude > .001f || source[i].rect.size != overlays[i].rect.size ||
+                        var padding = new Vector2(clip.padX,clip.padY);
+                        if ((source[i].pivot + padding - overlays[i].pivot).sqrMagnitude > .001f ||
+                            source[i].rect.size + padding * 2 != overlays[i].rect.size ||
                             source[i].pixelsPerUnit != overlays[i].pixelsPerUnit)
                             throw new ArgumentException("Weapon trace registration differs from " + source[i].name);
                         Frames.Add(source[i], new Frame { clip = clip, index = i, overlay = overlays[i] });
@@ -97,7 +99,8 @@ namespace Whisper.Presentation
                 if (!M2CharacterDiagonals.TryGet("charge_release", facing, out var diagonal)) continue;
                 var spec = diagonal.Spec;
                 var clip = new Clip { name = "m2_" + spec.direction, family = "m2-diagonal", sourceClip = "charge_release_" + spec.direction,
-                    sourceResource = spec.resource, resource = spec.trailResource, count = spec.count, width = 256, height = 160,
+                    sourceResource = spec.resource, resource = spec.trailResource, count = spec.count,
+                    width = 256 + spec.trailPadX * 2, height = 160 + spec.trailPadY * 2, padX = spec.trailPadX, padY = spec.trailPadY,
                     visible = spec.visible, tipX = spec.tipX, tipY = spec.tipY };
                 for (int i = 0; i < diagonal.Frames.Length; i++)
                     Frames.Add(diagonal.Frames[i], new Frame { clip = clip, index = i, overlay = diagonal.Trails[i] });
@@ -146,7 +149,7 @@ namespace Whisper.Presentation
             TrailRenderer.color = Color.white;
             TrailRenderer.enabled = frame.clip.visible[frame.index];
             var tip = new Vector3((frame.clip.tipX[frame.index] + .5f - _hero.sprite.pivot.x) / _hero.sprite.pixelsPerUnit,
-                (frame.clip.height - frame.clip.tipY[frame.index] - .5f - _hero.sprite.pivot.y) / _hero.sprite.pixelsPerUnit, 0);
+                (frame.clip.height - frame.clip.padY * 2 - frame.clip.tipY[frame.index] - .5f - _hero.sprite.pivot.y) / _hero.sprite.pixelsPerUnit, 0);
             if (_hero.flipX) tip.x = -tip.x;
             if (_hero.flipY) tip.y = -tip.y;
             TipWorldPosition = _hero.transform.TransformPoint(tip);

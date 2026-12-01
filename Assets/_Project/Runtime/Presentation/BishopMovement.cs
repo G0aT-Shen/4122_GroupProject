@@ -67,7 +67,7 @@ namespace Whisper.Presentation
             _lastPosition = position;
             _moving = !_health.IsDead && _chaser.isActiveAndEnabled && !_chaser.IsStaggered &&
                 delta.sqrMagnitude >= .0000001f && delta.sqrMagnitude <= .25f;
-            if (!_moving) return;
+            if (!_moving || _boss.ResourcesPreparing) return;
             Facing = BishopMovementFrames.Direction(delta, Facing);
             var count = BishopMovementFrames.FrameCount(_boss.Phase, Facing);
             if (count == 0) { _phase = 0; return; }
@@ -78,6 +78,7 @@ namespace Whisper.Presentation
         private void LateUpdate()
         {
             if (_health.IsDead) { RestoreLegacy(); return; }
+            if (_boss.ResourcesPreparing) return;
             var phase = _boss.Phase;
             if (!BishopMovementFrames.IsReady(phase)) { RestoreLegacy(); return; }
             if (!_showingFrames) { _showingFrames = true; _sorting?.SetFootOffsetY(0); }

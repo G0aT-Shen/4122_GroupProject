@@ -93,6 +93,7 @@ namespace Whisper.Presentation
             label.overflowMode = TextOverflowModes.Overflow;
             label.richText = false;
             label.lineSpacing = 5;
+            ReadableBodyText.Bind(label);
             return label;
         }
 

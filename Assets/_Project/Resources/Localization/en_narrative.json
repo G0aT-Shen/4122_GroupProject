@@ -2285,8 +2285,8 @@
       "text": "Gluttony"
     },
     {
-      "source": "造成伤害的5%转化为生命。",
-      "text": "Restore health equal to 5% of damage dealt."
+      "source": "伤害的5%转化为生命；召唤物不触发。",
+      "text": "Restore health equal to 5% of damage dealt, excluding summoned enemies."
     },
     {
       "source": "献祭",
@@ -2309,8 +2309,8 @@
       "text": "Undertow"
     },
     {
-      "source": "每击杀5个敌人，回复3 San。",
-      "text": "Restore 3 San for every 5 enemies killed."
+      "source": "每击杀5个非召唤敌人，回复3 San。",
+      "text": "Restore 3 San for every 5 non-summoned enemies killed."
     },
     {
       "source": "吞潮甲壳",

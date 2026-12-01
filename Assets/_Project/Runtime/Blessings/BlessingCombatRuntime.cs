@@ -122,6 +122,11 @@ namespace Whisper.Blessings
             if(_room!=null && _room.Revealed && enemy.TryGetComponent<BlessingRevealable>(out var revealable))
                 revealable.Reveal();
         }
+        public void UnregisterEnemy(Health enemy)
+        {
+            _enemies.Remove(enemy);
+            if (_streakTarget == enemy) { _streakTarget = null; _streak = 0; }
+        }
         private void Acquired(BlessingSelection selection)
         { _owned.Add(selection.Definition.Id); TryShell(); }
         private void Emit(string id, Vector2 position, Health target=null)
@@ -184,6 +189,7 @@ namespace Whisper.Blessings
                 if(burn==null) burn=target.gameObject.AddComponent<BlessingBurn>();
                 burn.Ignite(_health,hit.BurnId); Emit(hit.BurnId,point,target);
             }
+            else if (hit.BurnId == "sun_brand" && target.IsDead) Emit("sun_brand", point, target);
             if(hit.Critical && Has("night_curtain")) Emit("night_curtain",point,target);
             if(hit.DashCritical) Emit("night_shadow",point,target);
             if(hit.BackCritical) Emit("night_hunter",point,target);
@@ -229,10 +235,11 @@ namespace Whisper.Blessings
         {
             if(_service==null || report.Target==null) return;
             _lastCombat=Time.time;
-            if(Has("maw_feast") && _health.HealExact(report.Amount*.05f)>0)
+            bool grantsRecovery = !report.Target.TryGetComponent<SummonedEnemy>(out _);
+            if(grantsRecovery && Has("maw_feast") && _health.HealExact(report.Amount*.05f)>0)
                 Emit("maw_feast",(Vector2)report.Target.transform.position+Vector2.up*.65f,report.Target);
             if(!report.Killed) return;
-            if(Has("maw_tide") && ++_kills%5==0)
+            if(grantsRecovery && Has("maw_tide") && ++_kills%5==0)
             {
                 int before=_san.Current; new SanTransactions(_san).BlessingRecovery(3);
                 if(_san.Current>before) Emit("maw_tide",Center);

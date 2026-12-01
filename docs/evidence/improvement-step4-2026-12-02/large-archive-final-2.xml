@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="2" result="Passed" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-01 17:57:43Z" end-time="2026-12-01 17:57:45Z" duration="1.719128">
+  <test-suite type="TestSuite" id="1476" name="My project" fullname="My project" runstate="Runnable" testcasecount="413" result="Passed" start-time="2026-12-01 17:57:43Z" end-time="2026-12-01 17:57:45Z" duration="1.719128" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1471" name="Whisper.Combat.PlayModeTests.dll" fullname="E:/4122Game/4122_GroupProject/Library/ScriptAssemblies/Whisper.Combat.PlayModeTests.dll" runstate="Runnable" testcasecount="413" result="Passed" start-time="2026-12-01 17:57:43Z" end-time="2026-12-01 17:57:45Z" duration="1.692345" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="33452" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1472" name="Whisper" fullname="Whisper" runstate="Runnable" testcasecount="413" result="Passed" start-time="2026-12-01 17:57:43Z" end-time="2026-12-01 17:57:45Z" duration="1.687961" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1473" name="Tests" fullname="Whisper.Tests" runstate="Runnable" testcasecount="413" result="Passed" start-time="2026-12-01 17:57:43Z" end-time="2026-12-01 17:57:45Z" duration="1.684164" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="SetUpFixture" id="1385" name="PlayMode" fullname="Whisper.Tests.PlayMode.NarrativeBaselineIsolation" classname="Whisper.Tests.PlayMode.NarrativeBaselineIsolation" runstate="Runnable" testcasecount="413" result="Passed" start-time="2026-12-01 17:57:43Z" end-time="2026-12-01 17:57:45Z" duration="1.679956" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1344" name="LocalizationContentFitPlayModeTests" fullname="Whisper.Tests.PlayMode.LocalizationContentFitPlayModeTests" classname="Whisper.Tests.PlayMode.LocalizationContentFitPlayModeTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-01 17:57:43Z" end-time="2026-12-01 17:57:45Z" duration="1.617706" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1346" name="EveryArchiveBodyFitsItsScrollContentAndCanReachTheBottom" fullname="Whisper.Tests.PlayMode.LocalizationContentFitPlayModeTests.EveryArchiveBodyFitsItsScrollContentAndCanReachTheBottom" methodname="EveryArchiveBodyFitsItsScrollContentAndCanReachTheBottom" classname="Whisper.Tests.PlayMode.LocalizationContentFitPlayModeTests" runstate="Runnable" seed="1138989939" result="Passed" start-time="2026-12-01 17:57:43Z" end-time="2026-12-01 17:57:45Z" duration="1.596969" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1438" name="Stage4SettingsPlayModeTests" fullname="Whisper.Tests.PlayMode.Stage4SettingsPlayModeTests" classname="Whisper.Tests.PlayMode.Stage4SettingsPlayModeTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-12-01 17:57:45Z" end-time="2026-12-01 17:57:45Z" duration="0.055858" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1445" name="EnlargedProseScalesOnceAndReturnsExactlyToItsBaseSize" fullname="Whisper.Tests.PlayMode.Stage4SettingsPlayModeTests.EnlargedProseScalesOnceAndReturnsExactlyToItsBaseSize" methodname="EnlargedProseScalesOnceAndReturnsExactlyToItsBaseSize" classname="Whisper.Tests.PlayMode.Stage4SettingsPlayModeTests" runstate="Runnable" seed="556921005" result="Passed" start-time="2026-12-01 17:57:45Z" end-time="2026-12-01 17:57:45Z" duration="0.051171" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[Saving results to: C:/Users/Lenovo/AppData/LocalLow/DefaultCompany/My project\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

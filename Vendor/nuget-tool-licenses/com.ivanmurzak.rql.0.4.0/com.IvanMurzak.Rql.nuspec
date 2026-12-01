@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>com.IvanMurzak.Rql</id>
+    <version>0.4.0</version>
+    <title>RQL — Reflection Query Language</title>
+    <authors>Ivan Murzak</authors>
+    <license type="file">LICENSE.md</license>
+    <licenseUrl>https://aka.ms/deprecateLicenseUrl</licenseUrl>
+    <readme>PACKAGE.md</readme>
+    <projectUrl>https://ai-game.dev/</projectUrl>
+    <description>RQL: a compact pipeline language for AI agents to query and safely change live .NET object graphs (game worlds, application state) — sources, filters, projections, set / call mutations, type adapters. Contains Rql.Execution, Rql.Parser and Rql.Contracts.</description>
+    <copyright>Copyright (c) 2026 Ivan Murzak</copyright>
+    <tags>rql query reflection ai agent mcp unity godot</tags>
+    <repository type="git" commit="58b29995851bc4ffcc34677a10c835246215af26" />
+    <dependencies>
+      <group targetFramework="net8.0" />
+      <group targetFramework=".NETStandard2.1">
+        <dependency id="System.Text.Json" version="8.0.5" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+</package>

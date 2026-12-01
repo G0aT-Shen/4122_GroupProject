@@ -30,13 +30,18 @@ namespace Whisper.Enemy
         private BishopArenaSafety _arena;
         private BishopP3AttackFrames.Clip _clip;
         private LineRenderer _heart;
+        private SpriteRenderer _gazeBeam, _secondGazeBeam;
+        private MeshRenderer _gazeSector;
+        private Mesh _sectorMesh;
+        private Sprite[] _beamFrames;
+        private const float GazeHalfAngle = 45f;
         private Material _material;
         private GameObject _effectRoot;
         private float _elapsed, _readyAt, _lastGaze = -20, _gazeDebt, _impactAge = -1, _heartPulseUntil;
         private bool _firstHit, _secondHit, _ownsLock, _landed, _impactStarted, _ignoringPlayer, _ownedIgnore;
         private int _selection, _meleesSinceWindow, _gazeLoss;
         private Vector2 _launch;
-        public bool HandlesPhaseThree => isActiveAndEnabled && BishopP3AttackFrames.Ready && _boss != null && _boss.Phase == 3;
+        public bool HandlesPhaseThree => isActiveAndEnabled && _boss != null && _boss.Phase == 3 && !_boss.ResourcesPreparing && BishopP3AttackFrames.Ready;
         public bool IsAttacking { get; private set; }
         public BishopP3AttackKind CurrentAttack { get; private set; }
         public string Facing { get; private set; } = "s";
@@ -62,9 +67,9 @@ namespace Whisper.Enemy
         // Combat is on the foot plane; this is the ground projection of the front chest.
         public Vector2 HeartContactPoint => (Vector2)transform.position + LockedDirection * .55f;
         public Vector2 HeartVisualPoint => transform.TransformPoint(new Vector3(Facing == "e" ? 32f / 96 : Facing == "w" ? -32f / 96 : 0, 72f / 96, 0));
-        public static BishopP3Attack TryAttach(DrownedPortBoss boss, Health target)
+        public static BishopP3Attack TryAttach(DrownedPortBoss boss, Health target, bool prepareResources = true)
         {
-            if (boss == null || !BishopP3AttackFrames.Ready || !boss.TryGetComponent<EnemyChaser>(out _)) return null;
+            if (boss == null || !boss.TryGetComponent<EnemyChaser>(out _) || prepareResources && !BishopP3AttackFrames.Ready) return null;
             var action = boss.GetComponent<BishopP3Attack>() ?? boss.gameObject.AddComponent<BishopP3Attack>();
             action._target = target;
             action._targetCollider = target != null ? target.GetComponent<Collider2D>() : null;
@@ -95,6 +100,7 @@ namespace Whisper.Enemy
             line.startWidth = line.endWidth = width; line.sharedMaterial = _material;
             line.sortingLayerID = _renderer.sortingLayerID; line.enabled = false;
             line.startColor = line.endColor = new Color(.85f, .57f, .28f, .85f);
+            root.AddComponent<PixelFxLine>();
             return line;
         }
         private void OnEnable()
@@ -167,7 +173,7 @@ namespace Whisper.Enemy
                 LockedLanding = UsedStationaryPounce ? _launch : landing;
 
             }
-            if (kind == BishopP3AttackKind.Gaze) _lastGaze = Time.time;
+            if (kind == BishopP3AttackKind.Gaze) { _lastGaze = Time.time; PrepareGaze(); }
             _elapsed = 0; _gazeDebt = 0; _gazeLoss = 0; _firstHit = _secondHit = _landed = _impactStarted = false;
             IsAttacking = true; AttackCount++; _chaser.SetAttackMotionLocked(true); _ownsLock = true;
             return true;
@@ -202,7 +208,7 @@ namespace Whisper.Enemy
             if (!_impactStarted)
             {
                 _impactStarted = true; _impactAge = 0; RestoreCollision();
-                PlaceEffect(BishopP3AttackFrames.Effect("impact"), _body.position, LandingRadius * 2);
+                PlaceEffect(BishopP3AttackFrames.Effect("impact"), _body.position, LandingRadius * 2 * 1.2f);
             }
             if (_firstHit || previous >= landingAt + _clip.parts[2].duration) return;
             var nearest = _targetCollider != null ? _targetCollider.ClosestPoint(_body.position) : (Vector2)_target.transform.position;
@@ -227,57 +233,118 @@ namespace Whisper.Enemy
         private void Hit(ref bool hit, int damage, int san)
         {
             float before = _target.ExactCurrent;
-            if (!_target.TryApplyDamage(damage, _health, DamageKind.Direct)) return;
+            var blow = CurrentAttack switch
+            {
+                BishopP3AttackKind.ClawRend => FatalAttack.BishopClaw,
+                BishopP3AttackKind.Pounce => FatalAttack.BishopPounce,
+                _ => FatalAttack.BishopSweep
+            };
+            if (!_target.TryApplyDamage(damage, _health, DamageKind.Direct, blow)) return;
             hit = true; SuccessfulHits++;
             if (san > 0 && _target.ExactCurrent < before) _san?.ApplyEnvironmentLoss(san, SanSource.EliteHit);
         }
         public bool IsPlayerExposed()
         {
             if (_target == null || _target.IsDead || !IsAttacking || CurrentAttack != BishopP3AttackKind.Gaze) return false;
-            var foot = (Vector2)_target.transform.position;
-            if (_arena.Blocked(transform.position, foot)) return false;
-
-            // Centerlines of the rendered gaze beams in the 512px animation canvas.
-            return Facing switch
-            {
-                "n" => HitsBeam(foot, new Vector2(229, 176), new Vector2(169, 1)) ||
-                       HitsBeam(foot, new Vector2(278, 184), new Vector2(344, 1)),
-                "s" => HitsBeam(foot, new Vector2(195, 212), new Vector2(126, 504)) ||
-                       HitsBeam(foot, new Vector2(317, 207), new Vector2(388, 506)),
-                _ => HitsBeam(foot, new Vector2(298, 196), new Vector2(510, 164))
-            };
+            var origin = (Vector2)transform.position;
+            var target = (Vector2)_target.transform.position;
+            var delta = target - origin;
+            return delta.sqrMagnitude <= DrownedPortBoss.GazeRange * DrownedPortBoss.GazeRange &&
+                Vector2.Angle(LockedDirection, delta) <= GazeHalfAngle && !_arena.Blocked(origin, target);
         }
 
-        private bool HitsBeam(Vector2 foot, Vector2 startPixel, Vector2 endPixel)
+        private void PrepareGaze()
         {
-            var sprite = _clip.Frames[AnimationFrame];
-            var start = BeamWorld(startPixel, sprite);
-            var end = BeamWorld(endPixel, sprite);
-            // Use the visible body above the foot collider so crossing the painted beam reads correctly.
-            float radius = Mathf.Min(.31f, TargetRadius) + .09f * Mathf.Abs(transform.lossyScale.x);
-            for (int sample = 0; sample < 4; sample++)
+            if (_gazeSector == null)
             {
-                var bodyPoint = foot + Vector2.up * (.2f + sample * .28f);
-                if (DistanceToBeamSquared(bodyPoint, start, end) <= radius * radius) return true;
+                var sector = new GameObject("Gaze footprint");
+                sector.transform.SetParent(transform, false);
+                _sectorMesh = new Mesh { name = "Gaze field" };
+                sector.AddComponent<MeshFilter>().sharedMesh = _sectorMesh;
+                _gazeSector = sector.AddComponent<MeshRenderer>();
+                _gazeSector.sharedMaterial = _material;
+                _gazeSector.sortingLayerID = _renderer.sortingLayerID;
+                _gazeBeam = CreateGazeBeam("Gaze beam");
+                _secondGazeBeam = CreateGazeBeam("Gaze beam opposite shoulder");
+                _beamFrames = PixelVfxLibrary.Load("boss_gaze");
             }
-            return false;
+            const int segments = 48;
+            var points = new Vector3[segments + 2];
+            var colors = new Color32[points.Length];
+            var indices = new int[segments * 3];
+            Vector2 origin = transform.position;
+            colors[0] = new Color32(186, 88, 139, 48);
+            for (int i = 0; i <= segments; i++)
+            {
+                float angle = Mathf.Lerp(-GazeHalfAngle, GazeHalfAngle, i / (float)segments);
+                Vector2 ray = Quaternion.Euler(0, 0, angle) * LockedDirection;
+                float range = _arena.VisibleRange(origin, ray, DrownedPortBoss.GazeRange);
+                points[i + 1] = transform.InverseTransformPoint(origin + ray * range);
+                colors[i + 1] = new Color32(189, 93, 155, 32);
+                if (i == segments) break;
+                indices[3 * i] = 0;
+                indices[3 * i + 1] = i + 2;
+                indices[3 * i + 2] = i + 1;
+            }
+            _sectorMesh.vertices = points;
+            _sectorMesh.colors32 = colors;
+            _sectorMesh.triangles = indices;
+            _sectorMesh.RecalculateBounds();
+            _gazeSector.sortingOrder = _renderer.sortingOrder - 1;
+            _gazeSector.enabled = true;
+            if (Facing == "s")
+            {
+                PlaceGazeBeam(_gazeBeam, new Vector2(195, 212), -15f);
+                PlaceGazeBeam(_secondGazeBeam, new Vector2(317, 207), 15f);
+            }
+            else if (Facing == "n")
+            {
+                PlaceGazeBeam(_gazeBeam, new Vector2(229, 176), 18f);
+                PlaceGazeBeam(_secondGazeBeam, new Vector2(278, 184), -18f);
+            }
+            else PlaceGazeBeam(_gazeBeam, new Vector2(298, 196), 0f);
         }
 
-        private Vector2 BeamWorld(Vector2 pixel, Sprite sprite)
+        private SpriteRenderer CreateGazeBeam(string name)
         {
-            var local = (new Vector2(pixel.x, sprite.rect.height - pixel.y) - sprite.pivot) / sprite.pixelsPerUnit;
+            var beam = new GameObject(name);
+            beam.transform.SetParent(transform, false);
+            var renderer = beam.AddComponent<SpriteRenderer>();
+            renderer.sortingLayerID = _renderer.sortingLayerID;
+            renderer.enabled = false;
+            return renderer;
+        }
+
+        private void PlaceGazeBeam(SpriteRenderer renderer, Vector2 eyePixel, float angle)
+        {
+            var frame = _clip.Frames[0];
+            var local = (new Vector2(eyePixel.x, frame.rect.height - eyePixel.y) - frame.pivot) / frame.pixelsPerUnit;
             if (Facing == "w") local.x = -local.x;
-            return transform.TransformPoint(local);
+            Vector2 eye = transform.TransformPoint(local);
+            Vector2 direction = Quaternion.Euler(0, 0, angle) * LockedDirection;
+            Vector2 foot = transform.position;
+            float range = _arena.VisibleRange(foot, direction, DrownedPortBoss.GazeRange);
+            // The light runs from the registered shoulder eye to the ground at the cover edge.
+            var tip = foot + direction * range;
+            var delta = tip - eye;
+            renderer.transform.position = (eye + tip) * .5f;
+            renderer.transform.rotation = Quaternion.Euler(0, 0, Vector2.SignedAngle(Vector2.right, delta));
+            // The registered beam has a 162 px luminous span inside its 256 px cell at 48 PPU.
+            renderer.transform.localScale = new Vector3(delta.magnitude * 48f / (162f * transform.lossyScale.x), 1.2f / transform.lossyScale.y, 1);
+            renderer.sortingOrder = _renderer.sortingOrder + (Facing == "n" ? -1 : 1);
         }
 
-        internal static float DistanceToBeamSquared(Vector2 point, Vector2 start, Vector2 end)
-        {
-            var delta = end - start;
-            float t = Mathf.Clamp01(Vector2.Dot(point - start, delta) / Mathf.Max(.0001f, delta.sqrMagnitude));
-            return (point - (start + delta * t)).sqrMagnitude;
-        }
         private void UpdateGaze(float previous)
         {
+            _gazeBeam.enabled = IsGazing && _beamFrames?.Length > 0;
+            _gazeSector.enabled = _elapsed < _clip.Start(2);
+            _secondGazeBeam.enabled = _gazeBeam.enabled && (Facing == "n" || Facing == "s");
+            if (_gazeBeam.enabled)
+            {
+                var frame = _beamFrames[(int)((_elapsed - Windup) * 30) % _beamFrames.Length];
+                _gazeBeam.sprite = frame;
+                _secondGazeBeam.sprite = frame;
+            }
             float duration = Mathf.Max(0, Mathf.Min(_elapsed, _clip.Start(2)) - Mathf.Max(previous, Windup));
             if (duration <= 0 || !IsPlayerExposed() || _gazeLoss >= 30) return;
             _gazeDebt += duration * 10;
@@ -322,6 +389,9 @@ namespace Whisper.Enemy
             IsAttacking = false; RestoreCollision();
 
             if (_heart != null) _heart.enabled = false;
+            if (_gazeBeam != null) _gazeBeam.enabled = false;
+            if (_secondGazeBeam != null) _secondGazeBeam.enabled = false;
+            if (_gazeSector != null) _gazeSector.enabled = false;
             if (_ownsLock && _chaser != null) _chaser.SetAttackMotionLocked(false);
             _ownsLock = false;
         }
@@ -337,6 +407,7 @@ namespace Whisper.Enemy
         {
             if (_contact != null) _contact.SetBossPhaseThreeAttackOwner(null);
             if (_effectRoot != null) Destroy(_effectRoot);
+            if (_sectorMesh != null) Destroy(_sectorMesh);
             if (_material != null) Destroy(_material);
         }
     }

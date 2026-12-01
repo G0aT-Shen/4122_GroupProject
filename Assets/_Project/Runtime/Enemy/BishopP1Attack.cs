@@ -35,7 +35,7 @@ namespace Whisper.Enemy
 
         private readonly List<RaycastHit2D> _walls = new();
         private readonly List<BishopBrineProjectile> _projectiles = new();
-        public bool HandlesPhaseOne => isActiveAndEnabled && Ready && _boss != null && _boss.Phase == 1;
+        public bool HandlesPhaseOne => isActiveAndEnabled && _boss != null && _boss.Phase == 1 && !_boss.ResourcesPreparing && Ready;
         public bool Ready => BishopAttackFrames.Ready;
         public bool IsAttacking { get; private set; }
         public BishopAttackKind CurrentAttack { get; private set; }
@@ -153,7 +153,8 @@ namespace Whisper.Enemy
             }
             if (Blocked(origin, target)) return;
             var before = _target.ExactCurrent;
-            if (!_target.TryApplyDamage(meleeDamage, _health, DamageKind.Direct)) return;
+            if (!_target.TryApplyDamage(meleeDamage, _health, DamageKind.Direct,
+                CurrentAttack == BishopAttackKind.Sweep ? FatalAttack.BishopSweep : FatalAttack.BishopThrust)) return;
             _hit = true; SuccessfulHits++;
             if (CurrentAttack == BishopAttackKind.Sweep && _target.ExactCurrent < before)
                 _targetSan?.ApplyEnvironmentLoss(5, SanSource.EliteHit);
@@ -182,7 +183,7 @@ namespace Whisper.Enemy
         internal bool ProjectileHit(Health target, BishopBrineProjectile.Volley volley)
         {
             if (!CanAct || volley.Hit) return false;
-            if (!target.TryApplyDamage(2, _health, DamageKind.Direct)) return false;
+            if (!target.TryApplyDamage(2, _health, DamageKind.Direct, FatalAttack.BishopBrine)) return false;
             volley.Hit = true; SuccessfulHits++;
             return true;
         }

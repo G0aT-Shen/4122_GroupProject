@@ -15,6 +15,21 @@ namespace Whisper.Presentation
     public sealed class CampaignStartMenu : MonoBehaviour
     {
         private enum Page { Main, Settings, Quit }
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+        private static void ApplyWindowsStartupDisplay()
+        {
+            DisplayPreferences.ApplyFrameCap();
+            // Unity restores the previous window size before loading the first scene.
+            foreach (string argument in Environment.GetCommandLineArgs())
+                if (argument.StartsWith("-screen-", StringComparison.OrdinalIgnoreCase) ||
+                    string.Equals(argument, "-popupwindow", StringComparison.OrdinalIgnoreCase) ||
+                    string.Equals(argument, "-batchmode", StringComparison.OrdinalIgnoreCase))
+                    return;
+
+            DisplayPreferences.Preview(DisplayPreferences.Windowed, DisplayPreferences.Width, DisplayPreferences.Height);
+        }
+#endif
         private DrownedPortCampaign _campaign;
         private RectTransform _root, _main, _settings, _quit;
         private JournalSettingsPage _journalSettings;
@@ -127,6 +142,8 @@ namespace Whisper.Presentation
             CanvasUi.Place((RectTransform)LanguageButton.transform, new Vector2(.52f, 0), Vector2.one, new Vector2(0, 7), new Vector2(0, -7));
             _settingsRefreshers.Add(() => LanguageButton.GetComponentInChildren<TMP_Text>(true).text = GameLocalization.LanguageName);
             _journalSettings.StyleRows();
+            _journalSettings.AddOptions(_campaign.PlayerInput?.Bindings);
+            _journalSettings.ControlsChanged += () => { if (SettingsOpen) ShowPage(Page.Settings); };
             var back = CanvasUi.Button("BackToTitle", _settings, "返回", () => Invoke(ReturnToMain));
             _journalSettings.PlaceBack(back);
 
@@ -320,6 +337,7 @@ namespace Whisper.Presentation
             var panel = page == Page.Main ? _main : page == Page.Settings ? _settings : _quit;
             foreach (var control in panel.GetComponentsInChildren<UnityEngine.UI.Selectable>())
             {
+                if (!control.interactable) continue;
                 _focus.Add(control);
                 if (page == Page.Main) continue;
                 var focusObject = control.targetGraphic != null ? control.targetGraphic.gameObject : control.gameObject;
@@ -354,6 +372,7 @@ namespace Whisper.Presentation
             if (_campaign.Narrative.Saves?.IsOpen == true) return;
             _campaign.ConsumePresentationInput();
             if (!_campaign.PresentationMenuOpen) _campaign.SetPresentationMenu(true);
+            if (_campaign.PlayerInput?.Bindings?.CapturingInput == true) return;
             if (_openingInputBlocked) return;
             var keyboard = Keyboard.current;
             var pad = Gamepad.current;
@@ -390,10 +409,11 @@ namespace Whisper.Presentation
             PaintFocus();
             var confirm = (keyboard?.enterKey.wasPressedThisFrame ?? false) || (keyboard?.numpadEnterKey.wasPressedThisFrame ?? false) ||
                 (keyboard?.spaceKey.wasPressedThisFrame ?? false) || (pad?.buttonSouth.wasPressedThisFrame ?? false);
-            if (_released && confirm && _focus.Count > 0 && _focus[_focused] is UnityEngine.UI.Button button)
+            if (_released && confirm && _focus.Count > 0 && _focus[_focused] is UnityEngine.UI.Button button && button.IsInteractable())
                 button.onClick.Invoke();
             var cancel = (keyboard?.escapeKey.wasPressedThisFrame ?? false) || (pad?.buttonEast.wasPressedThisFrame ?? false);
-            if (cancel && _page != Page.Main) Invoke(ReturnToMain);
+            if (cancel && _page != Page.Main)
+            { if (_page != Page.Settings || !_journalSettings.BackWithinOptions()) Invoke(ReturnToMain); }
         }
 
         private void PaintFocus()

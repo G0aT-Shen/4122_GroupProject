@@ -8,7 +8,7 @@ namespace Whisper.Levels
     {
         private static readonly RoomKind[] WeightedKinds =
             { RoomKind.Combat, RoomKind.Blessing, RoomKind.Shop, RoomKind.Treasure, RoomKind.Elite };
-        private static readonly int[] Weights = { 47, 18, 14, 12, 9 };
+        private static readonly int[] Weights = { 135, 18, 14, 12, 9 };
 
         public static RoomGraph Generate(int seed)
         {
@@ -37,7 +37,9 @@ namespace Whisper.Levels
             var previousId = RoomGraph.EntranceId;
             for (var depth = 1; depth <= length; depth++)
             {
-                var kind = depth == 1 ? RoomKind.Combat : depth == 4 ? RoomKind.Rest : Pick(random, previousKind);
+                // Preserve the early special-room break after the opening battle.
+                var kind = depth == 1 ? RoomKind.Combat : depth == 4 ? RoomKind.Rest :
+                    Pick(random, previousKind, distinctFrom: depth == 2 ? RoomKind.Combat : null);
                 var id = "room-" + depth.ToString("D2", System.Globalization.CultureInfo.InvariantCulture);
                 Add(id, kind, depth);
                 main.Add(id);
@@ -57,6 +59,18 @@ namespace Whisper.Levels
             Connect(parent, branchId);
             Connect(branchId, next);
 
+            // A second choice after the mandatory rest trades supplies for combat risk at equal depth.
+            // Main-path draws and existing node identities stay stable for saved seeded runs.
+            const int lateDepth = 5;
+            var latePrimary = kinds[ids.IndexOf(main[lateDepth - 1])];
+            var rejoinKind = kinds[ids.IndexOf(main[lateDepth])];
+            bool primaryRisk = latePrimary == RoomKind.Combat || latePrimary == RoomKind.Elite;
+            var lateAlternative = primaryRisk ? (rejoinKind == RoomKind.Shop ? RoomKind.Treasure : RoomKind.Shop)
+                : rejoinKind == RoomKind.Elite ? RoomKind.Combat : RoomKind.Elite;
+            Add("late-5", lateAlternative, lateDepth);
+            Connect(main[lateDepth - 2], "late-5");
+            Connect("late-5", main[lateDepth]);
+
             Add(RoomGraph.BossId, RoomKind.Boss, length + 1);
             // The graph records a potential exit; BossEntryPolicy gates it at each UI-open snapshot.
             for (var i = 0; i < ids.Count; i++)
@@ -72,16 +86,18 @@ namespace Whisper.Levels
             return graph;
         }
 
-        private static RoomKind Pick(Random random, params RoomKind[] excluded)
+        private static RoomKind Pick(Random random, RoomKind previous, RoomKind? distinctFrom = null, RoomKind? rejoin = null)
         {
+            bool Eligible(RoomKind kind) => kind != distinctFrom &&
+                (kind == RoomKind.Combat || (kind != previous && kind != rejoin));
             var total = 0;
             for (var i = 0; i < WeightedKinds.Length; i++)
-                if (Array.IndexOf(excluded, WeightedKinds[i]) < 0) total += Weights[i];
+                if (Eligible(WeightedKinds[i])) total += Weights[i];
             if (total == 0) throw new InvalidOperationException("No legal room type remains.");
             var roll = random.Next(total);
             for (var i = 0; i < WeightedKinds.Length; i++)
             {
-                if (Array.IndexOf(excluded, WeightedKinds[i]) >= 0) continue;
+                if (!Eligible(WeightedKinds[i])) continue;
                 if (roll < Weights[i]) return WeightedKinds[i];
                 roll -= Weights[i];
             }

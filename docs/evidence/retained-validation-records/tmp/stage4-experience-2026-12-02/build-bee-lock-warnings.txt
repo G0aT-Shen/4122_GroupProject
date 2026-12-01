@@ -1,0 +1,8 @@
+Warning: Pipeline: No RuntimePipelineConfig asset found (Project Settings > Pipeline > Runtime). Pipeline will be disabled in Player builds.
+Exception: InvalidCastException: Specified cast is not valid.
+Error: Unhandled exception during build: Bee.BeeDriver.DriverMutexUnavailableException: Another bee process is already working on "Library/Bee/TundraBuildState.state" - refusing to run concurrently.
+  at Bee.BeeDriver.DriverMutex..ctor (NiceIO.NPath dagFile, NiceIO.NPath stateFile, NiceIO.NPath artifactsDir) [0x000a4] in <4d0de93e47d04b2fb65766a19659dca2>:0 
+  at Bee.BeeDriver.BeeDriver.EntryPoint (Bee.BeeDriver.InternalState state) [0x00085] in <4d0de93e47d04b2fb65766a19659dca2>:0 
+  at Bee.BeeDriver.BeeDriver+<>c__DisplayClass0_0.<BuildAsync>b__1 () [0x00074] in <4d0de93e47d04b2fb65766a19659dca2>:0 
+  at Bee.BeeDriver.BeeDriver.AwaitAndCatchExceptions (System.Func`1[TResult] action) [0x00070] in <4d0de93e47d04b2fb65766a19659dca2>:0 
+Error: Error building Player because scripts had compiler errors

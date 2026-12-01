@@ -46,6 +46,10 @@ namespace Whisper.Player
         private CombatMove _chargedMove;
         private CombatMove _prostheticMove;
         private float _prostheticReadyAt;
+        private enum BufferedSkill { None, Charge, Rend }
+        private BufferedSkill _bufferedSkill;
+        public const float SkillBufferSeconds = .16f;
+        public bool HasBufferedSkill => _bufferedSkill != BufferedSkill.None;
 
         public CombatProfile Profile => profile != null ? profile : _runtimeProfile;
         public bool IsAttacking { get; private set; }
@@ -89,9 +93,16 @@ namespace Whisper.Player
 
         private void Update()
         {
-            if (!CanAct()) { if (IsAttacking) CancelAttack(); return; }
-            if (_input.ProstheticPressed) TryProstheticSkill();
-            else if (_input.SkillPressed) BeginSkillCharge();
+            if (!CanAct()) { if (IsAttacking || HasBufferedSkill) CancelAttack(); return; }
+            if (_bufferedSkill == BufferedSkill.Charge && !_input.SkillHeld) _bufferedSkill = BufferedSkill.None;
+            if (_input.ProstheticPressed)
+            {
+                if (!TryProstheticSkill()) BufferSkill(BufferedSkill.Rend);
+            }
+            else if (_input.SkillPressed)
+            {
+                if (!BeginSkillCharge()) BufferSkill(BufferedSkill.Charge);
+            }
             else if (_input.AttackPressed || (_input.AttackHeld && !IsAttacking)) TryAttack(Time.time);
             if (IsCharging)
             {
@@ -113,7 +124,7 @@ namespace Whisper.Player
                 ResolveHits(move);
             }
             // Finish the active window before an accepted input skips late recovery.
-            bool queued = !IsSkill && (IsDashAttack || ComboIndex < Profile.combo.Length - 1) && (_queuedAttack || _input.AttackHeld);
+            bool queued = !HasBufferedSkill && !IsSkill && (IsDashAttack || ComboIndex < Profile.combo.Length - 1) && (_queuedAttack || _input.AttackHeld);
             float finishAt = queued ? Mathf.Clamp(move.chainAfter, move.windup + move.active, move.Duration) : move.Duration;
             if (!IsAttacking || _elapsed < finishAt) return;
             bool next = queued;
@@ -122,7 +133,29 @@ namespace Whisper.Player
             _finishedAt = Time.time;
             IsAttacking = false; IsSkill = false; IsProstheticSkill = false; IsDashAttack = false; _queuedAttack = false;
             AttackEnded?.Invoke();
+            if (ConsumeBufferedSkill()) return;
             if (next && CanAct()) StartAttack(nextStep, false);
+        }
+
+        private void BufferSkill(BufferedSkill skill)
+        {
+            if (!CanAct() || !IsAttacking || IsSkill || IsCharging || IsDashAttack || _controller.IsDashing) return;
+            var move = CurrentMove;
+            if (_elapsed < move.windup + move.active ||
+                (move.Duration - _elapsed) / AttackSpeedMultiplier > SkillBufferSeconds) return;
+            if (skill == BufferedSkill.Charge && SkillCooldownRemaining > 0) return;
+            if (skill == BufferedSkill.Rend && (_prosthetics == null || !_prosthetics.HasRend || ProstheticCooldownRemaining > 0)) return;
+            _bufferedSkill = skill;
+            _queuedAttack = false;
+        }
+
+        private bool ConsumeBufferedSkill()
+        {
+            var skill = _bufferedSkill;
+            _bufferedSkill = BufferedSkill.None;
+            if (!CanAct() || _controller.IsDashing) return false;
+            return skill == BufferedSkill.Rend ? TryProstheticSkill() :
+                skill == BufferedSkill.Charge && _input.SkillHeld && BeginSkillCharge();
         }
 
         public bool TryAttack(float now)
@@ -318,6 +351,7 @@ namespace Whisper.Player
         public void CancelAttack()
         {
             bool wasActive = IsAttacking;
+            _bufferedSkill = BufferedSkill.None;
             IsAttacking = false; IsSkill = false; IsProstheticSkill = false; IsCharging = false; IsDashAttack = false; _chargeElapsed = 0; ReleasedCharge = 0;
             _chargedMove = null; _queuedAttack = false; _lastStep = -1; _finishedAt = -100;
             AimTarget = null;

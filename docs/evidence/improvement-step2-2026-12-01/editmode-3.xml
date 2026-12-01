@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="3" result="Passed" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-01 14:22:46Z" end-time="2026-12-01 14:22:46Z" duration="0.0386351">
+  <test-suite type="TestSuite" id="1459" name="My project" fullname="My project" runstate="Runnable" testcasecount="350" result="Passed" start-time="2026-12-01 14:22:46Z" end-time="2026-12-01 14:22:46Z" duration="0.038635" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1915" name="Whisper.EditModeTests.dll" fullname="E:/4122Game/4122_GroupProject/Library/ScriptAssemblies/Whisper.EditModeTests.dll" runstate="Runnable" testcasecount="350" result="Passed" start-time="2026-12-01 14:22:46Z" end-time="2026-12-01 14:22:46Z" duration="0.032796" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="33452" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1916" name="Whisper" fullname="Whisper" runstate="Runnable" testcasecount="350" result="Passed" start-time="2026-12-01 14:22:46Z" end-time="2026-12-01 14:22:46Z" duration="0.029931" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1917" name="Tests" fullname="Whisper.Tests" runstate="Runnable" testcasecount="350" result="Passed" start-time="2026-12-01 14:22:46Z" end-time="2026-12-01 14:22:46Z" duration="0.027293" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1918" name="EditMode" fullname="Whisper.Tests.EditMode" runstate="Runnable" testcasecount="318" result="Passed" start-time="2026-12-01 14:22:46Z" end-time="2026-12-01 14:22:46Z" duration="0.024622" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1647" name="EncounterPlanTests" fullname="Whisper.Tests.EditMode.EncounterPlanTests" classname="Whisper.Tests.EditMode.EncounterPlanTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-01 14:22:46Z" end-time="2026-12-01 14:22:46Z" duration="0.020473" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1648" name="CombatCountsGrowWithDepthAndRoomVariantsAreSeeded" fullname="Whisper.Tests.EditMode.EncounterPlanTests.CombatCountsGrowWithDepthAndRoomVariantsAreSeeded" methodname="CombatCountsGrowWithDepthAndRoomVariantsAreSeeded" classname="Whisper.Tests.EditMode.EncounterPlanTests" runstate="Runnable" seed="641795487" result="Passed" start-time="2026-12-01 14:22:46Z" end-time="2026-12-01 14:22:46Z" duration="0.015601" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1650" name="EncounterSamplingDoesNotMutateGraphOrRewardSeeds" fullname="Whisper.Tests.EditMode.EncounterPlanTests.EncounterSamplingDoesNotMutateGraphOrRewardSeeds" methodname="EncounterSamplingDoesNotMutateGraphOrRewardSeeds" classname="Whisper.Tests.EditMode.EncounterPlanTests" runstate="Runnable" seed="1950252101" result="Passed" start-time="2026-12-01 14:22:46Z" end-time="2026-12-01 14:22:46Z" duration="0.001230" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1649" name="OpeningPatrolKeepsItsApprovedFourThenFiveEnemiesAndDedicatedRoles" fullname="Whisper.Tests.EditMode.EncounterPlanTests.OpeningPatrolKeepsItsApprovedFourThenFiveEnemiesAndDedicatedRoles" methodname="OpeningPatrolKeepsItsApprovedFourThenFiveEnemiesAndDedicatedRoles" classname="Whisper.Tests.EditMode.EncounterPlanTests" runstate="Runnable" seed="963233956" result="Passed" start-time="2026-12-01 14:22:46Z" end-time="2026-12-01 14:22:46Z" duration="0.001184" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[Saving results to: C:/Users/Lenovo/AppData/LocalLow/DefaultCompany/My project\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

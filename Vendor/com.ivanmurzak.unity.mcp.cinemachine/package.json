@@ -1,0 +1,39 @@
+{
+  "name": "com.ivanmurzak.unity.mcp.cinemachine",
+  "displayName": "AI Cinemachine",
+  "author": {
+    "name": "Ivan Murzak",
+    "url": "https://github.com/IvanMurzak"
+  },
+  "keywords": [
+    "Cinemachine",
+    "Camera",
+    "AI",
+    "AI Integration",
+    "MCP",
+    "Unity MCP"
+  ],
+  "version": "2.1.1",
+  "unity": "2022.3",
+  "license": "MIT",
+  "description": "MCP Tools for Cinemachine - Enhance your Unity projects with AI-powered Cinemachine camera tools using the MCP framework. Create and configure CinemachineCamera, CinemachineBrain, targets, lenses, noise and blends via natural language.",
+  "dependencies": {
+    "com.ivanmurzak.unity.mcp": "1.6.2",
+    "com.unity.cinemachine": "3.1.6"
+  },
+  "scopedRegistries": [
+    {
+      "name": "package.openupm.com",
+      "url": "https://package.openupm.com",
+      "scopes": [
+        "extensions.unity",
+        "com.ivanmurzak"
+      ]
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/IvanMurzak/Unity-MCP",
+    "type": "git",
+    "revision": "3b38497b6e23e9f501ebccff225fabab8c6c5b5a"
+  }
+}

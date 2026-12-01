@@ -232,7 +232,7 @@ namespace Whisper.Presentation
         private static void LayoutWindow(CardView card, float w, float h, float s, bool focus)
         {
             var y = focus ? 0 : 13 * s;
-            var glassH = Mathf.Min(h * .515f, w * .86f);
+            var glassH = Mathf.Min(h * (PresentationSettings.LargeText ? .44f : .515f), w * .86f);
             Place(card.Glass.rectTransform, 0, y, w, glassH);
             var icon = Mathf.Min(w * .385f, glassH * .48f);
             Place(card.Icon, (w - icon) / 2, y + glassH * .59f - icon / 2, icon, icon);
@@ -255,7 +255,7 @@ namespace Whisper.Presentation
             PlaceText(card.Title, pad, titleY, innerW, titleH, titleSize);
             var costY = bodyH - 50 * s;
             var effectY = titleY + titleH + 8 * s;
-            FitText(card.Effect, pad, effectY, innerW, costY - effectY - 8 * s, 22 * s);
+            FitText(card.Effect, pad, effectY, innerW, costY - effectY - 8 * s, 22 * s * (PresentationSettings.LargeText ? 1.2f : 1));
             Place(card.CostRule, pad, costY, innerW, s);
             PlaceText(card.CostLabel, pad, costY + 2 * s, innerW * .6f, 46 * s, 18 * s);
             PlaceText(card.Cost, pad + innerW * .60f, costY + 2 * s, innerW * .40f, 46 * s, 23 * s);

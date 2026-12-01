@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="3" result="Failed(Child)" total="3" passed="0" failed="3" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-01 18:20:47Z" end-time="2026-12-01 18:21:03Z" duration="15.7099357">
+  <test-suite type="TestSuite" id="1479" name="My project" fullname="My project" runstate="Runnable" testcasecount="416" result="Failed" site="Child" start-time="2026-12-01 18:20:47Z" end-time="2026-12-01 18:21:03Z" duration="15.709936" total="3" passed="0" failed="3" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1474" name="Whisper.Combat.PlayModeTests.dll" fullname="E:/4122Game/4122_GroupProject/Library/ScriptAssemblies/Whisper.Combat.PlayModeTests.dll" runstate="Runnable" testcasecount="416" result="Failed" site="Child" start-time="2026-12-01 18:20:47Z" end-time="2026-12-01 18:21:03Z" duration="15.682085" total="3" passed="0" failed="3" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="33452" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1475" name="Whisper" fullname="Whisper" runstate="Runnable" testcasecount="416" result="Failed" site="Child" start-time="2026-12-01 18:20:47Z" end-time="2026-12-01 18:21:03Z" duration="15.677596" total="3" passed="0" failed="3" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1476" name="Tests" fullname="Whisper.Tests" runstate="Runnable" testcasecount="416" result="Failed" site="Child" start-time="2026-12-01 18:20:47Z" end-time="2026-12-01 18:21:03Z" duration="15.673769" total="3" passed="0" failed="3" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="SetUpFixture" id="1388" name="PlayMode" fullname="Whisper.Tests.PlayMode.NarrativeBaselineIsolation" classname="Whisper.Tests.PlayMode.NarrativeBaselineIsolation" runstate="Runnable" testcasecount="416" result="Failed" site="Child" start-time="2026-12-01 18:20:47Z" end-time="2026-12-01 18:21:03Z" duration="15.669497" total="3" passed="0" failed="3" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-suite type="TestFixture" id="1141" name="CampaignNarrativePlayModeTests" fullname="Whisper.Tests.PlayMode.CampaignNarrativePlayModeTests" classname="Whisper.Tests.PlayMode.CampaignNarrativePlayModeTests" runstate="Runnable" testcasecount="15" result="Failed" site="Child" start-time="2026-12-01 18:20:47Z" end-time="2026-12-01 18:20:49Z" duration="1.482623" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-case id="1154" name="BishopGroundRecordDisappearsWhenReadAndNeverRespawnsAcrossRunsOrReload" fullname="Whisper.Tests.PlayMode.CampaignNarrativePlayModeTests.BishopGroundRecordDisappearsWhenReadAndNeverRespawnsAcrossRunsOrReload" methodname="BishopGroundRecordDisappearsWhenReadAndNeverRespawnsAcrossRunsOrReload" classname="Whisper.Tests.PlayMode.CampaignNarrativePlayModeTests" runstate="Runnable" seed="951638925" result="Failed" start-time="2026-12-01 18:20:47Z" end-time="2026-12-01 18:20:49Z" duration="1.460199" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Reading through the archive also removes the redundant ground marker.
+  Expected: False
+  But was:  True
+]]></message>
+                  <stack-trace><![CDATA[at Whisper.Tests.PlayMode.CampaignNarrativePlayModeTests+<BishopGroundRecordDisappearsWhenReadAndNeverRespawnsAcrossRunsOrReload>d__50.MoveNext () [0x00132] in E:\4122Game\4122_GroupProject\Assets\_Project\Tests\PlayMode\CampaignNarrativePlayModeTests.cs:828
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__8.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@7a3849e09bd0\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:52
+]]></stack-trace>
+                </failure>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1322" name="HomeNpcConversationPlayModeTests" fullname="Whisper.Tests.PlayMode.HomeNpcConversationPlayModeTests" classname="Whisper.Tests.PlayMode.HomeNpcConversationPlayModeTests" runstate="Runnable" testcasecount="9" result="Failed" site="Child" start-time="2026-12-01 18:20:49Z" end-time="2026-12-01 18:21:03Z" duration="14.180311" total="2" passed="0" failed="2" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-case id="1329" name="ChartedRouteOpensAboveTheHeldFerryFilmAndReturnsWithoutLosingDeparture" fullname="Whisper.Tests.PlayMode.HomeNpcConversationPlayModeTests.ChartedRouteOpensAboveTheHeldFerryFilmAndReturnsWithoutLosingDeparture" methodname="ChartedRouteOpensAboveTheHeldFerryFilmAndReturnsWithoutLosingDeparture" classname="Whisper.Tests.PlayMode.HomeNpcConversationPlayModeTests" runstate="Runnable" seed="1531627635" result="Failed" start-time="2026-12-01 18:20:49Z" end-time="2026-12-01 18:20:56Z" duration="7.631382" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  The archive must be visible and receive clicks above the held film.
+  Expected: greater than 200
+  But was:  150
+]]></message>
+                  <stack-trace><![CDATA[at Whisper.Tests.PlayMode.HomeNpcConversationPlayModeTests+<ChartedRouteOpensAboveTheHeldFerryFilmAndReturnsWithoutLosingDeparture>d__33.MoveNext () [0x00301] in E:\4122Game\4122_GroupProject\Assets\_Project\Tests\PlayMode\HomeNpcConversationPlayModeTests.cs:365
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__8.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@7a3849e09bd0\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:52
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1328" name="FerrymanOmitsRouteUntilTheNextDepartureHasActuallyBeenCharted" fullname="Whisper.Tests.PlayMode.HomeNpcConversationPlayModeTests.FerrymanOmitsRouteUntilTheNextDepartureHasActuallyBeenCharted" methodname="FerrymanOmitsRouteUntilTheNextDepartureHasActuallyBeenCharted" classname="Whisper.Tests.PlayMode.HomeNpcConversationPlayModeTests" runstate="Runnable" seed="1206547569" result="Failed" start-time="2026-12-01 18:20:56Z" end-time="2026-12-01 18:21:03Z" duration="6.540324" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Having research prerequisites alone does not mean this departure has a chart.
+  Expected: False
+  But was:  True
+]]></message>
+                  <stack-trace><![CDATA[at Whisper.Tests.PlayMode.HomeNpcConversationPlayModeTests+<FerrymanOmitsRouteUntilTheNextDepartureHasActuallyBeenCharted>d__32.MoveNext () [0x0012c] in E:\4122Game\4122_GroupProject\Assets\_Project\Tests\PlayMode\HomeNpcConversationPlayModeTests.cs:330
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__8.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@7a3849e09bd0\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:52
+]]></stack-trace>
+                </failure>
+                <output><![CDATA[Saving results to: C:/Users/Lenovo/AppData/LocalLow/DefaultCompany/My project\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

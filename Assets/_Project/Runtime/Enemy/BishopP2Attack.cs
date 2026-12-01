@@ -16,7 +16,10 @@ namespace Whisper.Enemy
         [SerializeField] private bool automaticAttacks = true;
         [SerializeField, Min(.1f)] private float sweepReach = 2.7f;
         [SerializeField, Min(.1f)] private float repeatDelay = .7f;
+        private static readonly Vector3 TentacleEruptionScale = new(1.7f, 2.6f, 1f);
         private const float TentacleRadius = .65f, BellRange = 8f;
+        // The cathedral ground details end at -4800; water stays below foot-sorted actors and columns.
+        private const int WaterSortingOrder = -4700;
         private DrownedPortBoss _boss;
         private EnemyChaser _chaser;
         private Health _health, _target;
@@ -38,11 +41,15 @@ namespace Whisper.Enemy
         private Rect _plannedTide;
         private sealed class WorldEffect
         {
+            public float Scale;
             public GameObject Root;
             public SpriteRenderer Renderer;
             public BishopP2AttackFrames.Clip Clip;
+            public string Name;
+            public BishopWaterSurface Water;
+            public bool UsesWater;
         }
-        public bool HandlesPhaseTwo => isActiveAndEnabled && BishopP2AttackFrames.Ready && _boss != null && _boss.Phase == 2;
+        public bool HandlesPhaseTwo => isActiveAndEnabled && _boss != null && _boss.Phase == 2 && !_boss.ResourcesPreparing && BishopP2AttackFrames.Ready;
         public bool IsAttacking { get; private set; }
         public BishopP2AttackKind CurrentAttack { get; private set; }
         public string Facing { get; private set; } = "s";
@@ -61,9 +68,9 @@ namespace Whisper.Enemy
         public int AnimationFrame => _clip?.FrameAt(_elapsed, _windup) ?? 0;
         public Sprite CurrentSprite => IsAttacking ? _clip.Frames[AnimationFrame] : null;
         public string CurrentMotion => BishopP2AttackFrames.Name(CurrentAttack) + "_" + Facing;
-        public static BishopP2Attack TryAttach(DrownedPortBoss boss, Health target)
+        public static BishopP2Attack TryAttach(DrownedPortBoss boss, Health target, bool prepareResources = true)
         {
-            if (boss == null || !BishopP2AttackFrames.Ready || !boss.TryGetComponent<EnemyChaser>(out _)) return null;
+            if (boss == null || !boss.TryGetComponent<EnemyChaser>(out _) || prepareResources && !BishopP2AttackFrames.Ready) return null;
             var attack = boss.GetComponent<BishopP2Attack>() ?? boss.gameObject.AddComponent<BishopP2Attack>();
             attack._target = target;
             attack._targetCollider = target != null ? target.GetComponent<Collider2D>() : null;
@@ -84,10 +91,11 @@ namespace Whisper.Enemy
             var warning = new GameObject("Bishop P2 action warning"); warning.transform.SetParent(transform, false);
             _warning = warning.AddComponent<LineRenderer>();
             _warning.useWorldSpace = true; _warning.loop = true; _warning.positionCount = 26;
-            _warning.startWidth = _warning.endWidth = .04f;
+            _warning.startWidth = _warning.endWidth = .10f;
             _material = new Material(Shader.Find("Sprites/Default")); _warning.sharedMaterial = _material;
             _warning.startColor = _warning.endColor = new Color(.88f, .57f, .3f, .85f);
             _warning.sortingLayerID = _renderer.sortingLayerID; _warning.enabled = false;
+            warning.AddComponent<PixelFxLine>();
         }
         private WorldEffect CreateEffect(string name)
         {
@@ -95,7 +103,8 @@ namespace Whisper.Enemy
             root.transform.SetParent(transform.parent, false);
             var renderer = root.AddComponent<SpriteRenderer>();
             renderer.sortingLayerID = _renderer.sortingLayerID; renderer.enabled = false;
-            return new WorldEffect { Root = root, Renderer = renderer, Clip = BishopP2AttackFrames.Effect(name) };
+            return new WorldEffect { Root = root, Renderer = renderer, Name = name,
+                Water = name == "tide" || name == "bell" ? root.AddComponent<BishopWaterSurface>() : null };
         }
         private void OnEnable() { _boss.PhaseChanged += PhaseChanged; _health.Died += Suspend; }
         private void PhaseChanged(int phase) { Suspend(); }
@@ -134,11 +143,13 @@ namespace Whisper.Enemy
                     {
                         // Recheck geometry after the windup; newly occupied or blocked areas are discarded.
                         if (_arena.TryTide(transform.position, LockedTarget, LockedDirection, TargetRadius, out var rect))
-                        { TideRect = rect; _tideAge = 0; Place(_tide, rect.center, rect.width); }
+                        { TideRect = rect; _tideAge = 0; PlaceWater(_tide, rect, false); }
                     }
                     else
                     {
-                        _bellAge = 0; Place(_bell, transform.position, BellRange * 2);
+                        _bellAge = 0;
+                        PlaceWater(_bell, new Rect((Vector2)transform.position - Vector2.one * BellRange,
+                            Vector2.one * (BellRange * 2)), true);
                         if (_san != null && Vector2.Distance(transform.position, _target.transform.position) <= BellRange &&
                             !_arena.Blocked(transform.position, _target.transform.position))
                         { _san.ApplyEnvironmentLoss(8, SanSource.Anomaly); SuccessfulHits++; }
@@ -205,17 +216,40 @@ namespace Whisper.Enemy
         private void Hit(ref bool hit, int san)
         {
             float before = _target.ExactCurrent;
-            if (!_target.TryApplyDamage(2, _health, DamageKind.Direct)) return;
+            if (!_target.TryApplyDamage(2, _health, DamageKind.Direct,
+                CurrentAttack == BishopP2AttackKind.Tentacle ? FatalAttack.BishopTentacle : FatalAttack.BishopDoubleSweep)) return;
             hit = true; SuccessfulHits++;
             if (_target.ExactCurrent < before) _san?.ApplyEnvironmentLoss(san, SanSource.EliteHit);
         }
         private void Place(WorldEffect effect, Vector2 position, float width)
         {
+            effect.Clip ??= BishopP2AttackFrames.Effect(effect.Name);
             effect.Root.transform.position = position;
             float scale = width / Mathf.Max(.1f, effect.Clip.widthPixels / 96f);
+            effect.Scale = scale;
             effect.Root.transform.localScale = Vector3.one * scale;
             effect.Renderer.sortingOrder = YSortRenderer.CalculateSortingOrder(position.y, 1000, 100) - 1;
             effect.Renderer.enabled = true; effect.Renderer.sprite = effect.Clip.Frames[0];
+        }
+        private void PlaceWater(WorldEffect effect, Rect footprint, bool bell)
+        {
+            effect.Clip ??= BishopP2AttackFrames.Effect(effect.Name);
+            int order = WaterSortingOrder;
+            effect.UsesWater = bell
+                ? effect.Water.ShowBell(footprint.center, BellRange, effect.Clip.Duration(), _renderer.sortingLayerID, order)
+                : effect.Water.ShowTide(footprint, LockedDirection, _renderer.sortingLayerID, order);
+            if (effect.UsesWater) effect.Renderer.enabled = false;
+            else
+            {
+                Place(effect, footprint.center, footprint.width);
+                effect.Renderer.sortingOrder = order;
+            }
+        }
+        private static void HideEffect(WorldEffect effect)
+        {
+            if (effect == null) return;
+            effect.Renderer.enabled = false;
+            effect.Water?.Hide();
         }
         private void UpdateEffects(float delta)
         {
@@ -223,18 +257,27 @@ namespace Whisper.Enemy
             {
                 _tentacleAge += delta;
                 if (_tentacleAge >= _tentacle.Clip.Duration()) { _tentacleAge = -1; _tentacle.Renderer.enabled = false; }
-                else _tentacle.Renderer.sprite = _tentacle.Clip.Frames[_tentacle.Clip.FrameAt(_tentacleAge)];
+                else
+                {
+                    int frame = _tentacle.Clip.FrameAt(_tentacleAge);
+                    // Eruption frames share the ground pivot with the locked warning ring.
+                    bool erupting = frame >= _tentacle.Clip.parts[0].frames;
+                    _tentacle.Root.transform.localScale = (erupting ? TentacleEruptionScale : Vector3.one) * _tentacle.Scale;
+                    _tentacle.Renderer.sprite = _tentacle.Clip.Frames[frame];
+                }
             }
             if (_bellAge >= 0)
             {
                 _bellAge += delta;
-                if (_bellAge >= _bell.Clip.Duration()) { _bellAge = -1; _bell.Renderer.enabled = false; }
+                if (_bellAge >= _bell.Clip.Duration()) { _bellAge = -1; HideEffect(_bell); }
+                else if (_bell.UsesWater) _bell.Water.SetAge(_bellAge);
                 else _bell.Renderer.sprite = _bell.Clip.Frames[_bell.Clip.FrameAt(_bellAge)];
             }
             if (_tideAge >= 0)
             {
                 _tideAge += delta;
-                if (_tideAge >= 5) { _tideAge = -1; _tide.Renderer.enabled = false; }
+                if (_tideAge >= 5) { _tideAge = -1; HideEffect(_tide); }
+                else if (_tide.UsesWater) _tide.Water.SetAge(_tideAge);
                 else
                 {
                     float age = _tideAge < .4f ? _tideAge : _tideAge < 4.6f ? .41f : 1.4f + _tideAge - 4.6f;
@@ -251,7 +294,7 @@ namespace Whisper.Enemy
         private void ShowWarning()
         {
             if (!ShowsRangeWarning) return;
-            _warning.sortingOrder = _renderer.sortingOrder - 1;
+            _warning.sortingOrder = WaterSortingOrder + 1;
             if (CurrentAttack == BishopP2AttackKind.Tide)
             {
                 _warning.positionCount = 4;
@@ -281,9 +324,7 @@ namespace Whisper.Enemy
         public void Suspend()
         {
             EndAction(); _tentacleAge = _tideAge = _bellAge = -1;
-            if (_tentacle != null) _tentacle.Renderer.enabled = false;
-            if (_tide != null) _tide.Renderer.enabled = false;
-            if (_bell != null) _bell.Renderer.enabled = false;
+            HideEffect(_tentacle); HideEffect(_tide); HideEffect(_bell);
             _controller?.RemoveMoveSpeedModifier(this); _slowing = false;
             _readyAt = Mathf.Max(_readyAt, Time.time + 1.2f);
         }

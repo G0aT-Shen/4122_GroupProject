@@ -1,0 +1,132 @@
+{
+    "unityVersion": "6000.6.2f1",
+    "graphicsDevice": "NVIDIA GeForce RTX 4070 Laptop GPU",
+    "error": "",
+    "editor": false,
+    "development": false,
+    "complete": true,
+    "width": 1280,
+    "height": 720,
+    "samples": [
+        {
+            "label": "run0-before-boss",
+            "textures": 518,
+            "p1Frames": 0,
+            "p2Frames": 0,
+            "p3Frames": 0,
+            "textureBytes": 156782727,
+            "allocatedBytes": 484999326,
+            "managedBytes": 7233536,
+            "operationMs": 0.0,
+            "maxFrameMs": 16.668105497956276
+        },
+        {
+            "label": "run0-entered-p1",
+            "textures": 785,
+            "p1Frames": 168,
+            "p2Frames": 0,
+            "p3Frames": 0,
+            "textureBytes": 156863427,
+            "allocatedBytes": 486244510,
+            "managedBytes": 7876608,
+            "operationMs": 240.8853,
+            "maxFrameMs": 247.5665956735611
+        },
+        {
+            "label": "run0-phase2",
+            "textures": 1304,
+            "p1Frames": 168,
+            "p2Frames": 456,
+            "p3Frames": 0,
+            "textureBytes": 157912002,
+            "allocatedBytes": 500203757,
+            "managedBytes": 7417856,
+            "operationMs": 682.2381,
+            "maxFrameMs": 42.88869723677635
+        },
+        {
+            "label": "run0-phase3",
+            "textures": 1893,
+            "p1Frames": 168,
+            "p2Frames": 456,
+            "p3Frames": 476,
+            "textureBytes": 157912002,
+            "allocatedBytes": 503414942,
+            "managedBytes": 7696384,
+            "operationMs": 751.9249,
+            "maxFrameMs": 52.85000056028366
+        },
+        {
+            "label": "run0-after-leaving",
+            "textures": 513,
+            "p1Frames": 0,
+            "p2Frames": 0,
+            "p3Frames": 0,
+            "textureBytes": 157835394,
+            "allocatedBytes": 501055567,
+            "managedBytes": 7913472,
+            "operationMs": 0.0,
+            "maxFrameMs": 100.74999928474426
+        },
+        {
+            "label": "run1-before-boss",
+            "textures": 525,
+            "p1Frames": 0,
+            "p2Frames": 0,
+            "p3Frames": 0,
+            "textureBytes": 157835398,
+            "allocatedBytes": 500990110,
+            "managedBytes": 8122368,
+            "operationMs": 0.0,
+            "maxFrameMs": 16.72310009598732
+        },
+        {
+            "label": "run1-entered-p1",
+            "textures": 785,
+            "p1Frames": 168,
+            "p2Frames": 0,
+            "p3Frames": 0,
+            "textureBytes": 157912002,
+            "allocatedBytes": 501186718,
+            "managedBytes": 8036352,
+            "operationMs": 115.6791,
+            "maxFrameMs": 117.34499782323837
+        },
+        {
+            "label": "run1-phase2",
+            "textures": 1304,
+            "p1Frames": 168,
+            "p2Frames": 456,
+            "p3Frames": 0,
+            "textureBytes": 157912002,
+            "allocatedBytes": 502169837,
+            "managedBytes": 8273920,
+            "operationMs": 530.1042,
+            "maxFrameMs": 21.962003782391548
+        },
+        {
+            "label": "run1-phase3",
+            "textures": 1893,
+            "p1Frames": 168,
+            "p2Frames": 456,
+            "p3Frames": 476,
+            "textureBytes": 157912002,
+            "allocatedBytes": 504070302,
+            "managedBytes": 8634368,
+            "operationMs": 604.1795000000001,
+            "maxFrameMs": 41.84519499540329
+        },
+        {
+            "label": "run1-after-leaving",
+            "textures": 513,
+            "p1Frames": 0,
+            "p2Frames": 0,
+            "p3Frames": 0,
+            "textureBytes": 157835394,
+            "allocatedBytes": 501841999,
+            "managedBytes": 8765440,
+            "operationMs": 0.0,
+            "maxFrameMs": 110.45850068330765
+        }
+    ]
+}

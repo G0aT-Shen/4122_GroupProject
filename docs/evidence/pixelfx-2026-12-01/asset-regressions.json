@@ -1,0 +1,49 @@
+{
+  "success": true,
+  "command": "command test_status",
+  "data": {
+    "command": "test_status",
+    "parameters": {},
+    "result": {
+      "status": "completed",
+      "duration": 0.49,
+      "summary": {
+        "total": 3,
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0,
+        "inconclusive": 0
+      },
+      "results": [
+        {
+          "FullName": "Whisper.Tests.EditMode.PixelVfxTrialAssetTests.AllBlessingMappingsResolveInTheCurrentEffectLibrary",
+          "Status": "Passed",
+          "Duration": 0.0021091,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "Whisper.Tests.EditMode.PixelVfxTrialAssetTests.RuntimeResourcesPreserveNativeSizeCenterPivotAndRowMajorFrames",
+          "Status": "Passed",
+          "Duration": 0.0363543,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "Whisper.Tests.EditMode.PixelVfxTrialAssetTests.SourceSheetsHaveTransparentBackgroundAndVisiblePixelFxArt",
+          "Status": "Passed",
+          "Duration": 0.1244232,
+          "Message": null,
+          "StackTrace": null
+        }
+      ]
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7801,
+      "projectPath": "E:\\4122Game\\4122_GroupProject"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

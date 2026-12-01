@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="5" result="Passed" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-01 15:41:27Z" end-time="2026-12-01 15:41:34Z" duration="6.4366499">
+  <test-suite type="TestSuite" id="1462" name="My project" fullname="My project" runstate="Runnable" testcasecount="400" result="Passed" start-time="2026-12-01 15:41:27Z" end-time="2026-12-01 15:41:34Z" duration="6.436650" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1457" name="Whisper.Combat.PlayModeTests.dll" fullname="E:/4122Game/4122_GroupProject/Library/ScriptAssemblies/Whisper.Combat.PlayModeTests.dll" runstate="Runnable" testcasecount="400" result="Passed" start-time="2026-12-01 15:41:27Z" end-time="2026-12-01 15:41:34Z" duration="6.418649" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="33452" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1458" name="Whisper" fullname="Whisper" runstate="Runnable" testcasecount="400" result="Passed" start-time="2026-12-01 15:41:27Z" end-time="2026-12-01 15:41:34Z" duration="6.413958" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1459" name="Tests" fullname="Whisper.Tests" runstate="Runnable" testcasecount="400" result="Passed" start-time="2026-12-01 15:41:28Z" end-time="2026-12-01 15:41:34Z" duration="6.409994" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="SetUpFixture" id="1379" name="PlayMode" fullname="Whisper.Tests.PlayMode.NarrativeBaselineIsolation" classname="Whisper.Tests.PlayMode.NarrativeBaselineIsolation" runstate="Runnable" testcasecount="400" result="Passed" start-time="2026-12-01 15:41:28Z" end-time="2026-12-01 15:41:34Z" duration="6.405784" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1004" name="ActionPack04ResourcesPlayModeTests" fullname="Whisper.Tests.PlayMode.ActionPack04ResourcesPlayModeTests" classname="Whisper.Tests.PlayMode.ActionPack04ResourcesPlayModeTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-01 15:41:28Z" end-time="2026-12-01 15:41:29Z" duration="1.901127" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1005" name="InstalledClipsHaveIndependentDirectionsAndUsableSpriteImportSettings" fullname="Whisper.Tests.PlayMode.ActionPack04ResourcesPlayModeTests.InstalledClipsHaveIndependentDirectionsAndUsableSpriteImportSettings" methodname="InstalledClipsHaveIndependentDirectionsAndUsableSpriteImportSettings" classname="Whisper.Tests.PlayMode.ActionPack04ResourcesPlayModeTests" runstate="Runnable" seed="1776483248" result="Passed" start-time="2026-12-01 15:41:28Z" end-time="2026-12-01 15:41:29Z" duration="1.889271" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1384" name="ProstheticCombatPlayModeTests" fullname="Whisper.Tests.PlayMode.ProstheticCombatPlayModeTests" classname="Whisper.Tests.PlayMode.ProstheticCombatPlayModeTests" runstate="Runnable" testcasecount="17" result="Passed" start-time="2026-12-01 15:41:29Z" end-time="2026-12-01 15:41:33Z" duration="3.930820" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1391" name="RendMarksOnlyItsForwardFanAndCancellationRemovesTheEffect" fullname="Whisper.Tests.PlayMode.ProstheticCombatPlayModeTests.RendMarksOnlyItsForwardFanAndCancellationRemovesTheEffect" methodname="RendMarksOnlyItsForwardFanAndCancellationRemovesTheEffect" classname="Whisper.Tests.PlayMode.ProstheticCombatPlayModeTests" runstate="Runnable" seed="2002307271" result="Passed" start-time="2026-12-01 15:41:29Z" end-time="2026-12-01 15:41:30Z" duration="0.328186" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1388" name="RendOnlyHitsForwardAndHasItsOwnSixSecondCooldown" fullname="Whisper.Tests.PlayMode.ProstheticCombatPlayModeTests.RendOnlyHitsForwardAndHasItsOwnSixSecondCooldown" methodname="RendOnlyHitsForwardAndHasItsOwnSixSecondCooldown" classname="Whisper.Tests.PlayMode.ProstheticCombatPlayModeTests" runstate="Runnable" seed="1613155031" result="Passed" start-time="2026-12-01 15:41:30Z" end-time="2026-12-01 15:41:30Z" duration="0.542670" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1385" name="RendVisualShowsTheCalibratedContactAtTheRealHitWindow" fullname="Whisper.Tests.PlayMode.ProstheticCombatPlayModeTests.RendVisualShowsTheCalibratedContactAtTheRealHitWindow" methodname="RendVisualShowsTheCalibratedContactAtTheRealHitWindow" classname="Whisper.Tests.PlayMode.ProstheticCombatPlayModeTests" runstate="Runnable" seed="368278818" result="Passed" start-time="2026-12-01 15:41:30Z" end-time="2026-12-01 15:41:33Z" duration="3.044280" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1402" name="ProstheticEffectTimingPlayModeTests" fullname="Whisper.Tests.PlayMode.ProstheticEffectTimingPlayModeTests" classname="Whisper.Tests.PlayMode.ProstheticEffectTimingPlayModeTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-01 15:41:33Z" end-time="2026-12-01 15:41:34Z" duration="0.566752" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1403" name="RendHoldsContactSpriteDuringHitStopAndResumesAfterward" fullname="Whisper.Tests.PlayMode.ProstheticEffectTimingPlayModeTests.RendHoldsContactSpriteDuringHitStopAndResumesAfterward" methodname="RendHoldsContactSpriteDuringHitStopAndResumesAfterward" classname="Whisper.Tests.PlayMode.ProstheticEffectTimingPlayModeTests" runstate="Runnable" seed="716060024" result="Passed" start-time="2026-12-01 15:41:33Z" end-time="2026-12-01 15:41:34Z" duration="0.562219" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[Saving results to: C:/Users/Lenovo/AppData/LocalLow/DefaultCompany/My project\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

@@ -1,0 +1,998 @@
+{
+  "date": "2026-12-01",
+  "tasks": [
+    {
+      "index": 1,
+      "task_id": "01_walk_s",
+      "label": "行走 · 下S(正面) (6帧 / 3×2)",
+      "action": "walk",
+      "direction": "s",
+      "orig_count": 12,
+      "new_count": 6,
+      "orig_fps": 18,
+      "new_fps": 9.0,
+      "loop": true,
+      "cols": 3,
+      "rows": 2,
+      "slot_w": 512,
+      "slot_h": 512,
+      "x0": 71,
+      "cw": 112,
+      "scale": 3,
+      "frame_indices": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10
+      ],
+      "slots": [
+        {
+          "fi": 0,
+          "px": 0,
+          "py": 0,
+          "ox": 88,
+          "oy": 16,
+          "w": 336,
+          "h": 480
+        },
+        {
+          "fi": 2,
+          "px": 512,
+          "py": 0,
+          "ox": 600,
+          "oy": 16,
+          "w": 336,
+          "h": 480
+        },
+        {
+          "fi": 4,
+          "px": 1024,
+          "py": 0,
+          "ox": 1112,
+          "oy": 16,
+          "w": 336,
+          "h": 480
+        },
+        {
+          "fi": 6,
+          "px": 0,
+          "py": 512,
+          "ox": 88,
+          "oy": 528,
+          "w": 336,
+          "h": 480
+        },
+        {
+          "fi": 8,
+          "px": 512,
+          "py": 512,
+          "ox": 600,
+          "oy": 528,
+          "w": 336,
+          "h": 480
+        },
+        {
+          "fi": 10,
+          "px": 1024,
+          "py": 512,
+          "ox": 1112,
+          "oy": 528,
+          "w": 336,
+          "h": 480
+        }
+      ],
+      "input_file": "inputs/01_walk_s.png",
+      "expected_output_prefix": "01_walk_s",
+      "prompt": "Generate a single 16:9 landscape (1920x1080) pixel-art sprite sheet on a pure solid white (#FFFFFF) background with 6 figures arranged in a 3x2 grid (2 rows of 3 figures).\n\nInput references:\n- Image 1 (01_walk_s.png): POSE, PROPORTION & GRID TEMPLATE — keep the EXACT 3x2 positions, EXACT chunky 2.5-head chibi proportions, and EXACT poses of all 6 figures.\n- Image 2 (00_参考图_图一原稿.png): CANONICAL CHARACTER & WEAPON DESIGN — match the exact character appearance, pixel art style, colors, clean segmented brass prosthetic arm, and hooked weapon shape.\n\nAction & Viewpoint:\n- Action: walking cycle (6 keyframes)\n- Viewpoint: FRONT view facing straight toward the viewer (south). Show shadowed upper eyes, pale lower face, grey-blue neck scarf, flared dark slate trench coat with dull reddish-brown inner lining. The exposed clean segmented brass-and-gold mechanical prosthetic arm is on the viewer's RIGHT side (character's left arm), and the hooked cane-staff is held in the viewer's LEFT hand (character's right hand).\n\nStrict Rules:\n1. KEEP PROPORTIONS & POSES LOCKED: Keep the EXACT same 3x2 cell coordinates, EXACT same chunky 2.5-head chibi width and height (do NOT make the character taller or skinnier!), and EXACT same frame-by-frame limb/body/coat poses as Image 1.\n2. UNIFY CHARACTER TO IMAGE 2:\n   - Wide-brimmed dark charcoal-black fedora hat with subtle warm grey-brown worn highlights (remove any stray ear-dot or smudge artifacts).\n   - Muted grey-blue wrapped neck scarf, high flared dark slate-grey tattered trench coat with dull reddish-brown inner lining peeking at the bottom hem, dark trousers, tan-grey boots.\n   - Replace any ugly black-hole/circle mechanical arm texture in Image 1 with the EXACT clean segmented brass-and-gold metallic prosthetic arm plates and joints from Image 2.\n3. LOCK WEAPON RIGIDITY (ZERO DEFORMATION):\n   - Replace the weapon in ALL 6 frames with the EXACT SAME single rigid weapon from Image 2: a straight slender dark-iron cane-staff with a crisp curved crow-beak/pick hook head (with brass collar accent) at the leading/top end and a small pointed bulb pommel at the butt end.\n   - Keep the shaft 100% straight, single-shaft (NO forked twigs, NO double sticks, NO bending, NO losing the hook), and consistent length across ALL 6 frames while following the weapon angle in Image 1.\n4. PIXEL ART & BACKGROUND:\n   - Crisp dark-fantasy pixel art matching Image 2's exact 1-pixel black outline, flat pixel clusters, and muted charcoal/slate/brass/rust palette.\n   - Pure flat solid white (#FFFFFF) background: NO borders, NO grid lines, NO shadows, NO text, NO numbers.",
+      "generation_input_file": "inputs_16x9/01_walk_s.png",
+      "source_id": "01_walk_s_1",
+      "source_file": "01_walk_s.png",
+      "supplied_filename": "01_walk_s_1.png",
+      "source_sha256": "7ed3a4b25001e9c9da2b61b6c41fa8c96312660965ef556aa66cea4ebfb606b2"
+    },
+    {
+      "index": 2,
+      "task_id": "02_walk_e",
+      "label": "行走 · 右E(侧面) (6帧 / 3×2)",
+      "action": "walk",
+      "direction": "e",
+      "orig_count": 12,
+      "new_count": 6,
+      "orig_fps": 18,
+      "new_fps": 9.0,
+      "loop": true,
+      "cols": 3,
+      "rows": 2,
+      "slot_w": 512,
+      "slot_h": 512,
+      "x0": 82,
+      "cw": 112,
+      "scale": 3,
+      "frame_indices": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10
+      ],
+      "slots": [
+        {
+          "fi": 0,
+          "px": 0,
+          "py": 0,
+          "ox": 88,
+          "oy": 16,
+          "w": 336,
+          "h": 480
+        },
+        {
+          "fi": 2,
+          "px": 512,
+          "py": 0,
+          "ox": 600,
+          "oy": 16,
+          "w": 336,
+          "h": 480
+        },
+        {
+          "fi": 4,
+          "px": 1024,
+          "py": 0,
+          "ox": 1112,
+          "oy": 16,
+          "w": 336,
+          "h": 480
+        },
+        {
+          "fi": 6,
+          "px": 0,
+          "py": 512,
+          "ox": 88,
+          "oy": 528,
+          "w": 336,
+          "h": 480
+        },
+        {
+          "fi": 8,
+          "px": 512,
+          "py": 512,
+          "ox": 600,
+          "oy": 528,
+          "w": 336,
+          "h": 480
+        },
+        {
+          "fi": 10,
+          "px": 1024,
+          "py": 512,
+          "ox": 1112,
+          "oy": 528,
+          "w": 336,
+          "h": 480
+        }
+      ],
+      "input_file": "inputs/02_walk_e.png",
+      "expected_output_prefix": "02_walk_e",
+      "prompt": "Generate a single 16:9 landscape (1920x1080) pixel-art sprite sheet on a pure solid white (#FFFFFF) background with 6 figures arranged in a 3x2 grid (2 rows of 3 figures).\n\nInput references:\n- Image 1 (02_walk_e.png): POSE, PROPORTION & GRID TEMPLATE — keep the EXACT 3x2 positions, EXACT chunky 2.5-head chibi proportions, and EXACT poses of all 6 figures.\n- Image 2 (00_参考图_图一原稿.png): CANONICAL CHARACTER & WEAPON DESIGN — match the exact character appearance, pixel art style, colors, clean segmented brass prosthetic arm, and hooked weapon shape.\n\nAction & Viewpoint:\n- Action: walking cycle (6 keyframes)\n- Viewpoint: RIGHT-FACING side/three-quarter profile view (east). Keep the exact facing, silhouette, and limb positions of Reference 1; replace any ugly cartoon black-hole mechanical arm texture with the clean segmented brass-and-gold mechanical prosthetic arm plates from Reference 2.\n\nStrict Rules:\n1. KEEP PROPORTIONS & POSES LOCKED: Keep the EXACT same 3x2 cell coordinates, EXACT same chunky 2.5-head chibi width and height (do NOT make the character taller or skinnier!), and EXACT same frame-by-frame limb/body/coat poses as Image 1.\n2. UNIFY CHARACTER TO IMAGE 2:\n   - Wide-brimmed dark charcoal-black fedora hat with subtle warm grey-brown worn highlights (remove any stray ear-dot or smudge artifacts).\n   - Muted grey-blue wrapped neck scarf, high flared dark slate-grey tattered trench coat with dull reddish-brown inner lining peeking at the bottom hem, dark trousers, tan-grey boots.\n   - Replace any ugly black-hole/circle mechanical arm texture in Image 1 with the EXACT clean segmented brass-and-gold metallic prosthetic arm plates and joints from Image 2.\n3. LOCK WEAPON RIGIDITY (ZERO DEFORMATION):\n   - Replace the weapon in ALL 6 frames with the EXACT SAME single rigid weapon from Image 2: a straight slender dark-iron cane-staff with a crisp curved crow-beak/pick hook head (with brass collar accent) at the leading/top end and a small pointed bulb pommel at the butt end.\n   - Keep the shaft 100% straight, single-shaft (NO forked twigs, NO double sticks, NO bending, NO losing the hook), and consistent length across ALL 6 frames while following the weapon angle in Image 1.\n4. PIXEL ART & BACKGROUND:\n   - Crisp dark-fantasy pixel art matching Image 2's exact 1-pixel black outline, flat pixel clusters, and muted charcoal/slate/brass/rust palette.\n   - Pure flat solid white (#FFFFFF) background: NO borders, NO grid lines, NO shadows, NO text, NO numbers.",
+      "generation_input_file": "inputs_16x9/02_walk_e.png",
+      "source_id": "G3618",
+      "source_file": "02_walk_e.png",
+      "supplied_filename": "jimeng-2026-12-01-3618-imageGenerate a single 3_2 landscape (15....png",
+      "source_sha256": "b36009c8f29f11d73a75a3e5b925696ab352783ee116226ebd51e44041526681"
+    },
+    {
+      "index": 4,
+      "task_id": "04_run_s",
+      "label": "跑步 · 下S(正面) (8帧 / 4×2)",
+      "action": "run",
+      "direction": "s",
+      "orig_count": 16,
+      "new_count": 8,
+      "orig_fps": 24,
+      "new_fps": 12.0,
+      "loop": true,
+      "cols": 4,
+      "rows": 2,
+      "slot_w": 384,
+      "slot_h": 512,
+      "x0": 48,
+      "cw": 145,
+      "scale": 2,
+      "frame_indices": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14
+      ],
+      "slots": [
+        {
+          "fi": 0,
+          "px": 0,
+          "py": 0,
+          "ox": 47,
+          "oy": 96,
+          "w": 290,
+          "h": 320
+        },
+        {
+          "fi": 2,
+          "px": 384,
+          "py": 0,
+          "ox": 431,
+          "oy": 96,
+          "w": 290,
+          "h": 320
+        },
+        {
+          "fi": 4,
+          "px": 768,
+          "py": 0,
+          "ox": 815,
+          "oy": 96,
+          "w": 290,
+          "h": 320
+        },
+        {
+          "fi": 6,
+          "px": 1152,
+          "py": 0,
+          "ox": 1199,
+          "oy": 96,
+          "w": 290,
+          "h": 320
+        },
+        {
+          "fi": 8,
+          "px": 0,
+          "py": 512,
+          "ox": 47,
+          "oy": 608,
+          "w": 290,
+          "h": 320
+        },
+        {
+          "fi": 10,
+          "px": 384,
+          "py": 512,
+          "ox": 431,
+          "oy": 608,
+          "w": 290,
+          "h": 320
+        },
+        {
+          "fi": 12,
+          "px": 768,
+          "py": 512,
+          "ox": 815,
+          "oy": 608,
+          "w": 290,
+          "h": 320
+        },
+        {
+          "fi": 14,
+          "px": 1152,
+          "py": 512,
+          "ox": 1199,
+          "oy": 608,
+          "w": 290,
+          "h": 320
+        }
+      ],
+      "input_file": "inputs/04_run_s.png",
+      "expected_output_prefix": "04_run_s",
+      "prompt": "Generate a single 16:9 landscape (1920x1080) pixel-art sprite sheet on a pure solid white (#FFFFFF) background with 8 figures arranged in a 4x2 grid (2 rows of 4 figures).\n\nInput references:\n- Image 1 (04_run_s.png): POSE, PROPORTION & GRID TEMPLATE — keep the EXACT 4x2 positions, EXACT chunky 2.5-head chibi proportions, and EXACT poses of all 8 figures.\n- Image 2 (00_参考图_图一原稿.png): CANONICAL CHARACTER & WEAPON DESIGN — match the exact character appearance, pixel art style, colors, clean segmented brass prosthetic arm, and hooked weapon shape.\n\nAction & Viewpoint:\n- Action: running cycle (8 keyframes)\n- Viewpoint: FRONT view facing straight toward the viewer (south). Show shadowed upper eyes, pale lower face, grey-blue neck scarf, flared dark slate trench coat with dull reddish-brown inner lining. The exposed clean segmented brass-and-gold mechanical prosthetic arm is on the viewer's RIGHT side (character's left arm), and the hooked cane-staff is held in the viewer's LEFT hand (character's right hand).\n\nStrict Rules:\n1. KEEP PROPORTIONS & POSES LOCKED: Keep the EXACT same 4x2 cell coordinates, EXACT same chunky 2.5-head chibi width and height (do NOT make the character taller or skinnier!), and EXACT same frame-by-frame limb/body/coat poses as Image 1.\n2. UNIFY CHARACTER TO IMAGE 2:\n   - Wide-brimmed dark charcoal-black fedora hat with subtle warm grey-brown worn highlights (remove any stray ear-dot or smudge artifacts).\n   - Muted grey-blue wrapped neck scarf, high flared dark slate-grey tattered trench coat with dull reddish-brown inner lining peeking at the bottom hem, dark trousers, tan-grey boots.\n   - Replace any ugly black-hole/circle mechanical arm texture in Image 1 with the EXACT clean segmented brass-and-gold metallic prosthetic arm plates and joints from Image 2.\n3. LOCK WEAPON RIGIDITY (ZERO DEFORMATION):\n   - Replace the weapon in ALL 8 frames with the EXACT SAME single rigid weapon from Image 2: a straight slender dark-iron cane-staff with a crisp curved crow-beak/pick hook head (with brass collar accent) at the leading/top end and a small pointed bulb pommel at the butt end.\n   - Keep the shaft 100% straight, single-shaft (NO forked twigs, NO double sticks, NO bending, NO losing the hook), and consistent length across ALL 8 frames while following the weapon angle in Image 1.\n4. PIXEL ART & BACKGROUND:\n   - Crisp dark-fantasy pixel art matching Image 2's exact 1-pixel black outline, flat pixel clusters, and muted charcoal/slate/brass/rust palette.\n   - Pure flat solid white (#FFFFFF) background: NO borders, NO grid lines, NO shadows, NO text, NO numbers.",
+      "generation_input_file": "inputs_16x9/04_run_s.png",
+      "source_id": "G6720",
+      "source_file": "04_run_s.png",
+      "supplied_filename": "jimeng-2026-12-01-6720-imageGenerate a single 16_9 landscape (1....png",
+      "source_sha256": "56761a842b635541358f6758a107cc53bfa55dca603958fe57c85c2db78e6614"
+    },
+    {
+      "index": 5,
+      "task_id": "05_run_e",
+      "label": "跑步 · 右E(侧面) (8帧 / 4×2)",
+      "action": "run",
+      "direction": "e",
+      "orig_count": 16,
+      "new_count": 8,
+      "orig_fps": 24,
+      "new_fps": 12.0,
+      "loop": true,
+      "cols": 4,
+      "rows": 2,
+      "slot_w": 384,
+      "slot_h": 512,
+      "x0": 78,
+      "cw": 139,
+      "scale": 2,
+      "frame_indices": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14
+      ],
+      "slots": [
+        {
+          "fi": 0,
+          "px": 0,
+          "py": 0,
+          "ox": 53,
+          "oy": 96,
+          "w": 278,
+          "h": 320
+        },
+        {
+          "fi": 2,
+          "px": 384,
+          "py": 0,
+          "ox": 437,
+          "oy": 96,
+          "w": 278,
+          "h": 320
+        },
+        {
+          "fi": 4,
+          "px": 768,
+          "py": 0,
+          "ox": 821,
+          "oy": 96,
+          "w": 278,
+          "h": 320
+        },
+        {
+          "fi": 6,
+          "px": 1152,
+          "py": 0,
+          "ox": 1205,
+          "oy": 96,
+          "w": 278,
+          "h": 320
+        },
+        {
+          "fi": 8,
+          "px": 0,
+          "py": 512,
+          "ox": 53,
+          "oy": 608,
+          "w": 278,
+          "h": 320
+        },
+        {
+          "fi": 10,
+          "px": 384,
+          "py": 512,
+          "ox": 437,
+          "oy": 608,
+          "w": 278,
+          "h": 320
+        },
+        {
+          "fi": 12,
+          "px": 768,
+          "py": 512,
+          "ox": 821,
+          "oy": 608,
+          "w": 278,
+          "h": 320
+        },
+        {
+          "fi": 14,
+          "px": 1152,
+          "py": 512,
+          "ox": 1205,
+          "oy": 608,
+          "w": 278,
+          "h": 320
+        }
+      ],
+      "input_file": "inputs/05_run_e.png",
+      "expected_output_prefix": "05_run_e",
+      "prompt": "Generate a single 16:9 landscape (1920x1080) pixel-art sprite sheet on a pure solid white (#FFFFFF) background with 8 figures arranged in a 4x2 grid (2 rows of 4 figures).\n\nInput references:\n- Image 1 (05_run_e.png): POSE, PROPORTION & GRID TEMPLATE — keep the EXACT 4x2 positions, EXACT chunky 2.5-head chibi proportions, and EXACT poses of all 8 figures.\n- Image 2 (00_参考图_图一原稿.png): CANONICAL CHARACTER & WEAPON DESIGN — match the exact character appearance, pixel art style, colors, clean segmented brass prosthetic arm, and hooked weapon shape.\n\nAction & Viewpoint:\n- Action: running cycle (8 keyframes)\n- Viewpoint: RIGHT-FACING side/three-quarter profile view (east). Keep the exact facing, silhouette, and limb positions of Reference 1; replace any ugly cartoon black-hole mechanical arm texture with the clean segmented brass-and-gold mechanical prosthetic arm plates from Reference 2.\n\nStrict Rules:\n1. KEEP PROPORTIONS & POSES LOCKED: Keep the EXACT same 4x2 cell coordinates, EXACT same chunky 2.5-head chibi width and height (do NOT make the character taller or skinnier!), and EXACT same frame-by-frame limb/body/coat poses as Image 1.\n2. UNIFY CHARACTER TO IMAGE 2:\n   - Wide-brimmed dark charcoal-black fedora hat with subtle warm grey-brown worn highlights (remove any stray ear-dot or smudge artifacts).\n   - Muted grey-blue wrapped neck scarf, high flared dark slate-grey tattered trench coat with dull reddish-brown inner lining peeking at the bottom hem, dark trousers, tan-grey boots.\n   - Replace any ugly black-hole/circle mechanical arm texture in Image 1 with the EXACT clean segmented brass-and-gold metallic prosthetic arm plates and joints from Image 2.\n3. LOCK WEAPON RIGIDITY (ZERO DEFORMATION):\n   - Replace the weapon in ALL 8 frames with the EXACT SAME single rigid weapon from Image 2: a straight slender dark-iron cane-staff with a crisp curved crow-beak/pick hook head (with brass collar accent) at the leading/top end and a small pointed bulb pommel at the butt end.\n   - Keep the shaft 100% straight, single-shaft (NO forked twigs, NO double sticks, NO bending, NO losing the hook), and consistent length across ALL 8 frames while following the weapon angle in Image 1.\n4. PIXEL ART & BACKGROUND:\n   - Crisp dark-fantasy pixel art matching Image 2's exact 1-pixel black outline, flat pixel clusters, and muted charcoal/slate/brass/rust palette.\n   - Pure flat solid white (#FFFFFF) background: NO borders, NO grid lines, NO shadows, NO text, NO numbers.",
+      "generation_input_file": "inputs_16x9/05_run_e.png",
+      "source_id": "G6518",
+      "source_file": "05_run_e.png",
+      "supplied_filename": "jimeng-2026-12-01-6518-imageGenerate a single 16_9 landscape (1....png",
+      "source_sha256": "5358b7356a4ca5c7f773f9adc37f23179e1d2f1c4832da41a243f826b04daa64"
+    },
+    {
+      "index": 7,
+      "task_id": "07_run_se",
+      "label": "跑步 · 右下SE (8帧 / 4×2)",
+      "action": "run",
+      "direction": "se",
+      "orig_count": 17,
+      "new_count": 8,
+      "orig_fps": 24,
+      "new_fps": 11.294,
+      "loop": true,
+      "cols": 4,
+      "rows": 2,
+      "slot_w": 384,
+      "slot_h": 512,
+      "x0": 78,
+      "cw": 115,
+      "scale": 3,
+      "frame_indices": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        11,
+        13,
+        15
+      ],
+      "slots": [
+        {
+          "fi": 0,
+          "px": 0,
+          "py": 0,
+          "ox": 19,
+          "oy": 16,
+          "w": 345,
+          "h": 480
+        },
+        {
+          "fi": 2,
+          "px": 384,
+          "py": 0,
+          "ox": 403,
+          "oy": 16,
+          "w": 345,
+          "h": 480
+        },
+        {
+          "fi": 4,
+          "px": 768,
+          "py": 0,
+          "ox": 787,
+          "oy": 16,
+          "w": 345,
+          "h": 480
+        },
+        {
+          "fi": 6,
+          "px": 1152,
+          "py": 0,
+          "ox": 1171,
+          "oy": 16,
+          "w": 345,
+          "h": 480
+        },
+        {
+          "fi": 8,
+          "px": 0,
+          "py": 512,
+          "ox": 19,
+          "oy": 528,
+          "w": 345,
+          "h": 480
+        },
+        {
+          "fi": 11,
+          "px": 384,
+          "py": 512,
+          "ox": 403,
+          "oy": 528,
+          "w": 345,
+          "h": 480
+        },
+        {
+          "fi": 13,
+          "px": 768,
+          "py": 512,
+          "ox": 787,
+          "oy": 528,
+          "w": 345,
+          "h": 480
+        },
+        {
+          "fi": 15,
+          "px": 1152,
+          "py": 512,
+          "ox": 1171,
+          "oy": 528,
+          "w": 345,
+          "h": 480
+        }
+      ],
+      "input_file": "inputs/07_run_se.png",
+      "expected_output_prefix": "07_run_se",
+      "prompt": "Generate a single 16:9 landscape (1920x1080) pixel-art sprite sheet on a pure solid white (#FFFFFF) background with 8 figures arranged in a 4x2 grid (2 rows of 4 figures).\n\nInput references:\n- Image 1 (07_run_se.png): POSE, PROPORTION & GRID TEMPLATE — keep the EXACT 4x2 positions, EXACT chunky 2.5-head chibi proportions, and EXACT poses of all 8 figures.\n- Image 2 (00_参考图_图一原稿.png): CANONICAL CHARACTER & WEAPON DESIGN — match the exact character appearance, pixel art style, colors, clean segmented brass prosthetic arm, and hooked weapon shape.\n\nAction & Viewpoint:\n- Action: running cycle (8 keyframes)\n- Viewpoint: FRONT-RIGHT three-quarter view facing toward lower-right (south-east). Show shadowed upper eyes and pale lower face facing lower-right; replace any ugly black-hole mechanical arm texture with the clean segmented brass-and-gold mechanical prosthetic arm plates from Reference 2.\n\nStrict Rules:\n1. KEEP PROPORTIONS & POSES LOCKED: Keep the EXACT same 4x2 cell coordinates, EXACT same chunky 2.5-head chibi width and height (do NOT make the character taller or skinnier!), and EXACT same frame-by-frame limb/body/coat poses as Image 1.\n2. UNIFY CHARACTER TO IMAGE 2:\n   - Wide-brimmed dark charcoal-black fedora hat with subtle warm grey-brown worn highlights (remove any stray ear-dot or smudge artifacts).\n   - Muted grey-blue wrapped neck scarf, high flared dark slate-grey tattered trench coat with dull reddish-brown inner lining peeking at the bottom hem, dark trousers, tan-grey boots.\n   - Replace any ugly black-hole/circle mechanical arm texture in Image 1 with the EXACT clean segmented brass-and-gold metallic prosthetic arm plates and joints from Image 2.\n3. LOCK WEAPON RIGIDITY (ZERO DEFORMATION):\n   - Replace the weapon in ALL 8 frames with the EXACT SAME single rigid weapon from Image 2: a straight slender dark-iron cane-staff with a crisp curved crow-beak/pick hook head (with brass collar accent) at the leading/top end and a small pointed bulb pommel at the butt end.\n   - Keep the shaft 100% straight, single-shaft (NO forked twigs, NO double sticks, NO bending, NO losing the hook), and consistent length across ALL 8 frames while following the weapon angle in Image 1.\n4. PIXEL ART & BACKGROUND:\n   - Crisp dark-fantasy pixel art matching Image 2's exact 1-pixel black outline, flat pixel clusters, and muted charcoal/slate/brass/rust palette.\n   - Pure flat solid white (#FFFFFF) background: NO borders, NO grid lines, NO shadows, NO text, NO numbers.",
+      "generation_input_file": "inputs_16x9/07_run_se.png",
+      "source_id": "G8778",
+      "source_file": "07_run_se.png",
+      "supplied_filename": "jimeng-2026-12-01-8778-imageGenerate a single 16_9 landscape (1....png",
+      "source_sha256": "3e880199f321f34b0507b83739c328fffa2773d3c2f91a629bf994b0d96e6189"
+    },
+    {
+      "index": 8,
+      "task_id": "08_run_sw",
+      "label": "跑步 · 左下SW (8帧 / 4×2)",
+      "action": "run",
+      "direction": "sw",
+      "orig_count": 15,
+      "new_count": 8,
+      "orig_fps": 24,
+      "new_fps": 12.8,
+      "loop": true,
+      "cols": 4,
+      "rows": 2,
+      "slot_w": 384,
+      "slot_h": 512,
+      "x0": 67,
+      "cw": 118,
+      "scale": 2,
+      "frame_indices": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        9,
+        11,
+        13
+      ],
+      "slots": [
+        {
+          "fi": 0,
+          "px": 0,
+          "py": 0,
+          "ox": 74,
+          "oy": 96,
+          "w": 236,
+          "h": 320
+        },
+        {
+          "fi": 2,
+          "px": 384,
+          "py": 0,
+          "ox": 458,
+          "oy": 96,
+          "w": 236,
+          "h": 320
+        },
+        {
+          "fi": 4,
+          "px": 768,
+          "py": 0,
+          "ox": 842,
+          "oy": 96,
+          "w": 236,
+          "h": 320
+        },
+        {
+          "fi": 6,
+          "px": 1152,
+          "py": 0,
+          "ox": 1226,
+          "oy": 96,
+          "w": 236,
+          "h": 320
+        },
+        {
+          "fi": 8,
+          "px": 0,
+          "py": 512,
+          "ox": 74,
+          "oy": 608,
+          "w": 236,
+          "h": 320
+        },
+        {
+          "fi": 9,
+          "px": 384,
+          "py": 512,
+          "ox": 458,
+          "oy": 608,
+          "w": 236,
+          "h": 320
+        },
+        {
+          "fi": 11,
+          "px": 768,
+          "py": 512,
+          "ox": 842,
+          "oy": 608,
+          "w": 236,
+          "h": 320
+        },
+        {
+          "fi": 13,
+          "px": 1152,
+          "py": 512,
+          "ox": 1226,
+          "oy": 608,
+          "w": 236,
+          "h": 320
+        }
+      ],
+      "input_file": "inputs/08_run_sw.png",
+      "expected_output_prefix": "08_run_sw",
+      "prompt": "Generate a single 16:9 landscape (1920x1080) pixel-art sprite sheet on a pure solid white (#FFFFFF) background with 8 figures arranged in a 4x2 grid (2 rows of 4 figures).\n\nInput references:\n- Image 1 (08_run_sw.png): POSE, PROPORTION & GRID TEMPLATE — keep the EXACT 4x2 positions, EXACT chunky 2.5-head chibi proportions, and EXACT poses of all 8 figures.\n- Image 2 (00_参考图_图一原稿.png): CANONICAL CHARACTER & WEAPON DESIGN — match the exact character appearance, pixel art style, colors, clean segmented brass prosthetic arm, and hooked weapon shape.\n\nAction & Viewpoint:\n- Action: running cycle (8 keyframes)\n- Viewpoint: FRONT-LEFT three-quarter view facing toward lower-left (south-west). Show shadowed upper eyes and pale lower face facing lower-left; the exposed clean segmented brass-and-gold mechanical prosthetic arm is on the viewer's right (character's left arm) and the hooked cane-staff is held in the viewer's left hand (character's right hand).\n\nStrict Rules:\n1. KEEP PROPORTIONS & POSES LOCKED: Keep the EXACT same 4x2 cell coordinates, EXACT same chunky 2.5-head chibi width and height (do NOT make the character taller or skinnier!), and EXACT same frame-by-frame limb/body/coat poses as Image 1.\n2. UNIFY CHARACTER TO IMAGE 2:\n   - Wide-brimmed dark charcoal-black fedora hat with subtle warm grey-brown worn highlights (remove any stray ear-dot or smudge artifacts).\n   - Muted grey-blue wrapped neck scarf, high flared dark slate-grey tattered trench coat with dull reddish-brown inner lining peeking at the bottom hem, dark trousers, tan-grey boots.\n   - Replace any ugly black-hole/circle mechanical arm texture in Image 1 with the EXACT clean segmented brass-and-gold metallic prosthetic arm plates and joints from Image 2.\n3. LOCK WEAPON RIGIDITY (ZERO DEFORMATION):\n   - Replace the weapon in ALL 8 frames with the EXACT SAME single rigid weapon from Image 2: a straight slender dark-iron cane-staff with a crisp curved crow-beak/pick hook head (with brass collar accent) at the leading/top end and a small pointed bulb pommel at the butt end.\n   - Keep the shaft 100% straight, single-shaft (NO forked twigs, NO double sticks, NO bending, NO losing the hook), and consistent length across ALL 8 frames while following the weapon angle in Image 1.\n4. PIXEL ART & BACKGROUND:\n   - Crisp dark-fantasy pixel art matching Image 2's exact 1-pixel black outline, flat pixel clusters, and muted charcoal/slate/brass/rust palette.\n   - Pure flat solid white (#FFFFFF) background: NO borders, NO grid lines, NO shadows, NO text, NO numbers.",
+      "generation_input_file": "inputs_16x9/08_run_sw.png",
+      "source_id": "G5247",
+      "source_file": "08_run_sw.png",
+      "supplied_filename": "jimeng-2026-12-01-5247-imageGenerate a single 16_9 landscape (1....png",
+      "source_sha256": "4a2a52683d3d5b99ef6769101fef0d3da456ab12c695869463c23d6907e01f60"
+    },
+    {
+      "index": 11,
+      "task_id": "11_dash_s",
+      "label": "冲刺 · 下S(正面) (6帧 / 3×2)",
+      "action": "dash",
+      "direction": "s",
+      "orig_count": 10,
+      "new_count": 6,
+      "orig_fps": 47.61904761904762,
+      "new_fps": 28.571,
+      "loop": false,
+      "cols": 3,
+      "rows": 2,
+      "slot_w": 512,
+      "slot_h": 512,
+      "x0": 47,
+      "cw": 146,
+      "scale": 3,
+      "frame_indices": [
+        0,
+        2,
+        4,
+        5,
+        7,
+        9
+      ],
+      "slots": [
+        {
+          "fi": 0,
+          "px": 0,
+          "py": 0,
+          "ox": 37,
+          "oy": 16,
+          "w": 438,
+          "h": 480
+        },
+        {
+          "fi": 2,
+          "px": 512,
+          "py": 0,
+          "ox": 549,
+          "oy": 16,
+          "w": 438,
+          "h": 480
+        },
+        {
+          "fi": 4,
+          "px": 1024,
+          "py": 0,
+          "ox": 1061,
+          "oy": 16,
+          "w": 438,
+          "h": 480
+        },
+        {
+          "fi": 5,
+          "px": 0,
+          "py": 512,
+          "ox": 37,
+          "oy": 528,
+          "w": 438,
+          "h": 480
+        },
+        {
+          "fi": 7,
+          "px": 512,
+          "py": 512,
+          "ox": 549,
+          "oy": 528,
+          "w": 438,
+          "h": 480
+        },
+        {
+          "fi": 9,
+          "px": 1024,
+          "py": 512,
+          "ox": 1061,
+          "oy": 528,
+          "w": 438,
+          "h": 480
+        }
+      ],
+      "input_file": "inputs/11_dash_s.png",
+      "expected_output_prefix": "11_dash_s",
+      "prompt": "Generate a single 16:9 landscape (1920x1080) pixel-art sprite sheet on a pure solid white (#FFFFFF) background with 6 figures arranged in a 3x2 grid (2 rows of 3 figures).\n\nInput references:\n- Image 1 (11_dash_s.png): POSE, PROPORTION & GRID TEMPLATE — keep the EXACT 3x2 positions, EXACT chunky 2.5-head chibi proportions, and EXACT poses of all 6 figures.\n- Image 2 (00_参考图_图一原稿.png): CANONICAL CHARACTER & WEAPON DESIGN — match the exact character appearance, pixel art style, colors, clean segmented brass prosthetic arm, and hooked weapon shape.\n\nAction & Viewpoint:\n- Action: fast forward dash / dodge motion (6 keyframes)\n- Viewpoint: FRONT view facing straight toward the viewer (south). Show shadowed upper eyes, pale lower face, grey-blue neck scarf, flared dark slate trench coat with dull reddish-brown inner lining. The exposed clean segmented brass-and-gold mechanical prosthetic arm is on the viewer's RIGHT side (character's left arm), and the hooked cane-staff is held in the viewer's LEFT hand (character's right hand).\n\nStrict Rules:\n1. KEEP PROPORTIONS & POSES LOCKED: Keep the EXACT same 3x2 cell coordinates, EXACT same chunky 2.5-head chibi width and height (do NOT make the character taller or skinnier!), and EXACT same frame-by-frame limb/body/coat poses as Image 1.\n2. UNIFY CHARACTER TO IMAGE 2:\n   - Wide-brimmed dark charcoal-black fedora hat with subtle warm grey-brown worn highlights (remove any stray ear-dot or smudge artifacts).\n   - Muted grey-blue wrapped neck scarf, high flared dark slate-grey tattered trench coat with dull reddish-brown inner lining peeking at the bottom hem, dark trousers, tan-grey boots.\n   - Replace any ugly black-hole/circle mechanical arm texture in Image 1 with the EXACT clean segmented brass-and-gold metallic prosthetic arm plates and joints from Image 2.\n3. LOCK WEAPON RIGIDITY (ZERO DEFORMATION):\n   - Replace the weapon in ALL 6 frames with the EXACT SAME single rigid weapon from Image 2: a straight slender dark-iron cane-staff with a crisp curved crow-beak/pick hook head (with brass collar accent) at the leading/top end and a small pointed bulb pommel at the butt end.\n   - Keep the shaft 100% straight, single-shaft (NO forked twigs, NO double sticks, NO bending, NO losing the hook), and consistent length across ALL 6 frames while following the weapon angle in Image 1.\n4. PIXEL ART & BACKGROUND:\n   - Crisp dark-fantasy pixel art matching Image 2's exact 1-pixel black outline, flat pixel clusters, and muted charcoal/slate/brass/rust palette.\n   - Pure flat solid white (#FFFFFF) background: NO borders, NO grid lines, NO shadows, NO text, NO numbers.",
+      "generation_input_file": "inputs_16x9/11_dash_s.png",
+      "source_id": "G3852",
+      "source_file": "11_dash_s.png",
+      "supplied_filename": "jimeng-2026-12-01-3852-imageGenerate a single 16_9 landscape (1....png",
+      "source_sha256": "233615d71d9e7653a720f34593e2deb2d76be44791375d89e87510635f6637e8"
+    },
+    {
+      "index": 12,
+      "task_id": "12_dash_e",
+      "label": "冲刺 · 右E(侧面) (6帧 / 3×2)",
+      "action": "dash",
+      "direction": "e",
+      "orig_count": 10,
+      "new_count": 6,
+      "orig_fps": 47.61904761904762,
+      "new_fps": 28.571,
+      "loop": false,
+      "cols": 3,
+      "rows": 2,
+      "slot_w": 512,
+      "slot_h": 512,
+      "x0": 45,
+      "cw": 180,
+      "scale": 2,
+      "frame_indices": [
+        0,
+        2,
+        4,
+        5,
+        7,
+        9
+      ],
+      "slots": [
+        {
+          "fi": 0,
+          "px": 0,
+          "py": 0,
+          "ox": 76,
+          "oy": 96,
+          "w": 360,
+          "h": 320
+        },
+        {
+          "fi": 2,
+          "px": 512,
+          "py": 0,
+          "ox": 588,
+          "oy": 96,
+          "w": 360,
+          "h": 320
+        },
+        {
+          "fi": 4,
+          "px": 1024,
+          "py": 0,
+          "ox": 1100,
+          "oy": 96,
+          "w": 360,
+          "h": 320
+        },
+        {
+          "fi": 5,
+          "px": 0,
+          "py": 512,
+          "ox": 76,
+          "oy": 608,
+          "w": 360,
+          "h": 320
+        },
+        {
+          "fi": 7,
+          "px": 512,
+          "py": 512,
+          "ox": 588,
+          "oy": 608,
+          "w": 360,
+          "h": 320
+        },
+        {
+          "fi": 9,
+          "px": 1024,
+          "py": 512,
+          "ox": 1100,
+          "oy": 608,
+          "w": 360,
+          "h": 320
+        }
+      ],
+      "input_file": "inputs/12_dash_e.png",
+      "expected_output_prefix": "12_dash_e",
+      "prompt": "Generate a single 16:9 landscape (1920x1080) pixel-art sprite sheet on a pure solid white (#FFFFFF) background with 6 figures arranged in a 3x2 grid (2 rows of 3 figures).\n\nInput references:\n- Image 1 (12_dash_e.png): POSE, PROPORTION & GRID TEMPLATE — keep the EXACT 3x2 positions, EXACT chunky 2.5-head chibi proportions, and EXACT poses of all 6 figures.\n- Image 2 (00_参考图_图一原稿.png): CANONICAL CHARACTER & WEAPON DESIGN — match the exact character appearance, pixel art style, colors, clean segmented brass prosthetic arm, and hooked weapon shape.\n\nAction & Viewpoint:\n- Action: fast forward dash / dodge motion (6 keyframes)\n- Viewpoint: RIGHT-FACING side/three-quarter profile view (east). Keep the exact facing, silhouette, and limb positions of Reference 1; replace any ugly cartoon black-hole mechanical arm texture with the clean segmented brass-and-gold mechanical prosthetic arm plates from Reference 2.\n\nStrict Rules:\n1. KEEP PROPORTIONS & POSES LOCKED: Keep the EXACT same 3x2 cell coordinates, EXACT same chunky 2.5-head chibi width and height (do NOT make the character taller or skinnier!), and EXACT same frame-by-frame limb/body/coat poses as Image 1.\n2. UNIFY CHARACTER TO IMAGE 2:\n   - Wide-brimmed dark charcoal-black fedora hat with subtle warm grey-brown worn highlights (remove any stray ear-dot or smudge artifacts).\n   - Muted grey-blue wrapped neck scarf, high flared dark slate-grey tattered trench coat with dull reddish-brown inner lining peeking at the bottom hem, dark trousers, tan-grey boots.\n   - Replace any ugly black-hole/circle mechanical arm texture in Image 1 with the EXACT clean segmented brass-and-gold metallic prosthetic arm plates and joints from Image 2.\n3. LOCK WEAPON RIGIDITY (ZERO DEFORMATION):\n   - Replace the weapon in ALL 6 frames with the EXACT SAME single rigid weapon from Image 2: a straight slender dark-iron cane-staff with a crisp curved crow-beak/pick hook head (with brass collar accent) at the leading/top end and a small pointed bulb pommel at the butt end.\n   - Keep the shaft 100% straight, single-shaft (NO forked twigs, NO double sticks, NO bending, NO losing the hook), and consistent length across ALL 6 frames while following the weapon angle in Image 1.\n4. PIXEL ART & BACKGROUND:\n   - Crisp dark-fantasy pixel art matching Image 2's exact 1-pixel black outline, flat pixel clusters, and muted charcoal/slate/brass/rust palette.\n   - Pure flat solid white (#FFFFFF) background: NO borders, NO grid lines, NO shadows, NO text, NO numbers.",
+      "generation_input_file": "inputs_16x9/12_dash_e.png",
+      "source_id": "G1191",
+      "source_file": "12_dash_e.png",
+      "supplied_filename": "jimeng-2026-12-01-1191-imageGenerate a single 16_9 landscape (1....png",
+      "source_sha256": "5eda255d0cf3478512a5609103cfc3e5e1045be3f88f56127c9e5a9ce5d3de1b"
+    },
+    {
+      "index": 14,
+      "task_id": "14_dash_se",
+      "label": "冲刺 · 右下SE (6帧 / 3×2)",
+      "action": "dash",
+      "direction": "se",
+      "orig_count": 12,
+      "new_count": 6,
+      "orig_fps": 57.142857142857146,
+      "new_fps": 28.571,
+      "loop": false,
+      "cols": 3,
+      "rows": 2,
+      "slot_w": 512,
+      "slot_h": 512,
+      "x0": 75,
+      "cw": 132,
+      "scale": 3,
+      "frame_indices": [
+        0,
+        2,
+        4,
+        7,
+        9,
+        11
+      ],
+      "slots": [
+        {
+          "fi": 0,
+          "px": 0,
+          "py": 0,
+          "ox": 58,
+          "oy": 16,
+          "w": 396,
+          "h": 480
+        },
+        {
+          "fi": 2,
+          "px": 512,
+          "py": 0,
+          "ox": 570,
+          "oy": 16,
+          "w": 396,
+          "h": 480
+        },
+        {
+          "fi": 4,
+          "px": 1024,
+          "py": 0,
+          "ox": 1082,
+          "oy": 16,
+          "w": 396,
+          "h": 480
+        },
+        {
+          "fi": 7,
+          "px": 0,
+          "py": 512,
+          "ox": 58,
+          "oy": 528,
+          "w": 396,
+          "h": 480
+        },
+        {
+          "fi": 9,
+          "px": 512,
+          "py": 512,
+          "ox": 570,
+          "oy": 528,
+          "w": 396,
+          "h": 480
+        },
+        {
+          "fi": 11,
+          "px": 1024,
+          "py": 512,
+          "ox": 1082,
+          "oy": 528,
+          "w": 396,
+          "h": 480
+        }
+      ],
+      "input_file": "inputs/14_dash_se.png",
+      "expected_output_prefix": "14_dash_se",
+      "prompt": "Generate a single 16:9 landscape (1920x1080) pixel-art sprite sheet on a pure solid white (#FFFFFF) background with 6 figures arranged in a 3x2 grid (2 rows of 3 figures).\n\nInput references:\n- Image 1 (14_dash_se.png): POSE, PROPORTION & GRID TEMPLATE — keep the EXACT 3x2 positions, EXACT chunky 2.5-head chibi proportions, and EXACT poses of all 6 figures.\n- Image 2 (00_参考图_图一原稿.png): CANONICAL CHARACTER & WEAPON DESIGN — match the exact character appearance, pixel art style, colors, clean segmented brass prosthetic arm, and hooked weapon shape.\n\nAction & Viewpoint:\n- Action: fast forward dash / dodge motion (6 keyframes)\n- Viewpoint: FRONT-RIGHT three-quarter view facing toward lower-right (south-east). Show shadowed upper eyes and pale lower face facing lower-right; replace any ugly black-hole mechanical arm texture with the clean segmented brass-and-gold mechanical prosthetic arm plates from Reference 2.\n\nStrict Rules:\n1. KEEP PROPORTIONS & POSES LOCKED: Keep the EXACT same 3x2 cell coordinates, EXACT same chunky 2.5-head chibi width and height (do NOT make the character taller or skinnier!), and EXACT same frame-by-frame limb/body/coat poses as Image 1.\n2. UNIFY CHARACTER TO IMAGE 2:\n   - Wide-brimmed dark charcoal-black fedora hat with subtle warm grey-brown worn highlights (remove any stray ear-dot or smudge artifacts).\n   - Muted grey-blue wrapped neck scarf, high flared dark slate-grey tattered trench coat with dull reddish-brown inner lining peeking at the bottom hem, dark trousers, tan-grey boots.\n   - Replace any ugly black-hole/circle mechanical arm texture in Image 1 with the EXACT clean segmented brass-and-gold metallic prosthetic arm plates and joints from Image 2.\n3. LOCK WEAPON RIGIDITY (ZERO DEFORMATION):\n   - Replace the weapon in ALL 6 frames with the EXACT SAME single rigid weapon from Image 2: a straight slender dark-iron cane-staff with a crisp curved crow-beak/pick hook head (with brass collar accent) at the leading/top end and a small pointed bulb pommel at the butt end.\n   - Keep the shaft 100% straight, single-shaft (NO forked twigs, NO double sticks, NO bending, NO losing the hook), and consistent length across ALL 6 frames while following the weapon angle in Image 1.\n4. PIXEL ART & BACKGROUND:\n   - Crisp dark-fantasy pixel art matching Image 2's exact 1-pixel black outline, flat pixel clusters, and muted charcoal/slate/brass/rust palette.\n   - Pure flat solid white (#FFFFFF) background: NO borders, NO grid lines, NO shadows, NO text, NO numbers.",
+      "generation_input_file": "inputs_16x9/14_dash_se.png",
+      "source_id": "G8206",
+      "source_file": "14_dash_se.png",
+      "supplied_filename": "jimeng-2026-12-01-8206-image  Generate a single 16_9 landscape ....png",
+      "source_sha256": "8a8be1f1d73ced4c1f9522dcf1ebdbdbb52b2987118fe4637a0f3d3a683b0393"
+    },
+    {
+      "index": 15,
+      "task_id": "15_dash_sw",
+      "label": "冲刺 · 左下SW (6帧 / 3×2)",
+      "action": "dash",
+      "direction": "sw",
+      "orig_count": 12,
+      "new_count": 6,
+      "orig_fps": 57.142857142857146,
+      "new_fps": 28.571,
+      "loop": false,
+      "cols": 3,
+      "rows": 2,
+      "slot_w": 512,
+      "slot_h": 512,
+      "x0": 30,
+      "cw": 139,
+      "scale": 3,
+      "frame_indices": [
+        0,
+        2,
+        4,
+        7,
+        9,
+        11
+      ],
+      "slots": [
+        {
+          "fi": 0,
+          "px": 0,
+          "py": 0,
+          "ox": 47,
+          "oy": 16,
+          "w": 417,
+          "h": 480
+        },
+        {
+          "fi": 2,
+          "px": 512,
+          "py": 0,
+          "ox": 559,
+          "oy": 16,
+          "w": 417,
+          "h": 480
+        },
+        {
+          "fi": 4,
+          "px": 1024,
+          "py": 0,
+          "ox": 1071,
+          "oy": 16,
+          "w": 417,
+          "h": 480
+        },
+        {
+          "fi": 7,
+          "px": 0,
+          "py": 512,
+          "ox": 47,
+          "oy": 528,
+          "w": 417,
+          "h": 480
+        },
+        {
+          "fi": 9,
+          "px": 512,
+          "py": 512,
+          "ox": 559,
+          "oy": 528,
+          "w": 417,
+          "h": 480
+        },
+        {
+          "fi": 11,
+          "px": 1024,
+          "py": 512,
+          "ox": 1071,
+          "oy": 528,
+          "w": 417,
+          "h": 480
+        }
+      ],
+      "input_file": "inputs/15_dash_sw.png",
+      "expected_output_prefix": "15_dash_sw",
+      "prompt": "Generate a single 16:9 landscape (1920x1080) pixel-art sprite sheet on a pure solid white (#FFFFFF) background with 6 figures arranged in a 3x2 grid (2 rows of 3 figures).\n\nInput references:\n- Image 1 (15_dash_sw.png): POSE, PROPORTION & GRID TEMPLATE — keep the EXACT 3x2 positions, EXACT chunky 2.5-head chibi proportions, and EXACT poses of all 6 figures.\n- Image 2 (00_参考图_图一原稿.png): CANONICAL CHARACTER & WEAPON DESIGN — match the exact character appearance, pixel art style, colors, clean segmented brass prosthetic arm, and hooked weapon shape.\n\nAction & Viewpoint:\n- Action: fast forward dash / dodge motion (6 keyframes)\n- Viewpoint: FRONT-LEFT three-quarter view facing toward lower-left (south-west). Show shadowed upper eyes and pale lower face facing lower-left; the exposed clean segmented brass-and-gold mechanical prosthetic arm is on the viewer's right (character's left arm) and the hooked cane-staff is held in the viewer's left hand (character's right hand).\n\nStrict Rules:\n1. KEEP PROPORTIONS & POSES LOCKED: Keep the EXACT same 3x2 cell coordinates, EXACT same chunky 2.5-head chibi width and height (do NOT make the character taller or skinnier!), and EXACT same frame-by-frame limb/body/coat poses as Image 1.\n2. UNIFY CHARACTER TO IMAGE 2:\n   - Wide-brimmed dark charcoal-black fedora hat with subtle warm grey-brown worn highlights (remove any stray ear-dot or smudge artifacts).\n   - Muted grey-blue wrapped neck scarf, high flared dark slate-grey tattered trench coat with dull reddish-brown inner lining peeking at the bottom hem, dark trousers, tan-grey boots.\n   - Replace any ugly black-hole/circle mechanical arm texture in Image 1 with the EXACT clean segmented brass-and-gold metallic prosthetic arm plates and joints from Image 2.\n3. LOCK WEAPON RIGIDITY (ZERO DEFORMATION):\n   - Replace the weapon in ALL 6 frames with the EXACT SAME single rigid weapon from Image 2: a straight slender dark-iron cane-staff with a crisp curved crow-beak/pick hook head (with brass collar accent) at the leading/top end and a small pointed bulb pommel at the butt end.\n   - Keep the shaft 100% straight, single-shaft (NO forked twigs, NO double sticks, NO bending, NO losing the hook), and consistent length across ALL 6 frames while following the weapon angle in Image 1.\n4. PIXEL ART & BACKGROUND:\n   - Crisp dark-fantasy pixel art matching Image 2's exact 1-pixel black outline, flat pixel clusters, and muted charcoal/slate/brass/rust palette.\n   - Pure flat solid white (#FFFFFF) background: NO borders, NO grid lines, NO shadows, NO text, NO numbers.",
+      "generation_input_file": "inputs_16x9/15_dash_sw.png",
+      "source_id": "G3124",
+      "source_file": "15_dash_sw.png",
+      "supplied_filename": "jimeng-2026-12-01-3124-imageGenerate a single 16_9 landscape (1....png",
+      "source_sha256": "ff64fe1de2dce0d72c9883976793c78b6700fb25f3c08d55153edc5536584dec"
+    }
+  ],
+  "provenance": "User-supplied Jimeng sheets and canonical reference; selected after visual review.",
+  "rejected": "All other tasks retain existing runtime assets. Attack sheets omit original contact frame 6.",
+  "timing": "Original runtime counts and fps retained. Supplied 6/8 poses are nearest-sampled using frame_indices; no synthesized in-betweens."
+}

@@ -11,6 +11,7 @@ namespace Whisper.Presentation
         private sealed class Vision
         {
             public SpriteRenderer Renderer;
+            public SpriteRenderer Mist;
             public SanApparitionActor Actor;
             public SanApparitionAnimation Animation;
             public float Age, Lifetime, NextFacingAt;
@@ -24,8 +25,6 @@ namespace Whisper.Presentation
         private UnityEngine.UI.RawImage _vignette;
         private UnityEngine.UI.RawImage _tunnel;
         private UnityEngine.UI.Image _collapseShade;
-        private Texture2D _edgeTexture;
-        private Texture2D _tunnelTexture;
         private Sprite[] _art;
         private readonly Sprite[,] _directionalArt = new Sprite[2, 8];
         private readonly Vision[] _visions = new Vision[2];
@@ -69,27 +68,23 @@ namespace Whisper.Presentation
             var rect = CanvasUi.Rect("Peripheral falloff", transform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
             _vignette = rect.gameObject.AddComponent<UnityEngine.UI.RawImage>();
             _vignette.raycastTarget = false;
-            _edgeTexture = new Texture2D(128, 72, TextureFormat.RGBA32, false) { name = "Soft San periphery", wrapMode = TextureWrapMode.Clamp };
-            var colors = new Color[128 * 72];
-            var narrowColors = new Color[128 * 72];
-            for (var y = 0; y < 72; y++)
-                for (var x = 0; x < 128; x++)
-                {
-                    var p = new Vector2((x + .5f) / 64f - 1, (y + .5f) / 36f - 1);
-                    // The central play area stays completely clear; no noise flashes or full-screen bloom.
-                    var falloff = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(.53f, 1.14f, p.magnitude));
-                    colors[y * 128 + x] = new Color(.018f, .028f, .035f, falloff);
-                    var tunnel = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(.3f, .88f, p.magnitude));
-                    narrowColors[y * 128 + x] = new Color(.012f, .018f, .025f, tunnel);
-                }
-            _edgeTexture.SetPixels(colors); _edgeTexture.Apply(false, true);
-            _vignette.texture = _edgeTexture;
+            var edge = PixelVfxLibrary.Load("san_vignette");
+            var tunnel = PixelVfxLibrary.Load("san_tunnel");
+            _vignette.texture = edge != null && edge.Length > 0 ? edge[0].texture : null;
+            if (edge != null && edge.Length > 0)
+            {
+                var r=edge[0].textureRect; var t=edge[0].texture;
+                _vignette.uvRect=new Rect(r.x/t.width,r.y/t.height,r.width/t.width,r.height/t.height);
+            }
             _vignette.color = Color.clear;
-            _tunnelTexture = new Texture2D(128, 72, TextureFormat.RGBA32, false) { name = "Mad San narrowed field", wrapMode = TextureWrapMode.Clamp };
-            _tunnelTexture.SetPixels(narrowColors); _tunnelTexture.Apply(false, true);
             var tunnelRect = CanvasUi.Rect("Madness narrowed field", transform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
             _tunnel = tunnelRect.gameObject.AddComponent<UnityEngine.UI.RawImage>();
-            _tunnel.raycastTarget = false; _tunnel.texture = _tunnelTexture; _tunnel.color = Color.clear;
+            _tunnel.raycastTarget = false; _tunnel.texture = tunnel != null && tunnel.Length > 0 ? tunnel[0].texture : null; _tunnel.color = Color.clear;
+            if (tunnel != null && tunnel.Length > 0)
+            {
+                var r=tunnel[0].textureRect; var t=tunnel[0].texture;
+                _tunnel.uvRect=new Rect(r.x/t.width,r.y/t.height,r.width/t.width,r.height/t.height);
+            }
             _collapseShade = CanvasUi.Image("San loss of awareness", transform, Color.clear);
             _collapseShade.raycastTarget = false;
             var shadeRect = _collapseShade.rectTransform;
@@ -112,7 +107,18 @@ namespace Whisper.Presentation
                 renderer.enabled = false;
                 var animation = go.AddComponent<SanApparitionAnimation>();
                 var actor = root.AddComponent<SanApparitionActor>();
-                _visions[i] = new Vision { Renderer = renderer, Actor = actor, Animation = animation };
+                var fog = new GameObject("Apparition mist veil");
+                fog.transform.SetParent(root.transform, false);
+                fog.transform.localPosition = Vector3.up * 1.55f;
+                var mist = fog.AddComponent<SpriteRenderer>();
+                mist.sharedMaterial = apparitionMaterial;
+                fog.AddComponent<PixelFxSprite>().Bind("room_mist", 8);
+                if (mist.sprite != null)
+                {
+                    var size = mist.sprite.bounds.size;
+                    fog.transform.localScale = new Vector3(2.6f / size.x, 3.55f / size.y, 1f);
+                }
+                _visions[i] = new Vision { Renderer = renderer, Mist = mist, Actor = actor, Animation = animation };
                 root.SetActive(false);
             }
         }
@@ -151,8 +157,8 @@ namespace Whisper.Presentation
             var target = modal ? 0 : SanFeedbackModel.Strength(san, intensity);
             VignetteStrength = modal || intensity == SanEffectIntensity.Off ? 0 :
                 Mathf.MoveTowards(VignetteStrength, target, Time.unscaledDeltaTime * 2.7f);
-            _vignette.color = new Color(1, 1, 1, VignetteStrength * .78f);
-            var tunnelTarget = !modal && intensity == SanEffectIntensity.Medium && san < 25 ? .65f : 0;
+            _vignette.color = new Color(1, 1, 1, VignetteStrength * .94f);
+            var tunnelTarget = !modal && intensity == SanEffectIntensity.Medium && san < 25 ? .84f : 0;
             TunnelStrength = modal || intensity != SanEffectIntensity.Medium ? 0 : Mathf.MoveTowards(TunnelStrength, tunnelTarget, Time.unscaledDeltaTime * 2.7f);
             _tunnel.color = new Color(1, 1, 1, TunnelStrength);
             if (_node != _campaign.CurrentNodeId)
@@ -170,10 +176,9 @@ namespace Whisper.Presentation
                 if (!vision.Renderer.enabled) continue;
                 vision.Age += delta;
                 if (vision.Age >= vision.Lifetime) { HideVision(vision); continue; }
-                // Opaque throughout their appearance, including the reduced-effects setting.
-                vision.Renderer.color = Color.white;
+                // The creature stays solid beneath a local veil; the mist follows the same depth as its body.
                 vision.Actor.Tick(delta, _campaign.PlayerObject.transform.position);
-                vision.Renderer.sortingOrder = YSortRenderer.CalculateSortingOrder(vision.Actor.transform.position.y, 1000, 100);
+                UpdateVisionSorting(vision, intensity);
                 if (vision.Age >= vision.NextFacingAt)
                 {
                     vision.NextFacingAt = vision.Age + FacingRefreshSeconds;
@@ -224,7 +229,7 @@ namespace Whisper.Presentation
                 vision.Animation.SetVisible(true);
                 vision.NextFacingAt = FacingRefreshSeconds;
                 ApplyFacing(vision, true);
-                vision.Renderer.sortingOrder = YSortRenderer.CalculateSortingOrder(world.y, 1000, 100);
+                UpdateVisionSorting(vision, PresentationSettings.SanIntensity);
                 vision.Renderer.color = Color.white;
                 vision.Renderer.enabled = true;
                 vision.Animation.Tick(0, 0, 0, 0);
@@ -232,6 +237,13 @@ namespace Whisper.Presentation
                 return true;
             }
             return false;
+        }
+
+        private static void UpdateVisionSorting(Vision vision, SanEffectIntensity intensity)
+        {
+            vision.Renderer.sortingOrder = YSortRenderer.CalculateSortingOrder(vision.Actor.transform.position.y, 1000, 100);
+            vision.Mist.sortingOrder = vision.Renderer.sortingOrder + 1;
+            vision.Mist.color = new Color(.72f, .87f, .88f, intensity == SanEffectIntensity.Low ? .22f : .53f);
         }
 
         private void PreparePlacementGeometry(bool forceRefresh = false)
@@ -381,8 +393,6 @@ namespace Whisper.Presentation
 
         private void OnDestroy()
         {
-            if (_edgeTexture != null) Destroy(_edgeTexture);
-            if (_tunnelTexture != null) Destroy(_tunnelTexture);
             foreach (var vision in _visions) if (vision?.Actor != null) Destroy(vision.Actor.gameObject);
         }
     }

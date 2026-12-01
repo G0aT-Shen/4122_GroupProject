@@ -12,6 +12,27 @@ CREDIT = '开发记录署名：Shen Hanyang'
 # User requested retiring abandoned work from both the checkout and GitHub.
 # History remains available in Git; do not reintroduce these as active inputs.
 RETIRED_PATHS = (
+    # User's submission cleanup: retain test records, remove game tests and previews.
+    'Assets/_Project/Tests/',
+    'Assets/_Project/Tests.meta',
+    'Assets/_Project/Scenes/CA01AnimationPreview.unity',
+    'Assets/_Project/Scenes/CA01AnimationPreview.unity.meta',
+    'Assets/_Project/Scenes/Pseudo3DTechPrototype.unity',
+    'Assets/_Project/Scenes/Pseudo3DTechPrototype.unity.meta',
+    'Assets/_Project/Scenes/Week1Prototype.unity',
+    'Assets/_Project/Scenes/Week1Prototype.unity.meta',
+    'Assets/_Project/Runtime/Presentation/CA01AnimationPreview.cs',
+    'Assets/_Project/Runtime/Presentation/CA01AnimationPreview.cs.meta',
+    'Assets/_Project/Runtime/Presentation/ExperienceValidationProbe.cs',
+    'Assets/_Project/Runtime/Presentation/ExperienceValidationProbe.cs.meta',
+    'Assets/_Project/Runtime/Presentation/ResourceValidationProbe.cs',
+    'Assets/_Project/Runtime/Presentation/ResourceValidationProbe.cs.meta',
+    'Assets/_Project/Editor/PixelFxValidation.cs',
+    'Assets/_Project/Editor/PixelFxValidation.cs.meta',
+    'Assets/_Project/Editor/Pseudo3DTechPrototypeBuilder.cs',
+    'Assets/_Project/Editor/Pseudo3DTechPrototypeBuilder.cs.meta',
+    'gdd/design/art/source/actionpack04-runtime-compaction-2026-12-01/',
+    'gdd/design/art/source/dash_original/',
     # Superseded guidance removed on 2026-10-28.
     'gdd/design/gdd/08_战斗操作与手感实现.md',
     'gdd/production/六周开发计划.md',
@@ -97,7 +118,7 @@ AUTHORITIES = {
     'gdd/design/art/像素美术与UI风格圣经.md': [],
     'docs/current-baseline.md': ['6000.6.2f1', '种子房图首片'],
     'docs/handoffs/DEVELOPMENT.md': ['2026-10-05'],
-    'docs/core-flow.md': ['San≥40', 'Schema5'],
+    'docs/core-flow.md': ['San≥40', 'Schema 6'],
     'docs/development/home-archive-save-current-standards.md': [],
     'docs/development/房图与赐福接口.md': ['三位神明', '1.5'],
     'docs/decisions/ADR-0015-blessing-reward-selection.md': [],
@@ -135,6 +156,9 @@ def check(tracked_only):
             errors.append(f'Retired material restored: {path}')
         if Path(path).name in RETIRED_DOCUMENT_NAMES:
             errors.append(f'Retired planning document restored: {path}')
+        if path.startswith('docs/evidence/') and Path(path).suffix.lower() in {
+                '.png', '.jpg', '.jpeg', '.gif', '.webp', '.mp4', '.mov', '.wav', '.mp3', '.cs', '.py'}:
+            errors.append(f'Test records must not contain discarded media or test code: {path}')
         if parts[0].lower() in GENERATED or path.startswith('tools/local-reference/'):
             errors.append(f'Local/generated material is tracked: {path}')
         if parts[0] in {'output', 'outputs', 'tmp'} or path == 'DEVELOPMENT.md':
@@ -151,10 +175,12 @@ def check(tracked_only):
         if not full.is_file():
             errors.append(f'Tracked file missing from checkout: {path}')
             continue
-        if path.startswith('Assets/') and not path.endswith('.meta'):
+        # Unity does not import dotfiles, including the NuGet resolver's install manifest.
+        imported_asset = path.startswith('Assets/') and not any(part.startswith('.') for part in Path(path).parts)
+        if imported_asset and not path.endswith('.meta'):
             if path + '.meta' not in candidates:
                 errors.append(f'Unity asset .meta not included: {path}')
-        if path.startswith('Assets/') and path.endswith('.meta'):
+        if imported_asset and path.endswith('.meta'):
             asset = path[:-5]
             if asset not in candidates and not any(item.startswith(asset + '/') for item in candidates):
                 errors.append(f'Unity .meta has no tracked asset: {path}')

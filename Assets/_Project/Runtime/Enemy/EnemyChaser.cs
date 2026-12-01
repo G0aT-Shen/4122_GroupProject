@@ -32,6 +32,8 @@ namespace Whisper.Enemy
         public float AlertRadius => 12f * SanGameplayRules.AlertRadiusMultiplier(_targetSan != null ? _targetSan.Current : 100);
         public bool IsAlerted => _alerted;
         private bool _attackMotionLocked;
+        private bool _hasSuperArmor;
+        private float _retreatDistance;
         private Vector2 _attackApproach;
         private bool _usesAttackApproach;
         private readonly Collider2D[] _approachColliders = new Collider2D[24];
@@ -68,9 +70,17 @@ namespace Whisper.Enemy
         public void ConfigureSanAwareness(SanState san, bool enabled)
         { _targetSan = san; _usesAwareness = enabled; _alerted = false; }
 
+        internal void SetSuperArmor() => _hasSuperArmor = true;
+
+        internal void SetRangedSpacing(float preferredRange, float retreatDistance)
+        {
+            stoppingDistance = preferredRange;
+            _retreatDistance = retreatDistance;
+        }
+
         public void ReceiveImpact(Vector2 direction, float force, float stagger)
         {
-            if (_health == null || _health.IsDead) return;
+            if (_hasSuperArmor || _health == null || _health.IsDead) return;
             _knockback = direction.normalized * force;
             _staggerUntil = Mathf.Max(_staggerUntil, Time.time + stagger);
         }
@@ -109,6 +119,16 @@ namespace Whisper.Enemy
                 return;
             }
             var hasNavigation = _navigation != null && _navigation.IsConfigured;
+            if (!_usesAttackApproach && _retreatDistance > 0 && offset.sqrMagnitude > .01f &&
+                offset.sqrMagnitude < _retreatDistance * _retreatDistance)
+            {
+                var step = offset.normalized * Mathf.Min(moveSpeed * Time.fixedDeltaTime, _retreatDistance - offset.magnitude);
+                if (!hasNavigation || _navigation.HasLineOfSight(position, position - step, CollisionRadius()))
+                {
+                    _body.linearVelocity = -step / Time.fixedDeltaTime;
+                    return;
+                }
+            }
             if (offset.magnitude <= (_usesAttackApproach ? .15f : stoppingDistance) &&
                 (!hasNavigation || _navigation.HasLineOfSight(position, goal, 0f)))
             {

@@ -74,6 +74,7 @@ namespace Whisper.Presentation
             _creak = Source("Ambience - timber and rope", 210);
             _bell = Source("Ambience - distant bell", 190);
             _voice = Source("Voice - gods", 80);
+            _voice.gameObject.AddComponent<CharacterVoiceGain>();
             _sea.clip = Resources.Load<AudioClip>(ResourceRoot + "sea_loop");
             _creak.clip = Resources.Load<AudioClip>(ResourceRoot + "harbor_creak");
             _bell.clip = Resources.Load<AudioClip>(ResourceRoot + "distant_bell");

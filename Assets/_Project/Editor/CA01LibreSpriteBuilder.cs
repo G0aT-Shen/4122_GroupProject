@@ -15,7 +15,6 @@ namespace Whisper.Editor
     {
         public const string Root = "Assets/_Project/Art/Sprites/chr_hushed_ca01";
         public const string PrefabPath = Root + "/ca01_character.prefab";
-        public const string ScenePath = "Assets/_Project/Scenes/CA01AnimationPreview.unity";
         [Serializable] public class ClipSpec { public string name, action, direction; public int count; public float fps; public bool loop; }
         [Serializable] public class Manifest { public ClipSpec[] clips; }
 
@@ -54,8 +53,7 @@ namespace Whisper.Editor
             go.AddComponent<SpriteRenderer>().sprite = initialSprite;
             go.AddComponent<Animator>().runtimeAnimatorController = controller;
             go.AddComponent<CA01CharacterVisual>(); go.AddComponent<YSortRenderer>();
-            var prefab = PrefabUtility.SaveAsPrefabAsset(go, PrefabPath); UnityEngine.Object.DestroyImmediate(go);
-            BuildPreview(prefab);
+            PrefabUtility.SaveAsPrefabAsset(go, PrefabPath); UnityEngine.Object.DestroyImmediate(go);
             AssetDatabase.SaveAssets();
             Debug.Log($"[CA01] rebuilt {clips.Count} current clips, controller and prefab.");
         }
@@ -103,27 +101,6 @@ namespace Whisper.Editor
                 }
             EditorUtility.SetDirty(controller); return controller;
         }
-        private static void BuildPreview(GameObject prefab)
-        {
-            // Rebuilding sprite assets must not replace an open, possibly edited preview scene.
-            var existing = SceneManager.GetSceneByPath(ScenePath);
-            if ((existing.IsValid() && existing.isLoaded) || File.Exists(ScenePath)) return;
-            var previous = SceneManager.GetActiveScene();
-            var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Additive);
-            SceneManager.SetActiveScene(scene);
-            var cameraGo = new GameObject("CA01 Preview Camera"); var camera = cameraGo.AddComponent<Camera>();
-            cameraGo.tag = "MainCamera"; cameraGo.transform.position = new Vector3(0,1.25f,-10);
-            camera.orthographic = true; camera.orthographicSize = 2.8125f;
-            camera.allowHDR = false; camera.allowMSAA = false;
-            camera.clearFlags = CameraClearFlags.SolidColor; camera.backgroundColor = new Color(0.055f,0.078f,0.125f);
-            var hero = (GameObject)PrefabUtility.InstantiatePrefab(prefab, scene);
-            var preview = new GameObject("Animation Preview Controls").AddComponent<CA01AnimationPreview>();
-            preview.character = hero.GetComponent<CA01CharacterVisual>();
-            EditorSceneManager.SaveScene(scene, ScenePath);
-            EditorSceneManager.CloseScene(scene, true); SceneManager.SetActiveScene(previous);
-        }
-        [MenuItem("Whisper/CA01/Open Animation Preview")]
-        public static void OpenPreview() { EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Additive); }
         [MenuItem("Whisper/CA01/Attach Visual To Selected Player")]
         public static void Attach()
         {

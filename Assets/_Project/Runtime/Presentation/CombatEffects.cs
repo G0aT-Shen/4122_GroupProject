@@ -12,7 +12,8 @@ namespace Whisper.Presentation
         {
             public SpriteRenderer renderer;
             public Sprite[] frames;
-            public float age, duration;
+            public float age, duration, frameRate;
+            public bool nativeLifeSteal;
             public bool live;
             public bool moving;
             public Vector3 start, end;
@@ -36,7 +37,11 @@ namespace Whisper.Presentation
         private readonly Number[] _numbers = new Number[12];
         private int _nextNumber;
         private GUIStyle _numberStyle;
-        private AudioSource _audio;
+        private const int AudioVoiceCount = 4;
+        private readonly AudioSource[] _audioVoices = new AudioSource[AudioVoiceCount];
+        private readonly long[] _audioVoiceOrder = new long[AudioVoiceCount];
+        private readonly int[] _audioVoiceStartedFrame = new int[AudioVoiceCount];
+        private long _audioSequence;
         private TidehookAudio _tidehookAudio;
         private float _ghostAt;
         public static bool ReducedMotion { get; private set; }
@@ -64,7 +69,12 @@ namespace Whisper.Presentation
                 _cameraImpulse=_viewCamera.GetComponent<CombatCameraImpulse>();
                 if(_cameraImpulse==null)_cameraImpulse=_viewCamera.gameObject.AddComponent<CombatCameraImpulse>();
             }
-            _audio=gameObject.AddComponent<AudioSource>(); _audio.playOnAwake=false; _audio.spatialBlend=0; _audio.volume=.48f;
+            for (int i=0;i<AudioVoiceCount;i++)
+            {
+                var source=gameObject.AddComponent<AudioSource>();
+                source.playOnAwake=false; source.spatialBlend=0; source.volume=.48f;
+                _audioVoices[i]=source; _audioVoiceStartedFrame[i]=-1;
+            }
             _tidehookAudio=GetComponent<TidehookAudio>();
             if(_tidehookAudio==null)_tidehookAudio=gameObject.AddComponent<TidehookAudio>();
             _root=new GameObject("Combat Effects Pool");
@@ -89,6 +99,7 @@ namespace Whisper.Presentation
         }
         private void OnDisable()
         {
+            StopAudioVoices();
             _tidehookAudio?.StopAll();
             _weaponTrail?.Clear();
             _dashTrail?.Clear();
@@ -104,13 +115,17 @@ namespace Whisper.Presentation
             }
             foreach(var number in _numbers)if(number!=null)number.live=false;
         }
-        private void OnDestroy() { if(_root!=null)Destroy(_root); }
+        private void OnDestroy()
+        {
+            foreach(var source in _audioVoices) if(source!=null) Destroy(source);
+            if(_root!=null)Destroy(_root);
+        }
         private void Update()
         {
             if(_controller.IsDashing && !ReducedMotion && Time.time>=_ghostAt && _hero!=null)
             {
                 _ghostAt=Time.time+.075f;
-                SpawnPixel("dust",transform.position,.18f,-2);
+                SpawnPixel("dash_dust",transform.position,.18f,-2);
             }
             foreach(var v in _pool)
             {
@@ -121,10 +136,18 @@ namespace Whisper.Presentation
                 if(v.moving)
                 {
                     var end=v.destination!=null?v.destination.position+v.destinationOffset:v.end;
-                    var p=Vector3.Lerp(v.start,end,1f-(1f-progress)*(1f-progress));
+                    var travel = 1f - (1f-progress)*(1f-progress);
+                    if (v.nativeLifeSteal)
+                    {
+                        // The upstream orbs already travel 103 pixels from wound to caster.
+                        // Register that baked trip to the two live anchors without resizing the art.
+                        end += new Vector3((v.renderer.flipX ? -103f : 103f) / 48f, 4f / 48f);
+                        travel = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(.36f, 1.3f, v.age));
+                    }
+                    var p=Vector3.Lerp(v.start,end,travel);
                     p.x=Mathf.Round(p.x*48)/48; p.y=Mathf.Round(p.y*48)/48; v.renderer.transform.position=p;
                 }
-                if(v.frames!=null && v.frames.Length>0)v.renderer.sprite=v.frames[Mathf.Min(v.frames.Length-1,(int)(progress*v.frames.Length))];
+                if(v.frames!=null && v.frames.Length>0)v.renderer.sprite=v.frames[Mathf.Min(v.frames.Length-1,(int)(v.age*v.frameRate))];
             }
             foreach(var number in _numbers)if(number.live){number.age+=Time.deltaTime;if(number.age>=.7f)number.live=false;}
             if(_shadow!=null && _hero!=null)_shadow.sortingOrder=_hero.sortingOrder-4;
@@ -133,11 +156,16 @@ namespace Whisper.Presentation
         {
             int order=20+(_hero!=null?Mathf.RoundToInt((_hero.transform.position.y-point.y)*100):0);
             SpawnPixel("impact",point+Vector2.up*.65f,.22f,order);
+            if(amount>=4)
+            {
+                var blood=SpawnPixel("blood_hit",point+Vector2.up*.55f,.24f,order-1);
+                if(blood!=null) blood.renderer.flipX=_attack.AttackDirection.x<0;
+            }
             ShowDamageNumber(point,amount);
         }
         private void OnImpact(float weight)
         {
-            Shake(Mathf.Lerp(.025f,.075f,weight));
+            Shake(Mathf.Lerp(.025f,.095f,weight));
             Play(Profile.impactSound,Mathf.Lerp(1.15f,.82f,weight));
         }
         private void OnDash()
@@ -154,14 +182,43 @@ namespace Whisper.Presentation
         }
         private void Play(AudioClip clip,float pitch)
         {
-            if(clip==null || _audio==null)return;
-            _audio.pitch=pitch;_audio.PlayOneShot(clip, PresentationSettings.EffectsVolume);
+            if(clip==null || !isActiveAndEnabled)return;
+            int index=-1;
+            for(int i=0;i<AudioVoiceCount;i++)
+            {
+                var candidate=_audioVoices[i];
+                // Reserve new voices for the entire frame: swing and impact can
+                // arrive before the audio device starts rendering either clip.
+                if(candidate!=null && !candidate.isPlaying && _audioVoiceStartedFrame[i]!=Time.frameCount)
+                { index=i; break; }
+            }
+            if(index<0)
+            {
+                // Bounded overload policy: only replace the oldest owned voice.
+                for(int i=0;i<AudioVoiceCount;i++)
+                    if(_audioVoices[i]!=null && (index<0 || _audioVoiceOrder[i]<_audioVoiceOrder[index])) index=i;
+            }
+            if(index<0)return;
+            var source=_audioVoices[index]; source.Stop();
+            source.clip=clip; source.pitch=pitch; source.volume=.48f*PresentationSettings.EffectsVolume;
+            _audioVoiceOrder[index]=++_audioSequence; _audioVoiceStartedFrame[index]=Time.frameCount;
+            source.Play();
+        }
+        private void StopAudioVoices()
+        {
+            for(int i=0;i<AudioVoiceCount;i++)
+            {
+                if(_audioVoices[i]!=null) { _audioVoices[i].Stop(); _audioVoices[i].clip=null; }
+                _audioVoiceStartedFrame[i]=-1;
+            }
         }
         public bool PlayLibraryEffect(string name, Vector2 position, float duration = .65f)
         {
             var frames = PixelVfxLibrary.Load(name);
             if (frames == null) return false;
-            Spawn(frames, position, duration, 24);
+            var visual = Spawn(frames, position, duration, 24);
+            var reviewed = ReviewedBlessingClips.Get(name);
+            if (reviewed != null) visual.frameRate = reviewed.fps * reviewed.duration / duration;
             return true;
         }
         public void ShowDamageNumber(Vector2 point,float amount)
@@ -173,6 +230,13 @@ namespace Whisper.Presentation
         {
             var frames=PixelVfxLibrary.Load(name); if(frames==null)return false;
             var visual=Spawn(frames,from,duration,24);
+            var reviewed = ReviewedBlessingClips.Get(name);
+            if (reviewed != null)
+            {
+                visual.frameRate = reviewed.fps * reviewed.duration / duration;
+                visual.nativeLifeSteal = reviewed.name == "life-steal";
+                if (visual.nativeLifeSteal) visual.renderer.flipX = from.x < to.x;
+            }
             visual.moving=true; visual.start=from; visual.end=to; visual.destination=destination;
             visual.destinationOffset=destination!=null?(Vector3)to-destination.position:Vector3.zero; return true;
         }
@@ -259,6 +323,7 @@ namespace Whisper.Presentation
         {
             if(frames==null || frames.Length==0)return null;
             var v=_pool[_next++%_pool.Length];
+            v.nativeLifeSteal=false;v.frameRate=frames.Length/duration;
             v.frames=frames;v.age=0;v.duration=duration;v.live=true;v.moving=false;v.destination=null;
             var t=v.renderer.transform;
             position.x=Mathf.Round(position.x*48)/48;position.y=Mathf.Round(position.y*48)/48;

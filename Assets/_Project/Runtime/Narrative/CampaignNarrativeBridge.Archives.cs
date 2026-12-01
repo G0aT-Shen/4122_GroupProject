@@ -13,6 +13,18 @@ namespace Whisper.Narrative
         public const string ReviewArchiveId = "home_investigation_review";
         private string _archiveMessage;
         private float _archiveMutationAt;
+        private bool _routeReadingPaid;
+        private int? _chartedDepartureSeed;
+        private int? _chartedRunSeed;
+        public bool RouteReadingVisible => _routeReadingPaid && InHome && Presenter.Archives?.IsOpen == true;
+        public bool HasRouteIntelFor(int seed) => InHome ? _chartedDepartureSeed == seed : _chartedRunSeed == seed;
+
+        internal void ApplyDepartureChart(int seed)
+        {
+            _chartedRunSeed = _chartedDepartureSeed == seed ? (int?)seed : null;
+            _chartedDepartureSeed = null;
+            _routeReadingPaid = false;
+        }
 
         private void AddHomeArchiveEntries(List<NarrativeArchiveView> entries)
         {
@@ -21,7 +33,7 @@ namespace Whisper.Narrative
             var state = Progress.State;
             var body = new StringBuilder();
             if (!string.IsNullOrEmpty(_archiveMessage)) body.Append(_archiveMessage).Append("\n\n");
-            if (state.RouteResearchUnlocked)
+            if (_routeReadingPaid)
             {
                 body.Append("潮蚀庭院出发。以下是下次出发的已知路线。\n\n");
                 var graph = RoomGraphGenerator.Generate(_campaign.NextDepartureSeed);
@@ -36,9 +48,9 @@ namespace Whisper.Narrative
                 body.Append("对照钟楼草图与带回的环境证据，整理下一次调查的房型、分支与休整位置。\n\n")
                     .Append("钟楼草图：").Append(Progress.HasArchive(NarrativeCatalog.ClocktowerSketch) ? "已收录" : "尚未收录")
                     .Append("\n证据条件：").Append(Progress.CanResearchRoute ? "已满足" : "尚未满足，需要至少一份环境证据")
-                    .Append($"\n整理费用：神谕残页 ×{NarrativeProgressService.RouteResearchCost}；现有 {state.OraclePages}。\n\n整理后永久解锁航路情报，出发前可随时在此查看。");
+                    .Append($"\n整理费用：神谕残页 ×{NarrativeProgressService.RouteResearchCost}；现有 {state.OraclePages}。\n\n每次查阅消耗 1 张残页。关闭档案后，再次查阅需重新付费。");
             }
-            entries.Add(new NarrativeArchiveView(RouteArchiveId, "潮蚀教区 · 航路", state.RouteResearchUnlocked ? "航路已整理" : "航路待整理",
+            entries.Add(new NarrativeArchiveView(RouteArchiveId, "潮蚀教区 · 航路", _routeReadingPaid ? "航路已整理" : "航路待整理",
                 body.ToString(), true, "route", ContentIconCatalog.Clue(NarrativeCatalog.ClocktowerSketch), true));
             if (state.BossDefeated)
                 entries.Add(new NarrativeArchiveView(ReviewArchiveId, "手记背页", state.InvestigationReviewed ? "已核对" : "等待核对",
@@ -52,7 +64,7 @@ namespace Whisper.Narrative
         private void RefreshArchiveActions()
         {
             if (Presenter.Archives?.IsOpen != true) return;
-            if (InHome && Presenter.Archives.SelectedId == RouteArchiveId && !Progress.State.RouteResearchUnlocked)
+            if (InHome && Presenter.Archives.SelectedId == RouteArchiveId && !_routeReadingPaid)
                 Presenter.SetArchiveActions(new NarrativeAction("research_route", "整理航路 · 1 残页",
                     Progress.CanResearchRoute && Progress.State.OraclePages >= NarrativeProgressService.RouteResearchCost));
             else if (InHome && Presenter.Archives.SelectedId == ReviewArchiveId)
@@ -70,8 +82,14 @@ namespace Whisper.Narrative
 
         private void ResearchRoute()
         {
-            if (!CanMutateArchive(RouteArchiveId) || Progress.State.RouteResearchUnlocked) return;
-            _archiveMessage = Progress.TryUnlockRouteResearch() ? "航路已整理并保存。" : ArchiveSaveFailure();
+            if (!CanMutateArchive(RouteArchiveId) || _routeReadingPaid) return;
+            if (Progress.TryPurchaseRouteReading())
+            {
+                _chartedDepartureSeed = _campaign.NextDepartureSeed;
+                _routeReadingPaid = true;
+                _archiveMessage = null;
+            }
+            else _archiveMessage = ArchiveSaveFailure();
             OpenArchives("route", RouteArchiveId);
         }
 

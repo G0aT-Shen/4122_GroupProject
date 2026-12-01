@@ -327,6 +327,7 @@ namespace Whisper.Levels
         {
             if (_san == null || _health == null) throw new InvalidOperationException("Campaign is not initialized.");
             if (Narrative != null && !Narrative.BeginRun(debugRun)) return false;
+            Narrative?.ApplyDepartureChart(seed);
             UnbindBlessings();
             _blessings = new BlessingService(BlessingCatalog.LoadDefault(), _san);
             _blessings.OfferChanged += OnBlessingOfferChanged;
@@ -477,6 +478,7 @@ namespace Whisper.Levels
                 _roomInstance.SetActive(false);
                 Destroy(_roomInstance);
             }
+            StartCoroutine(BishopResources.UnloadAfterRoomChange());
             var node = _graph.GetNode(id);
             _encounter = EncounterPlan.Create(runSeed, node);
             _currentNodeId = id;
@@ -799,6 +801,7 @@ namespace Whisper.Levels
             var count = _encounter.Waves[_wave - 1];
             var positions = boss ? new List<Vector2> { ToWorld(_room.markers.bishop.screenFootPx) } :
                 FindWaveSpawns(count, elite && _wave == 1);
+            ArrangeOpeningPatrol(positions);
             var clearPoints = RoomHasMist ? InteractionClearPoints() : null;
             for (var i = 0; i < positions.Count; i++)
             {
@@ -813,23 +816,12 @@ namespace Whisper.Levels
                     enemy.name = "金冠执事 · 一阶段";
                     enemy.AddComponent<HarborEnemy>().Configure("gold", _health);
                 }
-                else if (CurrentRoom == "combat" && _wave == 1 && i == positions.Count - 1)
-                {
-                    enemy.name = "蹼裔幼体";
-                    WebbedJuvenileAttack.TryAttach(enemy, _health);
-                }
-                else if (CurrentRoom == "combat" && _currentNodeId == _graph.MainPath[0] && _wave == 2 && i == 0)
-                {
-                    enemy.name = "海德拉产卵母体";
-                    enemy.AddComponent<HarborEnemy>().Configure("mother", _health, SpawnDreamMaggot);
-                }
                 else
                 {
-                    var poolIndex = CurrentRoom == "combat" && _wave == 1 ? i % 2 : i % 3;
-                    var kind = poolIndex switch { 0 => "drowned", 1 => "echo", _ => "webbed" };
-                    enemy.name = kind switch { "drowned" => "溺名者", "echo" => "雾礁应声者", _ => "蹼裔幼体" };
+                    var kind = _encounter.EnemyKind(_wave, i);
+                    enemy.name = kind switch { "drowned" => "溺名者", "echo" => "雾礁应声者", "mother" => "海德拉产卵母体", _ => "蹼裔幼体" };
                     if (kind == "webbed") WebbedJuvenileAttack.TryAttach(enemy, _health);
-                    else enemy.AddComponent<HarborEnemy>().Configure(kind, _health);
+                    else enemy.AddComponent<HarborEnemy>().Configure(kind, _health, kind == "mother" ? SpawnDreamMaggot : null);
                 }
                 RegisterEncounterEnemy(health);
                 MistRevealRoomContent.ConfigureEnemy(_roomInstance.transform, health, _health, _wave, i,
@@ -840,9 +832,32 @@ namespace Whisper.Levels
                     ActiveBoss.Initialize(_health);
                     BossTransitions?.Bind(ActiveBoss);
                 }
+                else if (_wave > 1) EnemyArrivalCue.Begin(enemy);
             }
             if (positions.Count == 0) { AdvanceClearedWave(); return; }
             Say(boss ? "潮蚀主教苏醒了" : _encounter.Name + " · 第 " + _wave + "/" + TotalWaves + " 波", 2.2f, boss || _wave == 1);
+        }
+
+        private void ArrangeOpeningPatrol(List<Vector2> positions)
+        {
+            if (positions.Count != _encounter.Waves[_wave - 1]) return;
+            // One representative encounter: melee pressure in front, ranged casters and the mother behind it.
+            // All positions already passed the same navigation, arrival-clearance and collision checks.
+            var origin = (Vector2)player.transform.position;
+            positions.Sort((a, b) => (a - origin).sqrMagnitude.CompareTo((b - origin).sqrMagnitude));
+            var sorted = positions.ToArray();
+            if (!_encounter.IsOpeningPatrol)
+            {
+                int near = 0, far = sorted.Length - 1;
+                for (int i = 0; i < positions.Count; i++)
+                {
+                    var kind = _encounter.EnemyKind(_wave, i);
+                    positions[i] = kind == "echo" || kind == "mother" ? sorted[far--] : sorted[near++];
+                }
+                return;
+            }
+            var order = _wave == 1 ? new[] { 1, 3, 2, 0 } : new[] { 4, 3, 0, 1, 2 };
+            for (var i = 0; i < order.Length; i++) positions[i] = sorted[order[i]];
         }
 
         private List<Vector2> FindWaveSpawns(int count, bool includesElite)
@@ -931,6 +946,7 @@ namespace Whisper.Levels
                 if (Array.Exists(colliders, collider => !collider.isTrigger)) continue;
                 var enemy = CreateEncounterEnemy(candidate, Mathf.Max(1, normalEnemyHealth / 3), drownedSprite, false, false);
                 enemy.name = "拉莱耶梦蛆";
+                enemy.AddComponent<SummonedEnemy>();
                 enemy.AddComponent<HarborEnemy>().Configure("dream", _health);
                 var health = enemy.GetComponent<Health>();
                 RegisterEncounterEnemy(health);
@@ -959,7 +975,9 @@ namespace Whisper.Levels
             if (enemy.TryGetComponent<HarborEnemy>(out var actor) && actor.BeginTransformation()) return;
             enemy.Died -= handler;
             _livingEnemies.Remove(enemy);
+            _blessingRuntime?.UnregisterEnemy(enemy);
             enemy.gameObject.SetActive(false);
+            if (enemy.TryGetComponent<SummonedEnemy>(out _)) Destroy(enemy.gameObject);
             if (_livingEnemies.Count > 0) return;
             AdvanceClearedWave();
         }
@@ -1219,8 +1237,13 @@ namespace Whisper.Levels
         {
             if (SanRecoveryVisit && _interruptedRoom?.NodeId == nodeId) return "返回中断处 · " + _interruptedRoom.Data.name;
             var name = RoomName(nodeId);
+            if (_graph.GetNode(nodeId).Depth == 5)
+            {
+                var kind = _graph.GetNode(nodeId).Kind;
+                name += kind == RoomKind.Combat || kind == RoomKind.Elite ? " · 高风险战斗" : " · 补给路线";
+            }
             if (nodeId == RoomGraph.BossId && _bossRecoveryOffered) name += " · 回稳至40后挑战";
-            if (Narrative?.Progress.State.RouteResearchUnlocked != true) return name;
+            if (Narrative?.HasRouteIntelFor(runSeed) != true) return name;
             var node = _graph.GetNode(nodeId);
             var successors = new List<string>();
             foreach (var id in node.Neighbors)
@@ -1273,6 +1296,7 @@ namespace Whisper.Levels
             _choices = Array.Empty<string>();
             _exitTriggers.Clear();
             if (_roomInstance != null) { _roomInstance.SetActive(false); Destroy(_roomInstance); }
+            StartCoroutine(BishopResources.UnloadAfterRoomChange());
             _roomInstance = new GameObject(HomeTitle + " · 海员检疫站");
             _room = null; _currentNodeId = null; CurrentRoomMetadata = null; _courtyard = null;
             _wave = 0; _encounter = null; RunCoins = 0; _victory = false; PostVictoryInvestigation = false; _presentationMenu = false; _coverArtwork = false;

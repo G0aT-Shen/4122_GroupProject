@@ -1,0 +1,140 @@
+{
+  "runsComplete": true,
+  "errors": [
+    "",
+    ""
+  ],
+  "note": "Single paired release runs, two encounters each, same 1280x720 device; controlled loading, not combat FPS or total GPU memory. Warm repeat reload cost and leaving collection spike are reported, not hidden.",
+  "samples": [
+    {
+      "sample": "run0-before-boss",
+      "operationMsBefore": 0.0,
+      "operationMsAfter": 0.0,
+      "largestObservedFrameMsBefore": 16.673002392053604,
+      "largestObservedFrameMsAfter": 16.6671983897686,
+      "texturesBefore": 518,
+      "texturesAfter": 518,
+      "cachedAttackFramesBefore": 0,
+      "cachedAttackFramesAfter": 0,
+      "unityAllocatedBytesBefore": 485785758,
+      "unityAllocatedBytesAfter": 485392542
+    },
+    {
+      "sample": "run0-entered-p1",
+      "operationMsBefore": 959.7417,
+      "operationMsAfter": 200.9336,
+      "largestObservedFrameMsBefore": 967.292070388794,
+      "largestObservedFrameMsAfter": 207.11180567741394,
+      "texturesBefore": 1717,
+      "texturesAfter": 785,
+      "cachedAttackFramesBefore": 1100,
+      "cachedAttackFramesAfter": 168,
+      "unityAllocatedBytesBefore": 495485086,
+      "unityAllocatedBytesAfter": 486572190
+    },
+    {
+      "sample": "run0-phase2",
+      "operationMsBefore": 248.42450000000002,
+      "operationMsAfter": 658.6005,
+      "largestObservedFrameMsBefore": 49.48030039668083,
+      "largestObservedFrameMsAfter": 38.91850262880325,
+      "texturesBefore": 1780,
+      "texturesAfter": 1304,
+      "cachedAttackFramesBefore": 1100,
+      "cachedAttackFramesAfter": 624,
+      "unityAllocatedBytesBefore": 502759661,
+      "unityAllocatedBytesAfter": 500465901
+    },
+    {
+      "sample": "run0-phase3",
+      "operationMsBefore": 261.9411,
+      "operationMsAfter": 704.8657000000001,
+      "largestObservedFrameMsBefore": 62.77479976415634,
+      "largestObservedFrameMsAfter": 44.143907725811005,
+      "texturesBefore": 1893,
+      "texturesAfter": 1893,
+      "cachedAttackFramesBefore": 1100,
+      "cachedAttackFramesAfter": 1100,
+      "unityAllocatedBytesBefore": 503939230,
+      "unityAllocatedBytesAfter": 503611550
+    },
+    {
+      "sample": "run0-after-leaving",
+      "operationMsBefore": 0.0,
+      "operationMsAfter": 0.0,
+      "largestObservedFrameMsBefore": 16.66709966957569,
+      "largestObservedFrameMsAfter": 102.48110443353653,
+      "texturesBefore": 1880,
+      "texturesAfter": 513,
+      "cachedAttackFramesBefore": 1100,
+      "cachedAttackFramesAfter": 0,
+      "unityAllocatedBytesBefore": 504070223,
+      "unityAllocatedBytesAfter": 501186639
+    },
+    {
+      "sample": "run1-before-boss",
+      "operationMsBefore": 0.0,
+      "operationMsAfter": 0.0,
+      "largestObservedFrameMsBefore": 16.709694638848305,
+      "largestObservedFrameMsAfter": 16.775304451584816,
+      "texturesBefore": 1892,
+      "texturesAfter": 525,
+      "cachedAttackFramesBefore": 1100,
+      "cachedAttackFramesAfter": 0,
+      "unityAllocatedBytesBefore": 504135838,
+      "unityAllocatedBytesAfter": 501186718
+    },
+    {
+      "sample": "run1-entered-p1",
+      "operationMsBefore": 7.1576,
+      "operationMsAfter": 133.339,
+      "largestObservedFrameMsBefore": 16.701601445674896,
+      "largestObservedFrameMsAfter": 134.68919694423676,
+      "texturesBefore": 1893,
+      "texturesAfter": 785,
+      "cachedAttackFramesBefore": 1100,
+      "cachedAttackFramesAfter": 168,
+      "unityAllocatedBytesBefore": 504266910,
+      "unityAllocatedBytesAfter": 501186718
+    },
+    {
+      "sample": "run1-phase2",
+      "operationMsBefore": 216.1345,
+      "operationMsAfter": 537.3276000000001,
+      "largestObservedFrameMsBefore": 16.6671983897686,
+      "largestObservedFrameMsAfter": 22.177699953317642,
+      "texturesBefore": 1893,
+      "texturesAfter": 1304,
+      "cachedAttackFramesBefore": 1100,
+      "cachedAttackFramesAfter": 624,
+      "unityAllocatedBytesBefore": 504266989,
+      "unityAllocatedBytesAfter": 502038765
+    },
+    {
+      "sample": "run1-phase3",
+      "operationMsBefore": 216.0293,
+      "operationMsAfter": 547.3015,
+      "largestObservedFrameMsBefore": 16.66729710996151,
+      "largestObservedFrameMsAfter": 32.34350308775902,
+      "texturesBefore": 1893,
+      "texturesAfter": 1893,
+      "cachedAttackFramesBefore": 1100,
+      "cachedAttackFramesAfter": 1100,
+      "unityAllocatedBytesBefore": 504266910,
+      "unityAllocatedBytesAfter": 503808158
+    },
+    {
+      "sample": "run1-after-leaving",
+      "operationMsBefore": 0.0,
+      "operationMsAfter": 0.0,
+      "largestObservedFrameMsBefore": 16.674702987074852,
+      "largestObservedFrameMsAfter": 102.44530439376831,
+      "texturesBefore": 1880,
+      "texturesAfter": 513,
+      "cachedAttackFramesBefore": 1100,
+      "cachedAttackFramesAfter": 0,
+      "unityAllocatedBytesBefore": 504266831,
+      "unityAllocatedBytesAfter": 501448783
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-02",
+  "baseBranch": "main",
+  "baseCommit": "4c06ceced93e04efd739e7a58f57348b72666691",
+  "build": {
+    "result": "Succeeded",
+    "unityVersion": "6000.6.2f1",
+    "errors": 0,
+    "warnings": 13,
+    "bytes": 3395532124,
+    "seconds": 79.2531131
+  },
+  "independentReview": "No missing references or assembly dependencies caused by test and preview removal. Required resource .meta files and fixed local package dependencies are present.",
+  "sourceTestsRemoved": true,
+  "testRecordsRetained": true,
+  "gddMainChapters": 11,
+  "runtimeStartup": {
+    "engineInitialized": true,
+    "managedExceptionMatches": 0,
+    "visibleWindowVerified": false,
+    "note": "Computer-use launch did not expose a targetable game window. The process exited cleanly in its log. No complete playthrough or listening review was performed."
+  },
+  "gitScope": "Source repository, complete GDD, production inputs, documentation and text/data verification records. Builds/Windows and the outer CourseReport folder are outside the tracked submission."
+}

@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using Whisper.Core;
 using Whisper.Levels;
 
@@ -18,6 +19,7 @@ namespace Whisper.Presentation
         private Health _bossHealth, _playerHealth;
         private Coroutine _routine;
         private int _highestPhase;
+        private bool _skipPending;
         public bool Busy { get; private set; }
         public bool RevealingWorld { get; private set; }
         public int MusicPhase { get; private set; }
@@ -62,6 +64,7 @@ namespace Whisper.Presentation
             if (Busy || _pending.Count == 0) return;
             // Own combat immediately, including subsequent damage in the same frame.
             Busy = true;
+            _boss.ResourcesPreparing = true;
             Movies.Cover(true);
             _boss.ResumeAfterSanCollapse();
             _campaign.ConsumePresentationInput();
@@ -78,13 +81,17 @@ namespace Whisper.Presentation
                 while (_pending.Count > 0)
                 {
                     var movie = _pending.Dequeue();
-                    MusicPhase = movie == "p2_to_p3" ? 3 : 2;
+                    int targetPhase = movie == "p2_to_p3" ? 3 : 2;
+                    // The opaque cover owns the load; skipping the film cannot expose unprepared combat.
+                    yield return _boss.PreparePhase(targetPhase);
+                    MusicPhase = targetPhase;
                     _campaign.Music?.RefreshEncounterCue();
                     yield return Movies.Play(movie, holdLast: true, resourceRoot: ResourceRoot, edgeFadeSeconds: EdgeFadeSeconds);
                     // Skip/failure also closes to black; queued movies never expose combat between films.
                     if (!Movies.Opaque) yield return Movies.FadeCover(1, EdgeFadeSeconds);
                     else yield return null;
                 }
+                _boss.ResourcesPreparing = false;
                 RevealingWorld = true;
                 _campaign.Narrative?.PresentBossPhaseAfterTransition();
                 // Let the new phase dialogue render behind the opaque cut before revealing it.
@@ -103,14 +110,28 @@ namespace Whisper.Presentation
             if (!Busy) return;
             if (_boss == null || !_boss.isActiveAndEnabled || _bossHealth.IsDead || _playerHealth.IsDead)
                 Unbind();
-            else _campaign.ConsumePresentationInput();
+            else
+            {
+                // A single skip during resource preparation must survive until the decoder starts.
+                if (!Movies.Busy && ((Keyboard.current?.escapeKey.wasPressedThisFrame ?? false) ||
+                    (Gamepad.current?.buttonEast.wasPressedThisFrame ?? false))) _skipPending = true;
+                if (_skipPending && Movies.Busy) { Movies.Skip(); _skipPending = false; }
+                _campaign.ConsumePresentationInput();
+            }
         }
 
-        public void Skip() => Movies.Skip();
+        public void Skip()
+        {
+            if (!Busy) return;
+            if (Movies.Busy) Movies.Skip();
+            else _skipPending = true;
+        }
 
         private void Finish(bool completed)
         {
             Busy = false;
+            _skipPending = false;
+            if (_boss != null) _boss.ResourcesPreparing = false;
             RevealingWorld = false;
             _pending.Clear();
             Movies.Cancel();

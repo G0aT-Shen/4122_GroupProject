@@ -32,6 +32,7 @@ namespace Whisper.Presentation
     /// <summary>Canvas presentation of narrative data; the campaign owns pause and progression.</summary>
     public sealed partial class NarrativePresenter : MonoBehaviour
     {
+        private const int NormalSortingOrder = 150, ArchiveSortingOrder = 250;
         private DrownedPortCampaign _campaign;
         private CampaignHudController _campaignHud;
         private HomeCanvasPanel _panel;
@@ -116,7 +117,7 @@ namespace Whisper.Presentation
         {
             _root = (RectTransform)transform;
             _panel = gameObject.AddComponent<HomeCanvasPanel>();
-            _panel.Initialize(() => Request("close"), 150);
+            _panel.Initialize(() => Request("close"), NormalSortingOrder);
             _panel.ExternalNavigation = true;
             _panel.SetCloseLabel("Esc  /  返回");
             _canvas = GetComponent<Canvas>();
@@ -178,7 +179,7 @@ namespace Whisper.Presentation
         {
             Initialize();
             _homeVisible = visible;
-            _nearbyHint = interactionHint ?? "";
+            _nearbyHint = _campaign?.PlayerInput?.PresentHint(interactionHint) ?? interactionHint ?? "";
             RefreshVisibility();
         }
 
@@ -332,16 +333,22 @@ namespace Whisper.Presentation
             ReserveHudSubtitleSpace();
         }
 
+        internal bool DefeatRecordActive => _campaignHud != null && _campaignHud.Ready && _campaignHud.isActiveAndEnabled &&
+            _campaign != null && !_campaign.InHome && _campaign.PlayerHealth != null && _campaign.PlayerHealth.IsDead;
+
         private void RefreshVisibility()
         {
             if (_root == null) return;
+            // A seated ferry film is held at 200; interactive archives must render and raycast above it.
+            var order = _archives?.IsOpen == true ? ArchiveSortingOrder : NormalSortingOrder;
+            if (_canvas.sortingOrder != order) _canvas.sortingOrder = order;
             var blocked = MenuOpen || (_campaign != null && ((_campaign.StartMenu?.IsOpen ?? false) ||
                 (_campaign.Narrative?.MenuOpen ?? false) || (_campaign.Narrative?.Travelling ?? false) ||
                 _campaign.BlessingChoiceOpen || _campaign.BlessingPresentationActive || _campaign.RoomChoiceOpen ||
                 _campaign.RoomSupplyOpen || _campaign.PresentationMenuOpen || _campaign.DebugPanelOpen));
             Show(_home, _homeVisible && !blocked);
             Show(_prompt, _homeVisible && !blocked && !string.IsNullOrEmpty(_nearbyHint));
-            var subtitleBlocked = MenuOpen || (_campaign != null && ((_campaign.StartMenu?.IsOpen ?? false) ||
+            var subtitleBlocked = DefeatRecordActive || MenuOpen || (_campaign != null && ((_campaign.StartMenu?.IsOpen ?? false) ||
                 (_campaign.Narrative?.Travelling ?? false) || _campaign.BlessingPresentationActive ||
                 (_campaign.PresentationMenuOpen || _campaign.DebugPanelOpen)));
             Show(_subtitle, SubtitleVisible && !_bossDialogueActive && !subtitleBlocked);
@@ -356,7 +363,7 @@ namespace Whisper.Presentation
             }
             else BossDialogueView?.Hide();
             bool victoryModal = _campaign != null && _campaign.Victory && !_campaign.PostVictoryInvestigation;
-            Show(_return.transform, _returnAvailable && !blocked && !victoryModal);
+            Show(_return.transform, _returnAvailable && !blocked && !victoryModal && !DefeatRecordActive);
             Show(_archive.transform, !blocked && !_bossDialogueActive && (_campaign == null || (!_campaign.InHome &&
                 !_campaign.PlayerHealth.IsDead && !_campaign.Victory && !_campaign.InBossFight && !_campaign.UsesCompactRoomHud)));
         }

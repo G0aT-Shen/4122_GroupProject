@@ -24,6 +24,12 @@ namespace Whisper.Enemy
             foreach (var hit in _hits) if (Wall(hit.collider)) return true;
             return false;
         }
+        public float VisibleRange(Vector2 from, Vector2 direction, float range)
+        {
+            Physics2D.Raycast(from, direction, Filter, _hits, range);
+            foreach (var hit in _hits) if (Wall(hit.collider)) range = Mathf.Min(range, hit.distance);
+            return range;
+        }
         private bool Clear(Vector2 point, float radius)
         {
             if (_navigation != null && _navigation.IsConfigured && !_navigation.IsWalkable(point, radius)) return false;

@@ -26,6 +26,8 @@ namespace Whisper.Presentation
         public static float AmbienceVolume => ReadVolume("Ambience", .7f);
         public static float VoiceVolume => ReadVolume("Voice", .8f);
         public static bool ScreenShake => PlayerPrefs.GetInt(Prefix + "Shake", 1) != 0;
+        public static bool LargeText => PlayerPrefs.GetInt(Prefix + "LargeText", 0) != 0;
+        public static void SetLargeText(bool enabled) { PlayerPrefs.SetInt(Prefix + "LargeText", enabled ? 1 : 0); PlayerPrefs.Save(); Changed?.Invoke(); }
         public static SanEffectIntensity SanIntensity => (SanEffectIntensity)Mathf.Clamp(PlayerPrefs.GetInt(Prefix + "San", 2), 0, 2);
 
         private static float ReadVolume(string key, float fallback)

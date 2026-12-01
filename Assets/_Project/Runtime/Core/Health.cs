@@ -5,6 +5,12 @@ namespace Whisper.Core
 {
     public enum DamageKind { Unspecified, Direct, Burn, Splash }
 
+    public enum FatalAttack
+    {
+        Unknown, Contact, JuvenileClaw, DrownedStrike, DreamBite, EchoWave, EchoOrb, GoldFirst, GoldSecond,
+        BishopSweep, BishopThrust, BishopBrine, BishopDoubleSweep, BishopTentacle, BishopClaw, BishopPounce
+    }
+
     public sealed class DamageRequest
     {
         public float Amount;
@@ -37,6 +43,7 @@ namespace Whisper.Core
         public int BaseMaximum => maxHealth;
         public int Current => Mathf.CeilToInt(Mathf.Max(0, ExactCurrent - .0001f));
         public float ExactCurrent { get; private set; }
+        public FatalAttack LastFatalAttack { get; private set; }
         public bool IsDead { get; private set; }
         private float _invulnerableUntil;
         private float _dashInvulnerableUntil;
@@ -64,6 +71,7 @@ namespace Whisper.Core
             Max = Mathf.Max(1, Mathf.RoundToInt(maxHealth * _maximumMultiplier));
             ExactCurrent = Max;
             IsDead = false;
+            LastFatalAttack = FatalAttack.Unknown;
             _invulnerableUntil = 0;
             _dashInvulnerableUntil = 0;
             Changed?.Invoke(Current, Max);
@@ -90,7 +98,7 @@ namespace Whisper.Core
 
         public bool TryApplyDamage(int amount) => TryApplyDamage((float)amount);
 
-        public bool TryApplyDamage(float amount, Health source = null, DamageKind kind = DamageKind.Unspecified)
+        public bool TryApplyDamage(float amount, Health source = null, DamageKind kind = DamageKind.Unspecified, FatalAttack attack = FatalAttack.Unknown)
         {
             if (IsDead || amount <= 0 || float.IsNaN(amount) || float.IsInfinity(amount) || IsInvulnerable)
             {
@@ -104,6 +112,7 @@ namespace Whisper.Core
             ExactCurrent = Mathf.Max(0, ExactCurrent - loss);
             if (ExactCurrent < .0001f) ExactCurrent = 0;
             IsDead = ExactCurrent == 0;
+            if (IsDead) LastFatalAttack = attack;
             // Accepted shield hits still interrupt and feed damage feedback.
             Damaged?.Invoke(Mathf.CeilToInt(loss + Mathf.Max(0, request.Absorbed)));
             Changed?.Invoke(Current, Max);

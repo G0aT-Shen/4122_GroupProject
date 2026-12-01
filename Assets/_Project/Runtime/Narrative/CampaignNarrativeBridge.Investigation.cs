@@ -64,6 +64,8 @@ namespace Whisper.Narrative
         public void RefreshInvestigationClues()
         {
             if (InHome || _campaign.CurrentRoomObject == null || _campaign.SanRecoveryVisit) return;
+            if (_roomClue == NarrativeCatalog.MedicalNotes && Progress.HasArchive(_roomClue))
+                ClearRoomClue();
             _investigations ??= InvestigationCatalog.LoadDefault(_catalog);
             _lastPostVictory = _campaign.PostVictoryInvestigation;
             var network = _campaign.CurrentRoomObject.GetComponent<ChapelPipeNetwork>();

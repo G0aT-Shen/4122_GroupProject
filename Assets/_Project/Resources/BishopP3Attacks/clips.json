@@ -459,7 +459,9 @@
         }
       ],
       "widthPixels": 151,
-      "heightPixels": 47
+      "heightPixels": 47,
+      "pixelfx": "water/ripples",
+      "upstream": "5294518ce7c72e48b6100a744596e0acf57f2826"
     },
     {
       "key": "fx_impact",
@@ -481,7 +483,10 @@
         }
       ],
       "widthPixels": 194,
-      "heightPixels": 115
+      "heightPixels": 115,
+      "pixelfx": "impacts/ground-slam",
+      "upstream": "5294518ce7c72e48b6100a744596e0acf57f2826"
     }
-  ]
+  ],
+  "effectProvenance": "PixelFX MIT 5294518ce7c72e48b6100a744596e0acf57f2826; actor clips and gameplay part timing retained."
 }

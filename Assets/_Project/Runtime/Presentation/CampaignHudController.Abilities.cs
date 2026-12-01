@@ -32,6 +32,7 @@ namespace Whisper.Presentation
                 Place(ink.rectTransform, Vector2.zero, Vector2.one, Vector2.one, -Vector2.one);
                 _key = CanvasUi.Text("Key", ink.transform, "", 18, CanvasUi.Paper);
                 _key.alignment = TextAlignmentOptions.Center;
+                _key.enableAutoSizing = true; _key.fontSizeMin = 8; _key.fontSizeMax = 18;
             }
 
             internal void Refresh(bool owned, bool acceptsInput, bool available, string key, int slot)

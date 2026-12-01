@@ -137,6 +137,8 @@ namespace Whisper.Narrative
             if (!SettleRun(_pendingEndReason ?? NarrativeRunEndReason.Interrupted)) return false;
             if (!debugRun && !Progress.BeginRun()) { ShowSaveError(); return false; }
             CancelMoviesForWorldChange();
+            _defeatRunId = null;
+            NewDefeatArchive = null;
             _debugRun = debugRun;
             _debugGodProgress = debugRun ? new NarrativeProgressService(new SessionProgressStore(Progress.State)) : null;
             Facilities?.Close();
@@ -267,7 +269,7 @@ namespace Whisper.Narrative
                 Presenter.HandleMenuInput(keyboard);
                 return true;
             }
-            if (_campaign.PresentationMenuOpen || _campaign.DebugPanelOpen) return false;
+            if (Presenter.DefeatRecordActive || _campaign.PresentationMenuOpen || _campaign.DebugPanelOpen) return false;
             if (_campaign.BlessingChoiceOpen || _campaign.BlessingPresentationActive) return false;
             if (_campaign.PlayerInput.ArchivesPressed)
             {
@@ -362,7 +364,7 @@ namespace Whisper.Narrative
         public void RoomEntered(string kind, string node)
         {
             CancelMoviesForWorldChange();
-            _roomClue = null; _clueMarker = null;
+            ClearRoomClue();
             ResetInvestigationRoom();
             ClearBossWords();
             // Ambient lines belong to their scene; important queued lines survive modal screens only.
@@ -370,13 +372,15 @@ namespace Whisper.Narrative
             if (_current != null && !_current.Important && _current.Node != node) ClearCurrent();
             if (kind == "boss")
             {
-                Collect("evidence_chapel_margin");
-                SetRoomClue("evidence_chapel_margin");
+                var firstVisit = !Progress.HasArchive(NarrativeCatalog.ChapelMargin);
+                Collect(NarrativeCatalog.ChapelMargin);
+                if (firstVisit) SetRoomClue(NarrativeCatalog.ChapelMargin);
                 _bossDialoguePhase = System.Math.Max(1, _bossDialoguePhase);
                 _bossExchangeStage = Progress.State.StoryStage;
                 QueueBossBeat("Arrival");
             }
-            else if (kind == "rest") SetRoomClue("evidence_medical_notes");
+            else if (kind == "rest" && !Progress.HasArchive(NarrativeCatalog.MedicalNotes))
+                SetRoomClue(NarrativeCatalog.MedicalNotes);
             RefreshInvestigationClues();
         }
 
@@ -398,7 +402,8 @@ namespace Whisper.Narrative
 
         public void RoomCleared(string kind, string node)
         {
-            if (kind == "rest") ExamineEvidence("evidence_medical_notes");
+            if (kind == "rest" && !Progress.HasArchive(NarrativeCatalog.MedicalNotes))
+                ExamineEvidence(NarrativeCatalog.MedicalNotes);
             if (kind == "boss")
             {
                 if (!_debugRun) SettleRun(NarrativeRunEndReason.Victory);
@@ -420,11 +425,21 @@ namespace Whisper.Narrative
             if (first && Progress.State.BossDefeated) Queue("fragment_03", true);
         }
 
+        private string _defeatRunId;
+        public bool HasDefeatReceipt => !string.IsNullOrEmpty(_defeatRunId) && Progress.State.LastRunId == _defeatRunId &&
+            Progress.State.LastRunEndReason == NarrativeRunEndReason.Death.ToString();
+        public string NewDefeatArchive { get; private set; }
+
         public void PlayerDied()
         {
             if (InHome) return;
+            _defeatRunId = _debugRun ? null : Progress.State.ActiveRunId;
+            NewDefeatArchive = null;
             var before = Progress.State.DeathCount;
+            string fragment = before == 0 ? NarrativeCatalog.Fragment01 : before == 1 ? NarrativeCatalog.Fragment02 : null;
+            bool previouslyOwned = fragment != null && Progress.HasArchive(fragment);
             if (!_debugRun) SettleRun(NarrativeRunEndReason.Death);
+            if (HasDefeatReceipt && fragment != null && !previouslyOwned && Progress.HasArchive(fragment)) NewDefeatArchive = fragment;
             ClearLines(); Queue("run_death", true);
             if (Progress.State.DeathCount > before && Progress.State.DeathCount <= 2)
                 Queue(Progress.State.DeathCount == 1 ? "fragment_01" : "fragment_02", true);
@@ -468,18 +483,28 @@ namespace Whisper.Narrative
             InvestigationArtifactView.Install(_clueMarker, "paper", false, _campaign, id);
         }
 
+        private void ClearRoomClue()
+        {
+            _roomClue = null;
+            if (_clueMarker != null)
+            {
+                _clueMarker.SetActive(false);
+                Destroy(_clueMarker);
+            }
+            _clueMarker = null;
+        }
+
         public bool TryRoomClueInteraction()
         {
             if (Travelling) return false;
             if (string.IsNullOrEmpty(_roomClue) || Vector2.Distance(_campaign.PlayerObject.transform.position, _cluePoint) > 1.9f)
                 return TryInvestigationInteraction();
-            ExamineEvidence(_roomClue);
             var archiveId = _roomClue;
-            if (Progress.HasArchive(archiveId)) PresentInvestigation(() => OpenArchive(archiveId));
-            if (Progress.HasArchive(_roomClue))
+            ExamineEvidence(archiveId);
+            if (Progress.HasArchive(archiveId))
             {
-                _roomClue = null;
-                if (_clueMarker != null) Destroy(_clueMarker);
+                ClearRoomClue();
+                PresentInvestigation(() => OpenArchive(archiveId));
             }
             return true;
         }
@@ -561,10 +586,10 @@ namespace Whisper.Narrative
 
         private void OpenLamp()
         {
-            var upgraded = Progress.State.SanUpgrade > 0;
-            OpenPanel("潮灯", upgraded ? "灯架上的新铜线已经固定。\n\n理智上限成长 +5，下一局生效。" :
-                $"一截干燥的灯芯放在灯罩旁。\n\n添灯芯：1 张神谕残页，永久理智上限 +5。\n现有残页：{Progress.State.OraclePages}",
-                new NarrativeAction("buy_san", upgraded ? "灯芯已添" : "添灯芯 · 1 残页", !upgraded && Progress.State.OraclePages >= 1));
+            var level = Progress.State.SanUpgrade;
+            var cost = Progress.NextSanUpgradeCost;
+            OpenPanel("潮灯", $"灯芯等级：{level}\n下次出发理智上限：{Progress.NextRunSanMaximum}\n现有残页：{Progress.State.OraclePages}",
+                new NarrativeAction("buy_san", $"添灯芯 · {cost} 残页", Progress.State.OraclePages >= cost));
         }
 
         private void OpenDeparture()
@@ -579,6 +604,7 @@ namespace Whisper.Narrative
         {
             if (Presenter.Archives?.IsOpen != true)
             {
+                _routeReadingPaid = false;
                 _archiveReturnPage = Facilities?.MenuOpen == true ? Facilities.CurrentPage : null;
                 _archiveMessage = null;
             }
@@ -611,6 +637,7 @@ namespace Whisper.Narrative
             if (entry == null || !Progress.HasArchive(id)) return;
             if (Presenter.Archives?.IsOpen != true) { OpenArchives(null, id); return; }
             if (!_debugRun && !Progress.IsRead(id) && !Progress.MarkRead(id) && !string.IsNullOrEmpty(Progress.LastError)) ShowSaveError();
+            if (id == _roomClue && Progress.IsRead(id)) ClearRoomClue();
             Presenter.SelectArchive(id, Progress.IsRead(id));
             RefreshArchiveActions();
         }
@@ -643,7 +670,9 @@ namespace Whisper.Narrative
             }
             switch (action)
             {
-                case "archive_route": OpenArchives("route", RouteArchiveId); break;
+                case "archive_route":
+                    if (InHome && HasRouteIntelFor(_campaign.NextDepartureSeed)) OpenArchives("route", RouteArchiveId);
+                    break;
                 case "research_route": ResearchRoute(); break;
                 case "review_investigation": ReviewInvestigationInArchives(); break;
                 case "boss_next":

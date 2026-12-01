@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using Whisper.Enemy;
@@ -26,34 +27,49 @@ namespace Whisper.Presentation
         }
         private static Dictionary<string, Clip> _clips;
         private static bool _ready;
+        private static int _generation;
+        public static bool IsLoaded => _ready;
+        public static void Release() { _generation++; _clips = null; _ready = false; }
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        private static void Reset() { _clips = null; _ready = false; }
+        private static void Reset() => Release();
         public static string Name(BishopAttackKind kind) => kind == BishopAttackKind.Sweep ? "sweep" :
             kind == BishopAttackKind.Thrust ? "thrust" : "brine_cast";
         public static bool Ready
         {
             get
             {
-                if (_clips != null) return _ready;
-                _clips = new Dictionary<string, Clip>();
-                var json = Resources.Load<TextAsset>("BishopP1Attacks/clips");
-                if (json == null) return false;
-                var manifest = JsonUtility.FromJson<Manifest>(json.text);
-                if (manifest?.clips == null || manifest.clips.Length != 9) return false;
-                foreach (var clip in manifest.clips)
-                {
-                    var key = clip.attack + "_" + clip.direction;
-                    clip.Frames = Resources.LoadAll<Sprite>("BishopP1Attacks/" + key);
-                    Array.Sort(clip.Frames, (a, b) => string.CompareOrdinal(a.name, b.name));
-                    if (clip.frameCount != clip.Frames.Length || clip.frameCount != clip.windupFrames + clip.activeFrames + clip.recoveryFrames ||
-                        clip.windup <= 0 || clip.active <= 0 || clip.recovery <= 0) return false;
-                    _clips.Add(key, clip);
-                }
-                foreach (var attack in new[] { "sweep", "thrust", "brine_cast" })
-                    foreach (var direction in new[] { "n", "s", "e" })
-                        if (!_clips.ContainsKey(attack + "_" + direction)) return false;
-                return _ready = true;
+                if (!_ready) { var load = Prepare(); while (load.MoveNext()) { } }
+                return _ready;
             }
+        }
+
+        // One authored clip per frame under the transition cover. Publish only a complete cache.
+        public static IEnumerator Prepare()
+        {
+            if (_ready) yield break;
+            int generation = _generation;
+            var clips = new Dictionary<string, Clip>();
+            var json = Resources.Load<TextAsset>("BishopP1Attacks/clips");
+            if (json == null) yield break;
+            var manifest = JsonUtility.FromJson<Manifest>(json.text);
+            if (manifest?.clips == null || manifest.clips.Length != 9) yield break;
+            foreach (var clip in manifest.clips)
+            {
+                var key = clip.attack + "_" + clip.direction;
+                clip.Frames = Resources.LoadAll<Sprite>("BishopP1Attacks/" + key);
+                Array.Sort(clip.Frames, (a, b) => string.CompareOrdinal(a.name, b.name));
+                if (clip.frameCount != clip.Frames.Length || clip.frameCount != clip.windupFrames + clip.activeFrames + clip.recoveryFrames ||
+                    clip.windup <= 0 || clip.active <= 0 || clip.recovery <= 0) yield break;
+                clips.Add(key, clip);
+                yield return null;
+                if (generation != _generation) yield break;
+            }
+            foreach (var attack in new[] { "sweep", "thrust", "brine_cast" })
+                foreach (var direction in new[] { "n", "s", "e" })
+                    if (!clips.ContainsKey(attack + "_" + direction)) yield break;
+            if (generation != _generation) yield break;
+            _clips = clips;
+            _ready = true;
         }
         public static Clip Get(BishopAttackKind kind, string direction) => Ready &&
             _clips.TryGetValue(Name(kind) + "_" + (direction == "w" ? "e" : direction), out var clip) ? clip : null;

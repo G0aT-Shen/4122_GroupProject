@@ -51,7 +51,7 @@ namespace Whisper.Enemy
             }
 
             var before=targetHealth.ExactCurrent;
-            if (targetHealth.TryApplyDamage(damage) && targetHealth.ExactCurrent<before) _sanTransactions?.EnemyHit(_elite);
+            if (targetHealth.TryApplyDamage(damage, _health, DamageKind.Direct, FatalAttack.Contact) && targetHealth.ExactCurrent<before) _sanTransactions?.EnemyHit(_elite);
         }
     }
 }

@@ -19,6 +19,11 @@ namespace Whisper.Presentation
         private int _combatResumeSample;
         private float _fadeElapsed, _duckDb;
         private bool _bound, _fading;
+        public const float VeilLoopCrossfadeSeconds = 1.2f;
+        private bool _loopScheduled;
+        private int _loopDeck;
+        private double _loopStart;
+        public int LoopTransitions { get; private set; }
 
         public CampaignMusicCue CurrentCue { get; private set; }
         public AudioSource ActiveSource => _active >= 0 ? _sources[_active] : null;
@@ -98,6 +103,9 @@ namespace Whisper.Presentation
         private void SelectCue(CampaignMusicCue cue)
         {
             if (cue == CurrentCue) return;
+            if (_loopScheduled && AudioSettings.dspTime < _loopStart)
+            { _sources[_loopDeck].Stop(); _sources[_loopDeck].clip = null; _weights[_loopDeck] = 0; }
+            _loopScheduled = false;
             var next = -1;
             if (cue != CampaignMusicCue.None)
             {
@@ -116,6 +124,7 @@ namespace Whisper.Presentation
                         RememberCombatPosition(_sources[next]);
                         _sources[next].Stop();
                         _sources[next].clip = clip;
+                        _sources[next].loop = cue != CampaignMusicCue.BossTransformed;
                         _sources[next].volume = 0;
                         _weights[next] = 0;
                         if (cue == CampaignMusicCue.Combat)
@@ -141,6 +150,7 @@ namespace Whisper.Presentation
             if (!_bound || _campaign == null) return;
             SelectCue(DesiredCue());
             var delta = Time.unscaledDeltaTime;
+            UpdateVeilLoop();
             if (_fading)
             {
                 _fadeElapsed += delta;
@@ -169,6 +179,34 @@ namespace Whisper.Presentation
             ApplyVolumes();
         }
 
+        private void UpdateVeilLoop()
+        {
+            if (CurrentCue != CampaignMusicCue.BossTransformed || _active < 0 || _fading) return;
+            var active = _sources[_active];
+            if (active.clip == null) return;
+            // Recover if the app stopped updating long enough to miss the scheduling window.
+            // Streaming clips can return to Unloaded after Stop; Play requests their stream again.
+            if (!_loopScheduled && !active.isPlaying) active.Play();
+            if (!_loopScheduled)
+            {
+                double remaining = active.clip.length - active.time;
+                if (remaining > VeilLoopCrossfadeSeconds + 2 || remaining <= 0) return;
+                _loopDeck = 1 - _active;
+                var next = _sources[_loopDeck]; next.Stop(); next.clip = active.clip; next.loop = false; next.volume = 0;
+                _weights[_loopDeck] = 0;
+                _loopStart = AudioSettings.dspTime + System.Math.Max(.05, remaining - VeilLoopCrossfadeSeconds);
+                next.timeSamples = 0; next.PlayScheduled(_loopStart); _loopScheduled = true;
+            }
+            if (AudioSettings.dspTime < _loopStart) return;
+            float t = Mathf.Clamp01((float)((AudioSettings.dspTime - _loopStart) / VeilLoopCrossfadeSeconds));
+            // Equal-power fade keeps unrelated tail/head material from dipping through the seam.
+            _weights[_active] = Mathf.Cos(t * Mathf.PI * .5f);
+            _weights[_loopDeck] = Mathf.Sin(t * Mathf.PI * .5f);
+            if (t < 1) return;
+            active.Stop(); active.clip = null; _weights[_active] = 0;
+            _active = _loopDeck; _loopScheduled = false; LoopTransitions++;
+        }
+
         private void ApplyVolumes()
         {
             var gain = PresentationSettings.MusicVolume * Mathf.Pow(10f, _duckDb / 20f);
@@ -191,6 +229,7 @@ namespace Whisper.Presentation
                 _weights[i] = _from[i] = 0;
             }
             _active = -1;
+            _loopScheduled = false;
             _fading = false;
             CurrentCue = CampaignMusicCue.None;
         }

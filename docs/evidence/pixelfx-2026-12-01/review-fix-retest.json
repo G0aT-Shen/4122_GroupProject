@@ -1,0 +1,202 @@
+{
+    "passed": 39,
+    "failed": 0,
+    "skipped": 0,
+    "cases": [
+        {
+            "name": "Whisper.Tests.PlayMode.BishopP2AttackPlayModeTests.AuthoredFramesKeepPivotAndWestMirrorsEast",
+            "status": "Passed",
+            "message": ""
+        },
+        {
+            "name": "Whisper.Tests.PlayMode.BishopP2AttackPlayModeTests.BellRequiresReachableActualCover",
+            "status": "Passed",
+            "message": ""
+        },
+        {
+            "name": "Whisper.Tests.PlayMode.BishopP2AttackPlayModeTests.DashInvulnerabilityPreventsHealthAndSanForBothSwings",
+            "status": "Passed",
+            "message": ""
+        },
+        {
+            "name": "Whisper.Tests.PlayMode.BishopP2AttackPlayModeTests.DisablingTheBossCancelsTheMarkedTentacle",
+            "status": "Passed",
+            "message": ""
+        },
+        {
+            "name": "Whisper.Tests.PlayMode.BishopP2AttackPlayModeTests.DoubleSweepHasTwoDistinctHitsAndAnEmptyGap",
+            "status": "Passed",
+            "message": ""
+        },
+        {
+            "name": "Whisper.Tests.PlayMode.BishopP2AttackPlayModeTests.ExposedBellCostsSanOnceWithoutHealthDamage",
+            "status": "Passed",
+            "message": ""
+        },
+        {
+            "name": "Whisper.Tests.PlayMode.BishopP2AttackPlayModeTests.NarrowRoomRejectsTideThatWouldRemoveTheDryRoute",
+            "status": "Passed",
+            "message": ""
+        },
+        {
+            "name": "Whisper.Tests.PlayMode.BishopP2AttackPlayModeTests.PauseFreezesActionAndSanRecoveryClearsItWithGrace",
+            "status": "Passed",
+            "message": ""
+        },
+        {
+            "name": "Whisper.Tests.PlayMode.BishopP2AttackPlayModeTests.PhaseThreeImmediatelyClearsWaterAndPlayerSlow",
+            "status": "Passed",
+            "message": ""
+        },
+        {
+            "name": "Whisper.Tests.PlayMode.BishopP2AttackPlayModeTests.RealPillarBlocksBellSanDamage",
+            "status": "Passed",
+            "message": ""
+        },
+        {
+            "name": "Whisper.Tests.PlayMode.BishopP2AttackPlayModeTests.SecondSwingKeepsItsFacingAndCannotHitBehind",
+            "status": "Passed",
+            "message": ""
+        },
+        {
+            "name": "Whisper.Tests.PlayMode.BishopP2AttackPlayModeTests.TentacleHitsOnlyAfterEmergingAndOnlyOnce",
+            "status": "Passed",
+            "message": ""
+        },
+        {
+            "name": "Whisper.Tests.PlayMode.BishopP2AttackPlayModeTests.TentacleLocksTheMarkedPointAndCanBeWalkedOutOf",
+            "status": "Passed",
+            "message": ""
+        },
+        {
+            "name": "Whisper.Tests.PlayMode.BishopP2AttackPlayModeTests.TideExpiresAndRemovesItsModifier",
+            "status": "Passed",
+            "message": ""
+        },
+        {
+            "name": "Whisper.Tests.PlayMode.BishopP2AttackPlayModeTests.TideSlowsOnlyInsideItsFootprintAndAddsNoDamage",
+            "status": "Passed",
+            "message": ""
+        },
+        {
+            "name": "Whisper.Tests.PlayMode.BishopP2AttackPlayModeTests.WallAddedAfterCommitBlocksBothSwings",
+            "status": "Passed",
+            "message": ""
+        },
+        {
+            "name": "Whisper.Tests.PlayMode.BlessingCombatRuntimePlayModeTests.BreakingMistAtFullSanPermanentlyRevealsAndNeverReconceals",
+            "status": "Passed",
+            "message": ""
+        },
+        {
+            "name": "Whisper.Tests.PlayMode.BlessingCombatRuntimePlayModeTests.BurningKillSplashesEightDamageToAnotherRegisteredEnemy",
+            "status": "Passed",
+            "message": ""
+        },
+        {
+            "name": "Whisper.Tests.PlayMode.BlessingCombatRuntimePlayModeTests.BurnRefreshDoesNotPostponeNextTickAndStopsAfterSourceDies",
+            "status": "Passed",
+            "message": ""
+        },
+        {
+            "name": "Whisper.Tests.PlayMode.BlessingCombatRuntimePlayModeTests.CurtainHasSeededCriticalsWithoutMakingEveryHitCritical",
+            "status": "Passed",
+            "message": ""
+        },
+        {
+            "name": "Whisper.Tests.PlayMode.BlessingCombatRuntimePlayModeTests.DashDefenseReducesRealDamageAfterInvulnerabilityEnds",
+            "status": "Passed",
+            "message": ""
+        },
+        {
+            "name": "Whisper.Tests.PlayMode.BlessingCombatRuntimePlayModeTests.DashPreparesOneCriticalAndBuffIsConsumedByNextAttack",
+            "status": "Passed",
+            "message": ""
+        },
+        {
+            "name": "Whisper.Tests.PlayMode.BlessingCombatRuntimePlayModeTests.HunterAddsBackAttackBonusToDashCritical",
+            "status": "Passed",
+            "message": ""
+        },
+        {
+            "name": "Whisper.Tests.PlayMode.BlessingCombatRuntimePlayModeTests.LethalProtectionIsOncePerNodeAndDoesNotRefreshOnRevisit",
+            "status": "Passed",
+            "message": ""
+        },
+        {
+            "name": "Whisper.Tests.PlayMode.BlessingCombatRuntimePlayModeTests.LifestealUsesCreditedDamageAndFiveKillsRecoverExactlyOnce",
+            "status": "Passed",
+            "message": ""
+        },
+        {
+            "name": "Whisper.Tests.PlayMode.BlessingCombatRuntimePlayModeTests.LowHealthActivatesReverseCandleAndShellOnlyOnceInRoom",
+            "status": "Passed",
+            "message": ""
+        },
+        {
+            "name": "Whisper.Tests.PlayMode.BlessingCombatRuntimePlayModeTests.MistChoosesAnEligibleSpawnAndNeverDuplicatesWithinTheRoom",
+            "status": "Passed",
+            "message": ""
+        },
+        {
+            "name": "Whisper.Tests.PlayMode.BlessingCombatRuntimePlayModeTests.MistHasAReadableHarmlessSilhouetteAndCyclesThroughWarnedReveals",
+            "status": "Passed",
+            "message": ""
+        },
+        {
+            "name": "Whisper.Tests.PlayMode.BlessingCombatRuntimePlayModeTests.MistPursuesWhileConcealedAndPausesOnlyDuringItsRevealWarning",
+            "status": "Passed",
+            "message": ""
+        },
+        {
+            "name": "Whisper.Tests.PlayMode.BlessingCombatRuntimePlayModeTests.MistSkipsSafeRoomsAndInteractionPointsAndHitsExposeItWithoutAContactAmbush",
+            "status": "Passed",
+            "message": ""
+        },
+        {
+            "name": "Whisper.Tests.PlayMode.BlessingCombatRuntimePlayModeTests.RevealTouchesOnlyMarkedObjectsAndRecoversOncePerNode",
+            "status": "Passed",
+            "message": ""
+        },
+        {
+            "name": "Whisper.Tests.PlayMode.BlessingCombatRuntimePlayModeTests.SacrificeChargesOnlySuccessfulUsesAndRevisitsKeepRoomStacks",
+            "status": "Passed",
+            "message": ""
+        },
+        {
+            "name": "Whisper.Tests.PlayMode.BlessingCombatRuntimePlayModeTests.SanDamageBonusesUseDynamicMaximumRatioAndStrictLowBoundary",
+            "status": "Passed",
+            "message": ""
+        },
+        {
+            "name": "Whisper.Tests.PlayMode.BlessingCombatRuntimePlayModeTests.ShieldAbsorbsActualDamageAndDoesNotRefreshDuringCooldown",
+            "status": "Passed",
+            "message": ""
+        },
+        {
+            "name": "Whisper.Tests.PlayMode.BlessingCombatRuntimePlayModeTests.ThreeConsecutiveHitsPrepareOnlyTheNextHungerBonus",
+            "status": "Passed",
+            "message": ""
+        },
+        {
+            "name": "Whisper.Tests.PlayMode.BlessingCombatRuntimePlayModeTests.VeilHidesOutOfCombatAndAttackRevealsPlayer",
+            "status": "Passed",
+            "message": ""
+        },
+        {
+            "name": "Whisper.Tests.PlayMode.PixelVfxTrialPlayModeTests.BlessingBurnUsesCurrentPixelsOnScaledTargetsAndPreservesDamage",
+            "status": "Passed",
+            "message": ""
+        },
+        {
+            "name": "Whisper.Tests.PlayMode.PixelVfxTrialPlayModeTests.ConfirmedHitUsesCurrentPixelsDespiteRetiredPreferenceAndF10",
+            "status": "Passed",
+            "message": ""
+        },
+        {
+            "name": "Whisper.Tests.PlayMode.PixelVfxTrialPlayModeTests.LifestealTrailFollowsMovingDestinationOnThePixelGrid",
+            "status": "Passed",
+            "message": ""
+        }
+    ]
+}

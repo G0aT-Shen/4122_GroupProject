@@ -1,0 +1,2132 @@
+{
+  "scope": "Full initial PlayMode run followed by targeted reruns; latest result per full test name. This is not one final all-passing full run.",
+  "runs": [
+    {
+      "file": "all-playmode-initial-412.xml",
+      "startUtc": "2026-12-01 17:04:40Z",
+      "endUtc": "2026-12-01 17:19:09Z",
+      "total": 412,
+      "results": {
+        "Failed": 6,
+        "Passed": 406
+      }
+    },
+    {
+      "file": "affected-regression-75.xml",
+      "startUtc": "2026-12-01 17:24:46Z",
+      "endUtc": "2026-12-01 17:27:51Z",
+      "total": 75,
+      "results": {
+        "Failed": 4,
+        "Passed": 71
+      }
+    },
+    {
+      "file": "final-fixes-playmode-4.xml",
+      "startUtc": "2026-12-01 17:38:58Z",
+      "endUtc": "2026-12-01 17:39:18Z",
+      "total": 4,
+      "results": {
+        "Passed": 4
+      }
+    },
+    {
+      "file": "settings-home-ui-final-61.xml",
+      "startUtc": "2026-12-01 17:40:07Z",
+      "endUtc": "2026-12-01 17:41:39Z",
+      "total": 61,
+      "results": {
+        "Passed": 61
+      }
+    },
+    {
+      "file": "hud-victory-final-2.xml",
+      "startUtc": "2026-12-01 17:43:24Z",
+      "endUtc": "2026-12-01 17:43:31Z",
+      "total": 2,
+      "results": {
+        "Passed": 2
+      }
+    },
+    {
+      "file": "large-archive-final-2.xml",
+      "startUtc": "2026-12-01 17:57:43Z",
+      "endUtc": "2026-12-01 17:57:45Z",
+      "total": 2,
+      "results": {
+        "Passed": 2
+      }
+    }
+  ],
+  "latestUniqueTotal": 413,
+  "latestResults": {
+    "Passed": 413
+  },
+  "cases": [
+    {
+      "name": "Whisper.Tests.PlayMode.ActionPack04ResourcesPlayModeTests.InstalledClipsHaveIndependentDirectionsAndUsableSpriteImportSettings",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopMovementPlayModeTests.CollisionStopsTheGait",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopMovementPlayModeTests.DamageThresholdsSwitchArtAndKeepTrueFormAfterHealing",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopMovementPlayModeTests.DisablingRestoresOriginalAppearance",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopMovementPlayModeTests.FramesPreserveImportScaleAndFixedFootAnchor",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopMovementPlayModeTests.RealChaseSelectsAndAdvancesAllThreePhasesAndDirections",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopMovementPlayModeTests.StopAndPauseDoNotWalkInPlace",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopMovementPlayModeTests.WestMirrorsAndAnimatesTheEastFrames",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopP1AttackPlayModeTests.AllDirectionsKeepScaleAnchorAndWestMirror",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopP1AttackPlayModeTests.AutomaticSelectionUsesAllThreeMovesInOrder",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopP1AttackPlayModeTests.BrineCannotTunnelThroughThinWall",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopP1AttackPlayModeTests.CastReleasesThreeVisibleProjectilesAndVolleyHitsOnce",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopP1AttackPlayModeTests.ContactIsSuppressedForAllAuthoredPhases",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopP1AttackPlayModeTests.DashProtectionPreventsBothHealthAndSanLoss",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopP1AttackPlayModeTests.LockedFacingAndMotionSurviveTargetMovementAndImpact",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopP1AttackPlayModeTests.PauseFreezesActionAndResumeGracePreventsStaleHit",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopP1AttackPlayModeTests.PhaseChangeAndBossDisableCancelActionAndLiveProjectiles",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopP1AttackPlayModeTests.SweepHasWindupHitsOnceAndPaysFiveSan",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopP1AttackPlayModeTests.SweepReachesItsFarSideAfterTheBladeCrossesTheFront",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopP1AttackPlayModeTests.ThrustMissesSidestepAndSuccessfulThrustAddsNoSanLoss",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopP1AttackPlayModeTests.WallInsertedDuringWindupBlocksTheActiveHit",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopP2AttackPlayModeTests.AuthoredFramesKeepPivotAndWestMirrorsEast",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopP2AttackPlayModeTests.BellRequiresReachableActualCover",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopP2AttackPlayModeTests.DashInvulnerabilityPreventsHealthAndSanForBothSwings",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopP2AttackPlayModeTests.DisablingTheBossCancelsTheMarkedTentacle",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopP2AttackPlayModeTests.DoubleSweepHasTwoDistinctHitsAndAnEmptyGap",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopP2AttackPlayModeTests.ExposedBellCostsSanOnceWithoutHealthDamage",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopP2AttackPlayModeTests.NarrowRoomRejectsTideThatWouldRemoveTheDryRoute",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopP2AttackPlayModeTests.PauseFreezesActionAndSanRecoveryClearsItWithGrace",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopP2AttackPlayModeTests.PhaseThreeImmediatelyClearsWaterAndPlayerSlow",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopP2AttackPlayModeTests.RealPillarBlocksBellSanDamage",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopP2AttackPlayModeTests.SecondSwingKeepsItsFacingAndCannotHitBehind",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopP2AttackPlayModeTests.TentacleHitsOnlyAfterEmergingAndOnlyOnce",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopP2AttackPlayModeTests.TentacleLocksTheMarkedPointAndCanBeWalkedOutOf",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopP2AttackPlayModeTests.TideExpiresAndRemovesItsModifier",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopP2AttackPlayModeTests.TideSlowsOnlyInsideItsFootprintAndAddsNoDamage",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopP2AttackPlayModeTests.TideSurfaceTracksGameplayFootprintAndFreezesWhilePaused",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopP2AttackPlayModeTests.WallAddedAfterCommitBlocksBothSwings",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopP3AttackPlayModeTests.ActualBackMeleeHitsBodyWithoutHeartBonus",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopP3AttackPlayModeTests.ActualFrontMeleeReceivesHeartMultiplierExactlyOnce",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopP3AttackPlayModeTests.ActualWallBlocksGazeWhileTriggerDecorationDoesNot",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopP3AttackPlayModeTests.AllTwelveClipsKeepFootPivotAndWestMirrorsEast",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopP3AttackPlayModeTests.BossDisableDuringHeartWindowClearsVulnerability",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopP3AttackPlayModeTests.ClawHasTwoDistinctHitsAndNoAdditionalSanLoss",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopP3AttackPlayModeTests.ClosedHeartDoesNotAmplifyActualMelee",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopP3AttackPlayModeTests.CommittedClawCannotRetargetBehindAndKeepsBodyStillUnderImpact",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopP3AttackPlayModeTests.DashProtectionPreventsHeavyDamageAndSan",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopP3AttackPlayModeTests.DeathDuringFlightClearsEffectsCollisionOverrideAndHeart",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopP3AttackPlayModeTests.FullExposedGazeCostsAtMostThirtyOverItsFixedThreeSeconds",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopP3AttackPlayModeTests.HeartWindowLastsTwoSecondsWithNoPursuitOrOtherAttack",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopP3AttackPlayModeTests.HeavySweepHasWindupOneHitAndFiveSan",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopP3AttackPlayModeTests.NoBodyClearanceUsesStationarySlamAndStillGivesHeartWindow",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopP3AttackPlayModeTests.PauseFreezesPounceAndSanRecoveryCancelsItWithTwoSecondGrace",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopP3AttackPlayModeTests.PounceCannotCrossAThinWallInsertedAfterCommit",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopP3AttackPlayModeTests.PounceDoesNotHurtOutsideTheAuthoredFlatWarning",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopP3AttackPlayModeTests.PounceLocksLandingCapsTravelAndOnlyHurtsOnLanding",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopP3AttackPlayModeTests.SteppingOutsideTheConeStopsSanLossWithoutEndingTheAttack",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopP3AttackPlayModeTests.TwoOrdinaryMeleeActionsGuaranteeTheNextHeartOpportunity",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopP3AttackPlayModeTests.WalkingAwayFromTheLockedLandingAvoidsPounce",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopP3AttackPlayModeTests.WallAddedDuringWindupBlocksTheHeavySweep",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopPhaseTransitionsPlayModeTests.BothFilmsDecodeToTheirLastFrameAtPausedGameTimeAndRestoreTheNewForms",
+      "result": "Passed",
+      "source": "affected-regression-75.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopPhaseTransitionsPlayModeTests.DarkEdgesKeepCombatFrozenUntilTheNewPhaseIsVisible",
+      "result": "Passed",
+      "source": "affected-regression-75.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopPhaseTransitionsPlayModeTests.EachPhaseIsPreparedBeforeSkippingCanReturnCombatControl",
+      "result": "Passed",
+      "source": "affected-regression-75.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopPhaseTransitionsPlayModeTests.EscapeAndGamepadBackSkipWithoutOpeningSettingsOrLeakingCombatInput",
+      "result": "Passed",
+      "source": "affected-regression-75.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopPhaseTransitionsPlayModeTests.OneSkipDuringPreparationWaitsForReadyFramesThenEndsTheFilm",
+      "result": "Passed",
+      "source": "affected-regression-75.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopPhaseTransitionsPlayModeTests.OversizedHitQueuesBothFilmsAndStartsThirdPhaseMusicOnlyAtTheSecondFilm",
+      "result": "Passed",
+      "source": "affected-regression-75.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopPhaseTransitionsPlayModeTests.ParkedOwnerRetainsFramesAndLastDestroyedOwnerReleasesThem",
+      "result": "Passed",
+      "source": "affected-regression-75.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopPhaseTransitionsPlayModeTests.PhaseDialogueWaitsForTheFilmAndOwnsThePauseBeforeCombatCanResume",
+      "result": "Passed",
+      "source": "affected-regression-75.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopPhaseTransitionsPlayModeTests.RestartCancelsTheDecoderAndANewEncounterCanTransformAgain",
+      "result": "Passed",
+      "source": "affected-regression-75.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopPhaseTransitionsPlayModeTests.RestartDuringResourcePreparationCannotPublishAnOrphanCache",
+      "result": "Passed",
+      "source": "affected-regression-75.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopPhaseTransitionsPlayModeTests.RestartDuringTheDarkRevealCannotBringBackItsOverlayOrDamageGuards",
+      "result": "Passed",
+      "source": "affected-regression-75.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopPhaseTransitionsPlayModeTests.SkippingReleasesOnlyTheFilmPauseAndLeavesOtherMenusPaused",
+      "result": "Passed",
+      "source": "affected-regression-75.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopWaterSurfacePlayModeTests.SurfaceUsesExplicitAgeAndReleasesOwnedGraphicsResources",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BishopWaterSurfacePlayModeTests.WorldGeometryMatchesTideAndBellUnderParentScale",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BlessingCombatRuntimePlayModeTests.BreakingMistAtFullSanPermanentlyRevealsAndNeverReconceals",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BlessingCombatRuntimePlayModeTests.BurnRefreshDoesNotPostponeNextTickAndStopsAfterSourceDies",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BlessingCombatRuntimePlayModeTests.BurningKillSplashesEightDamageToAnotherRegisteredEnemy",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BlessingCombatRuntimePlayModeTests.CurtainHasSeededCriticalsWithoutMakingEveryHitCritical",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BlessingCombatRuntimePlayModeTests.DashDefenseReducesRealDamageAfterInvulnerabilityEnds",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BlessingCombatRuntimePlayModeTests.DashPreparesOneCriticalAndBuffIsConsumedByNextAttack",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BlessingCombatRuntimePlayModeTests.EchoWaveAndOrbShieldAbsorptionOnlyChargeSanForActualHealthLoss",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BlessingCombatRuntimePlayModeTests.HarborMeleeShieldAbsorptionOnlyChargesSanForActualHealthLoss",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BlessingCombatRuntimePlayModeTests.HunterAddsBackAttackBonusToDashCritical",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BlessingCombatRuntimePlayModeTests.LethalProtectionIsOncePerNodeAndDoesNotRefreshOnRevisit",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BlessingCombatRuntimePlayModeTests.LifestealUsesCreditedDamageAndFiveKillsRecoverExactlyOnce",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BlessingCombatRuntimePlayModeTests.LowHealthActivatesReverseCandleAndShellOnlyOnceInRoom",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BlessingCombatRuntimePlayModeTests.MawShellAlsoProtectsSanFromMeleeAndProjectiles",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BlessingCombatRuntimePlayModeTests.MistChoosesAnEligibleSpawnAndNeverDuplicatesWithinTheRoom",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BlessingCombatRuntimePlayModeTests.MistHasAReadableHarmlessSilhouetteAndCyclesThroughWarnedReveals",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BlessingCombatRuntimePlayModeTests.MistPursuesWhileConcealedAndPausesOnlyDuringItsRevealWarning",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BlessingCombatRuntimePlayModeTests.MistSkipsSafeRoomsAndInteractionPointsAndHitsExposeItWithoutAContactAmbush",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BlessingCombatRuntimePlayModeTests.RepeatableSummonsDoNotFarmRecoveryOrAdvanceTheNormalKillCounter",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BlessingCombatRuntimePlayModeTests.RevealTouchesOnlyMarkedObjectsAndRecoversOncePerNode",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BlessingCombatRuntimePlayModeTests.ReviewedClockAndDashMarkerFollowTheirConfirmedStates",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BlessingCombatRuntimePlayModeTests.SacrificeChargesOnlySuccessfulUsesAndRevisitsKeepRoomStacks",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BlessingCombatRuntimePlayModeTests.SanDamageBonusesUseDynamicMaximumRatioAndStrictLowBoundary",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BlessingCombatRuntimePlayModeTests.ShieldAbsorbsActualDamageAndDoesNotRefreshDuringCooldown",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BlessingCombatRuntimePlayModeTests.ThreeConsecutiveHitsPrepareOnlyTheNextHungerBonus",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BlessingCombatRuntimePlayModeTests.VeilHidesOutOfCombatAndAttackRevealsPlayer",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BossCathedralRebuildPlayModeTests.FormalCathedralShowsTheTrueFormGazeFromTheShoulderEye",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BossCathedralRebuildPlayModeTests.RegisteredCoverAndWallHardwareRemainReachableAndRenderAtTwoAspects",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BossCathedralRebuildPlayModeTests.TentacleEruptsAboveItsLockedWarningInTheCathedral",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BossModalDialoguePlayModeTests.AnExchangeUsesTheDivineLayoutAndFreezesCombatUntilTheLastManualConfirmation",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BossModalDialoguePlayModeTests.BossAndPlayerRecordingsSwitchWithTheVisibleSentenceAndStopOnDeath",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BossModalDialoguePlayModeTests.EveryPhaseCanSupersedeThePreviousExchangeAndDeathOrRestartNeverLeavesAPauseLock",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BossModalDialoguePlayModeTests.KeyboardAndGamepadRequireAReleasedConfirmationForEachSentence",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BossModalDialoguePlayModeTests.PlayerAndCounterpartReuseOneLeftPortraitSlotForBothDivinePhasesAndTheBoss",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.BossModalDialoguePlayModeTests.SettingsAndArchivesCoverTheSamePausedSentenceAndLeavingTheRoomReleasesTheBossPause",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CA01DashTrailPlayModeTests.EightDirectionsCaptureTheAuthoredPoseAndLeaveItInWorldSpace",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CA01DashTrailPlayModeTests.ReducedMotionDisableAndBlockedDashLeaveNoGhostStack",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CA01WeaponTrailPlayModeTests.CandidateInteractionsAndDeathsUseAllEightAuthoredDirectionsAndHoldTheFinalPose",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CA01WeaponTrailPlayModeTests.CandidateRendKeepsItsForwardFootprintWithoutTheChargeExplosion",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CA01WeaponTrailPlayModeTests.CandidateWhirlKeepsItsCircularFootprintAndOneGroundDustImpact",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CA01WeaponTrailPlayModeTests.ComboChangesSourceClipAndEarlyDashCancelLeavesNoWeaponTrace",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CA01WeaponTrailPlayModeTests.RealSkillGroundImpactUsesTheRenderedWeaponTipOnceAndPendingCallbacksCannotLeak",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CA01WeaponTrailPlayModeTests.RetiredComparisonKeysKeepCurrentContactFrameAndCancelClearsIt",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CA01WeaponTrailPlayModeTests.SkillContactTracksTheActualMirroredHeroFrameAndHoldsDuringImpactStop",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignMusicPlayModeTests.BossOnlySwitchesToVeilAtItsThirdPhaseAndReturnsToExplorationAfterCombat",
+      "result": "Passed",
+      "source": "affected-regression-75.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignMusicPlayModeTests.DeathFadesOutAndRapidRestartsOrHudReenableKeepExactlyTwoMusicSources",
+      "result": "Passed",
+      "source": "affected-regression-75.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignMusicPlayModeTests.EntranceThenTwoCombatWavesKeepOneCombatCueUntilTheRoomIsCleared",
+      "result": "Passed",
+      "source": "affected-regression-75.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignMusicPlayModeTests.LaterEncountersResumeCombatAfterExplorationHasReleasedItsDeck",
+      "result": "Passed",
+      "source": "affected-regression-75.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignMusicPlayModeTests.MusicSliderControlsBothCrossfadeSourcesAndMenuKeepsTheCueRunningAtLowerGain",
+      "result": "Passed",
+      "source": "affected-regression-75.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignMusicPlayModeTests.OversizedHitRevealsAndHealsTrueFormBeforeASecondHitCanDefeatIt",
+      "result": "Passed",
+      "source": "affected-regression-75.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignMusicPlayModeTests.VeilLoopUsesBothStreamingDecksAtPausedGameTimeAndCancelsCleanlyOnExit",
+      "result": "Passed",
+      "source": "final-fixes-playmode-4.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignNarrativePlayModeTests.BossDeathIsDurableBeforeRewardAndVictoryReturnsThroughTheRealButton",
+      "result": "Passed",
+      "source": "hud-victory-final-2.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignNarrativePlayModeTests.CancelledConversationResumesItsLineAndOtherGodsKeepTheirOwnFirstMeeting",
+      "result": "Passed",
+      "source": "affected-regression-75.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignNarrativePlayModeTests.CompletedConversationsRevealNamesOnTheSecondMeetingWithoutChangingSeededRewards",
+      "result": "Passed",
+      "source": "affected-regression-75.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignNarrativePlayModeTests.DebugDefeatCannotCreatePermanentIncomeOrADeathFragment",
+      "result": "Passed",
+      "source": "affected-regression-75.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignNarrativePlayModeTests.DebugDivineMeetingsAdvanceLocallyWithoutWritingPermanentProgress",
+      "result": "Passed",
+      "source": "affected-regression-75.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignNarrativePlayModeTests.FailedBossRecordAndVictoryWritesRetryBeforeHomeAndSurviveReload",
+      "result": "Passed",
+      "source": "affected-regression-75.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignNarrativePlayModeTests.FailedCombatAndDeathWritesRetryAsDeathAndSettleEarnedPageOnce",
+      "result": "Passed",
+      "source": "affected-regression-75.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignNarrativePlayModeTests.GamepadArchiveReadNeedsReleaseBeforeReturningToTheList",
+      "result": "Passed",
+      "source": "affected-regression-75.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignNarrativePlayModeTests.GamepadHomeMenuSelectsSettingsAndReturnsWithoutKeyboard",
+      "result": "Passed",
+      "source": "affected-regression-75.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignNarrativePlayModeTests.NewProfileStartsInWalkableHomeAndRealPanelsDepartExactlyOnce",
+      "result": "Passed",
+      "source": "affected-regression-75.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignNarrativePlayModeTests.RealCombatDeathHomePurchaseAndReloadKeepOneSettlementAnd105San",
+      "result": "Passed",
+      "source": "affected-regression-75.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignNarrativePlayModeTests.ReloadSettlesPersistedCombatIncomeOnceWithoutCountingADeath",
+      "result": "Passed",
+      "source": "affected-regression-75.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignNarrativePlayModeTests.ReopeningAnOlderGiftRefreshesItsConversationAfterAnotherGiftCompletedThatMeeting",
+      "result": "Passed",
+      "source": "affected-regression-75.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignNarrativePlayModeTests.ReturningHomeDuringDivineDialogueClearsTheVoiceModalAndWorldLock",
+      "result": "Passed",
+      "source": "affected-regression-75.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignOpeningPlayModeTests.FilmPlaysAtPausedGameTimeWithoutMixingHomeAudioOrChangingProgress",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignOpeningPlayModeTests.NaturalBlackTailGateWaitsForStartInsteadOfPlayingTheObjective",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignOpeningPlayModeTests.SkipThenStartPlaysOriginalObjectiveBeforeReleasingThePreparedHome",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignPostVictoryPlayModeTests.BossAndNateExchangeWordsAtActualPhasesWithTheirPortraits",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignPostVictoryPlayModeTests.CompletedAcquisitionExchangeRepeatsOnNextDepartureAndLateFactsOverrideIt",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignPostVictoryPlayModeTests.EveryBossPhaseUsesTheKnownStageAndDoesNotChangeMidEncounter",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignPostVictoryPlayModeTests.InvestigationReturnKeyWorksWithArchiveOpenAndResetsForNextRun",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignPostVictoryPlayModeTests.PostVictoryCluesStayReachableAndFixedAndCloseTheWindowOnlyAtTheFinalEvidence",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignPostVictoryPlayModeTests.VictoryInvestigationWaitsForAcquisitionDialogueAndKeepsWalkingWithoutCombatOrRespawn",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignProgressionPlayModeTests.ChestRiskAndSafeRewardAreMutuallyExclusiveAndPriceIsNeverClampedAway",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignProgressionPlayModeTests.LegacyCombatRewardUsesAFixedReachablePointWhenItsMetadataHasNoRewardMarker",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignProgressionPlayModeTests.LowSanContinuedExplorationKeepsOneRecoveryUntilBossCommit",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignProgressionPlayModeTests.MarkersExposeCourtyardAndSupplyInteractionThenHideForTheModal",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignProgressionPlayModeTests.ShopAndRestArtworkStayOpaqueWhenTheirPixelsCoverThePlayer",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignProgressionPlayModeTests.ShopConsumesEarnedCoinsOnceAndCancellationOrInsufficientFundsCostsNothing",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignStartMenuPlayModeTests.DoubleClickingStartOnlyRevealsTheExistingHomeAndPreservesProgress",
+      "result": "Passed",
+      "source": "settings-home-ui-final-61.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignStartMenuPlayModeTests.HeldEnterAtStartupNeedsReleaseBeforeAFreshKeyboardConfirmation",
+      "result": "Passed",
+      "source": "settings-home-ui-final-61.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignStartMenuPlayModeTests.HeldGamepadSubmitAtStartupNeedsReleaseBeforeAFreshGamepadConfirmation",
+      "result": "Passed",
+      "source": "settings-home-ui-final-61.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignStartMenuPlayModeTests.PauseCanCancelThenBankOneExpeditionAndReturnToTheTitle",
+      "result": "Passed",
+      "source": "settings-home-ui-final-61.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignStartMenuPlayModeTests.ReboundRestartReturnsFromTheRealDeathPageWhileTheOldKeyDoesNothing",
+      "result": "Passed",
+      "source": "settings-home-ui-final-61.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignStartMenuPlayModeTests.StartupCanvasAndSettingsKeepThePreparedHomeLockedWithoutCreatingRun",
+      "result": "Passed",
+      "source": "settings-home-ui-final-61.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignStartMenuPlayModeTests.TitleToHomeThenActualPierConversationDepartsOnceToWorldBlessing",
+      "result": "Passed",
+      "source": "settings-home-ui-final-61.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignUiPlayModeTests.ASecondGiftFromTheSameGodStillBeginsWithDialogue",
+      "result": "Passed",
+      "source": "settings-home-ui-final-61.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignUiPlayModeTests.BossHudTracksHealthAndLatchedTrueFormAfterHealing",
+      "result": "Passed",
+      "source": "settings-home-ui-final-61.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignUiPlayModeTests.BrowsingDoesNotChargeAndCardClickAcceptsExactlyOnceWithAProtectedAcquisition",
+      "result": "Passed",
+      "source": "settings-home-ui-final-61.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignUiPlayModeTests.CancelReopenAndRestartsKeepTheCorrectRewardSnapshot",
+      "result": "Passed",
+      "source": "settings-home-ui-final-61.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignUiPlayModeTests.CanvasHasOneEventSystemAndReadableFontsWithControlsInsideViewport",
+      "result": "Passed",
+      "source": "settings-home-ui-final-61.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignUiPlayModeTests.ClosingSettingsPreservesRewardPauseAndDisableRestoresFallback",
+      "result": "Passed",
+      "source": "settings-home-ui-final-61.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignUiPlayModeTests.CrossGodAcceptanceKeepsItsOpeningAndClosingTheExtraExchangeKeepsTheGift",
+      "result": "Passed",
+      "source": "settings-home-ui-final-61.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignUiPlayModeTests.CrossGodDialogueUsesAnAliasUntilTheHeldGodIsKnown",
+      "result": "Passed",
+      "source": "settings-home-ui-final-61.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignUiPlayModeTests.DialogueWaitsForConfirmationAndHeldEnterCannotSkipTheProtagonistReply",
+      "result": "Passed",
+      "source": "settings-home-ui-final-61.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignUiPlayModeTests.EveryGodNameplateOmitsTheFormerDecorativeQuote",
+      "result": "Passed",
+      "source": "settings-home-ui-final-61.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignUiPlayModeTests.ExhaustedPoolCompletesEntranceWithoutInvisibleModal",
+      "result": "Passed",
+      "source": "settings-home-ui-final-61.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignUiPlayModeTests.GamepadDirectionBrowsesAndSouthButtonConfirmsOnce",
+      "result": "Passed",
+      "source": "settings-home-ui-final-61.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignUiPlayModeTests.GamepadSelectsRoomAndRestartsAfterDeathWithoutKeyboard",
+      "result": "Passed",
+      "source": "settings-home-ui-final-61.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignUiPlayModeTests.GamepadSettingsAdjustsValuesNavigatesAndReturnsWithoutDoubleSubmit",
+      "result": "Passed",
+      "source": "settings-home-ui-final-61.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignUiPlayModeTests.GlobalCommandsSurviveMapChangesAndDisableWithTheComponent",
+      "result": "Passed",
+      "source": "settings-home-ui-final-61.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignUiPlayModeTests.HeldEscapeDoesNotOpenSettingsAfterCancellingReward",
+      "result": "Passed",
+      "source": "settings-home-ui-final-61.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignUiPlayModeTests.HudReflectsActualDashChargeSkillAndProstheticCooldowns",
+      "result": "Passed",
+      "source": "hud-victory-final-2.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignUiPlayModeTests.MouseHoverBrowsesAndOneClickAcceptsThroughTheInputModule",
+      "result": "Passed",
+      "source": "settings-home-ui-final-61.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignUiPlayModeTests.NumericKeyBrowsesWithoutConfirmingAndAcceptanceBlocksGameplayInput",
+      "result": "Passed",
+      "source": "settings-home-ui-final-61.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignUiPlayModeTests.SelectionCostReachingZeroSanDiscardsAcquisitionDialogueWithoutBlockingRestTransfer",
+      "result": "Passed",
+      "source": "settings-home-ui-final-61.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignUiPlayModeTests.ThirdGodExchangeUsesBothHeldGodsAndNewRunDiscardsItsReceiptAndPresentation",
+      "result": "Passed",
+      "source": "settings-home-ui-final-61.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CampaignUiPlayModeTests.ZeroSanInterruptsTheRewardWithoutClaimingItAndReturnsToRest",
+      "result": "Passed",
+      "source": "settings-home-ui-final-61.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CombatArtworkPlayModeTests.ActualCombatRoomKeepsCollisionAndOpensGateOnlyAfterReward",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CombatAudioVoicePlayModeTests.ChargedQAndItsSameFrameImpactKeepIndependentPitches",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CombatAudioVoicePlayModeTests.DisablingStopsOwnedVoicesAndDestroyingPreservesOtherAudioSources",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CombatAudioVoicePlayModeTests.OneQHittingThreeTargetsPlaysOnlyOneImpactVoice",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CombatPlayModeTests.AimArcIsDeviationPerSideAndDoesNotReachBehindOrBeyondRange",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CombatPlayModeTests.AimFavorsNearbyTargetsAndResistsSmallScoreChanges",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CombatPlayModeTests.AimSwitchesOffForGlobalWeaponAndManualOverrides",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CombatPlayModeTests.ArcDoesNotHitBehindAndReturnHookPullsEnemy",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CombatPlayModeTests.AttackWaitsForImpactAndDeduplicatesMultipleColliders",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CombatPlayModeTests.BufferedComboRunsThreeDistinctStrikesAndResets",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CombatPlayModeTests.ChargeCanSwitchAfterDeathAndCancellationClearsItsTarget",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CombatPlayModeTests.ChargeDashAndUiCancellationNeverReleaseOrSpendCooldown",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CombatPlayModeTests.ChargeDoesNoEarlyDamageAndFullChargeAutoReleases",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CombatPlayModeTests.ChargePoseAndWeaponTrailFollowTheNewFacingWithoutRestartingCharge",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CombatPlayModeTests.ChargeRetainsTheLastExplicitDirectionWhenMovementStops",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CombatPlayModeTests.ChargeTracksMovingTargetAndReleaseResolvesTheSameFrame",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CombatPlayModeTests.CurrentMotionHoldsChargeAndContactDuringHitStop",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CombatPlayModeTests.DashAttackHitsOnceAndOnlyRemovesDashProtection",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CombatPlayModeTests.DashCancelsWindupWithoutPhantomHit",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CombatPlayModeTests.DashInputSurvivesImpactPauseUntilCancelWindow",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CombatPlayModeTests.DashMovesStopsAtWallAndHasBoundedInvulnerability",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CombatPlayModeTests.DashPhasesEnemiesButStopsAtWallAndRestoresCollisionMask",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CombatPlayModeTests.EffectsCanDisableAfterTheirPoolWasDestroyed",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CombatPlayModeTests.GamepadMovementAimsWithoutAStaleMouseAttackTakingOver",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CombatPlayModeTests.HeldAttackRepeatsComboAndReleaseStopsIt",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CombatPlayModeTests.HurtUiAndDeathCancelBufferedActions",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CombatPlayModeTests.InvalidCurrentTargetCannotBeRetainedByHysteresis",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CombatPlayModeTests.InvulnerableTargetIsDeprioritizedButRemainsAFallback",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CombatPlayModeTests.KeyboardQPressAndReleaseActuallyDrivesCharge",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CombatPlayModeTests.KeyboardSpaceActuallyStartsDashAndUiDisablesIt",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CombatPlayModeTests.LateGroupHitDoesNotRepeatImpactFeedback",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CombatPlayModeTests.MeleeAndSkillCannotDamageThroughWalls",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CombatPlayModeTests.MouseDefaultUsesFacingAndCursorOverrideAlsoWorksForQ",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CombatPlayModeTests.NeutralIgnoredAndIneligibleUnitsNeverEnterAimCandidates",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CombatPlayModeTests.NonSnappingFireFinishesTurningWithoutRetargetingTheStrike",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CombatPlayModeTests.PartialChargeReleaseScalesDamageAndLocksDirection",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CombatPlayModeTests.PressDuringWindupCarriesIntoNextComboStep",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CombatPlayModeTests.SkillHasIndependentCooldownAndCannotOverlapDash",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CombatPlayModeTests.SoftLockTurnsPoseAndDamageTowardTargetThenFreezesTheSwing",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CombatPlayModeTests.TwoDashesTravelExactDistanceAndRechargeOneAtATime",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CombatPlayModeTests.WallBlocksBothAcquisitionAndDamage",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CourtyardInteractionPlayModeTests.ArrivalIsWalkableAndTheSameWorldGiftOnlyOpensWhenENearbyIsPressed",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CourtyardInteractionPlayModeTests.CanceledRewardRequiresAltarAndLockedGateCannotTravel",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.CourtyardInteractionPlayModeTests.ClearedGateTravelsAndDisposesCourtyardPresentation",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.DialogueVoicePlayModeTests.AllNpcStoryStagesResolveTheirExactCurrentSpokenText",
+      "result": "Passed",
+      "source": "affected-regression-75.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.DialogueVoicePlayModeTests.DeathAndRestartStopThePreviousRecordingWithoutAddingVoiceSources",
+      "result": "Passed",
+      "source": "affected-regression-75.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.DialogueVoicePlayModeTests.DivineExchangeSwitchesBetweenThePlayerAndNightAndRetainsOtherGodsFallback",
+      "result": "Passed",
+      "source": "affected-regression-75.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.DialogueVoicePlayModeTests.DivineSpeechTemporarilyPreemptsAStoryAndRestoresItsPositionUnlessTheStoryWasCleared",
+      "result": "Passed",
+      "source": "affected-regression-75.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.DialogueVoicePlayModeTests.HidingAHomeCaptionBehindAFacilityPanelResumesTheSameSentenceWithoutExtendingIt",
+      "result": "Passed",
+      "source": "affected-regression-75.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.DialogueVoicePlayModeTests.HomeNarrativeUsesItsRecordingAndPausesItsCaptionWithTheMenu",
+      "result": "Passed",
+      "source": "affected-regression-75.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.DialogueVoicePlayModeTests.MawLocalCharonOpeningAndMappedReplyPlayThroughTheProductionGodEncounter",
+      "result": "Passed",
+      "source": "affected-regression-75.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.DialogueVoicePlayModeTests.NpcPortraitKeepsItsVoiceWhileCombatIsPausedAndRestoresTheInterruptedInvestigation",
+      "result": "Passed",
+      "source": "affected-regression-75.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.DialogueVoicePlayModeTests.NpcVoiceHonorsOverlaysAndMuteAndStopsOnDetailsCloseAndDisable",
+      "result": "Passed",
+      "source": "affected-regression-75.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.DialogueVoicePlayModeTests.ReplacingOrEndingAStoryLineUsesTheSameSourceAndNeverReplaysUnmatchedText",
+      "result": "Passed",
+      "source": "affected-regression-75.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.DialogueVoicePlayModeTests.SunAndLocalCharonMawResolveExactDialogueAndReachTheListenerWhileMuteKeepsSubtitles",
+      "result": "Passed",
+      "source": "affected-regression-75.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.EnemyArrivalCuePlayModeTests.ArrivalBlocksRealContactDamageAndPreservesDelayAcrossPauseAndSuspension",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.EnemyArrivalCuePlayModeTests.ArrivalDoesNotEnableAnOriginallyDisabledEnemyBehaviour",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.ForegroundOcclusionPlayModeTests.ActualDashBehindPierIsOccludedWhenBothOldHeadAndTorsoPointsMiss",
+      "result": "Passed",
+      "source": "affected-regression-75.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.ForegroundOcclusionPlayModeTests.CoverageFollowsActualSpriteFlipAndVisualOffsetWithoutMovingThePlayer",
+      "result": "Passed",
+      "source": "final-fixes-playmode-4.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.ForegroundOcclusionPlayModeTests.EveryAuthoredMapKeepsAllForegroundOpaqueWithLegacyFadeSettings",
+      "result": "Passed",
+      "source": "affected-regression-75.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.ForegroundOcclusionPlayModeTests.HomeQuayDepthLeavesTheOuterPierInFrontAndKeepsInnerCoverageOpaque",
+      "result": "Passed",
+      "source": "affected-regression-75.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.ForegroundOcclusionPlayModeTests.NativeTransparentHoleStaysOpenAndCoverageNeverFadesTheArtwork",
+      "result": "Passed",
+      "source": "affected-regression-75.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.ForegroundOcclusionPlayModeTests.SouthPillarUsesOuterGroupDepthForCurrentSprites",
+      "result": "Passed",
+      "source": "affected-regression-75.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.HarborAudioPlayModeTests.DeathClearsVoiceAndAccentsAndDisablingStopsEverySoundscapeSource",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.HarborAudioPlayModeTests.DialogueRecordingsFollowEachSpeakerAndCurrentTextAcrossMeetings",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.HarborAudioPlayModeTests.DivineDialoguePlaysBeforeTheChoiceAndAcceptanceDoesNotRestartItsVoice",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.HarborAudioPlayModeTests.EachGodAcquisitionSelectsItsRecordedVoiceAndVisibleSubtitle",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.HarborAudioPlayModeTests.MechanicalAttacksRouteToPullAndReleaseWithoutGrowingSourcesOrRepeatingVariants",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.HarborAudioPlayModeTests.RealSceneKeepsOneSoundscapeAndFourSourcesAcrossUiReenableAndRestarts",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.HarborAudioPlayModeTests.RestartUnsubscribesOldBlessingServiceAndBindsTheNewRun",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.HarborAudioPlayModeTests.SettingsPausePreservesWhisperSubtitleAndResumesItsAudioPosition",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.HarborAudioPlayModeTests.SettingsSlidersIndependentlyMuteCurrentAmbienceVoiceAndMechanicalEffects",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.HarborEnemyPlayModeTests.DrownedTakesDamageWithoutLosingAttackOrStaggering",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.HarborEnemyPlayModeTests.EchoDeathUsesTheProjectileAlreadyInFlight",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.HarborEnemyPlayModeTests.EchoReleasesBothProjectileTypesFromOutsideMeleeRange",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.HarborEnemyPlayModeTests.GoldFirstDeathPlaysInPlaceAndSecondFormResumesCombat",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.HarborEnemyPlayModeTests.MotherProducesUpToFiveMaggotsAtThreeSecondIntervals",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.HarborEnemyPlayModeTests.NextWaveRegistersEnemiesBeforeWarningAndCannotOfferAnEarlyReward",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.HomeDeparturePlayModeTests.BoardingReachesConversationWithoutBeginningARunAndClosingReturnsToDock",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.HomeDeparturePlayModeTests.CancellingDuringBoardingRestoresPhysicsInputAndDockWithoutStartingRun",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.HomeDeparturePlayModeTests.ClosingConversationBeforeItsFirstRenderedFrameCancelsPendingVoice",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.HomeDeparturePlayModeTests.DepartCommitsOneRunAtArrivalAndReturningHomeResetsTheFerry",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.HomeDeparturePlayModeTests.DisablingBridgeDuringConversationRestoresPlayerWithoutStartingDisembarkation",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.HomeDeparturePlayModeTests.DisablingCrossingAfterPlayerDestructionDoesNotAccessItsTransform",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.HomeDeparturePlayModeTests.FailedDepartureCannotReenterUntilFadeCompletesAndCanThenCancelRetry",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.HomeDeparturePlayModeTests.OrdinaryDeparturesUseTheirPreviewAndExplicitSeedsRemainReproducible",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.HomeDeparturePlayModeTests.PierApproachRendersTheWholeHeroAheadOfTheOpaqueQuay",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.HomeFacilityCanvasPlayModeTests.ArchivesShowCollectedArtworkWithoutRevealingFutureClues",
+      "result": "Passed",
+      "source": "settings-home-ui-final-61.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.HomeFacilityCanvasPlayModeTests.ClinicFiltersKeepFocusOnTheTabAndOnlyModifyTheSelectedBodyPart",
+      "result": "Passed",
+      "source": "settings-home-ui-final-61.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.HomeFacilityCanvasPlayModeTests.DoctorCloseAndDisableRestoreSpriteWithoutLateClinicReopen",
+      "result": "Passed",
+      "source": "settings-home-ui-final-61.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.HomeFacilityCanvasPlayModeTests.DoctorFailedSaveLeavesClinicVisibleAndNeverStartsAnimation",
+      "result": "Passed",
+      "source": "settings-home-ui-final-61.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.HomeFacilityCanvasPlayModeTests.DoctorSkipEquipAndUnloadKeepSavedTransactionAndInputGates",
+      "result": "Passed",
+      "source": "settings-home-ui-final-61.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.HomeFacilityCanvasPlayModeTests.DoctorUpgradePlaysInMapWithoutChangingPlayerOrChargingTwice",
+      "result": "Passed",
+      "source": "settings-home-ui-final-61.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.HomeFacilityCanvasPlayModeTests.DoctorWorldReplacementAndDeathCancelWithoutReopeningUi",
+      "result": "Passed",
+      "source": "settings-home-ui-final-61.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.HomeFacilityCanvasPlayModeTests.EscapeAndHeldAttackDoNotPassThroughFurnitureClose",
+      "result": "Passed",
+      "source": "settings-home-ui-final-61.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.HomeFacilityCanvasPlayModeTests.FacilityCanvasScrollsAt720pAndFourByThreeWithoutClippingClose",
+      "result": "Passed",
+      "source": "settings-home-ui-final-61.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.HomeFacilityCanvasPlayModeTests.FailedDiskWriteKeepsCurrencyAndShowsRetryFeedback",
+      "result": "Passed",
+      "source": "settings-home-ui-final-61.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.HomeFacilityCanvasPlayModeTests.FurnitureInteractionOpensCanvasPausesAndRestoresWalking",
+      "result": "Passed",
+      "source": "settings-home-ui-final-61.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.HomeFacilityCanvasPlayModeTests.HoldingSouthFromShrineMovesTheRealPlayerThroughItsDoor",
+      "result": "Passed",
+      "source": "settings-home-ui-final-61.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.HomeFacilityCanvasPlayModeTests.PaidRouteRemainsVisibleUntilArchivesCloseAndReopeningRequiresAnotherPage",
+      "result": "Passed",
+      "source": "settings-home-ui-final-61.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.HomeFacilityCanvasPlayModeTests.PrayerDoesNotLeakUnknownNamesAndNeedsUnlockBeforeSelection",
+      "result": "Passed",
+      "source": "settings-home-ui-final-61.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.HomeFacilityCanvasPlayModeTests.RealCanvasButtonsUnlockMakeAndEquipWithoutDuplicateCosts",
+      "result": "Passed",
+      "source": "settings-home-ui-final-61.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.HomeFacilityCanvasPlayModeTests.RepeatedLampPurchasesChargeEachShownPriceAndRaiseDepartureMaximum",
+      "result": "Passed",
+      "source": "settings-home-ui-final-61.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.HomeFacilityCanvasPlayModeTests.RouteRequiresEvidenceAndSaveFailureKeepsPagesUntilSuccessfulRetry",
+      "result": "Passed",
+      "source": "settings-home-ui-final-61.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.HomeFacilityCanvasPlayModeTests.SettingsFromHomeCanReturnWithoutStuckPauseOrGameplayInput",
+      "result": "Passed",
+      "source": "settings-home-ui-final-61.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.HomeNpcConversationPlayModeTests.CancellingAndDoubleSubmittingThenReturningHomeLeavesNoNpcLockOrDeparture",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.HomeNpcConversationPlayModeTests.DoctorInteractionShowsDedicatedPortraitAndDialogueBeforeProstheticDetails",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.HomeNpcConversationPlayModeTests.FurnitureInteractionsOpenTheirInformationWithoutAnNpcConversation",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.HomeNpcConversationPlayModeTests.HeldEnterCannotSkipDoctorDialogueOrPurchaseFromTheFollowingDetails",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.HomeNpcConversationPlayModeTests.HeldGamepadSubmitCannotSkipFerrymanDialogueOrLaunchTheBoat",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.HomeNpcConversationPlayModeTests.MedicalTopicAndAllLinesFitTwoAspectRatios",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.HomeNpcConversationPlayModeTests.MedicalTopicUsesOnlyCollectedDocumentsAndSwitchesBothPortraitsAndExactVoices",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.HomeStreamliningPlayModeTests.ArchivesShareOneBrowserRetainUnreadSelectionAndCloseDirectlyFromTheStudy",
+      "result": "Passed",
+      "source": "settings-home-ui-final-61.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.HomeStreamliningPlayModeTests.HeldConfirmationCannotCreateASecondSaveOrSkipTheNewSaveConfirmation",
+      "result": "Passed",
+      "source": "settings-home-ui-final-61.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.HomeStreamliningPlayModeTests.ModificationRequiresDoctorConversationAndPropsHaveNoTriggersOrShortcut",
+      "result": "Passed",
+      "source": "settings-home-ui-final-61.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.HomeStreamliningPlayModeTests.NewSaveReloadsCleanAndLoadingOriginalRestoresItsOwnLedger",
+      "result": "Passed",
+      "source": "settings-home-ui-final-61.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.HomeStreamliningPlayModeTests.ReadingReusesRowsAndAllRecordsFitTheScrollableBodyAtTwoAspectRatios",
+      "result": "Passed",
+      "source": "settings-home-ui-final-61.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.HomeStreamliningPlayModeTests.SaveDeletionNeedsConfirmationAndCancelRetainsTheFile",
+      "result": "Passed",
+      "source": "settings-home-ui-final-61.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.HomeStreamliningPlayModeTests.SaveManagerAtTheTitleFitsTwoAspectRatiosAndReturnsWithoutStartingTheGame",
+      "result": "Passed",
+      "source": "settings-home-ui-final-61.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.HomeWhiteboxPlayModeTests.AllTenAuthoredStationsAndBoardingPointAreReachableThroughRealFootColliders",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.HomeWhiteboxPlayModeTests.InteractionUsesTheCurrentPlayerPositionAndStopsWhenHomeIsHidden",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.HomeWhiteboxPlayModeTests.OwnedWallSlicesAreReleasedWhileSharedHomeResourcesSurvive",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.InteractionMarkerAnchorPlayModeTests.ObjectAnchorDoesNotMoveWhenPlayerApproachesOrOverlaps",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.InteractionMarkerAnchorPlayModeTests.SignsUseSceneSortingBelowTheActualCharacterGroup",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.LocalizationContentFitPlayModeTests.EveryArchiveBodyFitsItsScrollContentAndCanReachTheBottom",
+      "result": "Passed",
+      "source": "large-archive-final-2.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.LocalizationContentFitPlayModeTests.EveryBoonAndEveryRecordedSubtitleFitProductionViews",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.LocalizationEnglishOutputPlayModeTests.BossAndProtagonistEnglishPilotsReachFinalOutputAndMutePreservesTheirVisibleLines",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.LocalizationEnglishOutputPlayModeTests.DoctorAndFerrymanEnglishMeetingsReachFinalOutputWhileMuteRetainsPortraitCaptions",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.LocalizationEnglishOutputPlayModeTests.PublishedManifestUsesExactSourcesAndCompletePublicationCoversEveryChineseMapping",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.LocalizationEnglishOutputPlayModeTests.SunAndNightEnglishFirstMeetingsReachFinalOutputWithSilentMuteControls",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.LocalizationLayoutPlayModeTests.EnglishScreensAtWideAndStandardAspectRemainReadable",
+      "result": "Passed",
+      "source": "final-fixes-playmode-4.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.LocalizationVoicePlayModeTests.AmbientNightEncounterKeepsItsRecordingAcrossPunctuationAndLanguageChanges",
+      "result": "Passed",
+      "source": "affected-regression-75.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.LocalizationVoicePlayModeTests.DivineInterruptionSwitchesLanguageAndRestoresTheSuspendedStoryInThatLanguage",
+      "result": "Passed",
+      "source": "affected-regression-75.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.LocalizationVoicePlayModeTests.ExpiredAmbientWhisperDoesNotReplayWithoutACaptionAfterLanguageChanges",
+      "result": "Passed",
+      "source": "affected-regression-75.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.LocalizationVoicePlayModeTests.MissingEnglishClipStaysSilentAndCurrentIdentityRecoversWhenSwitchingBack",
+      "result": "Passed",
+      "source": "affected-regression-75.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.LocalizationVoicePlayModeTests.NonverbalMawUsesTheSameExactTakeAndEditedEnglishLinesNeverPlayChineseFallbacks",
+      "result": "Passed",
+      "source": "affected-regression-75.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.LocalizationVoicePlayModeTests.NpcInterruptionChangesItsOwnVoiceAndResumesTheTranslatedInvestigation",
+      "result": "Passed",
+      "source": "affected-regression-75.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.LocalizationVoicePlayModeTests.PausedStorySwitchesToExactEnglishAndBackWithoutChangingMuteOrAddingSources",
+      "result": "Passed",
+      "source": "affected-regression-75.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.LocalizationVoicePlayModeTests.ReenabledSoundscapeReloadsTheSelectedLanguageWithoutRecreatingSources",
+      "result": "Passed",
+      "source": "affected-regression-75.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.LocalizationVoicePlayModeTests.UnvoicedCaptionGetsFreshReadingTimeWhenItsLanguageChanges",
+      "result": "Passed",
+      "source": "affected-regression-75.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.LocalizationVoicePlayModeTests.VisibleCaptionSurvivesTheFullReplacementRecordingIncludingMutedPlayback",
+      "result": "Passed",
+      "source": "affected-regression-75.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.M2CharacterDiagonalsPlayModeTests.AllFourReleasesUseRealContactFramesAndHoldThroughImpactPause",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.M2CharacterDiagonalsPlayModeTests.CardinalPosesRetainExactLegacySpritesAndSideMirroring",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.M2CharacterDiagonalsPlayModeTests.DamageInterruptsChargeIntoDiagonalHitThenReturnsToMovement",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.M2CharacterDiagonalsPlayModeTests.OnlyMissingDiagonalResourcesAreInstalledWithValidSprites",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.M2CharacterDiagonalsPlayModeTests.ReaimAcrossLegacyAndDiagonalDirectionsKeepsChargeProgress",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.MovementFerryPlayModeTests.AuthoredDirectionsHaveFootPivotsAndPreserveCardinalDashFallback",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.MovementFerryPlayModeTests.CancelledMapTransitionCannotCommitAWorldChange",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.MovementFerryPlayModeTests.CancellingAndDestroyingAContinuationReleaseBothMovieTextures",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.MovementFerryPlayModeTests.CombinedDeathCommitsDuringTheBlackJoinAndRisesOnlyOnce",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.MovementFerryPlayModeTests.DeathHomeAndRiseSkipSettleTheRunOnceAndRestoreControls",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.MovementFerryPlayModeTests.DialogueTailHoldsCaptionAndCanBeSkipped",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.MovementFerryPlayModeTests.EscapeSkipsTheMovieAndStillCommitsTheSelectedDestination",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.MovementFerryPlayModeTests.InvestigationCompletionSkipAndCancellationOwnOneReveal",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.MovementFerryPlayModeTests.MapHomecomingSettlesOnceAndReturnsControlWithoutVideo",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.MovementFerryPlayModeTests.NaturalAndSkippedCoveredCommitsAreOpaqueAndExactlyOnce",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.MovementFerryPlayModeTests.RestingRemovesTheMedicalNotesMarkerAfterTheArchiveIsSaved",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.MovementFerryPlayModeTests.RunClueOpensItsArchiveWithoutTheStudyMovie",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.MovementFerryPlayModeTests.StudyActuallyDelaysArchiveUntilSkipAndNeverOpensTwice",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.PixelVfxTrialPlayModeTests.BlessingBurnUsesCurrentPixelsOnScaledTargetsAndPreservesDamage",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.PixelVfxTrialPlayModeTests.ConfirmedHitUsesCurrentPixelsDespiteRetiredPreferenceAndF10",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.PixelVfxTrialPlayModeTests.LifestealTrailFollowsMovingDestinationOnThePixelGrid",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.ProstheticCombatPlayModeTests.ArmDamageIsFractionalAndDoesNotBuffOrReplaceApprovedQ",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.ProstheticCombatPlayModeTests.BufferedRendIsClearedByCancelModalAndDeath",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.ProstheticCombatPlayModeTests.DashAttackRecoveryCannotQueueRendAfterTheDashMovementEnds",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.ProstheticCombatPlayModeTests.HeartLevelsAccumulateWithoutHealthCompoundingAndUseAbsoluteSanThreshold",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.ProstheticCombatPlayModeTests.KeyboardAndGamepadKeepRendSeparateFromQChargeAndUiInput",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.ProstheticCombatPlayModeTests.LateRecoveryQBuffersAheadOfHeldComboAndReleasesNormally",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.ProstheticCombatPlayModeTests.LateRecoveryRendTapRunsOnceWithoutAnExtraHeldComboStrike",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.ProstheticCombatPlayModeTests.LegsRetainTwoChargesAndDiscountSecondQueuedRecovery",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.ProstheticCombatPlayModeTests.LevelTwoLegExtendsTheDashProtectionAfterMovementEnds",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.ProstheticCombatPlayModeTests.ReleasingBufferedQBeforeRecoveryEndsDoesNotStartOrSpendTheSkill",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.ProstheticCombatPlayModeTests.RendMarksOnlyItsForwardFanAndCancellationRemovesTheEffect",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.ProstheticCombatPlayModeTests.RendOnlyHitsForwardAndHasItsOwnSixSecondCooldown",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.ProstheticCombatPlayModeTests.RendVisualShowsTheCalibratedContactAtTheRealHitWindow",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.ProstheticCombatPlayModeTests.SkillPressDuringWindupCannotQueueThroughTheEntireAttack",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.ProstheticCombatPlayModeTests.ThirdComboHitsBehindOnlyWithLevelThreeArm",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.ProstheticCombatPlayModeTests.WhirlFinisherVisualStartsAtItsCalibratedContactWithoutChangingTheCombo",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.ProstheticCombatPlayModeTests.WhirlStartsItsVisibleSwingWhenItDamagesBehindAndClearsAfterAttack",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.ProstheticEffectTimingPlayModeTests.RendHoldsContactSpriteDuringHitStopAndResumesAfterward",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.ProstheticEffectTimingPlayModeTests.SlowFrameCrossingActiveStillStartsAtContactAndUsesTheRemainingAttack",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.ProstheticEffectTimingPlayModeTests.SlowFrameCrossingTheWholeAttackLeavesNoOrphanFootprint",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.ProstheticEffectTimingPlayModeTests.WhirlFollowsSpeedChangesDuringTheSameAttackWithoutDoubleScaling",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.ProstheticEffectTimingPlayModeTests.WhirlHoldsContactSpriteDuringHitStopAndResumesAfterward",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.ProstheticFootprintPlayModeTests.RendShaderClipsEveryDirectionToTheRealCircleAndCone",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.RoomExpansionGameplayPlayModeTests.DrydockCargoSortsAndOccludesTheActualPlayerSilhouetteOpaquely",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.RoomExpansionGameplayPlayModeTests.DrydockUpperAndLowerBridgesCarryTheRealPlayerBodyInBothDirections",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.RoomExpansionGameplayPlayModeTests.EveryNewArtworkHasLiveCollisionReachableContentAndOneSettlement",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.RoomExpansionGameplayPlayModeTests.MainAndAlternativeRoutesCompleteSixToEightRoomsWithoutReturning",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.RoomExpansionGameplayPlayModeTests.RigidbodyEnemyRoundsAnObstacleInsteadOfStickingToItsFront",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.SanApparitionActorPlayModeTests.LongFrameStrikeStopsItsWholeFootBeforeTheWallAndDisconnectedTargetNeverGetsAttacked",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.SanApparitionActorPlayModeTests.NearbyTargetAcrossWallRequiresARouteThenAttackKeepsItsCommittedDirection",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.SanApparitionActorPlayModeTests.ResetAndDisableCancelOldWindupAndAReusedActorNeedsItsOwnWindup",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.SanGameplayPlayModeTests.BlessingPriceReachingZeroCompletesOnceBeforeRecoveryAndNeverReoffersClaim",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.SanGameplayPlayModeTests.BossZeroSanReturnsToRestAndResumesSameTrueFormWithoutResetOrGate",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.SanGameplayPlayModeTests.StageThresholdsReachAwarenessApparitionsAndNarrowedFieldAtAbsoluteSan",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.SanGameplayPlayModeTests.TrueFormGazeUsesAuthoredWindowAndCanBeDodged",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.SanGameplayPlayModeTests.VisitedRestIsPreferredAndCollapsingThereNeverRepeatsItsReward",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.SanVisualFeedbackPlayModeTests.ApparitionsUseVisibleReachableFloorInLegacyCombatExpansionCombatEliteAndBoss",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.SanVisualFeedbackPlayModeTests.AuthoredViewsUseArticulatedBonesWithoutMutatingSourceSprites",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.SanVisualFeedbackPlayModeTests.BlockedPlacementRetriesPromptlyAndRejectsForegroundCoveringTheGhost",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.SanVisualFeedbackPlayModeTests.LowSanShowsHarmlessArtAndOffOrModalClearsIt",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.SanVisualFeedbackPlayModeTests.OpaqueApparitionPursuesAndAttacksWithoutDamageOrCombatRewards",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.Stage4SettingsPlayModeTests.EnlargedProseScalesOnceAndReturnsExactlyToItsBaseSize",
+      "result": "Passed",
+      "source": "large-archive-final-2.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.Stage4SettingsPlayModeTests.InteractiveCaptureCannotTriggerGameplayAndEscapeOnlyCancelsTheCapture",
+      "result": "Passed",
+      "source": "settings-home-ui-final-61.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.Stage4SettingsPlayModeTests.JournalPagesAndDisplayPreviewDoNotCommitUnconfirmedChanges",
+      "result": "Passed",
+      "source": "settings-home-ui-final-61.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.Stage4SettingsPlayModeTests.RebindRejectsConflictsAndReservedBackThenResetRestoresTheApprovedDefaults",
+      "result": "Passed",
+      "source": "settings-home-ui-final-61.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.Stage4SettingsPlayModeTests.ReboundDashUsesTheNewKeyAndSurvivesRuntimeAssetRecreation",
+      "result": "Passed",
+      "source": "settings-home-ui-final-61.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.Stage4SettingsPlayModeTests.RejectedInteractiveKeyRestoresEveryRebindButtonAndShowsTheConflict",
+      "result": "Passed",
+      "source": "settings-home-ui-final-61.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.Stage4SettingsPlayModeTests.ResolutionChoicesNeverGetStuckAboveTheMonitorLimit",
+      "result": "Passed",
+      "source": "settings-home-ui-final-61.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.WebbedJuvenileDirectionalPlayModeTests.ABlockedBodyStopsCyclingAndPauseHoldsTheDisplayedPose",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.WebbedJuvenileDirectionalPlayModeTests.ActualPursuitUsesEverySupportedFacingAndKeepsPhaseWhileStopped",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.WebbedJuvenileDirectionalPlayModeTests.EveryCardinalAttackLocksItsVisibleDirectionAndHitsOnlyInTheWindow",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.WebbedJuvenileDirectionalPlayModeTests.NewAtlasUsesTheRegisteredFootPivotAndPointFiltering",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.WebbedJuvenileDirectionalPlayModeTests.RenderFramesBetweenPhysicsStepsKeepTheGaitPose",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.WebbedJuvenileDirectionalPlayModeTests.VerticalAttacksCanBeDodgedAndCannotFollowCrossingTargets",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.WebbedJuvenileDirectionalPlayModeTests.VerticalDamageAndWallsInterruptOrBlockTheClaw",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.WebbedJuvenileGameIntegrationTests.ActualRoomPlaysBothFacingsAndTheRealPlayerCanDodgeAndInterrupt",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.WebbedJuvenilePilotPlayModeTests.CrossingBehindDoesNotTurnTheAttackOrTakeDamage",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.WebbedJuvenilePilotPlayModeTests.DashInvulnerabilityAvoidsTheActiveWindow",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.WebbedJuvenilePilotPlayModeTests.FrameHitchAcrossTheWindowStillEvaluatesOneHit",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.WebbedJuvenilePilotPlayModeTests.PlayerNearWallCanBeAttackedDirectlyFromAbove",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.WebbedJuvenilePilotPlayModeTests.RealFramesDelayDamageAndHitOnlyOnce",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.WebbedJuvenilePilotPlayModeTests.TakingDamageCancelsAndReleasesTheMovementLock",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.WebbedJuvenilePilotPlayModeTests.WallBetweenClawAndTargetPreventsAttack",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.Week3CampaignPlayModeTests.Boss39And40SnapshotsRestRecoveryAndOneTimeFallbackUseRealCampaign",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.Week3CampaignPlayModeTests.DeathAndRestartRestoreSameSeedFreshRewardsAndLivePlayer",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.Week3CampaignPlayModeTests.EntranceAndCombatAwardOnceAndPreviousRoomsCannotBeSelected",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.Week3CampaignPlayModeTests.ForwardBranchRejoinsWithoutOfferingTheSkippedSibling",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.Week3CampaignPlayModeTests.MainRouteAndBossFinishWithOneRewardPerEncounter",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    },
+    {
+      "name": "Whisper.Tests.PlayMode.Week3CampaignPlayModeTests.TreasureDoorOnlyAdvancesAndRepeatedInteractionCannotRepeatReward",
+      "result": "Passed",
+      "source": "all-playmode-initial-412.xml"
+    }
+  ]
+}

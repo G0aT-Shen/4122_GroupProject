@@ -1,0 +1,656 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="75" result="Failed(Child)" total="75" passed="71" failed="4" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-01 17:24:46Z" end-time="2026-12-01 17:27:51Z" duration="184.2678791">
+  <test-suite type="TestSuite" id="1476" name="My project" fullname="My project" runstate="Runnable" testcasecount="413" result="Failed" site="Child" start-time="2026-12-01 17:24:46Z" end-time="2026-12-01 17:27:51Z" duration="184.267879" total="75" passed="71" failed="4" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1471" name="Whisper.Combat.PlayModeTests.dll" fullname="E:/4122Game/4122_GroupProject/Library/ScriptAssemblies/Whisper.Combat.PlayModeTests.dll" runstate="Runnable" testcasecount="413" result="Failed" site="Child" start-time="2026-12-01 17:24:46Z" end-time="2026-12-01 17:27:51Z" duration="184.243481" total="75" passed="71" failed="4" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="33452" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1472" name="Whisper" fullname="Whisper" runstate="Runnable" testcasecount="413" result="Failed" site="Child" start-time="2026-12-01 17:24:46Z" end-time="2026-12-01 17:27:51Z" duration="184.222355" total="75" passed="71" failed="4" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1473" name="Tests" fullname="Whisper.Tests" runstate="Runnable" testcasecount="413" result="Failed" site="Child" start-time="2026-12-01 17:24:46Z" end-time="2026-12-01 17:27:51Z" duration="184.214369" total="75" passed="71" failed="4" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="SetUpFixture" id="1385" name="PlayMode" fullname="Whisper.Tests.PlayMode.NarrativeBaselineIsolation" classname="Whisper.Tests.PlayMode.NarrativeBaselineIsolation" runstate="Runnable" testcasecount="413" result="Failed" site="Child" start-time="2026-12-01 17:24:46Z" end-time="2026-12-01 17:27:51Z" duration="184.207375" total="75" passed="71" failed="4" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-suite type="TestFixture" id="1069" name="BishopPhaseTransitionsPlayModeTests" fullname="Whisper.Tests.PlayMode.BishopPhaseTransitionsPlayModeTests" classname="Whisper.Tests.PlayMode.BishopPhaseTransitionsPlayModeTests" runstate="Runnable" testcasecount="12" result="Passed" start-time="2026-12-01 17:24:46Z" end-time="2026-12-01 17:25:18Z" duration="31.272416" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1074" name="BothFilmsDecodeToTheirLastFrameAtPausedGameTimeAndRestoreTheNewForms" fullname="Whisper.Tests.PlayMode.BishopPhaseTransitionsPlayModeTests.BothFilmsDecodeToTheirLastFrameAtPausedGameTimeAndRestoreTheNewForms" methodname="BothFilmsDecodeToTheirLastFrameAtPausedGameTimeAndRestoreTheNewForms" classname="Whisper.Tests.PlayMode.BishopPhaseTransitionsPlayModeTests" runstate="Runnable" seed="169672801" result="Passed" start-time="2026-12-01 17:24:46Z" end-time="2026-12-01 17:24:59Z" duration="12.417035" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1080" name="DarkEdgesKeepCombatFrozenUntilTheNewPhaseIsVisible" fullname="Whisper.Tests.PlayMode.BishopPhaseTransitionsPlayModeTests.DarkEdgesKeepCombatFrozenUntilTheNewPhaseIsVisible" methodname="DarkEdgesKeepCombatFrozenUntilTheNewPhaseIsVisible" classname="Whisper.Tests.PlayMode.BishopPhaseTransitionsPlayModeTests" runstate="Runnable" seed="1838349171" result="Passed" start-time="2026-12-01 17:24:59Z" end-time="2026-12-01 17:25:05Z" duration="5.956462" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1070" name="EachPhaseIsPreparedBeforeSkippingCanReturnCombatControl" fullname="Whisper.Tests.PlayMode.BishopPhaseTransitionsPlayModeTests.EachPhaseIsPreparedBeforeSkippingCanReturnCombatControl" methodname="EachPhaseIsPreparedBeforeSkippingCanReturnCombatControl" classname="Whisper.Tests.PlayMode.BishopPhaseTransitionsPlayModeTests" runstate="Runnable" seed="1904045956" result="Passed" start-time="2026-12-01 17:25:05Z" end-time="2026-12-01 17:25:07Z" duration="2.225448" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1079" name="EscapeAndGamepadBackSkipWithoutOpeningSettingsOrLeakingCombatInput" fullname="Whisper.Tests.PlayMode.BishopPhaseTransitionsPlayModeTests.EscapeAndGamepadBackSkipWithoutOpeningSettingsOrLeakingCombatInput" methodname="EscapeAndGamepadBackSkipWithoutOpeningSettingsOrLeakingCombatInput" classname="Whisper.Tests.PlayMode.BishopPhaseTransitionsPlayModeTests" runstate="Runnable" seed="1500840380" result="Passed" start-time="2026-12-01 17:25:07Z" end-time="2026-12-01 17:25:09Z" duration="2.417974" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1072" name="OneSkipDuringPreparationWaitsForReadyFramesThenEndsTheFilm" fullname="Whisper.Tests.PlayMode.BishopPhaseTransitionsPlayModeTests.OneSkipDuringPreparationWaitsForReadyFramesThenEndsTheFilm" methodname="OneSkipDuringPreparationWaitsForReadyFramesThenEndsTheFilm" classname="Whisper.Tests.PlayMode.BishopPhaseTransitionsPlayModeTests" runstate="Runnable" seed="547527079" result="Passed" start-time="2026-12-01 17:25:09Z" end-time="2026-12-01 17:25:10Z" duration="0.936345" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1075" name="OversizedHitQueuesBothFilmsAndStartsThirdPhaseMusicOnlyAtTheSecondFilm" fullname="Whisper.Tests.PlayMode.BishopPhaseTransitionsPlayModeTests.OversizedHitQueuesBothFilmsAndStartsThirdPhaseMusicOnlyAtTheSecondFilm" methodname="OversizedHitQueuesBothFilmsAndStartsThirdPhaseMusicOnlyAtTheSecondFilm" classname="Whisper.Tests.PlayMode.BishopPhaseTransitionsPlayModeTests" runstate="Runnable" seed="1544823856" result="Passed" start-time="2026-12-01 17:25:10Z" end-time="2026-12-01 17:25:13Z" duration="2.194891" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1073" name="ParkedOwnerRetainsFramesAndLastDestroyedOwnerReleasesThem" fullname="Whisper.Tests.PlayMode.BishopPhaseTransitionsPlayModeTests.ParkedOwnerRetainsFramesAndLastDestroyedOwnerReleasesThem" methodname="ParkedOwnerRetainsFramesAndLastDestroyedOwnerReleasesThem" classname="Whisper.Tests.PlayMode.BishopPhaseTransitionsPlayModeTests" runstate="Runnable" seed="817069096" result="Passed" start-time="2026-12-01 17:25:13Z" end-time="2026-12-01 17:25:13Z" duration="0.437674" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1078" name="PhaseDialogueWaitsForTheFilmAndOwnsThePauseBeforeCombatCanResume" fullname="Whisper.Tests.PlayMode.BishopPhaseTransitionsPlayModeTests.PhaseDialogueWaitsForTheFilmAndOwnsThePauseBeforeCombatCanResume" methodname="PhaseDialogueWaitsForTheFilmAndOwnsThePauseBeforeCombatCanResume" classname="Whisper.Tests.PlayMode.BishopPhaseTransitionsPlayModeTests" runstate="Runnable" seed="93082508" result="Passed" start-time="2026-12-01 17:25:13Z" end-time="2026-12-01 17:25:14Z" duration="1.248946" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1076" name="RestartCancelsTheDecoderAndANewEncounterCanTransformAgain" fullname="Whisper.Tests.PlayMode.BishopPhaseTransitionsPlayModeTests.RestartCancelsTheDecoderAndANewEncounterCanTransformAgain" methodname="RestartCancelsTheDecoderAndANewEncounterCanTransformAgain" classname="Whisper.Tests.PlayMode.BishopPhaseTransitionsPlayModeTests" runstate="Runnable" seed="1791743718" result="Passed" start-time="2026-12-01 17:25:14Z" end-time="2026-12-01 17:25:15Z" duration="1.163646" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1071" name="RestartDuringResourcePreparationCannotPublishAnOrphanCache" fullname="Whisper.Tests.PlayMode.BishopPhaseTransitionsPlayModeTests.RestartDuringResourcePreparationCannotPublishAnOrphanCache" methodname="RestartDuringResourcePreparationCannotPublishAnOrphanCache" classname="Whisper.Tests.PlayMode.BishopPhaseTransitionsPlayModeTests" runstate="Runnable" seed="804645634" result="Passed" start-time="2026-12-01 17:25:15Z" end-time="2026-12-01 17:25:16Z" duration="0.691003" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1081" name="RestartDuringTheDarkRevealCannotBringBackItsOverlayOrDamageGuards" fullname="Whisper.Tests.PlayMode.BishopPhaseTransitionsPlayModeTests.RestartDuringTheDarkRevealCannotBringBackItsOverlayOrDamageGuards" methodname="RestartDuringTheDarkRevealCannotBringBackItsOverlayOrDamageGuards" classname="Whisper.Tests.PlayMode.BishopPhaseTransitionsPlayModeTests" runstate="Runnable" seed="541590207" result="Passed" start-time="2026-12-01 17:25:16Z" end-time="2026-12-01 17:25:17Z" duration="0.896280" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1077" name="SkippingReleasesOnlyTheFilmPauseAndLeavesOtherMenusPaused" fullname="Whisper.Tests.PlayMode.BishopPhaseTransitionsPlayModeTests.SkippingReleasesOnlyTheFilmPauseAndLeavesOtherMenusPaused" methodname="SkippingReleasesOnlyTheFilmPauseAndLeavesOtherMenusPaused" classname="Whisper.Tests.PlayMode.BishopPhaseTransitionsPlayModeTests" runstate="Runnable" seed="455821781" result="Passed" start-time="2026-12-01 17:25:17Z" end-time="2026-12-01 17:25:18Z" duration="0.650768" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1133" name="CampaignMusicPlayModeTests" fullname="Whisper.Tests.PlayMode.CampaignMusicPlayModeTests" classname="Whisper.Tests.PlayMode.CampaignMusicPlayModeTests" runstate="Runnable" testcasecount="7" result="Failed" site="Child" start-time="2026-12-01 17:25:18Z" end-time="2026-12-01 17:25:52Z" duration="33.961321" total="7" passed="6" failed="1" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-case id="1135" name="BossOnlySwitchesToVeilAtItsThirdPhaseAndReturnsToExplorationAfterCombat" fullname="Whisper.Tests.PlayMode.CampaignMusicPlayModeTests.BossOnlySwitchesToVeilAtItsThirdPhaseAndReturnsToExplorationAfterCombat" methodname="BossOnlySwitchesToVeilAtItsThirdPhaseAndReturnsToExplorationAfterCombat" classname="Whisper.Tests.PlayMode.CampaignMusicPlayModeTests" runstate="Runnable" seed="1853031843" result="Passed" start-time="2026-12-01 17:25:18Z" end-time="2026-12-01 17:25:23Z" duration="5.355388" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1140" name="DeathFadesOutAndRapidRestartsOrHudReenableKeepExactlyTwoMusicSources" fullname="Whisper.Tests.PlayMode.CampaignMusicPlayModeTests.DeathFadesOutAndRapidRestartsOrHudReenableKeepExactlyTwoMusicSources" methodname="DeathFadesOutAndRapidRestartsOrHudReenableKeepExactlyTwoMusicSources" classname="Whisper.Tests.PlayMode.CampaignMusicPlayModeTests" runstate="Runnable" seed="489249991" result="Passed" start-time="2026-12-01 17:25:23Z" end-time="2026-12-01 17:25:27Z" duration="3.700566" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1134" name="EntranceThenTwoCombatWavesKeepOneCombatCueUntilTheRoomIsCleared" fullname="Whisper.Tests.PlayMode.CampaignMusicPlayModeTests.EntranceThenTwoCombatWavesKeepOneCombatCueUntilTheRoomIsCleared" methodname="EntranceThenTwoCombatWavesKeepOneCombatCueUntilTheRoomIsCleared" classname="Whisper.Tests.PlayMode.CampaignMusicPlayModeTests" runstate="Runnable" seed="1704571563" result="Passed" start-time="2026-12-01 17:25:27Z" end-time="2026-12-01 17:25:30Z" duration="2.828680" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1138" name="LaterEncountersResumeCombatAfterExplorationHasReleasedItsDeck" fullname="Whisper.Tests.PlayMode.CampaignMusicPlayModeTests.LaterEncountersResumeCombatAfterExplorationHasReleasedItsDeck" methodname="LaterEncountersResumeCombatAfterExplorationHasReleasedItsDeck" classname="Whisper.Tests.PlayMode.CampaignMusicPlayModeTests" runstate="Runnable" seed="809346077" result="Passed" start-time="2026-12-01 17:25:30Z" end-time="2026-12-01 17:25:36Z" duration="6.519170" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1139" name="MusicSliderControlsBothCrossfadeSourcesAndMenuKeepsTheCueRunningAtLowerGain" fullname="Whisper.Tests.PlayMode.CampaignMusicPlayModeTests.MusicSliderControlsBothCrossfadeSourcesAndMenuKeepsTheCueRunningAtLowerGain" methodname="MusicSliderControlsBothCrossfadeSourcesAndMenuKeepsTheCueRunningAtLowerGain" classname="Whisper.Tests.PlayMode.CampaignMusicPlayModeTests" runstate="Runnable" seed="117564505" result="Passed" start-time="2026-12-01 17:25:36Z" end-time="2026-12-01 17:25:44Z" duration="7.771430" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1137" name="OversizedHitRevealsAndHealsTrueFormBeforeASecondHitCanDefeatIt" fullname="Whisper.Tests.PlayMode.CampaignMusicPlayModeTests.OversizedHitRevealsAndHealsTrueFormBeforeASecondHitCanDefeatIt" methodname="OversizedHitRevealsAndHealsTrueFormBeforeASecondHitCanDefeatIt" classname="Whisper.Tests.PlayMode.CampaignMusicPlayModeTests" runstate="Runnable" seed="1943275436" result="Passed" start-time="2026-12-01 17:25:44Z" end-time="2026-12-01 17:25:46Z" duration="1.942669" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1136" name="VeilLoopUsesBothStreamingDecksAtPausedGameTimeAndCancelsCleanlyOnExit" fullname="Whisper.Tests.PlayMode.CampaignMusicPlayModeTests.VeilLoopUsesBothStreamingDecksAtPausedGameTimeAndCancelsCleanlyOnExit" methodname="VeilLoopUsesBothStreamingDecksAtPausedGameTimeAndCancelsCleanlyOnExit" classname="Whisper.Tests.PlayMode.CampaignMusicPlayModeTests" runstate="Runnable" seed="2119664519" result="Failed" start-time="2026-12-01 17:25:46Z" end-time="2026-12-01 17:25:52Z" duration="5.833473" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  A missed scheduling window must not leave P3 permanently silent.
+  Expected: True
+  But was:  False
+]]></message>
+                  <stack-trace><![CDATA[at Whisper.Tests.PlayMode.CampaignMusicPlayModeTests+<VeilLoopUsesBothStreamingDecksAtPausedGameTimeAndCancelsCleanlyOnExit>d__11.MoveNext () [0x00284] in E:\4122Game\4122_GroupProject\Assets\_Project\Tests\PlayMode\CampaignMusicPlayModeTests.cs:205
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__8.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@7a3849e09bd0\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:52
+]]></stack-trace>
+                </failure>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1141" name="CampaignNarrativePlayModeTests" fullname="Whisper.Tests.PlayMode.CampaignNarrativePlayModeTests" classname="Whisper.Tests.PlayMode.CampaignNarrativePlayModeTests" runstate="Runnable" testcasecount="14" result="Failed" site="Child" start-time="2026-12-01 17:25:52Z" end-time="2026-12-01 17:26:42Z" duration="50.215555" total="14" passed="13" failed="1" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-case id="1154" name="BossDeathIsDurableBeforeRewardAndVictoryReturnsThroughTheRealButton" fullname="Whisper.Tests.PlayMode.CampaignNarrativePlayModeTests.BossDeathIsDurableBeforeRewardAndVictoryReturnsThroughTheRealButton" methodname="BossDeathIsDurableBeforeRewardAndVictoryReturnsThroughTheRealButton" classname="Whisper.Tests.PlayMode.CampaignNarrativePlayModeTests" runstate="Runnable" seed="117185445" result="Failed" start-time="2026-12-01 17:25:52Z" end-time="2026-12-01 17:25:55Z" duration="3.794434" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Expected: True
+  But was:  False
+]]></message>
+                  <stack-trace><![CDATA[at Whisper.Tests.PlayMode.CampaignNarrativePlayModeTests+<BossDeathIsDurableBeforeRewardAndVictoryReturnsThroughTheRealButton>d__50.MoveNext () [0x003af] in E:\4122Game\4122_GroupProject\Assets\_Project\Tests\PlayMode\CampaignNarrativePlayModeTests.cs:856
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__8.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@7a3849e09bd0\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:52
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1146" name="CancelledConversationResumesItsLineAndOtherGodsKeepTheirOwnFirstMeeting" fullname="Whisper.Tests.PlayMode.CampaignNarrativePlayModeTests.CancelledConversationResumesItsLineAndOtherGodsKeepTheirOwnFirstMeeting" methodname="CancelledConversationResumesItsLineAndOtherGodsKeepTheirOwnFirstMeeting" classname="Whisper.Tests.PlayMode.CampaignNarrativePlayModeTests" runstate="Runnable" seed="238537907" result="Passed" start-time="2026-12-01 17:25:55Z" end-time="2026-12-01 17:25:57Z" duration="1.551033" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1145" name="CompletedConversationsRevealNamesOnTheSecondMeetingWithoutChangingSeededRewards" fullname="Whisper.Tests.PlayMode.CampaignNarrativePlayModeTests.CompletedConversationsRevealNamesOnTheSecondMeetingWithoutChangingSeededRewards" methodname="CompletedConversationsRevealNamesOnTheSecondMeetingWithoutChangingSeededRewards" classname="Whisper.Tests.PlayMode.CampaignNarrativePlayModeTests" runstate="Runnable" seed="1119290620" result="Passed" start-time="2026-12-01 17:25:57Z" end-time="2026-12-01 17:25:58Z" duration="1.441145" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1155" name="DebugDefeatCannotCreatePermanentIncomeOrADeathFragment" fullname="Whisper.Tests.PlayMode.CampaignNarrativePlayModeTests.DebugDefeatCannotCreatePermanentIncomeOrADeathFragment" methodname="DebugDefeatCannotCreatePermanentIncomeOrADeathFragment" classname="Whisper.Tests.PlayMode.CampaignNarrativePlayModeTests" runstate="Runnable" seed="1826588589" result="Passed" start-time="2026-12-01 17:25:58Z" end-time="2026-12-01 17:26:00Z" duration="1.760890" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1148" name="DebugDivineMeetingsAdvanceLocallyWithoutWritingPermanentProgress" fullname="Whisper.Tests.PlayMode.CampaignNarrativePlayModeTests.DebugDivineMeetingsAdvanceLocallyWithoutWritingPermanentProgress" methodname="DebugDivineMeetingsAdvanceLocallyWithoutWritingPermanentProgress" classname="Whisper.Tests.PlayMode.CampaignNarrativePlayModeTests" runstate="Runnable" seed="1455471951" result="Passed" start-time="2026-12-01 17:26:00Z" end-time="2026-12-01 17:26:01Z" duration="1.102464" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1153" name="FailedBossRecordAndVictoryWritesRetryBeforeHomeAndSurviveReload" fullname="Whisper.Tests.PlayMode.CampaignNarrativePlayModeTests.FailedBossRecordAndVictoryWritesRetryBeforeHomeAndSurviveReload" methodname="FailedBossRecordAndVictoryWritesRetryBeforeHomeAndSurviveReload" classname="Whisper.Tests.PlayMode.CampaignNarrativePlayModeTests" runstate="Runnable" seed="396907211" result="Passed" start-time="2026-12-01 17:26:01Z" end-time="2026-12-01 17:26:06Z" duration="4.387737" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1152" name="FailedCombatAndDeathWritesRetryAsDeathAndSettleEarnedPageOnce" fullname="Whisper.Tests.PlayMode.CampaignNarrativePlayModeTests.FailedCombatAndDeathWritesRetryAsDeathAndSettleEarnedPageOnce" methodname="FailedCombatAndDeathWritesRetryAsDeathAndSettleEarnedPageOnce" classname="Whisper.Tests.PlayMode.CampaignNarrativePlayModeTests" runstate="Runnable" seed="1982126516" result="Passed" start-time="2026-12-01 17:26:06Z" end-time="2026-12-01 17:26:08Z" duration="1.991293" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1143" name="GamepadArchiveReadNeedsReleaseBeforeReturningToTheList" fullname="Whisper.Tests.PlayMode.CampaignNarrativePlayModeTests.GamepadArchiveReadNeedsReleaseBeforeReturningToTheList" methodname="GamepadArchiveReadNeedsReleaseBeforeReturningToTheList" classname="Whisper.Tests.PlayMode.CampaignNarrativePlayModeTests" runstate="Runnable" seed="51073953" result="Passed" start-time="2026-12-01 17:26:08Z" end-time="2026-12-01 17:26:08Z" duration="0.360651" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1142" name="GamepadHomeMenuSelectsSettingsAndReturnsWithoutKeyboard" fullname="Whisper.Tests.PlayMode.CampaignNarrativePlayModeTests.GamepadHomeMenuSelectsSettingsAndReturnsWithoutKeyboard" methodname="GamepadHomeMenuSelectsSettingsAndReturnsWithoutKeyboard" classname="Whisper.Tests.PlayMode.CampaignNarrativePlayModeTests" runstate="Runnable" seed="2142354500" result="Passed" start-time="2026-12-01 17:26:08Z" end-time="2026-12-01 17:26:08Z" duration="0.302520" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1144" name="NewProfileStartsInWalkableHomeAndRealPanelsDepartExactlyOnce" fullname="Whisper.Tests.PlayMode.CampaignNarrativePlayModeTests.NewProfileStartsInWalkableHomeAndRealPanelsDepartExactlyOnce" methodname="NewProfileStartsInWalkableHomeAndRealPanelsDepartExactlyOnce" classname="Whisper.Tests.PlayMode.CampaignNarrativePlayModeTests" runstate="Runnable" seed="609715928" result="Passed" start-time="2026-12-01 17:26:08Z" end-time="2026-12-01 17:26:23Z" duration="14.844957" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1150" name="RealCombatDeathHomePurchaseAndReloadKeepOneSettlementAnd105San" fullname="Whisper.Tests.PlayMode.CampaignNarrativePlayModeTests.RealCombatDeathHomePurchaseAndReloadKeepOneSettlementAnd105San" methodname="RealCombatDeathHomePurchaseAndReloadKeepOneSettlementAnd105San" classname="Whisper.Tests.PlayMode.CampaignNarrativePlayModeTests" runstate="Runnable" seed="1349310359" result="Passed" start-time="2026-12-01 17:26:23Z" end-time="2026-12-01 17:26:40Z" duration="16.616080" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1151" name="ReloadSettlesPersistedCombatIncomeOnceWithoutCountingADeath" fullname="Whisper.Tests.PlayMode.CampaignNarrativePlayModeTests.ReloadSettlesPersistedCombatIncomeOnceWithoutCountingADeath" methodname="ReloadSettlesPersistedCombatIncomeOnceWithoutCountingADeath" classname="Whisper.Tests.PlayMode.CampaignNarrativePlayModeTests" runstate="Runnable" seed="1192776186" result="Passed" start-time="2026-12-01 17:26:40Z" end-time="2026-12-01 17:26:41Z" duration="0.696817" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1147" name="ReopeningAnOlderGiftRefreshesItsConversationAfterAnotherGiftCompletedThatMeeting" fullname="Whisper.Tests.PlayMode.CampaignNarrativePlayModeTests.ReopeningAnOlderGiftRefreshesItsConversationAfterAnotherGiftCompletedThatMeeting" methodname="ReopeningAnOlderGiftRefreshesItsConversationAfterAnotherGiftCompletedThatMeeting" classname="Whisper.Tests.PlayMode.CampaignNarrativePlayModeTests" runstate="Runnable" seed="1234719095" result="Passed" start-time="2026-12-01 17:26:41Z" end-time="2026-12-01 17:26:42Z" duration="1.068121" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1149" name="ReturningHomeDuringDivineDialogueClearsTheVoiceModalAndWorldLock" fullname="Whisper.Tests.PlayMode.CampaignNarrativePlayModeTests.ReturningHomeDuringDivineDialogueClearsTheVoiceModalAndWorldLock" methodname="ReturningHomeDuringDivineDialogueClearsTheVoiceModalAndWorldLock" classname="Whisper.Tests.PlayMode.CampaignNarrativePlayModeTests" runstate="Runnable" seed="715285488" result="Passed" start-time="2026-12-01 17:26:42Z" end-time="2026-12-01 17:26:42Z" duration="0.287614" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1174" name="CampaignStartMenuPlayModeTests" fullname="Whisper.Tests.PlayMode.CampaignStartMenuPlayModeTests" classname="Whisper.Tests.PlayMode.CampaignStartMenuPlayModeTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-12-01 17:26:42Z" end-time="2026-12-01 17:26:59Z" duration="17.407786" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1176" name="DoubleClickingStartOnlyRevealsTheExistingHomeAndPreservesProgress" fullname="Whisper.Tests.PlayMode.CampaignStartMenuPlayModeTests.DoubleClickingStartOnlyRevealsTheExistingHomeAndPreservesProgress" methodname="DoubleClickingStartOnlyRevealsTheExistingHomeAndPreservesProgress" classname="Whisper.Tests.PlayMode.CampaignStartMenuPlayModeTests" runstate="Runnable" seed="115551921" result="Passed" start-time="2026-12-01 17:26:42Z" end-time="2026-12-01 17:26:42Z" duration="0.321626" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1180" name="HeldEnterAtStartupNeedsReleaseBeforeAFreshKeyboardConfirmation" fullname="Whisper.Tests.PlayMode.CampaignStartMenuPlayModeTests.HeldEnterAtStartupNeedsReleaseBeforeAFreshKeyboardConfirmation" methodname="HeldEnterAtStartupNeedsReleaseBeforeAFreshKeyboardConfirmation" classname="Whisper.Tests.PlayMode.CampaignStartMenuPlayModeTests" runstate="Runnable" seed="1737222716" result="Passed" start-time="2026-12-01 17:26:42Z" end-time="2026-12-01 17:26:43Z" duration="0.604909" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1181" name="HeldGamepadSubmitAtStartupNeedsReleaseBeforeAFreshGamepadConfirmation" fullname="Whisper.Tests.PlayMode.CampaignStartMenuPlayModeTests.HeldGamepadSubmitAtStartupNeedsReleaseBeforeAFreshGamepadConfirmation" methodname="HeldGamepadSubmitAtStartupNeedsReleaseBeforeAFreshGamepadConfirmation" classname="Whisper.Tests.PlayMode.CampaignStartMenuPlayModeTests" runstate="Runnable" seed="899810608" result="Passed" start-time="2026-12-01 17:26:43Z" end-time="2026-12-01 17:26:43Z" duration="0.615122" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1177" name="PauseCanCancelThenBankOneExpeditionAndReturnToTheTitle" fullname="Whisper.Tests.PlayMode.CampaignStartMenuPlayModeTests.PauseCanCancelThenBankOneExpeditionAndReturnToTheTitle" methodname="PauseCanCancelThenBankOneExpeditionAndReturnToTheTitle" classname="Whisper.Tests.PlayMode.CampaignStartMenuPlayModeTests" runstate="Runnable" seed="298314675" result="Passed" start-time="2026-12-01 17:26:43Z" end-time="2026-12-01 17:26:44Z" duration="0.390828" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1178" name="ReboundRestartReturnsFromTheRealDeathPageWhileTheOldKeyDoesNothing" fullname="Whisper.Tests.PlayMode.CampaignStartMenuPlayModeTests.ReboundRestartReturnsFromTheRealDeathPageWhileTheOldKeyDoesNothing" methodname="ReboundRestartReturnsFromTheRealDeathPageWhileTheOldKeyDoesNothing" classname="Whisper.Tests.PlayMode.CampaignStartMenuPlayModeTests" runstate="Runnable" seed="851743169" result="Passed" start-time="2026-12-01 17:26:44Z" end-time="2026-12-01 17:26:44Z" duration="0.480346" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1175" name="StartupCanvasAndSettingsKeepThePreparedHomeLockedWithoutCreatingRun" fullname="Whisper.Tests.PlayMode.CampaignStartMenuPlayModeTests.StartupCanvasAndSettingsKeepThePreparedHomeLockedWithoutCreatingRun" methodname="StartupCanvasAndSettingsKeepThePreparedHomeLockedWithoutCreatingRun" classname="Whisper.Tests.PlayMode.CampaignStartMenuPlayModeTests" runstate="Runnable" seed="1137688579" result="Passed" start-time="2026-12-01 17:26:44Z" end-time="2026-12-01 17:26:45Z" duration="0.247188" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1179" name="TitleToHomeThenActualPierConversationDepartsOnceToWorldBlessing" fullname="Whisper.Tests.PlayMode.CampaignStartMenuPlayModeTests.TitleToHomeThenActualPierConversationDepartsOnceToWorldBlessing" methodname="TitleToHomeThenActualPierConversationDepartsOnceToWorldBlessing" classname="Whisper.Tests.PlayMode.CampaignStartMenuPlayModeTests" runstate="Runnable" seed="207645814" result="Passed" start-time="2026-12-01 17:26:45Z" end-time="2026-12-01 17:26:59Z" duration="14.739918" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1253" name="DialogueVoicePlayModeTests" fullname="Whisper.Tests.PlayMode.DialogueVoicePlayModeTests" classname="Whisper.Tests.PlayMode.DialogueVoicePlayModeTests" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-12-01 17:26:59Z" end-time="2026-12-01 17:27:20Z" duration="20.716635" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1263" name="AllNpcStoryStagesResolveTheirExactCurrentSpokenText" fullname="Whisper.Tests.PlayMode.DialogueVoicePlayModeTests.AllNpcStoryStagesResolveTheirExactCurrentSpokenText" methodname="AllNpcStoryStagesResolveTheirExactCurrentSpokenText" classname="Whisper.Tests.PlayMode.DialogueVoicePlayModeTests" runstate="Runnable" seed="401332905" result="Passed" start-time="2026-12-01 17:26:59Z" end-time="2026-12-01 17:27:00Z" duration="0.497827" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1264" name="DeathAndRestartStopThePreviousRecordingWithoutAddingVoiceSources" fullname="Whisper.Tests.PlayMode.DialogueVoicePlayModeTests.DeathAndRestartStopThePreviousRecordingWithoutAddingVoiceSources" methodname="DeathAndRestartStopThePreviousRecordingWithoutAddingVoiceSources" classname="Whisper.Tests.PlayMode.DialogueVoicePlayModeTests" runstate="Runnable" seed="1383891262" result="Passed" start-time="2026-12-01 17:27:00Z" end-time="2026-12-01 17:27:00Z" duration="0.296523" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1258" name="DivineExchangeSwitchesBetweenThePlayerAndNightAndRetainsOtherGodsFallback" fullname="Whisper.Tests.PlayMode.DialogueVoicePlayModeTests.DivineExchangeSwitchesBetweenThePlayerAndNightAndRetainsOtherGodsFallback" methodname="DivineExchangeSwitchesBetweenThePlayerAndNightAndRetainsOtherGodsFallback" classname="Whisper.Tests.PlayMode.DialogueVoicePlayModeTests" runstate="Runnable" seed="1893143952" result="Passed" start-time="2026-12-01 17:27:00Z" end-time="2026-12-01 17:27:00Z" duration="0.273587" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1257" name="DivineSpeechTemporarilyPreemptsAStoryAndRestoresItsPositionUnlessTheStoryWasCleared" fullname="Whisper.Tests.PlayMode.DialogueVoicePlayModeTests.DivineSpeechTemporarilyPreemptsAStoryAndRestoresItsPositionUnlessTheStoryWasCleared" methodname="DivineSpeechTemporarilyPreemptsAStoryAndRestoresItsPositionUnlessTheStoryWasCleared" classname="Whisper.Tests.PlayMode.DialogueVoicePlayModeTests" runstate="Runnable" seed="444776472" result="Passed" start-time="2026-12-01 17:27:00Z" end-time="2026-12-01 17:27:01Z" duration="0.914698" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1256" name="HidingAHomeCaptionBehindAFacilityPanelResumesTheSameSentenceWithoutExtendingIt" fullname="Whisper.Tests.PlayMode.DialogueVoicePlayModeTests.HidingAHomeCaptionBehindAFacilityPanelResumesTheSameSentenceWithoutExtendingIt" methodname="HidingAHomeCaptionBehindAFacilityPanelResumesTheSameSentenceWithoutExtendingIt" classname="Whisper.Tests.PlayMode.DialogueVoicePlayModeTests" runstate="Runnable" seed="648160069" result="Passed" start-time="2026-12-01 17:27:01Z" end-time="2026-12-01 17:27:02Z" duration="0.946896" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1254" name="HomeNarrativeUsesItsRecordingAndPausesItsCaptionWithTheMenu" fullname="Whisper.Tests.PlayMode.DialogueVoicePlayModeTests.HomeNarrativeUsesItsRecordingAndPausesItsCaptionWithTheMenu" methodname="HomeNarrativeUsesItsRecordingAndPausesItsCaptionWithTheMenu" classname="Whisper.Tests.PlayMode.DialogueVoicePlayModeTests" runstate="Runnable" seed="1680100229" result="Passed" start-time="2026-12-01 17:27:02Z" end-time="2026-12-01 17:27:15Z" duration="12.346921" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1260" name="MawLocalCharonOpeningAndMappedReplyPlayThroughTheProductionGodEncounter" fullname="Whisper.Tests.PlayMode.DialogueVoicePlayModeTests.MawLocalCharonOpeningAndMappedReplyPlayThroughTheProductionGodEncounter" methodname="MawLocalCharonOpeningAndMappedReplyPlayThroughTheProductionGodEncounter" classname="Whisper.Tests.PlayMode.DialogueVoicePlayModeTests" runstate="Runnable" seed="115477042" result="Passed" start-time="2026-12-01 17:27:15Z" end-time="2026-12-01 17:27:16Z" duration="0.932956" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1261" name="NpcPortraitKeepsItsVoiceWhileCombatIsPausedAndRestoresTheInterruptedInvestigation" fullname="Whisper.Tests.PlayMode.DialogueVoicePlayModeTests.NpcPortraitKeepsItsVoiceWhileCombatIsPausedAndRestoresTheInterruptedInvestigation" methodname="NpcPortraitKeepsItsVoiceWhileCombatIsPausedAndRestoresTheInterruptedInvestigation" classname="Whisper.Tests.PlayMode.DialogueVoicePlayModeTests" runstate="Runnable" seed="1250189565" result="Passed" start-time="2026-12-01 17:27:16Z" end-time="2026-12-01 17:27:16Z" duration="0.849812" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1262" name="NpcVoiceHonorsOverlaysAndMuteAndStopsOnDetailsCloseAndDisable" fullname="Whisper.Tests.PlayMode.DialogueVoicePlayModeTests.NpcVoiceHonorsOverlaysAndMuteAndStopsOnDetailsCloseAndDisable" methodname="NpcVoiceHonorsOverlaysAndMuteAndStopsOnDetailsCloseAndDisable" classname="Whisper.Tests.PlayMode.DialogueVoicePlayModeTests" runstate="Runnable" seed="2045757943" result="Passed" start-time="2026-12-01 17:27:16Z" end-time="2026-12-01 17:27:17Z" duration="0.656439" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1255" name="ReplacingOrEndingAStoryLineUsesTheSameSourceAndNeverReplaysUnmatchedText" fullname="Whisper.Tests.PlayMode.DialogueVoicePlayModeTests.ReplacingOrEndingAStoryLineUsesTheSameSourceAndNeverReplaysUnmatchedText" methodname="ReplacingOrEndingAStoryLineUsesTheSameSourceAndNeverReplaysUnmatchedText" classname="Whisper.Tests.PlayMode.DialogueVoicePlayModeTests" runstate="Runnable" seed="290618644" result="Passed" start-time="2026-12-01 17:27:17Z" end-time="2026-12-01 17:27:17Z" duration="0.257282" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1259" name="SunAndLocalCharonMawResolveExactDialogueAndReachTheListenerWhileMuteKeepsSubtitles" fullname="Whisper.Tests.PlayMode.DialogueVoicePlayModeTests.SunAndLocalCharonMawResolveExactDialogueAndReachTheListenerWhileMuteKeepsSubtitles" methodname="SunAndLocalCharonMawResolveExactDialogueAndReachTheListenerWhileMuteKeepsSubtitles" classname="Whisper.Tests.PlayMode.DialogueVoicePlayModeTests" runstate="Runnable" seed="936422519" result="Passed" start-time="2026-12-01 17:27:17Z" end-time="2026-12-01 17:27:20Z" duration="2.733667" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1268" name="ForegroundOcclusionPlayModeTests" fullname="Whisper.Tests.PlayMode.ForegroundOcclusionPlayModeTests" classname="Whisper.Tests.PlayMode.ForegroundOcclusionPlayModeTests" runstate="Runnable" testcasecount="6" result="Failed" site="Child" start-time="2026-12-01 17:27:20Z" end-time="2026-12-01 17:27:21Z" duration="0.788468" total="6" passed="5" failed="1" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-case id="1271" name="ActualDashBehindPierIsOccludedWhenBothOldHeadAndTorsoPointsMiss" fullname="Whisper.Tests.PlayMode.ForegroundOcclusionPlayModeTests.ActualDashBehindPierIsOccludedWhenBothOldHeadAndTorsoPointsMiss" methodname="ActualDashBehindPierIsOccludedWhenBothOldHeadAndTorsoPointsMiss" classname="Whisper.Tests.PlayMode.ForegroundOcclusionPlayModeTests" runstate="Runnable" seed="1621400328" result="Passed" start-time="2026-12-01 17:27:20Z" end-time="2026-12-01 17:27:20Z" duration="0.026101" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1273" name="CoverageFollowsActualSpriteFlipAndVisualOffsetWithoutMovingThePlayer" fullname="Whisper.Tests.PlayMode.ForegroundOcclusionPlayModeTests.CoverageFollowsActualSpriteFlipAndVisualOffsetWithoutMovingThePlayer" methodname="CoverageFollowsActualSpriteFlipAndVisualOffsetWithoutMovingThePlayer" classname="Whisper.Tests.PlayMode.ForegroundOcclusionPlayModeTests" runstate="Runnable" seed="1379250790" result="Failed" start-time="2026-12-01 17:27:20Z" end-time="2026-12-01 17:27:20Z" duration="0.027339" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Expected: True
+  But was:  False
+]]></message>
+                  <stack-trace><![CDATA[at Whisper.Tests.PlayMode.ForegroundOcclusionPlayModeTests.AssertOpaqueOcclusionThisFrame () [0x00000] in E:\4122Game\4122_GroupProject\Assets\_Project\Tests\PlayMode\ForegroundOcclusionPlayModeTests.cs:144
+at Whisper.Tests.PlayMode.ForegroundOcclusionPlayModeTests+<CoverageFollowsActualSpriteFlipAndVisualOffsetWithoutMovingThePlayer>d__29.MoveNext () [0x001ea] in E:\4122Game\4122_GroupProject\Assets\_Project\Tests\PlayMode\ForegroundOcclusionPlayModeTests.cs:278
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__8.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@7a3849e09bd0\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:52
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1269" name="EveryAuthoredMapKeepsAllForegroundOpaqueWithLegacyFadeSettings" fullname="Whisper.Tests.PlayMode.ForegroundOcclusionPlayModeTests.EveryAuthoredMapKeepsAllForegroundOpaqueWithLegacyFadeSettings" methodname="EveryAuthoredMapKeepsAllForegroundOpaqueWithLegacyFadeSettings" classname="Whisper.Tests.PlayMode.ForegroundOcclusionPlayModeTests" runstate="Runnable" seed="1604099045" result="Passed" start-time="2026-12-01 17:27:20Z" end-time="2026-12-01 17:27:20Z" duration="0.240552" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1272" name="HomeQuayDepthLeavesTheOuterPierInFrontAndKeepsInnerCoverageOpaque" fullname="Whisper.Tests.PlayMode.ForegroundOcclusionPlayModeTests.HomeQuayDepthLeavesTheOuterPierInFrontAndKeepsInnerCoverageOpaque" methodname="HomeQuayDepthLeavesTheOuterPierInFrontAndKeepsInnerCoverageOpaque" classname="Whisper.Tests.PlayMode.ForegroundOcclusionPlayModeTests" runstate="Runnable" seed="1541460151" result="Passed" start-time="2026-12-01 17:27:20Z" end-time="2026-12-01 17:27:20Z" duration="0.117678" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1274" name="NativeTransparentHoleStaysOpenAndCoverageNeverFadesTheArtwork" fullname="Whisper.Tests.PlayMode.ForegroundOcclusionPlayModeTests.NativeTransparentHoleStaysOpenAndCoverageNeverFadesTheArtwork" methodname="NativeTransparentHoleStaysOpenAndCoverageNeverFadesTheArtwork" classname="Whisper.Tests.PlayMode.ForegroundOcclusionPlayModeTests" runstate="Runnable" seed="451456810" result="Passed" start-time="2026-12-01 17:27:20Z" end-time="2026-12-01 17:27:21Z" duration="0.191851" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1270" name="SouthPillarUsesOuterGroupDepthForCurrentSprites" fullname="Whisper.Tests.PlayMode.ForegroundOcclusionPlayModeTests.SouthPillarUsesOuterGroupDepthForCurrentSprites" methodname="SouthPillarUsesOuterGroupDepthForCurrentSprites" classname="Whisper.Tests.PlayMode.ForegroundOcclusionPlayModeTests" runstate="Runnable" seed="146854212" result="Passed" start-time="2026-12-01 17:27:21Z" end-time="2026-12-01 17:27:21Z" duration="0.176964" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1352" name="LocalizationLayoutPlayModeTests" fullname="Whisper.Tests.PlayMode.LocalizationLayoutPlayModeTests" classname="Whisper.Tests.PlayMode.LocalizationLayoutPlayModeTests" runstate="Runnable" testcasecount="1" result="Failed" site="Child" start-time="2026-12-01 17:27:21Z" end-time="2026-12-01 17:27:27Z" duration="6.273315" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-case id="1353" name="EnglishScreensAtWideAndStandardAspectRemainReadable" fullname="Whisper.Tests.PlayMode.LocalizationLayoutPlayModeTests.EnglishScreensAtWideAndStandardAspectRemainReadable" methodname="EnglishScreensAtWideAndStandardAspectRemainReadable" classname="Whisper.Tests.PlayMode.LocalizationLayoutPlayModeTests" runstate="Runnable" seed="664445947" result="Failed" start-time="2026-12-01 17:27:21Z" end-time="2026-12-01 17:27:27Z" duration="6.270612" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  lamp-1280/Label overflow: Esc  /  Return “Home”
+cabinet-1024/Summary overflow: Oracle Fragments 0   /   Deep Residue 0
+Next Expedition Sanity 100/100   ·   Starting Prayer: Random Deity
+shrine-1024/Summary overflow: Oracle Fragments 0   /   Deep Residue 0
+Next Expedition Sanity 100/100   ·   Starting Prayer: Random Deity
+lamp-1024/Label overflow: Esc  /  Return “Home”
+pier-1024/Summary overflow: Oracle Fragments 0   /   Deep Residue 0
+Next Expedition Sanity 100/100   ·   Starting Prayer: Random Deity
+arrival-1024/Summary overflow: Oracle Fragments 0   /   Deep Residue 0
+Next Expedition Sanity 100/100   ·   Starting Prayer: Random Deity
+saves-1024/Summary overflow: Permanent progress is saved automatically. Switching saves returns you to the title screen, then you depart again from “Home”.
+  Expected: <empty>
+  But was:  < "lamp-1280/Label overflow: Esc  /  Return “Home”", "cabinet-1024/Summary overflow: Oracle Fragments 0   /   Deep Residue 0
+Next Expedition Sanity 100/100   ·   Starting Prayer: Random Deity", "shrine-1024/Summary overflow: Oracle Fragments 0   /   Deep Residue 0
+Next Expedition Sanity 100/100   ·   Starting Prayer: Random Deity", "lamp-1024/Label overflow: Esc  /  Return “Home”", "pier-1024/Summary overflow: Oracle Fragments 0   /   Deep Residue 0
+Next Expedition Sanity 100/100   ·   Starting Prayer: Random Deity", "arrival-1024/Summary overflow: Oracle Fragments 0   /   Deep Residue 0
+Next Expedition Sanity 100/100   ·   Starting Prayer: Random Deity", "saves-1024/Summary overflow: Permanent progress is saved automatically. Switching saves returns you to the title screen, then you depart again from “Home”." >
+]]></message>
+                  <stack-trace><![CDATA[at Whisper.Tests.PlayMode.LocalizationLayoutPlayModeTests+<EnglishScreensAtWideAndStandardAspectRemainReadable>d__22.MoveNext () [0x00d7e] in E:\4122Game\4122_GroupProject\Assets\_Project\Tests\PlayMode\LocalizationLayoutPlayModeTests.cs:161
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__8.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@7a3849e09bd0\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:52
+]]></stack-trace>
+                </failure>
+                <output><![CDATA[Conflicting English translation: 破雾
+]]></output>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1354" name="LocalizationVoicePlayModeTests" fullname="Whisper.Tests.PlayMode.LocalizationVoicePlayModeTests" classname="Whisper.Tests.PlayMode.LocalizationVoicePlayModeTests" runstate="Runnable" testcasecount="10" result="Passed" start-time="2026-12-01 17:27:27Z" end-time="2026-12-01 17:27:50Z" duration="23.077303" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1358" name="AmbientNightEncounterKeepsItsRecordingAcrossPunctuationAndLanguageChanges" fullname="Whisper.Tests.PlayMode.LocalizationVoicePlayModeTests.AmbientNightEncounterKeepsItsRecordingAcrossPunctuationAndLanguageChanges" methodname="AmbientNightEncounterKeepsItsRecordingAcrossPunctuationAndLanguageChanges" classname="Whisper.Tests.PlayMode.LocalizationVoicePlayModeTests" runstate="Runnable" seed="802937646" result="Passed" start-time="2026-12-01 17:27:27Z" end-time="2026-12-01 17:27:27Z" duration="0.301237" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1357" name="DivineInterruptionSwitchesLanguageAndRestoresTheSuspendedStoryInThatLanguage" fullname="Whisper.Tests.PlayMode.LocalizationVoicePlayModeTests.DivineInterruptionSwitchesLanguageAndRestoresTheSuspendedStoryInThatLanguage" methodname="DivineInterruptionSwitchesLanguageAndRestoresTheSuspendedStoryInThatLanguage" classname="Whisper.Tests.PlayMode.LocalizationVoicePlayModeTests" runstate="Runnable" seed="1278918684" result="Passed" start-time="2026-12-01 17:27:27Z" end-time="2026-12-01 17:27:28Z" duration="0.758239" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1359" name="ExpiredAmbientWhisperDoesNotReplayWithoutACaptionAfterLanguageChanges" fullname="Whisper.Tests.PlayMode.LocalizationVoicePlayModeTests.ExpiredAmbientWhisperDoesNotReplayWithoutACaptionAfterLanguageChanges" methodname="ExpiredAmbientWhisperDoesNotReplayWithoutACaptionAfterLanguageChanges" classname="Whisper.Tests.PlayMode.LocalizationVoicePlayModeTests" runstate="Runnable" seed="60725543" result="Passed" start-time="2026-12-01 17:27:28Z" end-time="2026-12-01 17:27:32Z" duration="4.059564" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1356" name="MissingEnglishClipStaysSilentAndCurrentIdentityRecoversWhenSwitchingBack" fullname="Whisper.Tests.PlayMode.LocalizationVoicePlayModeTests.MissingEnglishClipStaysSilentAndCurrentIdentityRecoversWhenSwitchingBack" methodname="MissingEnglishClipStaysSilentAndCurrentIdentityRecoversWhenSwitchingBack" classname="Whisper.Tests.PlayMode.LocalizationVoicePlayModeTests" runstate="Runnable" seed="1342391042" result="Passed" start-time="2026-12-01 17:27:32Z" end-time="2026-12-01 17:27:33Z" duration="0.401417" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1362" name="NonverbalMawUsesTheSameExactTakeAndEditedEnglishLinesNeverPlayChineseFallbacks" fullname="Whisper.Tests.PlayMode.LocalizationVoicePlayModeTests.NonverbalMawUsesTheSameExactTakeAndEditedEnglishLinesNeverPlayChineseFallbacks" methodname="NonverbalMawUsesTheSameExactTakeAndEditedEnglishLinesNeverPlayChineseFallbacks" classname="Whisper.Tests.PlayMode.LocalizationVoicePlayModeTests" runstate="Runnable" seed="658513892" result="Passed" start-time="2026-12-01 17:27:33Z" end-time="2026-12-01 17:27:33Z" duration="0.273884" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1361" name="NpcInterruptionChangesItsOwnVoiceAndResumesTheTranslatedInvestigation" fullname="Whisper.Tests.PlayMode.LocalizationVoicePlayModeTests.NpcInterruptionChangesItsOwnVoiceAndResumesTheTranslatedInvestigation" methodname="NpcInterruptionChangesItsOwnVoiceAndResumesTheTranslatedInvestigation" classname="Whisper.Tests.PlayMode.LocalizationVoicePlayModeTests" runstate="Runnable" seed="508071032" result="Passed" start-time="2026-12-01 17:27:33Z" end-time="2026-12-01 17:27:34Z" duration="0.652559" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1355" name="PausedStorySwitchesToExactEnglishAndBackWithoutChangingMuteOrAddingSources" fullname="Whisper.Tests.PlayMode.LocalizationVoicePlayModeTests.PausedStorySwitchesToExactEnglishAndBackWithoutChangingMuteOrAddingSources" methodname="PausedStorySwitchesToExactEnglishAndBackWithoutChangingMuteOrAddingSources" classname="Whisper.Tests.PlayMode.LocalizationVoicePlayModeTests" runstate="Runnable" seed="917133056" result="Passed" start-time="2026-12-01 17:27:34Z" end-time="2026-12-01 17:27:34Z" duration="0.810412" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1360" name="ReenabledSoundscapeReloadsTheSelectedLanguageWithoutRecreatingSources" fullname="Whisper.Tests.PlayMode.LocalizationVoicePlayModeTests.ReenabledSoundscapeReloadsTheSelectedLanguageWithoutRecreatingSources" methodname="ReenabledSoundscapeReloadsTheSelectedLanguageWithoutRecreatingSources" classname="Whisper.Tests.PlayMode.LocalizationVoicePlayModeTests" runstate="Runnable" seed="1383170105" result="Passed" start-time="2026-12-01 17:27:34Z" end-time="2026-12-01 17:27:35Z" duration="0.351104" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1364" name="UnvoicedCaptionGetsFreshReadingTimeWhenItsLanguageChanges" fullname="Whisper.Tests.PlayMode.LocalizationVoicePlayModeTests.UnvoicedCaptionGetsFreshReadingTimeWhenItsLanguageChanges" methodname="UnvoicedCaptionGetsFreshReadingTimeWhenItsLanguageChanges" classname="Whisper.Tests.PlayMode.LocalizationVoicePlayModeTests" runstate="Runnable" seed="635197457" result="Passed" start-time="2026-12-01 17:27:35Z" end-time="2026-12-01 17:27:39Z" duration="4.513394" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1363" name="VisibleCaptionSurvivesTheFullReplacementRecordingIncludingMutedPlayback" fullname="Whisper.Tests.PlayMode.LocalizationVoicePlayModeTests.VisibleCaptionSurvivesTheFullReplacementRecordingIncludingMutedPlayback" methodname="VisibleCaptionSurvivesTheFullReplacementRecordingIncludingMutedPlayback" classname="Whisper.Tests.PlayMode.LocalizationVoicePlayModeTests" runstate="Runnable" seed="223029592" result="Passed" start-time="2026-12-01 17:27:39Z" end-time="2026-12-01 17:27:50Z" duration="10.851915" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1438" name="Stage4SettingsPlayModeTests" fullname="Whisper.Tests.PlayMode.Stage4SettingsPlayModeTests" classname="Whisper.Tests.PlayMode.Stage4SettingsPlayModeTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-12-01 17:27:50Z" end-time="2026-12-01 17:27:51Z" duration="0.440079" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1445" name="EnlargedProseScalesOnceAndReturnsExactlyToItsBaseSize" fullname="Whisper.Tests.PlayMode.Stage4SettingsPlayModeTests.EnlargedProseScalesOnceAndReturnsExactlyToItsBaseSize" methodname="EnlargedProseScalesOnceAndReturnsExactlyToItsBaseSize" classname="Whisper.Tests.PlayMode.Stage4SettingsPlayModeTests" runstate="Runnable" seed="1967199033" result="Passed" start-time="2026-12-01 17:27:50Z" end-time="2026-12-01 17:27:50Z" duration="0.031928" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1441" name="InteractiveCaptureCannotTriggerGameplayAndEscapeOnlyCancelsTheCapture" fullname="Whisper.Tests.PlayMode.Stage4SettingsPlayModeTests.InteractiveCaptureCannotTriggerGameplayAndEscapeOnlyCancelsTheCapture" methodname="InteractiveCaptureCannotTriggerGameplayAndEscapeOnlyCancelsTheCapture" classname="Whisper.Tests.PlayMode.Stage4SettingsPlayModeTests" runstate="Runnable" seed="577604800" result="Passed" start-time="2026-12-01 17:27:50Z" end-time="2026-12-01 17:27:50Z" duration="0.032628" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1442" name="JournalPagesAndDisplayPreviewDoNotCommitUnconfirmedChanges" fullname="Whisper.Tests.PlayMode.Stage4SettingsPlayModeTests.JournalPagesAndDisplayPreviewDoNotCommitUnconfirmedChanges" methodname="JournalPagesAndDisplayPreviewDoNotCommitUnconfirmedChanges" classname="Whisper.Tests.PlayMode.Stage4SettingsPlayModeTests" runstate="Runnable" seed="627440122" result="Passed" start-time="2026-12-01 17:27:50Z" end-time="2026-12-01 17:27:50Z" duration="0.152081" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1440" name="RebindRejectsConflictsAndReservedBackThenResetRestoresTheApprovedDefaults" fullname="Whisper.Tests.PlayMode.Stage4SettingsPlayModeTests.RebindRejectsConflictsAndReservedBackThenResetRestoresTheApprovedDefaults" methodname="RebindRejectsConflictsAndReservedBackThenResetRestoresTheApprovedDefaults" classname="Whisper.Tests.PlayMode.Stage4SettingsPlayModeTests" runstate="Runnable" seed="83467099" result="Passed" start-time="2026-12-01 17:27:50Z" end-time="2026-12-01 17:27:50Z" duration="0.027140" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1439" name="ReboundDashUsesTheNewKeyAndSurvivesRuntimeAssetRecreation" fullname="Whisper.Tests.PlayMode.Stage4SettingsPlayModeTests.ReboundDashUsesTheNewKeyAndSurvivesRuntimeAssetRecreation" methodname="ReboundDashUsesTheNewKeyAndSurvivesRuntimeAssetRecreation" classname="Whisper.Tests.PlayMode.Stage4SettingsPlayModeTests" runstate="Runnable" seed="1882326336" result="Passed" start-time="2026-12-01 17:27:50Z" end-time="2026-12-01 17:27:50Z" duration="0.026804" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1443" name="RejectedInteractiveKeyRestoresEveryRebindButtonAndShowsTheConflict" fullname="Whisper.Tests.PlayMode.Stage4SettingsPlayModeTests.RejectedInteractiveKeyRestoresEveryRebindButtonAndShowsTheConflict" methodname="RejectedInteractiveKeyRestoresEveryRebindButtonAndShowsTheConflict" classname="Whisper.Tests.PlayMode.Stage4SettingsPlayModeTests" runstate="Runnable" seed="1069972659" result="Passed" start-time="2026-12-01 17:27:50Z" end-time="2026-12-01 17:27:51Z" duration="0.142327" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1444" name="ResolutionChoicesNeverGetStuckAboveTheMonitorLimit" fullname="Whisper.Tests.PlayMode.Stage4SettingsPlayModeTests.ResolutionChoicesNeverGetStuckAboveTheMonitorLimit" methodname="ResolutionChoicesNeverGetStuckAboveTheMonitorLimit" classname="Whisper.Tests.PlayMode.Stage4SettingsPlayModeTests" runstate="Runnable" seed="542726800" result="Passed" start-time="2026-12-01 17:27:51Z" end-time="2026-12-01 17:27:51Z" duration="0.019895" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[Saving results to: C:/Users/Lenovo/AppData/LocalLow/DefaultCompany/My project\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

@@ -410,7 +410,9 @@
           "duration": 0.6
         }
       ],
-      "widthPixels": 97
+      "widthPixels": 97,
+      "pixelfx": "shadow/shadow-tendrils",
+      "upstream": "5294518ce7c72e48b6100a744596e0acf57f2826"
     },
     {
       "key": "fx_tide",
@@ -439,7 +441,9 @@
           "duration": 0.4
         }
       ],
-      "widthPixels": 204
+      "widthPixels": 204,
+      "pixelfx": "water/wave-crash",
+      "upstream": "5294518ce7c72e48b6100a744596e0acf57f2826"
     },
     {
       "key": "fx_bell",
@@ -464,7 +468,10 @@
           "duration": 0.45
         }
       ],
-      "widthPixels": 150
+      "widthPixels": 150,
+      "pixelfx": "water/ripples",
+      "upstream": "5294518ce7c72e48b6100a744596e0acf57f2826"
     }
-  ]
+  ],
+  "effectProvenance": "PixelFX MIT 5294518ce7c72e48b6100a744596e0acf57f2826; actor clips and gameplay part timing retained."
 }

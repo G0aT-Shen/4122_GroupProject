@@ -1,0 +1,129 @@
+Stage 2 actual Unity simulation / virtual keyboard W A S D J Space Q C / normal actor HP, AI and damage / arm2 isolated save / music=0 ambience=0 / no forced kills
+0.000 BEGIN hp=20 san=95
+0.000 ENEMY name=溺名者 hp=24 ai=True position=(2.10, -3.33, 0.00)
+0.000 ENEMY name=雾礁应声者 hp=24 ai=True position=(6.73, -1.35, 0.00)
+0.000 ENEMY name=溺名者 hp=24 ai=True position=(4.76, -1.32, 0.00)
+0.000 ENEMY name=蹼裔幼体 hp=24 ai=True position=(0.05, -3.49, 0.00)
+0.000 OPENING_WINDUP enemy=drowned frame=0
+0.000 STATE alive=4 hp=20 pos=(2.10, -4.58) cleared=False
+0.183 DASH_START pos=(2.10, -4.58)
+0.433 DASH_END pos=(2.10, -1.78) distance=2.798443 behindDot=-1.578443
+0.483 ATTACK type=NORMAL combo=0 charge=0 dir=(0.85, -0.53) arc=140
+0.600 DAMAGE target=溺名者 amount=2.3 hp=21.7 attack=NORMAL
+0.733 ATTACK type=NORMAL combo=1 charge=0 dir=(0.90, -0.43) arc=110
+0.833 DAMAGE target=溺名者 amount=2.3 hp=21.7 attack=NORMAL
+1.000 STATE alive=4 hp=20 pos=(2.30, -2.48) cleared=False
+1.017 ATTACK type=NORMAL combo=2 charge=0 dir=(0.90, -0.43) arc=85
+1.483 PLAYER_HURT hp=19 amount=1
+1.667 ATTACK type=NORMAL combo=0 charge=0 dir=(0.90, -0.43) arc=140
+1.900 ATTACK type=NORMAL combo=1 charge=0 dir=(0.90, -0.43) arc=110
+2.000 STATE alive=4 hp=19 pos=(2.66, -2.65) cleared=False
+2.150 ATTACK type=NORMAL combo=2 charge=0 dir=(0.90, -0.43) arc=85
+2.650 ATTACK type=NORMAL combo=0 charge=0 dir=(0.90, -0.43) arc=140
+2.883 ATTACK type=NORMAL combo=1 charge=0 dir=(0.90, -0.43) arc=110
+3.000 STATE alive=4 hp=19 pos=(3.18, -2.78) cleared=False
+3.133 ATTACK type=NORMAL combo=2 charge=0 dir=(0.90, -0.43) arc=85
+3.633 ATTACK type=NORMAL combo=0 charge=0 dir=(0.90, -0.43) arc=140
+3.867 ATTACK type=NORMAL combo=1 charge=0 dir=(0.90, -0.43) arc=110
+4.000 STATE alive=4 hp=19 pos=(3.62, -3.00) cleared=False
+4.067 PLAYER_HURT hp=18 amount=1
+4.250 ATTACK type=NORMAL combo=0 charge=0 dir=(0.91, -0.42) arc=140
+4.483 ATTACK type=NORMAL combo=1 charge=0 dir=(0.90, -0.43) arc=110
+4.733 ATTACK type=NORMAL combo=2 charge=0 dir=(0.90, -0.43) arc=85
+5.000 STATE alive=4 hp=18 pos=(4.11, -3.36) cleared=False
+5.233 ATTACK type=NORMAL combo=0 charge=0 dir=(0.90, -0.44) arc=140
+6.000 STATE alive=4 hp=18 pos=(2.31, -4.53) cleared=False
+6.500 INPUT hold Q first
+6.500 Q_CHARGE_STARTED dir=(0.91, -0.42)
+6.967 PLAYER_HURT hp=17 amount=1
+7.000 STATE alive=4 hp=17 pos=(1.68, -4.21) cleared=False
+8.000 STATE alive=4 hp=17 pos=(1.74, -4.15) cleared=False
+8.100 INPUT C first
+8.100 ATTACK type=REND combo=2 charge=0 dir=(0.91, -0.42) arc=110
+8.617 ATTACK type=NORMAL combo=0 charge=0 dir=(0.90, -0.43) arc=140
+8.717 DAMAGE target=溺名者 amount=2.3 hp=19.4 attack=NORMAL
+8.883 ATTACK type=NORMAL combo=1 charge=0 dir=(0.90, -0.45) arc=110
+8.983 DAMAGE target=溺名者 amount=2.3 hp=17.1 attack=NORMAL
+8.983 DAMAGE target=溺名者 amount=2.3 hp=19.4 attack=NORMAL
+8.983 PLAYER_HURT hp=16 amount=1
+9.000 STATE alive=4 hp=16 pos=(1.74, -3.86) cleared=False
+9.167 ATTACK type=NORMAL combo=0 charge=0 dir=(0.90, -0.44) arc=140
+9.267 DAMAGE target=溺名者 amount=2.3 hp=14.8 attack=NORMAL
+9.267 DAMAGE target=溺名者 amount=2.3 hp=17.1 attack=NORMAL
+9.433 ATTACK type=NORMAL combo=1 charge=0 dir=(1.00, -0.02) arc=110
+9.533 DAMAGE target=溺名者 amount=2.3 hp=12.5 attack=NORMAL
+9.533 DAMAGE target=溺名者 amount=2.3 hp=14.8 attack=NORMAL
+9.617 PLAYER_HURT hp=15 amount=1
+9.800 ATTACK type=NORMAL combo=0 charge=0 dir=(0.97, -0.24) arc=140
+9.900 DAMAGE target=溺名者 amount=2.3 hp=10.2 attack=NORMAL
+9.900 DAMAGE target=溺名者 amount=2.3 hp=12.5 attack=NORMAL
+10.000 STATE alive=4 hp=15 pos=(1.84, -3.31) cleared=False
+10.067 ATTACK type=NORMAL combo=1 charge=0 dir=(0.84, -0.54) arc=110
+10.167 DAMAGE target=溺名者 amount=2.3 hp=7.900002 attack=NORMAL
+10.167 DAMAGE target=溺名者 amount=2.3 hp=10.2 attack=NORMAL
+10.350 ATTACK type=NORMAL combo=2 charge=0 dir=(0.68, -0.73) arc=85
+10.517 DAMAGE target=溺名者 amount=4.6 hp=5.600002 attack=NORMAL
+10.517 DAMAGE target=溺名者 amount=4.6 hp=3.300002 attack=NORMAL
+10.733 PLAYER_HURT hp=14 amount=1
+11.000 STATE alive=4 hp=14 pos=(1.53, -2.80) cleared=False
+11.500 INPUT hold Q second
+11.500 Q_CHARGE_STARTED dir=(0.65, -0.76)
+12.000 STATE alive=4 hp=14 pos=(0.99, -1.40) cleared=False
+12.150 ATTACK type=Q combo=2 charge=1 dir=(0.60, -0.80) arc=140
+12.317 DAMAGE target=蹼裔幼体 amount=9 hp=15 attack=Q
+12.317 DEATH name=溺名者
+12.317 DAMAGE target=溺名者 amount=9 hp=0 attack=Q
+12.317 DEATH name=溺名者
+12.317 DAMAGE target=溺名者 amount=9 hp=0 attack=Q
+13.000 STATE alive=2 hp=14 pos=(1.27, -1.70) cleared=False
+13.200 ATTACK type=NORMAL combo=0 charge=0 dir=(0.58, -0.81) arc=140
+13.233 PLAYER_HURT hp=13 amount=1
+13.417 ATTACK type=NORMAL combo=0 charge=0 dir=(0.57, -0.82) arc=140
+13.517 DAMAGE target=蹼裔幼体 amount=2.3 hp=12.7 attack=NORMAL
+13.683 ATTACK type=NORMAL combo=1 charge=0 dir=(0.91, -0.41) arc=110
+13.783 DAMAGE target=蹼裔幼体 amount=2.3 hp=10.4 attack=NORMAL
+13.967 ATTACK type=NORMAL combo=2 charge=0 dir=(0.90, -0.43) arc=85
+14.000 STATE alive=2 hp=13 pos=(1.96, -2.35) cleared=False
+14.133 DAMAGE target=蹼裔幼体 amount=4.6 hp=5.8 attack=NORMAL
+14.533 ATTACK type=NORMAL combo=0 charge=0 dir=(0.91, -0.42) arc=140
+14.633 DAMAGE target=蹼裔幼体 amount=2.3 hp=3.5 attack=NORMAL
+14.800 ATTACK type=NORMAL combo=1 charge=0 dir=(0.91, -0.41) arc=110
+15.000 STATE alive=2 hp=13 pos=(2.70, -3.03) cleared=False
+15.050 ATTACK type=NORMAL combo=2 charge=0 dir=(0.90, -0.43) arc=85
+15.550 ATTACK type=NORMAL combo=0 charge=0 dir=(0.90, -0.43) arc=140
+15.783 ATTACK type=NORMAL combo=1 charge=0 dir=(0.90, -0.43) arc=110
+16.000 STATE alive=2 hp=13 pos=(3.14, -3.10) cleared=False
+16.033 ATTACK type=NORMAL combo=2 charge=0 dir=(0.90, -0.43) arc=85
+16.033 PLAYER_HURT hp=12 amount=1
+16.217 ATTACK type=NORMAL combo=0 charge=0 dir=(0.90, -0.43) arc=140
+16.450 ATTACK type=NORMAL combo=1 charge=0 dir=(0.90, -0.43) arc=110
+16.700 ATTACK type=NORMAL combo=2 charge=0 dir=(0.90, -0.43) arc=85
+17.000 STATE alive=2 hp=12 pos=(3.58, -3.31) cleared=False
+17.200 ATTACK type=NORMAL combo=0 charge=0 dir=(0.90, -0.43) arc=140
+17.433 ATTACK type=NORMAL combo=1 charge=0 dir=(0.90, -0.43) arc=110
+17.667 PLAYER_HURT hp=11 amount=1
+17.850 ATTACK type=NORMAL combo=0 charge=0 dir=(0.90, -0.44) arc=140
+18.000 STATE alive=2 hp=11 pos=(4.07, -3.37) cleared=False
+18.083 ATTACK type=NORMAL combo=1 charge=0 dir=(0.90, -0.44) arc=110
+18.333 ATTACK type=NORMAL combo=2 charge=0 dir=(0.90, -0.44) arc=85
+18.600 PLAYER_HURT hp=10 amount=1
+18.783 ATTACK type=NORMAL combo=0 charge=0 dir=(0.90, -0.45) arc=140
+19.000 STATE alive=2 hp=10 pos=(4.25, -3.66) cleared=False
+19.017 ATTACK type=NORMAL combo=1 charge=0 dir=(0.90, -0.44) arc=110
+19.267 ATTACK type=NORMAL combo=2 charge=0 dir=(0.90, -0.44) arc=85
+19.767 ATTACK type=NORMAL combo=0 charge=0 dir=(0.90, -0.44) arc=140
+20.000 STATE alive=2 hp=10 pos=(4.39, -3.87) cleared=False
+20.000 ATTACK type=NORMAL combo=1 charge=0 dir=(0.90, -0.44) arc=110
+20.250 ATTACK type=NORMAL combo=2 charge=0 dir=(0.89, -0.45) arc=85
+20.750 ATTACK type=NORMAL combo=0 charge=0 dir=(0.88, -0.47) arc=140
+20.983 ATTACK type=NORMAL combo=1 charge=0 dir=(0.88, -0.48) arc=110
+21.000 STATE alive=2 hp=10 pos=(4.92, -4.05) cleared=False
+21.167 PLAYER_HURT hp=9 amount=1
+21.350 ATTACK type=NORMAL combo=0 charge=0 dir=(0.88, -0.48) arc=140
+21.583 ATTACK type=NORMAL combo=1 charge=0 dir=(0.88, -0.48) arc=110
+21.833 ATTACK type=NORMAL combo=2 charge=0 dir=(0.88, -0.47) arc=85
+22.000 STATE alive=2 hp=9 pos=(4.87, -4.09) cleared=False
+22.333 ATTACK type=NORMAL combo=0 charge=0 dir=(0.88, -0.48) arc=140
+22.567 ATTACK type=NORMAL combo=1 charge=0 dir=(0.88, -0.48) arc=110
+22.817 ATTACK type=NORMAL combo=2 charge=0 dir=(0.87, -0.49) arc=85
+22.983 END hits=22 kills=2 thirdNormal=14 hp=9 cleared=False

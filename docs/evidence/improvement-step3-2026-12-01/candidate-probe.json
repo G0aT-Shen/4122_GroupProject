@@ -1,0 +1,132 @@
+{
+    "unityVersion": "6000.6.2f1",
+    "graphicsDevice": "NVIDIA GeForce RTX 4070 Laptop GPU",
+    "error": "",
+    "editor": false,
+    "development": false,
+    "complete": true,
+    "width": 1280,
+    "height": 720,
+    "samples": [
+        {
+            "label": "run0-before-boss",
+            "textures": 518,
+            "p1Frames": 0,
+            "p2Frames": 0,
+            "p3Frames": 0,
+            "textureBytes": 156782727,
+            "allocatedBytes": 485392542,
+            "managedBytes": 7225344,
+            "operationMs": 0.0,
+            "maxFrameMs": 16.6671983897686
+        },
+        {
+            "label": "run0-entered-p1",
+            "textures": 785,
+            "p1Frames": 168,
+            "p2Frames": 0,
+            "p3Frames": 0,
+            "textureBytes": 156863427,
+            "allocatedBytes": 486572190,
+            "managedBytes": 7864320,
+            "operationMs": 200.9336,
+            "maxFrameMs": 207.11180567741394
+        },
+        {
+            "label": "run0-phase2",
+            "textures": 1304,
+            "p1Frames": 168,
+            "p2Frames": 456,
+            "p3Frames": 0,
+            "textureBytes": 157912002,
+            "allocatedBytes": 500465901,
+            "managedBytes": 7409664,
+            "operationMs": 658.6005,
+            "maxFrameMs": 38.91850262880325
+        },
+        {
+            "label": "run0-phase3",
+            "textures": 1893,
+            "p1Frames": 168,
+            "p2Frames": 456,
+            "p3Frames": 476,
+            "textureBytes": 157912002,
+            "allocatedBytes": 503611550,
+            "managedBytes": 7696384,
+            "operationMs": 704.8657000000001,
+            "maxFrameMs": 44.143907725811005
+        },
+        {
+            "label": "run0-after-leaving",
+            "textures": 513,
+            "p1Frames": 0,
+            "p2Frames": 0,
+            "p3Frames": 0,
+            "textureBytes": 157835394,
+            "allocatedBytes": 501186639,
+            "managedBytes": 7905280,
+            "operationMs": 0.0,
+            "maxFrameMs": 102.48110443353653
+        },
+        {
+            "label": "run1-before-boss",
+            "textures": 525,
+            "p1Frames": 0,
+            "p2Frames": 0,
+            "p3Frames": 0,
+            "textureBytes": 157835398,
+            "allocatedBytes": 501186718,
+            "managedBytes": 8114176,
+            "operationMs": 0.0,
+            "maxFrameMs": 16.775304451584816
+        },
+        {
+            "label": "run1-entered-p1",
+            "textures": 785,
+            "p1Frames": 168,
+            "p2Frames": 0,
+            "p3Frames": 0,
+            "textureBytes": 157912002,
+            "allocatedBytes": 501186718,
+            "managedBytes": 8024064,
+            "operationMs": 133.339,
+            "maxFrameMs": 134.68919694423676
+        },
+        {
+            "label": "run1-phase2",
+            "textures": 1304,
+            "p1Frames": 168,
+            "p2Frames": 456,
+            "p3Frames": 0,
+            "textureBytes": 157912002,
+            "allocatedBytes": 502038765,
+            "managedBytes": 8261632,
+            "operationMs": 537.3276000000001,
+            "maxFrameMs": 22.177699953317642
+        },
+        {
+            "label": "run1-phase3",
+            "textures": 1893,
+            "p1Frames": 168,
+            "p2Frames": 456,
+            "p3Frames": 476,
+            "textureBytes": 157912002,
+            "allocatedBytes": 503808158,
+            "managedBytes": 8622080,
+            "operationMs": 547.3015,
+            "maxFrameMs": 32.34350308775902
+        },
+        {
+            "label": "run1-after-leaving",
+            "textures": 513,
+            "p1Frames": 0,
+            "p2Frames": 0,
+            "p3Frames": 0,
+            "textureBytes": 157835394,
+            "allocatedBytes": 501448783,
+            "managedBytes": 8753152,
+            "operationMs": 0.0,
+            "maxFrameMs": 102.44530439376831
+        }
+    ]
+}

@@ -1,7 +1,352 @@
 {
   "entries": [
-    { "source": "语言 / Language", "text": "Language" },
-    { "source": "骸正在校准义体", "text": "Prosthetic calibration" },
-    { "source": "跳过 · Esc / B", "text": "Skip · Esc / B" }
+    {
+      "source": "语言 / Language",
+      "text": "Language"
+    },
+    {
+      "source": "骸正在校准义体",
+      "text": "Prosthetic calibration"
+    },
+    {
+      "source": "跳过 · Esc / B",
+      "text": "Skip · Esc / B"
+    },
+    {
+      "source": "回潮台  /  首次归岸",
+      "text": "Tide Station  /  First return"
+    },
+    {
+      "source": "回潮台  /  归来记录",
+      "text": "Tide Station  /  Return log"
+    },
+    {
+      "source": "致命一击",
+      "text": "Fatal blow"
+    },
+    {
+      "source": "下次遇见它",
+      "text": "Next encounter"
+    },
+    {
+      "source": "本次带回",
+      "text": "Recovered this run"
+    },
+    {
+      "source": "手记新收录 · 低语残章 01",
+      "text": "New journal entry · Whisper Fragment 01"
+    },
+    {
+      "source": "手记新收录 · 低语残章 02",
+      "text": "New journal entry · Whisper Fragment 02"
+    },
+    {
+      "source": "A  /  返回家中",
+      "text": "A  /  Return home"
+    },
+    {
+      "source": "R  /  返回家中",
+      "text": "R  /  Return home"
+    },
+    {
+      "source": "A  /  重新开始",
+      "text": "A  /  Restart"
+    },
+    {
+      "source": "致命来源未明",
+      "text": "Source unrecorded"
+    },
+    {
+      "source": "蹼裔幼体 · 单爪抓击",
+      "text": "Webbed Juvenile · Claw"
+    },
+    {
+      "source": "它提肩收爪时，向挥爪一侧的外缘移动。",
+      "text": "As its shoulder rises, step outside the claw's arc."
+    },
+    {
+      "source": "溺名者 · 重击",
+      "text": "The Nameless Drowned · Heavy strike"
+    },
+    {
+      "source": "它沉肩蓄力时绕向身侧。受击也不会打断这次重击。",
+      "text": "Circle its flank as it braces. A hit will not interrupt this strike."
+    },
+    {
+      "source": "拉莱耶梦蛆 · 撕咬",
+      "text": "R'lyeh Dream Maggot · Bite"
+    },
+    {
+      "source": "它压低身体时拉开一步，等它扑空再靠近。",
+      "text": "Step back as it lowers its body. Close in after it misses."
+    },
+    {
+      "source": "雾礁应声者 · 声波",
+      "text": "Reef Echoer · Sound wave"
+    },
+    {
+      "source": "它张口时向侧面移动。声波沿出手方向直行，石柱能挡住它。",
+      "text": "Strafe as it opens its mouth. The wave travels straight and pillars block it."
+    },
+    {
+      "source": "雾礁应声者 · 术弹",
+      "text": "Reef Echoer · Spell orb"
+    },
+    {
+      "source": "嘴边聚成光珠时横移，或绕到石柱后。",
+      "text": "Move sideways as the orb forms, or take cover behind a pillar."
+    },
+    {
+      "source": "金冠执事 · 一阶段斩击",
+      "text": "Gilded Deacon · First-form slash"
+    },
+    {
+      "source": "它起手后仍朝原方向出刀。绕至身侧再还击。",
+      "text": "Circle to its flank once it commits to the swing."
+    },
+    {
+      "source": "金冠执事 · 二阶段斩击",
+      "text": "Gilded Deacon · Second-form slash"
+    },
+    {
+      "source": "贴近时留一次冲刺，等它锁向后从侧面脱身。",
+      "text": "Keep a dash ready and slip past its flank once it commits."
+    },
+    {
+      "source": "潮蚀主教 · 横扫",
+      "text": "The Drowned Bishop · Sweep"
+    },
+    {
+      "source": "向后退出挥击范围，等武器收回再靠近。",
+      "text": "Step out of reach, then close in as the weapon draws back."
+    },
+    {
+      "source": "潮蚀主教 · 直刺",
+      "text": "The Drowned Bishop · Thrust"
+    },
+    {
+      "source": "枪尖锁定方向后横移，避开正前方。",
+      "text": "Sidestep once the spear aligns."
+    },
+    {
+      "source": "潮蚀主教 · 盐祷术弹",
+      "text": "The Drowned Bishop · Brine volley"
+    },
+    {
+      "source": "留意三枚术弹之间的空隙，也可让柱体挡下它们。",
+      "text": "Move through a gap between the three orbs, or take cover."
+    },
+    {
+      "source": "潮蚀主教 · 双重横扫",
+      "text": "The Drowned Bishop · Double sweep"
+    },
+    {
+      "source": "第二次挥击会折返。两次都结束再进身。",
+      "text": "The second swing reverses. Wait for both before closing in."
+    },
+    {
+      "source": "潮蚀主教 · 触手",
+      "text": "The Drowned Bishop · Tentacle"
+    },
+    {
+      "source": "地面出现预兆时，离开被锁定的位置。",
+      "text": "Leave the marked ground as soon as the warning appears."
+    },
+    {
+      "source": "潮蚀主教 · 裂爪",
+      "text": "The Drowned Bishop · Rending claws"
+    },
+    {
+      "source": "它会来回出爪。绕开正面，等第二爪收回。",
+      "text": "Move away from its front and wait for the second claw to retract."
+    },
+    {
+      "source": "潮蚀主教 · 扑击",
+      "text": "The Drowned Bishop · Pounce"
+    },
+    {
+      "source": "它起跳后离开落点，在落地后的破绽还击。",
+      "text": "Leave its landing spot after takeoff, then counter as it recovers."
+    },
+    {
+      "source": "与敌人相撞",
+      "text": "Enemy contact"
+    },
+    {
+      "source": "留出身位，避免被挤在墙边。",
+      "text": "Leave room to move and avoid getting pinned against a wall."
+    },
+    {
+      "source": "声音与辅助",
+      "text": "Audio & assist"
+    },
+    {
+      "source": "显示与文字",
+      "text": "Display & text"
+    },
+    {
+      "source": "操作",
+      "text": "Controls"
+    },
+    {
+      "source": "窗口模式",
+      "text": "Window mode"
+    },
+    {
+      "source": "分辨率",
+      "text": "Resolution"
+    },
+    {
+      "source": "帧率上限",
+      "text": "Frame limit"
+    },
+    {
+      "source": "正文与字幕",
+      "text": "Body & subtitles"
+    },
+    {
+      "source": "不限",
+      "text": "Unlimited"
+    },
+    {
+      "source": "标准 · 100%",
+      "text": "Standard · 100%"
+    },
+    {
+      "source": "大 · 120%",
+      "text": "Large · 120%"
+    },
+    {
+      "source": "窗口",
+      "text": "Windowed"
+    },
+    {
+      "source": "无边框全屏",
+      "text": "Borderless"
+    },
+    {
+      "source": "保留更改",
+      "text": "Keep changes"
+    },
+    {
+      "source": "还原",
+      "text": "Revert"
+    },
+    {
+      "source": "恢复默认按键",
+      "text": "Reset bindings"
+    },
+    {
+      "source": "键盘",
+      "text": "Keyboard"
+    },
+    {
+      "source": "手柄",
+      "text": "Gamepad"
+    },
+    {
+      "source": "更改画面后请确认，12 秒未确认将自动还原。",
+      "text": "Confirm display changes within 12 seconds or the previous mode will be restored."
+    },
+    {
+      "source": "保留画面更改？{0} 秒后还原",
+      "text": "Keep display changes? Reverting in {0}s"
+    },
+    {
+      "source": "向上移动",
+      "text": "Move up"
+    },
+    {
+      "source": "向下移动",
+      "text": "Move down"
+    },
+    {
+      "source": "向左移动",
+      "text": "Move left"
+    },
+    {
+      "source": "向右移动",
+      "text": "Move right"
+    },
+    {
+      "source": "调查 / 交谈",
+      "text": "Inspect / talk"
+    },
+    {
+      "source": "普攻",
+      "text": "Attack"
+    },
+    {
+      "source": "冲刺",
+      "text": "Dash"
+    },
+    {
+      "source": "蓄力斩",
+      "text": "Charged slash"
+    },
+    {
+      "source": "撕裂",
+      "text": "Rend"
+    },
+    {
+      "source": "献祭",
+      "text": "Sacrifice"
+    },
+    {
+      "source": "重新出发",
+      "text": "Restart"
+    },
+    {
+      "source": "该按键保留用于返回",
+      "text": "Reserved for Back"
+    },
+    {
+      "source": "按键已被占用，请先调整原操作",
+      "text": "Already assigned. Change the other action first."
+    },
+    {
+      "source": "按键已保存",
+      "text": "Binding saved"
+    },
+    {
+      "source": "请按新按键 · Esc / B 取消",
+      "text": "Press a new key · Esc / B cancels"
+    },
+    {
+      "source": "已取消",
+      "text": "Cancelled"
+    },
+    {
+      "source": "已恢复默认按键",
+      "text": "Default bindings restored"
+    },
+    {
+      "source": "远压逼位",
+      "text": "Ranged pressure"
+    },
+    {
+      "source": "母体护卫",
+      "text": "Brood guard"
+    },
+    {
+      "source": "执事猎群",
+      "text": "Deacon hunters"
+    },
+    {
+      "source": "迂回猎群",
+      "text": "Flanking hunters"
+    },
+    {
+      "source": "高风险战斗",
+      "text": "High-risk battle"
+    },
+    {
+      "source": "补给路线",
+      "text": "Supply route"
+    },
+    {
+      "source": "摇杆方向保留用于移动与瞄准",
+      "text": "Stick directions are reserved for movement and aiming"
+    }
   ]
 }

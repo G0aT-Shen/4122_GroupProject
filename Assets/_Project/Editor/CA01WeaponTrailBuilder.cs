@@ -18,7 +18,7 @@ namespace Whisper.Editor
         public sealed class ClipSpec
         {
             public string name, family, sourceClip, sourceResource, resource;
-            public int count, width, height, columns;
+            public int count, width, height, columns, padX, padY;
             public float pivotX, pivotY;
             public bool[] visible;
             public float[] tipX, tipY;
@@ -108,7 +108,8 @@ namespace Whisper.Editor
                     var pivot = new Vector2(clip.width * clip.pivotX, clip.height * clip.pivotY);
                     if (trail.name != clip.name + "_" + i.ToString("D3") || trail.rect != expected ||
                         (trail.pivot - pivot).sqrMagnitude > .001f || !Mathf.Approximately(trail.pixelsPerUnit, 48) ||
-                        source.rect.size != new Vector2(clip.width, clip.height) || (source.pivot - pivot).sqrMagnitude > .001f ||
+                        source.rect.size != new Vector2(clip.width - clip.padX * 2, clip.height - clip.padY * 2) ||
+                        (source.pivot + new Vector2(clip.padX,clip.padY) - pivot).sqrMagnitude > .001f ||
                         !Mathf.Approximately(source.pixelsPerUnit, trail.pixelsPerUnit))
                         throw new InvalidOperationException(clip.name + ": trail frame " + i + " is not registered to its source sprite.");
                 }
@@ -132,7 +133,9 @@ namespace Whisper.Editor
                 if (clip == null || string.IsNullOrEmpty(clip.name) || !names.Add(clip.name) ||
                     string.IsNullOrEmpty(clip.sourceClip) || !sources.Add(clip.sourceResource ?? "") || !resources.Add(clip.resource ?? "") ||
                     clip.family != "video" || clip.count <= 0 || clip.columns != 4 ||
-                    clip.width != 256 || clip.height != 160 || !Mathf.Approximately(clip.pivotX, .5f) || !Mathf.Approximately(clip.pivotY, .175f) ||
+                    clip.padX < 0 || clip.padX > 128 || clip.padY < 0 || clip.padY > 96 ||
+                    clip.width != 256 + clip.padX * 2 || clip.height != 160 + clip.padY * 2 ||
+                    !Mathf.Approximately(clip.pivotX,.5f) || !Mathf.Approximately(clip.pivotY,(28f+clip.padY)/clip.height) ||
                     clip.visible == null || clip.visible.Length != clip.count || clip.tipX == null || clip.tipX.Length != clip.count ||
                     clip.tipY == null || clip.tipY.Length != clip.count)
                     throw new InvalidOperationException("Invalid weapon trail metadata, canvas or frame trace arrays.");
